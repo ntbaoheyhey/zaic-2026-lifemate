@@ -1,0 +1,6082 @@
+[
+  {
+    "id": "train_0572",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.5,
+      0.5
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=calculator.calculate>\n<parameter=expression>\n5 * 100\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calculator.calculate>\n<parameter=expression>\n5 * 100\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1030",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=banking.list_beneficiaries>\n</function>\n</tool_call>",
+        "generated_tokens": 20,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=banking.get_balance>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0242",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "entity",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0677",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "delta_points_contribution": 0.21929824561403505,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nthủ quỹ\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 28,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nthủ quỹ\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 28,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1346",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=lottery.check_ticket>\n<parameter=province>\nTP.HCM\n</parameter>\n<parameter=date>\n2026-12-06\n</parameter>\n<parameter=number>\n55\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 64,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=lottery.check_ticket>\n<parameter=province>\nTP.HCM\n</parameter>\n<parameter=date>\n2026-11-29\n</parameter>\n<parameter=number>\nLaura Scotta\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 65,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1730",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=shopping_list.get>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=shopping_list.get>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0948",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=calendar.create_event>\n<parameter=title>\nHọp với chị Mai và anh Sơn\n</parameter>\n<parameter=start>\n2026-10-15T08:00:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 70,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calendar.create_event>\n<parameter=title>\nĐặt giúp tôi\n</parameter>\n<parameter=start>\n2026-10-15T08:00:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 65,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1093",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=home_security.acknowledge_alert>\n<parameter=alert_id>\nalert_104\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 36,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=home_security.acknowledge_alert>\n<parameter=alert_id>\nalert_104\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 36,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1520",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=exchange_rate.convert>\n<parameter=amount>\n4500\n</parameter>\n<parameter=from_currency>\nEUR\n</parameter>\n<parameter=to_currency>\nVND\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 58,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=exchange_rate.convert>\n<parameter=amount>\n45000000\n</parameter>\n<parameter=from_currency>\nEUR\n</parameter>\n<parameter=to_currency>\nVND\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 62,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0087",
+    "category_before": "extra_calls",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "entity",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      6,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1017",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "time",
+    "subtype_after": "time",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=fitness.get_activity>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=fitness.get_activity>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1131",
+    "category_before": "intent_or_incomplete",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=phone.recent_calls>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=phone.recent_calls>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0816",
+    "category_before": "wrong_argument",
+    "category_after": "correct",
+    "subtype_before": "normalization",
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=podcast_radio.queue>\n<parameter=episode_id>\nep_11\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=podcast_radio.queue>\n<parameter=episode_id>\nep_11\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0126",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "entity",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.order_history>\n<parameter=limit>\n10\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0005",
+    "category_before": "wrong_tool",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      5,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.order_history>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1339",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=library.search>\n<parameter=query>\nBao\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 27,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=library.search>\n</function>\n</tool_call>",
+        "generated_tokens": 15,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1664",
+    "category_before": "extra_calls",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=tasks.list>\n</function>\n</tool_call>",
+        "generated_tokens": 15,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=tasks.list>\n</function>\n</tool_call>",
+        "generated_tokens": 15,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1638",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.list_restaurants>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.list_restaurants>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0034",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.5,
+      0.5
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=chat_ott.list_chats>\n</function>\n</tool_call>",
+        "generated_tokens": 19,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=chat_ott.list_chats>\n</function>\n</tool_call>",
+        "generated_tokens": 19,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1119",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=calculator.calculate>\n<parameter=expression>\n2000000+1500000\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 41,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.order_history>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0055",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "entity",
+    "subtype_after": "entity",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0966",
+    "category_before": "wrong_tool",
+    "category_after": "false_empty",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      true
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=package_tracking.track>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0274",
+    "category_before": "correct",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "entity",
+    "scores": [
+      1.0,
+      0.0
+    ],
+    "delta_points_contribution": -0.6578947368421053,
+    "calls": [
+      5,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1590",
+    "category_before": "intent_or_incomplete",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=household_chores.list_chores>\n</function>\n</tool_call>",
+        "generated_tokens": 22,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=household_chores.list_chores>\n</function>\n</tool_call>",
+        "generated_tokens": 22,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0628",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=calendar.update_event>\n<parameter=event_id>\nevt_03\n</parameter>\n<parameter=start>\n2026-10-06T10:30:00+07:00\n</parameter>\n<parameter=end>\n2026-10-06T11:30:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 101,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calendar.update_event>\n<parameter=event_id>\nevt_03\n</parameter>\n<parameter=start>\n2026-10-06T10:30:00+07:00\n</parameter>\n<parameter=end>\n2026-10-06T11:30:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 101,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1054",
+    "category_before": "intent_or_incomplete",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=home_energy.get_usage>\n<parameter=period>\nmonth\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 29,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=home_energy.get_usage>\n<parameter=period>\nmonth\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 29,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0415",
+    "category_before": "intent_or_incomplete",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0793",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=subscriptions.cancel>\n<parameter=subscription_id>\nsub_06\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 31,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=subscriptions.cancel>\n<parameter=subscription_id>\nsub_06\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 31,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1374",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.list_restaurants>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.list_restaurants>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0573",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_tool",
+    "subtype_before": "normalization",
+    "subtype_after": null,
+    "scores": [
+      0.5,
+      0.0
+    ],
+    "delta_points_contribution": -0.32894736842105265,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=news.search>\n<parameter=query>\nchuyên dạng phát thải\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=news.search>\n<parameter=query>\nchuyên dạng phát thải kho\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 31,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1055",
+    "category_before": "missing_read",
+    "category_after": "missing_read",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=appliances.start_cycle>\n<parameter=appliance_id>\nappl_691\n</parameter>\n<parameter=cycle>\nheavy\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 47,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=appliances.start_cycle>\n<parameter=appliance_id>\nappl_691\n</parameter>\n<parameter=cycle>\nheavy\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=appliances.start_cycle>\n<parameter=appliance_id>\nappl_709\n</parameter>\n<parameter=cycle>\nintensive\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 95,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1085",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=sms.read_recent>\n<parameter=contact_id>\n09123456785\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 39,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=sms.send>\n<parameter=phone_number>\n09123456785\n</parameter>\n<parameter=content>\nNhà có khách qua lên, chị không đi liên hoan nữa.\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 62,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0855",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=reminders.create>\n<parameter=content>\nGọi điện chúc mừng sinh nhật mẹ\n</parameter>\n<parameter=time>\n2026-09-22T08:00:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 70,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=reminders.create>\n<parameter=content>\nGọi điện chúc mừng sinh nhật mẹ\n</parameter>\n<parameter=time>\n2026-09-22T08:00:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 70,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1143",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1700",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=news.search>\n<parameter=query>\ncông nghệ\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 27,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=news.search>\n<parameter=query>\ncông nghệ\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 27,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0926",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0259",
+    "category_before": "wrong_tool",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      3,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1296",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=appliances.list>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=appliances.stop>\n<parameter=appliance_id>\nappl_556\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 34,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0294",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.light_set>\n<parameter=device_id>\nlight_bedroom\n</parameter>\n<parameter=power>\non\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 43,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0108",
+    "category_before": "extra_calls",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "entity",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      5,
+      4
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0940",
+    "category_before": "false_empty",
+    "category_after": "false_empty",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      true,
+      true
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1692",
+    "category_before": "wrong_tool",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      1,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=learning.list_courses>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1697",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=robot_vacuum.stop>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=robot_vacuum.stop>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1040",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_tool",
+    "subtype_before": "normalization",
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=maps.get_route>\n<parameter=origin>\n12 Nguyễn Huệ, Quận 1, TP.HCM\n</parameter>\n<parameter=destination>\n194 Hoàng Văn Thụ, Phú Nhuận\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=maps.get_route>\n<parameter=origin>\n12 Nguyễn Huệ, Quận 1, TP.HCM\n</parameter>\n<parameter=destination>\n8 Nguyễn Bỉnh Khiêm, Quận 1\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 120,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=video_meeting.list_meetings>\n</function>\n</tool_call>",
+        "generated_tokens": 20,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0979",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=podcast_radio.search>\n<parameter=query>\nĐà Nẵng\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 29,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=podcast_radio.search>\n<parameter=query>\nThành phố xanh\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 29,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1183",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.list_restaurants>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.list_restaurants>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0635",
+    "category_before": "wrong_tool",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=chat_ott.list_chats>\n</function>\n</tool_call>",
+        "generated_tokens": 19,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=weather.get_forecast>\n<parameter=date>\n2026-10-03\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 37,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1358",
+    "category_before": "extra_calls",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      2,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=banking.list_beneficiaries>\n</function>\n</tool_call>",
+        "generated_tokens": 20,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0273",
+    "category_before": "needs_clarification",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "normalization",
+    "scores": [
+      0.6666666666666666,
+      0.0
+    ],
+    "delta_points_contribution": -0.4385964912280701,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nHương\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 27,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nHương hộ cái\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 29,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0283",
+    "category_before": "wrong_argument",
+    "category_after": "extra_calls",
+    "subtype_before": "normalization",
+    "subtype_after": null,
+    "scores": [
+      0.75,
+      0.0
+    ],
+    "delta_points_contribution": -0.4934210526315789,
+    "calls": [
+      4,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0156",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "time",
+    "subtype_after": "normalization",
+    "scores": [
+      0.0,
+      0.6
+    ],
+    "delta_points_contribution": 0.39473684210526316,
+    "calls": [
+      5,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1436",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1449",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "enum",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=appliances.list>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=appliances.list>\n<parameter=type>\nrice_cooker\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 31,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0372",
+    "category_before": "correct",
+    "category_after": "extra_calls",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      0.0
+    ],
+    "delta_points_contribution": -0.6578947368421053,
+    "calls": [
+      4,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0316",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=alarm.create>\n<parameter=time>\n2026-11-24T07:00:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 50,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=alarm.create>\n<parameter=time>\n2026-11-24T07:00:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 50,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1153",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=banking.transfer>\n<parameter=from_account_id>\nacc_489\n</parameter>\n<parameter=beneficiary_id>\nben_352\n</parameter>\n<parameter=amount>\n3000000\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 70,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=banking.transfer>\n<parameter=from_account_id>\nacc_489\n</parameter>\n<parameter=beneficiary_id>\nben_352\n</parameter>\n<parameter=amount>\n3000000\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 70,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0945",
+    "category_before": "extra_calls",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "entity",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      7,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=home_automation.list_rules>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=home_automation.list_rules>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1291",
+    "category_before": "correct",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      0.0
+    ],
+    "delta_points_contribution": -0.6578947368421053,
+    "calls": [
+      3,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=robot_vacuum.stop>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.light_set>\n<parameter=device_id>\nlight_kitchen\n</parameter>\n<parameter=power>\noff\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 43,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1751",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=appliances.stop>\n<parameter=appliance_id>\nappl_429\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 34,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=appliances.list>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1698",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=podcast_radio.search>\n<parameter=query>\nNga ban đầu cái chuyến\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=podcast_radio.search>\n<parameter=query>\nNga ban đầu cái chuyến\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1237",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=ride_hailing.get_quotes>\n<parameter=pickup>\nTòa nhà Ngọc Viễn, 2 Hải Triều, Quận 1\n</parameter>\n<parameter=dropoff>\nChung cư An Thảo, Thảo Điền, TP. Thủ Đức\n</parameter>\n<parameter=vehicle>\ncar4\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 82,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=ride_hailing.book>\n<parameter=pickup>\nTòa nhà Ngọc Viễn, 2 Hải Triều, Quận 1\n</parameter>\n<parameter=dropoff>\nChung cư An Thảo, Thảo Điền, TP. Thủ Đức\n</parameter>\n<parameter=vehicle>\ncar4\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 81,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1128",
+    "category_before": "false_empty",
+    "category_after": "false_empty",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      true,
+      true
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0973",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "time",
+    "subtype_after": "time",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bike_rental.reserve>\n<parameter=bike_id>\nbike_7299\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 35,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bike_rental.reserve>\n<parameter=bike_id>\nbike_7299\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 35,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1675",
+    "category_before": "wrong_argument",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": "number",
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=learning.list_courses>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=learning.list_courses>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0235",
+    "category_before": "correct",
+    "category_after": "extra_calls",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      0.0
+    ],
+    "delta_points_contribution": -0.6578947368421053,
+    "calls": [
+      4,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0250",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.6666666666666666,
+      0.4
+    ],
+    "delta_points_contribution": -0.17543859649122803,
+    "calls": [
+      3,
+      2
+    ],
+    "stop_reasons": [
+      "ask_missing_info",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=alarm.create>\n<parameter=time>\n2026-11-22T07:30:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 50,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nmẹ\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 27,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0229",
+    "category_before": "missing_read",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      4
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=banking.get_balance>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=banking.get_balance>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1172",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=flights.search>\n<parameter=origin>\nTP.HCM\n</parameter>\n<parameter=destination>\nHà Nội\n</parameter>\n<parameter=date>\n2026-10-12\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 63,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1338",
+    "category_before": "intent_or_incomplete",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=gold_price.get_price>\n<parameter=type>\nring\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 29,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=gold_price.get_price>\n<parameter=type>\nring\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 29,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1504",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=shopping_list.check>\n<parameter=item_id>\nitem_646\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=shopping_list.check>\n<parameter=item_id>\nitem_646\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0482",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "time",
+    "subtype_after": "time",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=video_meeting.create>\n<parameter=title>\nHọp nhà cung cấp\n</parameter>\n<parameter=start>\n2026-10-01T19:30:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 68,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=video_meeting.create>\n<parameter=title>\nHọp nhóm Vungroup\n</parameter>\n<parameter=start>\n2026-10-01T19:30:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 69,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0254",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.8,
+      0.8
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      5,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=weather.get_forecast>\n<parameter=date>\n2026-11-06\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 37,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=weather.get_forecast>\n<parameter=date>\n2026-11-06\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 37,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0311",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "time",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=ride_hailing.get_ride>\n</function>\n</tool_call>",
+        "generated_tokens": 19,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1582",
+    "category_before": "correct",
+    "category_after": "extra_calls",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      0.0
+    ],
+    "delta_points_contribution": -0.6578947368421053,
+    "calls": [
+      0,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=banking.get_balance>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1125",
+    "category_before": "wrong_argument",
+    "category_after": "false_empty",
+    "subtype_before": "normalization",
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      true
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=medication.add>\n<parameter=name>\nhoa tử khô\n</parameter>\n<parameter=times>\n[\"05:30\", \"19:00\"]\n</parameter>\n<parameter=days>\ndaily\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 66,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=medication.add>\n<parameter=name>\nHoa tử khô\n</parameter>\n<parameter=times>\n[\"05:30\", \"19:30\"]\n</parameter>\n<parameter=days>\n\"daily\"\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 68,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1158",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "time",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=home_energy.get_usage>\n<parameter=period>\ntoday\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 29,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=fitness.get_activity>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1523",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=music.play>\n<parameter=playlist_id>\npl_207\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=music.play>\n<parameter=playlist_id>\npl_207\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0069",
+    "category_before": "wrong_tool",
+    "category_after": "needs_clarification",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.8571428571428571
+    ],
+    "delta_points_contribution": 0.5639097744360901,
+    "calls": [
+      4,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1066",
+    "category_before": "false_empty",
+    "category_after": "false_empty",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      true,
+      true
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1440",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=banking.list_beneficiaries>\n</function>\n</tool_call>",
+        "generated_tokens": 20,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=banking.list_beneficiaries>\n</function>\n</tool_call>",
+        "generated_tokens": 20,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1227",
+    "category_before": "wrong_tool",
+    "category_after": "extra_calls",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.4
+    ],
+    "delta_points_contribution": 0.2631578947368421,
+    "calls": [
+      2,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=email.list>\n</function>\n</tool_call>",
+        "generated_tokens": 14,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=email.list>\n</function>\n</tool_call>",
+        "generated_tokens": 14,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1330",
+    "category_before": "false_empty",
+    "category_after": "false_empty",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      true,
+      true
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0184",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.order_history>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.order_history>\n<parameter=limit>\n5\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 29,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1270",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=robot_vacuum.stop>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=robot_vacuum.stop>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0129",
+    "category_before": "extra_calls",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "entity",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      4,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1584",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=notes.list>\n</function>\n</tool_call>",
+        "generated_tokens": 15,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=notes.list>\n</function>\n</tool_call>",
+        "generated_tokens": 15,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0447",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1478",
+    "category_before": "false_empty",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      0,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      true,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=tv.record>\n<parameter=program_id>\nprog_806\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 32,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1645",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "time",
+    "subtype_after": "time",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=weather.get_forecast>\n<parameter=date>\n2026-12-20\n</parameter>\n<parameter=location>\nHuế\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 50,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=weather.get_forecast>\n<parameter=date>\n2026-12-20\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 37,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0609",
+    "category_before": "wrong_tool",
+    "category_after": "missing_read",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      4,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=chat_ott.list_chats>\n</function>\n</tool_call>",
+        "generated_tokens": 19,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=chat_ott.list_chats>\n</function>\n</tool_call>",
+        "generated_tokens": 19,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1487",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nOlivia Price\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 28,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nOlivia Price\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 28,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1605",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=exchange_rate.get_rate>\n<parameter=from_currency>\nEUR\n</parameter>\n<parameter=to_currency>\nVND\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 44,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=exchange_rate.convert>\n<parameter=amount>\n3750\n</parameter>\n<parameter=from_currency>\nEUR\n</parameter>\n<parameter=to_currency>\nVND\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 58,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0091",
+    "category_before": "intent_or_incomplete",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1114",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0083",
+    "category_before": "intent_or_incomplete",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      2,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0986",
+    "category_before": "intent_or_incomplete",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=learning.list_courses>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=learning.list_courses>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0403",
+    "category_before": "wrong_tool",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1365",
+    "category_before": "wrong_tool",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      4,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=chat_ott.list_chats>\n</function>\n</tool_call>",
+        "generated_tokens": 19,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=package_tracking.track>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0753",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=subscriptions.cancel>\n<parameter=subscription_id>\nsub_07\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 31,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=subscriptions.cancel>\n<parameter=subscription_id>\nsub_07\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 31,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0805",
+    "category_before": "missing_read",
+    "category_after": "missing_read",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.4,
+      0.0
+    ],
+    "delta_points_contribution": -0.2631578947368421,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=maps.get_route>\n<parameter=origin>\n25 Láng Hạ, Đống đa, Hà Nội\n</parameter>\n<parameter=destination>\nHồ Tây\n</parameter>\n<parameter=mode>\nmotorbike\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 64,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=maps.get_route>\n<parameter=origin>\n25 Láng Hạ, Đống đa, Hà Nội\n</parameter>\n<parameter=destination>\nHồ Tây\n</parameter>\n<parameter=mode>\nmotorbike\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 64,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0260",
+    "category_before": "wrong_tool",
+    "category_after": "extra_calls",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      4
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=ewallet.get_balance>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0815",
+    "category_before": "intent_or_incomplete",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "normalization",
+    "scores": [
+      0.0,
+      0.5
+    ],
+    "delta_points_contribution": 0.32894736842105265,
+    "calls": [
+      1,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.order_history>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.order_history>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0730",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=notes.create>\n<parameter=title>\nTheo dõi tiền điện\n</parameter>\n<parameter=content>\nHôm nay 20.600 đồng\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 51,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=notes.create>\n<parameter=title>\nTheo dõi tiền điện\n</parameter>\n<parameter=content>\nNgày 1/10, dùng 7,1 kWh, 20.600 đồng.\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 63,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0636",
+    "category_before": "wrong_argument",
+    "category_after": "correct",
+    "subtype_before": "normalization",
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=weather.get_current>\n<parameter=location>\nHà Nội\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 29,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=weather.get_current>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0666",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.pay>\n<parameter=bill_id>\nbill_05\n</parameter>\n<parameter=source>\nbank\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 44,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.pay>\n<parameter=bill_id>\nbill_05\n</parameter>\n<parameter=source>\nbank\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 44,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1104",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=tv.tune>\n<parameter=channel>\nVTV3\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=tv.tune>\n<parameter=channel>\nVTV3\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1212",
+    "category_before": "false_empty",
+    "category_after": "false_empty",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      true,
+      true
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1588",
+    "category_before": "extra_calls",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      1,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=shopping_list.get>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1521",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "time",
+    "subtype_after": "time",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=news.save>\n<parameter=article_id>\nart_7713\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 33,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=news.save>\n<parameter=article_id>\nart_7713\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 33,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0496",
+    "category_before": "extra_calls",
+    "category_after": "extra_calls",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=podcast_radio.search>\n<parameter=query>\nRào qua đường\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=podcast_radio.search>\n<parameter=query>\nRào qua đường\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1387",
+    "category_before": "intent_or_incomplete",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=robot_vacuum.stop>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=robot_vacuum.stop>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0664",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      5,
+      5
+    ],
+    "stop_reasons": [
+      "ask_missing_info",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=home_security.list_alerts>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=home_security.list_alerts>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1392",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_tool",
+    "subtype_before": "normalization",
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=calculator.calculate>\n<parameter=expression>\n194000 + 265000\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 40,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0237",
+    "category_before": "wrong_argument",
+    "category_after": "correct",
+    "subtype_before": "time",
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=reminders.create>\n<parameter=content>\ntắt bếp\n</parameter>\n<parameter=time>\n2026-11-24T20:45:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 65,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=reminders.create>\n<parameter=content>\ntắt bếp\n</parameter>\n<parameter=time>\n2026-11-23T19:45:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 65,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0796",
+    "category_before": "extra_calls",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.4,
+      0.0
+    ],
+    "delta_points_contribution": -0.2631578947368421,
+    "calls": [
+      3,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=package_tracking.schedule_pickup>\n<parameter=address>\n25 phố Hàng Bún\n</parameter>\n<parameter=date>\n2026-10-13\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 55,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=package_tracking.schedule_pickup>\n<parameter=address>\n25 phố Hàng Bún\n</parameter>\n<parameter=date>\n2026-10-13\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 55,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1071",
+    "category_before": "extra_calls",
+    "category_after": "extra_calls",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.8,
+      0.8
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=podcast_radio.search>\n<parameter=query>\nmô đọc truyện\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=podcast_radio.search>\n<parameter=query>\nmô đọc truyện\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0109",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      4,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=weather.get_forecast>\n<parameter=date>\n2026-11-20\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 37,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=weather.get_forecast>\n<parameter=date>\n2026-11-22\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 37,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1551",
+    "category_before": "false_empty",
+    "category_after": "false_empty",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      true,
+      true
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0334",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nMinh\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 27,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nMinh\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 27,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1106",
+    "category_before": "wrong_tool",
+    "category_after": "false_empty",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      true
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=medication.list>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1084",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=banking.list_beneficiaries>\n</function>\n</tool_call>",
+        "generated_tokens": 20,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=banking.get_balance>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0589",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=package_tracking.schedule_pickup>\n<parameter=address>\n25 phố Lò Núi\n</parameter>\n<parameter=date>\n2026-09-29\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 55,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=package_tracking.schedule_pickup>\n<parameter=address>\n25 phố Lò Núi\n</parameter>\n<parameter=date>\n2026-09-29\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 55,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1024",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "entity",
+    "subtype_after": "entity",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bike_rental.reserve>\n<parameter=bike_id>\nbike_177\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 34,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bike_rental.reserve>\n<parameter=bike_id>\nbike_177\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 34,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0897",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=notes.create>\n<parameter=title>\nCà phê rang\n</parameter>\n<parameter=content>\nRang hạt thêm 5 phút ở lửa nhỏ để vị đậm hơn.\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 55,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=notes.create>\n<parameter=title>\nCà phê rang\n</parameter>\n<parameter=content>\nRang hạt thêm 5 phút ở lửa nhỏ để vị đậm hơn.\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 55,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1442",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "time",
+    "subtype_after": "time",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=lottery.get_results>\n<parameter=province>\nTP.HCM\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 31,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=lottery.get_results>\n<parameter=province>\nTP.HCM\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 31,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1687",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.6666666666666666
+    ],
+    "delta_points_contribution": 0.4385964912280701,
+    "calls": [
+      2,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=weather.get_current>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=weather.get_current>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1527",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=maps.search_place>\n<parameter=query>\nBlue Fountain\n</parameter>\n<parameter=near>\nHuế\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 41,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=maps.search_place>\n<parameter=query>\nBlue Fountain\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 28,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1547",
+    "category_before": "missing_read",
+    "category_after": "missing_read",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.6666666666666666,
+      0.6666666666666666
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.list_restaurants>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.list_restaurants>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0725",
+    "category_before": "wrong_argument",
+    "category_after": "correct",
+    "subtype_before": "time",
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.6578947368421053,
+    "calls": [
+      1,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n<parameter=date_from>\n2027-10-06\n</parameter>\n<parameter=date_to>\n2027-10-06\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 58,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n<parameter=date_from>\n2026-10-06\n</parameter>\n<parameter=date_to>\n2026-10-06\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 58,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1311",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=video_meeting.create>\n<parameter=title>\nDự slide\n</parameter>\n<parameter=start>\n2026-12-12T20:00:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 65,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=video_meeting.create>\n<parameter=title>\nDự slide\n</parameter>\n<parameter=start>\n2026-12-13T20:00:00+07:00\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 65,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1610",
+    "category_before": "extra_calls",
+    "category_after": "extra_calls",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.8888888888888888,
+      0.8888888888888888
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      5,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0011",
+    "category_before": "extra_calls",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      8,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=ewallet.get_balance>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1479",
+    "category_before": "extra_calls",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=library.search>\n</function>\n</tool_call>",
+        "generated_tokens": 15,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=library.search>\n<parameter=query>\nlúa\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 27,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0461",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=weather.get_current>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=weather.get_current>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0843",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "time",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      3,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nMinh Quân\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 28,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=contacts.search>\n<parameter=query>\nMinh Quân\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 28,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1083",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_tool",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      6,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=lottery.check_ticket>\n<parameter=province>\nĐồng Nai\n</parameter>\n<parameter=date>\n2026-11-09\n</parameter>\n<parameter=number>\n31\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 63,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=lottery.check_ticket>\n<parameter=province>\nĐồng Nai\n</parameter>\n<parameter=date>\n2026-11-09\n</parameter>\n<parameter=number>\n3187\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 65,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0332",
+    "category_before": "extra_calls",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "enum",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      4,
+      3
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n<parameter=type>\ninternet\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=bill_payment.list_bills>\n</function>\n</tool_call>",
+        "generated_tokens": 18,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0481",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.light_set>\n<parameter=device_id>\nlight_living\n</parameter>\n<parameter=brightness>\n30\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 44,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.light_set>\n<parameter=device_id>\nlight_living\n</parameter>\n<parameter=brightness>\n30\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 44,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0479",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=weather.get_forecast>\n<parameter=date>\n2026-09-28\n</parameter>\n<parameter=location>\nNinh Bình\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 51,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=weather.get_forecast>\n<parameter=date>\n2026-09-28\n</parameter>\n<parameter=location>\nNinh Bình\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 51,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1612",
+    "category_before": "needs_clarification",
+    "category_after": "needs_clarification",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.6666666666666666,
+      0.6666666666666666
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=video_meeting.list_meetings>\n</function>\n</tool_call>",
+        "generated_tokens": 20,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=video_meeting.list_meetings>\n</function>\n</tool_call>",
+        "generated_tokens": 20,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0599",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "time",
+    "subtype_after": "normalization",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=flights.search>\n<parameter=origin>\nHAN\n</parameter>\n<parameter=destination>\nDHO\n</parameter>\n<parameter=date>\n2026-10-10\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 61,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=flights.search>\n<parameter=origin>\nHAN\n</parameter>\n<parameter=destination>\nUHG\n</parameter>\n<parameter=date>\n2026-10-02\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 61,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1575",
+    "category_before": "extra_calls",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.6666666666666666,
+      1.0
+    ],
+    "delta_points_contribution": 0.2192982456140351,
+    "calls": [
+      2,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.order_history>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=food_delivery.cancel_order>\n<parameter=order_id>\nord_02\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 33,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0201",
+    "category_before": "wrong_tool",
+    "category_after": "wrong_argument",
+    "subtype_before": null,
+    "subtype_after": "normalization",
+    "scores": [
+      0.0,
+      0.6
+    ],
+    "delta_points_contribution": 0.39473684210526316,
+    "calls": [
+      5,
+      5
+    ],
+    "stop_reasons": [
+      "ask_missing_info",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0394",
+    "category_before": "extra_calls",
+    "category_after": "extra_calls",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=gold_price.get_price>\n<parameter=type>\nsjc\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=gold_price.get_price>\n<parameter=type>\nsjc\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0187",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.4,
+      0.0
+    ],
+    "delta_points_contribution": -0.2631578947368421,
+    "calls": [
+      5,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calendar.list_events>\n</function>\n</tool_call>",
+        "generated_tokens": 16,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1315",
+    "category_before": "intent_or_incomplete",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=home_automation.delete_rule>\n<parameter=rule_id>\nrule_2403\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 36,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=home_automation.delete_rule>\n<parameter=rule_id>\nrule_2403\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 36,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0728",
+    "category_before": "intent_or_incomplete",
+    "category_after": "intent_or_incomplete",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      1,
+      1
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=fitness.log_workout>\n<parameter=type>\nyoga\n</parameter>\n<parameter=minutes>\n36\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 43,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=fitness.log_workout>\n<parameter=type>\nyoga\n</parameter>\n<parameter=minutes>\n36\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 43,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1168",
+    "category_before": "false_empty",
+    "category_after": "false_empty",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      0,
+      0
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      true,
+      true
+    ],
+    "first_generation": [
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "",
+        "generated_tokens": 1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0404",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      4,
+      4
+    ],
+    "stop_reasons": [
+      "ask_missing_info",
+      "ask_missing_info"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=smart_home.get_status>\n</function>\n</tool_call>",
+        "generated_tokens": 17,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1368",
+    "category_before": "correct",
+    "category_after": "correct",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      1.0,
+      1.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=email.list>\n</function>\n</tool_call>",
+        "generated_tokens": 14,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=email.list>\n</function>\n</tool_call>",
+        "generated_tokens": 14,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_1275",
+    "category_before": "wrong_argument",
+    "category_after": "wrong_argument",
+    "subtype_before": "normalization",
+    "subtype_after": "normalization",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      2,
+      2
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      true,
+      true
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=calculator.calculate>\n<parameter=expression>\n(80*18000)+(300*18000)\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 46,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=calculator.calculate>\n<parameter=expression>\n(80*18000)+5400000\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 43,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "id": "train_0117",
+    "category_before": "wrong_tool",
+    "category_after": "extra_calls",
+    "subtype_before": null,
+    "subtype_after": null,
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "delta_points_contribution": 0.0,
+    "calls": [
+      4,
+      5
+    ],
+    "stop_reasons": [
+      "final_text",
+      "final_text"
+    ],
+    "state_match": [
+      false,
+      false
+    ],
+    "false_empty": [
+      false,
+      false
+    ],
+    "first_generation": [
+      {
+        "model_output": "<tool_call>\n<function=gold_price.get_price>\n<parameter=type>\nsjc\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      },
+      {
+        "model_output": "<tool_call>\n<function=gold_price.get_price>\n<parameter=type>\nsjc\n</parameter>\n</function>\n</tool_call>",
+        "generated_tokens": 30,
+        "finish_reason": "stop"
+      }
+    ]
+  }
+]

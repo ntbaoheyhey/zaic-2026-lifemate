@@ -1,0 +1,23 @@
+{
+  "status": "prepared-not-run",
+  "requires": "Terminal qualified MMR audio, exact freshly staged package; do not stage false qualification",
+  "script": "outputs/v11-p/p3-final-cpu2-01.py",
+  "image": "lifemate:pipeline-02-main-e5",
+  "platform": "linux/amd64",
+  "network": "none",
+  "package_mount": "outputs/kaggle/v11-p-retrieval-a152-01/payload -> /staged read-only",
+  "harness_mount": "outputs/v11-p/p3-final-cpu2-01.py -> /check/cpu2.py read-only",
+  "output": "outputs/kaggle/v11-p-retrieval-a152-01/cpu2",
+  "PYTHONPATH": "/staged/package/src:/staged/package/scripts:/opt/lifemate",
+  "command": [
+    "python",
+    "/check/cpu2.py"
+  ],
+  "runtime": "verify exact Python/torch/CUDA libs/packages against staged control-runtime; no GPU inference",
+  "arms": [
+    "main-e5",
+    "main-mmr-quota"
+  ],
+  "cases": 4,
+  "tests": "actual packaged controller/tokenizer/bank/ToolEnv/calls; deterministic ASR/LLM only. Check sameLLM tokenizer hashes."
+}

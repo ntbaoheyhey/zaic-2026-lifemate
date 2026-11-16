@@ -1,0 +1,151 @@
+unformatted: File would be reformatted
+ --> notebooks/pipeline-03/part0/notebook.ipynb:cell 1:248:1
+   ::: cell 1
+    |
+247 |
+248 +
+249 | WORK = Path.cwd()
+250 | INPUT = WORK.parent / "input"
+    - TEMP = WORK.parent / "temp" / 'v11-p-mmr-public-p0-01'
+    - prepared = prepare_input(INPUT, TEMP, 'audio', {'package/models/asr/model.safetensors': {'source_suffix': 'asr-lora-result/merged-asr/model.safetensors', 'sha256': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf'}})
+251 + TEMP = WORK.parent / "temp" / "v11-p-mmr-public-p0-01"
+252 + prepared = prepare_input(
+253 +     INPUT,
+254 +     TEMP,
+255 +     "audio",
+256 +     {
+257 +         "package/models/asr/model.safetensors": {
+258 +             "source_suffix": "asr-lora-result/merged-asr/model.safetensors",
+259 +             "sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+260 +         }
+261 +     },
+262 + )
+263 | BUNDLE = prepared["bundle"]
+264 | config = prepared["config"]
+265 |
+266 | import os, subprocess
+267 +
+268 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+--------------------------------------------------------------------------------
+274 | from stage_kaggle_llm import locate_export
+    - LLM_EXPORT = locate_export(INPUT, prepared["manifest"]["merged_checkpoints"]["model"])
+    - assert sha256_file(LLM_EXPORT / "download-manifest.json") == '60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b'
+275 |
+276 + LLM_EXPORT = locate_export(INPUT, prepared["manifest"]["merged_checkpoints"]["model"])
+277 + assert (
+278 +     sha256_file(LLM_EXPORT / "download-manifest.json")
+279 +     == "60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b"
+280 + )
+    |
+  ::: cell 2
+   |
+   -
+   - env = dict(os.environ, CUDA_VISIBLE_DEVICES="0", PYTHONUNBUFFERED="1",
+   -            PYTHONDONTWRITEBYTECODE="1", TOKENIZERS_PARALLELISM="false",
+   -            PYTHONPATH=os.pathsep.join([str(BUNDLE / "package/src"), str(BUNDLE / "package/scripts")]))
+   - subprocess.run([sys.executable, str(BUNDLE / "setup/kaggle_submission_job.py"),
+   -                 "--payload", str(BUNDLE), "--work", str(WORK),
+   -                 "--input-root", str(INPUT)], env=env, check=True)
+   -
+1  + env = dict(
+2  +     os.environ,
+3  +     CUDA_VISIBLE_DEVICES="0",
+4  +     PYTHONUNBUFFERED="1",
+5  +     PYTHONDONTWRITEBYTECODE="1",
+6  +     TOKENIZERS_PARALLELISM="false",
+7  +     PYTHONPATH=os.pathsep.join(
+8  +         [str(BUNDLE / "package/src"), str(BUNDLE / "package/scripts")]
+9  +     ),
+10 + )
+11 + subprocess.run(
+12 +     [
+13 +         sys.executable,
+14 +         str(BUNDLE / "setup/kaggle_submission_job.py"),
+15 +         "--payload",
+16 +         str(BUNDLE),
+17 +         "--work",
+18 +         str(WORK),
+19 +         "--input-root",
+20 +         str(INPUT),
+21 +     ],
+22 +     env=env,
+23 +     check=True,
+24 + )
+   |
+
+unformatted: File would be reformatted
+ --> notebooks/pipeline-03/part1/notebook.ipynb:cell 1:248:1
+   ::: cell 1
+    |
+247 |
+248 +
+249 | WORK = Path.cwd()
+250 | INPUT = WORK.parent / "input"
+    - TEMP = WORK.parent / "temp" / 'v11-p-mmr-public-p1-01'
+    - prepared = prepare_input(INPUT, TEMP, 'audio', {'package/models/asr/model.safetensors': {'source_suffix': 'asr-lora-result/merged-asr/model.safetensors', 'sha256': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf'}})
+251 + TEMP = WORK.parent / "temp" / "v11-p-mmr-public-p1-01"
+252 + prepared = prepare_input(
+253 +     INPUT,
+254 +     TEMP,
+255 +     "audio",
+256 +     {
+257 +         "package/models/asr/model.safetensors": {
+258 +             "source_suffix": "asr-lora-result/merged-asr/model.safetensors",
+259 +             "sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+260 +         }
+261 +     },
+262 + )
+263 | BUNDLE = prepared["bundle"]
+264 | config = prepared["config"]
+265 |
+266 | import os, subprocess
+267 +
+268 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+--------------------------------------------------------------------------------
+274 | from stage_kaggle_llm import locate_export
+    - LLM_EXPORT = locate_export(INPUT, prepared["manifest"]["merged_checkpoints"]["model"])
+    - assert sha256_file(LLM_EXPORT / "download-manifest.json") == '60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b'
+275 |
+276 + LLM_EXPORT = locate_export(INPUT, prepared["manifest"]["merged_checkpoints"]["model"])
+277 + assert (
+278 +     sha256_file(LLM_EXPORT / "download-manifest.json")
+279 +     == "60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b"
+280 + )
+    |
+  ::: cell 2
+   |
+   -
+   - env = dict(os.environ, CUDA_VISIBLE_DEVICES="0", PYTHONUNBUFFERED="1",
+   -            PYTHONDONTWRITEBYTECODE="1", TOKENIZERS_PARALLELISM="false",
+   -            PYTHONPATH=os.pathsep.join([str(BUNDLE / "package/src"), str(BUNDLE / "package/scripts")]))
+   - subprocess.run([sys.executable, str(BUNDLE / "setup/kaggle_submission_job.py"),
+   -                 "--payload", str(BUNDLE), "--work", str(WORK),
+   -                 "--input-root", str(INPUT)], env=env, check=True)
+   -
+1  + env = dict(
+2  +     os.environ,
+3  +     CUDA_VISIBLE_DEVICES="0",
+4  +     PYTHONUNBUFFERED="1",
+5  +     PYTHONDONTWRITEBYTECODE="1",
+6  +     TOKENIZERS_PARALLELISM="false",
+7  +     PYTHONPATH=os.pathsep.join(
+8  +         [str(BUNDLE / "package/src"), str(BUNDLE / "package/scripts")]
+9  +     ),
+10 + )
+11 + subprocess.run(
+12 +     [
+13 +         sys.executable,
+14 +         str(BUNDLE / "setup/kaggle_submission_job.py"),
+15 +         "--payload",
+16 +         str(BUNDLE),
+17 +         "--work",
+18 +         str(WORK),
+19 +         "--input-root",
+20 +         str(INPUT),
+21 +     ],
+22 +     env=env,
+23 +     check=True,
+24 + )
+   |
+
+2 files would be reformatted, 1 file already formatted

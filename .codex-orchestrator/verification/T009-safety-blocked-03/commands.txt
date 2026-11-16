@@ -1,0 +1,8 @@
+.venv-full/bin/python .codex-orchestrator/verification/T009-safety-blocked-03/audit_completion.py
+LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test .venv-full/bin/python -m unittest discover -s tests
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+ps -p 62063,62064 -o pid=,ppid=,lstart=,command=
+tail -n 5 outputs/logs/p4-train-asr-01-worker.log
+tail -n 5 outputs/logs/p4-train-asr-01-supervisor.log
+git ls-remote origin refs/heads/codex/lifemate-autopilot

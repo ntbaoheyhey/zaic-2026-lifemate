@@ -1,0 +1,36 @@
+{
+  "task": "T009",
+  "attempt": 3,
+  "checked_at": "2026-11-02T22:09:04+07:00",
+  "status": "BLOCKED",
+  "goal_link": "criterion 4",
+  "acceptance_criteria": {
+    "1080_sources_3516_audio_with_provenance_hashes": "PASS",
+    "aggregate_report_committed_and_one_final_journal_record": "PASS",
+    "completion_commit_pushed": "PASS",
+    "binding_safety_criterion": "FAIL"
+  },
+  "reason": "Prior T009 worker printed the full training transcript mapping to tool output, violating AGENTS.md. Verifier retains safety FAIL: aggregate rechecks cannot undo that disclosure. Worker cannot retract historical tool output or claim safety acceptance.",
+  "artifact_integrity_checks_passed": 35,
+  "completion_commit": "5b592f0ddfc8ecb179b3799d80e3a784d5c8321b",
+  "remote_head_before": "6a921d3e458b6041a22d00c2317f721cfcd8874e",
+  "evidence_directory": ".codex-orchestrator/verification/T009-safety-blocked-03",
+  "tests": {
+    "unittest": 228,
+    "skipped": 0,
+    "ruff_check": "PASS",
+    "ruff_format": "PASS"
+  },
+  "no_new_model_job": true,
+  "no_new_heldout_use": true,
+  "prior_disclosure_retracted": false,
+  "automatic_recheck_can_resolve": false,
+  "g3_passed": false,
+  "handoff_commit": "fe115ae721abab104054e6a6e745b93b066644ef",
+  "handoff_commit_pushed": true,
+  "remote_head_after": "fe115ae721abab104054e6a6e745b93b066644ef",
+  "push_verified_at": "2026-11-02T22:11:09+07:00",
+  "worktree_clean": true,
+  "readonly_queue_and_artifacts_unchanged": true,
+  "journal_preserved_without_duplicate": true
+}

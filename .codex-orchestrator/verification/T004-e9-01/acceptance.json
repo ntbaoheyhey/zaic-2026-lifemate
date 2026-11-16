@@ -1,0 +1,62 @@
+{
+  "task": "T004",
+  "at": "2026-11-02T17:31:07+07:00",
+  "status": "WAITING",
+  "commit": "bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04",
+  "remote_head": "bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04",
+  "acceptance_criteria": {
+    "flag_default_off_cli_pipeline_native": {
+      "status": "PREPARED_NOT_INTEGRATED",
+      "evidence": "research/lifemate/e9-ask-policy-fix-prepared.patch; patch-check-02.log; stage-focused.log"
+    },
+    "new_tests_policy_and_default_off": {
+      "status": "PASS_IN_ISOLATED_SOURCE",
+      "new_tests": 7,
+      "evidence": "stage-unittest-03.log: 202 tests, no skips"
+    },
+    "no_dev_leak_full_suite_ruff": {
+      "status": "PASS_IN_ISOLATED_SOURCE_AND_UNCHANGED_LIVE_SOURCE",
+      "staged_tests": 202,
+      "live_tests": 195,
+      "evidence": [
+        "stage-focused.log",
+        "stage-unittest-03.log",
+        "stage-ruff-check-03.log",
+        "stage-ruff-format-03.log",
+        "root-unittest.log",
+        "root-ruff-check.log",
+        "root-ruff-format.log"
+      ]
+    },
+    "commit_pushed": {
+      "status": "PREPARATION_COMMIT_PUSHED_INTEGRATION_PENDING",
+      "evidence": [
+        "git-commit.log",
+        "git-push.log",
+        "remote-head.log"
+      ]
+    }
+  },
+  "safety": {
+    "live_source_unchanged": true,
+    "splits_unchanged": true,
+    "queue_read_only": true,
+    "dev_b_uses": 1,
+    "validation_uses": 0,
+    "worktree_clean": true,
+    "pr_still_draft": true,
+    "model_job_launched": false
+  },
+  "waiting_for": [
+    {
+      "id": "E2n-dev-A-gold-01",
+      "pid": 9057,
+      "worker_pid": 9058,
+      "verified_start_and_command": {
+        "pid": "Mon Nov  2 17:16:42 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+        "worker_pid": "Mon Nov  2 17:16:42 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues"
+      }
+    }
+  ],
+  "recheck_after_s": 600
+}

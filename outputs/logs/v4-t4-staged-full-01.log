@@ -1,0 +1,46 @@
+...........................E............................................................................................../opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 11105 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....................................................................E.......E..................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+......................
+======================================================================
+ERROR: test_run_metadata_records_flag_and_resume_rejects_policy_change (test_ask_continues.AskContinuesTests.test_run_metadata_records_flag_and_resume_rejects_policy_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_ask_continues.py", line 269, in test_run_metadata_records_flag_and_resume_rejects_policy_change
+    cli.run_inference(
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v4-t4-prepared/src/lifemate/cli.py", line 386, in run_inference
+    block_repeated_calls=args.block_repeated_calls,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'block_repeated_calls'
+
+======================================================================
+ERROR: test_cli_records_policy_in_provenance_and_rejects_changed_resume (test_recheck_empty_done.RecheckEmptyDoneTests.test_cli_records_policy_in_provenance_and_rejects_changed_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_recheck_empty_done.py", line 223, in test_cli_records_policy_in_provenance_and_rejects_changed_resume
+    cli.run_inference(
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v4-t4-prepared/src/lifemate/cli.py", line 386, in run_inference
+    block_repeated_calls=args.block_repeated_calls,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'block_repeated_calls'
+
+======================================================================
+ERROR: test_cli_resume_only_runs_unfinished_ids_and_skips_loading_when_complete (test_resume.ResumeTests.test_cli_resume_only_runs_unfinished_ids_and_skips_loading_when_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_resume.py", line 82, in test_cli_resume_only_runs_unfinished_ids_and_skips_loading_when_complete
+    run_inference(args, rows, root, "train", {}, {}, None, None)
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v4-t4-prepared/src/lifemate/cli.py", line 386, in run_inference
+    block_repeated_calls=args.block_repeated_calls,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'block_repeated_calls'
+
+----------------------------------------------------------------------
+Ran 243 tests in 3.586s
+
+FAILED (errors=3)

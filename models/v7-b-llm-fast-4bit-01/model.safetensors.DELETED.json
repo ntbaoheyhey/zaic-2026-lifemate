@@ -1,0 +1,10 @@
+{
+  "path": "models/v7-b-llm-fast-4bit-01/model.safetensors",
+  "bytes": 2367236474,
+  "allocated_bytes": 2367238144,
+  "sha256": "07df457ccb3c222c1bf5997598b113bd99fa2de9c659f025cbdc8485eee73c5c",
+  "deleted_at": "2026-11-04T19:04:34.004598+07:00",
+  "reason": "Superseded package/model; active set excluded; source provenance retained",
+  "restore": "KAGGLE_CONFIG_DIR=~/.kaggle-acc2 kaggle kernels output heyu96/notebook-zaic26-v6-ft-fast-epoch-01 -p outputs/kaggle/v6-ft-fast-epoch-01/results; restore .venv-torch-check from its tombstone, then PYTHONPATH=src:scripts .venv-torch-check/bin/python scripts/export_selected_llm_lora.py --result outputs/kaggle/v6-ft-fast-epoch-01/results/lora-epoch --bundle outputs/kaggle/v6-ft-fast-epoch-01/dataset --base models/hf-qwen3.5-4b --output models/v7-b-llm-fast-fp16-01; PYTHONPATH=src:scripts .venv-full/bin/python scripts/convert_finetuned_llm_mlx.py --source models/v7-b-llm-fast-fp16-01 --output models/v7-b-llm-fast-4bit-01 --asr-control models/v7-b-asr2-8bit-01; required sha256 07df457ccb3c222c1bf5997598b113bd99fa2de9c659f025cbdc8485eee73c5c",
+  "group": "E"
+}

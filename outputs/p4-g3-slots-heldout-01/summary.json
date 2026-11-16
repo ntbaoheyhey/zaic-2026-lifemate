@@ -1,0 +1,23 @@
+{
+  "kind": "Offline slot-presence heuristic, not model score or causal attribution",
+  "partition": "train-heldout",
+  "counts": {
+    "samples": 54,
+    "eligible_samples": 4,
+    "slots": 137,
+    "samples_without_scalar_slots": 4,
+    "gold_present_slots": 19,
+    "gold_absent_slots": 118,
+    "asr_absent_slots": 128,
+    "lost_by_asr_slots": 10
+  },
+  "lost_fraction_of_gold_present": 0.5263157894736842,
+  "filter": "All non-fuzzy scalar targets present in ASR user turns; gold-absent slots remain conservative exclusions",
+  "limitations": "Basic Vietnamese integer/decimal normalization only; no relative date/time resolution, colloquial money expansion, semantic enums, inferred/read-result IDs or unit conversion. Gold-absent does not establish ASR loss.",
+  "sha256": {
+    "/Users/bao/Documents/ChatGPT/zaic/scripts/asr_slot_audit.py": "982c1b34555b03c1e7f9aeee34dc31a169512b30f9f032c16211b72d7bafa922",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-train-asr-01/transcripts.json": "4d0e3d55c6b7e7d0243f340918a7f453a818e8938074896ffd6268926c90c41e"
+  }
+}

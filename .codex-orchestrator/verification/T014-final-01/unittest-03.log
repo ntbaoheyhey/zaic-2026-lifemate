@@ -1,0 +1,24 @@
+....................................................................................................................E...../opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 72207 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......................................................................................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+......................
+======================================================================
+ERROR: test_bundle_integrity_rejects_tampered_input_and_path_escape (test_cuda_latency.CudaLatencyTests.test_bundle_integrity_rejects_tampered_input_and_path_escape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_cuda_latency.py", line 186, in test_bundle_integrity_rejects_tampered_input_and_path_escape
+    self.assertEqual(verify_bundle(root)[1], ids)
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/cuda_latency.py", line 84, in verify_bundle
+    raise ValueError("Forbidden nested label/final_state in agent input")
+ValueError: Forbidden nested label/final_state in agent input
+
+----------------------------------------------------------------------
+Ran 235 tests in 3.172s
+
+FAILED (errors=1)

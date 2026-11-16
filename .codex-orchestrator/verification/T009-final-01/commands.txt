@@ -1,0 +1,16 @@
+Read-only completion verification:
+.venv-full/bin/python .codex-orchestrator/verification/T009-final-01/audit_completion.py > .codex-orchestrator/verification/T009-final-01/completion-audit.log 2>&1
+LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv-full/bin/python -m unittest discover -s tests > .codex-orchestrator/verification/T009-final-01/unittest.log 2>&1
+.venv/bin/ruff check . > .codex-orchestrator/verification/T009-final-01/ruff-check.log 2>&1
+.venv/bin/ruff format --check . > .codex-orchestrator/verification/T009-final-01/ruff-format.log 2>&1
+All four commands exited0. Logs retained locally. Completion audit run before journal append; do not replay its pre-journal check after completion.
+ps -p 62063,62064 -o pid=,ppid=,lstart=,command= (exit1, no processes)
+Worker/supervisor tail -n5 receipts: worker-tail.log and supervisor-tail.log.
+No model job or transcript regeneration invoked for completion audit.
+git add research/lifemate/HANDOFF.md research/lifemate/experiments.jsonl research/lifemate/p4-train-asr-completion-01.json
+git diff --cached --check
+git commit -m 'Verify full train ASR completion and provenance' > .codex-orchestrator/verification/T009-final-01/commit.log 2>&1
+git push origin HEAD:refs/heads/codex/lifemate-autopilot > .codex-orchestrator/verification/T009-final-01/push.log 2>&1
+git ls-remote --heads origin refs/heads/codex/lifemate-autopilot > .codex-orchestrator/verification/T009-final-01/remote.log 2>&1
+Commit/push/remote commands exited0; remote HEAD matches local result commit.
+.venv-full/bin/python .codex-orchestrator/verification/T009-final-01/finalize_receipt.py > .codex-orchestrator/verification/T009-final-01/acceptance.log 2>&1

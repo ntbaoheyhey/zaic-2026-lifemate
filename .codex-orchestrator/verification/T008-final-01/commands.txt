@@ -1,0 +1,15 @@
+Initial: read HANDOFF/state/GOAL/AGENTS/T003/T008, git status/log; ps PID/start/command; tail -n5 G1 and ASR logs.
+PYTHONPATH=outputs/g1-source-01 .venv-full/bin/python .codex-orchestrator/verification/T008-final-01/verify_candidate.py
+PYTHONPATH=outputs/g1-source-01 .venv-full/bin/python -m lifemate.cli evaluate --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-B --predictions outputs/g1-c1-dev-b-gold-01.jsonl --traces outputs/g1-c1-dev-b-gold-01.traces.jsonl --output outputs/g1-c1-dev-b-gold-01.metrics.json
+PYTHONPATH=outputs/g1-source-01 .venv-full/bin/python scripts/diagnose_runs.py --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-B --runs outputs/g1-control-dev-b-gold-01.metrics.json outputs/g1-c1-dev-b-gold-01.metrics.json --output outputs/g1-baseline-vs-c1-dev-b-01.json
+PYTHONPATH=outputs/g1-source-01 .venv-full/bin/python scripts/check_gates.py --report outputs/e1-native-vs-control-01.json --gate G1 --noop-score 7.2368421052631575 --confirmation outputs/g1-baseline-vs-c1-dev-b-01.json --output research/lifemate/g1-v3-gate-01.json
+PYTHONPATH=outputs/g1-source-01 .venv-full/bin/python scripts/check_gates.py --report outputs/e1-native-vs-control-01.json --gate G1 --legacy --noop-score 7.2368421052631575 --confirmation outputs/g1-baseline-vs-c1-dev-b-01.json --output research/lifemate/g1-legacy-gate-01.json
+LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+PYTHONPATH=outputs/g1-source-01 .venv-full/bin/python .codex-orchestrator/verification/T008-final-01/save_decision.py
+PYTHONPATH=outputs/g1-source-01 .venv-full/bin/python .codex-orchestrator/verification/T008-final-01/acceptance.py
+Final: git diff --check; stage exactly6 aggregate/docs files; git diff --cached --check; git commit; git push origin codex/lifemate-autopilot.
+PYTHONPATH=outputs/g1-source-01 .venv-full/bin/python .codex-orchestrator/verification/T008-final-01/acceptance.py --postpush
+Do not rerun evaluate/diagnose/save commands: completed artifacts must not be overwritten. Read saved logs and acceptance report; postpush verification is read-only for quality artifacts.
+Initial save failures were before any report/journal writes: quoting syntax, then missing p50 aggregate key; fixed using median of saved timing metrics. No inference/scoring repeated.

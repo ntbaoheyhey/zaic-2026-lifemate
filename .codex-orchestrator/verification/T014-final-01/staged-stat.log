@@ -1,0 +1,11 @@
+ docs/kaggle-latency.md                             | 108 +++++---
+ notebooks/kaggle-latency.ipynb                     | 158 +++++++++++
+ research/lifemate/HANDOFF.md                       |  30 ++-
+ research/lifemate/cuda-latency-preparation-02.json | 113 ++++++++
+ research/lifemate/experiments.jsonl                |   4 +
+ scripts/cuda_latency.py                            | 170 ++++++++----
+ scripts/prepare_cuda_latency.py                    |  74 ++++--
+ scripts/submission_runtime.py                      | 288 +++++++++++++++++++++
+ tests/test_cuda_latency.py                         |  87 ++++++-
+ tests/test_submission_runtime.py                   | 231 +++++++++++++++++
+ 10 files changed, 1135 insertions(+), 128 deletions(-)

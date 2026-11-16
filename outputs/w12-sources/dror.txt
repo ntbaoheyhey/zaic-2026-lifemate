@@ -1,0 +1,6598 @@
+
+
+
+
+
+
+Why Comparing Single Performance Scores Does Not Allow to Draw Conclusions About Machine Learning Approaches
+
+
+
+
+
+
+
+
+ 
+
+
+
+  // Restore the saved color scheme preference, or
+  // enact the browser preference if "automatic", 
+  // without expecting DOM load to have completed.
+  //
+  // Also restore any saved readingmode and ToC display preferences.
+  function initializeReadingPreferences() {
+    let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+    if (saved_theme === "automatic") {
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        saved_theme = "dark";
+      }
+    }
+    if (saved_theme == "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+
+    const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+    if (tocDisplay) {
+      document.documentElement.setAttribute("data-toc-display", tocDisplay);
+    }
+    const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+    if (readingMode) {
+      document.documentElement.setAttribute("data-reading-mode", readingMode);
+    }
+  }
+  // Run as soon as JS starts, to minimize repainting
+  initializeReadingPreferences();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+     the marker's display to know which way to toggle. The marker draws no box. */
+  .arxiv-html-header { display: contents; }
+  html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+  /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+     icon by making its span a block). */
+  .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+  /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+     arXiv's own render as they are (the logo on the bar, the funder logos on their white
+     chips). Important: ar5iv's dark rules are unlayered, as specific as
+     :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+  :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+  .ds-site-header img { background-color: transparent !important; }
+
+  /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+     were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+     header, the paper's bar (no site navigation, the paper's controls), takes the second and
+     stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+     The controls show their names. */
+  @media (min-width: 1280px) {
+    html { scroll-padding-top: 80px; }
+    .arxiv-html-site-chrome { display: contents; }
+    .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+    .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+    .arxiv-html-site-chrome .tool-icon { display: none; }
+  }
+  /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+     readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+     bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+     over the header and the paper: it shows only while open, under the chrome, in its place in
+     the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+     inset; the theme gives it none, so it met the screen edges. */
+  @media (max-width: 1279px) {
+    .arxiv-html-site-chrome .tool-wide { display: none; }
+    .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+    .ltx_page_navbar { position: absolute; top: auto; }
+    .arxiv-html-footer { padding-inline: 1rem; }
+  }
+
+
+
+
+
+Skip to main content
+
+
+
+  
+
+    
+
+      
+Report GitHub Issue
+
+      
+×
+
+    
+
+
+    
+
+      
+Title:
+
+      
+
+
+      
+Content selection saved. Describe the issue below:
+
+
+      
+Description:
+
+      
+
+    
+
+
+    
+
+      
+Submit without GitHub
+
+      
+Submit in GitHub
+
+    
+
+  
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+    
+
+  
+
+  
+
+    
+
+      
+
+    
+
+  
+
+
+    
+Why HTML?
+
+    
+
+      
+Report Issue
+
+    
+    
+
+      
+Back to Abstract
+
+    
+
+    
+
+      
+Download PDF
+
+    
+    
+
+      
+Contents
+
+    
+
+    
+
+      
+Reading mode
+
+    
+
+    
+
+      
+Colour theme
+
+    
+
+
+
+
+
+
+
+
+
+
+Abstract
+
+
+1 
+Introduction
+
+
+2 
+Related Work
+
+
+3 
+Evaluation Methodologies based on Single Scores
+
+
+
+
+3.1 
+Single Run Comparison
+
+
+3.2 
+Best Run Comparison
+
+
+
+
+4 
+Experimental Setup
+
+
+
+
+4.1 
+Datasets
+
+
+4.2 
+Network Architecture
+
+
+4.3 
+Training
+
+
+4.4 
+Statistical Significance Test
+
+
+
+
+5 
+Results
+
+
+
+
+5.1 
+Comparing Single Performance Scores
+
+
+5.2 
+Selecting the Best out of 
+n
+n
+ Runs
+
+
+
+
+6 
+Why Comparing Best Model Performances is Insufficient
+
+
+
+
+6.1 
+Distribution of 
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+Ψ
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Psi^{(test)}_{A_{1}}-\Psi^{(test)}_{A_{2}}
+
+
+6.2 
+Emperical Estimation
+
+
+
+
+7 
+Evaluation Methodologies based on Score Distributions
+
+
+8 
+Experiment (Score Distributions)
+
+
+9 
+Discussion & Conclusion
+
+
+References
+
+
+
+
+
+
+
+
+
+  
+
+    License: CC BY-SA 4.0
+  
+
+  
+
+arXiv:1803.09578v1 [cs.LG] 26 Mar 2018
+
+
+
+
+
+
+Why Comparing Single Performance Scores Does Not Allow to Draw Conclusions About Machine Learning Approaches
+
+
+
+
+
+
+Nils Reimers
+
+
+
+  
+
+
+Iryna Gurevych
+
+
+
+Affiliation: 
+Ubiquitous Knowledge Processing Lab (UKP) and Research Training Group AIPHES
+
+
+
+Affiliation: 
+Department of Computer Science, Technische Universität Darmstadt
+
+
+
+Affiliation: 
+www.ukp.tu-darmstadt.de
+
+
+
+
+
+Abstract
+
+    
+
+Developing 
+state-of-the-art approaches
+ for specific tasks is a major driving force in our research community. Depending on the prestige of the task, publishing it can come along with a lot of visibility. The question arises how reliable are our evaluation methodologies to compare approaches?
+
+    
+
+One common methodology to identify the state-of-the-art is to partition data into a train, a development and a test set. Researchers can train and tune their approach on some part of the dataset and then select the model that worked best on the development set for a final evaluation on unseen test data. Test scores from different approaches are compared, and performance differences are tested for statistical significance.
+
+    
+
+In this publication, we show that there is a high risk that a statistical significance in this type of evaluation is not due to a superior learning approach. Instead, there is a high risk that the difference is due to chance. For example for the CoNLL 2003 NER dataset we observed in up to 26% of the cases type I errors (false positives) with a threshold of 
+p
+<
+0.05
+p<0.05
+, i.e., falsely concluding a statistically significant difference between two identical approaches.
+
+    
+
+We prove that this evaluation setup is unsuitable to compare learning approaches. We formalize alternative evaluation setups based on score distributions.
+
+  
+
+
+
+
+
+
+
+
+
+
+
+1 
+Introduction
+
+
+
+
+
+Given two machine learning approaches, approach 
+A
+ and approach 
+B
+, for a certain dataset, how can we decide which approach is more accurate for this task? This is a fundamental question in our community, where a lot of effort is spent to identify new 
+state-of-the-art
+ approaches. Hence, we want that the evaluation setup is not impacted by random chance and we should draw the same conclusion if the experiment is reproduced.
+
+
+
+
+
+
+While different evaluation setups exist, one fairly common evaluation setup is to partition annotated data into a training, development and test set. Approaches are trained and tuned on the train and development set, and then a performance score on a held-out test set is computed. The approach with the higher test performance score is observed as superior
+1
+1
+
+            
+1
+
+            
+            
+            
+          In this paper, we only judge approaches based on how accurate those are given a specific performance measure. For real-world applications, superiority can mean many distinct things that are not related to accuracy. 
+.
+
+
+
+
+
+
+As the test set is a finite sample, the test score differs from the (hypothetical) performance on the complete data distribution. A significance test on the test set is used to reduce the risk that chance induced from the finite test sample is the explanation for the difference. If the difference is significant, it is usually accepted that one approach is superior to the other.
+
+
+
+
+
+
+Figure 1: 
+Common evaluation methodology to compare two approaches for a specific task.
+
+
+
+
+
+
+This evaluation methodology is often used in scientific publications and for shared tasks in our field, for example, it is commonly used for the shared tasks at the International Workshop on Semantic Evaluation (SemEval) and for the shared tasks from the Conference on Computational Natural Language Learning (CoNLL). The participants either submit the output of their system for the unlabeled test data to the task organizers or, as it was the case for the CoNLL 2017 shared task on multilingual parsing 
+[
+Zeman et al. (2017
+]
+, participants submitted their system to a cloud-based evaluation platform where it was applied to new data. To identify if differences are significant, the organizers used paired bootstrap resampling. Hiding the test data from the participants eliminates the risk that information about the test data is used for the design of the approach. Depending on the prestige of the shared task, winning it can come along with a lot of visibility. The winning approach is often part of future research or serves as a baseline for new approaches.
+
+
+
+
+
+
+The question arises how reliable is this evaluation setup and how reliable are shared tasks to identify the best approach? As our results show, this evaluation methodology is incapable to distinguish which learning approach is superior for the studied task.
+
+
+
+
+
+
+In this paper, we show that there is a high risk that chance, and not a superior design, leads to significant differences. For example, for the CoNLL 2003 shared task on NER, we compared two identical neural networks with each other. In 22% of the cases, we observed a significant difference in test score with 
+p
+<
+0.05
+p<0.05
+. By implication, if we observe a significant difference in test performance, we cannot be certain if the difference is due to a superior approach or due to luck. The issue is not a flawed significance test but lies in wrongly drawn conclusions.
+
+
+
+
+
+
+In the context of this paper, it is important to notice the difference between 
+models
+ and 
+learning approach
+. A 
+learning approach
+ describes the holistic setup to solve a certain optimization problem. For neural networks, this would be the network architecture, the optimization algorithm, the loss-function etc. A 
+model
+ is a specific configuration of the weights for this architecture.
+
+
+
+
+
+
+A significance test for a specific model can only check if the model will likely perform better for the whole data distribution. However, we often observe that the conclusion is drawn that a superior model implies a superior approach for that task. For example, for the shared task SemEval-2017 on semantic textual similarity (STS) the task organizers conclude that the model from the winning team is 
+“the best overall system”
+ 
+[
+Cer et al. (2017
+]
+. 
+?
+) conclude that the winning model from Clarifai for the ImageNet 2013 challenge was the 
+“year’s best approach”
+.
+
+
+
+
+
+
+The contribution in this paper is to show, that this conclusion cannot be drawn for 
+non-deterministic learning approaches
+2
+2
+
+              
+2
+
+              
+              
+              
+            
+We define a learning approach as non-deterministic if it uses a sequence of random numbers to solve the optimization problem. Our observations are extendable to deterministic approaches that have tunable hyperparameters.
+, like neural networks. Generating a model with superior (test) performance does not allow the conclusion that the learning approach is superior for that task and data split. If two similar approaches are compared, then there is a high risk that a luckier sequence of random numbers, and not the architecture, decides which approach generates a significantly better test performance.
+
+
+
+
+
+
+We argue for a change in the evaluation paradigm of machine learning systems. Instead of comparing and reporting individual system runs, we propose training approaches multiple times and comparing score distributions (
+section 
+7
+).
+
+
+
+
+
+
+
+
+2 
+Related Work
+
+
+
+
+
+No evaluation setup is perfect and many points are discussable, for example, the right evaluation metric, how to aggregate results, and many more points 
+[
+Japkowicz and Shah (2011
+]
+. With a different evaluation setup, we might draw different conclusions. However, to allow a comparison of approaches, the community often uses common evaluation setups. In a lot of cases, these evaluation setups were established in shared tasks and are used long after the shared task. For example, the dataset and the setup of the CoNLL 2003 shared task on NER are still widely used to evaluate new approaches to detect named entities.
+
+
+
+
+
+
+One commonly used methodology to compare machine learning approaches is described by 
+?
+) (p. 32): “
+If data is plentiful, then one approach is simply to use some of the available data to train a range of models, […], and then to compare them on independent data, sometimes called a validation set, and select the one having the best predictive performance. […] it may be necessary to keep aside a third test set on which the performance of the selected model is finally evaluated.
+”
+
+
+
+
+
+
+In order to make contributions by different researchers comparable, a popular tool is to use common dataset. Well known examples are the CoNLL 2003 dataset for NER or the CoNLL 2009 dataset for parsing. For those tasks and datasets, new approaches are trained on the provided data, and the test score is compared against published results.
+
+
+
+
+
+
+As the test set is finite in size, there is a chance that a model achieves a better score on the test set, but would not yield a better score on the data population as a whole. To guard against this case, a significance test like the approximate randomized test 
+[
+Riezler and Maxwell (2005
+]
+ or the bootstrap test 
+[
+Berg-Kirkpatrick et al. (2012
+]
+ can be applied. Those methods test the null hypothesis that both models would perform equally on the population as a whole. Significance tests typically estimate the confidence 
+p
+p
+, which should be an upper-bound for the probability of a type I error (a false positive error).
+
+
+
+
+
+
+Training non-deterministic approaches a single time and comparing test scores can be misleading. It is known that, for example, neural networks converge to different points depending on the sequence of random numbers. However, not all convergence points generalize equally well to unseen data 
+[
+Hochreiter and
+Schmidhuber (1997
+, 
+LeCun et al. (1998
+, 
+Erhan et al. (2010
+]
+. In our previous publication 
+[
+Reimers and Gurevych (2017b
+]
+, we showed for the BiLSTM-CRF architecture for NLP sequence tagging tasks that the performance can vary depending on the random seed value. For the system by 
+?
+) we showed that the 
+F
+1
+F_{1}
+-score on the CoNLL 2003 NER dataset can vary between 
+89.88
+%
+89.88\%
+ and 
+91.00
+%
+91.00\%
+ and for the system by 
+?
+) that the performance can vary between 
+90.19
+%
+90.19\%
+ and 
+90.81
+%
+90.81\%
+ depending on the random seed value. For some random seed values, the network converged to a poor minimum that generalizes badly on unseen data.
+
+
+
+
+
+
+However, we are often only interested in the best performance an approach can achieve, for example, after tuning the approach. Failed attempts, like a random initialization that converged to a poor minimum, are often ignored. We eliminate these failed attempts by evaluating the models on a development set. For the final evaluation, we select only the model that performed best on the development set. The question arises if this is a valid evaluation methodology to compare learning approaches for a task?
+
+
+
+
+
+
+To our knowledge, this has not been studied before. In 
+section 
+3.2
+ we formalize this type of evaluation. In 
+section 
+5.2
+ we show empirically for seven NLP sequence tagging tasks that this evaluation method is incapable to compare learning approaches. We then present a proof in 
+section 
+6
+ that this evaluation method is in general incapable to compare learning approaches for any tasks, learning approach, and statistical significance test.
+
+
+
+
+
+
+
+
+3 
+Evaluation Methodologies based on Single Scores
+
+
+
+
+
+This section formalizes evaluation methods that are based on single model comparisons. Note, in all cases we assume a fixed train, development, and test set for example from a shared task.
+
+
+
+
+
+
+3.1 
+Single Run Comparison
+
+
+
+
+
+The first evaluation method is to train both approaches a single time and to compare the test scores.
+
+
+
+
+
+
+Evaluation 1.
+ Given two approaches, we train both approaches a single time to generate the models 
+A
+i
+A_{i}
+ and 
+B
+j
+B_{j}
+. We define 
+Ψ
+A
+i
+(
+T
+​
+e
+​
+s
+​
+t
+)
+\Psi^{(Test)}_{A_{i}}
+ as the test score for model 
+A
+i
+A_{i}
+ and 
+Ψ
+B
+j
+(
+T
+​
+e
+​
+s
+​
+t
+)
+\Psi^{(Test)}_{B_{j}}
+ as the test score for model 
+B
+j
+B_{j}
+. We call approach 
+A
+A
+ is superior over approach 
+B
+B
+ if and only if 
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+>
+Ψ
+B
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Psi^{(test)}_{A_{1}}>\Psi^{(test)}_{B_{1}}
+ and the difference is statistical significant. Commonly used significance tests are an approximate randomized test or a bootstrap test 
+[
+Riezler and Maxwell (2005
+]
+.
+
+
+
+
+
+
+Figure 2: 
+Single score comparison for non-deterministic learning approaches (Evaluation 1).
+
+
+
+
+
+
+Non-deterministic learning approaches, like neural networks, can produce many distinct models 
+A
+1
+,
+…
+,
+A
+n
+A_{1},...,A_{n}
+. Which model will be produced depends on the sequence of random numbers and cannot be determined in advance.
+
+
+
+
+
+
+Figure 
+2
+ illustrates the issue of this evaluation methodology for non-deterministic learning approaches. Approach 
+A
+A
+ produces the model 
+A
+2
+A_{2}
+, while approach 
+B
+B
+ the model 
+B
+3
+B_{3}
+. Model 
+A
+2
+A_{2}
+ might be significantly better than 
+B
+3
+B_{3}
+, however, it might be worse than the other models 
+B
+1
+B_{1}
+ or 
+B
+2
+B_{2}
+.
+
+
+
+
+
+
+
+
+3.2 
+Best Run Comparison
+
+
+
+
+
+For shared tasks, the participants are not restricted to train their approach only once. Instead, they can train multiple models and can tune the parameters on the development set. For the final evaluation, they usually must select one model that is compared to the submissions from other participants. A similar process can often be found in scientific publications, where authors tune the approach on a development set and report the test score from the model that performed best on the development set. This form of evaluation is formalized in the following (depicted in 
+Figure 
+3
+).
+
+
+
+
+
+
+Evaluation 2.
+ Given two approaches and we sample from each multiple models. Approach 
+A
+A
+ produces the models 
+A
+1
+,
+…
+,
+A
+n
+A_{1},...,A_{n}
+ and approach 
+B
+B
+ the models 
+B
+1
+,
+…
+,
+B
+m
+B_{1},...,B_{m}
+ with sufficiently large numbers of 
+n
+n
+ and 
+m
+m
+. We define 
+A
+∗
+A_{*}
+ as the best model from approach 
+A
+A
+ and 
+B
+∗
+B_{*}
+ as the best model from approach 
+B
+B
+. 
+?
+) defines the best model as the model that performed best on the unseen development set:
+
+
+
+
+
+
+
+
+
+A
+∗
+\displaystyle A_{*}
+
+
+=
+argmax
+A
+i
+∈
+{
+A
+1
+,
+…
+​
+A
+n
+}
+​
+(
+Ψ
+A
+i
+(
+d
+​
+e
+​
+v
+)
+)
+\displaystyle=\text{argmax}_{A_{i}\in\{A_{1},...A_{n}\}}(\Psi^{(dev)}_{A_{i}})
+
+
+
+
+
+
+
+
+B
+∗
+\displaystyle B_{*}
+
+
+=
+argmax
+B
+i
+∈
+{
+B
+1
+,
+…
+​
+B
+m
+}
+​
+(
+Ψ
+B
+i
+(
+d
+​
+e
+​
+v
+)
+)
+\displaystyle=\text{argmax}_{B_{i}\in\{B_{1},...B_{m}\}}(\Psi^{(dev)}_{B_{i}})
+
+
+
+
+
+
+
+
+
+
+With 
+Ψ
+(
+d
+​
+e
+​
+v
+)
+\Psi^{(dev)}
+ the performance score on the development set. We call approach 
+A
+A
+ is superior over approach 
+B
+B
+ iff 
+Ψ
+A
+∗
+(
+t
+​
+e
+​
+s
+​
+t
+)
+>
+Ψ
+B
+∗
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Psi^{(test)}_{A_{*}}>\Psi^{(test)}_{B_{*}}
+ and the difference is significant.
+
+
+
+
+
+
+Figure 3: 
+Illustration of model tuning and comparing the best models 
+A
+∗
+A_{*}
+ and 
+B
+∗
+B_{*}
+ (Evaluation 2).
+
+
+
+
+
+
+The main contribution in this paper is to show that the conclusion 
+Ψ
+A
+∗
+(
+t
+​
+e
+​
+s
+​
+t
+)
+>
+Ψ
+B
+∗
+(
+t
+​
+e
+​
+s
+​
+t
+)
+⇒
+\Psi^{(test)}_{A_{*}}>\Psi^{(test)}_{B_{*}}\Rightarrow
+ 
+approach 
+A
+A
+ better than approach 
+B
+B
+ 
+ is wrong. This implies that this evaluation methodology is unsuitable for shared tasks and research publications.
+
+
+
+
+
+
+
+
+
+
+4 
+Experimental Setup
+
+
+
+
+
+We demonstrate that Evaluation 1 and Evaluation 2 fail to identify that two learning approaches are the same. By implication, a significant difference in test score does not allow the conclusion that one approach is better than the other.
+
+
+
+
+
+
+We compare a learning approach 
+A
+A
+ against itself, which we call approach 
+A
+A
+ and 
+A
+~
+\tilde{A}
+ hereafter. Approach 
+A
+A
+ and 
+A
+~
+\tilde{A}
+ use the same code, with the same configuration and are executed on the same computer. The only difference is that the sequence of random number changes each time.
+
+
+
+
+
+
+A suitable evaluation method should conclude that there is no significant difference between 
+A
+A
+ and 
+A
+~
+\tilde{A}
+ in most cases. We use 
+p
+=
+0.05
+p=0.05
+ as a threshold, hence, we would expect that a significant difference between 
+A
+A
+ and 
+A
+~
+\tilde{A}
+ only occurs in at most 
+5
+%
+5\%
+ of the cases.
+
+
+
+
+
+
+4.1 
+Datasets
+
+
+
+
+
+As benchmark tasks, we use seven common NLP sequence tagging tasks. We use the CoNLL 2000 dataset for Chunking, the CoNLL 2003 NER dataset for Named Entity Recognition for English and for German, the ACE 2005 dataset with the split by 
+?
+)
+ for entity and event detection, the TempEval 3 event detection dataset
+3
+3
+
+              
+3
+
+              
+              
+              
+            We used a random fraction of the documents in the training set to form a development set with approximately the size of the test set.
+, and the GermEval 2014 dataset for NER in German. We evaluate all tasks in terms of 
+F
+1
+F_{1}
+-score.
+
+
+
+
+
+
+
+
+4.2 
+Network Architecture
+
+
+
+
+
+We use the BiLSTM-CRF architecture we described in 
+[
+Reimers and
+Gurevych (2017a
+]
+.
+4
+4
+
+              
+4
+
+              
+              
+              
+            
+https://github.com/UKPLab/emnlp2017-bilstm-cnn-crf
+ We use 2 hidden layers, 100 hidden units each, variational dropout 
+[
+Gal and Ghahramani (2016
+]
+ of 0.25 applied to both dimensions, Nadam as optimizer 
+[
+Dozat (2015
+]
+, and a mini-batch size of 32 sentences. For the English datasets, we use the pre-trained embeddings by 
+?
+)
+. For the German datasets we used the embeddings by 
+?
+)
+.
+
+
+
+
+
+
+
+
+4.3 
+Training
+
+
+
+
+
+In total, we trained 100,000 models for each task with different random seed values. We randomly assign 50,000 models to approach 
+A
+A
+ while the other models are assigned to approach 
+A
+~
+\tilde{A}
+.
+
+
+
+
+
+
+For simplification, we write those models as two matrices with 50 columns and 1,000 rows each:
+
+
+
+
+
+
+
+
+
+[
+A
+i
+(
+j
+)
+]
+[
+A
+~
+i
+(
+j
+)
+]
+\displaystyle[A_{i}^{(j)}]\ \ \ \ \ \ \ \ \ \ [\tilde{A}_{i}^{(j)}]
+
+
+
+
+
+
+with 
+i
+=
+1
+,
+…
+,
+50
+i=1,\dots,50
+ and 
+j
+=
+1
+,
+…
+,
+1000
+j=1,\dots,1000
+. Each model 
+A
+i
+(
+j
+)
+A_{i}^{(j)}
+ has a development score 
+Ψ
+A
+i
+(
+j
+)
+(
+d
+​
+e
+​
+v
+)
+\Psi^{(dev)}_{A_{i}^{(j)}}
+ and test score 
+Ψ
+A
+i
+(
+j
+)
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Psi^{(test)}_{A_{i}^{(j)}}
+.
+
+
+
+
+
+
+Model 
+A
+∗
+(
+j
+)
+A_{*}^{(j)}
+ marks the model with the highest development score from the row 
+A
+1
+≤
+i
+≤
+50
+(
+j
+)
+A_{1\leq i\leq 50}^{(j)}
+ and 
+A
+~
+∗
+(
+j
+)
+\tilde{A}_{*}^{(j)}
+ is the model with the highest development score from 
+A
+~
+1
+≤
+i
+≤
+50
+(
+j
+)
+\tilde{A}_{1\leq i\leq 50}^{(j)}
+. Hence, we test Evaluation 2 with 
+n
+=
+m
+=
+50
+n=m=50
+.
+
+
+
+
+
+
+
+
+4.4 
+Statistical Significance Test
+
+
+
+
+
+We use the bootstrap method by 
+?
+) with 10,000 samples to test for statistical significance between test performances with a threshold of 
+p
+<
+0.05
+p<0.05
+. We also tested the approximate randomized test, and the results were similar.
+
+
+
+
+
+
+For Evaluation 1, we test on statistical significance between the models 
+A
+i
+(
+j
+)
+A_{i}^{(j)}
+ and 
+A
+~
+i
+(
+j
+)
+\tilde{A}_{i}^{(j)}
+ for all 
+i
+i
+ and 
+j
+j
+. For Evaluation 2, we test on statistical significance between 
+A
+∗
+(
+j
+)
+A_{*}^{(j)}
+ and 
+A
+~
+∗
+(
+j
+)
+\tilde{A}_{*}^{(j)}
+ for 
+j
+=
+1
+,
+…
+,
+1000
+j=1,\dots,1000
+.
+
+
+
+
+
+
+
+
+
+
+5 
+Results
+
+
+
+
+
+
+
+
+
+
+
+Task
+
+
+Threshold 
+τ
+\tau
+
+
+% significant
+
+
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{95}
+
+
+Δ
+M
+​
+a
+​
+x
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{Max}
+
+
+
+
+
+
+
+
+ACE 2005 - Entities
+
+
+0.65
+
+
+28.96%
+
+
+1.21
+
+
+2.53
+
+
+
+
+ACE 2005 - Events
+
+
+1.97
+
+
+34.48%
+
+
+4.32
+
+
+9.04
+
+
+
+
+CoNLL 2000 - Chunking
+
+
+0.20
+
+
+18.36%
+
+
+0.30
+
+
+0.56
+
+
+
+
+CoNLL 2003 - NER-En
+
+
+0.42
+
+
+31.02%
+
+
+0.83
+
+
+1.69
+
+
+
+
+CoNLL 2003 - NER-De
+
+
+0.78
+
+
+33.20%
+
+
+1.61
+
+
+3.36
+
+
+
+
+GermEval 2014 - NER-De
+
+
+0.60
+
+
+26.80%
+
+
+1.12
+
+
+2.38
+
+
+
+
+TempEval 3 - Events
+
+
+1.19
+
+
+10.72%
+
+
+1.48
+
+
+2.99
+
+
+
+
+
+
+Table 1: 
+The same BiLSTM-CRF approach was evaluated twice under Evaluation 1. The threshold column depicts the average difference in percentage points 
+F
+1
+F_{1}
+-score for statistical significance with 
+0.04
+<
+p
+<
+0.05
+0.04<p<0.05
+. The 
+% significant
+ column depicts the ratio how often the difference between 
+A
+i
+(
+j
+)
+A_{i}^{(j)}
+ and 
+A
+~
+i
+(
+j
+)
+\tilde{A}_{i}^{(j)}
+ is significant. 
+Δ
+95
+\Delta_{95}
+ depicts the 95% percentile of differences between 
+A
+i
+(
+j
+)
+A_{i}^{(j)}
+ and 
+A
+~
+i
+(
+j
+)
+\tilde{A}_{i}^{(j)}
+. 
+Δ
+M
+​
+a
+​
+x
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{Max}
+ shows the largest difference.
+
+
+
+
+
+
+We compute in how many cases the bootstrap method finds a statistically significant difference. Further, we compute the average 
+F
+1
+F_{1}
+ test-score difference 
+τ
+\tau
+ for pairs with an estimated 
+p
+p
+-value between 0.04 and 0.05. This value can be seen as a threshold: If the 
+F
+1
+F_{1}
+-score difference is larger than this threshold, there is a high chance that the bootstrap method testifies a statistical significance between the two models.
+
+
+
+
+
+
+Further, we compute the differences between the test performances for approach 
+A
+A
+ and 
+A
+~
+\tilde{A}
+. For Evaluation 1, we compute 
+Δ
+(
+t
+​
+e
+​
+s
+​
+t
+)
+,
+(
+i
+,
+j
+)
+=
+|
+Ψ
+A
+i
+(
+j
+)
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+Ψ
+A
+~
+i
+(
+j
+)
+(
+t
+​
+e
+​
+s
+​
+t
+)
+|
+\Delta^{(test),(i,j)}=|\Psi^{(test)}_{A_{i}^{(j)}}-\Psi^{(test)}_{\tilde{A}_{i}^{(j)}}|
+. For Evaluation 2, we compute:
+
+
+
+
+
+
+
+
+
+Δ
+(
+t
+​
+e
+​
+s
+​
+t
+)
+,
+(
+j
+)
+=
+|
+Ψ
+A
+∗
+(
+j
+)
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+Ψ
+A
+~
+∗
+(
+j
+)
+(
+t
+​
+e
+​
+s
+​
+t
+)
+|
+.
+\Delta^{(test),(j)}=|\Psi^{(test)}_{A_{*}^{(j)}}-\Psi^{(test)}_{\tilde{A}_{*}^{(j)}}|.
+
+
+
+
+
+
+For those delta values we compute a 95% percentile 
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{95}
+. The value indicates that a difference in the test score for a given task should be higher than 
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{95}
+, otherwise there is a chance greater 
+5
+%
+5\%
+ that the difference is due to chance for the given task and the given network architecture.
+5
+5
+
+            
+5
+
+            
+            
+            
+          Note that 
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{95}
+ depends on the used machine learning approach and the specific task.
+
+
+
+
+
+
+5.1 
+Comparing Single Performance Scores
+
+
+
+
+
+Table 
+1
+ depicts the main results for Evaluation 1. For the 
+ACE 2005 - Events
+ task, we observe in 34.48% of the cases a significant difference between the models 
+A
+i
+(
+j
+)
+A_{i}^{(j)}
+ and 
+A
+~
+i
+(
+j
+)
+\tilde{A}_{i}^{(j)}
+. For the other tasks, we observe similar results and between 10.72% and 33.20% of the cases are statistically significant.
+
+
+
+
+
+
+The average 
+F
+1
+F_{1}
+-score difference for statistical significance for the 
+ACE 2005 - Events
+ task is 
+τ
+=
+1.97
+\tau=1.97
+ percentage points. However, we observe that the difference between 
+A
+i
+(
+j
+)
+A_{i}^{(j)}
+ and 
+A
+~
+i
+(
+j
+)
+\tilde{A}_{i}^{(j)}
+ can be as large as 9.04 percentage points 
+F
+1
+F_{1}
+. While this is a rare outlier, we observe that the 95% percentile 
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{95}
+ is more than twice as large as 
+τ
+\tau
+ for this task and dataset.
+
+
+
+
+
+
+We conclude that training two non-deterministic approaches a single time and comparing their test performances is insufficient if we are interested to find out which approach is superior for that task.
+
+
+
+
+
+
+
+
+5.2 
+Selecting the Best out of 
+n
+n
+ Runs
+
+
+
+
+
+
+
+
+
+
+
+Task
+
+
+Spearman 
+ρ
+\rho
+
+
+Threshold 
+τ
+\tau
+
+
+% significant
+
+
+Δ
+95
+(
+d
+​
+e
+​
+v
+)
+\Delta^{(dev)}_{95}
+
+
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{95}
+
+
+Δ
+M
+​
+a
+​
+x
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{Max}
+
+
+
+
+
+
+
+
+ACE 2005 - Entities
+
+
+0.153
+
+
+0.65
+
+
+24.86%
+
+
+0.42
+
+
+1.04
+
+
+1.66
+
+
+
+
+ACE 2005 - Events
+
+
+0.241
+
+
+1.97
+
+
+29.08%
+
+
+1.29
+
+
+3.73
+
+
+7.98
+
+
+
+
+CoNLL 2000 - Chunking
+
+
+0.262
+
+
+0.20
+
+
+15.84%
+
+
+0.10
+
+
+0.29
+
+
+0.49
+
+
+
+
+CoNLL 2003 - NER-En
+
+
+0.234
+
+
+0.42
+
+
+21.72%
+
+
+0.27
+
+
+0.67
+
+
+1.12
+
+
+
+
+CoNLL 2003 - NER-De
+
+
+0.422
+
+
+0.78
+
+
+25.68%
+
+
+0.58
+
+
+1.44
+
+
+2.22
+
+
+
+
+GermEval 2014 - NER-De
+
+
+0.333
+
+
+0.60
+
+
+16.72%
+
+
+0.48
+
+
+0.90
+
+
+1.63
+
+
+
+
+TempEval 3 - Events
+
+
+-0.017
+
+
+1.19
+
+
+9.38%
+
+
+0.74
+
+
+1.41
+
+
+2.57
+
+
+
+
+
+
+Table 2: 
+The same BiLSTM-CRF approach was evaluated twice under Evaluation 2. The threshold column depicts the average difference in percentage points 
+F
+1
+F_{1}
+-score for statistical significance with 
+0.04
+<
+p
+<
+0.05
+0.04<p<0.05
+. The 
+% significant
+ column depicts the ratio how often the difference between 
+A
+∗
+(
+j
+)
+A_{*}^{(j)}
+ and 
+A
+~
+∗
+(
+j
+)
+\tilde{A}_{*}^{(j)}
+ is significant. 
+Δ
+95
+\Delta_{95}
+ depicts the 95% percentile of differences between 
+A
+∗
+(
+j
+)
+A_{*}^{(j)}
+ and 
+A
+~
+∗
+(
+j
+)
+\tilde{A}_{*}^{(j)}
+. 
+Δ
+M
+​
+a
+​
+x
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{Max}
+ shows the largest difference.
+
+
+
+
+
+
+Non-deterministic approaches can produce weak as well as strong models as shown in the previous section. Instead of training those a single time, we tune the approach and only compare the “best” model for each approach, i.e., the models that performed best on the development set. This evaluation method was formalized in Evaluation 2.
+
+
+
+
+
+
+Table 
+2
+ depicts the results of this experiment. For all tasks, we observe small Spearman’s rank correlation 
+ρ
+\rho
+ between the development and the test score. The low correlation indicates that a run with high development score doesn’t have to yield a high test score.
+
+
+
+
+
+
+For the 
+ACE 2005 - Events
+ task, we observe a significant difference between 
+A
+∗
+(
+j
+)
+A_{*}^{(j)}
+ and 
+A
+~
+∗
+(
+j
+)
+\tilde{A}_{*}^{(j)}
+ in 29.08% of the cases. We observe for this task that the difference in test score can be as large as 7.98 percentage points 
+F
+1
+F_{1}
+-score between 
+A
+∗
+(
+j
+)
+A_{*}^{(j)}
+ and 
+A
+~
+∗
+(
+j
+)
+\tilde{A}_{*}^{(j)}
+.
+
+
+
+
+
+
+As before, we observe that 
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{95}
+ is much larger than 
+τ
+\tau
+, i.e. test performances of 
+A
+∗
+A_{*}
+ vary to a large degree, larger than the threshold 
+τ
+\tau
+ for statistical significance.
+
+
+
+
+
+
+The table also depicts 
+Δ
+95
+(
+d
+​
+e
+​
+v
+)
+\Delta^{(dev)}_{95}
+, the 95% percentile of differences in terms of development performance. We observe a large discrepancy between 
+Δ
+95
+(
+d
+​
+e
+​
+v
+)
+\Delta^{(dev)}_{95}
+ and 
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}_{95}
+: For the 1,000 rows, we were able to find models 
+A
+∗
+(
+j
+)
+A_{*}^{(j)}
+ and 
+A
+~
+∗
+(
+j
+)
+\tilde{A}_{*}^{(j)}
+ that performed comparably on the development set. However, their performance differs largely on the actual test set.
+
+
+
+
+0
+0
+20
+20
+40
+40
+60
+60
+80
+80
+100
+100
+0
+0
+5
+5
+10
+10
+15
+15
+20
+20
+25
+25
+30
+30
+35
+35
+n
+% significant
+CoNLL 2003 NER-En
+
+
+Figure 4: 
+Ratio of statistically significant differences between 
+A
+∗
+A_{*}
+ and 
+A
+~
+∗
+\tilde{A}_{*}
+ for different 
+n
+n
+-values.
+
+
+
+
+
+
+We studied if the value of statistically significant differences between 
+A
+∗
+A_{*}
+ and 
+A
+~
+∗
+\tilde{A}_{*}
+ depends on 
+n
+n
+, the number of sampled models. 
+Figure 
+4
+ depicts the ratio for different 
+n
+n
+-values for the CoNLL 2003 NER task in English. We observe that the ratio of significant differences decreases with increasing number of sampled models 
+n
+n
+. However, the ratio stays flat after about 40 to 50 sampled models. For 
+n
+=
+100
+n=100
+ we observe that 
+21.06
+%
+21.06\%
+ of the pairs are significant different with a 
+p
+<
+0.05
+p<0.05
+ value.
+
+
+
+
+
+
+
+
+
+
+6 
+Why Comparing Best Model Performances is Insufficient
+
+
+
+
+
+While it is straightforward to understand why Evaluation 1 is improper for non-deterministic machine learning approaches, it is less obvious why this is also the case for Evaluation 2. If we ignore the bad models, where the approach did not converge to a good performance, why can’t we evaluate the best achievable performances of approaches?
+
+
+
+
+
+
+The issue is not the significance test but has to do with the wrong conclusions we draw from a significant difference. The null-hypothesis for, e.g., the bootstrap test is that two compared models would perform not differently on the complete data distribution. However, it is wrong to conclude from this that one approach is capable of producing better models than the other approach. The issue is that selecting a model with high test / true performance is only possible to a certain degree and the uncertainty depends on the development set.
+
+
+
+
+
+
+We write the (hypothetical) performance on the complete data distribution as 
+Ψ
+(
+t
+​
+r
+​
+u
+​
+e
+)
+\Psi^{(true)}
+. The development and test score are finite approximations of this true performance of a model.
+
+
+
+
+
+
+We can rewrite the development score as 
+Ψ
+(
+d
+​
+e
+​
+v
+)
+=
+Ψ
+(
+t
+​
+r
+​
+u
+​
+e
+)
++
+𝒳
+(
+d
+​
+e
+​
+v
+)
+\Psi^{(dev)}=\Psi^{(true)}+\mathcal{X}^{(dev)}
+ and the test score as 
+Ψ
+(
+t
+​
+e
+​
+s
+​
+t
+)
+=
+Ψ
+(
+t
+​
+r
+​
+u
+​
+e
+)
++
+𝒳
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Psi^{(test)}=\Psi^{(true)}+\mathcal{X}^{(test)}
+. 
+𝒳
+(
+d
+​
+e
+​
+v
+)
+\mathcal{X}^{(dev)}
+ and 
+𝒳
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\mathcal{X}^{(test)}
+ are two random variables with unknown means and variances stemming from the finite sizes of development and test set.
+
+
+
+
+
+
+Given two models 
+A
+∗
+A_{*}
+ and 
+B
+∗
+B_{*}
+, the significance test checks the null hypothesis whether 
+Ψ
+A
+∗
+(
+t
+​
+r
+​
+u
+​
+e
+)
+\Psi^{(true)}_{A_{*}}
+ is equal to 
+Ψ
+B
+∗
+(
+t
+​
+r
+​
+u
+​
+e
+)
+\Psi^{(true)}_{B_{*}}
+ given the two results on the test set.
+
+
+
+
+
+
+When we select the models 
+A
+∗
+A_{*}
+ and 
+B
+∗
+B_{*}
+ based on their performance on the development set, we face the issue that the true performance is not monotone in the development score.
+
+
+
+
+
+
+Assume we have models 
+A
+1
+A_{1}
+ and 
+A
+2
+A_{2}
+ with identical development performance. The development performance might be:
+
+
+
+
+
+
+
+
+
+Ψ
+A
+1
+(
+d
+​
+e
+​
+v
+)
+\displaystyle\Psi^{(dev)}_{A_{1}}
+
+
+=
+Ψ
+A
+1
+(
+t
+​
+r
+​
+u
+​
+e
+)
++
+𝒳
+A
+1
+(
+d
+​
+e
+​
+v
+)
+=
+80
+%
+−
+2
+%
+=
+78
+%
+\displaystyle=\Psi^{(true)}_{A_{1}}+\mathcal{X}^{(dev)}_{A_{1}}=80\%-2\%=78\%
+
+
+
+
+
+
+
+
+Ψ
+A
+2
+(
+d
+​
+e
+​
+v
+)
+\displaystyle\Psi^{(dev)}_{A_{2}}
+
+
+=
+Ψ
+A
+2
+(
+t
+​
+r
+​
+u
+​
+e
+)
++
+𝒳
+A
+2
+(
+d
+​
+e
+​
+v
+)
+=
+76
+%
++
+2
+%
+=
+78
+%
+\displaystyle=\Psi^{(true)}_{A_{2}}+\mathcal{X}^{(dev)}_{A_{2}}=76\%+2\%=78\%
+
+
+
+
+
+
+
+
+
+
+The test performances might be:
+
+
+
+
+
+
+
+
+
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\displaystyle\Psi^{(test)}_{A_{1}}
+
+
+=
+80
+%
++
+1
+%
+=
+81
+%
+\displaystyle=80\%+1\%=81\%
+
+
+
+
+
+
+
+
+Ψ
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\displaystyle\Psi^{(test)}_{A_{2}}
+
+
+=
+76
+%
+−
+1
+%
+=
+75
+%
+\displaystyle=76\%-1\%=75\%
+
+
+
+
+
+
+
+
+
+
+We compare this against model 
+B
+∗
+B_{*}
+ from approach 
+B
+B
+, which as a test performance of 
+Ψ
+B
+∗
+(
+t
+​
+e
+​
+s
+​
+t
+)
+=
+79
+%
+\Psi^{(test)}_{B_{*}}=79\%
+:
+
+
+
+
+
+
+If we select 
+A
+1
+A_{1}
+ for the comparison against 
+B
+∗
+B_{*}
+, the significance test might correctly identify that 
+A
+1
+A_{1}
+ has a significantly lower test performance than 
+B
+∗
+B_{*}
+. However, if we select model 
+A
+2
+A_{2}
+, the significance test might identify that 
+B
+∗
+B_{*}
+ has a significantly higher test performance than 
+A
+2
+A_{2}
+. As we do not know which model, 
+A
+1
+A_{1}
+ or 
+A
+2
+A_{2}
+, to select for Evaluation 2, the outcome of Evaluation 2 is up to chance. If we select 
+A
+1
+A_{1}
+, we might conclude that approach 
+A
+A
+ is better than approach 
+B
+B
+, if we select 
+A
+2
+A_{2}
+, we might conclude the opposite.
+
+
+
+
+
+
+In summary, a significance test based on a single model performance can only identify which model is better but does not allow the conclusion which learning approach is superior.
+
+
+
+
+
+
+6.1 
+Distribution of 
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+Ψ
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Psi^{(test)}_{A_{1}}-\Psi^{(test)}_{A_{2}}
+
+
+
+
+
+We are interested to which degree the test score can vary for two models with identical development scores.
+
+
+
+
+
+
+We can write the scores as:
+
+
+
+
+
+
+
+
+
+Ψ
+A
+1
+(
+d
+​
+e
+​
+v
+)
+\displaystyle\Psi^{(dev)}_{A_{1}}
+
+
+=
+Ψ
+A
+1
+(
+t
+​
+r
+​
+u
+​
+e
+)
++
+𝒳
+A
+1
+(
+d
+​
+e
+​
+v
+)
+\displaystyle=\Psi^{(true)}_{A_{1}}+\mathcal{X}^{(dev)}_{A_{1}}
+
+
+
+
+
+
+
+
+Ψ
+A
+2
+(
+d
+​
+e
+​
+v
+)
+\displaystyle\Psi^{(dev)}_{A_{2}}
+
+
+=
+Ψ
+A
+2
+(
+t
+​
+r
+​
+u
+​
+e
+)
++
+𝒳
+A
+2
+(
+d
+​
+e
+​
+v
+)
+\displaystyle=\Psi^{(true)}_{A_{2}}+\mathcal{X}^{(dev)}_{A_{2}}
+
+
+
+
+
+
+
+
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\displaystyle\Psi^{(test)}_{A_{1}}
+
+
+=
+Ψ
+A
+1
+(
+t
+​
+r
+​
+u
+​
+e
+)
++
+𝒳
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\displaystyle=\Psi^{(true)}_{A_{1}}+\mathcal{X}^{(test)}_{A_{1}}
+
+
+
+
+
+
+
+
+Ψ
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\displaystyle\Psi^{(test)}_{A_{2}}
+
+
+=
+Ψ
+A
+2
+(
+t
+​
+r
+​
+u
+​
+e
+)
++
+𝒳
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\displaystyle=\Psi^{(true)}_{A_{2}}+\mathcal{X}^{(test)}_{A_{2}}
+
+
+
+
+
+
+
+
+
+
+We assume 
+Ψ
+A
+1
+(
+d
+​
+e
+​
+v
+)
+=
+Ψ
+A
+2
+(
+d
+​
+e
+​
+v
+)
+\Psi^{(dev)}_{A_{1}}=\Psi^{(dev)}_{A_{2}}
+, hence:
+
+
+
+
+
+
+
+
+
+Ψ
+A
+1
+(
+t
+​
+r
+​
+u
+​
+e
+)
++
+𝒳
+A
+1
+(
+d
+​
+e
+​
+v
+)
+=
+Ψ
+A
+2
+(
+t
+​
+r
+​
+u
+​
+e
+)
++
+𝒳
+A
+2
+(
+d
+​
+e
+​
+v
+)
+\displaystyle\Psi^{(true)}_{A_{1}}+\mathcal{X}^{(dev)}_{A_{1}}=\Psi^{(true)}_{A_{2}}+\mathcal{X}^{(dev)}_{A_{2}}
+
+
+
+
+
+
+
+
+⇒
+Ψ
+A
+1
+(
+t
+​
+r
+​
+u
+​
+e
+)
+−
+Ψ
+A
+2
+(
+t
+​
+r
+​
+u
+​
+e
+)
+=
+𝒳
+A
+2
+(
+d
+​
+e
+​
+v
+)
+−
+𝒳
+A
+1
+(
+d
+​
+e
+​
+v
+)
+\displaystyle\Rightarrow\Psi^{(true)}_{A_{1}}-\Psi^{(true)}_{A_{2}}=\mathcal{X}^{(dev)}_{A_{2}}-\mathcal{X}^{(dev)}_{A_{1}}
+
+
+
+
+
+
+
+
+
+
+For the test performance difference, this leads to:
+
+
+
+
+
+
+
+
+
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+Ψ
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\displaystyle\Psi^{(test)}_{A_{1}}-\Psi^{(test)}_{A_{2}}
+
+
+
+
+
+
+
+
+=
+(
+Ψ
+A
+1
+(
+t
+​
+r
+​
+u
+​
+e
+)
+−
+Ψ
+A
+2
+(
+t
+​
+r
+​
+u
+​
+e
+)
+)
++
+(
+𝒳
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+𝒳
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+)
+\displaystyle=(\Psi^{(true)}_{A_{1}}-\Psi^{(true)}_{A_{2}})+(\mathcal{X}^{(test)}_{A_{1}}-\mathcal{X}^{(test)}_{A_{2}})
+
+
+
+
+
+
+
+
+=
+(
+𝒳
+A
+2
+(
+d
+​
+e
+​
+v
+)
+−
+𝒳
+A
+1
+(
+d
+​
+e
+​
+v
+)
+)
++
+(
+𝒳
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+𝒳
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+)
+\displaystyle=(\mathcal{X}^{(dev)}_{A_{2}}-\mathcal{X}^{(dev)}_{A_{1}})+(\mathcal{X}^{(test)}_{A_{1}}-\mathcal{X}^{(test)}_{A_{2}})
+
+
+
+
+
+
+
+
+
+
+The difference in test performance between 
+A
+1
+A_{1}
+ and 
+A
+2
+A_{2}
+ does not only depend on 
+𝒳
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\mathcal{X}^{(test)}
+, but also on the random variable of the development set 
+𝒳
+(
+d
+​
+e
+​
+v
+)
+\mathcal{X}^{(dev)}
+. Hence, the variance introduced by the finite approximation of the development set is important to understand the variance of test scores.
+
+
+
+
+
+
+
+
+6.2 
+Emperical Estimation
+
+
+
+
+
+In this section we study how large the test score can vary for the studied tasks from 
+section 
+4
+. We assume 
+Ψ
+A
+1
+(
+d
+​
+e
+​
+v
+)
+=
+Ψ
+A
+2
+(
+d
+​
+e
+​
+v
+)
+\Psi^{(dev)}_{A_{1}}=\Psi^{(dev)}_{A_{2}}
+. We are interested in how much the test score for these two models can vary, i.e. how large the difference 
+|
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+Ψ
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+|
+|\Psi^{(test)}_{A_{1}}-\Psi^{(test)}_{A_{2}}|
+ can reasonably become.
+
+
+
+
+
+
+We do this by computing a linear regression 
+f
+⁡
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+≈
+Ψ
+(
+t
+​
+e
+​
+s
+​
+t
+)
+f(\Psi^{(dev)})\approx\Psi^{(test)}
+ between the development and test score. For this linear regression, we compute the prediction interval 
+ζ
+\zeta
+ 
+[
+Faraway (2002
+]
+. The test score should be within the range 
+f
+⁡
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+±
+ζ
+⁡
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+f(\Psi^{(dev)})\pm\zeta(\Psi^{(dev)})
+ with a confidence of 
+α
+\alpha
+.
+
+
+
+
+
+
+The prediction interval is given by:
+
+
+
+
+
+
+
+
+
+ζ
+⁡
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+=
+t
+n
+−
+2
+∗
+​
+s
+y
+​
+1
++
+1
+n
++
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+−
+Ψ
+(
+d
+​
+e
+​
+v
+)
+¯
+)
+2
+(
+n
+−
+1
+)
+​
+s
+x
+2
+\zeta(\Psi^{(dev)})=t^{*}_{n-2}s_{y}\sqrt{1+\frac{1}{n}+\frac{(\Psi^{(dev)}-\overline{\Psi^{(dev)}})^{2}}{(n-1)s_{x}^{2}}}
+
+
+
+
+
+
+
+
+
+
+with 
+n
+n
+ the number of samples, 
+t
+n
+−
+2
+∗
+t^{*}_{n-2}
+ the value for the two-tailed t-distribution at the desired confidence 
+α
+\alpha
+ for the value 
+n
+−
+2
+n-2
+, 
+s
+y
+s_{y}
+ the standard deviation of the residuals calculated as:
+
+
+
+
+
+
+
+
+
+s
+y
+=
+∑
+(
+Ψ
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+Ψ
+^
+(
+t
+​
+e
+​
+s
+​
+t
+)
+)
+2
+n
+−
+2
+s_{y}=\sqrt{\frac{\sum(\Psi^{(test)}-\hat{\Psi}^{(test)})^{2}}{n-2}}
+
+
+
+
+
+
+
+
+
+
+Ψ
+(
+d
+​
+e
+​
+v
+)
+¯
+\overline{\Psi^{(dev)}}
+ the mean value 
+Ψ
+i
+(
+d
+​
+e
+​
+v
+)
+\Psi^{(dev)}_{i}
+ and 
+s
+x
+s_{x}
+ the unbiased estimation of standard deviation:
+
+
+
+
+
+
+
+
+
+s
+x
+2
+=
+1
+n
+−
+1
+​
+∑
+i
+=
+1
+n
+(
+Ψ
+i
+(
+d
+​
+e
+​
+v
+)
+−
+Ψ
+(
+d
+​
+e
+​
+v
+)
+¯
+)
+2
+.
+s_{x}^{2}=\frac{1}{n-1}\sum_{i=1}^{n}\left(\Psi^{(dev)}_{i}-\overline{\Psi^{(dev)}}\right)^{2}.
+
+
+
+
+
+
+
+
+
+
+An extreme difference in test score would be 
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+≤
+f
+⁡
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+−
+ζ
+⁡
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+\Psi^{(test)}_{A_{1}}\leq f(\Psi^{(dev)})-\zeta(\Psi^{(dev)})
+ for the one model and 
+Ψ
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+≥
+f
+⁡
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
++
+ζ
+⁡
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+\Psi^{(test)}_{A_{2}}\geq f(\Psi^{(dev)})+\zeta(\Psi^{(dev)})
+ for the other model. The difference would then be 
+|
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+Ψ
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+|
+≥
+2
+​
+ζ
+​
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+|\Psi^{(test)}_{A_{1}}-\Psi^{(test)}_{A_{2}}|\geq 2\zeta(\Psi^{(dev)})
+.
+
+
+
+
+
+
+The probability of 
+|
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+Ψ
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+|
+≥
+2
+​
+ζ
+​
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+|\Psi^{(test)}_{A_{1}}-\Psi^{(test)}_{A_{2}}|\geq 2\zeta(\Psi^{(dev)})
+ is 
+(
+1
+−
+α
+)
+2
+(1-\alpha)^{2}
+. We set 
+(
+1
+−
+α
+)
+2
+=
+0.05
+(1-\alpha)^{2}=0.05
+. In this case, 
+|
+Ψ
+A
+1
+(
+t
+​
+e
+​
+s
+​
+t
+)
+−
+Ψ
+A
+2
+(
+t
+​
+e
+​
+s
+​
+t
+)
+|
+≤
+2
+​
+ζ
+​
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+|\Psi^{(test)}_{A_{1}}-\Psi^{(test)}_{A_{2}}|\leq 2\zeta(\Psi^{(dev)})
+ in 95% of the cases.
+
+
+
+
+
+
+The value of 
+2
+​
+ζ
+​
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+2\zeta(\Psi^{(dev)})
+ is approximately constant in terms of the development score 
+Ψ
+(
+d
+​
+e
+​
+v
+)
+\Psi^{(dev)}
+. Hence, we computed the mean 
+2
+​
+OPEN
+ζ
+​
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+¯
+2\overline{\zeta\Psi^{(dev)})}
+ and depict the value in 
+Table 
+3
+.
+
+
+
+
+
+
+
+
+
+
+
+
+Task
+
+
+Predict. Interval
+
+
+
+
+
+
+
+
+ACE 2005 - Entities
+
+
+1.03
+1.03
+
+
+
+
+ACE 2005 - Events
+
+
+3.68
+3.68
+
+
+
+
+CoNLL 2000 - Chunking
+
+
+0.25
+0.25
+
+
+
+
+CoNLL 2003 - NER-En
+
+
+0.69
+0.69
+
+
+
+
+CoNLL 2003 - NER-De
+
+
+1.24
+1.24
+
+
+
+
+GermEval 2014 - NER-De
+
+
+0.88
+0.88
+
+
+
+
+TempEval 3 - Events
+
+
+1.30
+1.30
+
+
+
+
+
+
+Table 3: 
+Size of the 95% interval for the test scores of two models with the same development score. 
+
+
+
+
+
+
+The value 
+3.68
+3.68
+ for the 
+ACE 2005 - Events
+ tasks indicates that, given two models with the same performance on the development set, the test performance can vary up to 3.68 percentage points 
+F
+1
+F_{1}
+-score (95% interval). The values 
+2
+​
+ζ
+⁡
+(
+Ψ
+(
+d
+​
+e
+​
+v
+)
+)
+¯
+2\overline{\zeta(\Psi^{(dev)})}
+ are comparably similar to the value of 
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta_{95}^{(test)}
+ in 
+Table 
+2
+.
+
+
+
+
+
+
+
+
+
+
+7 
+Evaluation Methodologies based on Score Distributions
+
+
+
+
+
+In this section, we formally define two idealized definitions for 
+approach A superior to approach B
+.
+
+
+
+
+
+
+We define the performance for a model as:
+
+
+
+
+
+
+
+
+
+Ψ
+A
+(
+𝚃𝚛𝚊𝚒𝚗
+,
+𝙳𝚎𝚟
+,
+𝚁𝚗𝚍
+)
+(
+T
+​
+e
+​
+s
+​
+t
+)
+=
+S
+⁡
+(
+A
+(
+𝚃𝚛𝚊𝚒𝚗
+,
+𝙳𝚎𝚟
+,
+𝚁𝚗𝚍
+)
+​
+(
+𝚃𝚎𝚜𝚝
+x
+)
+,
+𝚃𝚎𝚜𝚝
+y
+)
+.
+\displaystyle\Psi^{(Test)}_{A_{(\mathtt{Train},\mathtt{Dev},\mathtt{Rnd})}}=S(A_{(\mathtt{Train},\mathtt{Dev},\mathtt{Rnd})}(\mathtt{Test}_{x}),\mathtt{Test}_{y}).
+
+
+
+
+(1)
+
+
+
+
+
+
+
+
+A
+A
+ is the learning approach that trains a model given a training set 
+Train
+, a development set 
+Dev
+ and a sequence of random numbers 
+Rnd
+. The resulting model 
+A
+(
+𝚃𝚛𝚊𝚒𝚗
+,
+𝙳𝚎𝚟
+,
+𝚁𝚗𝚍
+)
+A_{(\mathtt{Train},\mathtt{Dev},\mathtt{Rnd})}
+ is applied to the test dataset 
+Test
+x
+ and a performance score 
+S
+S
+ is computed between the predictions and the gold labels 
+Test
+y
+.
+
+
+
+
+
+
+Evaluation 3.
+ Given a certain task and a potentially infinite data population 
+𝒟
+\mathcal{D}
+. We call 
+approach A superior to approach B
+ for this task with training set of size 
+k
+≤
+|
+𝚃𝚛𝚊𝚒𝚗
+|
+≤
+l
+k\leq|\mathtt{Train}|\leq l
+ if and only if the expected test score for approach 
+A
+A
+ is larger than the expected test score for approach 
+B
+B
+:
+
+
+
+
+
+
+
+
+
+E
+⁡
+[
+Ψ
+A
+(
+𝚃𝚛𝚊𝚒𝚗
+,
+𝙳𝚎𝚟
+,
+𝚁𝚗𝚍
+)
+(
+T
+​
+e
+​
+s
+​
+t
+)
+]
+>
+E
+⁡
+[
+Ψ
+B
+(
+𝚃𝚛𝚊𝚒𝚗
+,
+𝙳𝚎𝚟
+,
+𝚁𝚗𝚍
+)
+(
+T
+​
+e
+​
+s
+​
+t
+)
+]
+\displaystyle E\left[\Psi^{(Test)}_{A_{(\mathtt{Train},\mathtt{Dev},\mathtt{Rnd})}}\right]>E\left[\Psi^{(Test)}_{B_{(\mathtt{Train},\mathtt{Dev},\mathtt{Rnd})}}\right]
+
+
+
+
+
+
+with 
+Train
+, 
+Dev
+, and 
+Test
+ sampled from 
+𝒟
+\mathcal{D}
+.
+
+
+
+
+
+
+We can approximate the expected test score for an approach by training multiple models and comparing the sample mean values 
+Ψ
+A
+1
+​
+…
+​
+n
+(
+T
+​
+e
+​
+s
+​
+t
+)
+¯
+\overline{\Psi^{(Test)}_{A_{1...n}}}
+ and 
+Ψ
+B
+1
+​
+…
+​
+m
+(
+T
+​
+e
+​
+s
+​
+t
+)
+¯
+\overline{\Psi^{(Test)}_{B_{1...m}}}
+. We conclude that one approach is superior if the difference between the means is significant.
+
+
+
+
+
+
+A common significance test used in literature is the Welch’s t-test. This is a simple significance test which only requires the information on the sample mean, sample variance and sample size. However, the test assumes that the two distributions are approximately normally distributed.
+
+
+
+
+
+
+Evaluation 3 computes the expected test score, however, 
+superior
+ can also be interpreted as a higher probability to produce a better working model.
+
+
+
+
+
+
+Evaluation 4.
+ Given a certain task and a potentially infinite data population 
+𝒟
+\mathcal{D}
+. We call 
+approach A superior to approach B
+ for this task with training set of size 
+k
+≤
+|
+𝚃𝚛𝚊𝚒𝚗
+|
+≤
+l
+k\leq|\mathtt{Train}|\leq l
+ if and only if the probability for approach 
+A
+A
+ is higher to produce a better working model than it is for approach 
+B
+B
+. We call approach 
+A
+A
+ superior to approach 
+B
+B
+ if and only if:
+
+
+
+
+
+
+
+
+
+P
+⁡
+(
+Ψ
+A
+(
+𝚃𝚛𝚊𝚒𝚗
+,
+𝙳𝚎𝚟
+,
+𝚁𝚗𝚍
+)
+(
+T
+​
+e
+​
+s
+​
+t
+)
+≥
+Ψ
+B
+(
+𝚃𝚛𝚊𝚒𝚗
+,
+𝙳𝚎𝚟
+,
+𝚁𝚗𝚍
+)
+(
+T
+​
+e
+​
+s
+​
+t
+)
+)
+>
+0.5
+\displaystyle P\left(\Psi^{(Test)}_{A_{(\mathtt{Train},\mathtt{Dev},\mathtt{Rnd})}}\geq\Psi^{(Test)}_{B_{(\mathtt{Train},\mathtt{Dev},\mathtt{Rnd})}}\right)>0.5
+
+
+
+
+
+
+
+
+
+
+We can estimate if the probability is significantly different from 0.5 by sampling a sufficiently large number of models from approach 
+A
+A
+ and approach 
+B
+B
+ and then applying either a Mann-Whitney U test for independent pairs or a Wilcoxon signed-rank test for matched (dependent) pairs for the achieved test scores.
+
+
+
+
+
+
+In contrast to the Welch’s t-test, those two tests do not assume a normal distribution. To perform the Wilcoxon signed-rank test, at least 6 models for a two-tailed test are needed to be able to get a confidence level 
+p
+<
+0.05
+p<0.05
+ 
+[
+Sani and Todman (2005
+]
+. For a confidence level of 
+p
+<
+0.01
+p<0.01
+, at least 8 models are needed.
+
+
+
+
+
+
+There is a fine distinction between Evaluation 3 and Evaluation 4. Evaluation 3 compares the mean values for two approaches, while Evaluation 4 compares the medians of the distributions.
+6
+6
+
+            
+6
+
+            
+            
+            
+          Note, for certain distributions, the median 
+m
+m
+ with 
+P
+⁡
+(
+X
+≤
+m
+)
+≤
+0.5
+P(X\leq m)\leq 0.5
+ and 
+P
+⁡
+(
+X
+≥
+m
+)
+≤
+0.5
+P(X\geq m)\leq 0.5
+ might not be uniquely defined. This does not affect Evaluation 4.
+ For skewed distributions, the median is different from the mean, which might change the drawn conclusion from Evaluation 3 and Evaluation 4. Approach 
+A
+A
+ might have a better mean score than approach 
+B
+B
+, but a lower median than approach 
+B
+B
+ or vice versa.
+
+
+
+
+
+
+Note, 
+Train
+, 
+Dev
+, and 
+Test
+ in Evaluation 3 and 4 are random variables sampled from the (infinite) data population 
+𝒟
+\mathcal{D}
+. This is an idealized formulation for comparing machine learning approaches as it assumes that new, independent datasets from 
+𝒟
+\mathcal{D}
+ can be sampled. However, for most tasks, it is not easily possible to sample new datasets. Instead, only a finite dataset is labeled that must be used for 
+Train
+, 
+Dev
+, and 
+Test
+. This creates the risk that an approach might be superior for a specific dataset, however, for other train, development, or test sets, this might not be the case. In contrast, addressing the variation introduced by 
+𝚁𝚗𝚍
+\mathtt{Rnd}
+ is straightforward by training the approach with multiple random sequences.
+
+
+
+
+
+
+Evaluation 3 and Evaluation 4 both mention that training sets are of size 
+k
+≤
+|
+𝚃𝚛𝚊𝚒𝚗
+|
+≤
+l
+k\leq|\mathtt{Train}|\leq l
+. Learning approaches can react differently to increasing or decreasing training set sizes, e.g., approach 
+A
+A
+ might be better for larger training sets while approach 
+B
+B
+ might be better for smaller training sets. When comparing approaches, it would be of interest to know the lower bound 
+k
+k
+ and the upper bound 
+l
+l
+ for approaches 
+A
+A
+ and 
+B
+B
+. However, most evaluations check for practical reasons only one training set size, i.e., 
+k
+=
+l
+k=l
+.
+
+
+
+
+
+
+
+
+8 
+Experiment (Score Distributions)
+
+
+
+
+
+In this section, we study if Evaluation 3 and Evaluation 4 can reliably detect that there is no difference between approach 
+A
+A
+ and 
+A
+~
+\tilde{A}
+ from 
+section 
+4
+.
+
+
+
+
+
+
+We compare 25 models from approach 
+A
+A
+ (
+A
+1
+(
+j
+)
+,
+…
+,
+A
+25
+(
+j
+)
+A_{1}^{(j)},...,A_{25}^{(j)}
+) with 25 models from approach 
+A
+~
+\tilde{A}
+ (
+A
+~
+1
+(
+j
+)
+,
+…
+,
+A
+~
+25
+(
+j
+)
+\tilde{A}_{1}^{(j)},...,\tilde{A}_{25}^{(j)}
+) each trained with a different random sequence 
+𝚁𝚗𝚍
+\mathtt{Rnd}
+. For Evaluation 3, we use Welch’s t-test, for Evaluation 4, Wilcoxon signed-rank test. As threshold, we used 
+p
+<
+0.05
+p<0.05
+.
+
+
+
+
+
+
+
+
+
+
+
+
+Task
+
+
+Eval. 3
+
+
+Eval. 4
+
+
+
+
+
+
+
+
+ACE - Entities
+
+
+4.68%
+
+
+4.86%
+
+
+
+
+ACE - Events
+
+
+4.72%
+
+
+4.67%
+
+
+
+
+CoNLL - Chunking
+
+
+4.60%
+
+
+4.86%
+
+
+
+
+CoNLL - NER-En
+
+
+5.18%
+
+
+5.01%
+
+
+
+
+CoNLL - NER-De
+
+
+4.83%
+
+
+4.78%
+
+
+
+
+GermEval - NER-De
+
+
+4.91%
+
+
+4.74%
+
+
+
+
+TempEval - Events
+
+
+4.72%
+
+
+5.03%
+
+
+
+
+
+
+Table 4: 
+Percentage of significant difference between 
+A
+A
+ and 
+A
+~
+\tilde{A}
+ for 
+p
+<
+0.05
+p<0.05
+. 
+
+
+
+
+
+
+Table 
+4
+ summarizes the outcome of this experiment. The ratios are all at about 5%, which is the number of false positives we would expect from a threshold 
+p
+<
+0.05
+p<0.05
+. In contrast to Evaluation 1 and 2, Evaluation 3 and 4 were able to identify that the approaches are identical in most cases.
+
+
+
+
+
+
+Next, we study how stable the mean 
+Ψ
+A
+1
+,
+…
+,
+n
+(
+j
+)
+(
+t
+​
+e
+​
+s
+​
+t
+)
+¯
+\overline{\Psi^{(test)}_{A_{1,...,n}^{(j)}}}
+ is for various values of 
+n
+n
+. The larger the variance, the more difficult will it be to spot a difference between two learning approaches. To express the variance in an intuitive value, we compute the 95th percentile 
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta_{95}^{(test)}
+ for the difference between the mean scores:
+
+
+
+
+
+
+
+
+
+Δ
+(
+t
+​
+e
+​
+s
+​
+t
+)
+,
+(
+n
+,
+j
+)
+=
+|
+Ψ
+A
+1
+,
+…
+,
+n
+(
+j
+)
+(
+t
+​
+e
+​
+s
+​
+t
+)
+¯
+−
+Ψ
+A
+~
+1
+,
+…
+,
+n
+(
+j
+)
+(
+t
+​
+e
+​
+s
+​
+t
+)
+¯
+|
+\Delta^{(test),(n,j)}=\left|\overline{\Psi^{(test)}_{A_{1,...,n}^{(j)}}}-\overline{\Psi^{(test)}_{\tilde{A}_{1,...,n}^{(j)}}}\right|
+
+
+
+
+
+
+The value 
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta_{95}^{(test)}
+ gives an impression which improvement in mean test score is needed for a significant difference. Note, this value depends on the variance of the produced models.
+
+
+
+
+
+
+The values are depicted in 
+Table 
+5
+. For increasing 
+n
+n
+ the value 
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta_{95}^{(test)}
+ decreases, i.e. the mean score becomes more stable. However, for the CoNLL 2003 NER-En task we still observe a difference of 0.26 percentage points 
+F
+1
+F_{1}
+-score between the mean scores for 
+n
+=
+10
+n=10
+. For the ACE 2005 Events dataset, the value is even at 
+1.39
+1.39
+ percentage points 
+F
+1
+F_{1}
+-score.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Δ
+95
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta_{95}^{(test)}
+ for 
+n
+n
+ scores
+
+
+
+
+Task
+
+
+1
+
+
+3
+
+
+5
+
+
+10
+
+
+20
+
+
+
+
+
+
+
+
+ACE-Ent.
+
+
+1.21
+
+
+0.72
+
+
+0.51
+
+
+0.38
+
+
+0.26
+
+
+
+
+ACE-Ev.
+
+
+4.32
+
+
+2.41
+
+
+1.93
+
+
+1.39
+
+
+0.97
+
+
+
+
+Chk.
+
+
+0.30
+
+
+0.16
+
+
+0.14
+
+
+0.09
+
+
+0.06
+
+
+
+
+NER-En
+
+
+0.83
+
+
+0.45
+
+
+0.35
+
+
+0.26
+
+
+0.18
+
+
+
+
+NER-De
+
+
+1.61
+
+
+0.94
+
+
+0.72
+
+
+0.51
+
+
+0.37
+
+
+
+
+GE 14
+
+
+1.12
+
+
+0.64
+
+
+0.48
+
+
+0.34
+
+
+0.25
+
+
+
+
+TE 3
+
+
+1.48
+
+
+0.81
+
+
+0.63
+
+
+0.48
+
+
+0.32
+
+
+
+
+
+
+Table 5: 
+95% percentile of 
+Δ
+(
+t
+​
+e
+​
+s
+​
+t
+)
+\Delta^{(test)}
+ after averaging. 
+
+
+
+
+
+
+
+
+9 
+Discussion & Conclusion
+
+
+
+
+
+Non-deterministic approaches like neural networks can produce models with varying performances and comparing performances based on single models does not allow drawing conclusions about the underlying learning approaches.
+
+
+
+
+
+
+An interesting observation is that the variance of the test scores depends on the development set. With an improper development set, the achieved test scores for the same approach can vary arbitrarily large. Without a good development set, we face the challenge of not knowing which configuration in weight space to choose.
+
+
+
+
+
+
+We conclude that the meaningfulness of a test score is limited by the quality of the development set. This is an important observation, as often little attention is paid to the selection of the development set. To have as much training data as possible, we often prefer small development sets, sometimes substantially smaller than the test set.
+
+
+
+
+
+
+Future work is needed to judge the importance of the development set and how to select it appropriately. As of now, we recommend using a development set that is of comparable size to the test set.
+
+
+
+
+
+
+For the organization of shared tasks, we recommend that participants do not submit only a single model, but multiple models trained with different random seed values. Those submissions should not be treated individually. Instead the mean and the standard deviation of test scores should be reported.
+
+
+
+
+
+
+Previous work showed that there can be large differences between local minima of neural networks and that some minima generalize badly to unseen data. Those minima also generalize badly on the development set and do not play a role in the final evaluation. This form of evaluation, where only the model that performed best on the development set is evaluated on unseen test data, can be found in many publications and many shared tasks evaluate individual models submitted by the participants.
+
+
+
+
+
+
+We showed that this evaluation setup is not suitable to draw conclusions about machine learning approaches. A statistically significant difference of test scores does not have to be the result of a superior learning approach. There is a high risk that this is due to chance. Further, we showed that the development set has a major impact on the test score variance.
+
+
+
+
+
+
+Our observations are not limited to non-deterministic machine learning approaches. If we treat hyperparameters as part of an approach, it also affects deterministic approaches like support vector machines. For an SVM we might achieve with two slightly different configurations identical development scores, however, both models might show a large difference in terms of test score. It is up to chance which model would be select for the final evaluation.
+
+
+
+
+
+
+We provide two formalizations for comparing learning approaches. The first compares expected scores, however, it requires that scores are approximately normal distributed for significance testing. The second defines superiority of a learning approach in terms of the probability to produce a better working model. This definition can be tested without the assumption of normal distributed scores. For the evaluated approach and tasks, we showed that the type I error rate matches the 
+p
+p
+-value of the significance tests.
+
+
+
+
+
+
+For shared tasks, we propose that participants submit multiple models, at least 6 for a 
+p
+p
+-value of 
+0.05
+0.05
+, trained with different sequences of random numbers. Those submissions should not be treated individually. Instead we recommend the comparison of score distributions.
+
+
+
+
+
+
+
+
+References
+
+
+
+
+      
+
+[Berg-Kirkpatrick et al. (2012] 
+
+
+
+Taylor Berg-Kirkpatrick, David Burkett, and Dan Klein.
+
+
+
+
+2012.
+
+
+
+
+An Empirical Investigation of Statistical Significance in NLP.
+
+
+
+
+In 
+Proceedings of the 2012 Joint Conference on Empirical Methods
+in Natural Language Processing and Computational Natural Language Learning
+,
+EMNLP-CoNLL ’12, pages 995–1005, Stroudsburg, PA, USA. Association for
+Computational Linguistics.
+
+
+
+      
+
+[Bishop (2006] 
+
+
+
+Christopher M. Bishop.
+
+
+
+
+2006.
+
+
+
+
+Pattern Recognition and Machine Learning
+.
+
+
+
+
+Springer-Verlag New York, Inc., Secaucus, NJ, USA.
+
+
+
+      
+
+[Cer et al. (2017] 
+
+
+
+Daniel Cer, Mona Diab, Eneko Agirre, Iñigo Lopez-Gazpio, and Lucia Specia.
+
+
+
+
+2017.
+
+
+
+
+SemEval-2017 Task 1: Semantic Textual Similarity Multilingual and
+Crosslingual Focused Evaluation.
+
+
+
+
+In 
+Proceedings of the 11th International Workshop on Semantic
+Evaluation (SemEval-2017)
+, pages 1–14, Vancouver, Canada.
+
+
+
+      
+
+[Dozat (2015] 
+
+
+
+Timothy Dozat.
+
+
+
+
+2015.
+
+
+
+
+Incorporating Nesterov Momentum into Adam.
+
+
+
+      
+
+[Erhan et al. (2010] 
+
+
+
+Dumitru Erhan, Yoshua Bengio, Aaron Courville, Pierre-Antoine Manzagol, Pascal
+Vincent, and Samy Bengio.
+
+
+
+
+2010.
+
+
+
+
+Why Does Unsupervised Pre-training Help Deep Learning?
+
+
+
+
+Journal of Machine Learning Research
+, 11:625–660, March.
+
+
+
+      
+
+[Faraway (2002] 
+
+
+
+Julian J. Faraway.
+
+
+
+
+2002.
+
+
+
+
+Practical Regression and ANOVA using R
+.
+
+
+
+
+University of Bath.
+
+
+
+      
+
+[Gal and Ghahramani (2016] 
+
+
+
+Yarin Gal and Zoubin Ghahramani.
+
+
+
+
+2016.
+
+
+
+
+A Theoretically Grounded Application of Dropout in Recurrent Neural
+Networks.
+
+
+
+
+In 
+Advances in Neural Information Processing Systems 29: Annual
+Conference on Neural Information Processing Systems 2016, December 5-10,
+2016, Barcelona, Spain
+, pages 1019–1027.
+
+
+
+      
+
+[Hochreiter and
+Schmidhuber (1997] 
+
+
+
+Sepp Hochreiter and Jürgen Schmidhuber.
+
+
+
+
+1997.
+
+
+
+
+Flat Minima.
+
+
+
+
+Neural Computation
+, 9(1):1–42, January.
+
+
+
+      
+
+[Japkowicz and Shah (2011] 
+
+
+
+Nathalie Japkowicz and Mohak Shah.
+
+
+
+
+2011.
+
+
+
+
+Evaluating Learning Algorithms: A Classification Perspective
+.
+
+
+
+
+Cambridge University Press, New York, NY, USA.
+
+
+
+      
+
+[Komninos and Manandhar (2016] 
+
+
+
+Alexandros Komninos and Suresh Manandhar.
+
+
+
+
+2016.
+
+
+
+
+Dependency based embeddings for sentence classification tasks.
+
+
+
+
+In 
+Proceedings of the 2016 Conference of the North American
+Chapter of the Association for Computational Linguistics: Human Language
+Technologies
+, pages 1490–1500, San Diego, California, June. Association for
+Computational Linguistics.
+
+
+
+      
+
+[Lample et al. (2016] 
+
+
+
+Guillaume Lample, Miguel Ballesteros, Sandeep Subramanian, Kazuya Kawakami, and
+Chris Dyer.
+
+
+
+
+2016.
+
+
+
+
+Neural architectures for named entity recognition.
+
+
+
+
+CoRR
+, abs/1603.01360.
+
+
+
+      
+
+[LeCun et al. (1998] 
+
+
+
+Yann LeCun, Léon Bottou, Genevieve B. Orr, and Klaus-Robert Müller.
+
+
+
+
+1998.
+
+
+
+
+Efficient BackProp.
+
+
+
+
+In 
+Neural Networks: Tricks of the Trade, This Book is an
+Outgrowth of a 1996 NIPS Workshop
+, pages 9–50, London, UK, UK.
+Springer-Verlag.
+
+
+
+      
+
+[Li et al. (2013] 
+
+
+
+Qi Li, Heng Ji, and Liang Huang.
+
+
+
+
+2013.
+
+
+
+
+Joint Event Extraction via Structured Prediction with Global
+Features.
+
+
+
+
+In 
+Proceedings of the 51st Annual Meeting of the Association for
+Computational Linguistics (Volume 1: Long Papers)
+, pages 73–82, Sofia,
+Bulgaria, August. Association for Computational Linguistics.
+
+
+
+      
+
+[Ma and Hovy (2016] 
+
+
+
+Xuezhe Ma and Eduard H. Hovy.
+
+
+
+
+2016.
+
+
+
+
+End-to-end Sequence Labeling via Bi-directional LSTM-CNNs-CRF.
+
+
+
+
+CoRR
+, abs/1603.01354.
+
+
+
+      
+
+[Reimers and
+Gurevych (2017a] 
+
+
+
+Nils Reimers and Iryna Gurevych.
+
+
+
+
+2017a.
+
+
+
+
+Optimal Hyperparameters for Deep LSTM-Networks for Sequence Labeling
+Tasks.
+
+
+
+
+arXiv preprint arXiv:1707.06799
+.
+
+
+
+      
+
+[Reimers and Gurevych (2017b] 
+
+
+
+Nils Reimers and Iryna Gurevych.
+
+
+
+
+2017b.
+
+
+
+
+Reporting Score Distributions Makes a Difference: Performance Study
+of LSTM-networks for Sequence Tagging.
+
+
+
+
+In 
+Proceedings of the 2017 Conference on Empirical Methods in
+Natural Language Processing (EMNLP)
+, Copenhagen, Denmark, September.
+
+
+
+      
+
+[Reimers et al. (2014] 
+
+
+
+Nils Reimers, Judith Eckle-Kohler, Carsten Schnober, Jungi Kim, and Iryna
+Gurevych.
+
+
+
+
+2014.
+
+
+
+
+Germeval-2014: Nested named entity recognition with neural networks.
+
+
+
+
+In Gertrud Faaß and Josef Ruppenhofer, editors, 
+Workshop
+Proceedings of the 12th Edition of the KONVENS Conference
+, pages 117–120.
+Universitätsverlag Hildesheim, October.
+
+
+
+      
+
+[Riezler and Maxwell (2005] 
+
+
+
+Stefan Riezler and John T. Maxwell.
+
+
+
+
+2005.
+
+
+
+
+On Some Pitfalls in Automatic Evaluation and Significance Testing
+for MT.
+
+
+
+
+In 
+Proceedings of the ACL Workshop on Intrinsic and Extrinsic
+Evaluation Measures for Machine Translation and/or Summarization
+, pages
+57–64, Ann Arbor, Michigan, June. Association for Computational Linguistics.
+
+
+
+      
+
+[Sani and Todman (2005] 
+
+
+
+Fabio Sani and John Todman.
+
+
+
+
+2005.
+
+
+
+
+Experimental Design and Statistics for Psychology: A First
+Course
+.
+
+
+
+
+Wiley-Blackwell.
+
+
+
+      
+
+[Szegedy et al. (2015] 
+
+
+
+Christian Szegedy, Wei Liu, Yangqing Jia, Pierre Sermanet, Scott Reed, Dragomir
+Anguelov, Dumitru Erhan, Vincent Vanhoucke, and Andrew Rabinovich.
+
+
+
+
+2015.
+
+
+
+
+Going Deeper with Convolutions.
+
+
+
+
+In 
+Computer Vision and Pattern Recognition (CVPR)
+.
+
+
+
+      
+
+[Zeman et al. (2017] 
+
+
+
+Daniel Zeman, Martin Popel, Milan Straka, Jan Hajic, Joakim Nivre, Filip
+Ginter, Juhani Luotolahti, Sampo Pyysalo, Slav Petrov, Martin Potthast,
+Francis Tyers, Elena Badmaeva, Memduh Gokirmak, Anna Nedoluzhko, Silvie
+Cinkova, Jan Hajic jr., Jaroslava Hlavacova, Václava Kettnerová,
+Zdenka Uresova, Jenna Kanerva, Stina Ojala, Anna Missilä, Christopher D.
+Manning, Sebastian Schuster, Siva Reddy, Dima Taji, Nizar Habash, Herman
+Leung, Marie-Catherine de Marneffe, Manuela Sanguinetti, Maria Simi, Hiroshi
+Kanayama, Valeria dePaiva, Kira Droganova, Héctor Martínez Alonso,
+Çağrı Çöltekin, Umut Sulubacak, Hans Uszkoreit, Vivien
+Macketanz, Aljoscha Burchardt, Kim Harris, Katrin Marheinecke, Georg Rehm,
+Tolga Kayadelen, Mohammed Attia, Ali Elkahky, Zhuoran Yu, Emily Pitler, Saran
+Lertpradit, Michael Mandl, Jesse Kirchner, Hector Fernandez Alcalde, Jana
+Strnadová, Esha Banerjee, Ruli Manurung, Antonio Stella, Atsuko Shimada,
+Sookyoung Kwak, Gustavo Mendonca, Tatiana Lando, Rattima Nitisaroj, and Josie
+Li.
+
+
+
+
+2017.
+
+
+
+
+Conll 2017 shared task: Multilingual parsing from raw text to
+universal dependencies.
+
+
+
+
+In 
+Proceedings of the CoNLL 2017 Shared Task: Multilingual
+Parsing from Raw Text to Universal Dependencies
+, pages 1–19, Vancouver,
+Canada, August. Association for Computational Linguistics.
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+    Experimental support, please
+    
+view the build logs
+
+    for errors. Generated by
+    
+
+      
+
+        L
+        
+A
+
+        T
+        
+E
+
+      
+
+      
+xml
+
+      
+
+    
+.
+  
+
+  
+
+    
+Instructions for reporting errors
+
+    
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+
+    
+
+      
+Click the "Report Issue" 
+(
+
+            
+
+          
+)
+ button, located in the page header.
+
+    
+
+    
+Tip:
+ You can select the relevant text first, to include it in your report.
+
+    
+Our team has already identified 
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+
+    
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a 
+list of packages that need conversion
+, and welcome 
+developer contributions
+.
+
+  
+
+
+
+  
+
+    
+
+      
+
+        We gratefully acknowledge support from our 
+major funders
+,
+        
+member institutions
+, 
+,
+        and all contributors.
+      
+
+      
+
+        
+About
+ 
+·
+
+        
+Help
+ 
+·
+
+        
+Contact
+ 
+·
+
+        
+Subscribe
+ 
+·
+
+        
+Copyright
+ 
+·
+
+        
+Privacy
+ 
+·
+
+        
+Accessibility
+ 
+·
+
+        
+Operational Status
+ (opens in new tab)
+
+      
+
+    
+
+  
+
+
+
+  
+
+    
+
+      
+
+    
+
+  
+
+
+
+
+

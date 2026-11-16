@@ -1,0 +1,83 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 768B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd
+#2 DONE 7.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 88B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd
+#5 resolve docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 868.78MB 5.0s
+#6 transferring context: 1.76GB 10.0s
+#6 transferring context: 2.66GB 15.0s
+#6 transferring context: 3.55GB 20.1s
+#6 transferring context: 4.44GB 25.2s
+#6 transferring context: 5.33GB 30.2s
+#6 transferring context: 6.21GB 35.2s
+#6 transferring context: 7.03GB 40.3s
+#6 transferring context: 7.91GB 45.3s
+#6 transferring context: 8.78GB 50.3s
+#6 transferring context: 9.68GB 55.4s
+#6 transferring context: 10.52GB 60.5s
+#6 transferring context: 11.23GB 64.7s done
+#6 DONE 64.8s
+
+#7 [2/5] RUN python -m pip install --no-cache-dir torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+#7 CACHED
+
+#8 [3/5] RUN python -m pip install --no-cache-dir transformers==5.13.0 accelerate==1.12.0 numpy==2.4.6
+#8 CACHED
+
+#9 [4/5] COPY . lifemate/
+#9 DONE 10.0s
+
+#10 [5/5] RUN python -m pip install --no-deps --no-cache-dir -e lifemate && python -m pip freeze > runtime-requirements.txt
+#10 1.431 Obtaining file:///lifemate
+#10 1.436   Installing build dependencies: started
+#10 4.311   Installing build dependencies: finished with status 'done'
+#10 4.313   Checking if build backend supports build_editable: started
+#10 4.736   Checking if build backend supports build_editable: finished with status 'done'
+#10 4.739   Getting requirements to build editable: started
+#10 5.220   Getting requirements to build editable: finished with status 'done'
+#10 5.222   Preparing editable metadata (pyproject.toml): started
+#10 5.728   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#10 5.744 Building wheels for collected packages: zaic-lifemate
+#10 5.746   Building editable for zaic-lifemate (pyproject.toml): started
+#10 6.266   Building editable for zaic-lifemate (pyproject.toml): finished with status 'done'
+#10 6.267   Created wheel for zaic-lifemate: filename=zaic_lifemate-0.2.0-0.editable-py3-none-any.whl size=1663 sha256=836dc82a92e6243297672fb450b06d34a0911898dd5c524ab0dc8dbce146658c
+#10 6.267   Stored in directory: /tmp/pip-ephem-wheel-cache-hlvk9b9_/wheels/5f/d0/79/cc8c288d5b3fd3014ccb9923c1f5bb210d65ded31d02ae2758
+#10 6.274 Successfully built zaic-lifemate
+#10 6.274 Installing collected packages: zaic-lifemate
+#10 6.283 Successfully installed zaic-lifemate-0.2.0
+#10 6.284 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#10 6.598 
+#10 6.598 [notice] A new release of pip is available: 24.0 -> 26.3
+#10 6.598 [notice] To update, run: pip install --upgrade pip
+#10 DONE 7.7s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 187.1s done
+#11 exporting manifest sha256:36ca60a19c3624c4f4633fc7427dacafced0039f9b8aefee8aa1143a14885c89 done
+#11 exporting config sha256:42027094af2094346dad9cdb3d52879c115e289c30142f39e14cd0e716598d14 done
+#11 exporting attestation manifest sha256:c8b4f7a6df06954a3bdf8dcc94315ad2e0111b855a5d08eea5730ab1a66659cb done
+#11 exporting manifest list sha256:bfc72740261578bed5b0c932f1c31c6fc7c28f606fcff70a5e4a05197b6b0172 done
+#11 naming to docker.io/library/lifemate-c1l3e5:v4-01 done
+#11 DONE 187.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/xosv7nylwq9qv8435fmgeekun

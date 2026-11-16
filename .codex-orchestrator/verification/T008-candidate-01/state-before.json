@@ -1,0 +1,1538 @@
+{
+  "phase": "P2",
+  "status": "running",
+  "gate_passed": [
+    "G0"
+  ],
+  "iteration": {
+    "P2": 3
+  },
+  "best": {
+    "controller": "native",
+    "flags": [],
+    "model": "models/qwen3.5-4b-4bit",
+    "dev_a_gold": 29.088345864661655,
+    "dev_a_audio": null,
+    "gold_metrics": "outputs/e1-native-dev-a-gold-01.metrics.json",
+    "id": "C1",
+    "gold_output": "outputs/e1-native-dev-a-gold-01.jsonl",
+    "g1_passed": false
+  },
+  "running_jobs": [],
+  "dev_b_uses": 2,
+  "validation_uses": 0,
+  "reserved_runs": {
+    "P0-cache-parity-01": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "e1fb85ab69e64b09789da071a52e3fc09fa9679ed29ebb7822c013f6dd2d0359",
+      "reserved_at": "2026-11-01T23:23:56+07:00"
+    },
+    "P0-cache-parity-02": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "73ad5ff98d1591d72be08c66f9bb6183af0ad98a8e90e4c1e217870b536446cb",
+      "reserved_at": "2026-11-01T23:31:27+07:00"
+    },
+    "P0-gold-replay-B-01": {
+      "partition": "dev-B",
+      "purpose": "gold-replay",
+      "fingerprint": "4bcb83faf5c3aa082a6f613a6ce70b91c3762d86cef590980b000545af882f18",
+      "reserved_at": "2026-11-01T23:32:13+07:00"
+    },
+    "P0-control-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "control",
+      "fingerprint": "01b77c49487ec2d4c38d5ba7f6291ce3ac089d02fba9f9e45df4332b301910e4",
+      "reserved_at": "2026-11-01T23:43:41+07:00"
+    },
+    "E1-native-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "cb13bafffb19f73fc4de70cd2c4453ad5fc43a72c08fc0e9a497557d7c918875",
+      "reserved_at": "2026-11-02T01:42:54+07:00"
+    },
+    "E1-native-smoke-02": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "3745b753f34b7eb91f6a29c4c57fb27568728f5d3590af5757d360ce0d39f5f8",
+      "reserved_at": "2026-11-02T01:47:58+07:00"
+    },
+    "E1-native-parity-01": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "31497c7eac5411d6ac2f161aebac60d8b39643d5794749070de9a70e8a00850a",
+      "reserved_at": "2026-11-02T07:45:24+07:00"
+    },
+    "E1-native-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "579c5c620677ede67aa5f05ce1c2d1046f39220ab8a1deb50e1fb3baa0076d0a",
+      "reserved_at": "2026-11-02T07:55:19+07:00"
+    },
+    "E2-ask-continues-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "973bc3392f84eb16b5ea4303ef2b508e84c1b53f895fd652758941b13519b893",
+      "reserved_at": "2026-11-02T09:52:37+07:00"
+    },
+    "E2-ask-continues-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "08dd70f7d013d9f9d6f63279b34fc2cad54ef47a58343d6e97872f4515cc3d92",
+      "reserved_at": "2026-11-02T09:56:22+07:00"
+    },
+    "E3-recheck-empty-done-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "fdc81a97927aea55ce378389ac4507619c07718e75395ffbd39a5ab065345ead",
+      "reserved_at": "2026-11-02T11:33:59+07:00"
+    },
+    "E3-recheck-empty-done-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "dcb1a1b46d4233673b2f599a648babb17f81e37460ea7f46cea9dc9c1c7f4cac",
+      "reserved_at": "2026-11-02T11:42:42+07:00"
+    },
+    "L1-compact-spec-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "06166c068a7adbbe864dc047c2d970001e521dac35db15617721483e93524dab",
+      "reserved_at": "2026-11-02T13:27:15+07:00"
+    },
+    "L1-compact-spec-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "114f7b4239512659290780d9fbc8a1788fa603cf55693446ee1b7218fc441735",
+      "reserved_at": "2026-11-02T13:31:51+07:00"
+    },
+    "E2n-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "4b7c234429cbf9ae600d7d95a2038a7c28e38ec053e6320dc059aba99a340ff5",
+      "reserved_at": "2026-11-02T14:33:02+07:00"
+    },
+    "E2n-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "9d8d385581be8e2566a582fded174a59f38d87ca2ae50b44ed75c106e09c2b00",
+      "reserved_at": "2026-11-02T14:37:05+07:00"
+    },
+    "E3n-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "bfa29b8c64b037a779becd9f6a85774166eea2801c6d77da741907cab0936843",
+      "reserved_at": "2026-11-02T18:22:20+07:00"
+    },
+    "E3n-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "49191972283da460c6aa0a669da6ae840809a6eaf95f3d9ccb1b0f0255c61aac",
+      "reserved_at": "2026-11-02T18:25:39+07:00"
+    },
+    "G1-control-dev-B-gold-01": {
+      "partition": "dev-B",
+      "purpose": "g1-confirmation",
+      "fingerprint": "5cdb31624d95a74cfdbaae68668ba397aaec01b5b296f79b0c6c2eac84a61665",
+      "pair_id": "G1-baseline-C1-dev-B-gold-01",
+      "pair_role": "control",
+      "reserved_at": "2026-11-02T19:34:51+07:00"
+    },
+    "G1-C1-dev-B-gold-01": {
+      "partition": "dev-B",
+      "purpose": "g1-confirmation",
+      "fingerprint": "1ad9093667a86315081d07425af2b95e771c59181b6700752704ac3f30d8293f",
+      "pair_id": "G1-baseline-C1-dev-B-gold-01",
+      "pair_role": "candidate",
+      "reserved_at": "2026-11-02T19:34:51+07:00"
+    }
+  },
+  "baseline_commit": "62b0f217ceebe40e0538312adb403defbffe8c45",
+  "next_step": "T005 DONE: E9 skipped after v3 P2 plateau, C1 frozen. T008 owns the completed G1 control (80 rows, exit0) and reserved C1 candidate: verify identity/provenance and finish the existing pair without another charge. Source remains frozen through BOTH members. No E9 relaunch.",
+  "compaction": {
+    "cli_version": "0.166.0",
+    "configured_limit": 180880,
+    "scope": "total",
+    "observed_active_context_window": 258400,
+    "runtime_applied": "NOT_VERIFIED",
+    "receipt": "/Users/bao/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json",
+    "checkpoint": "/Users/bao/.codex/handoffs/context-compact/checkpoint-20261101T170232-d283a3d3.json",
+    "native_compaction": "NOT_VERIFIED"
+  },
+  "heldout_accounting": "Historical charges preserved. v3 G1 baseline/candidate confirmation pair = one reserved use; other replay/inference runs each consume a use. Journal every run; validation max2.",
+  "last_update": "2026-11-02T20:00:34+07:00",
+  "completed_steps": [
+    "bootstrap",
+    "resume",
+    "dev-ab",
+    "telemetry-parity-supervisor",
+    "A0-v3-regate-resume",
+    "CLI-resume-L1-review-and-L-analysis",
+    "G1-pair-reservation-implementation",
+    "P4-exclusive-end-loss",
+    "P4-resumable-ASR-preflight",
+    "P4-gold-export-audit",
+    "CUDA-latency-preparation-01",
+    "P4-ASR-augmentation-implementation-01",
+    "P4-ASR-export-audit-implementation-01",
+    "P5-LoRA-static-plan-01",
+    "P5-checkpoint-storage-01",
+    "RESUME-0-T001",
+    "T002-E2n-identical-provenance-resume",
+    "T004-E9-isolated-preparation-01",
+    "T006-E10-implementation-01",
+    "T002-E2n-final-score-discard",
+    "T004-E9-integration-01",
+    "T003-E3n-crash-smoke-01",
+    "T003-E3n-detached-launch-01",
+    "T006-E10-parent-schema-preparation-02",
+    "T012-P5-trainer-CPU-01",
+    "T003-E3n-final-score-discard-P2-freeze",
+    "T008-G1-pair-reserved-2-of-6",
+    "T008-G1-control-detached-launch-01",
+    "T005-E9-skip-01"
+  ],
+  "pr": 6,
+  "tests_passed": 225,
+  "dev_manifest": "outputs/dev-ab.json",
+  "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "cache_parity": {
+    "attempt": 2,
+    "passed": true,
+    "equal_steps": 26,
+    "total_steps": 26,
+    "predictions_identical": true
+  },
+  "cache_hypothesis": "partial prefill snapshot changes recurrent chunk grid; test aligned 512-token boundary",
+  "g0_checks": {
+    "tests": true,
+    "gold_replay_dev_a": true,
+    "gold_replay_dev_b": true,
+    "cache_parity": true,
+    "dev_ab_manifest": true,
+    "resume": true,
+    "dev_a_gold_control": true
+  },
+  "recovered_jobs": [
+    {
+      "id": "P0-cache-parity-02",
+      "pid": 38842,
+      "identity": "Sun Nov  1 23:31:27 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id P0-cache-parity-02 --partition dev-A --purpose cache-parity --log outputs/logs/p0-cache-parity-02-worker.log --output outputs/p0-cache-parity-02.parity.json -- .venv-full/bin/python scripts/cache_parity.py --root /Users/bao/Downloads/train+public_test --model models/qwen3.5-4b-4bit --prefix outputs/p0-cache-parity-02",
+      "worker_pid": 38846,
+      "worker_identity": "Sun Nov  1 23:31:27 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/cache_parity.py --root /Users/bao/Downloads/train+public_test --model models/qwen3.5-4b-4bit --prefix outputs/p0-cache-parity-02",
+      "cmd": [
+        ".venv-full/bin/python",
+        "scripts/cache_parity.py",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--prefix",
+        "outputs/p0-cache-parity-02"
+      ],
+      "log": "outputs/logs/p0-cache-parity-02-worker.log",
+      "output": "outputs/p0-cache-parity-02.parity.json",
+      "started": "2026-11-01T23:31:27+07:00",
+      "estimate": "unknown until measured",
+      "partition": "dev-A",
+      "supervisor_exit": "unobserved; both PIDs absent",
+      "artifact_passed": true
+    }
+  ],
+  "model_tensor_audit": "research/lifemate/p0-model-tensor-audit.json",
+  "local_parameter_budget_verified": true,
+  "progress_snapshot": {
+    "at": "2026-11-02T19:21:05+07:00",
+    "jobs": [],
+    "last_completed": {
+      "id": "E3n-dev-A-gold-01",
+      "completed": 152,
+      "total": 152,
+      "status": "complete-discarded"
+    }
+  },
+  "subagent_preference": "User forbids helpers and subagents; main chat only.",
+  "last_job": {
+    "id": "G1-control-dev-B-gold-01",
+    "returncode": 0,
+    "ended": "2026-11-02T19:52:55+07:00",
+    "elapsed_seconds": 895.977,
+    "log": "outputs/logs/g1-control-dev-b-gold-01-worker.log",
+    "output": "outputs/g1-control-dev-b-gold-01.jsonl"
+  },
+  "handoff_schedule": {
+    "id": "lifemate-l-u-handoff-v-ti-p-t-c-m-i-30-ph-t",
+    "interval_minutes": 30,
+    "status": "PAUSED",
+    "target_thread_id": "01a195ac-2e3b-78b0-9bc4-c93165f8843c",
+    "verified_at": "2026-11-02T13:00:19+07:00",
+    "reason": "User v3: disable automation and scheduled backups"
+  },
+  "control_gold": "outputs/p0-control-dev-a-gold-01.metrics.json",
+  "helper_preference": "No helpers or subagents",
+  "subagents_used": 0,
+  "noop_dev_a_gold": 7.2368421052631575,
+  "pending_experiment": {
+    "id": "E3n-dev-A-gold-01",
+    "status": "complete",
+    "factor": "recheck_empty_done only",
+    "control": "C1",
+    "plan": "research/lifemate/e3n-experiment-plan.json",
+    "smoke": "research/lifemate/e3n-smoke-01.json",
+    "reserved_at": "2026-11-02T18:25:32+07:00",
+    "p2_iteration": 3,
+    "job_report": "research/lifemate/e3n-launch-01.json",
+    "started": "2026-11-02T18:25:39+07:00",
+    "decision": "discard",
+    "completed_at": "2026-11-02T19:02:33+07:00",
+    "scored_at": "2026-11-02T19:21:05+07:00",
+    "summary": "research/lifemate/e3n-recheck-empty-done-dev-a-summary.json",
+    "gate": "research/lifemate/e3n-dev-a-gate-01.json"
+  },
+  "p4_preparation": {
+    "status": "metadata-filter-complete",
+    "manifest": "outputs/p4-training-partition-01/manifest.json",
+    "report": "research/lifemate/p4-training-partition-01.json",
+    "counts": {
+      "train": 1026,
+      "train-heldout": 54
+    },
+    "g3_passed": false,
+    "next": "T009 train ASR once the Mac model slot permits; recheck current G1 job identities and ASR provenance before launch; T010 owns remaining G3 work.",
+    "trajectory_status": "gold-complete",
+    "gold_output": "outputs/p4-gold-trajectories-01",
+    "gold_report": "research/lifemate/p4-gold-trajectories-01.json",
+    "completion_loader": "scripts/completion_dataset.py",
+    "completion_loader_status": "exclusive-end loss implemented and tested on CPU; training not started",
+    "loss_mask_audit": "research/lifemate/p4-loss-mask-audit.json",
+    "completion_loader_report": "research/lifemate/p4-completion-loader-audit-01.json",
+    "slot_audit": "scripts/asr_slot_audit.py",
+    "slot_audit_status": "8 synthetic tests passed; train ASR not yet run",
+    "slot_audit_report": "research/lifemate/p4-slot-audit-implementation-01.json",
+    "exclusive_end_loss_report": "research/lifemate/p4-exclusive-end-loss-01.json",
+    "train_asr_script": "scripts/transcribe_training.py",
+    "train_asr_status": "waiting-for-model-slot-not-started",
+    "train_asr_preflight": "research/lifemate/p4-training-asr-preflight-01.json",
+    "gold_export_audit": "research/lifemate/p4-gold-export-audit-01.json",
+    "gold_export_audit_status": "passed; rerun for final G1 rendering and ASR augmentation",
+    "asr_augmentation_report": "research/lifemate/p4-asr-augmentation-implementation-01.json",
+    "asr_augmentation_status": "implemented-tested-not-run",
+    "asr_export_audit_script": "scripts/audit_asr_trajectories.py",
+    "asr_export_audit_status": "implemented-tested-not-run",
+    "asr_export_audit_report": "research/lifemate/p4-asr-export-audit-implementation-01.json"
+  },
+  "metadata_access_audits": [
+    {
+      "id": "P4-training-partition-01",
+      "fields": [
+        "id",
+        "audio_text"
+      ],
+      "partitions": [
+        "train",
+        "dev-A",
+        "dev-B",
+        "validation"
+      ],
+      "purpose": "Dedup metadata only; no held-out labels/results/inference",
+      "at": "2026-11-02T07:47:11+07:00"
+    },
+    {
+      "id": "P4-gold-export-audit-01",
+      "at": "2026-11-02T13:47:18+07:00",
+      "scope": "original train replay/export audit; held-out id/audio_text only for Jaccard dedup",
+      "heldout_inference_uses": 0
+    }
+  ],
+  "native_cache_parity": {
+    "passed": true,
+    "run": "E1-native-parity-01",
+    "report": "research/lifemate/e1-native-parity-01.json",
+    "equal_steps": 36,
+    "total_steps": 36
+  },
+  "last_heartbeat": {
+    "automation_id": "lifemate-l-u-handoff-v-ti-p-t-c-m-i-30-ph-t",
+    "checked_at": "2026-11-02T12:28:51+07:00",
+    "decision": "User-paused; checkpoint only. Two latency experiments authorized but none started."
+  },
+  "last_completed_experiment": {
+    "id": "E3n-dev-A-gold-01",
+    "summary": "research/lifemate/e3n-recheck-empty-done-dev-a-summary.json",
+    "decision": "discard"
+  },
+  "p2_results": {
+    "E1": {
+      "score": 29.088345864661655,
+      "delta_points": 12.871240601503759,
+      "ci95": [
+        7.192551691729324,
+        18.834743107769423
+      ],
+      "kept": true,
+      "reason": "promoted-under-v3-latency-rule",
+      "report": "research/lifemate/e1-native-dev-a-summary.json",
+      "regate": "research/lifemate/v3-regate.json"
+    },
+    "E2": {
+      "score": 16.217105263157894,
+      "delta_points": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "kept": false,
+      "reason": "Zero paired score gain for all152 cases; timeouts increased12 to15 and P95 exceeds25s. Keep flag off and retained baseline.",
+      "report": "research/lifemate/e2-ask-continues-dev-a-summary.json"
+    },
+    "E3": {
+      "score": 16.217105263157894,
+      "delta_points": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "timeouts": 15,
+      "p95_seconds": 30.0334,
+      "kept": false,
+      "summary": "research/lifemate/e3-recheck-empty-done-dev-a-summary.json"
+    },
+    "L1": {
+      "score": 26.296992481203,
+      "delta_points": -2.7913533834586466,
+      "ci95": [
+        -7.470969089390139,
+        1.8946324143692574
+      ],
+      "timeouts": 6,
+      "p95_seconds": 29.7091,
+      "kept": false,
+      "summary": "research/lifemate/l1-compact-spec-dev-a-summary.json"
+    },
+    "E2n": {
+      "score": 29.088345864661655,
+      "delta_points": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "timeouts": 8,
+      "p95_seconds": 30.0123,
+      "activation_samples": 0,
+      "activation_events": 0,
+      "kept": false,
+      "decision": "discard",
+      "reason": "Discard under v3 section3.2 step6: no score gain (delta0, CI95[0,0], all152 paired scores equal). Empty guard and relative latency pass; ask_continues fires0 times. Keep C1 and leave the flag OFF.",
+      "summary": "research/lifemate/e2n-ask-continues-dev-a-summary.json",
+      "gate": "research/lifemate/e2n-dev-a-gate-01.json"
+    },
+    "E3n": {
+      "score": 29.91071428571429,
+      "delta_points": 0.8223684210526315,
+      "ci95": [
+        0.0,
+        1.8421052631578947
+      ],
+      "timeouts": 5,
+      "p95_seconds": 28.0837,
+      "activation_samples": 16,
+      "activation_events": 16,
+      "kept": false,
+      "decision": "discard",
+      "reason": "Discard under v3 section3.2 step6: delta +0.8223684211 with CI95 [0,1.8421052632] fails the strict positive lower bound and is below +2 points. Empty and relative latency guards pass. This is the third consecutive discard (L1, E2n, E3n): freeze P2 on C1 under section7.2, keep recheck_empty_done OFF, and advance existing G1/P3/P4 work.",
+      "summary": "research/lifemate/e3n-recheck-empty-done-dev-a-summary.json",
+      "gate": "research/lifemate/e3n-dev-a-gate-01.json"
+    }
+  },
+  "pause_history": [
+    {
+      "at": "2026-11-02T08:39:01+07:00",
+      "reason": "User explicitly requested temporary pause and save handoff",
+      "resume_requires": "Explicit user instruction to continue",
+      "resumed_at": "2026-11-02T09:47:38+07:00"
+    },
+    {
+      "at": "2026-11-02T14:10:36+07:00",
+      "reason": "User explicitly requested tạm dừng in the current session",
+      "resume_requires": "Explicit user instruction to continue",
+      "resumed_at": "2026-11-02T14:25:54+07:00"
+    },
+    {
+      "at": "2026-11-02T14:50:08+07:00",
+      "reason": "User instruction: tạm dừng",
+      "interrupted_jobs": [
+        {
+          "id": "E2n-dev-A-gold-01",
+          "pid": 88515,
+          "identity": "Mon Nov  2 14:37:05 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+          "worker_pid": 88516,
+          "worker_identity": "Mon Nov  2 14:37:05 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+          "cmd": [
+            ".venv-full/bin/python",
+            "-m",
+            "lifemate.cli",
+            "infer",
+            "--root",
+            "/Users/bao/Downloads/train+public_test",
+            "--manifest",
+            "outputs/dev-ab.json",
+            "--partition",
+            "dev-A",
+            "--backend",
+            "mlx",
+            "--controller",
+            "native",
+            "--model",
+            "models/qwen3.5-4b-4bit",
+            "--timeout",
+            "30",
+            "--max-tokens",
+            "256",
+            "--resume",
+            "--output",
+            "outputs/e2n-dev-a-gold-01.jsonl",
+            "--ask-continues"
+          ],
+          "log": "outputs/logs/e2n-dev-a-gold-01-worker.log",
+          "output": "outputs/e2n-dev-a-gold-01.jsonl",
+          "started": "2026-11-02T14:37:05+07:00",
+          "estimate": "unknown until measured",
+          "partition": "dev-A"
+        }
+      ],
+      "automatic_resume": false
+    },
+    {
+      "at": "2026-11-02T15:03:42+07:00",
+      "reason": "User instruction: dừng",
+      "interrupted_jobs": [
+        {
+          "id": "E2n-dev-A-gold-01",
+          "pid": 95959,
+          "identity": "Mon Nov  2 14:54:07 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+          "worker_pid": 95960,
+          "worker_identity": "Mon Nov  2 14:54:07 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+          "cmd": [
+            ".venv-full/bin/python",
+            "-m",
+            "lifemate.cli",
+            "infer",
+            "--root",
+            "/Users/bao/Downloads/train+public_test",
+            "--manifest",
+            "outputs/dev-ab.json",
+            "--partition",
+            "dev-A",
+            "--backend",
+            "mlx",
+            "--controller",
+            "native",
+            "--model",
+            "models/qwen3.5-4b-4bit",
+            "--timeout",
+            "30",
+            "--max-tokens",
+            "256",
+            "--resume",
+            "--output",
+            "outputs/e2n-dev-a-gold-01.jsonl",
+            "--ask-continues"
+          ],
+          "log": "outputs/logs/e2n-dev-a-gold-01-worker.log",
+          "output": "outputs/e2n-dev-a-gold-01.jsonl",
+          "started": "2026-11-02T14:54:07+07:00",
+          "estimate": "unknown until measured",
+          "partition": "dev-A"
+        }
+      ],
+      "automatic_resume": false,
+      "stopped_verified_at": "2026-11-02T15:04:16+07:00",
+      "partial_counts": {
+        "jsonl": {
+          "complete_records": 87,
+          "incomplete_records": 0,
+          "bytes": 30440,
+          "sha256": "cf143a91df22a3bf6896dd9e8d895ef4ae8263b2bb371c25eb0b469a75b507df"
+        },
+        "traces.jsonl": {
+          "complete_records": 87,
+          "incomplete_records": 0,
+          "bytes": 298539,
+          "sha256": "e368c8bedfae58741ebe3c8dcb799de5092d02375fddc2c2ff933a00e82f0cde"
+        }
+      }
+    }
+  ],
+  "monitoring_preference": {
+    "at": "2026-11-02T10:02:09+07:00",
+    "mode": "keep-current-turn-open",
+    "reason": "User requests continuous direct monitoring so they do not need to watch completion"
+  },
+  "p2_stop": {
+    "rule": "v3 sections1.3 and7.2: three consecutive discards freeze P2 and advance",
+    "three_consecutive_discarded": true,
+    "discarded_runs": [
+      "L1",
+      "E2n",
+      "E3n"
+    ],
+    "active": true,
+    "scope": "P2 controller/latency iterations only; G1/P3/P4/P5 remain authorized",
+    "best": "C1",
+    "g1_passed": false,
+    "at": "2026-11-02T19:21:05+07:00"
+  },
+  "pending_decisions": [],
+  "stop_report": "research/lifemate/autopilot-report.md",
+  "pr_updated_at": "2026-11-02T14:34:46+07:00",
+  "last_checkpoint_commit": "09c7b64e40e574e285d91363d35082e5291c8449",
+  "user_paused": false,
+  "pause": {
+    "at": "2026-11-02T15:03:42+07:00",
+    "reason": "User instruction: dừng",
+    "interrupted_jobs": [
+      {
+        "id": "E2n-dev-A-gold-01",
+        "pid": 95959,
+        "identity": "Mon Nov  2 14:54:07 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+        "worker_pid": 95960,
+        "worker_identity": "Mon Nov  2 14:54:07 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+        "cmd": [
+          ".venv-full/bin/python",
+          "-m",
+          "lifemate.cli",
+          "infer",
+          "--root",
+          "/Users/bao/Downloads/train+public_test",
+          "--manifest",
+          "outputs/dev-ab.json",
+          "--partition",
+          "dev-A",
+          "--backend",
+          "mlx",
+          "--controller",
+          "native",
+          "--model",
+          "models/qwen3.5-4b-4bit",
+          "--timeout",
+          "30",
+          "--max-tokens",
+          "256",
+          "--resume",
+          "--output",
+          "outputs/e2n-dev-a-gold-01.jsonl",
+          "--ask-continues"
+        ],
+        "log": "outputs/logs/e2n-dev-a-gold-01-worker.log",
+        "output": "outputs/e2n-dev-a-gold-01.jsonl",
+        "started": "2026-11-02T14:54:07+07:00",
+        "estimate": "unknown until measured",
+        "partition": "dev-A"
+      }
+    ],
+    "automatic_resume": false,
+    "stopped_verified_at": "2026-11-02T15:04:16+07:00",
+    "partial_counts": {
+      "jsonl": {
+        "complete_records": 87,
+        "incomplete_records": 0,
+        "bytes": 30440,
+        "sha256": "cf143a91df22a3bf6896dd9e8d895ef4ae8263b2bb371c25eb0b469a75b507df"
+      },
+      "traces.jsonl": {
+        "complete_records": 87,
+        "incomplete_records": 0,
+        "bytes": 298539,
+        "sha256": "e368c8bedfae58741ebe3c8dcb799de5092d02375fddc2c2ff933a00e82f0cde"
+      }
+    }
+  },
+  "native_latency_followup": {
+    "authorized": true,
+    "max_experiments": 4,
+    "started_experiments": 1,
+    "remaining_experiments": 3,
+    "gates_unchanged": false,
+    "status": "P2 frozen after third consecutive discard; no further P2 latency runs",
+    "authorization_at": "2026-11-02T13:00:19+07:00",
+    "freeze_reason": "v3 section7.2 plateau",
+    "frozen_at": "2026-11-02T19:21:05+07:00"
+  },
+  "last_handoff_backup": "outputs/handoff-backups/20261102T123912+0700-91fc721b",
+  "instruction_source": "research/lifemate/codex-mega-prompt-v3.md",
+  "rule_version": "v3",
+  "queue": [
+    {
+      "id": "L-analysis-01",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/latency_breakdown.py"
+      ],
+      "reason": "Existing CPU output preserved; L1 audit reproduced with pinned model/tokenizer/source/data hashes",
+      "conditions": [
+        "A0 complete",
+        "CPU-only analysis; no held-out use"
+      ],
+      "status": "complete",
+      "reports": [
+        "research/lifemate/latency-breakdown-01.json",
+        "research/lifemate/l1-token-audit-02.json"
+      ]
+    },
+    {
+      "id": "L1-compact-spec-smoke-01",
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--partition",
+        "dev-A",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--compact-tool-spec",
+        "--resume",
+        "--manifest",
+        "outputs/dev-a-smoke10.json",
+        "--output",
+        "outputs/l1-compact-spec-smoke-01.jsonl"
+      ],
+      "reason": "Reducing schema annotation tokens lowers prefill cost while preserving policy and constraints; validate quality and latency against C1.",
+      "conditions": [
+        "Mac model slot free",
+        "review and full tests passed"
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "L1-compact-spec-dev-A-gold-01",
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--partition",
+        "dev-A",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--compact-tool-spec",
+        "--resume",
+        "--manifest",
+        "outputs/dev-ab.json",
+        "--output",
+        "outputs/l1-compact-spec-dev-a-gold-01.jsonl"
+      ],
+      "reason": "Reducing schema annotation tokens lowers prefill cost while preserving policy and constraints; validate quality and latency against C1.",
+      "conditions": [
+        "Mac model slot free",
+        "L1 smoke completed without crash",
+        "P2 new rounds<10 and latency runs<4"
+      ],
+      "status": "complete-discarded",
+      "summary": "research/lifemate/l1-compact-spec-dev-a-summary.json"
+    },
+    {
+      "id": "E2n-smoke-01",
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--manifest",
+        "outputs/dev-a-smoke10.json",
+        "--partition",
+        "dev-A",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--resume",
+        "--output",
+        "outputs/e2n-smoke-01.jsonl",
+        "--ask-continues"
+      ],
+      "reason": "Crash-only smoke before E2n full native experiment",
+      "conditions": [
+        "Mac model slot free",
+        "174 tests and Ruff pass",
+        "best C1 flags OFF verified"
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "E2n-dev-A-gold-01",
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--manifest",
+        "outputs/dev-ab.json",
+        "--partition",
+        "dev-A",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--resume",
+        "--output",
+        "outputs/e2n-dev-a-gold-01.jsonl",
+        "--ask-continues"
+      ],
+      "reason": "Retest existing flag on retained native control",
+      "conditions": [
+        "Mac model slot free",
+        "10-case smoke passed",
+        "freeze exact best-control flags and provenance before launch",
+        "P2 new rounds <10; consecutive discards <3; before Nov6"
+      ],
+      "status": "complete",
+      "resumed_at": "2026-11-02T17:18:04+07:00",
+      "resume_report": "research/lifemate/e2n-resume-t002-01.json",
+      "decision": "discard",
+      "completed_at": "2026-11-02T17:33:10+07:00",
+      "scored_at": "2026-11-02T17:53:51+07:00",
+      "summary": "research/lifemate/e2n-ask-continues-dev-a-summary.json",
+      "gate": "research/lifemate/e2n-dev-a-gate-01.json"
+    },
+    {
+      "id": "E3n-dev-A-gold-01",
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--manifest",
+        "outputs/dev-ab.json",
+        "--partition",
+        "dev-A",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--resume",
+        "--output",
+        "outputs/e3n-dev-a-gold-01.jsonl",
+        "--recheck-empty-done"
+      ],
+      "reason": "Retest existing flag on retained native control",
+      "conditions": [
+        "Mac model slot free",
+        "10-case smoke passed",
+        "freeze exact best-control flags and provenance before launch",
+        "P2 new rounds <10; consecutive discards <3; before Nov6"
+      ],
+      "status": "complete",
+      "plan": "research/lifemate/e3n-experiment-plan.json",
+      "smoke": "research/lifemate/e3n-smoke-01.json",
+      "started": "2026-11-02T18:25:39+07:00",
+      "job_report": "research/lifemate/e3n-launch-01.json",
+      "decision": "discard",
+      "completed_at": "2026-11-02T19:02:33+07:00",
+      "scored_at": "2026-11-02T19:21:05+07:00",
+      "summary": "research/lifemate/e3n-recheck-empty-done-dev-a-summary.json",
+      "gate": "research/lifemate/e3n-dev-a-gate-01.json"
+    },
+    {
+      "id": "P4-train-ASR-01",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/transcribe_training.py",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--manifest",
+        "outputs/p4-training-partition-01/manifest.json",
+        "--asr-model",
+        "models/qwen3-asr-0.6b-8bit",
+        "--output-dir",
+        "outputs/p4-train-asr-01",
+        "--resume"
+      ],
+      "reason": "P4 G3 requires train ASR before slot filtering and LoRA; run early if P2 job slot permits, by Nov4 night",
+      "conditions": [
+        "Mac model slot free",
+        "script tests passed",
+        "preserve source and provenance throughout resume"
+      ],
+      "status": "planned",
+      "last_slot_check_at": "2026-11-02T19:46:44+07:00",
+      "waiting_evidence": ".codex-orchestrator/verification/T009-wait-02/acceptance.json",
+      "recheck_after_s": 1800,
+      "slot_release_note": "E3n completed; G1 control supervisor44118/worker44121 started19:37:59 VN now holds the model slot. Recheck current PID/start/command and provenance before any ASR launch."
+    },
+    {
+      "id": "T004-E9-integrate",
+      "command": [
+        "git",
+        "apply",
+        "research/lifemate/e9-ask-policy-fix-prepared.patch"
+      ],
+      "reason": "Integrate default-off CLI/pipeline/native E9 and 7 unit tests after active model source is released.",
+      "conditions": [
+        "No model job using src/lifemate; verify PID/command/start identity and E2n complete outputs",
+        "Validate base hashes from T004 evidence and git apply --check",
+        "Run full unittest/no-dev-leak/Ruff then commit and push"
+      ],
+      "status": "complete",
+      "completed_at": "2026-11-02T18:05:45+07:00",
+      "report": "research/lifemate/e9-ask-policy-integration-01.json",
+      "integration_method": "Manual integration over E10; historical patch preserved and must not be reapplied.",
+      "commit": "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1",
+      "verification": ".codex-orchestrator/verification/T004-e9-integration-01/acceptance.json"
+    },
+    {
+      "id": "E3n-smoke-01",
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--manifest",
+        "outputs/dev-a-smoke10.json",
+        "--partition",
+        "dev-A",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--resume",
+        "--output",
+        "outputs/e3n-smoke-01.jsonl",
+        "--recheck-empty-done"
+      ],
+      "reason": "Crash-only smoke before E3n native experiment",
+      "conditions": [
+        "Single model slot free",
+        "219 tests and Ruff passed"
+      ],
+      "status": "complete",
+      "report": "research/lifemate/e3n-smoke-01.json"
+    },
+    {
+      "id": "G1-control-dev-B-gold-01",
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--manifest",
+        "outputs/dev-ab.json",
+        "--partition",
+        "dev-B",
+        "--backend",
+        "mlx",
+        "--controller",
+        "baseline",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--resume",
+        "--output",
+        "outputs/g1-control-dev-b-gold-01.jsonl"
+      ],
+      "reason": "G1 v3 section7.3 confirmation of frozen C1 against G0 baseline on identical80 dev-B IDs; prepaid pair use2/6.",
+      "conditions": [
+        "Mac model slot free; verify PID/command/start",
+        "Pinned source/model/data hashes and reserved command fingerprint unchanged",
+        "T008 launch with detach_job/launch_job and --resume",
+        "Reservation and both member reservation events journaled"
+      ],
+      "status": "running",
+      "pair_id": "G1-baseline-C1-dev-B-gold-01"
+    },
+    {
+      "id": "G1-C1-dev-B-gold-01",
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--manifest",
+        "outputs/dev-ab.json",
+        "--partition",
+        "dev-B",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--resume",
+        "--output",
+        "outputs/g1-c1-dev-b-gold-01.jsonl"
+      ],
+      "reason": "G1 v3 section7.3 confirmation of frozen C1 against G0 baseline on identical80 dev-B IDs; prepaid pair use2/6.",
+      "conditions": [
+        "Mac model slot free; verify PID/command/start",
+        "Pinned source/model/data hashes and reserved command fingerprint unchanged",
+        "T008 launch with detach_job/launch_job and --resume",
+        "Control complete before candidate launch"
+      ],
+      "status": "reserved-not-started",
+      "pair_id": "G1-baseline-C1-dev-B-gold-01"
+    }
+  ],
+  "p2_v3": {
+    "new_iterations": 3,
+    "max_iterations": 10,
+    "consecutive_discards": 3,
+    "deadline": "2026-11-05T23:59:59+07:00",
+    "plateau_reached": true,
+    "last_decision": "E3n discarded; P2 frozen on C1",
+    "last_decision_at": "2026-11-02T19:21:05+07:00",
+    "frozen": true,
+    "frozen_at": "2026-11-02T19:21:05+07:00",
+    "frozen_best": "C1",
+    "status": "frozen-after-three-consecutive-discards"
+  },
+  "cli_handoff_prompt": "research/lifemate/codex-cli-resume-prompt.md",
+  "work_in_progress": {
+    "files": [],
+    "status": "T001 cleanup committed and pushed: prompt preserved byte-for-byte; trainer library and 9 CPU tests complete; original WIP retained in verification evidence.",
+    "last_completed_checks": "195 unittest/no skips; Ruff lint and format pass",
+    "backup": ".codex-orchestrator/verification/T001-20261102T165752/completion_trainer.py.before"
+  },
+  "latency_analysis": {
+    "status": "complete",
+    "native_prefill_elapsed_fraction": 0.6570593597357912,
+    "native_length_fraction": 0.008583690987124463,
+    "baseline_e2_ask_continued_samples": 24,
+    "l1_prompt_token_reduction_fraction": 0.18282284049834363,
+    "fixed_system_tokens": 376,
+    "hypothesis": "L1 measured and discarded: lower score; preserve token savings as measurement only. C1 retained.",
+    "token_audit": "research/lifemate/l1-token-audit-02.json"
+  },
+  "resume": {
+    "at": "2026-11-02T16:59:31+07:00",
+    "source": ".codex-orchestrator/GOAL.md",
+    "model_jobs_verified_absent": true,
+    "wip_preserved": true,
+    "verified_at": "2026-11-02T16:59:31+07:00",
+    "last_identity_verified_at": "2026-11-02T15:00:39+07:00",
+    "reason": "GOAL.md section 0: orchestrator RESUME authorized; T001 only",
+    "pid_evidence": ".codex-orchestrator/verification/T001-20261102T165752/pid-identities.json"
+  },
+  "g1_pair_reservation": {
+    "script": "scripts/reserve_g1_pair.py",
+    "status": "control-running-candidate-reserved",
+    "tests": 3,
+    "pair_id": "G1-baseline-C1-dev-B-gold-01",
+    "report": "research/lifemate/g1-reservation-01.json",
+    "plan": "research/lifemate/g1-confirmation-plan-01.json"
+  },
+  "kaggle": {
+    "checked_at": "2026-11-02T13:34:49+07:00",
+    "cli_available": false,
+    "credential_configured": false,
+    "status": "prepare-artifacts-offline",
+    "cuda_verified": false
+  },
+  "session_scope": "Sequential orchestrator workers authorized by GOAL section 0; this worker must not call Codex/subagents/helpers/other AI. T001 only; Kaggle artifact preparation only.",
+  "cuda_preparation": {
+    "status": "ready-not-executed",
+    "bundle": "outputs/cuda-latency-c1-02",
+    "report": "research/lifemate/cuda-latency-preparation-01.json",
+    "instructions": "docs/kaggle-latency.md",
+    "g5_passed": false
+  },
+  "wip": {
+    "files": [
+      "scripts/build_trajectories.py",
+      "scripts/build_asr_trajectories.py",
+      "tests/test_asr_trajectories.py"
+    ],
+    "status": "Reviewed, hardened ASR model byte provenance, 174 tests and Ruff passed; implementation complete; actual ASR/export pending",
+    "scope": "CPU-only ASR augmentation and native compact rendering; source src/lifemate unchanged"
+  },
+  "resumed_at": "2026-11-02T16:59:31+07:00",
+  "resume_history": [
+    {
+      "at": "2026-11-02T14:54:07+07:00",
+      "reason": "User explicit resume in same chat",
+      "run_id": "E2n-dev-A-gold-01",
+      "paired_samples": 50,
+      "source_model_dataset_verified": true,
+      "preserved_prefixes": {
+        "outputs/e2n-dev-a-gold-01.jsonl": {
+          "bytes": 17969,
+          "sha256": "10bdd6db24cd96223c7c89d8d538d51cd6a182419383812bc5a4288bc06d8a8c"
+        },
+        "outputs/e2n-dev-a-gold-01.traces.jsonl": {
+          "bytes": 174686,
+          "sha256": "ac9162c9368c48e5f80025747d4e3b72aef554848a6e237f3dac144703312d88"
+        }
+      }
+    },
+    {
+      "at": "2026-11-02T16:59:31+07:00",
+      "reason": "GOAL.md section 0: orchestrator RESUME authorized; T001 only",
+      "source": ".codex-orchestrator/GOAL.md",
+      "model_jobs_verified_absent": true,
+      "pid_evidence": ".codex-orchestrator/verification/T001-20261102T165752/pid-identities.json",
+      "wip_preserved": true
+    }
+  ],
+  "p5_preparation": {
+    "static_plan": "research/lifemate/p5-lora-static-plan-01.json",
+    "status": "T012-trainer-complete-CPU-tested",
+    "training_started": false,
+    "module_count": 124,
+    "planned_adapter_parameters": 16232448,
+    "remaining": [
+      "G1/G3 and final controller selection",
+      "Real-model runner with frozen source/model/tokenizer/data/runtime provenance and original-train loader",
+      "BF16 availability, memory measurement, smoke50 and real LoRA training/evaluation"
+    ],
+    "checkpoint_storage": "research/lifemate/p5-checkpoint-storage-01.json",
+    "checkpoint_status": "Exclusive-end trainer integrated; synthetic LoRA frozen-base/Adam/dropout resume and early-stop continuity verified; source membership pinned",
+    "trainer_report": "research/lifemate/p5-completion-trainer-02.json",
+    "trainer_report_history": [
+      "research/lifemate/p5-completion-trainer-01.json",
+      "research/lifemate/p5-completion-trainer-02.json"
+    ]
+  },
+  "orchestrator_authorization": {
+    "source": ".codex-orchestrator/GOAL.md section 0",
+    "resumed_at": "2026-11-02T16:59:31+07:00",
+    "scope": "Sequential codex exec workers are authorized; this worker cannot invoke Codex/subagents/helpers/other AI."
+  },
+  "t001_verification": {
+    "evidence_dir": ".codex-orchestrator/verification/T001-20261102T165752",
+    "report": "research/lifemate/p5-completion-trainer-01.json",
+    "status": "passed-on-committed-pushed-HEAD",
+    "tests": 195,
+    "commit": "ca78707e012c2819248c89e0f7eeb7c3c939aa45",
+    "skips": 0,
+    "ruff": "pass",
+    "format": "pass",
+    "remote_verified_at": "2026-11-02T17:08:05+07:00"
+  },
+  "t002_verification": {
+    "status": "DONE",
+    "at": "2026-11-02T17:53:51+07:00",
+    "evidence": ".codex-orchestrator/verification/T002-final-01",
+    "report": "research/lifemate/e2n-ask-continues-dev-a-summary.json",
+    "acceptance": ".codex-orchestrator/verification/T002-final-01/acceptance.json",
+    "integrity_checks": 29,
+    "tests": 211,
+    "ruff": "PASS",
+    "decision": "discard",
+    "samples": 152,
+    "best": "C1",
+    "consecutive_discards": 2,
+    "model_started_this_entry": false,
+    "new_heldout_uses": 0,
+    "commit": "124485c34e6a50154e7e84f4f81687664432a380",
+    "remote_verified_at": "2026-11-02T17:56:26+07:00",
+    "recheck_after_s": 1800
+  },
+  "t004_verification": {
+    "status": "DONE",
+    "at": "2026-11-02T18:05:45+07:00",
+    "report": "research/lifemate/e9-ask-policy-integration-01.json",
+    "evidence": ".codex-orchestrator/verification/T004-e9-integration-01",
+    "tests": 219,
+    "new_tests": 8,
+    "no_dev_leak_tests": 2,
+    "ruff": "PASS",
+    "flag": "--ask-policy-fix",
+    "default": false,
+    "model_started": false,
+    "heldout_use": false,
+    "preparation": {
+      "commit": "bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04",
+      "report": "research/lifemate/e9-ask-policy-preparation-01.json",
+      "evidence": ".codex-orchestrator/verification/T004-e9-01"
+    },
+    "commit": "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1",
+    "remote_verified_at": "2026-11-02T18:08:45+07:00",
+    "acceptance": ".codex-orchestrator/verification/T004-e9-integration-01/acceptance.json"
+  },
+  "t006_verification": {
+    "status": "WAITING",
+    "at": "2026-11-02T17:41:57+07:00",
+    "report": "research/lifemate/e10-argument-normalization-01.json",
+    "evidence": ".codex-orchestrator/verification/T006-e10-01",
+    "tests": 211,
+    "new_tests": 16,
+    "no_dev_leak_tests": 2,
+    "ruff": "PASS",
+    "model_started": false,
+    "heldout_use": false,
+    "flag": "--normalize-arguments",
+    "default": false,
+    "e9_rebase_required": false,
+    "commit": "49a6e3885138bc41eb3670098ac1918551353467",
+    "remote_verified_at": "2026-11-02T17:43:56+07:00",
+    "acceptance": ".codex-orchestrator/verification/T006-e10-01/acceptance.json",
+    "e9_rebase_resolved_by": "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1",
+    "correction": "research/lifemate/e10-parent-schema-fix-preparation-02.json"
+  },
+  "last_experiment": {
+    "id": "E3n-dev-A-gold-01",
+    "status": "complete",
+    "factor": "recheck_empty_done only",
+    "control": "C1",
+    "plan": "research/lifemate/e3n-experiment-plan.json",
+    "smoke": "research/lifemate/e3n-smoke-01.json",
+    "reserved_at": "2026-11-02T18:25:32+07:00",
+    "p2_iteration": 3,
+    "job_report": "research/lifemate/e3n-launch-01.json",
+    "started": "2026-11-02T18:25:39+07:00",
+    "decision": "discard",
+    "completed_at": "2026-11-02T19:02:33+07:00",
+    "scored_at": "2026-11-02T19:21:05+07:00",
+    "summary": "research/lifemate/e3n-recheck-empty-done-dev-a-summary.json",
+    "gate": "research/lifemate/e3n-dev-a-gate-01.json",
+    "partition": "dev-A",
+    "mode": "gold-transcript-train-diagnostic"
+  },
+  "t002_resume_verification": {
+    "status": "WAITING",
+    "evidence": ".codex-orchestrator/verification/T002-resume-01",
+    "report": "research/lifemate/e2n-resume-t002-01.json",
+    "resumed_from": 87,
+    "recheck_after_s": 1200,
+    "commit": "791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e",
+    "acceptance": ".codex-orchestrator/verification/T002-resume-01/acceptance.json",
+    "verified_at": "2026-11-02T17:20:05+07:00"
+  },
+  "t003_verification": {
+    "status": "DONE",
+    "at": "2026-11-02T19:24:06+07:00",
+    "plan": "research/lifemate/e3n-experiment-plan.json",
+    "evidence": ".codex-orchestrator/verification/T003-final-01",
+    "smoke_samples": 10,
+    "smoke": "research/lifemate/e3n-smoke-01.json",
+    "tests": 225,
+    "ruff": "PASS",
+    "job": {
+      "id": "E3n-dev-A-gold-01",
+      "pid": 29817,
+      "identity": "Mon Nov  2 18:25:39 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E3n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e3n-dev-a-gold-01-worker.log --output outputs/e3n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-dev-a-gold-01.jsonl --recheck-empty-done",
+      "worker_pid": 29818,
+      "worker_identity": "Mon Nov  2 18:25:39 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-dev-a-gold-01.jsonl --recheck-empty-done",
+      "cmd": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--manifest",
+        "outputs/dev-ab.json",
+        "--partition",
+        "dev-A",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--resume",
+        "--output",
+        "outputs/e3n-dev-a-gold-01.jsonl",
+        "--recheck-empty-done"
+      ],
+      "log": "outputs/logs/e3n-dev-a-gold-01-worker.log",
+      "output": "outputs/e3n-dev-a-gold-01.jsonl",
+      "started": "2026-11-02T18:25:39+07:00",
+      "estimate": "unknown until measured",
+      "partition": "dev-A"
+    },
+    "launch_report": "research/lifemate/e3n-launch-01.json",
+    "acceptance": ".codex-orchestrator/verification/T003-final-01/acceptance.json",
+    "remaining": null,
+    "recheck_after_s": 1800,
+    "commit": "09c7b64e40e574e285d91363d35082e5291c8449",
+    "pushed": true,
+    "remote_head": "09c7b64e40e574e285d91363d35082e5291c8449",
+    "completed_at_check": 152,
+    "summary": "research/lifemate/e3n-recheck-empty-done-dev-a-summary.json",
+    "gate": "research/lifemate/e3n-dev-a-gate-01.json",
+    "integrity_checks": 31
+  },
+  "t009_verification": {
+    "status": "WAITING",
+    "checked_at": "2026-11-02T19:46:44+07:00",
+    "evidence": ".codex-orchestrator/verification/T009-wait-02/acceptance.json",
+    "blocking_job": "G1-control-dev-B-gold-01",
+    "supervisor_pid": 44118,
+    "worker_pid": 44121,
+    "started": "2026-11-02T19:37:59+07:00",
+    "no_model_launched": true,
+    "recheck_after_s": 1800,
+    "acceptance_complete": false,
+    "preflight_note": "Historical preflight is not launch provenance; revalidate current source/model/audio hashes at launch. No ASR output exists.",
+    "tests": "Not rerun: documentation/state-only waiting step; no code changes.",
+    "waiting_documentation_only": true,
+    "commit": "00c7288a856dee2487536aee501056be8da6e7cd",
+    "pushed_at": "2026-11-02T19:51:14+07:00",
+    "remote_head": "00c7288a856dee2487536aee501056be8da6e7cd",
+    "final_evidence": ".codex-orchestrator/verification/T009-wait-02/final.json"
+  },
+  "t006_parent_schema_fix": {
+    "status": "WAITING",
+    "at": "2026-11-02T18:45:07+07:00",
+    "report": "research/lifemate/e10-parent-schema-fix-preparation-02.json",
+    "evidence": ".codex-orchestrator/verification/T006-e10-parent-schema-02",
+    "patch": ".codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch",
+    "patch_sha256": "aa46eabb74cf4dd8ed4b20f66d40c891fbaa6fd5c960131249c8c5141f618cd0",
+    "source_base_commit": "eaf0d759fd46cb102c1f18b01316fb896bfea024",
+    "staged_tests": 222,
+    "staged_no_dev_leak_tests": 2,
+    "live_tests": 219,
+    "ruff": "PASS",
+    "new_tests": 3,
+    "source_integrated": false,
+    "waiting_on": {
+      "id": "E3n-dev-A-gold-01",
+      "pid": 29817,
+      "worker_pid": 29818,
+      "started": "2026-11-02T18:25:39+07:00",
+      "log": "outputs/logs/e3n-dev-a-gold-01-worker.log",
+      "output": "outputs/e3n-dev-a-gold-01.jsonl"
+    },
+    "recheck_after_s": 1800,
+    "next_action": [
+      "Verify E3n supervisor/worker identity and completion before touching source.",
+      "Check patch manifest against live files, apply patch after job exit, rerun full suite + Ruff + no-dev-leak.",
+      "Update state/HANDOFF, commit and push integrated fix; T006 remains WAITING until this is done."
+    ],
+    "model_started": false,
+    "heldout_use": false,
+    "preparation_commit": "18da40cc34148617ecb9c07e5d9e54adb1e2d635",
+    "remote_verified_at": "2026-11-02T18:47:36+07:00",
+    "acceptance": ".codex-orchestrator/verification/T006-e10-parent-schema-02/acceptance.json"
+  },
+  "t012_verification": {
+    "status": "DONE",
+    "at": "2026-11-02T18:57:50+07:00",
+    "report": "research/lifemate/p5-completion-trainer-02.json",
+    "evidence_dir": ".codex-orchestrator/verification/T012-trainer-01",
+    "tests": 225,
+    "trainer_tests": 15,
+    "skips": 0,
+    "ruff": "PASS",
+    "format": "PASS",
+    "model_job_launched": false,
+    "commit": "979d2d76ed08af8554ec15369a0af46c546daf10",
+    "remote_head": "979d2d76ed08af8554ec15369a0af46c546daf10",
+    "acceptance": ".codex-orchestrator/verification/T012-trainer-01/acceptance.json",
+    "remote_verified_at": "2026-11-02T18:57:50+07:00",
+    "worktree_clean": true,
+    "source_matches_tested_hashes": true
+  },
+  "p2_stop_history": [
+    {
+      "rule": "prompt section6.4: baseline remains retained after E1-E3",
+      "three_consecutive_discarded": true,
+      "g1_passed": false,
+      "at": "2026-11-02T12:23:06+07:00",
+      "active": false,
+      "superseded_by": "v3 section1.3 and2.1"
+    }
+  ],
+  "pending_gate": "G1",
+  "g1_pairs": {
+    "G1-baseline-C1-dev-B-gold-01": {
+      "members": {
+        "control": {
+          "id": "G1-control-dev-B-gold-01",
+          "partition": "dev-B",
+          "purpose": "g1-confirmation",
+          "fingerprint": "5cdb31624d95a74cfdbaae68668ba397aaec01b5b296f79b0c6c2eac84a61665"
+        },
+        "candidate": {
+          "id": "G1-C1-dev-B-gold-01",
+          "partition": "dev-B",
+          "purpose": "g1-confirmation",
+          "fingerprint": "1ad9093667a86315081d07425af2b95e771c59181b6700752704ac3f30d8293f"
+        }
+      },
+      "reserved_at": "2026-11-02T19:34:51+07:00",
+      "charged_uses": 1
+    }
+  },
+  "g1_confirmation": {
+    "task": "T008",
+    "pair_id": "G1-baseline-C1-dev-B-gold-01",
+    "plan": "research/lifemate/g1-confirmation-plan-01.json",
+    "reservation_report": "research/lifemate/g1-reservation-01.json",
+    "status": "control-running",
+    "source_frozen_through_both_members": true,
+    "source_snapshot": "outputs/g1-source-01/lifemate",
+    "members": {
+      "control": {
+        "id": "G1-control-dev-B-gold-01",
+        "status": "running",
+        "job": {
+          "id": "G1-control-dev-B-gold-01",
+          "pid": 44118,
+          "identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id G1-control-dev-B-gold-01 --partition dev-B --purpose g1-confirmation --log outputs/logs/g1-control-dev-b-gold-01-worker.log --output outputs/g1-control-dev-b-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+          "worker_pid": 44121,
+          "worker_identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+          "cmd": [
+            ".venv-full/bin/python",
+            "-m",
+            "lifemate.cli",
+            "infer",
+            "--root",
+            "/Users/bao/Downloads/train+public_test",
+            "--manifest",
+            "outputs/dev-ab.json",
+            "--partition",
+            "dev-B",
+            "--backend",
+            "mlx",
+            "--controller",
+            "baseline",
+            "--model",
+            "models/qwen3.5-4b-4bit",
+            "--timeout",
+            "30",
+            "--max-tokens",
+            "256",
+            "--resume",
+            "--output",
+            "outputs/g1-control-dev-b-gold-01.jsonl"
+          ],
+          "log": "outputs/logs/g1-control-dev-b-gold-01-worker.log",
+          "output": "outputs/g1-control-dev-b-gold-01.jsonl",
+          "started": "2026-11-02T19:37:59+07:00",
+          "estimate": "unknown until measured",
+          "partition": "dev-B"
+        },
+        "run_metadata": "outputs/g1-control-dev-b-gold-01.run.json"
+      },
+      "candidate": {
+        "id": "G1-C1-dev-B-gold-01",
+        "status": "reserved-not-started"
+      }
+    },
+    "g1_passed": false,
+    "launch_report": "research/lifemate/g1-control-launch-01.json",
+    "source_commit": "bf4b9bf48bc59f67a3fc151b484fb48a294eb660",
+    "recheck_after_s": 1200
+  },
+  "t008_verification": {
+    "at": "2026-11-02T19:43:10+07:00",
+    "status": "WAITING",
+    "acceptance": ".codex-orchestrator/verification/T008-launch-01/acceptance.json",
+    "reservation_commit": "bf4b9bf48bc59f67a3fc151b484fb48a294eb660",
+    "commit": "e7d80c4dba20fcfd0908a7650a606546279cad70",
+    "remote_head": "e7d80c4dba20fcfd0908a7650a606546279cad70",
+    "tests": 225,
+    "ruff": "PASS",
+    "counts_at_verification": {
+      "jsonl": 27,
+      "traces.jsonl": 27
+    },
+    "recheck_after_s": 1200
+  },
+  "t009_verification_history": [
+    {
+      "status": "WAITING",
+      "checked_at": "2026-11-02T18:31:04+07:00",
+      "evidence": ".codex-orchestrator/verification/T009-wait-01/acceptance.json",
+      "blocking_job": "E3n-dev-A-gold-01",
+      "supervisor_pid": 29817,
+      "worker_pid": 29818,
+      "no_model_launched": true,
+      "recheck_after_s": 2400,
+      "acceptance_complete": false,
+      "preflight_note": "Historical script hash differs after later implementation changes; revalidate full current provenance at launch. No ASR checkpoint exists.",
+      "tests": "Not rerun: documentation/state-only waiting step; active model source unchanged.",
+      "commit": "eaf0d759fd46cb102c1f18b01316fb896bfea024",
+      "pushed_at": "2026-11-02T18:32:33+07:00",
+      "remote_head": "eaf0d759fd46cb102c1f18b01316fb896bfea024",
+      "waiting_documentation_only": true
+    }
+  ],
+  "t005_verification": {
+    "status": "DONE",
+    "at": "2026-11-02T19:56:54+07:00",
+    "decision": "skip-after-v3-plateau",
+    "reason": "Skip E9 smoke and full dev-A inference under v3 sections 1.3 and 7.2: L1, E2n and E3n were discarded consecutively, reaching the three-discard plateau. P2 is frozen on C1 although only 3/10 new iterations were used and the Nov 5 deadline has not passed.",
+    "report": "research/lifemate/e9-dev-a-skip-01.json",
+    "evidence": ".codex-orchestrator/verification/T005-e9-skip-01",
+    "acceptance": ".codex-orchestrator/verification/T005-e9-skip-01/acceptance.json",
+    "journal_id": "T005-E9-skip-01",
+    "model_launched": false,
+    "samples": 0,
+    "tests": 225,
+    "ruff": "PASS",
+    "commit": "99bdd734a8b95d633ee8d7bc89b07169ec71e78e",
+    "pushed": true,
+    "remote_head": "99bdd734a8b95d633ee8d7bc89b07169ec71e78e",
+    "verified_at": "2026-11-02T20:00:34+07:00",
+    "final_evidence": ".codex-orchestrator/verification/T005-e9-skip-01/final.json"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "mode": "gold-transcript-train-diagnostic",
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/dev-ab.json",
+    "partition": "dev-A",
+    "limit": null,
+    "output": "outputs/m7-r1-gold-v5-01.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "no_prefix_cache": false,
+    "controller": "native",
+    "model": "/Users/bao/Documents/ChatGPT/zaic/models/qwen3.5-4b-4bit",
+    "transcripts": null,
+    "asr_model": null,
+    "asr_language": "Vietnamese",
+    "asr_backend": "mlx",
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "block_repeated_calls": true,
+    "soft_stop_seconds": 0.0,
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "context_limit": 16384,
+    "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+    "fewshot_token_budget": 2048,
+    "min_generation_seconds": 3.0,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": true,
+    "fewshot_provenance": {
+      "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+      "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+      "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+    }
+  },
+  "commit": "ebfa4e4a868df71299a325bf5053b753707a4c28",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+    "asr.py": "2e1beeff52bbd51cbf4e5e1167075dbe0b5be5554af0b53ef6cd034368b421bf",
+    "backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "cli.py": "422518a66dc61e137194f79ac840fd77cd642cb9c74c82bd45e8d8c2d6019cda",
+    "data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+    "native_agent.py": "86fa4349f53b012f373f35f1e4c8fc6912bc7f9f595e8de0cf5a4cf2e0efde8d",
+    "pipeline.py": "bf6a110fabe5ef74b84d51ffcf4528cd002985d2979b8af591977133b26489ec",
+    "run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "models": {
+    "llm": {
+      "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "directory": "qwen3.5-4b-4bit",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_parameter_count": 4659865088,
+      "license": "Apache-2.0 (upstream Qwen model)"
+    },
+    "asr": {},
+    "declared_parameters": 4659865088,
+    "status": "declared manifest check; not an independent tensor audit"
+  },
+  "samples": 152,
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c",
+  "manifest_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+  "transcripts_sha256": null,
+  "deadline_note": "live-audio includes user-history ASR; model load separate; cooperative deadline",
+  "resume_note": "train development only; unpaired partial attempts backed up before retry",
+  "created_at": "2026-11-03T13:36:12+00:00",
+  "resumed_at": [],
+  "status": "complete",
+  "load_events": [
+    {
+      "at": "2026-11-03T13:36:17+00:00",
+      "model_load_seconds": 4.163,
+      "asr_load_seconds": 0.0
+    }
+  ],
+  "model_load_seconds": 4.163,
+  "asr_load_seconds": 0.0,
+  "completed_at": "2026-11-03T14:17:41+00:00"
+}

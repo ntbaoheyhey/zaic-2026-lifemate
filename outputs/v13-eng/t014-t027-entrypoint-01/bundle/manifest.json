@@ -1,0 +1,81 @@
+{
+  "arms": {
+    "e5-sequence": {
+      "configuration": "plans/e5-sequence-config.json",
+      "configuration_sha256": "1e5e6c6be33bf78d7ea76dada1c3dcaabf6e42febd6fa955cb1580deae02dfda",
+      "data": "data/e5.jsonl",
+      "plan": "plans/e5-sequence-plan.json",
+      "plan_sha256": "c55d0dbdb9bfd1bcdba03e45394f86beff1078b440291c02688d56c6c164cc4f"
+    },
+    "e5-token": {
+      "configuration": "plans/e5-token-config.json",
+      "configuration_sha256": "60843d320e321d7862f59fbaaa217c2416afbdcda5d1a988bc43a91535681d11",
+      "data": "data/e5.jsonl",
+      "plan": "plans/e5-token-plan.json",
+      "plan_sha256": "2df5c8e714d40abca5bec0897ffb659171fa4f181ddf8df5d5ad31743366b014"
+    },
+    "mmr-sequence": {
+      "configuration": "plans/mmr-sequence-config.json",
+      "configuration_sha256": "af74b989b19946646b73a94f3feb1ff60379ad38bfc5b766236540600d8ec7a3",
+      "data": "data/mmr.jsonl",
+      "plan": "plans/mmr-sequence-plan.json",
+      "plan_sha256": "f1758acf980504fa43e18f77b3f7016ed16b900700f67ddf197b1b2a4daa2f77"
+    }
+  },
+  "eligible_sources": "evidence/eligible.json",
+  "files": {
+    "README.md": "ca9bf55e15afe921e5a191e6fc2b599ef397f0e0be32d8051db974494d46d1d1",
+    "approval-template.json": "d5b2ae9e2cc600dfa08e03717952614f4c4b4db1d9f80f4d722e86468dbaf02b",
+    "data/e5.jsonl": "1c6ec8626d30c7a6b9116b1b6760fd5d440a70deea678e40d1e41331f361601c",
+    "data/mmr.jsonl": "33d2936d0dc6cf46de6ca10668b83e876edc4b5ddd5d1cef72271cb714794f25",
+    "evidence/eligible.json": "edd898d2f1bb32966ce7c195d1c4accec93e1c77cf84c644799ae2613dcf2699",
+    "evidence/token-parity.jsonl": "84d7be7f3f8cf0b041ab917c9a524e3c88156a42642d183b06b258afea3c028c",
+    "plans/e5-sequence-config.json": "b807783ecaa0f54b61d976c5ecb05ac39d19548e076fafac6d165a3c4d65cd8b",
+    "plans/e5-sequence-plan.json": "7c6c3f6b7caf12005117ad3cbd9eac9c5c03d6da04ac0045d06af8dbfe93db1f",
+    "plans/e5-token-config.json": "39d2faaae785aa0e64acab977e5122df88f0ff3e07500095fa499628b5c06c47",
+    "plans/e5-token-plan.json": "e2dc7e40e3d4e9cb563c334f8c8a81a5b6d11e63ae9adc3cbf4b7fe2e2c2b007",
+    "plans/mmr-sequence-config.json": "5e612dd63eba454f2450113cc177dff95e10cc2945d4c5ffd559258e185c04e3",
+    "plans/mmr-sequence-plan.json": "0169fbb2c3f539d5367679824b97d79dfdad885934863999f12aba9592703c39",
+    "runtime/readiness-config.json": "ce9458ef090aa106c01d233721715eaff050ac2cca6350aafb3ab066a14d77f7",
+    "runtime/requirements.txt": "412700bae7f127d24588a9fddd026c87d20f66b41213a89fd4621ee0409544ac",
+    "scripts/autopilot_state.py": "2e26c4397db24bef4590625bd6b87d8032babbfb0e6d646210bdf40ac1098757",
+    "scripts/completion_dataset.py": "e526757e48d9caeee5a268a8a96fa045f82086c698160e58dd899aef11862109",
+    "scripts/multi_epoch_cuda.py": "01ee8211fa5adb6983db10c854cf0e144d1d1dab7f5e57d9c9d31443cca7bcee",
+    "scripts/multi_epoch_plan.py": "7e5d98f96781c2d2a2dc0edbad6f9b7e91584fecdc8a2a0cdb429a41808471d1",
+    "scripts/p2_fla_runtime.py": "8ce80ca0d06cab700ce2fc63517a87638c7010e6c17d90c254b972a0c687e44a",
+    "scripts/p2_training_runtime.py": "81b61d6459cebca4335e4a0dd6666026ddb69e3b700f5f5f0990e64957408737",
+    "scripts/strict_training_observer.py": "9f9ea4829538a9ba17cd763754d9a40234a13c27fd518cff7a14e8c709533908",
+    "scripts/train_lora_cuda.py": "04b7de79b421c8b50625e1e45cf0ea21e4f76d2b58e93883084f32fb027a5c08",
+    "scripts/v13_cuda_readiness.py": "3151bdd947f05c52bc725ca55d28169d352c356546c16b849629d0764f165fd2",
+    "scripts/v13_train_paired.py": "90512210d1b9594c8969a898c4723d8b34ec552d88c7aea55953d2051d49f00e",
+    "src/lifemate/fewshot.py": "cd9be753893e302145608757fea6b22d864d68152adfe340c1ca9b2d690d40bf",
+    "src/lifemate/native_agent.py": "454d79c44409f99db4b5df1451b49c4f6d582bbbfe73848ebedead3c958a209b",
+    "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46"
+  },
+  "launch_approved": false,
+  "parent_plans_manifest_sha256": "a9e933c5ec19b183a86a36fd60265b842a6f9adf4c9410e1cb5b2e88178054ef",
+  "parity_journal": "evidence/token-parity.jsonl",
+  "readiness_config": "runtime/readiness-config.json",
+  "scope": "local CPU preparation only",
+  "shared_control": {
+    "T-014": {
+      "configuration": "plans/e5-sequence-config.json",
+      "configuration_sha256": "1e5e6c6be33bf78d7ea76dada1c3dcaabf6e42febd6fa955cb1580deae02dfda",
+      "data": "data/e5.jsonl",
+      "plan": "plans/e5-sequence-plan.json",
+      "plan_sha256": "c55d0dbdb9bfd1bcdba03e45394f86beff1078b440291c02688d56c6c164cc4f"
+    },
+    "T-027": {
+      "configuration": "plans/e5-sequence-config.json",
+      "configuration_sha256": "1e5e6c6be33bf78d7ea76dada1c3dcaabf6e42febd6fa955cb1580deae02dfda",
+      "data": "data/e5.jsonl",
+      "plan": "plans/e5-sequence-plan.json",
+      "plan_sha256": "c55d0dbdb9bfd1bcdba03e45394f86beff1078b440291c02688d56c6c164cc4f"
+    }
+  },
+  "tickets": [
+    "T-014",
+    "T-027"
+  ],
+  "version": 1
+}

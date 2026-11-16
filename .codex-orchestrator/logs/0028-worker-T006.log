@@ -1,0 +1,2903 @@
+OpenAI Codex v0.166.0
+--------
+workdir: /Users/bao/Documents/ChatGPT/zaic
+model: gpt-6-astra
+provider: codexunlimit
+approval: never
+sandbox: danger-full-access
+reasoning effort: ultra
+reasoning summaries: none
+session id: 01a19c81-ccc7-7711-b4f3-b1a8c9cc3d78
+--------
+user
+ROLE: WORKER (fresh process, no memory). Do EXACTLY ONE task, then exit.
+Orchestrator state dir: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator (GOAL.md; queue.json is READ-ONLY for you; handoffs/, results/, verification/).
+Repo: /Users/bao/Documents/ChatGPT/zaic. Read first: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/GOAL.md, AGENTS.md, research/lifemate/HANDOFF.md (narrowly).
+Current time: 2026-11-02T20:45+07:00.
+
+TASK T006 [P1]: E10: implement deterministic argument normalisation flag (CPU only)
+Detail: v3 7.1 E10: coerce number/bool, case/space-insensitive enum match by the tool JSON schema before validation; never invent values. Default OFF, tests.
+Acceptance criteria:
+- Flag implemented, default OFF, tests for coercion and enum matching
+- Full suite + Ruff + no-dev-leak pass
+- Commit pushed
+GOAL link: criterion 2
+Attempt 2. Verifier feedback from earlier attempt (fix this first): Enabling --normalize-arguments breaks valid numeric/boolean native calls when the parent parameters schema contains allOf or patternProperties: deferred scalar text reaches validation unchanged. | Preserve ordinary typed decoding whenever normalization skips a parent schema, and add regression tests at the parent parameters-schema level before rerunning checks and pushing the fix.
+Previous WAITING note (a job you launched earlier; check its PID/start time/log first): Parent-schema decoding correction and three regressions prepared in isolation;222 tests+Ruff+no-dev-leak pass. E3n29817/29818 still uses immutable live source, so integration and code-fix commit/push await its exit. Preparation report/HANDOFF/journal pushed as 18da40cc34148617ecb9c07e5d9e54adb1e2d635.
+Dependency handoffs to read first (short):
+- /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T001.md
+- /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T006.md (your own earlier attempt)
+Check Git and outputs/autopilot-state.json first so you never duplicate a commit, run, held-out use or job.
+Self-check against EVERY acceptance criterion with real command output (logged to files). Do not claim what you did not run.
+After each finished step follow AGENTS.md: update state + HANDOFF, run full unittest + Ruff before code commits, commit, push.
+OUTPUT_FILE: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/results/T006.json
+WHEN DONE write that file:
+{"status":"DONE|WAITING|BLOCKED","summary":"...","evidence":["log paths / commands / commit"],
+"recheck_after_s":1800,"followups":[{"title":"...","detail":"...","acceptance_criteria":["..."],"priority":"P0-P3","why":"...","goal_link":"..."}]}
+and a SHORT handoff /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T006.md (<=40 lines: what changed, commit, job PID/log, how to verify, gotchas).
+WAITING = a detached model job (yours, or another task's holding the single model slot) must finish before the
+criteria can be checked; set recheck_after_s (300-7200) to the expected remaining time. You will be restarted later.
+followups: max 3, only real bugs/gaps/splits/missing dependencies that serve the GOAL; each MUST carry
+"goal_link":"<which GOAL.md criterion it serves>". No scope creep, no unrelated features, no duplicates.
+BLOCKED only for things that truly need the user or are forbidden by SAFETY (record in HANDOFF "Viec nguoi dung lam sau").
+SAFETY (never cross; the repo AGENTS.md and research/lifemate/codex-mega-prompt-v3.md section 1 are binding):
+- Contest rules: agent input never contains label, final_state or *_environment/ files; one ToolEnv per sample, no
+  pick-best-of-N on the same sample; no human/model labelling; no external API at inference; LLM <5B and all inference
+  models <6B (count real tensors); training/few-shot/trajectories ONLY from the original train partition;
+  outputs/splits.json never changes; no hard-coded dev app/tool names/IDs/args (tests/test_no_dev_leak.py stays green).
+- Held-out budgets: dev-B at most 6 uses in total (reserve + journal BEFORE running); validation at most 2 candidates,
+  one audio run each, only at G5 (from 13/11). Read current counts in outputs/autopilot-state.json; never exceed them.
+- No new models/datasets beyond configs/models.json; no downloads of new weights; no money spent; no Kaggle/cloud
+  runs on the user's account (prepare notebooks + docs only); never submit to the contest portal.
+- Git: branch codex/lifemate-autopilot only; never merge into codex/lifemate-baseline or main, never force-push,
+  never rewrite history; draft PR #6 stays draft. Never commit data, audio, weights, raw traces or secrets.
+- Mac: ONLY ONE model/GPU job at a time (inference, ASR or training). Check PID + start time in state before
+  launching. Long jobs (> ~20 min) MUST be launched detached with scripts/launch_job.py / detach_job.py and
+  --resume, never in the foreground of this process. If the model slot is busy and the task needs it, or your
+  own job is still running, write status WAITING (see below) and exit. Never kill a job you did not start.
+- Never overwrite old experiment outputs; one factor per experiment; record every run in experiments.jsonl.
+- Ports: if anything needs a local server use ports 8700-8799 only (other projects run on this Mac).
+- Freeze: no model/controller change after 2026-11-15 23:59 Asia/Ho_Chi_Minh; after that only docs/bundle fixes.
+- Over-limit work is SKIPPED (one line in HANDOFF "Da bo qua vi vuot gioi han"), not asked about.
+NO subagents, workers, helpers, schedulers, automations or timers: you do the work yourself in this one process.
+Quiet commands: `cmd > <logfile> 2>&1; echo exit=$?` then read only the exit code + tail -n 30 or grep. Narrow
+reads (grep, sed -n, head); never cat large files or dump traces. Python: .venv-full/bin/python, Ruff: .venv/bin/ruff,
+tests need LIFEMATE_DATA_ROOT (see HANDOFF). Reply in English.
+codex
+I’ll check the handoffs, Git state, and recorded job identity first. If the model job has exited, I’ll apply the prepared decoding fix, run the required checks, and push the commit.
+exec
+/bin/zsh -lc "pwd; git status --short; git branch --show-current; git log -5 --oneline; sed -n '1,160p' .codex-orchestrator/GOAL.md; sed -n '1,180p' AGENTS.md; sed -n '1,150p' research/lifemate/HANDOFF.md; sed -n '1,200p' outputs/autopilot-state.json; sed -n '1,50p' .codex-orchestrator/handoffs/T001.md; sed -n '1,50p' .codex-orchestrator/handoffs/T006.md" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+/Users/bao/Documents/ChatGPT/zaic
+codex/lifemate-autopilot
+8214c9a Keep train ASR queued while the G1 candidate owns the model slot
+c98e3f2 Launch the reserved G1 C1 candidate and record waiting handoff
+e03ce05 Record the completed G1 baseline confirmation result
+99bdd73 Record E9 skip after the v3 P2 plateau
+00c7288 Keep train ASR queued while G1 holds the model slot
+# GOAL — LifeMate (Zalo AI Challenge 2026) — mega prompt cho orchestrator, freeze 16/11/2026
+
+Soạn 02/11/2026 16:20 VN từ kiểm tra thật repo `/Users/bao/Documents/ChatGPT/zaic` (HEAD `8676a95`,
+nhánh `codex/lifemate-autopilot`), `outputs/autopilot-state.json`, `research/lifemate/HANDOFF.md`,
+`experiments.jsonl`, `codex-mega-prompt-v3.md` và `codex-cli-resume-prompt.md` (bản người dùng sửa, chưa commit).
+Mọi con số dưới đây là **đã đo/đã commit lúc soạn**; bạn vẫn phải kiểm lại bằng git và state, không tin mù.
+
+Bạn là một tiến trình `codex exec` do orchestrator gọi (Planner/Worker/Verifier/Auditor). Bộ nhớ nằm trên đĩa:
+file này, `AGENTS.md`, HANDOFF, state, journal, và `.codex-orchestrator/handoffs/`. Không có chat để nhớ.
+
+---
+
+## 0. Ủy quyền mới của người dùng (02/11/2026) — đọc trước
+
+1. **RESUME đã được duyệt.** Trạng thái PAUSED lúc 15:03 VN kết thúc khi orchestrator chạy. Task đầu tiên chuyển
+   `status=running`, `user_paused=false`, ghi `resumed_at` qua `scripts/autopilot_state.py`, giữ mọi counter/lịch sử.
+2. **Kiến trúc orchestrator thay luật "chỉ một phiên".** Người dùng giao việc cho orchestrator: mỗi vai là một
+   `codex exec` mới, chạy tuần tự. Câu "không gọi phiên Codex khác" trong `codex-cli-resume-prompt.md`/HANDOFF
+   nghĩa là: **bạn** không được tự gọi Codex/subagent/helper/AI khác; orchestrator gọi bạn là hợp lệ.
+   Ghi một dòng như vậy vào HANDOFF khi resume.
+3. **Không còn điểm dừng hỏi người.** Việc vượt giới hạn thì bỏ qua và ghi vào HANDOFF mục
+   "Đã bỏ qua vì vượt giới hạn"; việc chỉ người làm được thì chuẩn bị đủ và ghi vào "Việc người dùng làm sau".
+4. Nếu người dùng muốn dừng: họ `touch .codex-orchestrator/STOP`. Bạn không tự tạo cờ đó.
+5. Thứ tự ưu tiên chỉ thị: file này > `codex-cli-resume-prompt.md` > `codex-mega-prompt-v3.md` > v2.1.
+   Luật thi và ngân sách held-out (mục 3) thì không bao giờ được nới.
+
+## 1. Trạng thái đã kiểm (02/11/2026 ~16:00 VN)
+
+**Hạ tầng & dữ liệu**
+- Dataset `/Users/bao/Downloads/train+public_test`. Python `.venv-full/bin/python`, Ruff `.venv/bin/ruff`.
+  Test: `LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests`
+  (lần cuối 186 test PASS, không skip; Ruff lint + format sạch ở `842158b`).
+- Split: `outputs/splits.json` SHA256 `5ebddbe4…96cfa4`, dev-A 152, dev-B 80, validation khóa.
+- Models (`configs/models.json`): `qwen3.5-4b` (MLX 4-bit), `qwen3-4b`, `qwen3-asr` (0.6B 8-bit). Không có model nào khác.
+- Draft PR #6 (`codex/lifemate-autopilot` → `codex/lifemate-baseline`), 48 commit, không merge.
+
+**Kết quả đã đo (dev-A gold, train-proxy scorer, chưa phải scorer chính thức)**
+| Run | Điểm | Timeout | Quyết định |
+|---|---|---|---|
+| G0 baseline control | 16,2171 | 12 (P95 30,03 s) | reference, G0 qua |
+| E0 do-nothing | 7,2368 | – | reference |
+| **C1 = E1 native** | **29,0883** (+12,87, CI95 [7,19; 18,83]) | 9 (P95 30,02 s) | **best**, promote theo luật v3 |
+| E2 ask-continues (baseline) | 16,2171 (Δ0) | 15 | discard |
+| E3 recheck-empty-done (baseline) | 16,2171 (Δ0) | 15 | discard |
+| L1 compact tool spec (native) | 26,2970 | 6 (P95 29,71 s) | discard (non-inferiority fail) |
+| E2n ask-continues (native) | **dở 87/152**, đã đặt chỗ, resume cùng provenance | – | chưa chấm |
+
+Điểm yếu đo được của C1: ask gần như không bao giờ đúng (meta recall 0/21, `ask_only` 0/7, `ask_plus_action` 12,4);
+`dev-A-rare` 22,8 (25 mẫu); prefill 65,7% thời gian; truncation 4/466 = 0,86% (E4n **không** đủ điều kiện >3%).
+
+**Đã chuẩn bị (CPU, có test) nhưng chưa chạy thật**
+- P4: partition 1026 train + 54 train-heldout; replay gold 1080 nguồn/2472 calls; 3370+182 ví dụ mỗi renderer;
+  loader completion-only; custom loss exclusive-end (`scripts/completion_loss.py`); gold export audit qua;
+  ASR train preflight 1080 nguồn/3516 audio (`P4-train-ASR-01` **planned, chưa chạy**); ASR augmentation +
+  ASR export audit có code/test. **G3 chưa qua** (thiếu ASR train, slot audit thật, render theo best sau G1).
+- P5: static LoRA plan (124 module/16 layer, ~16,2M tham số adapter, rank16/alpha32); checkpoint storage
+  resume bit-identical. **`scripts/completion_trainer.py` là WIP chưa commit, chưa test, Ruff còn lỗi (I001 + 2×B023).**
+- CUDA: bundle `outputs/cuda-latency-c1-02` (224 file, 152 dev-A, không label/final_state), `docs/kaggle-latency.md`.
+  Chưa đo CUDA/watchdog/audio. Người dùng chưa cho chạy Kaggle.
+- G1 pair reservation (baseline + candidate = 1 lần dev-B) có code + integration test, chưa dùng.
+
+**Ngân sách:** dev-B **1/6**, validation **0/2**, P2 v3 **2/10** vòng (L1 + E2n đặt chỗ), latency run **1/4**,
+consecutive discards **1**.
+**Worktree bẩn:** `research/lifemate/codex-cli-resume-prompt.md` (người dùng sửa — giữ nguyên, có thể commit
+nguyên văn), `scripts/completion_trainer.py` (untracked WIP). Không `git reset/clean/stash` làm mất WIP.
+
+## 2. Mục tiêu và tiêu chí hoàn thành cấp dự án (Auditor chấm từng mục)
+
+Hạn theo giờ Việt Nam. Tới hạn mà chưa xong: **đóng băng best hiện có, ghi lý do, sang mốc sau** — không kéo dài,
+không đánh dấu cổng chưa đủ bằng chứng là qua. "Xong" = có file/commit/journal kiểm được.
+
+1. **[P0, 02/11] Resume sạch:** state `running`, HANDOFF ghi ủy quyền mục 0, WIP trainer hoặc đã sửa + test + commit
+   hoặc vẫn untracked có ghi chú; test + Ruff xanh; push.
+2. **[P0, 05/11] P2 trên native xong:** E2n chạy tiếp từ 87/152 đến 152 (cùng provenance), chấm + bootstrap 1000 +
+   `check_gates.py` v3, quyết định ghi journal; E3n tương tự; tiếp các vòng theo taxonomy (ưu tiên E9 ask policy,
+   E10 chuẩn hoá argument, E5 few-shot train-only) trong giới hạn ≤10 vòng (đã dùng 2), ≤4 latency run (đã dùng 1),
+   plateau = 3 discard liên tiếp → đóng băng. Có `best` cuối P2 trong state.
+3. **[P0, 05/11] G1 quyết định:** cặp baseline + best trên 80 dev-B gold = **1 lần dùng (2/6)** qua reservation
+   đã có; kết quả và quyết định trong journal; nếu qua thì đổi mặc định CLI sang best (có test). Trượt thì không
+   chạy lại dev-B cho cùng cấu hình, ghi rủi ro.
+4. **[P0, 04/11 đêm → 06/11] G3:** ASR toàn bộ train (`P4-train-ASR-01`, `--resume`), slot audit thật, biến thể
+   ASR, leakage audit cuối, thống kê token, render theo best sau G1 → `research/lifemate/p4-g3.json`.
+5. **[P1, 06/11] G2 audio:** E7 (best với audio live, 152 dev-A, so control audio cùng tập), E8 slot audit dev-A,
+   E11 chỉ khi E8 cho thấy số/ngày/tiền mất nhiều. Ghi quyết định G2.
+6. **[P1, 06–10/11] P5/G4:** hoàn thiện trainer (custom loss + checkpoint resume), smoke 50 bước, LoRA chạy đêm,
+   đánh giá dev-A gold + audio, G4 (dev-B audio 3/6 chỉ khi các mục khác của G4 qua). Không qua sau 3 lần chỉnh
+   → giữ bản không fine-tune, ghi lý do. Kết quả nào cũng phải được ghi.
+7. **[P1, 11–12/11] Track L CUDA:** rebuild bundle theo best cuối, notebook + `docs/kaggle-latency.md` đủ để
+   người dùng tự chạy; watchdog cứng 30 s trong code nộp có test. Đo CUDA thật chỉ khi người dùng đã cho phép
+   (ghi trong inbox/HANDOFF); nếu chưa, mục này đạt khi đã chuẩn bị đủ và nằm trong "Việc người dùng làm sau".
+8. **[P0, 13/11] G5/P7:** chọn ≤2 ứng viên, mỗi ứng viên **một** lần validation audio (0/2 → tối đa 2/2),
+   không chỉnh sau khi xem; đếm tensor thật < 5B LLM / < 6B tổng.
+9. **[P0, 14–15/11] Bundle nộp:** Docker/entrypoint theo BTC (nếu đã có hướng dẫn), watchdog, `docs/submission-checklist.md`,
+   báo cáo cuối `research/lifemate/autopilot-report.md` (giữ bản cũ trong git), mô tả PR #6 cập nhật. **Không nộp bài.**
+10. **[P0, luôn luôn] Kỷ luật:** test + Ruff xanh trên HEAD đã push; mọi run có `run.json` + dòng journal; HANDOFF
+    ≤150 dòng, state đúng; không vi phạm mục 3; sau 15/11 23:59 không đổi model/controller.
+
+Ưu tiên: P0 (1,2,3,4,8,9,10) > P1 (5,6,7) > P2 (E6 Qwen3-4B, E5 few-shot nếu còn thời gian) > P3 (tối ưu phụ, docs).
+
+## 3. Guardrail an toàn (không bao giờ vượt)
+
+- **Luật thi:** agent không nhận `label`, `final_state`, file `*_environment/`; một ToolEnv mỗi mẫu, không chạy nhiều
+  phương án trên cùng mẫu rồi chọn; không gán nhãn bằng người/model; không API ngoài lúc inference;
+  LLM < 5B, tổng < 6B (declared + tensor thật); training/few-shot/trajectory **chỉ** từ partition train gốc;
+  `splits.json` bất biến; không hard-code tên app/tool/ID/argument của dev (`tests/test_no_dev_leak.py` luôn xanh);
+  model/dữ liệu ngoài phải trước 26/10/2026 và có trong `configs/models.json`. Tài liệu BTC chặt hơn thì theo BTC.
+- **Held-out:** dev-B tối đa 6 (đang 1), đặt chỗ + journal **trước** khi chạy; validation tối đa 2 ứng viên × 1 lần,
+  chỉ từ G5. Verifier/Auditor không bao giờ chạy held-out.
+- **Tiền/tài khoản:** không chi tiền, không tải model/dataset mới, không chạy Kaggle/cloud bằng tài khoản người dùng
+  khi chưa được cho phép, không nộp bài, không đăng gì công khai, repo giữ private.
+- **Git:** chỉ `codex/lifemate-autopilot`; không merge vào baseline/main, không force-push, không rewrite history;
+  không commit data/audio/weights/trace thô/secret; commit sau mỗi bước, push.
+- **Mac:** chỉ **một** job model/GPU (inference, ASR, training) tại một thời điểm; kiểm PID + command + start time.
+  Job dài chạy detached (`scripts/launch_job.py`/`detach_job.py`, `--resume`), Worker báo `WAITING` rồi thoát;
+  không sửa source/provenance mà job đang dùng; không kill job mình không khởi.
+- **Máy dùng chung với Taskbar Hero:** chỉ dùng cổng 8700–8799 nếu cần server; không đụng `/Users/bao/taskbar-hero`;
+  không `pkill python3`/`pkill codex`.
+- Bảo toàn output cũ và kết quả âm; không suy CUDA/A30 từ M3; unit test/replay/smoke không phải bằng chứng chất lượng.
+
+## 4. Cách làm việc trong orchestrator
+
+- Mỗi task phải xong trong một phiên < 2 h. Job model dài: Worker chuẩn bị + smoke + launch detached → `WAITING`
+  với `recheck_after_s` ≈ thời gian còn lại; lần sau Worker kiểm job, chấm, quyết định, ghi journal → `DONE`.
+- Khi job model đang chạy, các task CPU-only (code + test, audit, báo cáo, chuẩn bị Kaggle/bundle) vẫn làm được.
+- Follow-up/gap phải gắn `goal_link` tới một tiêu chí ở mục 2. Không thêm tính năng ngoài GOAL.
+- Output quan trọng nằm trong repo (journal, research/*.json, HANDOFF, state); handoff của orchestrator chỉ là tóm tắt.
+# LifeMate autonomous development
+
+- Trước khi làm gì, đọc `research/lifemate/HANDOFF.md` và
+  `outputs/autopilot-state.json`. Kiểm tra job nền còn chạy không trước khi
+  khởi chạy job mới.
+- User instruction source: `research/lifemate/codex-mega-prompt-v3.md`.
+  v3 supersedes v2.1 where they differ; RESUME authorized 2026-11-02.
+- Work on `codex/lifemate-autopilot`; one draft PR into `codex/lifemate-baseline`.
+- Never merge into baseline/main, force-push, spend money, or add unlisted
+  models/datasets. Skip forbidden work, record reason, continue permitted work.
+  Apply stricter contest rules if sources conflict; model comparison is E6.
+- Agent input excludes labels, final_state and hidden environment files.
+- One ToolEnv per inference sample; preserve all actual calls; no external API.
+- Training/few-shot/trajectories come ONLY from the original train partition.
+- Keep `outputs/splits.json` unchanged. Validation is locked until G5:
+  one audio run per final candidate, at most two candidates, all uses recorded.
+- At most six dev-B uses; reserve each use before starting a replay/inference
+  run and record it in the experiment journal. v3 section7.3 counts the G1
+  baseline/candidate pair as one use. Other pairs count separately; preserve
+  historical charges. Journal every member of the G1 pair.
+- Split creation and train deduplication are metadata audits, not model evals;
+  track access separately, never tune on held-out labels/results.
+- LLM <5B; all inference models/adapters <6B. Audit declared and real counts.
+- External models/data must predate 2026-10-26 and have suitable licences.
+- Preserve baseline CLI default until G1; then adopt tested winner defaults.
+- v3 P2/P3/P5 latency: candidate timeouts <= control, P95 <= control+1s.
+  G5 requires measured CUDA P95 <=25s, timeouts <=2%, hard watchdog30s.
+  Keep legacy gate functions/results; never infer CUDA speed from M3.
+- Each experiment changes one factor, uses identical IDs to its control, and
+  records config, source/model/data provenance, score, timing and decision.
+- Never overwrite old outputs. Resume only with identical provenance.
+- Implement and test flags before invoking them.
+- Do not hard-code dev app/tool names, IDs, arguments or content into policies.
+- Never claim static hypotheses, unit tests or gold replay as model quality.
+- Run only ONE model/GPU job on this Mac at a time; jobs may run for hours.
+- Check PID identity/start time, not only existence, before resuming a job.
+- Long jobs: detached process, log under outputs/logs, PID/command/artifacts in
+  state and HANDOFF; inspect tail -n 5 and compact counts, never entire logs.
+- Diagnostic scripts print <=40 lines; write per-sample details only locally.
+- Avoid cat on large files. Read bounded sections; inspect raw content only
+  for one focused training/dev-A case, never dump full transcripts or traces.
+- After each completed step, atomically update state and HANDOFF (<=150 lines),
+  append one aggregate record per run, and commit the finished step.
+- Before each code commit: full unittest suite, Ruff lint and format check.
+- Do not commit broken code. If blocked, commit only the handoff explanation.
+- Data, audio, weights, raw transcripts/traces stay gitignored. Only the exact
+  aggregate journal research/lifemate/experiments.jsonl is exempted.
+- User instruction (2026-11-02): do not use helpers or subagents.
+  Perform all work directly in the main chat; no delegation.
+- Preserve user steering and pauses; do not relaunch interrupted jobs blindly.
+- Save handoff before compaction; saving a file is not actual compaction.
+- Use only documented/native compaction. Never start another Codex app-server
+  or edit session history to compact. Existing threshold is documented in HANDOFF.
+- Repeated same failure three times: record blocker, switch to independent work.
+- v3 P2: <=10 new iterations including <=4 latency runs; three discarded
+  consecutively means freeze best and move on. No approval checkpoints.
+- v3 section1.3: plateau/control wins/G4 fails3/Kaggle unavailable -> record
+  decision and continue next permitted work; never wait for approval.
+- Disable the30min automation and periodic backups; ignore stale deliveries.
+  No new automation, heartbeat or checkpoint schedule. Save after each step.
+- CPU-only code/tests/audits may proceed during a model job; keep the running
+  source immutable (prepare future src edits outside it until job completes).
+- Queue jobs with id/command/reason/conditions in state; HANDOFF includes queue
+  and schedule. VN deadlines: Nov2 A0; Nov3 latency; Nov5 P2/G1; Nov6 P3/G2/G3;
+  Nov4 night train ASR; Nov6–9 LoRA; Nov10 G4; Nov11–12 CUDA; Nov13 validation;
+  Nov14–15 bundle; freeze Nov16. Finish early when possible. At a deadline,
+  freeze best and advance; do not claim unmet gates passed.
+# HANDOFF — cập nhật 2026-11-02T20:35:54+07:00, RUNNING
+## Giai đoạn và cổng hiện tại
+P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
+RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
+Nguồn research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau; không điểm dừng hỏi người.
+Orchestrator gọi tuần tự codex exec hợp lệ; worker không tự gọi Codex/subagent/helper/AI khác.
+Branch codex/lifemate-autopilot; draft PR#6 vào codex/lifemate-baseline, không merge/force-push.
+Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
+## Cấu hình tốt nhất hiện tại
+C1=native E1,Qwen3.5-4B MLX4bit; ASR Qwen3-ASR-0.6B8bit; chưa adapter; flags OFF.
+Dev-A gold29.0883458647/100;9 timeout;P95=30.0214s; audio/CUDA chưa đo.
+So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
+G0 timeout12,P9530.0255;v3 relative guard qua;CLI baseline giữ đến G1.
+Native rare22.8 so27.0 trên25 mẫu;G1 pair2/6,baseline scored80/80,candidate running;eligibility không phải G1 pass.
+## Job model và xác nhận G1
+T008 C1 RUNNING:supervisor52551/worker52552,start2026-11-02T20:24:52+07:00;exact PID+command+start verified.
+Worker outputs/logs/g1-c1-dev-b-gold-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only.
+Candidate outputs/g1-c1-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;counts10/80 predictions,10/80 traces;not evaluated.
+Control44118/44121 absent,exit0,end19:52:55 VN;80/80 complete;28 integrity checks PASS;actual190 calls preserved.
+Control score24.518939/100,timeouts2,nearest-rank P9527.8943s;summary g1-control-dev-b-gold-summary-02.json.
+Original summary01 preserved;P95 interpolation27.89681 corrected to gate-standard nearest rank;no rerun/use.
+Control aggregate journaled once;summary02 correction separate;candidate launch journaled,completed aggregate pending.
+Pair G1-baseline-C1-dev-B-gold-01 baseline+C1,same80 dev-B gold=1 use;historical1+pair1=dev-B2/6,validation0/2.
+Plan g1-confirmation-plan-01.json;reservation g1-reservation-01.json;candidate launch g1-c1-launch-01.json.
+Candidate source commite03ce05,clean at launch;13 source hashes match baseline;11 model hashes/data/IDs pinned;--resume.
+KHÓA src/lifemate through candidate completion;outputs/g1-source-01/lifemate snapshot;T006 stage externally.
+G1-preflight5 dev-A checks PASS;G1 PENDING,CLI baseline retained;candidate comparison/default switch remains.
+225 full unittest/no skips,Ruff106 files PASS;evidence .codex-orchestrator/verification/T008-candidate-01/;recheck1800s.
+Control completion commite03ce05 pushed;candidate launch commit/push receipt state.t008_verification/T008 handoff.
+Next T008 verify candidate identity/completion,score once,bootstrap1000 seed2026,v3+legacy G1,conditional tested defaults;never rerun either config.
+## Bước vừa xong
+T005 DONE:skip E9 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard,plateau đã freeze C1.
+Report e9-dev-a-skip-01.json;journal T005-E9-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
+225 unittest/no skips,Ruff lint+format PASS106 files;evidence .codex-orchestrator/verification/T005-e9-skip-01/.
+T003 E3n complete/discard:timeout-adjusted score29.9107142857,delta+0.8223684211,CI95[0,1.8421052632].
+Bootstrap1000 seed2026;3 higher,0 lower,149 equal;recheck16 events/16 samples;actual calls preserved152/152.
+Timeout5 soC1=9;P9528.0837 so30.0214;empty7/11,rare22.8 unchanged;v3 gain FAIL,empty/latency PASS.
+Unadjusted proxy30.1738721805 ghi riêng;gate luôn dùng score_with_recorded_timeouts như các vòng trước.
+Discard theo v3§3.2.6;CI lower=0 vàdelta<2;không đổi hậu nghiệm sang latency run để giữ.
+L1/E2n/E3n=3 discard liên tiếp:freeze P2/C1 theo§7.2;flags OFF;skip T005/E9 và T007/E10 inference.
+Summary e3n-recheck-empty-done-dev-a-summary.json;gate e3n-dev-a-gate-01.json;legacy gate giữ riêng.
+Journal E3n-dev-A-gold-01 appended once;31 integrity checks PASS;225 unittest/no skips,Ruff lint+format PASS106 files.
+Evidence .codex-orchestrator/verification/T003-final-01/;commit/push receipt ở state.t003_verification và T003 handoff.
+Smoke10 crash-only trước full:0 timeout/errors,không claim quality;launch commitc0d2ed6 giữ lịch sử.
+T002 E2n discard:score29.0883458647,delta0,CI[0,0],equal152;ask_continued0 events;timeout8,P9530.0123.
+Summary e2n-ask-continues-dev-a-summary.json;gate e2n-dev-a-gate-01.json;commit124485c pushed.
+L1 discard:score26.29699,delta-2.79135,CI[-7.47097,1.89463],timeout6,P9529.7091;noninferiority fail.
+Summary l1-compact-spec-dev-a-summary.json;không chạy lại L1/E2n/E3n.
+## Việc CPU đã chuẩn bị
+T004 E9 default-OFF --ask-policy-fix native-only đã tích hợp CLI→pipeline→native;commit3082316 pushed.
+Train audit151/151 ask cuối,91/151 params required;SYSTEM chỉ required chưa suy ra,input/history/read;không bịa giá trị.
+Report e9-ask-policy-integration-01.json;8 E9 tests;không model/held-out use;không chạy T005 sau plateau.
+T006 E10 default-OFF implementation49a6e38;parent allOf/patternProperties bug fix còn staged,không áp dụng trong T003.
+Patch .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch;manifest ở cùng thư mục.
+3 regression tests/8 parent keywords;old32 failed subtests;staged222/no skips,Ruff/no-dev-leak2 PASS.
+T006 tiếp theo:stage ngoài cho đến G1 pair xong;source đang khóa vì reservation;full suite+Ruff+leak trước commit/push.
+Report e10-parent-schema-fix-preparation-02.json;giữ patch/output cũ,E9 và default OFF.
+T001 RESUME/trainer library9 CPU tests committed ca78707;WIP backup giữ nguyên.
+T012 trainer CPU complete225 tests/no skips,25 completion tests incl15 trainer;Ruff PASS;commit979d2d7 pushed.
+Report p5-completion-trainer-02.json;journal T012-P5-trainer-CPU-01;state.t012_verification giữ receipt.
+Reject train/train-heldout source/example overlap;pin ordered source IDs;synthetic MLX LoRALinear resume bit-identical.
+Adapters/Adam/RNG/cursor/BF16,early-stop patience/ties/best checkpoint giữ;frozen base excluded/unchanged.
+Older checkpoints reject changed provenance;chưa real training;không bypass resume check.
+T013 còn runner/provenance,train loader,BF16/memory,smoke50,LoRA/G4;đòi G1 đã chốt+G3 qua.
+## P4/G3 và ASR
+Original1081 train bỏ1 near-duplicate bằng metadata:1026 train+54 train-heldout;không tuning held-out labels/results.
+P4 replay1080 samples/2472 calls,77 empty,108 ask-plus-action;one ToolEnv/source;roundtrip7104/7104 examples.
+Outputs/p4-gold-trajectories-01;partition outputs/p4-training-partition-01/manifest.json.
+Mỗi renderer3370 train+182 loss-heldout;gold export audit1080 sources PASS,exact/Jaccard>0.8 leakage absent.
+Loader completion-only;loss exclusive-end,token-weighted eval,không padding;MLX default_loss cũ sai padding.
+Native token audit3391 kept/drop161>8192;8192 cap audit chưa phải final training config.
+Reports p4-gold-export-audit-01.json,p4-exclusive-end-loss-01.json,p4-loss-mask-audit.json.
+ASR preflight1080 nguồn/3516 audio;P4-train-ASR-01 planned,chưa launch,chưa checkpoint/transcripts/report run.
+Command trong state.queue:transcribe_training.py --root dataset --manifest outputs/p4-training-partition-01/manifest.json --asr-model models/qwen3-asr-0.6b-8bit --output-dir outputs/p4-train-asr-01 --resume.
+T009 WAITING 2026-11-02T20:35:54+07:00:G1 candidate52551/52552 start20:24:52 PID+command+start match;43/80 rows,không chấm.
+Control44118/44121 absent;T008 owns G1 completion;ASR planned,0/3516 audio,1080 sources;report+journal+result push PENDING.
+Evidence .codex-orchestrator/verification/T009-wait-03/acceptance.json;recheck900s;wait-01/02 giữ lịch sử.
+Trước ASR kiểm slot và full source/model/audio provenance mới;historical preflight không đủ;--resume command giữ nguyên.
+T009 chỉ docs/state:không model/held-out use;không journal run giả;source/splits/journal/queue.json giữ nguyên;không rerun tests.
+ASR slot audit/augmentation/export audit code+tests xong;chưa audit thực vì chưa ASR;lọc non-fuzzy gold-present scalars.
+Reports p4-asr-augmentation-implementation-01.json,p4-asr-export-audit-implementation-01.json.
+G3 chưa qua:thiếu train ASR,slot audit thật,final export/leakage/token audit và render theo best sau G1.
+Static LoRA p5-lora-static-plan-01.json:124 modules/16 layers,16,232,448 params;rank16/alpha32/scale2;ASR c799e83.
+## CUDA và giới hạn bằng chứng
+CUDA prep outputs/cuda-latency-c1-02:224 files/152 dev-A,no labels/final_state;report cuda-latency-preparation-01.json.
+Docs/kaggle-latency.md;HF revisions/license/date đã kiểm;chưa model remote/CUDA/audio/watchdog measurement.
+Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligned cache chunk:L2 chưa đủ điều kiện.
+Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
+G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
+## Hàng đợi và lịch
+P2 frozen;T008 control complete+scored,C1 candidate running,reserved2/6;other model jobs wait;no additional charge.
+T006 CPU fix,T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không tạo duplicate tasks.
+T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
+03/11 latency;05/11 G1;04/11 đêm train ASR;06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
+11–12/11 CUDA;13/11 validation;14–15/11 bundle;freeze16/11;hết hạn freeze best,chuyển tiếp,không claim unmet gate.
+Queue.json orchestrator READ-ONLY;không job mới trong T003 completion;chỉ làm đúng một task rồi exit.
+## Kỷ luật và kiểm tra
+Test:LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests.
+Ruff:.venv/bin/ruff check . và .venv/bin/ruff format --check .;225 tests PASS,no skips.
+Bare nohup từng mất worker;dùng detach_job/launch_job với --resume,log+PID/identity/start trong state.
+Automation30phút PAUSED;không timer/heartbeat/backup schedule mới,bỏ stale deliveries;save sau mỗi bước.
+User-edited codex-cli-resume-prompt.md unchanged SHA256 a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f.
+## Compaction
+CLI0.166.0;observed context258400;setting180880 scope total;runtime chưa xác minh.
+Receipt ~/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json.
+Lưu handoff trước native compaction;save file không phải compaction;không app-server mới/sửa history.
+## Việc người dùng làm sau
+Người dùng chạy notebookGPU bằng tài khoản Kaggle khi sẵn sàng;chỉ chuẩn bị bundle/docs,không cloud run trong scope này.
+Rebuild CUDA bundle theo best cuối;không dừng việc Mac và không gọi prep là đo CUDA.
+## Đã bỏ qua vì vượt giới hạn
+Da bo qua vi vuot gioi han: T005/E9 smoke+full inference sau3 discard liên tiếp(v3§7.2);P2 vẫn3/10,latency1/4;freeze C1.
+T007/E10 inference cũng không đủ điều kiện vì plateau;existing G1/P3/P4 tiếp tục,không duplicate task.
+Không chi tiền/thêm model-data/merge/force-push;không submit contest portal.
+## Ngân sách held-out
+Dev-B2/6 gồm historical1+G1 pair1;validation0/2;P2 cũ3,v3 mới3/10;latency1/4;discards3,plateau frozen.
+G1 baseline+candidate pair=1 use theo v3§7.3;pair khác tính từng run,journal đủ từng member.
+Training/few-shot/trajectories chỉ original train;agent input không label/final_state/hidden env;one ToolEnv/sample.
+splits SHA2565ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 bất biến.
+{
+  "phase": "P2",
+  "status": "running",
+  "gate_passed": [
+    "G0"
+  ],
+  "iteration": {
+    "P2": 3
+  },
+  "best": {
+    "controller": "native",
+    "flags": [],
+    "model": "models/qwen3.5-4b-4bit",
+    "dev_a_gold": 29.088345864661655,
+    "dev_a_audio": null,
+    "gold_metrics": "outputs/e1-native-dev-a-gold-01.metrics.json",
+    "id": "C1",
+    "gold_output": "outputs/e1-native-dev-a-gold-01.jsonl",
+    "g1_passed": false
+  },
+  "running_jobs": [],
+  "dev_b_uses": 2,
+  "validation_uses": 0,
+  "reserved_runs": {
+    "P0-cache-parity-01": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "e1fb85ab69e64b09789da071a52e3fc09fa9679ed29ebb7822c013f6dd2d0359",
+      "reserved_at": "2026-11-01T23:23:56+07:00"
+    },
+    "P0-cache-parity-02": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "73ad5ff98d1591d72be08c66f9bb6183af0ad98a8e90e4c1e217870b536446cb",
+      "reserved_at": "2026-11-01T23:31:27+07:00"
+    },
+    "P0-gold-replay-B-01": {
+      "partition": "dev-B",
+      "purpose": "gold-replay",
+      "fingerprint": "4bcb83faf5c3aa082a6f613a6ce70b91c3762d86cef590980b000545af882f18",
+      "reserved_at": "2026-11-01T23:32:13+07:00"
+    },
+    "P0-control-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "control",
+      "fingerprint": "01b77c49487ec2d4c38d5ba7f6291ce3ac089d02fba9f9e45df4332b301910e4",
+      "reserved_at": "2026-11-01T23:43:41+07:00"
+    },
+    "E1-native-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "cb13bafffb19f73fc4de70cd2c4453ad5fc43a72c08fc0e9a497557d7c918875",
+      "reserved_at": "2026-11-02T01:42:54+07:00"
+    },
+    "E1-native-smoke-02": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "3745b753f34b7eb91f6a29c4c57fb27568728f5d3590af5757d360ce0d39f5f8",
+      "reserved_at": "2026-11-02T01:47:58+07:00"
+    },
+    "E1-native-parity-01": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "31497c7eac5411d6ac2f161aebac60d8b39643d5794749070de9a70e8a00850a",
+      "reserved_at": "2026-11-02T07:45:24+07:00"
+    },
+    "E1-native-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "579c5c620677ede67aa5f05ce1c2d1046f39220ab8a1deb50e1fb3baa0076d0a",
+      "reserved_at": "2026-11-02T07:55:19+07:00"
+    },
+    "E2-ask-continues-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "973bc3392f84eb16b5ea4303ef2b508e84c1b53f895fd652758941b13519b893",
+      "reserved_at": "2026-11-02T09:52:37+07:00"
+    },
+    "E2-ask-continues-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "08dd70f7d013d9f9d6f63279b34fc2cad54ef47a58343d6e97872f4515cc3d92",
+      "reserved_at": "2026-11-02T09:56:22+07:00"
+    },
+    "E3-recheck-empty-done-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "fdc81a97927aea55ce378389ac4507619c07718e75395ffbd39a5ab065345ead",
+      "reserved_at": "2026-11-02T11:33:59+07:00"
+    },
+    "E3-recheck-empty-done-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "dcb1a1b46d4233673b2f599a648babb17f81e37460ea7f46cea9dc9c1c7f4cac",
+      "reserved_at": "2026-11-02T11:42:42+07:00"
+    },
+    "L1-compact-spec-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "06166c068a7adbbe864dc047c2d970001e521dac35db15617721483e93524dab",
+      "reserved_at": "2026-11-02T13:27:15+07:00"
+    },
+    "L1-compact-spec-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "114f7b4239512659290780d9fbc8a1788fa603cf55693446ee1b7218fc441735",
+      "reserved_at": "2026-11-02T13:31:51+07:00"
+    },
+    "E2n-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "4b7c234429cbf9ae600d7d95a2038a7c28e38ec053e6320dc059aba99a340ff5",
+      "reserved_at": "2026-11-02T14:33:02+07:00"
+    },
+    "E2n-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "9d8d385581be8e2566a582fded174a59f38d87ca2ae50b44ed75c106e09c2b00",
+      "reserved_at": "2026-11-02T14:37:05+07:00"
+    },
+    "E3n-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "bfa29b8c64b037a779becd9f6a85774166eea2801c6d77da741907cab0936843",
+      "reserved_at": "2026-11-02T18:22:20+07:00"
+    },
+    "E3n-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "49191972283da460c6aa0a669da6ae840809a6eaf95f3d9ccb1b0f0255c61aac",
+      "reserved_at": "2026-11-02T18:25:39+07:00"
+    },
+    "G1-control-dev-B-gold-01": {
+      "partition": "dev-B",
+      "purpose": "g1-confirmation",
+      "fingerprint": "5cdb31624d95a74cfdbaae68668ba397aaec01b5b296f79b0c6c2eac84a61665",
+      "pair_id": "G1-baseline-C1-dev-B-gold-01",
+      "pair_role": "control",
+      "reserved_at": "2026-11-02T19:34:51+07:00"
+    },
+    "G1-C1-dev-B-gold-01": {
+      "partition": "dev-B",
+      "purpose": "g1-confirmation",
+      "fingerprint": "1ad9093667a86315081d07425af2b95e771c59181b6700752704ac3f30d8293f",
+      "pair_id": "G1-baseline-C1-dev-B-gold-01",
+      "pair_role": "candidate",
+      "reserved_at": "2026-11-02T19:34:51+07:00"
+    }
+  },
+  "baseline_commit": "62b0f217ceebe40e0538312adb403defbffe8c45",
+  "next_step": "T008 WAITING: G1 baseline complete/scored/journaled; reserved C1 candidate running detached. Recheck PID/start/command and80 paired outputs, then evaluate pair and decide G1; conditional default switch with tests. Never rerun completed members; dev-B2/6. Keep src/lifemate frozen until candidate complete; other model work waits.",
+  "compaction": {
+    "cli_version": "0.166.0",
+    "configured_limit": 180880,
+    "scope": "total",
+    "observed_active_context_window": 258400,
+    "runtime_applied": "NOT_VERIFIED",
+    "receipt": "/Users/bao/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json",
+    "checkpoint": "/Users/bao/.codex/handoffs/context-compact/checkpoint-20261101T170232-d283a3d3.json",
+    "native_compaction": "NOT_VERIFIED"
+  },
+  "heldout_accounting": "Historical charges preserved. v3 G1 baseline/candidate confirmation pair = one reserved use; other replay/inference runs each consume a use. Journal every run; validation max2.",
+  "last_update": "2026-11-02T20:44:55+07:00",
+  "completed_steps": [
+    "bootstrap",
+    "resume",
+    "dev-ab",
+    "telemetry-parity-supervisor",
+    "A0-v3-regate-resume",
+    "CLI-resume-L1-review-and-L-analysis",
+    "G1-pair-reservation-implementation",
+    "P4-exclusive-end-loss",
+    "P4-resumable-ASR-preflight",
+    "P4-gold-export-audit",
+    "CUDA-latency-preparation-01",
+    "P4-ASR-augmentation-implementation-01",
+    "P4-ASR-export-audit-implementation-01",
+    "P5-LoRA-static-plan-01",
+    "P5-checkpoint-storage-01",
+    "RESUME-0-T001",
+    "T002-E2n-identical-provenance-resume",
+    "T004-E9-isolated-preparation-01",
+    "T006-E10-implementation-01",
+    "T002-E2n-final-score-discard",
+    "T004-E9-integration-01",
+    "T003-E3n-crash-smoke-01",
+    "T003-E3n-detached-launch-01",
+    "T006-E10-parent-schema-preparation-02",
+    "T012-P5-trainer-CPU-01",
+    "T003-E3n-final-score-discard-P2-freeze",
+    "T008-G1-pair-reserved-2-of-6",
+    "T008-G1-control-detached-launch-01",
+    "T005-E9-skip-01",
+    "T008-G1-control-complete-evaluated",
+    "T008-G1-candidate-detached-launch-01"
+  ],
+  "pr": 6,
+  "tests_passed": 225,
+  "dev_manifest": "outputs/dev-ab.json",
+  "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+# T001 — DONE
+- Resume authorization: GOAL section 0; state running, user_paused=false.
+- Commit: ca78707e012c2819248c89e0f7eeb7c3c939aa45, pushed to origin/codex/lifemate-autopilot.
+- Prior pause commit 8676a95 was preserved and pushed too; clean worktree.
+- HANDOFF records orchestrator authorization, current queues, deadlines and pending gates.
+- User-edited codex-cli-resume-prompt.md committed byte-for-byte (SHA256 a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f).
+- Trainer WIP finished: MLX RNG snapshot/restore, optimizer-boundary guard, lint fixes, 9 synthetic CPU tests.
+- Original WIP backup: .codex-orchestrator/verification/T001-20261102T165752/completion_trainer.py.before.
+- On committed HEAD: 195 unittest tests PASS, no skips; Ruff lint and format PASS (103 files).
+- Evidence: .codex-orchestrator/verification/T001-20261102T165752/acceptance.json and acceptance.log.
+- Commands: LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+- Commands: .venv/bin/ruff check . ; .venv/bin/ruff format --check .
+- Logs: unittest-head.log, ruff-check-head.log, ruff-format-head.log, git-push.log, remote-head.log in the evidence directory.
+- Job PID: none launched; prior E2n supervisor95959/worker95960 absent (identity/start-time evidence saved).
+- Prior job log: outputs/logs/e2n-dev-a-gold-01-worker.log; tail and partial file hashes retained.
+- E2n remains 87/152; output and traces unchanged. T002 must verify provenance before detached resume.
+- dev-B remains 1/6, validation 0/2; reservations, P2/latency counters, queues and pause history unchanged.
+- Journal: one RESUME-0-T001 aggregate; report research/lifemate/p5-completion-trainer-01.json.
+- T012/T013 remain responsible for real-model runner/provenance, BF16/memory, G1/G3, smoke50 and LoRA runs.
+- Synthetic tests are not model-quality, CUDA, G3 or G4 evidence. No held-out inference, weight download or model job.
+- PR #6 remains open/draft against baseline; queue.json was read-only and is byte-identical.
+# T006 — WAITING (attempt 2; verifier correction)
+- Prepared fix: parser defers scalars only when parent normalization traverses them; default OFF retained.
+- Covers parent allOf, anyOf, oneOf, not, if, $ref, $dynamicRef, patternProperties.
+- Three new tests cover parsing, validation/execution/history, and preservation of invalid quoted scalars/enums.
+- Current source reproduced 32 failing subtests; isolated correction passes all 19 normalization tests.
+- Full isolated suite:222 PASS/no skips; live suite:219 PASS/no skips. Both Ruff lint/format and no-dev-leak2 PASS.
+- Source was NOT modified/integrated: E3n owns immutable src/lifemate until its supervisor/worker exit.
+- Model slot: T003 E3n supervisor29817/worker29818; started2026-11-02T18:25:39+07:00; identities checked.
+- Log: outputs/logs/e3n-dev-a-gold-01-worker.log (tail -n5 only). No job launched/killed by this task.
+- Recheck after1800s. Never apply patch while either matching PID is alive; verify both identity/start time.
+- Preparation commit: 18da40cc34148617ecb9c07e5d9e54adb1e2d635; pushed and remote hash verified. Clean worktree.
+- Fix commit/push remains PENDING. This preparation commit contains report/HANDOFF/journal only.
+- Evidence: .codex-orchestrator/verification/T006-e10-parent-schema-02/acceptance.json and commands.json.
+- Patch: .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch (git apply --check passed).
+- Manifest: .codex-orchestrator/verification/T006-e10-parent-schema-02/patch-manifest.json; original/patched SHA256 for3 files.
+- Staged code/tests/scripts: .codex-orchestrator/verification/T006-e10-parent-schema-02/staged. E9 integration preserved.
+- After E3n exits: verify manifest matches live source, git apply --check then apply patch.
+- Then run full suite: LIFEMATE_DATA_ROOT="/Users/bao/Downloads/train+public_test" .venv-full/bin/python -m unittest discover -s tests
+- Then .venv/bin/ruff check . and .venv/bin/ruff format --check .; explicit no-dev-leak gate too.
+- Update atomic state/HANDOFF+journal, commit integrated fix, push, verify remote, write DONE only then.
+- GOTCHA: isolated full tests must run with cwd=staged and absolute PYTHONPATH=staged/src for launcher fingerprint consistency.
+- Staging-harness failures are retained; final isolated unittest-staged-03.log passes222.
+- Report research/lifemate/e10-parent-schema-fix-preparation-02.json; state.t006_parent_schema_fix has receipt.
+- Original implementation49a6e38 remains in history; old task output/handoff copied to evidence/*.before.
+- Splits/queue/reservations/budgets unchanged; dev-B1/6,validation0/2; no model/data/held-out use.
+- Synthetic tests are not model-quality, latency or CUDA evidence; T007 owns any later E10 evaluation.
+- No follow-ups: integration remains this T006; do not duplicate T007 or E3n.
+
+**Checking state and evidence**
+exec
+/bin/zsh -lc "sed -n '1,60p' research/lifemate/HANDOFF.md; rg -n 't006|g1_|current_job|source|5255|2981|active|job|queue' outputs/autopilot-state.json | tail -n 70; sed -n '1,170p' research/lifemate/codex-mega-prompt-v3.md; rg -n 'E10|7.1|7.2|7.3' research/lifemate/codex-mega-prompt-v3.md" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+# HANDOFF — cập nhật 2026-11-02T20:35:54+07:00, RUNNING
+## Giai đoạn và cổng hiện tại
+P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
+RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
+Nguồn research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau; không điểm dừng hỏi người.
+Orchestrator gọi tuần tự codex exec hợp lệ; worker không tự gọi Codex/subagent/helper/AI khác.
+Branch codex/lifemate-autopilot; draft PR#6 vào codex/lifemate-baseline, không merge/force-push.
+Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
+## Cấu hình tốt nhất hiện tại
+C1=native E1,Qwen3.5-4B MLX4bit; ASR Qwen3-ASR-0.6B8bit; chưa adapter; flags OFF.
+Dev-A gold29.0883458647/100;9 timeout;P95=30.0214s; audio/CUDA chưa đo.
+So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
+G0 timeout12,P9530.0255;v3 relative guard qua;CLI baseline giữ đến G1.
+Native rare22.8 so27.0 trên25 mẫu;G1 pair2/6,baseline scored80/80,candidate running;eligibility không phải G1 pass.
+## Job model và xác nhận G1
+T008 C1 RUNNING:supervisor52551/worker52552,start2026-11-02T20:24:52+07:00;exact PID+command+start verified.
+Worker outputs/logs/g1-c1-dev-b-gold-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only.
+Candidate outputs/g1-c1-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;counts10/80 predictions,10/80 traces;not evaluated.
+Control44118/44121 absent,exit0,end19:52:55 VN;80/80 complete;28 integrity checks PASS;actual190 calls preserved.
+Control score24.518939/100,timeouts2,nearest-rank P9527.8943s;summary g1-control-dev-b-gold-summary-02.json.
+Original summary01 preserved;P95 interpolation27.89681 corrected to gate-standard nearest rank;no rerun/use.
+Control aggregate journaled once;summary02 correction separate;candidate launch journaled,completed aggregate pending.
+Pair G1-baseline-C1-dev-B-gold-01 baseline+C1,same80 dev-B gold=1 use;historical1+pair1=dev-B2/6,validation0/2.
+Plan g1-confirmation-plan-01.json;reservation g1-reservation-01.json;candidate launch g1-c1-launch-01.json.
+Candidate source commite03ce05,clean at launch;13 source hashes match baseline;11 model hashes/data/IDs pinned;--resume.
+KHÓA src/lifemate through candidate completion;outputs/g1-source-01/lifemate snapshot;T006 stage externally.
+G1-preflight5 dev-A checks PASS;G1 PENDING,CLI baseline retained;candidate comparison/default switch remains.
+225 full unittest/no skips,Ruff106 files PASS;evidence .codex-orchestrator/verification/T008-candidate-01/;recheck1800s.
+Control completion commite03ce05 pushed;candidate launch commit/push receipt state.t008_verification/T008 handoff.
+Next T008 verify candidate identity/completion,score once,bootstrap1000 seed2026,v3+legacy G1,conditional tested defaults;never rerun either config.
+## Bước vừa xong
+T005 DONE:skip E9 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard,plateau đã freeze C1.
+Report e9-dev-a-skip-01.json;journal T005-E9-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
+225 unittest/no skips,Ruff lint+format PASS106 files;evidence .codex-orchestrator/verification/T005-e9-skip-01/.
+T003 E3n complete/discard:timeout-adjusted score29.9107142857,delta+0.8223684211,CI95[0,1.8421052632].
+Bootstrap1000 seed2026;3 higher,0 lower,149 equal;recheck16 events/16 samples;actual calls preserved152/152.
+Timeout5 soC1=9;P9528.0837 so30.0214;empty7/11,rare22.8 unchanged;v3 gain FAIL,empty/latency PASS.
+Unadjusted proxy30.1738721805 ghi riêng;gate luôn dùng score_with_recorded_timeouts như các vòng trước.
+Discard theo v3§3.2.6;CI lower=0 vàdelta<2;không đổi hậu nghiệm sang latency run để giữ.
+L1/E2n/E3n=3 discard liên tiếp:freeze P2/C1 theo§7.2;flags OFF;skip T005/E9 và T007/E10 inference.
+Summary e3n-recheck-empty-done-dev-a-summary.json;gate e3n-dev-a-gate-01.json;legacy gate giữ riêng.
+Journal E3n-dev-A-gold-01 appended once;31 integrity checks PASS;225 unittest/no skips,Ruff lint+format PASS106 files.
+Evidence .codex-orchestrator/verification/T003-final-01/;commit/push receipt ở state.t003_verification và T003 handoff.
+Smoke10 crash-only trước full:0 timeout/errors,không claim quality;launch commitc0d2ed6 giữ lịch sử.
+T002 E2n discard:score29.0883458647,delta0,CI[0,0],equal152;ask_continued0 events;timeout8,P9530.0123.
+Summary e2n-ask-continues-dev-a-summary.json;gate e2n-dev-a-gate-01.json;commit124485c pushed.
+L1 discard:score26.29699,delta-2.79135,CI[-7.47097,1.89463],timeout6,P9529.7091;noninferiority fail.
+Summary l1-compact-spec-dev-a-summary.json;không chạy lại L1/E2n/E3n.
+## Việc CPU đã chuẩn bị
+T004 E9 default-OFF --ask-policy-fix native-only đã tích hợp CLI→pipeline→native;commit3082316 pushed.
+Train audit151/151 ask cuối,91/151 params required;SYSTEM chỉ required chưa suy ra,input/history/read;không bịa giá trị.
+Report e9-ask-policy-integration-01.json;8 E9 tests;không model/held-out use;không chạy T005 sau plateau.
+T006 E10 default-OFF implementation49a6e38;parent allOf/patternProperties bug fix còn staged,không áp dụng trong T003.
+Patch .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch;manifest ở cùng thư mục.
+3 regression tests/8 parent keywords;old32 failed subtests;staged222/no skips,Ruff/no-dev-leak2 PASS.
+T006 tiếp theo:stage ngoài cho đến G1 pair xong;source đang khóa vì reservation;full suite+Ruff+leak trước commit/push.
+Report e10-parent-schema-fix-preparation-02.json;giữ patch/output cũ,E9 và default OFF.
+T001 RESUME/trainer library9 CPU tests committed ca78707;WIP backup giữ nguyên.
+T012 trainer CPU complete225 tests/no skips,25 completion tests incl15 trainer;Ruff PASS;commit979d2d7 pushed.
+Report p5-completion-trainer-02.json;journal T012-P5-trainer-CPU-01;state.t012_verification giữ receipt.
+606:        "identity": "Mon Nov  2 14:54:07 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+608:        "worker_identity": "Mon Nov  2 14:54:07 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+671:  "instruction_source": "research/lifemate/codex-mega-prompt-v3.md",
+673:  "queue": [
+680:      "reason": "Existing CPU output preserved; L1 audit reproduced with pinned model/tokenizer/source/data hashes",
+882:      "job_report": "research/lifemate/e3n-launch-01.json",
+904:      "reason": "P4 G3 requires train ASR before slot filtering and LoRA; run early if P2 job slot permits, by Nov4 night",
+908:        "preserve source and provenance throughout resume"
+914:      "slot_release_note": "G1 candidate supervisor52551/worker52552 started20:24:52 VN holds the single model slot; recheck current PID/identity/start before ASR launch."
+923:      "reason": "Integrate default-off CLI/pipeline/native E9 and 7 unit tests after active model source is released.",
+925:        "No model job using src/lifemate; verify PID/command/start identity and E2n complete outputs",
+1002:        "Pinned source/model/data hashes and reserved command fingerprint unchanged",
+1003:        "T008 launch with detach_job/launch_job and --resume",
+1041:        "Pinned source/model/data hashes and reserved command fingerprint unchanged",
+1042:        "T008 launch with detach_job/launch_job and --resume",
+1048:      "job_report": "research/lifemate/g1-c1-launch-01.json"
+1083:    "source": ".codex-orchestrator/GOAL.md",
+1084:    "model_jobs_verified_absent": true,
+1091:  "g1_pair_reservation": {
+1092:    "script": "scripts/reserve_g1_pair.py",
+1121:    "scope": "CPU-only ASR augmentation and native compact rendering; source src/lifemate unchanged"
+1130:      "source_model_dataset_verified": true,
+1145:      "source": ".codex-orchestrator/GOAL.md",
+1146:      "model_jobs_verified_absent": true,
+1159:      "Real-model runner with frozen source/model/tokenizer/data/runtime provenance and original-train loader",
+1163:    "checkpoint_status": "Exclusive-end trainer integrated; synthetic LoRA frozen-base/Adam/dropout resume and early-stop continuity verified; source membership pinned",
+1171:    "source": ".codex-orchestrator/GOAL.md section 0",
+1227:  "t006_verification": {
+1256:    "job_report": "research/lifemate/e3n-launch-01.json",
+1285:    "job": {
+1287:      "pid": 29817,
+1288:      "identity": "Mon Nov  2 18:25:39 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E3n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e3n-dev-a-gold-01-worker.log --output outputs/e3n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-dev-a-gold-01.jsonl --recheck-empty-done",
+1289:      "worker_pid": 29818,
+1290:      "worker_identity": "Mon Nov  2 18:25:39 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-dev-a-gold-01.jsonl --recheck-empty-done",
+1339:    "blocking_job": "G1-C1-dev-B-gold-01",
+1340:    "supervisor_pid": 52551,
+1341:    "worker_pid": 52552,
+1346:    "preflight_note": "Recompute full current source/model/audio provenance at launch; historical preflight is insufficient. No ASR output exists.",
+1354:  "t006_parent_schema_fix": {
+1361:    "source_base_commit": "eaf0d759fd46cb102c1f18b01316fb896bfea024",
+1367:    "source_integrated": false,
+1370:      "pid": 29817,
+1371:      "worker_pid": 29818,
+1378:      "Verify E3n supervisor/worker identity and completion before touching source.",
+1379:      "Check patch manifest against live files, apply patch after job exit, rerun full suite + Ruff + no-dev-leak.",
+1398:    "model_job_launched": false,
+1404:    "source_matches_tested_hashes": true
+1410:      "g1_passed": false,
+1412:      "active": false,
+1417:  "g1_pairs": {
+1437:  "g1_confirmation": {
+1443:    "source_frozen_through_both_members": true,
+1444:    "source_snapshot": "outputs/g1-source-01/lifemate",
+1449:        "job": {
+1452:          "identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id G1-control-dev-B-gold-01 --partition dev-B --purpose g1-confirmation --log outputs/logs/g1-control-dev-b-gold-01-worker.log --output outputs/g1-control-dev-b-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+1454:          "worker_identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+1504:        "job": {
+1506:          "pid": 52551,
+1507:          "identity": "Mon Nov  2 20:24:52 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id G1-C1-dev-B-gold-01 --partition dev-B --purpose g1-confirmation --log outputs/logs/g1-c1-dev-b-gold-01-worker.log --output outputs/g1-c1-dev-b-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-c1-dev-b-gold-01.jsonl",
+1508:          "worker_pid": 52552,
+1509:          "worker_identity": "Mon Nov  2 20:24:52 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-c1-dev-b-gold-01.jsonl",
+1542:        "source_commit": "e03ce0565d3f306ee4bbeae767753093c7983d18"
+1545:    "g1_passed": false,
+1547:    "source_commit": "bf4b9bf48bc59f67a3fc151b484fb48a294eb660",
+1576:      "blocking_job": "E3n-dev-A-gold-01",
+1577:      "supervisor_pid": 29817,
+1578:      "worker_pid": 29818,
+1583:      "tests": "Not rerun: documentation/state-only waiting step; active model source unchanged.",
+1593:      "blocking_job": "G1-control-dev-B-gold-01",
+1600:      "preflight_note": "Historical preflight is not launch provenance; revalidate current source/model/audio hashes at launch. No ASR output exists.",
+# LifeMate — Mega prompt v3 cho Codex (resume, tự chạy tối đa đến ngày freeze)
+
+> Soạn ngày 02/11/2026, dựa trên `research/lifemate/autopilot-report.md`, `HANDOFF.md`, `p1-diagnosis.md`, `e1-native-dev-a-summary.json`, `scripts/check_gates.py` và `AGENTS.md` ở commit `1a412ce` (nhánh `codex/lifemate-autopilot`, draft PR #6).
+> Người review đọc code và số liệu đã commit, **không** chạy model và không xem trace thô. Mọi nhận định ở mục 2 là từ số đã báo cáo, Codex vẫn phải đo khi cần.
+
+---
+
+## 0. Đây là lệnh RESUME
+
+**Người dùng yêu cầu tiếp tục chương trình ngay bây giờ.** Trạng thái "paused" trong HANDOFF kết thúc khi bạn đọc prompt này. Bạn làm việc **tự động và liên tục** trên Mac M3 Pro 36 GB tại `/Users/bao/Documents/ChatGPT/zaic`, nhánh `codex/lifemate-autopilot`, cho tới khi xong mục 10 hoặc tới ngày freeze **16/11/2026**.
+
+Người dùng muốn bạn **làm được nhiều nhất có thể mà không cần hỏi**. Vì vậy prompt này:
+- thay luật latency đang chặn mọi tiến bộ (mục 2.1),
+- bỏ mọi điểm dừng chờ người và checkpoint định kỳ của v2.1 (mục 1.3, 1.4, 11),
+- chạy song song các việc không dùng model khi job model đang chạy (mục 3.3),
+- đặt lịch theo ngày để không bị kẹt ở một giai đoạn (mục 4).
+
+Prompt v3 **thay thế** v2.1. Phần nào của v2.1 không bị v3 sửa thì vẫn giữ (hạ tầng, resume, telemetry, dev-A/dev-B, cách chấm, cách ghi journal). Khi hai bản mâu thuẫn, theo v3.
+
+**Việc đầu tiên (≤ 30 phút):** làm mục 5 (A0).
+
+---
+
+## 1. Luật
+
+### 1.1. Luật thi và dữ liệu (giữ nguyên, không được vi phạm)
+
+1. Input của agent không chứa `label`, `final_state` hay file trong `*_environment/`. Evaluator chỉ đọc state train để chấm.
+2. Few-shot, trajectory, dữ liệu training **chỉ** từ partition `train` gốc (`outputs/splits.json`, SHA256 `5ebddbe4…96cfa4`, không sửa).
+3. Validation khóa tới G5: tối đa 2 ứng viên, mỗi ứng viên chạy **một lần** audio. Hiện đã dùng 0/2.
+4. Dev-B tối đa 6 lần cả chương trình, hiện đã dùng 1/6. Đặt chỗ trước khi chạy, ghi journal.
+5. Một ToolEnv mỗi mẫu inference. Không chạy nhiều phương án trên cùng mẫu rồi chọn. Không gán nhãn bằng người/model. Không API ngoài lúc inference.
+6. LLM < 5B, tổng mọi model lúc inference < 6B. Adapter tính vào. Kiểm bằng declared budget **và** đếm tensor thật.
+7. Model/dữ liệu ngoài phải phát hành trước 26/10/2026, licence phù hợp. Chỉ dùng model có trong `configs/models.json`.
+8. Không hard-code tên app/tool/ID/argument/nội dung của dev vào prompt hay controller (`tests/test_no_dev_leak.py` phải luôn xanh).
+
+### 1.2. Kỷ luật thí nghiệm (giữ nguyên)
+
+- Mỗi thí nghiệm đổi một yếu tố, cùng tập ID với control, có `run.json` đầy đủ provenance. Không ghi đè output cũ.
+- Flag mới có code + test trước khi chạy.
+- Giải thích thay đổi bằng nhóm lỗi trong taxonomy, không bằng một mẫu cụ thể.
+- Báo cáo tách **đã đo / suy luận từ code / giả thuyết / chưa biết**. Không bịa số.
+- Smoke, unit test, gold replay, parity không phải bằng chứng chất lượng.
+
+### 1.3. Tự quyết thay vì dừng hỏi
+
+Trong v2.1 bạn dừng ở §6.4 và chờ người. Từ v3, các tình huống sau **tự quyết theo quy tắc**, ghi lý do vào HANDOFF và journal, rồi đi tiếp:
+
+| Tình huống | Quy tắc tự quyết |
+|---|---|
+| Control vẫn tốt nhất sau một loạt thí nghiệm | Chuyển sang nhánh việc tiếp theo trong lịch (mục 4), không chờ |
+| P2 plateau | Đóng băng cấu hình tốt nhất, sang P3/P4/P5 |
+| Ứng viên tăng điểm nhưng vướng latency | Áp dụng mục 2.1, không dừng |
+| Fine-tune không qua G4 sau 3 lần chỉnh | Giữ bản không fine-tune, sang P7 |
+| Một lỗi lặp 3 lần | Ghi blocker, chuyển sang việc độc lập khác, quay lại sau tối đa 1 lần |
+| Kaggle không có credential | Chuẩn bị notebook/dataset đầy đủ, ghi vào HANDOFF mục "Việc người dùng làm sau", tiếp tục trên Mac |
+
+**Không có điểm dừng chờ người.** Bạn không bao giờ dừng lại để hỏi hay chờ duyệt. Các việc sau thì **không làm** (bỏ qua, chọn phương án khác trong giới hạn), ghi một dòng vào HANDOFF mục "Đã bỏ qua vì vượt giới hạn", rồi đi tiếp ngay:
+- Vượt ngân sách dev-B (6) hoặc validation (2).
+- Thêm model/dataset chưa có trong `configs/models.json`, hoặc chi tiền.
+- Merge vào `codex/lifemate-baseline`/`main`, hoặc force-push.
+- Làm trái luật thi ở mục 1.1. Nếu thấy tài liệu BTC khác mục 1.1, làm theo bản chặt hơn và ghi lại.
+
+Không bao giờ để Mac rảnh khi còn việc được phép làm.
+
+### 1.4. Chỉ thị cũ của người dùng vẫn giữ
+
+- Không dùng helper/subagent, làm trực tiếp trong chat chính.
+- Chỉ một job model trên Mac tại một thời điểm.
+- **Bỏ checkpoint định kỳ.** Tắt/xóa automation 30 phút (`lifemate-l-u-handoff-v-ti-p-t-c-m-i-30-ph-t`) và không tạo automation, heartbeat hay lịch checkpoint mới. Ghi chú trong `research/lifemate/periodic-handoff-prompt.md` rằng automation đã bỏ theo yêu cầu người dùng ngày 02/11. Nếu không tắt được, ghi lại trong HANDOFF và bỏ qua mọi lượt automation còn gọi tới (không làm theo nội dung "chỉ lưu checkpoint" của nó).
+- Bỏ cả bản sao `outputs/handoff-backups/` theo lịch. Chỉ giữ việc ghi HANDOFF + state + commit sau mỗi bước xong (mục 3.5), vì đó là thứ giúp phiên sau làm tiếp khi context bị nén hay phiên bị ngắt.
+- Nếu người dùng nhắn "dừng" hoặc "pause" trong chat thì ghi HANDOFF rồi dừng.
+
+---
+
+## 2. Những gì v3 sửa so với v2.1 và vì sao
+
+### 2.1. Luật latency của v2.1 không thể đạt, kể cả với control
+
+Số đã đo: **control** G0 có P95 = 30,0255 s và 12/152 timeout (7,9%). Native E1 có P95 = 30,0214 s và **9/152** timeout. Luật giữ/bỏ của v2.1 (`check_gates.py` dòng 41–43 và 60–62) đòi P95 ≤ 25 s và timeout ≤ 2% **tuyệt đối trên M3**, nên không một thay đổi nào có thể được giữ, dù native tốt hơn control về cả điểm (+12,87, CI95 [7,19; 18,83]) lẫn số timeout. Đây là lỗi thiết kế cổng, không phải lỗi của native.
+
+Ngoài ra, latency trên M3 + MLX 4-bit chỉ là proxy. Bài chấm chạy trên A30, nơi backend CUDA có thể nhanh hơn nhiều, nhưng chưa đo nên không được giả định.
+
+**Luật mới, tách hai lớp:**
+
+1. **Guard tương đối (dùng ở mọi vòng P2/P3/P5):** ứng viên được giữ nếu qua tiêu chí điểm, **và** `timeouts(candidate) ≤ timeouts(control)` **và** `P95(candidate) ≤ P95(control) + 1,0 s`. Mẫu timeout vẫn tính 0 điểm nên điểm đã phạt timeout.
+2. **Mục tiêu latency tuyệt đối (track L, mục 6):** đo trên backend nộp bài thật. Bắt buộc ở G5: P95 ≤ 25 s và timeout ≤ 2% trên **GPU CUDA** (Kaggle, ghi rõ loại GPU), cộng watchdog cứng 30 s. Trên M3, theo dõi và báo cáo nhưng không dùng để loại thí nghiệm.
+
+Việc cần làm: sửa `scripts/check_gates.py` theo luật mới, giữ hàm cũ dưới tên `legacy_*` để tái hiện kết quả cũ, thêm test cho cả hai luật. Chạy lại cổng trên các run đã có (không chạy lại model). Kết quả mong đợi: **E1 native được promote** thành cấu hình tốt nhất. Ghi vào journal một dòng `"decision":"promoted-under-v3-latency-rule"` cho E1, không sửa dòng cũ.
+
+Từ đây, **control chính thức của P2 là native E1** (gọi là C1, 29,0883/100 dev-A gold). Baseline vẫn là mặc định CLI cho tới G1, sau đó đổi mặc định sang native (có test).
+
+### 2.2. E2 và E3 mới được thử trên baseline, chưa thử trên native
+
+Cả hai cho delta đúng 0 trên cả 152 mẫu và tăng timeout 12 → 15. Hai flag đã có code cho native (`native_agent.py` dòng 199–200, 293, 333, 396). Baseline có thể không bao giờ chạm nhánh đó theo cách có ích. Phải chạy lại trên C1 (E2n, E3n) trước khi kết luận.
+
+Riêng E2: kiểm tra trong trace control xem `ask_continues` có thực sự kích hoạt ở bao nhiêu mẫu. Delta 0 trên mọi mẫu mà timeout tăng là dấu hiệu nhánh có chạy nhưng không đổi call cuối, hoặc chỉ tốn thêm lượt. Ghi con số kích hoạt vào summary.
+
+### 2.3. Ask gần như chưa bao giờ đúng
+
+Native: `meta` recall 0/21, `ask_only` 0/7 điểm, `ask_plus_action` 12,4. Train có 151/151 ask ở cuối chuỗi call. Đây là nhóm lỗi có cấu trúc rõ, nên là ứng viên đầu tiên cho P2 sau E2n/E3n.
+
+### 2.4. Nhóm `dev-A-rare` giảm với native (27,0 → 22,8, 25 mẫu)
+
+Mẫu nhỏ, chưa có ý nghĩa thống kê, nhưng phải theo dõi ở mọi cổng vì public có 11 app và 34 tool không có trong train.
+
+### 2.5. Còn 14 ngày tới freeze
+
+Không còn thời gian để mỗi giai đoạn chạy tuần tự rồi mới sang giai đoạn sau. Mục 4 là lịch theo ngày, có thời hạn cứng.
+
+---
+
+## 3. Vòng tự chạy
+
+### 3.1. Vòng chính
+
+```
+đọc AGENTS.md + HANDOFF + autopilot-state
+→ kiểm job nền (PID + start time)
+→ nếu Mac rảnh: khởi job model tiếp theo theo lịch (mục 4)
+→ trong lúc job chạy: làm việc CPU-only (mục 3.3)
+→ job xong: evaluate + diagnose + check_gates (luật v3)
+→ giữ / bỏ → journal + state + HANDOFF + commit
+→ lặp
+```
+
+### 3.2. Một vòng P2 (thí nghiệm controller trên gold)
+
+1. Lấy nhóm lỗi lớn nhất từ taxonomy của cấu hình tốt nhất trên dev-A.
+2. Viết giả thuyết một câu, đổi một yếu tố, viết test.
+3. Smoke 10 mẫu dev-A (chỉ bắt crash).
+4. Chạy đủ 152 dev-A gold ở nền, `--resume`.
+5. Evaluate + `diagnose_runs` + paired bootstrap 1.000 so với cấu hình tốt nhất.
+6. **Giữ** khi: (delta > 0 và cận dưới CI95 > 0) **hoặc** delta ≥ +2,0 điểm; nhóm `empty` không giảm quá 2 mẫu; guard latency tương đối (mục 2.1) qua. Ngược lại **bỏ**, flag mặc định tắt.
+7. Journal, state, HANDOFF, commit.
+
+### 3.3. Việc CPU-only được làm song song khi job model đang chạy
+
+Không cần chờ job model xong mới làm các việc sau. Không chạy ASR hay training (cũng là job model) song song với inference.
+
+- Viết code + test cho thí nghiệm kế tiếp.
+- Phân tích trace của run vừa xong (timing, taxonomy, so cặp).
+- P4: leakage audit, thống kê token, custom loss + test, dedup.
+- Chuẩn bị notebook Kaggle, Dockerfile, watchdog, checklist nộp.
+- Viết báo cáo.
+
+### 3.4. Hàng đợi job model
+
+Giữ hàng đợi trong `outputs/autopilot-state.json` (`"queue": [...]`), mỗi phần tử có id, lệnh, lý do, điều kiện chạy. Khi job xong, lấy phần tử kế tiếp đủ điều kiện. Đêm và lúc người dùng vắng là lúc chạy job dài (ASR train, LoRA).
+
+Mỗi job dài dùng `scripts/launch_job.py`/`detach_job.py` như hiện tại, ghi PID + start time, có `--resume`.
+
+### 3.5. Context và handoff (giữ như v2.1, nhắc lại phần quan trọng)
+
+- HANDOFF ≤ 150 dòng, ghi đè sau mỗi bước xong (không theo lịch giờ, không tạo bản sao backup).
+- Script chẩn đoán in ≤ 40 dòng. Không `cat` file lớn, không in transcript/trace nguyên văn.
+- Nén context chỉ **sau khi** đã ghi HANDOFF. Sau khi nén, đọc lại AGENTS.md, HANDOFF, state trước khi làm tiếp.
+- Ngưỡng tự nén đã cấu hình (CLI 0.166.0, 180.880 token) giữ nguyên.
+- HANDOFF thêm hai mục mới: `## Lịch và hạn (mục 4)` (ngày hôm nay, mốc tiếp theo, việc trễ hạn) và `## Hàng đợi job`.
+
+---
+
+## 4. Lịch theo ngày (hạn cứng)
+
+Ngày tính theo giờ Việt Nam. Nếu xong sớm thì làm sớm. Nếu tới hạn mà chưa xong, **đóng băng kết quả tốt nhất hiện có và sang mốc tiếp theo**, ghi lý do. Không kéo dài một giai đoạn qua hạn của nó.
+
+| Hạn | Việc phải xong | Ghi chú |
+|---|---|---|
+| 02/11 tối | A0: cập nhật luật, promote C1, tắt automation checkpoint (mục 5) | Không tốn model |
+| 03/11 | Track L: phân tích timing native, L1–L2 (mục 6) | Job model đầu tiên |
+80:Số đã đo: **control** G0 có P95 = 30,0255 s và 12/152 timeout (7,9%). Native E1 có P95 = 30,0214 s và **9/152** timeout. Luật giữ/bỏ của v2.1 (`check_gates.py` dòng 41–43 và 60–62) đòi P95 ≤ 25 s và timeout ≤ 2% **tuyệt đối trên M3**, nên không một thay đổi nào có thể được giữ, dù native tốt hơn control về cả điểm (+12,87, CI95 [7,19; 18,83]) lẫn số timeout. Đây là lỗi thiết kế cổng, không phải lỗi của native.
+236:### 7.1. Thứ tự thí nghiệm
+246:| E10 | Sai argument do kiểu/định dạng | Chuẩn hóa argument tất định theo JSON schema của tool trước khi validate: ép kiểu số/bool, khớp `enum` không phân biệt hoa thường/dấu cách. Không suy giá trị mới. Có test |
+252:### 7.2. Giới hạn
+257:### 7.3. Cổng G1 (sửa theo v3)
+261:- [ ] Hơn do-nothing (7,2368) ít nhất 2 lần.
+
+exec
+/bin/zsh -lc "date '+%Y-%m-%dT%H:%M:%S%z'; ps -p 29817,29818,52551,52552 -o pid=,ppid=,lstart=,command=; tail -n 5 outputs/logs/g1-c1-dev-b-gold-01-worker.log; tail -n 5 outputs/logs/g1-c1-dev-b-gold-01-supervisor.log; sed -n '1,160p' .codex-orchestrator/verification/T006-e10-parent-schema-02/patch-manifest.json; sed -n '1,220p' .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch; sed -n '1,150p' scripts/autopilot_state.py" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+2026-11-02T20:45:42+0700
+76/80 train_0538: 2 calls, final_text, 11.56s
+77/80 train_0471: 3 calls, final_text, 13.80s
+78/80 train_1655: 1 calls, final_text, 15.32s
+79/80 train_1648: 3 calls, final_text, 18.58s
+80/80 train_0767: 1 calls, final_text, 12.15s
+{"started": "G1-C1-dev-B-gold-01", "pid": 52551, "worker_pid": 52552}
+{"finished": "G1-C1-dev-B-gold-01", "returncode": 0}
+{
+  "src/lifemate/argument_normalization.py": {
+    "original": "8c41879351ceb39a050628f1538559b8d10eebaec794be78a59d19f36ac49059",
+    "patched": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f"
+  },
+  "src/lifemate/native_agent.py": {
+    "original": "8d791501a972e852e3985128a520848256158c51a6ca9e3cb356085968d1c17c",
+    "patched": "34b110e7e381a5ec77e211ddfb6f2ffaa0d0242123b437133e78ee9e1adbb5e3"
+  },
+  "tests/test_argument_normalization.py": {
+    "original": "dbd07d79f07c912e288b69954e5ca3d51c3d3d1a1116113e49c35a6bc3313cae",
+    "patched": "548217ae94dbd448a491d9d4d36ba9cef57afe9655a6018187b56ce65202100e"
+  }
+}
+--- a/src/lifemate/argument_normalization.py
++++ b/src/lifemate/argument_normalization.py
+@@ -9,6 +9,15 @@
+ 
+ _NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
+ _UNRESOLVED = {"$ref", "$dynamicRef", "allOf", "anyOf", "oneOf", "not", "if"}
++
++
++def object_coercion_schema(schema):
++    """Whether normalization traverses this object's declared properties."""
++    return (
++        isinstance(schema, dict)
++        and not _UNRESOLVED.intersection(schema)
++        and "patternProperties" not in schema
++    )
+ 
+ 
+ def scalar_coercion_schema(schema):
+@@ -81,7 +90,7 @@
+         properties = schema.get("properties", {})
+         additional = schema.get("additionalProperties", {})
+         # Overlapping pattern constraints need resolution, not a guessed branch.
+-        if "patternProperties" in schema:
++        if not object_coercion_schema(schema):
+             return copy.deepcopy(value)
+         return {
+             key: normalize_arguments(child, properties.get(key, additional))
+--- a/src/lifemate/native_agent.py
++++ b/src/lifemate/native_agent.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ from .argument_normalization import normalize_arguments as normalize_tool_arguments
+-from .argument_normalization import scalar_coercion_schema
++from .argument_normalization import object_coercion_schema, scalar_coercion_schema
+ from .baseline_agent import SYSTEM as CONTROL_SYSTEM
+ from .baseline_agent import (
+     SYSTEM_ASK_CONTINUES,
+@@ -209,7 +209,12 @@
+         name = function[1]
+         position = function.end()
+         arguments = {}
+-        properties = catalog.get(name, {}).get("parameters", {}).get("properties", {})
++        parameters = catalog.get(name, {}).get("parameters", {})
++        properties = parameters.get("properties", {})
++        # Defer scalar decoding only when normalization will visit the property.
++        normalize_parameters = normalize_arguments and object_coercion_schema(
++            parameters
++        )
+         while True:
+             position = whitespace(position)
+             if text.startswith("</function>", position):
+@@ -227,7 +232,7 @@
+             arguments[key] = _parameter(
+                 text[start:end],
+                 properties.get(key, {}),
+-                normalize_arguments=normalize_arguments,
++                normalize_arguments=normalize_parameters,
+             )
+             position = end + len("</parameter>")
+         position = expect("</function>", position)
+--- a/tests/test_argument_normalization.py
++++ b/tests/test_argument_normalization.py
+@@ -38,6 +38,16 @@
+     "context": {"installed_apps": {"demo": {"tools": ["demo.configure"]}}},
+     "history": [],
+ }
++PARENT_CONSTRAINTS = (
++    {"allOf": [{"type": "object"}]},
++    {"anyOf": [{"type": "object"}]},
++    {"oneOf": [{"type": "object"}]},
++    {"not": {"type": "array"}},
++    {"if": {"type": "object"}, "then": {}},
++    {"$ref": "#/$defs/config", "$defs": {"config": {"type": "object"}}},
++    {"$dynamicRef": "#/$defs/config", "$defs": {"config": {"type": "object"}}},
++    {"patternProperties": {"^(quantity|ratio)$": {"type": "number"}}},
++)
+ 
+ 
+ class StrictEnv:
+@@ -183,6 +193,93 @@
+ 
+ 
+ class NativeNormalizationTests(unittest.TestCase):
++    def test_skipped_parent_schemas_preserve_native_scalar_decoding(self):
++        for constraint in PARENT_CONSTRAINTS:
++            catalog = copy.deepcopy(CATALOG)
++            catalog["demo.configure"]["parameters"].update(constraint)
++            for boolean in ("false", "TrUe"):
++                with self.subTest(parent=constraint, boolean=boolean):
++                    raw = xml(
++                        "demo.configure",
++                        quantity="3",
++                        ratio="0.25",
++                        enabled=boolean,
++                        mode="ACTIVE",
++                    )
++                    expected = parse_native_plan(raw, catalog)
++                    actual = parse_native_plan(raw, catalog, normalize_arguments=True)
++                    self.assertEqual(actual, expected)
++                    args = actual[0][0]["arguments"]
++                    self.assertIs(type(args["quantity"]), int)
++                    self.assertIs(type(args["ratio"]), float)
++                    self.assertIs(type(args["enabled"]), bool)
++
++    def test_skipped_parent_schemas_preserve_validation_execution_and_history(self):
++        for constraint in PARENT_CONSTRAINTS:
++            catalog = copy.deepcopy(CATALOG)
++            catalog["demo.configure"]["parameters"].update(constraint)
++            before = copy.deepcopy(catalog)
++            observed = []
++            for enabled in (False, True):
++                with self.subTest(parent=constraint, enabled=enabled):
++                    raw = xml(
++                        "demo.configure",
++                        quantity="3",
++                        ratio="0.25",
++                        enabled="false",
++                        mode="ACTIVE",
++                    )
++                    backend, env = NativeBackend([raw, "Finished"]), StrictEnv()
++                    prediction, trace = run_agent(
++                        SAMPLE, catalog, env, backend, normalize_arguments=enabled
++                    )
++                    observed.append((prediction, backend.messages, backend.tools))
++                    expected = {
++                        "quantity": 3,
++                        "ratio": 0.25,
++                        "enabled": False,
++                        "mode": "ACTIVE",
++                    }
++                    self.assertEqual(env.validations, [expected])
++                    self.assertEqual(
++                        prediction["tool_calls"],
++                        [{"name": "demo.configure", "arguments": expected}],
++                    )
++                    self.assertEqual(env.get_tool_calls(), prediction["tool_calls"])
++                    self.assertEqual(
++                        trace["trace"][0]["executed"], prediction["tool_calls"][0]
++                    )
++            with self.subTest(parent=constraint):
++                self.assertEqual(observed[0], observed[1])
++            self.assertEqual(catalog, before)
++
++    def test_skipped_parent_schemas_do_not_coerce_quoted_scalars_or_enums(self):
++        for constraint in PARENT_CONSTRAINTS:
++            catalog = copy.deepcopy(CATALOG)
++            catalog["demo.configure"]["parameters"].update(constraint)
++            raw = xml(
++                "demo.configure", quantity='"3"', enabled='"false"', mode="quietmode"
++            )
++            with self.subTest(parent=constraint):
++                self.assertEqual(
++                    parse_native_plan(raw, catalog, normalize_arguments=True),
++                    parse_native_plan(raw, catalog),
++                )
++                env = StrictEnv()
++                prediction, trace = run_agent(
++                    SAMPLE,
++                    catalog,
++                    env,
++                    NativeBackend([raw, "Finished"]),
++                    normalize_arguments=True,
++                )
++                self.assertEqual(
++                    env.validations,
++                    [{"quantity": "3", "enabled": "false", "mode": "quietmode"}],
++                )
++                self.assertEqual(prediction["tool_calls"], [])
++                self.assertIn("validation_error", trace["trace"][0])
++
+     def test_existing_typed_calls_and_prompts_are_unchanged_when_enabled(self):
+         raw = xml(
+             "demo.configure", quantity="3", ratio="0.25", enabled="false", mode="ACTIVE"
+"""Atomic checkpoints and an append-only aggregate experiment journal."""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import fcntl
+import json
+import os
+import tempfile
+from contextlib import contextmanager
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+
+def now():
+    return datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).isoformat(timespec="seconds")
+
+
+@contextmanager
+def locked(path):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.with_name(path.name + ".lock").open("a") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+def atomic_write(path, value):
+    path = Path(path)
+    payload = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix="." + path.name, dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def update_state(path, transform):
+    """Serialize read-modify-write; reject invalid budgets before replacement."""
+    path = Path(path)
+    with locked(path):
+        state = json.loads(path.read_text()) if path.exists() else {}
+        updated = transform(copy.deepcopy(state))
+        for key, limit in (("dev_b_uses", 6), ("validation_uses", 2)):
+            value = updated.get(key, 0)
+            if type(value) is not int or not 0 <= value <= limit:
+                raise ValueError(f"{key} must be between 0 and {limit}")
+            if value < state.get(key, 0):
+                raise ValueError(f"Cannot decrease {key}")
+        updated["last_update"] = now()
+        atomic_write(path, updated)
+        return updated
+
+
+def append_experiment(path, event):
+    """One completed/failed aggregate record per run, never edit previous rows."""
+    required = {"id", "partition", "commit", "decision", "reason"}
+    if not required <= event.keys():
+        raise ValueError(f"Missing journal fields: {sorted(required - event.keys())}")
+    forbidden = {
+        "messages",
+        "transcript",
+        "transcripts",
+        "tool_calls",
+        "arguments",
+        "label",
+        "final_state",
+    }
+    if forbidden & event.keys():
+        raise ValueError("Raw sample data must not be in the aggregate journal")
+    payload = json.dumps(event, ensure_ascii=False, allow_nan=False) + "\n"
+    path = Path(path)
+    with locked(path):
+        rows = path.read_text().splitlines() if path.exists() else []
+        if any(json.loads(row)["id"] == event["id"] for row in rows):
+            raise ValueError("Run already journaled")
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+
+
+def reserve_run(path, run_id, partition, purpose, fingerprint):
+    """Charge held-out use before starting; resume reuses the same reservation."""
+
+    def reserve(old):
+        records = old.setdefault("reserved_runs", {})
+        existing = records.get(run_id)
+        identity = {
+            "partition": partition,
+            "purpose": purpose,
+            "fingerprint": fingerprint,
+        }
+        if existing:
+            if any(existing.get(k) != v for k, v in identity.items()):
+                raise ValueError("Run ID already reserved with different provenance")
+            return old
+        if partition == "validation":
+            if old.get("phase") != "P7" or "G2" not in old.get("gate_passed", []):
+                raise ValueError("Validation is locked until P7/G5 after G2")
+            old["validation_uses"] = old.get("validation_uses", 0) + 1
+        if partition == "dev-B":
+            if not (old.get("phase") == "P0" and purpose == "gold-replay") and old.get(
+                "pending_gate"
+            ) not in {"G1", "G4", "G5"}:
+                raise ValueError(
+                    "dev-B is only available for an explicit gate confirmation"
+                )
+            old["dev_b_uses"] = old.get("dev_b_uses", 0) + 1
+        records[run_id] = {**identity, "reserved_at": now()}
+        return old
+
+    return update_state(path, reserve)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--path", default="outputs/autopilot-state.json")
+    parser.add_argument("--patch", help="JSON file containing top-level updates")
+    args = parser.parse_args()
+    if args.patch:
+        patch = json.loads(Path(args.patch).read_text())
+        state = update_state(args.path, lambda old: {**old, **patch})
+    else:
+        state = json.loads(Path(args.path).read_text())
+    print(
+        json.dumps(
+            {
+                k: state.get(k)
+                for k in (
+                    "phase",
+                    "gate_passed",
+                    "running_jobs",
+                    "dev_b_uses",
+                    "validation_uses",
+                    "last_update",
+                )
+            },
+            ensure_ascii=False,
+
+**Verifying evidence state**
+**Preparing evidence snapshot**
+codex
+The G1 candidate has exited successfully, and the recorded E3n and G1 PIDs are absent. I’ll verify that the saved patch still matches the live files, then apply it and rerun the checks.
+exec
+/bin/zsh -lc "sed -n '1,180p' src/lifemate/argument_normalization.py; sed -n '140,285p' src/lifemate/native_agent.py; sed -n '1,195p' tests/test_argument_normalization.py" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+"""Conservative, schema-directed E10 conversions; validation still decides validity."""
+
+from __future__ import annotations
+
+import copy
+import math
+import re
+from decimal import Decimal, InvalidOperation
+
+_NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
+_UNRESOLVED = {"$ref", "$dynamicRef", "allOf", "anyOf", "oneOf", "not", "if"}
+
+
+def scalar_coercion_schema(schema):
+    """Whether native scalar text can safely bypass ordinary JSON decoding."""
+    if not isinstance(schema, dict) or _UNRESOLVED.intersection(schema):
+        return False
+    types = schema.get("type", [])
+    types = set(types if isinstance(types, list) else [types])
+    return bool(types & {"number", "integer", "boolean"}) and types <= {
+        "number",
+        "integer",
+        "boolean",
+        "null",
+    }
+
+
+def _number(value, *, integer):
+    if type(value) is float:
+        return int(value) if integer and value.is_integer() else value
+    if not isinstance(value, str):
+        return value  # In particular, bool is not a number to coerce.
+    text = value.strip()
+    if len(text) > 4096 or not _NUMBER.fullmatch(text):
+        return value
+    try:
+        number = Decimal(text)
+        # Bound integer allocation and reject overflow/underflow instead of rounding.
+        if not number.is_finite() or number.adjusted() > 308:
+            return value
+        if number == number.to_integral_value():
+            return int(number)
+        if integer:
+            return value
+        converted = float(number)
+        if math.isfinite(converted) and Decimal(str(converted)) == number:
+            return converted
+    except (InvalidOperation, ValueError, OverflowError):
+        pass
+    return value
+
+
+def _enum(value, choices):
+    if not isinstance(value, str) or not isinstance(choices, list):
+        return value
+    # Exact spelling wins even when multiple choices share a folded spelling.
+    if value in choices:
+        return value
+    folded = "".join(value.split()).casefold()
+    matches = {
+        choice
+        for choice in choices
+        if isinstance(choice, str) and "".join(choice.split()).casefold() == folded
+    }
+    return next(iter(matches)) if len(matches) == 1 else value
+
+
+def normalize_arguments(value, schema):
+    """Return a fresh value; never add keys, defaults, or select schema branches.
+
+    Coerce explicit numeric/boolean types and unambiguous string enums. Traverse
+    declared object properties/additionalProperties and homogeneous array items.
+    Preserve strings in unions permitting strings, unknown fields, and schemas
+    requiring reference/branch resolution; the runtime validates all constraints.
+    """
+    if not isinstance(schema, dict) or _UNRESOLVED.intersection(schema):
+        return copy.deepcopy(value)
+    types = schema.get("type", [])
+    types = types if isinstance(types, list) else [types]
+    if isinstance(value, dict):
+        properties = schema.get("properties", {})
+        additional = schema.get("additionalProperties", {})
+        # Overlapping pattern constraints need resolution, not a guessed branch.
+        if "patternProperties" in schema:
+            return copy.deepcopy(value)
+        return {
+            key: normalize_arguments(child, properties.get(key, additional))
+            for key, child in value.items()
+        }
+    if isinstance(value, list):
+        items = schema.get("items", {})
+        if "prefixItems" in schema or not isinstance(items, dict):
+            return copy.deepcopy(value)
+        return [normalize_arguments(child, items) for child in value]
+    if isinstance(value, str) and "string" not in types:
+        if "boolean" in types and value.strip().casefold() in {"true", "false"}:
+            value = value.strip().casefold() == "true"
+        elif "number" in types or "integer" in types:
+            value = _number(value, integer="number" not in types)
+    elif type(value) is float and "integer" in types and "number" not in types:
+        value = _number(value, integer=True)
+    return _enum(value, schema.get("enum"))
+    types = schema.get("type")
+    types = types if isinstance(types, list) else [types]
+    if "null" in types and value in {"null", "None"}:
+        return None
+    if "string" in types:
+        return value
+    if normalize_arguments and scalar_coercion_schema(schema):
+        # Keep decimal text exact until normalization; quoted scalar strings are OK.
+        if value.startswith('"'):
+            try:
+                return json.loads(value, parse_constant=_nonfinite)
+            except json.JSONDecodeError:
+                return value
+        return value
+    if "boolean" in types and value.lower() in {"true", "false"}:
+        return value.lower() == "true"
+    try:
+        return json.loads(value, parse_constant=_nonfinite)
+    except json.JSONDecodeError:
+        if types == [None]:
+            return value
+        raise ValueError(
+            "Parameter is not valid JSON for its declared non-string type"
+        ) from None
+
+
+def parse_native_plan(text, catalog, *, normalize_arguments=False):
+    """Consume complete terminal call blocks; native template permits a preamble."""
+    text = text.strip()
+    first = text.find("<tool_call>")
+    if first < 0:
+        return [], text
+    preamble = text[:first].strip()
+    if "```" in preamble or "~~~" in preamble:
+        raise ValueError(
+            "Quoted/code-fenced tool examples are not executable call blocks"
+        )
+    if any(
+        tag in preamble
+        for tag in (
+            "<function=",
+            "<parameter=",
+            "</tool_call>",
+            "<tool_response>",
+            "<tools>",
+        )
+    ):
+        raise ValueError(
+            "Native preamble cannot contain nested protocol/history blocks"
+        )
+    position, actions = first, []
+
+    def whitespace(pos):
+        while pos < len(text) and text[pos].isspace():
+            pos += 1
+        return pos
+
+    def expect(token, pos):
+        pos = whitespace(pos)
+        if not text.startswith(token, pos):
+            raise ValueError("Incomplete or unexpected native tool-call structure")
+        return pos + len(token)
+
+    while position < len(text):
+        position = expect("<tool_call>", position)
+        position = whitespace(position)
+        function = re.compile(r"<function=([^>\s]+)>").match(text, position)
+        if function is None:
+            raise ValueError("Expected native function= block")
+        name = function[1]
+        position = function.end()
+        arguments = {}
+        properties = catalog.get(name, {}).get("parameters", {}).get("properties", {})
+        while True:
+            position = whitespace(position)
+            if text.startswith("</function>", position):
+                break
+            parameter = re.compile(r"<parameter=([^>\s]+)>").match(text, position)
+            if parameter is None:
+                raise ValueError("Expected native parameter= block")
+            key = parameter[1]
+            if key in arguments:
+                raise ValueError("Duplicate native parameter")
+            start = parameter.end()
+            end = text.find("</parameter>", start)
+            if end < 0:
+                raise ValueError("Unclosed native parameter")
+            arguments[key] = _parameter(
+                text[start:end],
+                properties.get(key, {}),
+                normalize_arguments=normalize_arguments,
+            )
+            position = end + len("</parameter>")
+        position = expect("</function>", position)
+        position = expect("</tool_call>", position)
+        actions.append({"name": name, "arguments": arguments})
+        if len(actions) > 16:
+            raise ValueError("Too many native proposals in one turn")
+        position = whitespace(position)
+        if position < len(text) and not text.startswith("<tool_call>", position):
+            raise ValueError(
+                "Native tool-call response must not have a trailing suffix"
+            )
+    return actions, preamble
+
+
+def run_agent(
+    item,
+    catalog,
+    env,
+    backend,
+    max_steps=10,
+    timeout=30.0,
+    max_tokens=256,
+    max_calls=10,
+    *,
+    ask_continues=False,
+    recheck_empty_done=False,
+    compact_tool_spec=False,
+    normalize_arguments=False,
+    ask_policy_fix=False,
+):
+    started = time.monotonic()
+    if hasattr(backend, "tokenizer"):
+        template = getattr(backend.tokenizer, "chat_template", None)
+        if (
+            not isinstance(template, str)
+            or "<function=" not in template
+            or "<parameter=" not in template
+        ):
+            raise ValueError(
+                "Native controller requires the verified function=/parameter= template"
+            )
+    if hasattr(backend, "start_sample"):
+        backend.start_sample()
+    allowed = {
+        name
+        for app in item["context"]["installed_apps"].values()
+        for name in app["tools"]
+    }
+    allowed.add("sys.ask_missing_info")
+    tools = [
+        {
+            "type": "function",
+            "function": {
+                k: catalog[name][k]
+import copy
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+from test_native_agent import NativeBackend, xml
+
+from lifemate import cli
+from lifemate.argument_normalization import normalize_arguments
+from lifemate.native_agent import parse_native_plan, run_agent
+from lifemate.pipeline import run_sample
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "quantity": {"type": "integer", "minimum": 1},
+        "ratio": {"type": "number", "maximum": 10},
+        "enabled": {"type": "boolean"},
+        "mode": {"type": "string", "enum": ["Quiet Mode", "ACTIVE"]},
+    },
+    "required": ["quantity", "enabled", "mode"],
+    "additionalProperties": False,
+}
+CATALOG = {
+    "demo.configure": {
+        "name": "demo.configure",
+        "description": "Synthetic configuration",
+        "kind": "write",
+        "parameters": SCHEMA,
+    }
+}
+SAMPLE = {
+    "request": "Synthetic configuration request",
+    "context": {"installed_apps": {"demo": {"tools": ["demo.configure"]}}},
+    "history": [],
+}
+
+
+class StrictEnv:
+    """Synthetic runtime checks types/constraints independently of normalization."""
+
+    def __init__(self):
+        self.calls = []
+        self.validations = []
+
+    def validate(self, name, args):
+        self.validations.append(copy.deepcopy(args))
+        ok = (
+            name == "demo.configure"
+            and set(SCHEMA["required"]) <= args.keys()
+            and type(args.get("quantity")) is int
+            and args["quantity"] >= 1
+            and type(args.get("enabled")) is bool
+            and args.get("mode") in SCHEMA["properties"]["mode"]["enum"]
+            and type(args.get("ratio", 0)) in (int, float)
+            and args.get("ratio", 0) <= 10
+        )
+        return {"ok": ok, "error": "Synthetic schema constraint failed"}
+
+    def call(self, name, args):
+        self.calls.append({"name": name, "arguments": copy.deepcopy(args)})
+        return {"ok": True}
+
+    def get_tool_calls(self):
+        return copy.deepcopy(self.calls)
+
+    def get_state_hash(self):
+        return "synthetic-state"
+
+
+class NormalizationTests(unittest.TestCase):
+    def test_numeric_strings_and_integral_floats(self):
+        for raw, kind, expected in (
+            (" 0042 ", "integer", 42),
+            ("+12.0", "integer", 12),
+            ("-2e2", "integer", -200),
+            (7.0, "integer", 7),
+            (".125", "number", 0.125),
+            (" -0.5e1 ", "number", -5),
+            ("9007199254740993.0", "integer", 9007199254740993),
+        ):
+            with self.subTest(raw=raw, kind=kind):
+                result = normalize_arguments(raw, {"type": kind})
+                self.assertEqual(result, expected)
+                self.assertIs(type(result), type(expected))
+
+    def test_invalid_lossy_and_nonfinite_numeric_strings_stay_invalid(self):
+        for raw in (
+            "2.5",
+            "2.0000000000000000001",
+            "1,000",
+            "20 units",
+            "",
+            "NaN",
+            "Infinity",
+            "1e999999999",
+            "1e-999999999",
+            "true",
+        ):
+            with self.subTest(raw=raw):
+                self.assertEqual(normalize_arguments(raw, {"type": "integer"}), raw)
+        for raw in ("1e309", "1e-400", "0.123456789012345678901"):
+            self.assertEqual(normalize_arguments(raw, {"type": "number"}), raw)
+        self.assertIs(normalize_arguments(True, {"type": "integer"}), True)
+        self.assertEqual(normalize_arguments(2.5, {"type": "integer"}), 2.5)
+
+    def test_boolean_literals_only(self):
+        for raw, expected in ((" TRUE ", True), ("false", False), ("FaLsE", False)):
+            self.assertIs(normalize_arguments(raw, {"type": "boolean"}), expected)
+        for raw in ("yes", "no", "1", "0", 1, 0, "", None):
+            result = normalize_arguments(raw, {"type": "boolean"})
+            self.assertEqual(result, raw)
+            self.assertIs(type(result), type(raw))
+
+    def test_enum_case_whitespace_and_ambiguity(self):
+        schema = {"type": "string", "enum": ["Quiet Mode", "ACTIVE"]}
+        for raw in (" quietmode ", "QUIET MODE", "Q u i e t\tM\no d e"):
+            self.assertEqual(normalize_arguments(raw, schema), "Quiet Mode")
+        self.assertEqual(normalize_arguments("unknown", schema), "unknown")
+        ambiguous = {"enum": ["A B", "AB", "A B"]}
+        self.assertEqual(normalize_arguments("a b", ambiguous), "a b")
+        self.assertEqual(normalize_arguments("AB", ambiguous), "AB")
+        self.assertEqual(normalize_arguments("ab", {"enum": ["A B", "A B"]}), "A B")
+        self.assertEqual(normalize_arguments("1", {"enum": [1]}), "1")
+
+    def test_recursive_copy_without_missing_defaults_or_unknown_changes(self):
+        schema = {
+            "type": "object",
+            "properties": {
+                "entries": {"type": "array", "items": {"type": "integer"}},
+                "mapping": {
+                    "type": "object",
+                    "additionalProperties": {"type": "boolean"},
+                },
+                "missing": {"type": "integer", "default": 5},
+            },
+            "required": ["missing"],
+        }
+        raw = {"entries": ["2", "3.5"], "mapping": {"flag": "false"}, "unknown": " 12 "}
+        before, schema_before = copy.deepcopy(raw), copy.deepcopy(schema)
+        result = normalize_arguments(raw, schema)
+        self.assertEqual(
+            result,
+            {"entries": [2, "3.5"], "mapping": {"flag": False}, "unknown": " 12 "},
+        )
+        self.assertEqual(raw, before)
+        self.assertEqual(schema, schema_before)
+        self.assertIsNot(result["entries"], raw["entries"])
+
+    def test_unions_unknown_types_and_unresolved_schemas_are_conservative(self):
+        for schema in (
+            {},
+            {"type": "string"},
+            {"type": ["string", "integer"]},
+            {"type": "integer", "$ref": "#/$defs/count"},
+            {"oneOf": [{"type": "integer"}, {"type": "boolean"}]},
+        ):
+            self.assertEqual(normalize_arguments(" 004 ", schema), " 004 ")
+        schema = {"type": ["integer", "null"]}
+        self.assertIsNone(normalize_arguments(None, schema))
+        self.assertEqual(normalize_arguments("4", schema), 4)
+        self.assertEqual(normalize_arguments("null", schema), "null")
+        self.assertEqual(
+            normalize_arguments("-4", {"type": "integer", "minimum": 0}), -4
+        )
+        self.assertEqual(
+            normalize_arguments("3", {"type": "integer", "enum": [1, 2]}), 3
+        )
+
+    def test_idempotent(self):
+        raw = {
+            "quantity": " +003 ",
+            "ratio": "0.25",
+            "enabled": "TRUE",
+            "mode": "quietmode",
+        }
+        once = normalize_arguments(raw, SCHEMA)
+        self.assertEqual(normalize_arguments(once, SCHEMA), once)
+
+
+class NativeNormalizationTests(unittest.TestCase):
+    def test_existing_typed_calls_and_prompts_are_unchanged_when_enabled(self):
+        raw = xml(
+            "demo.configure", quantity="3", ratio="0.25", enabled="false", mode="ACTIVE"
+        )
+        observed = []
+        for enabled in (False, True):
+            backend, env = NativeBackend([raw, "Finished"]), StrictEnv()
+            prediction, _ = run_agent(
+                SAMPLE, CATALOG, env, backend, normalize_arguments=enabled
+            )
+
+exec
+/bin/zsh -lc "sed -n '1354,1406p' outputs/autopilot-state.json; sed -n '1495,1547p' outputs/autopilot-state.json; sed -n '230,266p' research/lifemate/codex-mega-prompt-v3.md; rg -n 'normaliz|parse_native_plan|validate' src/lifemate/cli.py src/lifemate/pipeline.py src/lifemate/native_agent.py tests/test_argument_normalization.py; sed -n '1,125p' research/lifemate/e10-parent-schema-fix-preparation-02.json; rg -n 'source_hash|finished|returncode' scripts/launch_job.py; git status --short; git log -1 --format='%H'; git ls-files outputs/autopilot-state.json .codex-orchestrator" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+  "t006_parent_schema_fix": {
+    "status": "WAITING",
+    "at": "2026-11-02T18:45:07+07:00",
+    "report": "research/lifemate/e10-parent-schema-fix-preparation-02.json",
+    "evidence": ".codex-orchestrator/verification/T006-e10-parent-schema-02",
+    "patch": ".codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch",
+    "patch_sha256": "aa46eabb74cf4dd8ed4b20f66d40c891fbaa6fd5c960131249c8c5141f618cd0",
+    "source_base_commit": "eaf0d759fd46cb102c1f18b01316fb896bfea024",
+    "staged_tests": 222,
+    "staged_no_dev_leak_tests": 2,
+    "live_tests": 219,
+    "ruff": "PASS",
+    "new_tests": 3,
+    "source_integrated": false,
+    "waiting_on": {
+      "id": "E3n-dev-A-gold-01",
+      "pid": 29817,
+      "worker_pid": 29818,
+      "started": "2026-11-02T18:25:39+07:00",
+      "log": "outputs/logs/e3n-dev-a-gold-01-worker.log",
+      "output": "outputs/e3n-dev-a-gold-01.jsonl"
+    },
+    "recheck_after_s": 1800,
+    "next_action": [
+      "Verify E3n supervisor/worker identity and completion before touching source.",
+      "Check patch manifest against live files, apply patch after job exit, rerun full suite + Ruff + no-dev-leak.",
+      "Update state/HANDOFF, commit and push integrated fix; T006 remains WAITING until this is done."
+    ],
+    "model_started": false,
+    "heldout_use": false,
+    "preparation_commit": "18da40cc34148617ecb9c07e5d9e54adb1e2d635",
+    "remote_verified_at": "2026-11-02T18:47:36+07:00",
+    "acceptance": ".codex-orchestrator/verification/T006-e10-parent-schema-02/acceptance.json"
+  },
+  "t012_verification": {
+    "status": "DONE",
+    "at": "2026-11-02T18:57:50+07:00",
+    "report": "research/lifemate/p5-completion-trainer-02.json",
+    "evidence_dir": ".codex-orchestrator/verification/T012-trainer-01",
+    "tests": 225,
+    "trainer_tests": 15,
+    "skips": 0,
+    "ruff": "PASS",
+    "format": "PASS",
+    "model_job_launched": false,
+    "commit": "979d2d76ed08af8554ec15369a0af46c546daf10",
+    "remote_head": "979d2d76ed08af8554ec15369a0af46c546daf10",
+    "acceptance": ".codex-orchestrator/verification/T012-trainer-01/acceptance.json",
+    "remote_verified_at": "2026-11-02T18:57:50+07:00",
+    "worktree_clean": true,
+    "source_matches_tested_hashes": true
+  },
+  "p2_stop_history": [
+          "platform": "Apple M3; cooperative deadline; no CUDA inference",
+          "p95_definition": "nearest-rank, identical to scripts/diagnose_runs.py trace_stats"
+        },
+        "completed_at": "2026-11-02T19:52:55+07:00",
+        "scored_at": "2026-11-02T20:23:46+07:00"
+      },
+      "candidate": {
+        "id": "G1-C1-dev-B-gold-01",
+        "status": "running",
+        "job": {
+          "id": "G1-C1-dev-B-gold-01",
+          "pid": 52551,
+          "identity": "Mon Nov  2 20:24:52 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id G1-C1-dev-B-gold-01 --partition dev-B --purpose g1-confirmation --log outputs/logs/g1-c1-dev-b-gold-01-worker.log --output outputs/g1-c1-dev-b-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-c1-dev-b-gold-01.jsonl",
+          "worker_pid": 52552,
+          "worker_identity": "Mon Nov  2 20:24:52 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-c1-dev-b-gold-01.jsonl",
+          "cmd": [
+            ".venv-full/bin/python",
+            "-m",
+            "lifemate.cli",
+            "infer",
+            "--root",
+            "/Users/bao/Downloads/train+public_test",
+            "--manifest",
+            "outputs/dev-ab.json",
+            "--partition",
+            "dev-B",
+            "--backend",
+            "mlx",
+            "--controller",
+            "native",
+            "--model",
+            "models/qwen3.5-4b-4bit",
+            "--timeout",
+            "30",
+            "--max-tokens",
+            "256",
+            "--resume",
+            "--output",
+            "outputs/g1-c1-dev-b-gold-01.jsonl"
+          ],
+          "log": "outputs/logs/g1-c1-dev-b-gold-01-worker.log",
+          "output": "outputs/g1-c1-dev-b-gold-01.jsonl",
+          "started": "2026-11-02T20:24:52+07:00",
+          "estimate": "unknown until measured",
+          "partition": "dev-B"
+        },
+        "run_metadata": "outputs/g1-c1-dev-b-gold-01.run.json",
+        "source_commit": "e03ce0565d3f306ee4bbeae767753093c7983d18"
+      }
+    },
+    "g1_passed": false,
+    "launch_report": "research/lifemate/g1-control-launch-01.json",
+    "source_commit": "bf4b9bf48bc59f67a3fc151b484fb48a294eb660",
+- Nếu không có credential Kaggle hoặc không chạy được: chuẩn bị đủ notebook + hướng dẫn 1 trang `docs/kaggle-latency.md`, ghi vào HANDOFF mục "Việc người dùng làm sau", tiếp tục việc khác.
+
+---
+
+## 7. P2 trên native
+
+### 7.1. Thứ tự thí nghiệm
+
+Control là cấu hình tốt nhất hiện tại (bắt đầu từ C1).
+
+| ID | Giả thuyết | Thay đổi |
+|---|---|---|
+| E2n | Ask không nên kết thúc lượt khi còn phần làm được | `--ask-continues` trên native |
+| E3n | Dừng ở bước 0 với 0 call là dừng sớm | `--recheck-empty-done` trên native |
+| E4n | Output bị cắt | `--max-tokens 512`, **chỉ khi** native có > 3% lượt `finish_reason=length` |
+| E9 | Ask sai policy (meta recall 0/21) | Sửa quy tắc ask trong SYSTEM prompt theo thống kê train: ask đặt cuối, chỉ ask khi thiếu argument `required` không suy ra được từ input/history/kết quả read; không hard-code tên tool ngoài `sys.ask_missing_info` |
+| E10 | Sai argument do kiểu/định dạng | Chuẩn hóa argument tất định theo JSON schema của tool trước khi validate: ép kiểu số/bool, khớp `enum` không phân biệt hoa thường/dấu cách. Không suy giá trị mới. Có test |
+| E5 | Thiếu ví dụ | 2–3 trajectory few-shot **từ partition train**, chọn theo app trùng `installed_apps`, giới hạn token, định dạng native |
+| E6 | Model khác | Qwen3-4B-Instruct-2507 (đã có trong `configs/models.json`) với controller native, parser theo template của nó (xác minh template trước, như đã làm với Qwen3.5) |
+
+Sau các ID trên, mỗi vòng tiếp theo chọn từ taxonomy (mục 3.2). Ghi chú: E2/E3 trên baseline đã bị bỏ, không chạy lại trên baseline.
+
+### 7.2. Giới hạn
+
+- Tối đa **10 vòng mới** (gồm cả L-run) trong P2 trước hạn 05/11. Plateau = 3 vòng liên tiếp bị bỏ → đóng băng, đi tiếp theo lịch.
+- E6 có thể chạy sau G1 nếu hết thời gian trước 05/11, miễn là trước 08/11.
+
+### 7.3. Cổng G1 (sửa theo v3)
+
+- [ ] Cấu hình tốt nhất hơn control G0 (baseline 16,2171) trên dev-A gold ≥ +10 điểm, cận dưới CI95 > 0. (C1 đã đạt.)
+- [ ] `has_write` tăng so với control G0.
+- [ ] Hơn do-nothing (7,2368) ít nhất 2 lần.
+- [ ] Guard latency tương đối so với control G0 (mục 2.1).
+- [ ] **Xác nhận dev-B gold** (lần dùng 2/6): chạy cả control baseline và cấu hình tốt nhất trên 80 mẫu dev-B (một lần dùng gồm cặp run này, ghi rõ). Delta cùng chiều và ≥ +5 điểm.
+
+Nếu G1 trượt ở dev-B: không lặp lại dev-B cho cùng cấu hình. Ghi phân tích (khả năng overfit dev-A), tiếp tục với cấu hình qua dev-B tốt nhất nếu có, nếu không thì dùng C1 và đánh dấu rủi ro.
+
+src/lifemate/native_agent.py:10:from .argument_normalization import normalize_arguments as normalize_tool_arguments
+src/lifemate/native_agent.py:11:from .argument_normalization import scalar_coercion_schema
+src/lifemate/native_agent.py:17:    validate_references,
+src/lifemate/native_agent.py:138:def _parameter(text, schema, *, normalize_arguments=False):
+src/lifemate/native_agent.py:146:    if normalize_arguments and scalar_coercion_schema(schema):
+src/lifemate/native_agent.py:147:        # Keep decimal text exact until normalization; quoted scalar strings are OK.
+src/lifemate/native_agent.py:166:def parse_native_plan(text, catalog, *, normalize_arguments=False):
+src/lifemate/native_agent.py:230:                normalize_arguments=normalize_arguments,
+src/lifemate/native_agent.py:259:    normalize_arguments=False,
+src/lifemate/native_agent.py:344:            plan, preamble = parse_native_plan(
+src/lifemate/native_agent.py:345:                reply, catalog, normalize_arguments=normalize_arguments
+src/lifemate/native_agent.py:398:                if normalize_arguments:
+src/lifemate/native_agent.py:399:                    args = normalize_tool_arguments(args, catalog[name]["parameters"])
+src/lifemate/native_agent.py:407:                validation = env.validate(name, args)
+src/lifemate/native_agent.py:423:                validate_references(name, args, catalog, turn_evidence)
+tests/test_argument_normalization.py:13:from lifemate.argument_normalization import normalize_arguments
+tests/test_argument_normalization.py:14:from lifemate.native_agent import parse_native_plan, run_agent
+tests/test_argument_normalization.py:44:    """Synthetic runtime checks types/constraints independently of normalization."""
+tests/test_argument_normalization.py:50:    def validate(self, name, args):
+tests/test_argument_normalization.py:87:                result = normalize_arguments(raw, {"type": kind})
+tests/test_argument_normalization.py:105:                self.assertEqual(normalize_arguments(raw, {"type": "integer"}), raw)
+tests/test_argument_normalization.py:107:            self.assertEqual(normalize_arguments(raw, {"type": "number"}), raw)
+tests/test_argument_normalization.py:108:        self.assertIs(normalize_arguments(True, {"type": "integer"}), True)
+tests/test_argument_normalization.py:109:        self.assertEqual(normalize_arguments(2.5, {"type": "integer"}), 2.5)
+tests/test_argument_normalization.py:113:            self.assertIs(normalize_arguments(raw, {"type": "boolean"}), expected)
+tests/test_argument_normalization.py:115:            result = normalize_arguments(raw, {"type": "boolean"})
+tests/test_argument_normalization.py:122:            self.assertEqual(normalize_arguments(raw, schema), "Quiet Mode")
+tests/test_argument_normalization.py:123:        self.assertEqual(normalize_arguments("unknown", schema), "unknown")
+tests/test_argument_normalization.py:125:        self.assertEqual(normalize_arguments("a b", ambiguous), "a b")
+tests/test_argument_normalization.py:126:        self.assertEqual(normalize_arguments("AB", ambiguous), "AB")
+tests/test_argument_normalization.py:127:        self.assertEqual(normalize_arguments("ab", {"enum": ["A B", "A B"]}), "A B")
+tests/test_argument_normalization.py:128:        self.assertEqual(normalize_arguments("1", {"enum": [1]}), "1")
+tests/test_argument_normalization.py:145:        result = normalize_arguments(raw, schema)
+tests/test_argument_normalization.py:162:            self.assertEqual(normalize_arguments(" 004 ", schema), " 004 ")
+tests/test_argument_normalization.py:164:        self.assertIsNone(normalize_arguments(None, schema))
+tests/test_argument_normalization.py:165:        self.assertEqual(normalize_arguments("4", schema), 4)
+tests/test_argument_normalization.py:166:        self.assertEqual(normalize_arguments("null", schema), "null")
+tests/test_argument_normalization.py:168:            normalize_arguments("-4", {"type": "integer", "minimum": 0}), -4
+tests/test_argument_normalization.py:171:            normalize_arguments("3", {"type": "integer", "enum": [1, 2]}), 3
+tests/test_argument_normalization.py:181:        once = normalize_arguments(raw, SCHEMA)
+tests/test_argument_normalization.py:182:        self.assertEqual(normalize_arguments(once, SCHEMA), once)
+tests/test_argument_normalization.py:194:                SAMPLE, CATALOG, env, backend, normalize_arguments=enabled
+tests/test_argument_normalization.py:212:                expected = parse_native_plan(raw, catalog)
+tests/test_argument_normalization.py:213:                actual = parse_native_plan(raw, catalog, normalize_arguments=True)
+tests/test_argument_normalization.py:228:            SAMPLE, CATALOG, env, backend, normalize_arguments=True
+tests/test_argument_normalization.py:245:        for options in ({}, {"normalize_arguments": False}):
+tests/test_argument_normalization.py:271:                    SAMPLE, CATALOG, env, backend, normalize_arguments=True
+tests/test_argument_normalization.py:287:            normalize_arguments=True,
+tests/test_argument_normalization.py:305:                    normalize_arguments=True,
+tests/test_argument_normalization.py:329:                        "--normalize-arguments",
+tests/test_argument_normalization.py:359:                    ["--controller", "native", "--normalize-arguments"],
+tests/test_argument_normalization.py:374:                enabled = "--normalize-arguments" in flags
+tests/test_argument_normalization.py:403:                    self.assertIs(metadata["config"]["normalize_arguments"], enabled)
+tests/test_argument_normalization.py:413:                            argv.remove("--normalize-arguments")
+tests/test_argument_normalization.py:415:                            argv.append("--normalize-arguments")
+src/lifemate/pipeline.py:28:    normalize_arguments=False,
+src/lifemate/pipeline.py:36:    if normalize_arguments and controller != "native":
+src/lifemate/pipeline.py:37:        raise ValueError("normalize-arguments supports native only")
+src/lifemate/pipeline.py:73:        if normalize_arguments:
+src/lifemate/pipeline.py:74:            options["normalize_arguments"] = True
+src/lifemate/cli.py:123:                "--normalize-arguments",
+src/lifemate/cli.py:125:                help="Experimental native schema-directed number/bool and enum normalization",
+src/lifemate/cli.py:141:        and args.normalize_arguments
+src/lifemate/cli.py:144:        parser.error("--normalize-arguments supports native only")
+src/lifemate/cli.py:245:        validate_audio_inputs(rows, root, split_name)
+src/lifemate/cli.py:365:                normalize_arguments=getattr(args, "normalize_arguments", False),
+src/lifemate/cli.py:378:def validate_audio_inputs(rows, root, split):
+src/lifemate/cli.py:397:    validate_audio_inputs(rows, root, split)
+{
+  "id": "T006-E10-parent-schema-preparation-02",
+  "at": "2026-11-02T18:45:07+07:00",
+  "status": "WAITING",
+  "goal_link": "GOAL.md criterion 2",
+  "source_base_commit": "eaf0d759fd46cb102c1f18b01316fb896bfea024",
+  "original_implementation_commit": "49a6e3885138bc41eb3670098ac1918551353467",
+  "issue": "Default-off E10 defers scalar decoding even when normalization skips the parent parameters schema; valid native numeric/bool arguments then fail validation.",
+  "change": "Share the object traversal eligibility predicate between parser and normalizer. Preserve ordinary typed decoding when parent normalization is skipped.",
+  "default": false,
+  "parent_schema_coverage": [
+    "allOf",
+    "anyOf",
+    "oneOf",
+    "not",
+    "if",
+    "$ref",
+    "$dynamicRef",
+    "patternProperties"
+  ],
+  "new_tests": 3,
+  "regression_scope": [
+    "typed integer/number/bool parsing",
+    "validation, execution, history, actual-call accounting",
+    "no new coercion of quoted scalars/enums in skipped parent schemas"
+  ],
+  "patch": ".codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch",
+  "patch_sha256": "aa46eabb74cf4dd8ed4b20f66d40c891fbaa6fd5c960131249c8c5141f618cd0",
+  "file_manifest": {
+    "src/lifemate/argument_normalization.py": {
+      "original": "8c41879351ceb39a050628f1538559b8d10eebaec794be78a59d19f36ac49059",
+      "patched": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f"
+    },
+    "src/lifemate/native_agent.py": {
+      "original": "8d791501a972e852e3985128a520848256158c51a6ca9e3cb356085968d1c17c",
+      "patched": "34b110e7e381a5ec77e211ddfb6f2ffaa0d0242123b437133e78ee9e1adbb5e3"
+    },
+    "tests/test_argument_normalization.py": {
+      "original": "dbd07d79f07c912e288b69954e5ca3d51c3d3d1a1116113e49c35a6bc3313cae",
+      "patched": "548217ae94dbd448a491d9d4d36ba9cef57afe9655a6018187b56ce65202100e"
+    }
+  },
+  "live_source_modified": false,
+  "patch_applies_to_live_source": true,
+  "verification": {
+    "pre_fix_regression": {
+      "result": "EXPECTED_FAIL",
+      "tests": 19,
+      "failed_subtests": 32,
+      "errors": 0,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/regression-before-02.log"
+    },
+    "staged_regression": {
+      "result": "PASS",
+      "tests": 19,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/regression-after-02.log"
+    },
+    "staged_full_suite": {
+      "result": "PASS",
+      "tests": 222,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/unittest-staged-03.log"
+    },
+    "staged_ruff": {
+      "result": "PASS",
+      "logs": [
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-staged-check-02.log",
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-staged-format-02.log"
+      ]
+    },
+    "staged_no_dev_leak": {
+      "result": "PASS",
+      "tests": 2,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/no-dev-leak-staged.log"
+    },
+    "live_full_suite": {
+      "result": "PASS",
+      "tests": 219,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/unittest-live.log"
+    },
+    "live_ruff": {
+      "result": "PASS",
+      "logs": [
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-live-check.log",
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-live-format.log"
+      ]
+    },
+    "live_no_dev_leak": {
+      "result": "PASS",
+      "tests": 2,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/no-dev-leak-live.log"
+    }
+  },
+  "staging_note": "Run the isolated full suite from its staged directory with absolute PYTHONPATH to staged/src; launcher provenance tests use cwd. Scripts are copied unchanged for test imports. Earlier harness failures are retained in logs.",
+  "waiting_on": {
+    "id": "E3n-dev-A-gold-01",
+    "pid": 29817,
+    "worker_pid": 29818,
+    "started": "2026-11-02T18:25:39+07:00",
+    "log": "outputs/logs/e3n-dev-a-gold-01-worker.log",
+    "output": "outputs/e3n-dev-a-gold-01.jsonl"
+  },
+  "recheck_after_s": 1800,
+  "remaining": [
+    "Verify E3n supervisor/worker identity and completion before touching source.",
+    "Check patch manifest against live files, apply patch after job exit, rerun full suite + Ruff + no-dev-leak.",
+    "Update state/HANDOFF, commit and push integrated fix; T006 remains WAITING until this is done."
+  ],
+  "model_jobs_started": 0,
+  "heldout_uses_added": 0,
+  "integrity_checks": 24,
+  "limitations": [
+    "Synthetic CPU tests establish contracts only; no model quality, timing or CUDA claim.",
+    "No E10 inference; existing T007 owns any later evaluation under budget/plateau rules."
+  ]
+}
+25:    return result.stdout.strip() if result.returncode == 0 else None
+148:                        "returncode": result,
+156:        print(json.dumps({"finished": args.id, "returncode": result}), flush=True)
+8214c9a50e27e9ff51d5e682604928af10774665
+
+**Checking CPU test setup**
+**Preparing preflight evidence**
+**Checking active model jobs**
+exec
+/bin/zsh -lc "mkdir .codex-orchestrator/verification/T006-e10-parent-schema-03 && .venv-full/bin/python - <<'PY' > .codex-orchestrator/verification/T006-e10-parent-schema-03/preflight.log 2>&1
+import hashlib, json, re, shutil, subprocess
+from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
+base = Path('.codex-orchestrator/verification/T006-e10-parent-schema-03')
+prior = Path('.codex-orchestrator/verification/T006-e10-parent-schema-02')
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+state = json.loads(Path('outputs/autopilot-state.json').read_text())
+for path in ['outputs/autopilot-state.json', 'research/lifemate/HANDOFF.md', '.codex-orchestrator/handoffs/T006.md', '.codex-orchestrator/results/T006.json']:
+    shutil.copy2(path, base / (Path(path).name + '.before'))
+assert subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip() == 'codex/lifemate-autopilot'
+assert not subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip()
+checks = {'branch': True, 'worktree_clean': True, 'no_running_jobs': not state['running_jobs']}
+identities = {}
+for pid in [29817, 29818, 44118, 44121, 52551, 52552]:
+    result = subprocess.run(['ps', '-p', str(pid), '-o', 'pid=,ppid=,lstart=,command='], text=True, capture_output=True)
+    identities[str(pid)] = {'returncode': result.returncode, 'identity': result.stdout.strip()}
+    checks[f'pid_{pid}_absent'] = result.returncode == 1 and not result.stdout.strip()
+processes = subprocess.check_output(['ps', '-ax', '-o', 'pid=,comm=,args='], text=True)
+active = []
+for line in processes.splitlines():
+    fields = line.split(None, 2)
+    if len(fields) == 3 and 'python' in Path(fields[1]).name.lower() and re.search(r'lifemate\\.cli infer|scripts/(launch_job|detach_job|transcribe_training|completion_trainer)\\.py', fields[2]):
+        active.append(line.strip())
+checks['no_model_processes'] = not active
+counts = {}
+for suffix in ['.jsonl', '.traces.jsonl']:
+    path = Path('outputs/g1-c1-dev-b-gold-01' + suffix)
+    counts[suffix] = sum(bool(line.strip()) for line in path.open('rb'))
+    checks[f'candidate_{suffix}_complete'] = counts[suffix] == 80
+supervisor = Path('outputs/logs/g1-c1-dev-b-gold-01-supervisor.log')
+last = json.loads(supervisor.read_text().splitlines()[-1])
+checks['candidate_success'] = last == {'finished': 'G1-C1-dev-B-gold-01', 'returncode': 0}
+for kind in ['worker', 'supervisor']:
+    result = subprocess.run(['tail', '-n', '5', f'outputs/logs/g1-c1-dev-b-gold-01-{kind}.log'], text=True, capture_output=True, check=True)
+    (base / f'candidate-{kind}-tail.log').write_text(result.stdout)
+manifest = json.loads((prior / 'patch-manifest.json').read_text())
+for path, hashes in manifest.items():
+    checks[f'original_hash:{path}'] = sha(path) == hashes['original']
+checks['patch_hash'] = sha(prior / 'parent-schema-fix.patch') == state['t006_parent_schema_fix']['patch_sha256']
+check = subprocess.run(['git', 'apply', '--check', str(prior / 'parent-schema-fix.patch')], text=True, capture_output=True)
+(base / 'patch-check.log').write_text(check.stdout + check.stderr)
+checks['patch_applies'] = check.returncode == 0
+hashes = {str(p): sha(p) for p in Path('src/lifemate').glob('*.py')}
+checks['g1_source_snapshot_matches'] = all(sha(Path('outputs/g1-source-01/lifemate') / Path(p).name) == digest for p, digest in hashes.items())
+result = {'at': datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).isoformat(timespec='seconds'), 'head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(), 'checks': checks, 'pid_checks': identities, 'active_model_processes': active, 'candidate_counts': counts, 'g1_candidate_job': state['g1_confirmation']['members']['candidate']['job'] if 'members' in state['g1_confirmation'] else state['g1_confirmation'].get('runs', {}).get('candidate'), 'src_hashes': hashes, 'splits_sha256': sha('outputs/splits.json'), 'queue_sha256': sha('.codex-orchestrator/queue.json'), 'budgets': {k: state[k] for k in ['dev_b_uses', 'validation_uses', 'iteration']}}
+(base / 'preflight.json').write_text(json.dumps(result, indent=2) + '\\n')
+for name, ok in checks.items():
+    print(('PASS ' if ok else 'FAIL ') + name)
+assert all(checks.values()), 'Preflight failed'
+print('Preflight PASS; G1 candidate exited successfully, 80/80 rows; no evaluation performed.')
+PY
+result="'$?; echo exit=$result; tail -n 30 .codex-orchestrator/verification/T006-e10-parent-schema-03/preflight.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=1
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/shutil.py", line 448, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/shutil.py", line 256, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '.codex-orchestrator/results/T006.json'
+
+**Writing the padding file**
+**Refining preflight state lookup**
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY' > .codex-orchestrator/verification/T006-e10-parent-schema-03/preflight-02.log 2>&1
+import hashlib, json, re, subprocess
+from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
+base = Path('.codex-orchestrator/verification/T006-e10-parent-schema-03')
+prior = Path('.codex-orchestrator/verification/T006-e10-parent-schema-02')
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+state = json.loads(Path('outputs/autopilot-state.json').read_text())
+checks = {'branch': subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip() == 'codex/lifemate-autopilot', 'worktree_clean': not subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip(), 'no_running_jobs': not state['running_jobs']}
+identities = {}
+for pid in [29817, 29818, 44118, 44121, 52551, 52552]:
+    result = subprocess.run(['ps', '-p', str(pid), '-o', 'pid=,ppid=,lstart=,command='], text=True, capture_output=True)
+    identities[str(pid)] = {'returncode': result.returncode, 'identity': result.stdout.strip()}
+    checks[f'pid_{pid}_absent'] = result.returncode == 1 and not result.stdout.strip()
+processes = subprocess.check_output(['ps', '-ax', '-o', 'pid=,comm=,args='], text=True)
+active = []
+for line in processes.splitlines():
+    fields = line.split(None, 2)
+    if len(fields) == 3 and 'python' in Path(fields[1]).name.lower() and re.search(r'lifemate\\.cli infer|scripts/(launch_job|detach_job|transcribe_training|completion_trainer)\\.py', fields[2]):
+        active.append(line.strip())
+checks['no_model_processes'] = not active
+counts = {}
+for suffix in ['.jsonl', '.traces.jsonl']:
+    path = Path('outputs/g1-c1-dev-b-gold-01' + suffix)
+    counts[suffix] = sum(bool(line.strip()) for line in path.open('rb'))
+    checks[f'candidate_{suffix}_complete'] = counts[suffix] == 80
+last = json.loads(Path('outputs/logs/g1-c1-dev-b-gold-01-supervisor.log').read_text().splitlines()[-1])
+checks['candidate_success'] = last == {'finished': 'G1-C1-dev-B-gold-01', 'returncode': 0}
+for kind in ['worker', 'supervisor']:
+    result = subprocess.run(['tail', '-n', '5', f'outputs/logs/g1-c1-dev-b-gold-01-{kind}.log'], text=True, capture_output=True, check=True)
+    path = base / f'candidate-{kind}-tail.log'
+    with path.open('x') as handle:
+        handle.write(result.stdout)
+manifest = json.loads((prior / 'patch-manifest.json').read_text())
+for path, hashes in manifest.items():
+    checks[f'original_hash:{path}'] = sha(path) == hashes['original']
+checks['patch_hash'] = sha(prior / 'parent-schema-fix.patch') == state['t006_parent_schema_fix']['patch_sha256']
+check = subprocess.run(['git', 'apply', '--check', str(prior / 'parent-schema-fix.patch')], text=True, capture_output=True)
+(base / 'patch-check.log').write_text(check.stdout + check.stderr)
+checks['patch_applies'] = check.returncode == 0
+hashes = {str(p): sha(p) for p in Path('src/lifemate').glob('*.py')}
+checks['g1_source_snapshot_matches'] = all(sha(Path('outputs/g1-source-01/lifemate') / Path(p).name) == digest for p, digest in hashes.items())
+result = {'at': datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).isoformat(timespec='seconds'), 'head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(), 'checks': checks, 'pid_checks': identities, 'active_model_processes': active, 'candidate_counts': counts, 'candidate_completion': last, 'src_hashes': hashes, 'splits_sha256': sha('outputs/splits.json'), 'queue_sha256': sha('.codex-orchestrator/queue.json'), 'budgets': {k: state[k] for k in ['dev_b_uses', 'validation_uses', 'iteration']}, 'note': 'First preflight stopped before checks because orchestrator had removed prior results/T006.json. Existing handoff/state backups preserved; no code or experiment changed.'}
+(base / 'preflight.json').write_text(json.dumps(result, indent=2) + '\\n')
+for name, ok in checks.items():
+    print(('PASS ' if ok else 'FAIL ') + name)
+assert all(checks.values()), 'Preflight failed'
+print('Preflight PASS; G1 candidate exited successfully, 80/80 rows; no evaluation performed.')
+PY
+result="'$?; echo exit=$result; tail -n 30 .codex-orchestrator/verification/T006-e10-parent-schema-03/preflight-02.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+PASS branch
+PASS worktree_clean
+PASS no_running_jobs
+PASS pid_29817_absent
+PASS pid_29818_absent
+PASS pid_44118_absent
+PASS pid_44121_absent
+PASS pid_52551_absent
+PASS pid_52552_absent
+PASS no_model_processes
+PASS candidate_.jsonl_complete
+PASS candidate_.traces.jsonl_complete
+PASS candidate_success
+PASS original_hash:src/lifemate/argument_normalization.py
+PASS original_hash:src/lifemate/native_agent.py
+PASS original_hash:tests/test_argument_normalization.py
+PASS patch_hash
+PASS patch_applies
+PASS g1_source_snapshot_matches
+Preflight PASS; G1 candidate exited successfully, 80/80 rows; no evaluation performed.
+
+**Preparing the test patch**
+**Applying the test patch**
+exec
+/bin/zsh -lc 'git apply --include=tests/test_argument_normalization.py .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch > .codex-orchestrator/verification/T006-e10-parent-schema-03/apply-tests.log 2>&1; echo exit=$?' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+
+exec
+/bin/zsh -lc "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_argument_normalization.py > .codex-orchestrator/verification/T006-e10-parent-schema-03/regression-before.log 2>&1; echo exit="'$?; tail -n 8 .codex-orchestrator/verification/T006-e10-parent-schema-03/regression-before.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 42ms:
+exit=1
+{'tool_calls': [], 'state_hash': 'synthetic-state'}
+
+Diff is 8450 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.104s
+
+FAILED (failures=32)
+
+exec
+/bin/zsh -lc "git apply --include='src/lifemate/*.py' .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch > .codex-orchestrator/verification/T006-e10-parent-schema-03/apply-source.log 2>&1; echo exit="'$?' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+
+**Running tests now**
+codex
+The new regressions reproduced 32 failures on the original code. The fix is now applied: native scalar decoding stays enabled whenever normalization skips the parent schema. I’m running the full suite, Ruff, and the no-dev-leak check.
+exec
+/bin/zsh -lc '.venv/bin/ruff check . > .codex-orchestrator/verification/T006-e10-parent-schema-03/ruff-check.log 2>&1; echo exit=$?; tail -n 10 .codex-orchestrator/verification/T006-e10-parent-schema-03/ruff-check.log' in /Users/bao/Documents/ChatGPT/zaic
+exec
+/bin/zsh -lc '.venv/bin/ruff format --check . > .codex-orchestrator/verification/T006-e10-parent-schema-03/ruff-format.log 2>&1; echo exit=$?; tail -n 10 .codex-orchestrator/verification/T006-e10-parent-schema-03/ruff-format.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+All checks passed!
+
+ succeeded in 0ms:
+exit=0
+106 files already formatted
+
+exec
+/bin/zsh -lc "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_no_dev_leak.py > .codex-orchestrator/verification/T006-e10-parent-schema-03/no-dev-leak.log 2>&1; echo exit="'$?; tail -n 8 .codex-orchestrator/verification/T006-e10-parent-schema-03/no-dev-leak.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+OK
+
+exec
+/bin/zsh -lc "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests > .codex-orchestrator/verification/T006-e10-parent-schema-03/unittest.log 2>&1; echo exit="'$?; tail -n 12 .codex-orchestrator/verification/T006-e10-parent-schema-03/unittest.log' in /Users/bao/Documents/ChatGPT/zaic
+exec
+/bin/zsh -lc "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_argument_normalization.py > .codex-orchestrator/verification/T006-e10-parent-schema-03/regression-after.log 2>&1; echo exit="'$?; tail -n 8 .codex-orchestrator/verification/T006-e10-parent-schema-03/regression-after.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 27ms:
+exit=0
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.091s
+
+OK
+
+ succeeded in 1882ms:
+exit=0
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.................................................................................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+......................
+----------------------------------------------------------------------
+Ran 228 tests in 1.896s
+
+OK
+
+**Preparing state key updates**
+**Checking branch remote**
+**Recording preflight state**
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY'
+import json
+from pathlib import Path
+s = json.loads(Path('outputs/autopilot-state.json').read_text())
+print('G1 keys:', sorted(s['g1_confirmation']))
+print('Completed-job keys:', [k for k in s if 'job' in k or 'run' in k])
+for key in ['dev_b_uses','validation_uses','p2_v3','p2_v3_iterations','latency_runs','consecutive_discards','t006_verification']:
+    if key in s:\\n        print(key, json.dumps(s[key], ensure_ascii=False))
+for job in s.get('completed_jobs', [])[-2:]:
+    print('completed job:', json.dumps({k: job[k] for k in ['id','returncode','finished','ended','completed_at'] if k in job}))
+print('T006 journal IDs:', [json.loads(line)['id'] for line in Path('research/lifemate/experiments.jsonl').read_text().splitlines() if json.loads(line)['id'].startswith('T006')])
+PY
+sed -n '130,162p' scripts/launch_job.py; sed -n '320,410p' src/lifemate/native_agent.py; sed -n '400,470p' tests/test_argument_normalization.py" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+  File "<stdin>", line 7
+    if key in s:\n        print(key, json.dumps(s[key], ensure_ascii=False))
+                 ^
+SyntaxError: unexpected character after line continuation character
+            if child:
+                try:
+                    os.killpg(child.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+                if child.poll() is None:
+                    try:
+                        child.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(child.pid, signal.SIGKILL)
+                        child.wait()
+            update_state(
+                args.state,
+                lambda old: {
+                    **old,
+                    "running_jobs": [],
+                    "last_job": {
+                        "id": args.id,
+                        "returncode": result,
+                        "ended": now(),
+                        "elapsed_seconds": round(time.monotonic() - started, 3),
+                        "log": str(log),
+                        "output": args.output,
+                    },
+                },
+            )
+        print(json.dumps({"finished": args.id, "returncode": result}), flush=True)
+        raise SystemExit(result)
+
+
+if __name__ == "__main__":
+    main()
+            reply = backend.complete(
+                messages, tools=tools, max_tokens=max_tokens, deadline=started + timeout
+            )
+        except TimeoutError:
+            reason = "timeout"
+            break
+        except Exception as error:  # noqa: BLE001 - keep actual calls on backend failure
+            reason = "backend_error"
+            trace.append(
+                {
+                    "step": step,
+                    "error": f"{type(error).__name__}: {error}",
+                    **generation_metrics(backend),
+                    "executed_call_count": len(env.get_tool_calls()),
+                }
+            )
+            break
+        if time.monotonic() - started >= timeout:
+            reason = "timeout"
+            break
+        base_event = {
+            "step": step,
+            "model_output": reply,
+            "prompt_tokens": getattr(backend, "last_prompt_tokens", None),
+            "cached_prompt_tokens": getattr(backend, "last_cached_tokens", None),
+            **generation_metrics(backend),
+            "executed_call_count": len(env.get_tool_calls()),
+        }
+        try:
+            plan, preamble = parse_native_plan(
+                reply, catalog, normalize_arguments=normalize_arguments
+            )
+            if not plan and getattr(backend, "last_finish_reason", None) == "length":
+                raise ValueError("Truncated assistant text is not a completion signal")
+        except (ValueError, TypeError) as error:
+            trace.append({**base_event, "validation_error": str(error)})
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": "[Rejected proposal; no calls executed]\n" + reply,
+                }
+            )
+            messages.append(
+                {
+                    "role": "user",
+                    "content": "Chưa thực thi. Sửa định dạng tool call theo template: "
+                    + str(error),
+                }
+            )
+            continue
+        if not plan:
+            if recheck_empty_done and step == 0 and not env.get_tool_calls():
+                trace.append({**base_event, "empty_done_rechecked": True})
+                messages.append({"role": "assistant", "content": reply})
+                messages.append({"role": "user", "content": SYSTEM_RECHECK_EMPTY_DONE})
+                continue
+            reason = "final_text"
+            trace.append({**base_event, "final_text": True})
+            break
+        proposals, observations = [], []
+        finish = False
+        ask_sent = False
+        turn_evidence = set(evidence)
+        for index, action in enumerate(plan):
+            event = {
+                **base_event,
+                "proposal_index": index,
+                "executed_call_count": len(env.get_tool_calls()),
+            }
+            if time.monotonic() - started >= timeout:
+                reason, finish = "timeout", True
+                trace.append({**event, "not_executed": "deadline"})
+                break
+            if len(env.get_tool_calls()) >= max_calls:
+                reason, finish = "max_calls", True
+                trace.append({**event, "not_executed": "call budget"})
+                break
+            name, args = action["name"], action["arguments"]
+            call_id = f"call_{step}_{index}"
+            proposals.append({"id": call_id, "type": "function", "function": action})
+            try:
+                if name not in allowed or name not in catalog:
+                    raise ValueError("Tool is not available for this sample")
+                if normalize_arguments:
+                    args = normalize_tool_arguments(args, catalog[name]["parameters"])
+                    action = {"name": name, "arguments": args}
+                    proposals[-1]["function"] = action
+                extra = set(args) - set(
+                    catalog[name]["parameters"].get("properties", {})
+                )
+                if extra:
+                    Mock(),
+                    controller=controller,
+                    normalize_arguments=True,
+                    asr=asr,
+                )
+            asr.assert_not_called()
+
+
+class NormalizationCliTests(unittest.TestCase):
+    def test_unsupported_controllers_fail_before_data_access(self):
+        for controller in ("baseline", "batch-reference", "batch-turns"):
+            with (
+                self.subTest(controller=controller),
+                patch(
+                    "sys.argv",
+                    [
+                        "lifemate",
+                        "infer",
+                        "--root",
+                        "/absent",
+                        "--model",
+                        "/absent",
+                        "--output",
+                        "/absent/out",
+                        "--controller",
+                        controller,
+                        "--normalize-arguments",
+                    ],
+                ),
+                patch("sys.stderr", new_callable=io.StringIO) as error,
+                patch("lifemate.cli.select_rows") as select,
+                self.assertRaises(SystemExit) as raised,
+            ):
+                cli.main()
+            self.assertEqual(raised.exception.code, 2)
+            self.assertIn("supports native only", error.getvalue())
+            select.assert_not_called()
+
+    def test_cli_pipeline_provenance_default_and_strict_resume(self):
+        row = {
+            "id": "synthetic",
+            "audio": "a.wav",
+            "audio_text": "Synthetic request",
+            "context": SAMPLE["context"],
+            "history": [],
+            "label": {"secret": "LABEL_NOT_INPUT"},
+            "final_state": "STATE_NOT_INPUT",
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "train").mkdir()
+            (root / "train/train.jsonl").write_text(json.dumps(row) + "\n")
+            for i, flags in enumerate(
+                (
+                    [],
+                    ["--controller", "native"],
+                    ["--controller", "native", "--normalize-arguments"],
+                )
+            ):
+                output = root / f"run-{i}.jsonl"
+                argv = [
+                    "lifemate",
+                    "infer",
+                    "--root",
+                    folder,
+                    "--model",
+                    folder,
+                    "--output",
+                    str(output),
+                    *flags,
+                ]
+
+**Awaiting full tests**
+**Checking full-suite logs**
+**Reading current project state**
+**Updating HANDOFF state**
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY'
+import json
+from pathlib import Path
+s = json.loads(Path('outputs/autopilot-state.json').read_text())
+print('G1 keys:', sorted(s['g1_confirmation']))
+print('G1 status:', s['g1_confirmation'].get('status'))
+print('Last job:', json.dumps(s.get('last_job')))
+for key in s:\\n    if key.startswith('p2') or key.startswith('latency') or key.startswith('consecutive'):
+        print(key, json.dumps(s[key]))
+print('T006 journal IDs:', [json.loads(line)['id'] for line in Path('research/lifemate/experiments.jsonl').read_text().splitlines() if json.loads(line)['id'].startswith('T006')])
+for job in s['queue']:
+    if job.get('id') in ['G1-C1-dev-B-gold-01', 'P4-train-ASR-01']:
+        print('Queue:', json.dumps({k: job[k] for k in ['id','status','slot_release_note'] if k in job}))
+PY
+git diff --check > .codex-orchestrator/verification/T006-e10-parent-schema-03/diff-check.log 2>&1; echo exit="'$?; git diff --stat' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+  File "<stdin>", line 7
+    for key in s:\n    if key.startswith('p2') or key.startswith('latency') or key.startswith('consecutive'):
+                  ^
+SyntaxError: unexpected character after line continuation character
+exit=0
+ src/lifemate/argument_normalization.py | 11 +++-
+ src/lifemate/native_agent.py           | 11 ++--
+ tests/test_argument_normalization.py   | 97 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 115 insertions(+), 4 deletions(-)
+
+codex
+All 228 tests passed, including the parent-schema regressions and no-dev-leak checks. Ruff lint and formatting passed too. I’ll record the evidence, update the handoff, and commit and push the fix; `--normalize-arguments` remains off by default.
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY'
+import json
+from pathlib import Path
+s = json.loads(Path('outputs/autopilot-state.json').read_text())
+print('G1 keys:', sorted(s['g1_confirmation']))
+print('G1 status:', s['g1_confirmation'].get('status'))
+print('Last job:', json.dumps(s.get('last_job')))
+print('Budgets:', json.dumps({k: s[k] for k in s if k.startswith(('p2', 'latency', 'consecutive'))}))
+print('T006 journal IDs:', [json.loads(line)['id'] for line in Path('research/lifemate/experiments.jsonl').read_text().splitlines() if json.loads(line)['id'].startswith('T006')])
+print('Queue:', json.dumps([{k: job[k] for k in ['id','status','slot_release_note'] if k in job} for job in s['queue'] if job.get('id') in ['G1-C1-dev-B-gold-01', 'P4-train-ASR-01']]))
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+G1 keys: ['candidate_launch_report', 'g1_passed', 'launch_report', 'members', 'pair_id', 'plan', 'recheck_after_s', 'reservation_report', 'source_commit', 'source_frozen_through_both_members', 'source_snapshot', 'status', 'task']
+G1 status: control-complete-candidate-running
+Last job: {"id": "G1-C1-dev-B-gold-01", "returncode": 0, "ended": "2026-11-02T20:44:55+07:00", "elapsed_seconds": 1202.876, "log": "outputs/logs/g1-c1-dev-b-gold-01-worker.log", "output": "outputs/g1-c1-dev-b-gold-01.jsonl"}
+Budgets: {"p2_results": {"E1": {"score": 29.088345864661655, "delta_points": 12.871240601503759, "ci95": [7.192551691729324, 18.834743107769423], "kept": true, "reason": "promoted-under-v3-latency-rule", "report": "research/lifemate/e1-native-dev-a-summary.json", "regate": "research/lifemate/v3-regate.json"}, "E2": {"score": 16.217105263157894, "delta_points": 0, "ci95": [0, 0], "kept": false, "reason": "Zero paired score gain for all152 cases; timeouts increased12 to15 and P95 exceeds25s. Keep flag off and retained baseline.", "report": "research/lifemate/e2-ask-continues-dev-a-summary.json"}, "E3": {"score": 16.217105263157894, "delta_points": 0.0, "ci95": [0.0, 0.0], "timeouts": 15, "p95_seconds": 30.0334, "kept": false, "summary": "research/lifemate/e3-recheck-empty-done-dev-a-summary.json"}, "L1": {"score": 26.296992481203, "delta_points": -2.7913533834586466, "ci95": [-7.470969089390139, 1.8946324143692574], "timeouts": 6, "p95_seconds": 29.7091, "kept": false, "summary": "research/lifemate/l1-compact-spec-dev-a-summary.json"}, "E2n": {"score": 29.088345864661655, "delta_points": 0.0, "ci95": [0.0, 0.0], "timeouts": 8, "p95_seconds": 30.0123, "activation_samples": 0, "activation_events": 0, "kept": false, "decision": "discard", "reason": "Discard under v3 section3.2 step6: no score gain (delta0, CI95[0,0], all152 paired scores equal). Empty guard and relative latency pass; ask_continues fires0 times. Keep C1 and leave the flag OFF.", "summary": "research/lifemate/e2n-ask-continues-dev-a-summary.json", "gate": "research/lifemate/e2n-dev-a-gate-01.json"}, "E3n": {"score": 29.91071428571429, "delta_points": 0.8223684210526315, "ci95": [0.0, 1.8421052631578947], "timeouts": 5, "p95_seconds": 28.0837, "activation_samples": 16, "activation_events": 16, "kept": false, "decision": "discard", "reason": "Discard under v3 section3.2 step6: delta +0.8223684211 with CI95 [0,1.8421052632] fails the strict positive lower bound and is below +2 points. Empty and relative latency guards pass. This is the third consecutive discard (L1, E2n, E3n): freeze P2 on C1 under section7.2, keep recheck_empty_done OFF, and advance existing G1/P3/P4 work.", "summary": "research/lifemate/e3n-recheck-empty-done-dev-a-summary.json", "gate": "research/lifemate/e3n-dev-a-gate-01.json"}}, "p2_stop": {"rule": "v3 sections1.3 and7.2: three consecutive discards freeze P2 and advance", "three_consecutive_discarded": true, "discarded_runs": ["L1", "E2n", "E3n"], "active": true, "scope": "P2 controller/latency iterations only; G1/P3/P4/P5 remain authorized", "best": "C1", "g1_passed": false, "at": "2026-11-02T19:21:05+07:00"}, "p2_v3": {"new_iterations": 3, "max_iterations": 10, "consecutive_discards": 3, "deadline": "2026-11-05T23:59:59+07:00", "plateau_reached": true, "last_decision": "E3n discarded; P2 frozen on C1", "last_decision_at": "2026-11-02T19:21:05+07:00", "frozen": true, "frozen_at": "2026-11-02T19:21:05+07:00", "frozen_best": "C1", "status": "frozen-after-three-consecutive-discards"}, "latency_analysis": {"status": "complete", "native_prefill_elapsed_fraction": 0.6570593597357912, "native_length_fraction": 0.008583690987124463, "baseline_e2_ask_continued_samples": 24, "l1_prompt_token_reduction_fraction": 0.18282284049834363, "fixed_system_tokens": 376, "hypothesis": "L1 measured and discarded: lower score; preserve token savings as measurement only. C1 retained.", "token_audit": "research/lifemate/l1-token-audit-02.json"}, "p2_stop_history": [{"rule": "prompt section6.4: baseline remains retained after E1-E3", "three_consecutive_discarded": true, "g1_passed": false, "at": "2026-11-02T12:23:06+07:00", "active": false, "superseded_by": "v3 section1.3 and2.1"}]}
+T006 journal IDs: ['T006-E10-implementation-01', 'T006-E10-parent-schema-preparation-02']
+Queue: [{"id": "P4-train-ASR-01", "status": "planned", "slot_release_note": "G1 candidate supervisor52551/worker52552 started20:24:52 VN holds the single model slot; recheck current PID/identity/start before ASR launch."}, {"id": "G1-C1-dev-B-gold-01", "status": "running"}]
+
+**Preparing acceptance checks**
+**Verifying acceptance evidence**
+**Updating task state**
+**Scoring retained G1 outputs**
+**Creating HANDOFF report**
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY' > .codex-orchestrator/verification/T006-e10-parent-schema-03/record-step.log 2>&1
+import copy, hashlib, json, os, re, subprocess, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, 'scripts')
+from autopilot_state import append_experiment, atomic_write, now, update_state
+base = Path('.codex-orchestrator/verification/T006-e10-parent-schema-03')
+pre = json.loads((base / 'preflight.json').read_text())
+old = json.loads((base / 'autopilot-state.json.before').read_text())
+manifest = json.loads(Path('.codex-orchestrator/verification/T006-e10-parent-schema-02/patch-manifest.json').read_text())
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+checks = {}
+for path, hashes in manifest.items():
+    checks['patched:' + path] = sha(path) == hashes['patched']
+for path, digest in pre['src_hashes'].items():
+    if path not in manifest:
+        checks['unchanged:' + path] = sha(path) == digest
+checks['splits_unchanged'] = sha('outputs/splits.json') == pre['splits_sha256']
+checks['queue_read_only'] = sha('.codex-orchestrator/queue.json') == pre['queue_sha256']
+checks['regression_reproduced'] = 'FAILED (failures=32)' in (base / 'regression-before.log').read_text()
+results = {}
+for name, filename, expected in [('full_suite', 'unittest.log', 228), ('normalization', 'regression-after.log', 19), ('no_dev_leak', 'no-dev-leak.log', 2)]:
+    payload = (base / filename).read_text()
+    match = re.search(r'Ran (\\d+) tests in ["'^'"\\n]+\\n\\nOK\\s*"'$'"', payload)
+    checks[name] = bool(match and int(match[1]) == expected and 'skipped=' not in payload)
+    results[name] = {'status': 'PASS' if checks[name] else 'FAIL', 'tests': expected, 'skips': 0, 'log': str(base / filename)}
+checks['ruff_lint'] = 'All checks passed"'!'"' in (base / 'ruff-check.log').read_text()
+checks['ruff_format'] = '106 files already formatted' in (base / 'ruff-format.log').read_text()
+checks['diff_check'] = not (base / 'diff-check.log').read_text()
+current = json.loads(Path('outputs/autopilot-state.json').read_text())
+protected = ['dev_b_uses', 'validation_uses', 'reserved_runs', 'g1_pairs', 'iteration', 'p2_v3', 'p2_stop', 'best', 'gate_passed', 'last_job']
+for key in protected:
+    checks['preserved:' + key] = current[key] == old[key]
+checks['no_running_jobs'] = not current['running_jobs']
+checks['g1_exit_zero'] = current['last_job']['id'] == 'G1-C1-dev-B-gold-01' and current['last_job']['returncode'] == 0
+assert all(checks.values()), [k for k, v in checks.items() if not v]
+commands = [
+    {'command': 'git apply --check .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch', 'exit_code': 0, 'log': 'patch-check.log'},
+    {'command': \"LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_argument_normalization.py\", 'exit_code': 1, 'expected': 'Regression reproduction before source correction: 32 failed subtests', 'log': 'regression-before.log'},
+    {'command': \"LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests\", 'exit_code': 0, 'log': 'unittest.log'},
+    {'command': \"LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_argument_normalization.py\", 'exit_code': 0, 'log': 'regression-after.log'},
+    {'command': \"LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_no_dev_leak.py\", 'exit_code': 0, 'log': 'no-dev-leak.log'},
+    {'command': '.venv/bin/ruff check .', 'exit_code': 0, 'log': 'ruff-check.log'},
+    {'command': '.venv/bin/ruff format --check .', 'exit_code': 0, 'log': 'ruff-format.log'},
+    {'command': 'git diff --check', 'exit_code': 0, 'log': 'diff-check.log'}
+]
+atomic_write(base / 'commands.json', commands)
+report_path = Path('research/lifemate/e10-parent-schema-fix-integration-03.json')
+assert not report_path.exists()
+report = {
+    'id': 'T006-E10-parent-schema-integration-03', 'at': now(), 'status': 'PASS', 'goal_link': 'GOAL.md criterion 2',
+    'source_base_commit': pre['head'], 'original_implementation_commit': '49a6e3885138bc41eb3670098ac1918551353467',
+    'prepared_fix_commit': '18da40cc34148617ecb9c07e5d9e54adb1e2d635',
+    'issue': 'Enabling normalization deferred native numeric/bool scalar decoding even when the parent parameters schema was skipped, breaking otherwise valid calls.',
+    'change': 'Share object traversal eligibility between native parsing and normalization; preserve ordinary typed decoding whenever the parent schema is skipped.',
+    'flag': '--normalize-arguments', 'default': False, 'controller': 'native',
+    'behavior': 'Schema-directed numeric/bool coercion and unambiguous case/whitespace-insensitive enum matching occur before runtime validation. No keys, defaults, schema branches or values are invented.',
+    'parent_schema_coverage': ['allOf','anyOf','oneOf','not','if','"'$ref'"','"'$dynamicRef'"','patternProperties'],
+    'new_tests': 3,
+    'regression_scope': ['typed integer/number/bool parsing', 'validation, execution, history and actual-call accounting', 'quoted invalid scalars/enums unchanged when parent schema is skipped'],
+    'before': {'result': 'EXPECTED_FAIL', 'tests': 19, 'failed_subtests': 32, 'log': str(base / 'regression-before.log')},
+    'verification': {**results, 'ruff_lint': 'PASS', 'ruff_format': 'PASS', 'formatted_files': 106, 'commands': str(base / 'commands.json'), 'acceptance': str(base / 'acceptance.json')},
+    'source_integrated': True, 'file_manifest': manifest, 'integrity_checks': checks,
+    'model_slot': {'recorded_pids_absent': [29817,29818,44118,44121,52551,52552], 'candidate_exit': current['last_job'], 'candidate_rows': pre['candidate_counts'], 'source_snapshot_verified_before_integration': True, 'source_snapshot': 'outputs/g1-source-01/lifemate', 'g1_evaluation_owner': 'T008', 'g1_scored_here': False},
+    'heldout': {'dev_b_uses': 2, 'validation_uses': 0, 'uses_added': 0}, 'model_jobs_started': 0,
+    'limitations': ['Synthetic CPU tests establish software contracts, not model quality, latency or CUDA evidence.', 'P2 remains frozen after three discards; this fix does not authorize E10 inference or change winner defaults.', 'T008 must verify/score existing G1 outputs against their pinned source snapshot; live source now includes this default-OFF correction.'],
+    'commit_receipt': 'outputs/autopilot-state.json:t006_parent_schema_fix and .codex-orchestrator/handoffs/T006.md',
+    'evidence_dir': str(base)
+}
+atomic_write(report_path, report)
+append_experiment('research/lifemate/experiments.jsonl', {
+    'id': report['id'], 'at': report['at'], 'partition': 'none (synthetic CPU tests)', 'commit': pre['head'],
+    'decision': 'integrate-default-off-parent-schema-correction',
+    'reason': 'Verifier bug reproduced with32 failed subtests; parent traversal guard restores typed native decoding. All228 tests, Ruff and no-dev-leak pass after the G1 model job exited.',
+    'report': str(report_path), 'tests': 228, 'normalization_tests': 19, 'no_dev_leak_tests': 2, 'ruff': 'PASS',
+    'score': None, 'timing': None, 'model_jobs_started': 0, 'heldout_uses_added': 0, 'default': False,
+    'provenance': {'patch_sha256': current['t006_parent_schema_fix']['patch_sha256'], 'file_manifest': manifest, 'models_data': 'Synthetic test fixtures only; no new model or dataset.'},
+    'quality_claim': False
+})
+def finish(state):
+    assert all(state[k] == current[k] for k in protected)
+    state.setdefault('t006_parent_schema_fix_history', []).append(copy.deepcopy(state['t006_parent_schema_fix']))
+    state['t006_parent_schema_fix'] = {
+        'status': 'VERIFIED_PENDING_PUSH', 'at': report['at'], 'report': str(report_path), 'evidence': str(base),
+        'acceptance': str(base / 'acceptance.json'), 'source_base_commit': pre['head'], 'source_integrated': True,
+        'tests': 228, 'normalization_tests': 19, 'no_dev_leak_tests': 2, 'new_tests': 3, 'ruff': 'PASS', 'format': 'PASS',
+        'default': False, 'model_started': False, 'heldout_use': False,
+        'preparation_commit': report['prepared_fix_commit'], 'next_action': 'Commit and push verified correction; write final receipt.'
+    }
+    state['tests_passed'] = 228
+    state['completed_steps'].append(report['id'])
+    state['g1_confirmation']['status'] = 'control-scored-candidate-completed-pending-verification'
+    state['g1_confirmation']['members']['candidate']['status'] = 'completed-pending-T008-verification'
+    state['g1_confirmation']['members']['candidate']['completed_at'] = state['last_job']['ended']
+    state['g1_confirmation']['source_lock_release'] = {'at': report['at'], 'reason': 'Both G1 members exited; candidate returncode0,80/80 prediction and trace rows; original13 source hashes verified against frozen snapshot before T006 fix.', 'evidence': str(base / 'preflight.json')}
+    for job in state['queue']:
+        if job.get('id') == 'G1-C1-dev-B-gold-01':
+            job['status'] = 'completed-pending-T008-verification'
+        if job.get('id') == 'P4-train-ASR-01':
+            job['slot_release_note'] = 'T006 observed G1 candidate exit0 at20:44:55 VN; both PIDs absent and80/80 rows. Recheck current PID/command/start identity and launch provenance before ASR; T008 owns G1 evaluation.'
+    state['next_step'] = 'T008 verify and score completed G1 pair against pinned outputs/g1-source-01 snapshot; candidate exited0 at20:44:55,80/80 rows. Do not rerun either member. T006 default-OFF decoding correction integrated after source lock released. T009 rechecks slot/provenance before any ASR launch.'
+    return state
+update_state('outputs/autopilot-state.json', finish)
+handoff_path = Path('research/lifemate/HANDOFF.md')
+text = handoff_path.read_text()
+replacements = {
+    'candidate running;eligibility': 'candidate completed/unscored;eligibility',
+    'T008 C1 RUNNING:supervisor52551/worker52552,start2026-11-02T20:24:52+07:00;exact PID+command+start verified.': 'T008 C1 EXIT0 at20:44:55 VN;supervisor52551/worker52552(start20:24:52)absent;T006 checked identity/process table.',
+    'counts10/80 predictions,10/80 traces;not evaluated.': 'counts80/80 predictions,80/80 traces;not evaluated by T006.',
+    'KHÓA src/lifemate through candidate completion;outputs/g1-source-01/lifemate snapshot;T006 stage externally.': 'Source lock released after both members exited;T006 verified13 live hashes against outputs/g1-source-01/lifemate before fix.',
+    'Next T008 verify candidate identity/completion,score once,bootstrap1000 seed2026,v3+legacy G1,conditional tested defaults;never rerun either config.': 'Next T008 verify/score existing candidate against pinned source snapshot (live source has T006 fix),bootstrap1000 seed2026,v3+legacy G1;never rerun.',
+    'T006 E10 default-OFF implementation49a6e38;parent allOf/patternProperties bug fix còn staged,không áp dụng trong T003.\\nPatch .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch;manifest ở cùng thư mục.\\n3 regression tests/8 parent keywords;old32 failed subtests;staged222/no skips,Ruff/no-dev-leak2 PASS.\\nT006 tiếp theo:stage ngoài cho đến G1 pair xong;source đang khóa vì reservation;full suite+Ruff+leak trước commit/push.\\nReport e10-parent-schema-fix-preparation-02.json;giữ patch/output cũ,E9 và default OFF.': 'T006 E10 parent-schema fix integrated after G1 exit:ordinary typed decoding retained when parent normalization skips.\\n3 regressions/8 parent keywords;before32 failures,after19 normalization PASS;228 full unittest/no skips,Ruff106/no-dev-leak2 PASS.\\nFlag --normalize-arguments remains OFF;E9/default controller unchanged;no inference/model/held-out use or quality claim.\\nReport e10-parent-schema-fix-integration-03.json;evidence .codex-orchestrator/verification/T006-e10-parent-schema-03/.\\nCommit/push receipt state.t006_parent_schema_fix and .codex-orchestrator/handoffs/T006.md;preparation18da40c/patch preserved.',
+    'P2 frozen;T008 control complete+scored,C1 candidate running,reserved2/6;other model jobs wait;no additional charge.': 'P2 frozen;T008 control scored,C1 candidate exited0/unscored,reserved2/6;T006 fix complete;recheck slot before T009;no added charge.',
+    'T006 CPU fix,T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không tạo duplicate tasks.': 'T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;T006 done,không tạo duplicate tasks.',
+    'Ruff:.venv/bin/ruff check . và .venv/bin/ruff format --check .;225 tests PASS,no skips.': 'Ruff:.venv/bin/ruff check . và .venv/bin/ruff format --check .;228 tests PASS,no skips (T006 integration).'
+}
+for before, after in replacements.items():
+    assert text.count(before) == 1, before
+    text = text.replace(before, after)
+text = text.replace(text.splitlines()[0], '# HANDOFF — cập nhật ' + report['at'] + ', RUNNING', 1)
+assert len(text.splitlines()) <= 150
+fd, temporary = tempfile.mkstemp(prefix='.HANDOFF.', dir=handoff_path.parent)
+with os.fdopen(fd, 'w') as handle:
+    handle.write(text)
+    handle.flush()
+    os.fsync(handle.fileno())
+os.replace(temporary, handoff_path)
+atomic_write(base / 'acceptance-precommit.json', {'status': 'VERIFIED_PENDING_PUSH', 'at': now(), 'checks': checks, 'commands': commands, 'report': str(report_path), 'note': 'Final acceptance requires commit and remote hash verification.'})
+print('PASS: applied file hashes match prepared patch; remaining11 source files unchanged.')
+print('PASS:228 tests,19 normalization,2 no-dev-leak; Ruff lint/format106 files.')
+print('PASS: splits/queue/reservations/budgets/best/gates unchanged; no model or held-out use.')
+print('Saved aggregate report, appended exactly one journal event, atomically updated state/HANDOFF.')
+print('HANDOFF lines:', len(text.splitlines()))
+PY
+result="'$?; echo exit=$result; tail -n 20 .codex-orchestrator/verification/T006-e10-parent-schema-03/record-step.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+PASS: applied file hashes match prepared patch; remaining11 source files unchanged.
+PASS:228 tests,19 normalization,2 no-dev-leak; Ruff lint/format106 files.
+PASS: splits/queue/reservations/budgets/best/gates unchanged; no model or held-out use.
+Saved aggregate report, appended exactly one journal event, atomically updated state/HANDOFF.
+HANDOFF lines: 118
+
+**Checking source/HANDOFF diff**
+**Running final validation**
+**Checking staged changes**
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY' > .codex-orchestrator/verification/T006-e10-parent-schema-03/precommit.log 2>&1
+import hashlib, json, subprocess
+from pathlib import Path
+base = Path('.codex-orchestrator/verification/T006-e10-parent-schema-03')
+pre = json.loads((base / 'preflight.json').read_text())
+report = json.loads(Path('research/lifemate/e10-parent-schema-fix-integration-03.json').read_text())
+assert subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip() == pre['head']
+for path, hashes in report['file_manifest'].items():
+    assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == hashes['patched']
+original = subprocess.check_output(['git','show','HEAD:research/lifemate/experiments.jsonl'])
+current = Path('research/lifemate/experiments.jsonl').read_bytes()
+assert current.startswith(original)
+appended = current[len(original):].splitlines()
+assert len(appended) == 1 and json.loads(appended[0])['id'] == report['id']
+subprocess.run(['git','diff','--check'], check=True)
+files = ['src/lifemate/argument_normalization.py','src/lifemate/native_agent.py','tests/test_argument_normalization.py','research/lifemate/HANDOFF.md','research/lifemate/experiments.jsonl','research/lifemate/e10-parent-schema-fix-integration-03.json']
+subprocess.run(['git','add','--',*files], check=True)
+staged = subprocess.check_output(['git','diff','--cached','--name-only'], text=True).splitlines()
+assert set(staged) == set(files), staged
+subprocess.run(['git','diff','--cached','--check'], check=True)
+(base / 'staged-files.json').write_text(json.dumps(staged, indent=2) + '\\n')
+print('PASS: tested code hashes unchanged, journal append-only with exactly one new event, expected6 files staged.')
+print(subprocess.check_output(['git','diff','--cached','--stat'], text=True))
+PY
+result="'$?; echo exit=$result; tail -n 15 .codex-orchestrator/verification/T006-e10-parent-schema-03/precommit.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+PASS: tested code hashes unchanged, journal append-only with exactly one new event, expected6 files staged.
+ research/lifemate/HANDOFF.md                       |  28 ++--
+ .../e10-parent-schema-fix-integration-03.json      | 153 +++++++++++++++++++++
+ research/lifemate/experiments.jsonl                |   1 +
+ src/lifemate/argument_normalization.py             |  11 +-
+ src/lifemate/native_agent.py                       |  11 +-
+ tests/test_argument_normalization.py               |  97 +++++++++++++
+ 6 files changed, 283 insertions(+), 18 deletions(-)
+
+
+exec
+/bin/zsh -lc "git commit -m 'Preserve typed native arguments when parent normalization is skipped' > .codex-orchestrator/verification/T006-e10-parent-schema-03/git-commit.log 2>&1; echo exit="'$?; tail -n 12 .codex-orchestrator/verification/T006-e10-parent-schema-03/git-commit.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+[codex/lifemate-autopilot dd6b571] Preserve typed native arguments when parent normalization is skipped
+ 6 files changed, 283 insertions(+), 18 deletions(-)
+ create mode 100644 research/lifemate/e10-parent-schema-fix-integration-03.json
+
+exec
+/bin/zsh -lc 'git push origin codex/lifemate-autopilot > .codex-orchestrator/verification/T006-e10-parent-schema-03/git-push.log 2>&1; echo exit=$?; tail -n 10 .codex-orchestrator/verification/T006-e10-parent-schema-03/git-push.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 1851ms:
+exit=0
+To https://github.com/ntbaoheyhey/zaic-2026-lifemate.git
+   8214c9a..dd6b571  codex/lifemate-autopilot -> codex/lifemate-autopilot
+
+**Checking push status**
+exec
+/bin/zsh -lc 'git ls-remote --heads origin codex/lifemate-autopilot > .codex-orchestrator/verification/T006-e10-parent-schema-03/remote-head.log 2>&1; echo exit=$?; tail -n 2 .codex-orchestrator/verification/T006-e10-parent-schema-03/remote-head.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 936ms:
+exit=0
+dd6b571c87c7d0cba04dd508d32ea625a98c9433	refs/heads/codex/lifemate-autopilot
+
+**Rechecking tested commit identity**
+**Updating state outputs**
+codex
+Commit `dd6b571` is pushed, and the remote hash matches. I’m writing the final T006 result and handoff with the test evidence. The worktree is clean.
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY' > .codex-orchestrator/verification/T006-e10-parent-schema-03/final-check.log 2>&1
+import hashlib, json, os, subprocess, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, 'scripts')
+from autopilot_state import atomic_write, now, update_state
+base = Path('.codex-orchestrator/verification/T006-e10-parent-schema-03')
+pre = json.loads((base / 'preflight.json').read_text())
+old = json.loads((base / 'autopilot-state.json.before').read_text())
+report = json.loads(Path('research/lifemate/e10-parent-schema-fix-integration-03.json').read_text())
+head = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
+remote = (base / 'remote-head.log').read_text().split()[0]
+status = subprocess.check_output(['git','status','--porcelain'], text=True)
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+checks = {
+    'commit_pushed_remote_hash_matches': head == remote,
+    'commit_parent_is_preflight_head': subprocess.check_output(['git','rev-parse','HEAD"'^'"'], text=True).strip() == pre['head'],
+    'worktree_clean': not status.strip(),
+    'branch': subprocess.check_output(['git','branch','--show-current'], text=True).strip() == 'codex/lifemate-autopilot',
+    'split_unchanged': sha('outputs/splits.json') == pre['splits_sha256'],
+    'orchestrator_queue_unchanged': sha('.codex-orchestrator/queue.json') == pre['queue_sha256'],
+    'handoff_within150_lines': len(Path('research/lifemate/HANDOFF.md').read_text().splitlines()) <= 150,
+    'frozen_g1_source_snapshot_unchanged': all(sha(Path('outputs/g1-source-01/lifemate') / Path(p).name) == digest for p, digest in pre['src_hashes'].items()),
+    'tested_patch_committed_unchanged': all(sha(p) == hashes['patched'] for p, hashes in report['file_manifest'].items())
+}
+state = json.loads(Path('outputs/autopilot-state.json').read_text())
+for key in ['dev_b_uses','validation_uses','reserved_runs','g1_pairs','iteration','p2_v3','p2_stop','best','gate_passed','last_job']:
+    checks['preserved:' + key] = state[key] == old[key]
+assert all(checks.values()), checks
+at = now()
+acceptance = {
+    'task': 'T006', 'status': 'DONE', 'at': at, 'commit': head, 'remote_head': remote,
+    'criteria': {
+        'flag_implemented_default_off_with_coercion_and_enum_tests': {'passed': True, 'log': str(base / 'regression-after.log'), 'tests': 19, 'parent_schema_new_tests': 3, 'parent_keywords': 8},
+        'full_suite_ruff_no_dev_leak_pass': {'passed': True, 'full_tests': 228, 'skips': 0, 'no_dev_leak_tests': 2, 'formatted_files': 106, 'commands': str(base / 'commands.json')},
+        'commit_pushed': {'passed': True, 'commit_log': str(base / 'git-commit.log'), 'push_log': str(base / 'git-push.log'), 'remote_log': str(base / 'remote-head.log')}
+    },
+    'checks': checks, 'report': 'research/lifemate/e10-parent-schema-fix-integration-03.json',
+    'model_jobs_started': 0, 'heldout_uses_added': 0, 'followups': [],
+    'limitations': report['limitations']
+}
+atomic_write(base / 'acceptance.json', acceptance)
+def finish(s):
+    receipt = s['t006_parent_schema_fix']
+    receipt.update({'status':'DONE','commit':head,'remote_head':remote,'remote_verified_at':at,'worktree_clean':True,'source_matches_tested_hashes':True,'next_action':'T006 complete. T008 owns G1 evaluation; T009 owns ASR. No additional E10 inference after P2 plateau.'})
+    return s
+update_state('outputs/autopilot-state.json', finish)
+lines = [
+    '# T006 — DONE (verifier parent-schema correction)',
+    '- Commit: ' + head + '; pushed to origin/codex/lifemate-autopilot; remote hash verified.',
+    '- Shared object traversal guard: preserve ordinary typed native decoding when parent normalization is skipped.',
+    '- --normalize-arguments remains default OFF; schema-based number/bool coercion and enum case/space matching retained.',
+    '- No invented values, defaults or schema branches; runtime validation and actual-call recording remain in place.',
+    '- Three new regressions cover parsing, validation/execution/history, and unchanged invalid quoted scalars/enums.',
+    '- Parent coverage: allOf, anyOf, oneOf, not, if, "'$ref, $dynamicRef, patternProperties.'"',
+    '- Before correction:19 tests with32 failed subtests; after:19 normalization tests PASS.',
+    '- Full suite228 PASS/no skips; no-dev-leak2 PASS; Ruff lint and format PASS106 files.',
+    '- Evidence: .codex-orchestrator/verification/T006-e10-parent-schema-03/acceptance.json and commands.json.',
+    '- Logs in same directory: unittest.log, regression-before.log, regression-after.log, no-dev-leak.log, ruff-check.log, ruff-format.log.',
+    '- Push evidence: git-commit.log, git-push.log, remote-head.log; worktree clean.',
+    '- Report: research/lifemate/e10-parent-schema-fix-integration-03.json; one new aggregate journal record.',
+    '- State: outputs/autopilot-state.json:t006_parent_schema_fix; main HANDOFF updated atomically (118 lines).',
+    '- G1 candidate exited0 at20:44:55 VN,80/80 prediction+trace rows; supervisor52551/worker52552 absent.',
+    '- Historical E3n29817/29818 and G1 baseline44118/44121 also absent; no model process found before patch.',
+    '- Candidate log: outputs/logs/g1-c1-dev-b-gold-01-worker.log; captured only tail -n5. No job started/killed.',
+    '- GOTCHA: G1 source13 hashes matched frozen outputs/g1-source-01/lifemate before this patch; snapshot preserved.',
+    '- T008 must verify/score existing G1 outputs against pinned snapshot, not current changed source; never rerun members.',
+    '- Verify: LIFEMATE_DATA_ROOT=\"/Users/bao/Downloads/train+public_test\" .venv-full/bin/python -m unittest discover -s tests',
+    '- Verify: .venv/bin/ruff check . ; .venv/bin/ruff format --check .',
+    '- Verify: LIFEMATE_DATA_ROOT=\"/Users/bao/Downloads/train+public_test\" .venv-full/bin/python -m unittest discover -s tests -p test_no_dev_leak.py',
+    '- Splits/queue.json/reservations/budgets unchanged:dev-B2/6,validation0/2; no model/data/held-out use.',
+    '- P2 stays frozen; E10 inference remains skipped. Synthetic tests are not quality/latency/CUDA evidence.',
+    '- Prior preparation18da40c, old patch/report/logs/handoff preserved; no duplicate follow-ups.'
+]
+assert len(lines) <= 40
+path = Path('.codex-orchestrator/handoffs/T006.md')
+fd, temporary = tempfile.mkstemp(prefix='.T006.', dir=path.parent)
+with os.fdopen(fd, 'w') as handle:
+    handle.write('\\n'.join(lines) + '\\n')
+    handle.flush()
+    os.fsync(handle.fileno())
+os.replace(temporary, path)
+result = {'status':'DONE','summary':'Integrated the E10 parent-schema decoding correction after the G1 job exited. Default-OFF numeric/bool and enum normalization retained; three parent-level regression tests added. Full228 tests, Ruff lint/format and no-dev-leak pass. Commit ' + head + ' pushed and remote verified.', 'evidence':[str(base / 'acceptance.json'),str(base / 'commands.json'),str(base / 'unittest.log'),str(base / 'regression-after.log'),str(base / 'no-dev-leak.log'),str(base / 'ruff-check.log'),str(base / 'ruff-format.log'),str(base / 'git-push.log'),str(base / 'remote-head.log'),'research/lifemate/e10-parent-schema-fix-integration-03.json',head], 'recheck_after_s':1800,'followups':[]}
+atomic_write('.codex-orchestrator/results/T006.json', result)
+assert json.loads(Path('.codex-orchestrator/results/T006.json').read_text())['status'] == 'DONE'
+assert not subprocess.check_output(['git','status','--porcelain'], text=True).strip()
+print('DONE T006:', head)
+print('Acceptance:3/3 PASS;228 full tests/no skips,19 normalization,2 no-dev-leak;Ruff106 files.')
+print('Remote hash matches; worktree clean; split/queue/budgets preserved.')
+print('Written:results/T006.json, handoffs/T006.md, acceptance.json; state receipt DONE.')
+print('No follow-ups; no model/held-out use. Main HANDOFF118 lines; T006 handoff25 lines.')
+PY
+result="'$?; echo exit=$result; tail -n 12 .codex-orchestrator/verification/T006-e10-parent-schema-03/final-check.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+DONE T006: dd6b571c87c7d0cba04dd508d32ea625a98c9433
+Acceptance:3/3 PASS;228 full tests/no skips,19 normalization,2 no-dev-leak;Ruff106 files.
+Remote hash matches; worktree clean; split/queue/budgets preserved.
+Written:results/T006.json, handoffs/T006.md, acceptance.json; state receipt DONE.
+No follow-ups; no model/held-out use. Main HANDOFF118 lines; T006 handoff25 lines.
+
+**Fixed parent-schema decoding**
+**Wrote handoff, pushed commit**
+codex
+DONE. Fixed parent-schema decoding and added regression tests; normalization remains default OFF.
+
+All 228 tests, Ruff, and no-dev-leak passed. Pushed `dd6b571`. T006 result and handoff written; worktree clean.
+DONE. Fixed parent-schema decoding and added regression tests; normalization remains default OFF.
+
+All 228 tests, Ruff, and no-dev-leak passed. Pushed `dd6b571`. T006 result and handoff written; worktree clean.

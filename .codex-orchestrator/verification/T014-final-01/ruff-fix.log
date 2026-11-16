@@ -1,0 +1,12 @@
+BLE001 Do not catch blind exception: `Exception`
+  --> scripts/submission_runtime.py:36:20
+   |
+34 |             try:
+35 |                 result = handler(row, publish)
+36 |             except Exception as error:
+   |                    ^^^^^^^^^
+37 |                 # Avoid exposing sample content through exception messages/logs.
+38 |                 result = {"error_type": type(error).__name__}
+   |
+
+Found 3 errors (2 fixed, 1 remaining).

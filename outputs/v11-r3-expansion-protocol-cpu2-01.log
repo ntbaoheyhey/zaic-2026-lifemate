@@ -1,0 +1,9 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r3-expansion-protocol-cpu2-01.py", line 29, in <module>
+    backend=NativeBackend([*[xml(c['name'],**c.get('arguments',{})) for c in row['label']['tool_calls']],''])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r3-expansion-protocol-cpu2-01.py", line 29, in <listcomp>
+    backend=NativeBackend([*[xml(c['name'],**c.get('arguments',{})) for c in row['label']['tool_calls']],''])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: xml() got multiple values for argument 'name'

@@ -1,0 +1,982 @@
+{
+  "source": "outputs/v10-d/main-gold-diagnosis.json",
+  "groups": {
+    "wrong_argument": {
+      "group_samples": 32,
+      "pair": {
+        "samples": 152,
+        "delta_points": 11.162280701754385,
+        "ci95": [
+          6.622258771929825,
+          16.27467105263158
+        ],
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "higher": 21,
+        "lower": 0,
+        "equal": 131,
+        "state_fixed": 12,
+        "state_regressed": 0
+      }
+    },
+    "wrong_tool": {
+      "group_samples": 42,
+      "pair": {
+        "samples": 152,
+        "delta_points": 2.7302631578947367,
+        "ci95": [
+          0.8766447368421051,
+          4.923245614035086
+        ],
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "higher": 8,
+        "lower": 1,
+        "equal": 143,
+        "state_fixed": 10,
+        "state_regressed": 2
+      }
+    },
+    "extra_calls": {
+      "group_samples": 18,
+      "pair": {
+        "samples": 152,
+        "delta_points": 5.7785087719298245,
+        "ci95": [
+          2.704404239766082,
+          9.101334064327487
+        ],
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "higher": 14,
+        "lower": 0,
+        "equal": 138,
+        "state_fixed": 3,
+        "state_regressed": 0
+      }
+    }
+  },
+  "interventions": [
+    {
+      "id": "train_1030",
+      "category": "extra_calls",
+      "control": 0.4444444444444444,
+      "oracle": 0.5,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0242",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0677",
+      "category": "wrong_argument",
+      "control": 0.6666666666666666,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1346",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1520",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0087",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1017",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1131",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0816",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0126",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0005",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1339",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1664",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1638",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1119",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.6666666666666666,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0055",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0966",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0274",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0793",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1374",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0573",
+      "category": "wrong_argument",
+      "control": 0.5,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1085",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1700",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.5,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1296",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0108",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 0.75,
+      "candidates": 3,
+      "state_match": true
+    },
+    {
+      "id": "train_1692",
+      "category": "wrong_argument",
+      "control": 0.5,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1040",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0979",
+      "category": "extra_calls",
+      "control": 0.6666666666666666,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1183",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0635",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0283",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 2,
+      "state_match": false
+    },
+    {
+      "id": "train_0156",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1436",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1449",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.5,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0372",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 3,
+      "state_match": true
+    },
+    {
+      "id": "train_0316",
+      "category": "wrong_tool",
+      "control": 0.3333333333333333,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1153",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0945",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1751",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1698",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1237",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1675",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0254",
+      "category": "wrong_argument",
+      "control": 0.8,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0311",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1125",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0069",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.75,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1440",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.6666666666666666,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1227",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1330",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0184",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0129",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1584",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1478",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1645",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0609",
+      "category": "wrong_tool",
+      "control": 0.25,
+      "oracle": 0.25,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1605",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0091",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1114",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0403",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0260",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0730",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0636",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1104",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1588",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1521",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0496",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0796",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1071",
+      "category": "extra_calls",
+      "control": 0.8,
+      "oracle": 1.0,
+      "candidates": 2,
+      "state_match": true
+    },
+    {
+      "id": "train_0109",
+      "category": "extra_calls",
+      "control": 0.75,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0334",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.5,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1106",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.4,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1084",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1024",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1442",
+      "category": "wrong_argument",
+      "control": 0.5,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1687",
+      "category": "wrong_tool",
+      "control": 0.6666666666666666,
+      "oracle": 0.6666666666666666,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1527",
+      "category": "wrong_argument",
+      "control": 0.6666666666666666,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0725",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1311",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1610",
+      "category": "extra_calls",
+      "control": 0.8888888888888888,
+      "oracle": 1.0,
+      "candidates": 2,
+      "state_match": true
+    },
+    {
+      "id": "train_0011",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 0.75,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0843",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1083",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0332",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1612",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.5,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0599",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1575",
+      "category": "extra_calls",
+      "control": 0.6666666666666666,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0201",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0394",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0187",
+      "category": "wrong_argument",
+      "control": 0.4,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1315",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1275",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0117",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    }
+  ],
+  "zero_calls": [
+    {
+      "id": "train_1143",
+      "false_empty": false,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0926",
+      "false_empty": false,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0294",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1358",
+      "false_empty": false,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1128",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1172",
+      "false_empty": false,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1582",
+      "false_empty": false,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1066",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1270",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0447",
+      "false_empty": false,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1212",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1551",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1168",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    }
+  ],
+  "caveat": "Group-specific, independent oracle fixes. Extra-call oracle only deletes surplus name occurrences; position-name oracle keeps args/count. Latency excluded."
+}

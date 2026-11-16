@@ -1,0 +1,33 @@
+{
+  "mode": "gold-transcript-train-diagnostic",
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/splits.json",
+    "partition": "dev",
+    "limit": 50,
+    "output": "outputs/dev50-baseline.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "model": "/Users/bao/Documents/ChatGPT/zaic/models/qwen3-4b-instruct-2507-mlx-4bit",
+    "transcripts": null,
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "commit": "efdfe973b59df892bbb26b264f01f369cba08d7a",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "agent.py": "8dca84aec6a28eae82780974d01494000f3f430e6aaadb71dbea4eb7367617cd",
+    "backends.py": "411b1d9bbc3e8ee54628f62df151da3a0a9d466952ec889cf0a725afdeddbb54",
+    "cli.py": "37eabfe2c0515a5fcb2ccfba2a6cacd772cc84ef70096a5c6f6ef78afa24c44e",
+    "data.py": "64bb39481c17ca1901dc2e288d8094c0b709ba8f4a1dc15fc9a32551bbb59c2b",
+    "evaluate.py": "042eeb39d8e78d03c37b7de677df79f1659a3d59fda9aedf75913b6793051b3d"
+  },
+  "model_load_seconds": 1.998,
+  "samples": 50,
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "deadline_note": "cooperative token deadline; prefill/kernel can overrun; not a submission Docker"
+}

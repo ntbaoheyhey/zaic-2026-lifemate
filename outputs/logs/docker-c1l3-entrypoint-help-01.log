@@ -1,0 +1,18 @@
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+usage: submission_entrypoint.py [-h] --package PACKAGE [--input INPUT]
+                                [--split {public_test,private_test,train}]
+                                [--output OUTPUT]
+                                [--dev-a-bundle DEV_A_BUNDLE] [--resume]
+
+Offline CUDA audio entrypoint for the BTC flat or nested input folder. Input
+environment files are never opened/copied here. A flat folder is aliased as a
+directory so the supplied ToolEnv and existing audio path checks can use it.
+
+options:
+  -h, --help            show this help message and exit
+  --package PACKAGE
+  --input INPUT
+  --split {public_test,private_test,train}
+  --output OUTPUT
+  --dev-a-bundle DEV_A_BUNDLE
+  --resume

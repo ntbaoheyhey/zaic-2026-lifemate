@@ -1,0 +1,90 @@
+{
+  "status": "failed",
+  "started": "2026-11-03T04:15:44+07:00",
+  "provenance": {
+    "files_sha256": {
+      "research/lifemate/p4-g3.json": "1d5e466cefbc00adc653beabbdc2b0aa192028a28558fd1c74258690b50aa12a",
+      "outputs/p4-g3-bundle-01/report.json": "9aa37a7d24f97a584f7ff76e8f9ea9b0e307320c69a84639da7427eb28b286e6",
+      "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+      "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+      "configs/models.json": "dbff4e194575f2d91d1263affe7a81e1b6103eda9922854c8325ad3b0dacd5fa",
+      "scripts/train_lora.py": "906e3a72a99bf3f52590d80918aa3a2b7cb52c92f16d6d57b2555bc510203d34",
+      "scripts/completion_trainer.py": "b6d8950908d162182631b3cbe34d87aa16443a87eb9114b325c482e08f6148c5",
+      "scripts/completion_loss.py": "aeb84f5f45088ce519940d59f434518b946187ff73dae78688fb8f7916590c8c",
+      "scripts/completion_dataset.py": "41513dd2227f183b7513642f9143ee8f29c26316f8930023af24ffaaf1b0201b",
+      "scripts/training_checkpoint.py": "7194fd3182a4220b83f0b706c39d7634db6508816e1078ba4d6cc3c05d96dfc0",
+      "scripts/prepare_lora_plan.py": "45aa484c2b14917e510691be5cf524b34569a2bc4df94fe219bb876e82c09a48",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "models/qwen3.5-4b-4bit/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "models/qwen3.5-4b-4bit/config.json": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa",
+      "models/qwen3.5-4b-4bit/download-manifest.json": "6176a12cf16e7992f116d163c2ef5802cb33d9be92bb0e34aff432ced7086651",
+      "models/qwen3.5-4b-4bit/model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+      "models/qwen3.5-4b-4bit/model.safetensors.index.json": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a",
+      "models/qwen3.5-4b-4bit/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "models/qwen3.5-4b-4bit/processor_config.json": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b",
+      "models/qwen3.5-4b-4bit/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "models/qwen3.5-4b-4bit/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+      "models/qwen3.5-4b-4bit/video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "models/qwen3.5-4b-4bit/vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "training_files_sha256": {
+      "outputs/p4-g3-bundle-01/train-heldout-ready.jsonl": "f3f4d23da31ec11b5bcdfac5baa402c525792134ad26f306f62ca0294f5ff5ba",
+      "outputs/p4-g3-bundle-01/train-heldout.jsonl": "eb9e6e3455b32076292c0f7850026315dcad1b13f354466d82665d62fd3cb1b0",
+      "outputs/p4-g3-bundle-01/train-ready.jsonl": "d9ed0b122525697705a0467b0f7c8565d5c07dd02a38a14d011c41301e7ef165",
+      "outputs/p4-g3-bundle-01/train.jsonl": "16f1f1b21adabcf6972a669e3fb01c17956dc023ca3734c975c1a11b6852bf5e"
+    },
+    "model_key": "qwen3.5-4b",
+    "precision": "4bit",
+    "controller": "native",
+    "flags": [
+      "--block-repeated-calls"
+    ],
+    "lora": {
+      "num_layers": 16,
+      "lora_parameters": {
+        "rank": 16,
+        "scale": 2.0,
+        "dropout": 0.05,
+        "keys": [
+          "linear_attn.in_proj_a",
+          "linear_attn.in_proj_b",
+          "linear_attn.in_proj_qkv",
+          "linear_attn.in_proj_z",
+          "linear_attn.out_proj",
+          "mlp.down_proj",
+          "mlp.gate_proj",
+          "mlp.up_proj",
+          "self_attn.k_proj",
+          "self_attn.o_proj",
+          "self_attn.q_proj",
+          "self_attn.v_proj"
+        ]
+      },
+      "alpha": 32,
+      "planned_adapter_parameters": 16232448
+    },
+    "max_seq_length": 8072,
+    "gradient_checkpointing": true,
+    "packages": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.22.1",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "counts": {
+    "declared": {
+      "llm_plus_adapter": 4676097536,
+      "total": 5614106112
+    },
+    "real_conservative": {
+      "llm_plus_adapter": 4686897664,
+      "total": 5487948288
+    }
+  },
+  "stop_after": 50,
+  "resume": null,
+  "ended": "2026-11-03T04:19:25+07:00",
+  "error_type": "RuntimeError",
+  "error": "[metal::malloc] Resource limit (499000) exceeded."
+}

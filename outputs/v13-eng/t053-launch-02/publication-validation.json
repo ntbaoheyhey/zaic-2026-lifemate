@@ -1,0 +1,29 @@
+{
+  "time": "2026-11-07T10:12:32+07:00",
+  "data_root_exists": true,
+  "checks": [
+    {
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "returncode": 0,
+      "log": "outputs/v13-eng/t053-launch-02/unittest-publication.log",
+      "sha256": "8dd3a629215a26b1193fc4a5218a5c688cb744d2699fda6634a0a4fea8dd545e"
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "."
+      ],
+      "returncode": 0,
+      "log": "outputs/v13-eng/t053-launch-02/ruff-publication.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    }
+  ]
+}

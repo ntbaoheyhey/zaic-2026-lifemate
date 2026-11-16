@@ -1,0 +1,146 @@
+{
+  "time": "2026-11-05T12:26:19+00:00",
+  "samples": 150,
+  "same_call_sequences": 148,
+  "same_entire_predictions": 148,
+  "adapters": {
+    "4": {
+      "modules": [
+        {
+          "module": "language_model.model.layers.31.mlp.down_proj",
+          "A_norm": 1.152562913819573,
+          "B_norm": 0.0019201609034771596,
+          "B_nonzero": 10240,
+          "delta_frobenius_norm": 0.00110510170572321,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.mlp.gate_proj",
+          "A_norm": 1.1576940247576823,
+          "B_norm": 0.0035645495230321304,
+          "B_nonzero": 36864,
+          "delta_frobenius_norm": 0.0020524534084422797,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.mlp.up_proj",
+          "A_norm": 1.1540633527686195,
+          "B_norm": 0.003628443385349726,
+          "B_nonzero": 36864,
+          "delta_frobenius_norm": 0.0021078844684281634,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.self_attn.k_proj",
+          "A_norm": 1.1537689612805364,
+          "B_norm": 0.001342734789245361,
+          "B_nonzero": 4096,
+          "delta_frobenius_norm": 0.0007765925302165389,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.self_attn.o_proj",
+          "A_norm": 1.1574086714219702,
+          "B_norm": 0.0018608952924531559,
+          "B_nonzero": 10240,
+          "delta_frobenius_norm": 0.0010700943754361188,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.self_attn.q_proj",
+          "A_norm": 1.153496790834756,
+          "B_norm": 0.0036775933726725355,
+          "B_nonzero": 32768,
+          "delta_frobenius_norm": 0.002115697126484545,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.self_attn.v_proj",
+          "A_norm": 1.160517952128358,
+          "B_norm": 0.0011851233741784965,
+          "B_nonzero": 4096,
+          "delta_frobenius_norm": 0.0006865431456452792,
+          "delta_rank_at_most": 4
+        }
+      ],
+      "tensors": 14,
+      "parameters": 239616
+    },
+    "8": {
+      "modules": [
+        {
+          "module": "language_model.model.layers.31.mlp.down_proj",
+          "A_norm": 1.1525660967182536,
+          "B_norm": 0.0021614480580084026,
+          "B_nonzero": 10240,
+          "delta_frobenius_norm": 0.0012437363859751545,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.mlp.gate_proj",
+          "A_norm": 1.1576912477938543,
+          "B_norm": 0.004005903393827022,
+          "B_nonzero": 36864,
+          "delta_frobenius_norm": 0.0023048512960476344,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.mlp.up_proj",
+          "A_norm": 1.1540569016952567,
+          "B_norm": 0.004111167656793428,
+          "B_nonzero": 36864,
+          "delta_frobenius_norm": 0.0023874979639211162,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.self_attn.k_proj",
+          "A_norm": 1.153778984334111,
+          "B_norm": 0.0015094316708419886,
+          "B_nonzero": 4096,
+          "delta_frobenius_norm": 0.0008729883213482517,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.self_attn.o_proj",
+          "A_norm": 1.1574031088327332,
+          "B_norm": 0.0020517611317701304,
+          "B_nonzero": 10240,
+          "delta_frobenius_norm": 0.0011805303721267278,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.self_attn.q_proj",
+          "A_norm": 1.153503734774885,
+          "B_norm": 0.004106976204040725,
+          "B_nonzero": 32768,
+          "delta_frobenius_norm": 0.0023632646745763157,
+          "delta_rank_at_most": 4
+        },
+        {
+          "module": "language_model.model.layers.31.self_attn.v_proj",
+          "A_norm": 1.1605052753918308,
+          "B_norm": 0.0013085636872762782,
+          "B_nonzero": 4096,
+          "delta_frobenius_norm": 0.0007583144077878271,
+          "delta_rank_at_most": 4
+        }
+      ],
+      "tensors": 14,
+      "parameters": 239616
+    }
+  },
+  "step4_step8_changed_tensors": 14,
+  "installed_loader_source": "checks every supplied key exists among actual LoRA leaves and verifies shape before model.load_weights(strict=False); incompatible keys raise",
+  "existing_test_evidence": "tests/test_r11_evaluate_adapter.py actualCPUstockloader changes synthetic predictions and resets cache;passed in full790 suite",
+  "input_sha256": {
+    "outputs/v11-r5-main-h150-complete-01/predictions.jsonl": "4903cd74156eecb68bf69a244d5efa5c1bf54eb61fa84139dcca1e658df64f88",
+    "outputs/v11-r5-step4-h150-e5-30s-01.jsonl": "e90a3c91d88d2ed053902175cbb1878f9f71d80e75614dd96ba49cc33330fea6",
+    "outputs/v11-r5-cuda-pilot01-step4-mlx-01/adapters.safetensors": "1b7f925d99464a48e7e071b409c9999ec108cf6dd2bcc349d88fc7fabad764c4",
+    "outputs/v11-r5-cuda-pilot01-step8-mlx-01/adapters.safetensors": "be0fb4164a1e9af25b73abec234d5ea83bbbdeb01ab15fca5927ec3ae86ac4f3",
+    "../../.venv-full/lib/python3.11/site-packages/mlx_lm/tuner/utils.py": "f59f3c027176a3975fe60e7fbd9f3f38723c27c3f888cf9e591c103f93f68588",
+    "scripts/r11_evaluate_adapter.py": "f91f4018c32ec4658084a1fe3461fe0f0abab356594c106c21a3f7289314c1c0",
+    "tests/test_r11_evaluate_adapter.py": "d89c610e0fa12d2b0bf0a83296a0b11110683e4b3836e79dfa1a916ae96b74cc",
+    "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r37-step4-adapter-audit-01.py": "c8a78476da4d47fd7a8c011e406a6a0fc179d450b87a2a002fe0f25fbdfc0baa"
+  },
+  "scope": "Nonzero lowrank tensor delta and loader/key/source audit; not runtime4B activation/logit trace. Identical predictions do not prove inactive adapters or sufficient training. Do not change fixedstep8."
+}

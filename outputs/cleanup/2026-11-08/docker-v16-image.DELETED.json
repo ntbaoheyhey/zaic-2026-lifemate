@@ -1,0 +1,17 @@
+{
+  "path": "docker-image:lifemate:pipeline-03-v16",
+  "group": "I",
+  "kind": "docker-image",
+  "bytes": 32702336151,
+  "id": "sha256:989aa7e5fa9744a81732499ddafb37a4d188f1a5200e83d480b07e7ad9a01da7",
+  "reason": "Superseded by protected cleanup image. All original source files preserved locally; both model files exactly match protected BEST.",
+  "restore": "python3 outputs/cleanup/2026-11-08/restore_docker.py",
+  "evidence": {
+    "origin": "Docker history and Nov7 build receipt",
+    "usage": "Not the cleanup release or stale image.json target; stopped containers only",
+    "reproducible": "Source snapshot + exact verified retained weights + runtime image; rebuild ID may differ due timestamps",
+    "copies": "docker-v16-source-manifest.json",
+    "impact": "Only obsolete image requires rebuild; current release, runtime and unrelated images untouched"
+  },
+  "deleted_at": "2026-11-08T15:55:01.391785+07:00"
+}

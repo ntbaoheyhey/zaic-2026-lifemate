@@ -1,0 +1,54 @@
+{
+  "time": "2026-11-05T10:26:42+07:00",
+  "results": [
+    {
+      "arm": "quota",
+      "plan": "outputs/v11-p/quota-audio-supervised-plan-01.json",
+      "plan_sha256": "af2057666e7ceeef98777abf5ff31f5f49798b57676a753ab48cdd71bdc053d1",
+      "samples": 152,
+      "bank": 530,
+      "pin": {
+        "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+        "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+        "retrieval": "bm25_request_history_v1",
+        "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "request_weight": 2,
+        "history_user_turns": 2,
+        "calibration_sha256": "5c63810f1aa72c2cf942ac8366bbc7479bc79a630d92ce2231a16ade29060b5d",
+        "v11_policy": "quota",
+        "policy_source_sha256": "6b7d1b4408b7be444d3e93353d103ad83c071171f55c5e346065df8f3dc826e5"
+      },
+      "model_loaded": false,
+      "ToolEnv_created": false,
+      "passed": true
+    },
+    {
+      "arm": "anchor",
+      "plan": "outputs/v11-p/anchor-audio-supervised-plan-01.json",
+      "plan_sha256": "b38452959a194252a26b4ce9990f678a347edaa843777dbfe7ae04a08885bf4a",
+      "samples": 152,
+      "bank": 530,
+      "pin": {
+        "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+        "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+        "retrieval": "bm25_request_history_v1",
+        "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "request_weight": 2,
+        "history_user_turns": 2,
+        "v11_policy": "anchor",
+        "policy_source_sha256": "6b7d1b4408b7be444d3e93353d103ad83c071171f55c5e346065df8f3dc826e5"
+      },
+      "model_loaded": false,
+      "ToolEnv_created": false,
+      "passed": true
+    }
+  ],
+  "source_files_verified": 19,
+  "no_models_started": true
+}

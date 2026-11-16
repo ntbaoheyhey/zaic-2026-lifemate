@@ -1,0 +1,229 @@
+{
+  "pilot_yield": {
+    "samples": 16,
+    "greedy_full_successes": 8,
+    "greedy_failures": 8,
+    "new_correct_rollouts": 3,
+    "new_correct_rollout_fraction": 0.046875,
+    "rescued_sources": 2,
+    "rescued_source_fraction": 0.125,
+    "rescue_fraction_among_greedy_failures": 0.25,
+    "hinted_full_successes": 26,
+    "expand_gate_met": false,
+    "scope": "TRAIN data-yield pilot; not heldout gain or deployable oracle inference"
+  },
+  "accepted_unique_trajectories": 12,
+  "accepted_rescued_sources": 2,
+  "exact_gold_call_trajectories": 7,
+  "exact_prior_training_duplicates": 5,
+  "rescue_by_call_novelty": {
+    "already_correct_gold_calls": 7,
+    "already_correct_different_calls": 2,
+    "rescued_different_calls": 3
+  },
+  "input_and_observation_replay_verified": true,
+  "details": [
+    {
+      "id": "train_0874:r3:1",
+      "source_id": "train_0874",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": true,
+      "calls": 2,
+      "max_total_tokens": 7377,
+      "fits8072": true
+    },
+    {
+      "id": "train_0874:r3:2",
+      "source_id": "train_0874",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": false,
+      "exact_prior_training_trajectory": false,
+      "calls": 2,
+      "max_total_tokens": 7377,
+      "fits8072": true
+    },
+    {
+      "id": "train_0992:r3:1",
+      "source_id": "train_0992",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": false,
+      "calls": 1,
+      "max_total_tokens": 8080,
+      "fits8072": false
+    },
+    {
+      "id": "train_0680:r3:1",
+      "source_id": "train_0680",
+      "rescued_greedy_failure": true,
+      "exact_gold_calls": false,
+      "exact_prior_training_trajectory": false,
+      "calls": 1,
+      "max_total_tokens": 6314,
+      "fits8072": true
+    },
+    {
+      "id": "train_0680:r3:4",
+      "source_id": "train_0680",
+      "rescued_greedy_failure": true,
+      "exact_gold_calls": false,
+      "exact_prior_training_trajectory": false,
+      "calls": 1,
+      "max_total_tokens": 6320,
+      "fits8072": true
+    },
+    {
+      "id": "train_0761:r3:1",
+      "source_id": "train_0761",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": true,
+      "calls": 3,
+      "max_total_tokens": 6824,
+      "fits8072": true
+    },
+    {
+      "id": "train_0279:r3:4",
+      "source_id": "train_0279",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": false,
+      "calls": 4,
+      "max_total_tokens": 8103,
+      "fits8072": false
+    },
+    {
+      "id": "train_0890:r3:1",
+      "source_id": "train_0890",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": true,
+      "calls": 1,
+      "max_total_tokens": 6580,
+      "fits8072": true
+    },
+    {
+      "id": "train_0115:r3:1",
+      "source_id": "train_0115",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": false,
+      "exact_prior_training_trajectory": false,
+      "calls": 2,
+      "max_total_tokens": 7069,
+      "fits8072": true
+    },
+    {
+      "id": "train_0115:r3:2",
+      "source_id": "train_0115",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": true,
+      "calls": 2,
+      "max_total_tokens": 7071,
+      "fits8072": true
+    },
+    {
+      "id": "train_0469:r3:3",
+      "source_id": "train_0469",
+      "rescued_greedy_failure": true,
+      "exact_gold_calls": false,
+      "exact_prior_training_trajectory": false,
+      "calls": 2,
+      "max_total_tokens": 5963,
+      "fits8072": true
+    },
+    {
+      "id": "train_1280:r3:1",
+      "source_id": "train_1280",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": true,
+      "calls": 0,
+      "max_total_tokens": 3897,
+      "fits8072": true
+    }
+  ],
+  "scope": "Exact equality audit only, not semantic novelty or heldout gain; frozen R3 expansion gate unchanged",
+  "subgroups": {
+    "prior_main_gold": {
+      "samples": 13,
+      "greedy_full_successes": 6,
+      "greedy_failures": 7,
+      "new_correct_rollouts": 3,
+      "new_correct_rollout_fraction": 0.057692307692307696,
+      "rescued_sources": 2,
+      "rescued_source_fraction": 0.15384615384615385,
+      "rescue_fraction_among_greedy_failures": 0.2857142857142857,
+      "hinted_full_successes": 21,
+      "expand_gate_met": false,
+      "scope": "TRAIN data-yield pilot; not heldout gain or deployable oracle inference"
+    },
+    "no_prior_main_gold": {
+      "samples": 3,
+      "greedy_full_successes": 2,
+      "greedy_failures": 1,
+      "new_correct_rollouts": 0,
+      "new_correct_rollout_fraction": 0.0,
+      "rescued_sources": 0,
+      "rescued_source_fraction": 0.0,
+      "rescue_fraction_among_greedy_failures": 0.0,
+      "hinted_full_successes": 5,
+      "expand_gate_met": false,
+      "scope": "TRAIN data-yield pilot; not heldout gain or deployable oracle inference"
+    },
+    "first_prompt_over8072": {
+      "samples": 1,
+      "greedy_full_successes": 0,
+      "greedy_failures": 1,
+      "new_correct_rollouts": 0,
+      "new_correct_rollout_fraction": 0.0,
+      "rescued_sources": 0,
+      "rescued_source_fraction": 0.0,
+      "rescue_fraction_among_greedy_failures": 0.0,
+      "hinted_full_successes": 0,
+      "expand_gate_met": false,
+      "scope": "TRAIN data-yield pilot; not heldout gain or deployable oracle inference"
+    },
+    "first_prompt_not_over8072": {
+      "samples": 15,
+      "greedy_full_successes": 8,
+      "greedy_failures": 7,
+      "new_correct_rollouts": 3,
+      "new_correct_rollout_fraction": 0.05,
+      "rescued_sources": 2,
+      "rescued_source_fraction": 0.13333333333333333,
+      "rescue_fraction_among_greedy_failures": 0.2857142857142857,
+      "hinted_full_successes": 26,
+      "expand_gate_met": false,
+      "scope": "TRAIN data-yield pilot; not heldout gain or deployable oracle inference"
+    }
+  },
+  "restored_schema": {
+    "cap": 8072,
+    "fit_unique_trajectories": 10,
+    "fit_unique_sources": 7,
+    "fit_rescued_sources": 2,
+    "fit_prior_duplicates": 5,
+    "fit_exact_gold_calls": 5,
+    "fit_pairs": 26,
+    "fit_no_call_trajectories": 1,
+    "balanced_for_training": false
+  },
+  "time": "2026-11-05T04:05:12+00:00",
+  "source": "outputs/v11-r3-pilot64-part2-01",
+  "input_sha256": {
+    "outputs/v11-r3-pilot-plan-01.json": "99e9d8f8e41b0b75e3a7794eed3ffca5470e5fb5f774d3633d2f1c15cfc2770a",
+    "outputs/v11-r3-pilot64-part2-01/report.json": "2ef03863382dadb7ed22aaef9372ad47ec8c118709b17b224b8c9fb50637e757",
+    "outputs/v11-r3-pilot64-part2-01/rollouts.jsonl": "c0f1ba27e26e6099c600aaaab534abeec23d998db90ca89456b97e35f69de0b9",
+    "outputs/v11-r3-pilot64-part2-01/stripped-trajectories.jsonl": "e743038e7c090bc4e691f8e0fc437a0bd543309536183a26375ee16b13ed5bd1",
+    "outputs/v11-r5-main-trajectories-01/trajectories.jsonl": "c8991c4294277f15ed1341012434cb9e90a9edccfcb89cbe96cb3ba59478ded0",
+    "outputs/v11-r5-main-trajectories-01/report.json": "5343f4711657eee91a35725f2551503ee8adf749139ceb5f0510feb216c4334c",
+    "outputs/v11-r3-firstprompt-bound-cpu-01.json": "717365fa7762e8d4f77bef04c5a36d6934b61905ec78c6c15c1ab93227d6b559",
+    "outputs/v11-r3-subgroup-render-audit-03.py": "bd22712c81525924a436efd0e056f9928f5b85d8576291b3ffe3e32e49df81d6"
+  },
+  "files_sha256": {
+    "outputs/v11-r3-part2-cpu-audit-01/fit-trajectories.jsonl": "63db3d15d39b3f6a69a76ec65852eff7c41624a165a561f1e836faa023833491",
+    "outputs/v11-r3-part2-cpu-audit-01/rendered-fit.jsonl": "6438412e47dcf380657899797c45d8cbf789161e8af254e2f8ee47cb78dcf3ba"
+  }
+}

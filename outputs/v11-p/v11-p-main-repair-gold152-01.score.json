@@ -1,0 +1,70 @@
+{
+  "arm": "main-repair",
+  "mode": "gold",
+  "same_day": [
+    "2026-11-05"
+  ],
+  "source_verified": true,
+  "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+  "scorer_sha256": "ec7505794f09b97ff09e8c66511c910077d6117be91bbeda42335247ef921def",
+  "shared_scorer_sha256": "2c1cfe61a2e5198fe06b63e4a9582ad823ae06a085ae6b832788db649bdf18bf",
+  "control": "outputs/v10-d/main-gold152-01.jsonl",
+  "candidate": "outputs/v11-p/v11-p-main-repair-gold152-01.jsonl",
+  "run_sha256": {
+    "control": "be17f8feb7ebcd350d0206d4ab1648db1d8171e158c3f14b4d61b9777492d425",
+    "candidate": "38ed45c17c05b2721f409f9748a6df1d4b0102ce2774dfc36ee6c4486f762daa"
+  },
+  "prediction_sha256": {
+    "control": "ae29ba2451bc55627dfb6813d2bc14e26d1a68b4170503bb967e5c66563f9a45",
+    "candidate": "e1e5f089f268dda3c933002fc218304460db14630abc726173b05d92b9c180e5"
+  },
+  "scores": {
+    "control": {
+      "samples": 152,
+      "score": 31.469298245614027,
+      "score_with_recorded_timeouts": 31.469298245614027,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "state_match_rate": 0.46710526315789475,
+      "false_empty": 7,
+      "true_empty_correct": 6,
+      "schema_rejections": 0,
+      "invalid_hashes": 0,
+      "elapsed_over30": 0,
+      "repair_applied_events": 0
+    },
+    "candidate": {
+      "samples": 152,
+      "score": 31.995614035087712,
+      "score_with_recorded_timeouts": 31.995614035087712,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "state_match_rate": 0.47368421052631576,
+      "false_empty": 7,
+      "true_empty_correct": 6,
+      "schema_rejections": 0,
+      "invalid_hashes": 0,
+      "elapsed_over30": 0,
+      "repair_applied_events": 1
+    }
+  },
+  "paired": {
+    "samples": 152,
+    "delta_points": 0.5263157894736842,
+    "ci95": [
+      0.0,
+      1.5789473684210527
+    ],
+    "bootstrap_repeats": 10000,
+    "seed": 2026,
+    "higher": 1,
+    "lower": 0,
+    "equal": 151,
+    "state_fixed": 1,
+    "state_regressed": 0
+  },
+  "gold_to_audio_pass": false,
+  "audio_to_kaggle_pass": null,
+  "decision": "reject-gold",
+  "limitation": "MacMLX4bit/diagnostic60s only; no BEST promotion or CUDA latency."
+}

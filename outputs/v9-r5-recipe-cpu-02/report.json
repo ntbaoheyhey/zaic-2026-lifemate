@@ -1,0 +1,84 @@
+{
+  "kind": "R5 CPU recipe only; no training, no model quality claim",
+  "passed": true,
+  "reference": {
+    "sources": 911,
+    "no_call_sources": 72,
+    "pairs": 2891
+  },
+  "reference_no_call_fraction": 0.07903402854006586,
+  "gold": {
+    "sources": 128,
+    "no_call_sources": 10,
+    "pairs": 331
+  },
+  "matched_noisy_asr": {
+    "sources": 51,
+    "no_call_sources": 4,
+    "pairs": 107
+  },
+  "max_seq_length": 8072,
+  "prompt_parity_pairs_per_setting": 438,
+  "variants": {
+    "e5-control": {
+      "pairs": 438,
+      "tokens": 2639931,
+      "max_tokens": 8018
+    },
+    "e5-asr-errors": {
+      "pairs": 438,
+      "tokens": 2639683,
+      "max_tokens": 8018
+    },
+    "fewshot0-control": {
+      "pairs": 438,
+      "tokens": 1969284,
+      "max_tokens": 6502
+    },
+    "fewshot0-asr-errors": {
+      "pairs": 438,
+      "tokens": 1969036,
+      "max_tokens": 6502
+    }
+  },
+  "files_sha256": {
+    "outputs/v9-r5-recipe-cpu-02/e5-control-ready.jsonl": "b6fe46bc60afc1ea953f99334c4630888ab94cb2a24fcf590834a451d7876c8c",
+    "outputs/v9-r5-recipe-cpu-02/e5-asr-errors-ready.jsonl": "cbe19d46f13fe4e9f02d8fb90887334f51377e84c1190f0819b8b40cefe30570",
+    "outputs/v9-r5-recipe-cpu-02/fewshot0-control-ready.jsonl": "457a44f455311edcb9b64380f88cc0bb1ec52ba559860de89eaff14439eb0fb2",
+    "outputs/v9-r5-recipe-cpu-02/fewshot0-asr-errors-ready.jsonl": "188a577b65b1897c13997fcde2ee76962876bed7f297db4249828a1578c6f873",
+    "outputs/v9-r5-recipe-cpu-02/selection.json": "e60fa9799dde6c7e65eb450952aef1dcb6c422fae5d5b10154e7c585bf6b19b7"
+  },
+  "input_sha256": {
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/v8-r-agent-heldout-150-01/manifest.json": "ca2993b8de320c014c00501c1304e52319579894b970c28dcfedc60ac3e3fa3e",
+    "outputs/p4-g3-gold-01/replay.jsonl": "8b5dbff9f69501bfdb95395aa6bbc9a9bbfea1601f117b608c15df442c0077ff",
+    "outputs/p4-train-asr-01/checkpoint.json": "61092660f5f270dc1a823365756cbaff30b839c1bc303669fa40badf1fb5f505",
+    "outputs/e5-training-bundle-v4-01/report.json": "3a79ea7992c995a016707708689c3e3ba97a2848f0b31b6cf8761a674e560905",
+    "outputs/p4-g3-bundle-01/report.json": "9aa37a7d24f97a584f7ff76e8f9ea9b0e307320c69a84639da7427eb28b286e6",
+    "scripts/prepare_r5_recipe.py": "4693a9c9a12f4574f2371525bf93e7a9397fc03c98b20d752b58eec570aa604d",
+    "scripts/render_fewshot_training.py": "66cca9acdad62d57f7143de3a6eff0c0a1370142982fac6f1469f0a17c0726bb",
+    "scripts/build_trajectories.py": "f9dc59291aadef14c1a44101c0af2803e8fc4a8d82ee14811229b0755ae84050",
+    "src/lifemate/native_agent.py": "b4a396bf2d086f0a66c26549e9d0b83d639e7e95f53925c9c697a69baf2e4858",
+    "src/lifemate/fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+    "models/qwen3.5-4b-4bit/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+    "models/qwen3.5-4b-4bit/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+  },
+  "bank": {
+    "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+    "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+  },
+  "heldout_unchanged_sha256": "38ae55f4b53e6407aac14de98defc610e9ab9769f5d163d86773977043cf148e",
+  "heldout_agent_overlap": 0,
+  "heldout_loss_overlap": 0,
+  "training_started": false,
+  "launch_gates": [
+    "P V2 result received; stop LLM branch if P rejected two consecutive models",
+    "Mac mkdir lock acquired, no other model process, disk >=120 GiB",
+    "One <=1h paired MLX screen, same base/seed/optimizer steps; no train full authorization",
+    "Choose checkpoint only on fixed train-heldout; report agent score/F1/empty on frozen heldout150",
+    "Reconfirm hashes, runtime adapter compatibility, parameter budget and time estimate before starting"
+  ],
+  "design": "Within each prompt setting, control repeats gold and treatment substitutes audited real noisy ASR for the same selected sources, preserving every target and trajectory. Source-level no-call ratio is rounded to the nearest sample; terminal turns are not no-call samples. No slot-filter relaxation or ASR-mix4 duplication."
+}

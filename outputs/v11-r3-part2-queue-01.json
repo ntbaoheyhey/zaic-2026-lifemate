@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-05T03:29:32+00:00",
+  "pid": 65589,
+  "job": "v11-r3-pilot64-part2-01",
+  "status": "complete",
+  "plan_sha256": "03649f1f41d25f502c6e059192c4443fad6f4222065aa7f7bfbe15890cb1826d",
+  "maximum_wait_seconds": 3600,
+  "supervisor_pid": 71162,
+  "launched_at": "2026-11-05T03:53:53+00:00",
+  "disk_free_gib": 451,
+  "command": [
+    "../../.venv-full/bin/python",
+    "scripts/r11_mac_job.py",
+    "--job",
+    "v11-r3-pilot64-part2-01",
+    "--output",
+    "outputs/v11-r3-pilot64-part2-01-supervisor",
+    "--seconds",
+    "2700",
+    "--",
+    "../../.venv-full/bin/python",
+    "scripts/r11_rationalize.py",
+    "--job",
+    "v11-r3-pilot64-part2-01",
+    "--part",
+    "2",
+    "--output",
+    "outputs/v11-r3-pilot64-part2-01"
+  ],
+  "returncode": 0,
+  "finished_at": "2026-11-05T04:04:39+00:00"
+}

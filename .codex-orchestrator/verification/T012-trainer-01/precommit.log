@@ -1,0 +1,10 @@
+All tested source hashes and protected inputs match.
+Exactly one aggregate journal entry; HANDOFF <=150 lines.
+Full tests 225 / completion tests 25 / trainer tests 15 / skips 0; Ruff lint and format PASS.
+ research/lifemate/HANDOFF.md                    |  32 ++---
+ research/lifemate/experiments.jsonl             |   1 +
+ research/lifemate/p5-completion-trainer-02.json |  90 ++++++++++++++
+ scripts/completion_trainer.py                   |  28 ++++-
+ tests/test_completion_trainer.py                | 151 ++++++++++++++++++++++++
+ 5 files changed, 283 insertions(+), 19 deletions(-)
+

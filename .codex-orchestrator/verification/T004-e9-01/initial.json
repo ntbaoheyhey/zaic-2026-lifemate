@@ -1,0 +1,39 @@
+{
+  "at": "2026-11-02T17:21:27.663028+07:00",
+  "commit": "791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e",
+  "jobs": [
+    {
+      "id": "E2n-dev-A-gold-01",
+      "pid": {
+        "pid": 9057,
+        "expected": "Mon Nov  2 17:16:42 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+        "actual": "Mon Nov  2 17:16:42 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+        "matches": true
+      },
+      "worker_pid": {
+        "pid": 9058,
+        "expected": "Mon Nov  2 17:16:42 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+        "actual": "Mon Nov  2 17:16:42 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+        "matches": true
+      }
+    }
+  ],
+  "source_sha256": {
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "src/lifemate/asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "src/lifemate/backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "src/lifemate/cli.py": "0f04e627bf455fcec277cf65bc3b85edd87a30132537db77cd2b1796018d12bd",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "src/lifemate/native_agent.py": "d3f80c0d5e6a5dd8d4256556a4547abe30ec22e8fd1a232fbd429a1723220374",
+    "src/lifemate/pipeline.py": "81675d43c9543e24fe57674c9a208e6c3f8d1f93ad3b93c259f4925c600060f7",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "splits_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "queue_sha256": "a8fa93ed086657b9aab33f88ba2c2edbd619bc6e7e08a84d5e569c8b1b85bdd9",
+  "dev_b_uses": 1,
+  "validation_uses": 0
+}

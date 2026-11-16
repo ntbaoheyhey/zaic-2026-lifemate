@@ -1,0 +1,18 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/l10-grammar-deps/lmformatenforcer/integrations/transformers.py", line 5, in <module>
+    from transformers.generation.logits_process import LogitsProcessor, PrefixConstrainedLogitsProcessor
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv-full/lib/python3.11/site-packages/transformers/generation/logits_process.py", line 21, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/l10_grammar_generate.py", line 181, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/l10_grammar_generate.py", line 57, in main
+    from lmformatenforcer.integrations.transformers import (
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/l10-grammar-deps/lmformatenforcer/integrations/transformers.py", line 8, in <module>
+    raise ImportError('transformers is not installed. Please install it with "pip install transformers[torch]"')
+ImportError: transformers is not installed. Please install it with "pip install transformers[torch]"

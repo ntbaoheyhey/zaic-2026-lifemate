@@ -1,0 +1,123 @@
+{
+  "kind": "TRAIN PROXY development diagnosis; taxonomy is heuristic, not causal truth",
+  "partition": "dev-A",
+  "rare_subset": {
+    "method": "lowest 20 percent of train app sample-frequencies; deterministic tie-break",
+    "apps": [
+      "calculator",
+      "exchange_rate",
+      "fuel_price",
+      "home_energy",
+      "library",
+      "lottery",
+      "package_tracking",
+      "shopping_list",
+      "tv"
+    ],
+    "samples": 25
+  },
+  "runs": [
+    {
+      "run": "do-nothing",
+      "mode": "do-nothing",
+      "samples": 152,
+      "score": 7.2368421052631575,
+      "semantic_proxy_score": 7.2368421052631575,
+      "state_match_rate": 0.23684210526315788,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "groups": {
+        "has_write": {
+          "samples": 111,
+          "score": 0.0,
+          "state_matches": 0,
+          "full_score_samples": 0
+        },
+        "contains_write_including_ask": {
+          "samples": 116,
+          "score": 0.0,
+          "state_matches": 0,
+          "full_score_samples": 0
+        },
+        "dev-A-rare": {
+          "samples": 25,
+          "score": 0.0,
+          "state_matches": 3,
+          "full_score_samples": 0
+        },
+        "ask_plus_action": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 9,
+          "full_score_samples": 0
+        },
+        "read_only": {
+          "samples": 9,
+          "score": 0.0,
+          "state_matches": 9,
+          "full_score_samples": 0
+        },
+        "empty": {
+          "samples": 11,
+          "score": 100.0,
+          "state_matches": 11,
+          "full_score_samples": 11
+        },
+        "ask_only": {
+          "samples": 7,
+          "score": 0.0,
+          "state_matches": 7,
+          "full_score_samples": 0
+        }
+      },
+      "step0_empty_stop": {},
+      "call_recall": {
+        "read": {
+          "matched": 0,
+          "gold": 143,
+          "recall": 0.0
+        },
+        "write": {
+          "matched": 0,
+          "gold": 175,
+          "recall": 0.0
+        },
+        "meta": {
+          "matched": 0,
+          "gold": 21,
+          "recall": 0.0
+        }
+      },
+      "validation_errors": {},
+      "heuristic_taxonomy": {
+        "missing_read": 103,
+        "missing_write": 116,
+        "missing_meta": 21
+      },
+      "recorded_model_steps": 0,
+      "finish_reason_known_steps": 0,
+      "truncated_steps": 0,
+      "truncation_rate_known_steps": null,
+      "median_seconds": null,
+      "p95_seconds": null
+    }
+  ],
+  "train_policy": {
+    "samples": 1081,
+    "ask_positions_zero_based_index_over_call_count": {
+      "1/2": 50,
+      "2/3": 40,
+      "0/1": 42,
+      "3/4": 14,
+      "4/5": 4,
+      "5/6": 1
+    },
+    "ask_companion_call_kinds": {
+      "read": 134,
+      "write": 59
+    },
+    "writes": 1203,
+    "writes_with_ref_text_already_visible_and_prior_read": 45,
+    "reference_measure_note": "substring presence in whitelisted input; heuristic, not proof a read is unnecessary"
+  }
+}

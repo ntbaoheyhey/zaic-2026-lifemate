@@ -1,0 +1,71 @@
+from __future__ import annotations
+
+import time
+
+from .agent import run_agent
+from .asr import transcribe_row
+from .data import make_input
+
+
+def run_sample(
+    row,
+    split,
+    root,
+    catalog,
+    env,
+    backend,
+    *,
+    timeout=30.0,
+    max_steps=10,
+    max_tokens=256,
+    asr=None,
+    transcripts=None,
+):
+    """One existing environment; includes all history ASR in sample timing."""
+    started = time.monotonic()
+    asr_start = started
+    mapping, segments = None, []
+    try:
+        if asr is not None:
+            mapping, segments = transcribe_row(
+                row, root, split, asr, deadline=started + timeout
+            )
+        asr_seconds = time.monotonic() - asr_start if asr is not None else 0.0
+        item = make_input(row, split, mapping if asr is not None else transcripts)
+        remaining = timeout - (time.monotonic() - started)
+        if remaining <= 0:
+            raise TimeoutError("Sample budget exhausted before agent")
+        prediction, trace = run_agent(
+            item, catalog, env, backend, max_steps, remaining, max_tokens
+        )
+    except (TimeoutError, ValueError, OSError, RuntimeError) as error:
+        elapsed = time.monotonic() - started
+        prediction = {
+            "tool_calls": env.get_tool_calls(),
+            "state_hash": env.get_state_hash(),
+        }
+        trace = {
+            "elapsed_seconds": elapsed,
+            "stop_reason": "timeout"
+            if isinstance(error, TimeoutError)
+            else "input_error",
+            "timed_out": isinstance(error, TimeoutError),
+            "trace": [],
+            "error": f"{type(error).__name__}: {error}",
+        }
+        asr_seconds = elapsed if asr is not None else 0.0
+    total = time.monotonic() - started
+    trace["agent_elapsed_seconds"] = (
+        trace["elapsed_seconds"] if not trace.get("error") else 0.0
+    )
+    trace["asr_seconds"] = round(asr_seconds, 4)
+    trace["asr_segments"] = segments
+    trace["elapsed_seconds"] = round(total, 4)
+    trace["timed_out"] = trace["timed_out"] or total >= timeout
+    trace["execution_error"] = trace["stop_reason"] in {"input_error", "backend_error"}
+    trace["timing_scope"] = (
+        "audio-history-plus-agent" if asr is not None else "agent-only"
+    )
+    if hasattr(backend, "memory_stats"):
+        trace["memory"] = backend.memory_stats()
+    return prediction, trace, mapping

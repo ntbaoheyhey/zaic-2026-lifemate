@@ -1,0 +1,28 @@
+{
+  "time": "2026-11-05T11:54:50+07:00",
+  "status": "prepared-not-run",
+  "command": [
+    ".venv-full/bin/python",
+    "scripts/score_mac_repair.py",
+    "--candidate",
+    "outputs/v11-p/v11-p-main-repair-gold152-01.jsonl",
+    "--control",
+    "outputs/v10-d/main-gold152-01.jsonl",
+    "--root",
+    "../../../Downloads/train+public_test",
+    "--manifest",
+    "outputs/dev-ab.json",
+    "--mode",
+    "gold",
+    "--supervisor",
+    "outputs/v11-p/v11-p-main-repair-gold152-01-supervisor/run.json",
+    "--rules",
+    "research/lifemate/v8-r34-rules.json",
+    "--output",
+    "outputs/v11-p/v11-p-main-repair-gold152-01.score.json"
+  ],
+  "environment": {
+    "PYTHONPATH": "src:scripts"
+  },
+  "requires": "Full152 live P4 repair output and successful supervisor; afterP2/P3; same-day mainE5control; no partial scoring."
+}

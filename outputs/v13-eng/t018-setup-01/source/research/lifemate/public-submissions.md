@@ -1,0 +1,64 @@
+# Public test submissions — 04/11/2026
+
+Bộ kit v3.2.0 có 634 mẫu. Các bản cũ được tạo bằng inference local; bản v7.3 được sinh trên Kaggle, không có
+nhãn public, không tinh chỉnh theo prediction hoặc điểm public. Người dùng tự
+upload; Codex không nộp bài trên portal.
+
+| Bản | Cấu hình | Trạng thái | SHA-256 của submission.jsonl | Điểm public |
+|---|---|---|---|---|
+| v7-a-pub-asr2-trial-01 / PIPELINE-01 | C1+L3+E5+L5+ASR2 FP16, LLM gốc; Kaggle T4 | PASS 634/634; 59 timeout; 58 mẫu 0 call; 0 điền bổ sung; **chưa qua cổng timeout** | `1cb6394c4c8fb2270fc3c14da921dc20734579fe81c3d04b41eb8f47c91e1fea` | 22.59000 |
+| pub-l5-01 | C1+L3+E5+L5: BEST chốt lúc bắt đầu; không sinh lượt mới khi còn dưới 3 giây | PASS 634/634; 5 timeout; 149 mẫu 0 call; 0 điền bổ sung | `21f0bf7c91620204302912781e83fa40b7e3b77e6353ce57d8615c6d0846b5a1` | 18.87000 |
+| pub-c1-01 | C1+L3+E5: native, chặn call lặp, few-shot train gốc tối đa 2.048 token | PASS 634/634; 37 timeout; 0 điền bổ sung | `5951464a841d040e0fe7b74a4bce2bc0adc4ffed82348cd35d3f2babfcefa25b` | 18.86000 |
+| pub-baseline-01 | Baseline JSON-action; không flag tùy chọn | Đã dừng theo người dùng ở 27/634; chưa có file nộp | Chưa có | |
+
+Cấu hình chính dùng Qwen3.5-4B MLX 4-bit và Qwen3-ASR-0.6B MLX 8-bit live,
+không adapter. E5 đã được giữ theo luật v4 trên dev-A gold: delta +2,295844
+điểm so với C1+L3; CI95 [−3,992899; 8,222144], timeout 6→5. Đây là luật
+delta ≥2, không phải bằng chứng tăng có ý nghĩa thống kê. Cấu hình được chốt
+trước lượt public; không dùng public để điều chỉnh policy. CUDA chưa xác minh.
+
+Các lượt dùng cùng model, ASR, tối đa 10 lượt, 256 token/lượt, context 16.384
+token và ngân sách phối hợp 30 giây gồm ASR. Mỗi lượt dùng process public riêng,
+một ToolEnv cho mỗi mẫu và giữ toàn bộ call thực tế. Bản pub-c1-01 dùng snapshot
+`outputs/submissions/source-01`; pub-l5-01 dùng `outputs/submissions/source-02`
+từ commit `9bd7c5f64d407c9b506b30e76d597477f9db4014`. Mỗi run hoàn tất
+có một dòng journal và một summary; baseline dở giữ nguyên, không chạy lại.
+
+Sau khi hoàn tất, file của mỗi bản nằm tại `outputs/submissions/<bản>/`:
+`submission.jsonl`, `description.txt`, `description.vi.txt`, `summary.json`.
+Các output này chỉ lưu local, không commit. Định dạng đã xác minh và lệnh
+validator ở `docs/submission-format.md`.
+
+Bản mới để người dùng tự nộp là **pub-l5-01**. Chọn **Public test data**
+và **Based on small models (<6B)**. Gửi lại điểm public để ghi vào cột cuối.
+Điểm chỉ được ghi nhận ở mức cấu hình, không chỉnh từng mẫu hoặc tạo dữ liệu
+train. Phiên submission này không tự tạo thêm biến thể.
+
+Người dùng xác nhận ngày 03/11: giới hạn SLM áp dụng là tổng inference <6B.
+Tổng khai báo của pipeline là 5.597.873.664 tham số; audit tensor local cũng dưới 6B.
+Bản pub-c1-01: P50 15,5176 s, P95 30,0243 s trên M3 Pro; ngân sách phối hợp 30 s.
+37 timeout vẫn có prediction và hash thực tế; không chạy lại hoặc thay call.
+
+Điểm 18.86000 của pub-c1-01 được ghi từ ảnh leaderboard do người dùng gửi,
+thời điểm nộp 03/11/2026 13:11:11 (VN). Không thay đổi configuration hoặc prediction
+sau khi xem điểm. Baseline đã dừng theo yêu cầu người dùng ở 27/634 mẫu;
+không tạo file nộp và không tự tiếp tục. Output dở được giữ nguyên để kiểm provenance.
+
+Bản pub-l5-01 hoàn tất ngày 04/11: validator PASS đủ 634 ID duy nhất, đúng thứ tự,
+không điền mẫu thiếu và không có lỗi thực thi. Timeout giảm 37 xuống 5 so với
+pub-c1-01; số mẫu không có call giữ nguyên 149. P50 15,6534 s,
+P95 27,5898 s; tổng thời gian 2,9203 giờ.
+Cả 19 call thực tế trong 4 mẫu timeout có call đều được giữ; một mẫu timeout
+không có call. Không chạy lại hoặc chọn lại kết quả public.
+L5 chỉ chặn bắt đầu lượt sinh mới khi còn dưới 3 giây. Cấu hình không fine-tune;
+tổng khai báo 5.597.873.664, audit tensor kể cả phụ trợ lượng tử hóa 5.471.715.840.
+Mô tả tiếng Anh 664 ký tự, tiếng Việt 572 ký tự. Điểm public người dùng báo: 18.87000.
+
+Người dùng báo pub-l5-01 đạt 18.87000, nhóm SLM, nộp lúc 04/11/2026 02:08:29 (VN).
+So với pub-c1-01 (18.86000), delta là +0,01000 điểm. Timeout giảm 37 xuống 5
+nhưng điểm public gần như không đổi. Đây là ghi nhận cấp cấu hình; không dùng
+điểm hoặc prediction public để chỉnh policy, tạo dữ liệu hay thay BEST.
+
+PIPELINE-01: file mới đã kiểm tại `outputs/kaggle/v7-a-pub-asr2-trial-01/validated-submission/submission.jsonl`. So pub-l5-01: timeout +54 (5→59), 0 call −91 (149→58); không suy ra chất lượng từ các thống kê này. Không tuning public. Provenance, make_submission và validate đều PASS; chưa qua cổng timeout. Notebook tái chạy và Docker C còn thiếu; người dùng tự nộp portal.
+
+Người dùng xác nhận qua ảnh leaderboard: PIPELINE-01 đạt **22.59000**, nhóm SLM, nộp lúc **04/11/2026 14:05:49 (VN)**. So pub-l5-01 (18.87000), tăng **+3.72000 điểm**. Ghi nhận cấp cấu hình; không tuning theo public hoặc thay BEST từ điểm này. Bản vẫn **chưa qua cổng timeout**.

@@ -1,0 +1,69 @@
+{"role": "model", "verified_files": 0}
+{"package_sealed": true, "template_sha256": "c4d2935400c5c3d77f17af96207009bafff887d7511a12dfa2d3f3a51474a2f6"}
+{"package_sealed": true, "template_sha256": "3f684c0a0771fd6ad0d69e07d8a3a278c1a865c293a89bc4d091169316c2a1dc"}
+usage: python -m unittest [-h]
+                          {split,infer,evaluate,transcribe,asr-evaluate} ...
+python -m unittest: error: --current-read-prompt supports --controller native only
+/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 51348 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ASR 2/2 audio files
+ASR 2/2 audio files
+ASR 2/2 audio files
+ASR 2/2 audio files
+ASR 2/2 audio files
+======================================================================
+ERROR: test_asr_adapter_targets (unittest.loader._FailedTest.test_asr_adapter_targets)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_asr_adapter_targets
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_asr_adapter_targets.py", line 3, in <module>
+    from asr_cuda_eval import adapter_targets_match
+ModuleNotFoundError: No module named 'asr_cuda_eval'
+
+
+======================================================================
+ERROR: test_asr_continuation (unittest.loader._FailedTest.test_asr_continuation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_asr_continuation
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_asr_continuation.py", line 6, in <module>
+    from kaggle_inputs import verify_files
+ModuleNotFoundError: No module named 'kaggle_inputs'
+
+
+======================================================================
+ERROR: test_asr_exhausts_budget_before_first_agent_step (test_soft_deadline.SoftDeadlineTests.test_asr_exhausts_budget_before_first_agent_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_soft_deadline.py", line 57, in test_asr_exhausts_budget_before_first_agent_step
+    pred, trace, _ = run_sample(
+                     ^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/src/lifemate/pipeline.py", line 99, in run_sample
+    mapping, segments = transcribe_row(
+                        ^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 1189, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: SoftDeadlineTests.test_asr_exhausts_budget_before_first_agent_step.<locals>.transcribe() got an unexpected keyword argument 'context'
+
+----------------------------------------------------------------------
+Ran 667 tests in 18.080s
+
+FAILED (errors=3)

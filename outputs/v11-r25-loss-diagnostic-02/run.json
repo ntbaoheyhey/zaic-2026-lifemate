@@ -1,0 +1,115 @@
+{
+  "job": "v11-r25-loss-diagnostic-02",
+  "started_at": "2026-11-05T08:18:30+00:00",
+  "status": "complete",
+  "source_sha256": "310abd0e84a5fa6c54937479f5520b245301268958c7e8ece7e066eaea31aecf",
+  "source_evidence": "outputs/v11-r25-loss-source-01/source.json",
+  "no_optimizer_or_candidate": true,
+  "gate_effect": "diagnostic only;old failure unchanged, no length advance",
+  "model_identity": {
+    "manifest_sha256": "0c6176b9aa99f69215dba62e2965ca09c563d08a10cc72f12a9ffffe6bd17f00",
+    "files_sha256": {
+      "model.safetensors": "b544eb7dc74a263cbe09f86301eff3060a251a184360bf38fe8270a8812c0ede",
+      "tokenizer_config.json": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892",
+      "config.json": "8ab327d76d33b62e65eb233f300d0fdd5fd40c5bfad803143ffc00aa84f4b657",
+      "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+      "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+      "README.md": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6",
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "model.safetensors.index.json": "5a3779ecc1a94f395f26612fdc9a491c1884250eda9353d214322717564a69c7"
+    }
+  },
+  "runs": [
+    {
+      "mode": "eval",
+      "fp32_loss": false,
+      "plain_loss": 0.3275231122970581,
+      "autodiff_loss": 0.32786428928375244,
+      "loss_relative": 0.0010416882775127455,
+      "fixed_logits_plain_loss": 0.32786428928375244,
+      "fixed_logits_autodiff_loss": 0.32786428928375244,
+      "logits_plain_vs_autodiff": {
+        "max_abs": 0.0654296875,
+        "relative_l2": 0.0015051762291692782,
+        "exact": false
+      },
+      "logits_vs_initial_reference": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "exact": true
+      },
+      "logits_dtype": "mlx.core.float16",
+      "gradient_l2": 0.1830758223395684,
+      "gradient_finite": true
+    },
+    {
+      "mode": "eval",
+      "fp32_loss": true,
+      "plain_loss": 0.3275003731250763,
+      "autodiff_loss": 0.32785940170288086,
+      "loss_relative": 0.0010962692175848243,
+      "fixed_logits_plain_loss": 0.32785940170288086,
+      "fixed_logits_autodiff_loss": 0.32785940170288086,
+      "logits_plain_vs_autodiff": {
+        "max_abs": 0.0654296875,
+        "relative_l2": 0.0015051762291692782,
+        "exact": false
+      },
+      "logits_vs_initial_reference": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "exact": true
+      },
+      "logits_dtype": "mlx.core.float16",
+      "gradient_l2": 0.1830758223395684,
+      "gradient_finite": true
+    },
+    {
+      "mode": "frozen-prefix",
+      "fp32_loss": false,
+      "plain_loss": 0.3275231122970581,
+      "autodiff_loss": 0.32786428928375244,
+      "loss_relative": 0.0010416882775127455,
+      "fixed_logits_plain_loss": 0.32786428928375244,
+      "fixed_logits_autodiff_loss": 0.32786428928375244,
+      "logits_plain_vs_autodiff": {
+        "max_abs": 0.0654296875,
+        "relative_l2": 0.0015051762291692782,
+        "exact": false
+      },
+      "logits_vs_initial_reference": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "exact": true
+      },
+      "logits_dtype": "mlx.core.float16",
+      "gradient_l2": 0.1830758223395684,
+      "gradient_finite": true
+    },
+    {
+      "mode": "frozen-prefix",
+      "fp32_loss": true,
+      "plain_loss": 0.3275003731250763,
+      "autodiff_loss": 0.32785940170288086,
+      "loss_relative": 0.0010962692175848243,
+      "fixed_logits_plain_loss": 0.32785940170288086,
+      "fixed_logits_autodiff_loss": 0.32785940170288086,
+      "logits_plain_vs_autodiff": {
+        "max_abs": 0.0654296875,
+        "relative_l2": 0.0015051762291692782,
+        "exact": false
+      },
+      "logits_vs_initial_reference": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0,
+        "exact": true
+      },
+      "logits_dtype": "mlx.core.float16",
+      "gradient_l2": 0.1830758223395684,
+      "gradient_finite": true
+    }
+  ],
+  "adapters_unchanged": true,
+  "finished_at": "2026-11-05T08:18:33+00:00",
+  "elapsed_seconds": 3.343752125016181
+}

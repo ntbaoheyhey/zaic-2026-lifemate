@@ -1,0 +1,90 @@
+{
+  "task": "T003",
+  "status": "WAITING",
+  "at": "2026-11-02T18:27:23+07:00",
+  "goal_link": "criterion 2",
+  "commit": "c0d2ed6e77709868f4bca4f7d4052c1da4cc7680",
+  "criteria": [
+    {
+      "criterion": "152/152 output with run.json provenance",
+      "status": "PENDING",
+      "evidence": {
+        "predictions": 7,
+        "traces": 7,
+        "planned": 152,
+        "run_status": "running",
+        "run_json": "outputs/e3n-dev-a-gold-01.run.json",
+        "provenance_verified": true,
+        "launch_report": "research/lifemate/e3n-launch-01.json"
+      }
+    },
+    {
+      "criterion": "Summary json with delta vs best, CI95, timeouts, P95 committed",
+      "status": "PENDING",
+      "evidence": "Full run still active; no evaluation/bootstrap/gate/summary performed or claimed."
+    },
+    {
+      "criterion": "Journal decision + state updated",
+      "status": "PARTIAL",
+      "evidence": "Smoke journaled exactly once; state records active full run and P2 reservation3/10. Full keep/discard journal decision waits for evaluation."
+    },
+    {
+      "criterion": "Tests + Ruff green, commit pushed",
+      "status": "PASS_FOR_LAUNCH_STEP",
+      "evidence": {
+        "tests": 219,
+        "skips": 0,
+        "ruff_lint": "PASS",
+        "ruff_format": "PASS",
+        "commit": "c0d2ed6e77709868f4bca4f7d4052c1da4cc7680",
+        "remote_head": "c0d2ed6e77709868f4bca4f7d4052c1da4cc7680",
+        "tests_log": ".codex-orchestrator/verification/T003-e3n-01/unittest.log",
+        "push_log": ".codex-orchestrator/verification/T003-e3n-01/git-push.log"
+      }
+    }
+  ],
+  "running_job": {
+    "id": "E3n-dev-A-gold-01",
+    "pid": 29817,
+    "identity": "Mon Nov  2 18:25:39 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E3n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e3n-dev-a-gold-01-worker.log --output outputs/e3n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-dev-a-gold-01.jsonl --recheck-empty-done",
+    "worker_pid": 29818,
+    "worker_identity": "Mon Nov  2 18:25:39 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-dev-a-gold-01.jsonl --recheck-empty-done",
+    "cmd": [
+      ".venv-full/bin/python",
+      "-m",
+      "lifemate.cli",
+      "infer",
+      "--root",
+      "/Users/bao/Downloads/train+public_test",
+      "--manifest",
+      "outputs/dev-ab.json",
+      "--partition",
+      "dev-A",
+      "--backend",
+      "mlx",
+      "--controller",
+      "native",
+      "--model",
+      "models/qwen3.5-4b-4bit",
+      "--timeout",
+      "30",
+      "--max-tokens",
+      "256",
+      "--resume",
+      "--output",
+      "outputs/e3n-dev-a-gold-01.jsonl",
+      "--recheck-empty-done"
+    ],
+    "log": "outputs/logs/e3n-dev-a-gold-01-worker.log",
+    "output": "outputs/e3n-dev-a-gold-01.jsonl",
+    "started": "2026-11-02T18:25:39+07:00",
+    "estimate": "unknown until measured",
+    "partition": "dev-A"
+  },
+  "recheck_after_s": 2700,
+  "source_unchanged": true,
+  "clean_worktree": true,
+  "protected_files_unchanged": true,
+  "heldout_uses_unchanged": true,
+  "smoke_quality_claim": false
+}

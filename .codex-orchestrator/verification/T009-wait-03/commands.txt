@@ -1,0 +1,7 @@
+PID identity: ps -p 52551 / 52552 -o lstart=,command= (exact state comparison)
+Old control: ps -p 44118,44121 -o pid=,lstart=,command= (both absent)
+Model scan: ps -axo pid=,ppid=,lstart=,command= (filtered locally)
+Log checks: tail -n 5 outputs/logs/g1-c1-dev-b-gold-01-{worker,supervisor}.log
+ASR output existence: pathlib.Path(outputs/p4-train-asr-01).exists()
+Counts: nonempty lines only; no samples scored or inspected
+Protected integrity: SHA256 tracked src/scripts/tests/configs, splits, queue, journal and user prompt

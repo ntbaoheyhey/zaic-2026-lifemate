@@ -1,0 +1,805 @@
+{
+  "records": [
+    {
+      "id": "train_0677",
+      "call_index": 0,
+      "key": "query",
+      "tool": "contacts.search",
+      "value": "thủ quỹ câu lạc bộ",
+      "gold": "Anh Hải thủ quỹ",
+      "former_correct": false,
+      "generation_step": 0,
+      "selected_sources": [
+        "train_0654",
+        "train_0680",
+        "train_0600"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": true,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0677",
+      "call_index": 1,
+      "key": "note",
+      "tool": "ewallet.transfer",
+      "value": "Tiền quỹ câu lạc bộ",
+      "gold": null,
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_0654",
+        "train_0680",
+        "train_0600"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0677",
+      "call_index": 2,
+      "key": "content",
+      "tool": "notes.create",
+      "value": "Đã chuyển 300.000 đồng tiền quỹ câu lạc bộ cho anh Hải.",
+      "gold": "Đã chuyển 300.000 đồng tiền quỹ cho anh Hải thủ quỹ câu lạc bộ.",
+      "former_correct": false,
+      "generation_step": 2,
+      "selected_sources": [
+        "train_0654",
+        "train_0680",
+        "train_0600"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0816",
+      "call_index": 1,
+      "key": "title",
+      "tool": "tasks.add",
+      "value": "Nghe tập \"Quy hoạch xanh cho đô thị\"",
+      "gold": "Nghe xong tập Quy hoạch xanh cho đô thị",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_0879",
+        "train_0701",
+        "train_0641"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0816",
+      "call_index": 1,
+      "key": "due",
+      "tool": "tasks.add",
+      "value": "2026-10-06T20:00:00+07:00",
+      "gold": "2026-10-11T20:00:00+07:00",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_0879",
+        "train_0701",
+        "train_0641"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": "20:00",
+      "hhmm_demo_matches": [
+        "train_0701",
+        "train_0641"
+      ],
+      "hhmm_new_demo_matches": [
+        "train_0641"
+      ],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0274",
+      "call_index": 4,
+      "key": "from_account_id",
+      "tool": "banking.transfer",
+      "value": "acc_02",
+      "gold": "acc_01",
+      "former_correct": false,
+      "generation_step": 4,
+      "selected_sources": [
+        "train_0151",
+        "train_0163",
+        "train_0230"
+      ],
+      "exact_demo_matches": [
+        "train_0163",
+        "train_0230"
+      ],
+      "exact_new_demo_matches": [
+        "train_0163",
+        "train_0230"
+      ],
+      "in_real_context": false,
+      "in_prior_tool_results": true,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0573",
+      "call_index": 0,
+      "key": "query",
+      "tool": "news.search",
+      "value": "giảm phát thải kho vận",
+      "gold": "giảm phát thải",
+      "former_correct": false,
+      "generation_step": 0,
+      "selected_sources": [
+        "train_0506",
+        "train_0513",
+        "train_0468"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0156",
+      "call_index": 4,
+      "key": "content",
+      "tool": "sms.send",
+      "value": "Con dời giờ họp phụ huynh mai sang 14h45 thay vì 14h.",
+      "gold": "mai họp phụ huynh dời sang 14:45 nhé",
+      "former_correct": false,
+      "generation_step": 4,
+      "selected_sources": [
+        "train_0176",
+        "train_0082",
+        "train_0007"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0945",
+      "call_index": 1,
+      "key": "rule_id",
+      "tool": "home_automation.delete_rule",
+      "value": "rule_517",
+      "gold": "rule_3265",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_0152",
+        "train_1256",
+        "train_0140"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": true,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1698",
+      "call_index": 0,
+      "key": "query",
+      "tool": "podcast_radio.search",
+      "value": "tiết kiệm vàng",
+      "gold": "gửi tiết kiệm hay mua vàng",
+      "former_correct": false,
+      "generation_step": 0,
+      "selected_sources": [
+        "train_0874",
+        "train_0968",
+        "train_0711"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1128",
+      "call_index": 1,
+      "key": "title",
+      "tool": "tasks.add",
+      "value": "Coi đá banh Việt Nam - Indonesia",
+      "gold": "Coi đá banh",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_0977",
+        "train_1081",
+        "train_0893"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1128",
+      "call_index": 1,
+      "key": "due",
+      "tool": "tasks.add",
+      "value": "2026-10-27T19:15:00+07:00",
+      "gold": "2026-10-27T19:00:00+07:00",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_0977",
+        "train_1081",
+        "train_0893"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": "19:15",
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0973",
+      "call_index": 2,
+      "key": "time",
+      "tool": "reminders.create",
+      "value": "2026-11-14T08:45:00+07:00",
+      "gold": "2026-11-14T08:00:00+07:00",
+      "former_correct": true,
+      "generation_step": 2,
+      "selected_sources": [
+        "train_0899",
+        "train_0554",
+        "train_1403"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": "08:45",
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0254",
+      "call_index": 4,
+      "key": "content",
+      "tool": "sms.send",
+      "value": "Mai có mưa, họp phụ huynh đã huỷ rồi.",
+      "gold": "mai mưa nên huỷ họp phụ huynh nhé",
+      "former_correct": false,
+      "generation_step": 4,
+      "selected_sources": [
+        "train_0363",
+        "train_0154",
+        "train_0008"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1645",
+      "call_index": 0,
+      "key": "date",
+      "tool": "weather.get_forecast",
+      "value": "2026-12-20",
+      "gold": "2026-12-19",
+      "former_correct": false,
+      "generation_step": 0,
+      "selected_sources": [
+        "train_0688",
+        "train_0248",
+        "train_1091"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1521",
+      "call_index": 1,
+      "key": "time",
+      "tool": "alarm.create",
+      "value": "2026-10-31T20:00:00+07:00",
+      "gold": "2026-10-31T19:30:00+07:00",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_1193",
+        "train_0641",
+        "train_1035"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": "20:00",
+      "hhmm_demo_matches": [
+        "train_0641",
+        "train_1035"
+      ],
+      "hhmm_new_demo_matches": [
+        "train_0641",
+        "train_1035"
+      ],
+      "hhmm_in_real_context": true
+    },
+    {
+      "id": "train_1521",
+      "call_index": 1,
+      "key": "label",
+      "tool": "alarm.create",
+      "value": "Tọa đàm trực tuyến với ông Daniel Lee",
+      "gold": null,
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_1193",
+        "train_0641",
+        "train_1035"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0237",
+      "call_index": 0,
+      "key": "time",
+      "tool": "reminders.create",
+      "value": "2026-11-23T20:45:00+07:00",
+      "gold": "2026-11-23T19:45:00+07:00",
+      "former_correct": true,
+      "generation_step": 0,
+      "selected_sources": [
+        "train_0301",
+        "train_0061",
+        "train_0066"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": "20:45",
+      "hhmm_demo_matches": [
+        "train_0061",
+        "train_0066"
+      ],
+      "hhmm_new_demo_matches": [
+        "train_0061",
+        "train_0066"
+      ],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0796",
+      "call_index": 1,
+      "key": "title",
+      "tool": "calendar.create_event",
+      "value": "Chuẩn bị gói đồ",
+      "gold": "Chuẩn bị gói hàng gửi bưu tá",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_0828",
+        "train_0889",
+        "train_0841"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1024",
+      "call_index": 0,
+      "key": "bike_id",
+      "tool": "bike_rental.reserve",
+      "value": "bike_366",
+      "gold": "bike_585",
+      "former_correct": false,
+      "generation_step": 0,
+      "selected_sources": [
+        "train_0896",
+        "train_0554",
+        "train_0743"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": true,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1442",
+      "call_index": 1,
+      "key": "content",
+      "tool": "sms.send",
+      "value": "Giải đặc biệt đài Sài Gòn hôm nay là 744977. Tối mai 7 giờ gặp nhau ở Skyline Rooftop Bar nhé.",
+      "gold": "Giải đặc biệt đài Sài Gòn chiều nay là 744977",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_1118",
+        "train_1546",
+        "train_1249"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1527",
+      "call_index": 1,
+      "key": "query",
+      "tool": "contacts.search",
+      "value": "Long",
+      "gold": "Anh Long",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_0341",
+        "train_0859",
+        "train_1490"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": true,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1527",
+      "call_index": 2,
+      "key": "content",
+      "tool": "sms.send",
+      "value": "Tối nay qua đó với mình nhé.",
+      "gold": "Anh ơi tối nay qua Blue Fern Coffee Lab ở 52 Tôn Thất Thiệp với em nha.",
+      "former_correct": false,
+      "generation_step": 2,
+      "selected_sources": [
+        "train_0341",
+        "train_0859",
+        "train_1490"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0599",
+      "call_index": 0,
+      "key": "destination",
+      "tool": "flights.search",
+      "value": "UHG",
+      "gold": "VDH",
+      "former_correct": false,
+      "generation_step": 0,
+      "selected_sources": [
+        "train_0588",
+        "train_0529",
+        "train_0653"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0201",
+      "call_index": 4,
+      "key": "content",
+      "tool": "sms.send",
+      "value": "Mai gửi mình file nhé.",
+      "gold": "mai họp team dời sang 08:45 nhé",
+      "former_correct": false,
+      "generation_step": 4,
+      "selected_sources": [
+        "train_0314",
+        "train_0033",
+        "train_0028"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0187",
+      "call_index": 2,
+      "key": "query",
+      "tool": "contacts.search",
+      "value": "Dũng",
+      "gold": "Sếp Dũng",
+      "former_correct": false,
+      "generation_step": 2,
+      "selected_sources": [
+        "train_0255",
+        "train_0028",
+        "train_0026"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": true,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0187",
+      "call_index": 3,
+      "key": "content",
+      "tool": "sms.send",
+      "value": "Em Linh xin hẹn khám răng mai giờ mới ạ.",
+      "gold": "mai khám răng dời sang 14:45 nhé",
+      "former_correct": false,
+      "generation_step": 3,
+      "selected_sources": [
+        "train_0255",
+        "train_0028",
+        "train_0026"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1315",
+      "call_index": 1,
+      "key": "content",
+      "tool": "reminders.create",
+      "value": "Gọi cho mạ nghe",
+      "gold": "Gọi mạ",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_1305",
+        "train_1256",
+        "train_0731"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1315",
+      "call_index": 1,
+      "key": "repeat",
+      "tool": "reminders.create",
+      "value": "once",
+      "gold": null,
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_1305",
+        "train_1256",
+        "train_0731"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1275",
+      "call_index": 0,
+      "key": "expression",
+      "tool": "calculator.calculate",
+      "value": "300*18000+80*65000",
+      "gold": "80*65000+5400000",
+      "former_correct": false,
+      "generation_step": 0,
+      "selected_sources": [
+        "train_1543",
+        "train_0651",
+        "train_0621"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_1275",
+      "call_index": 1,
+      "key": "content",
+      "tool": "reminders.create",
+      "value": "Đem tiền qua anh Mười",
+      "gold": "Đem tiền qua trả anh Mười",
+      "former_correct": false,
+      "generation_step": 1,
+      "selected_sources": [
+        "train_1543",
+        "train_0651",
+        "train_0621"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": null,
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    }
+  ],
+  "excluded": [
+    {
+      "id": "train_1131",
+      "call_index": 0,
+      "key": "missed_only",
+      "reason": "non-string scalar or empty; not matched"
+    },
+    {
+      "id": "train_0055",
+      "call_index": 1,
+      "reason": "ambiguous gold pairing"
+    },
+    {
+      "id": "train_0274",
+      "call_index": 3,
+      "key": "amount",
+      "reason": "non-string scalar or empty; not matched"
+    },
+    {
+      "id": "train_1675",
+      "call_index": 1,
+      "key": "minutes",
+      "reason": "non-string scalar or empty; not matched"
+    },
+    {
+      "id": "train_0129",
+      "call_index": 1,
+      "reason": "ambiguous gold pairing"
+    },
+    {
+      "id": "train_0091",
+      "call_index": 1,
+      "reason": "ambiguous gold pairing"
+    }
+  ],
+  "checked": [
+    "train_0677",
+    "train_1346",
+    "train_1131",
+    "train_0816",
+    "train_0055",
+    "train_0274",
+    "train_0573",
+    "train_0156",
+    "train_0945",
+    "train_1698",
+    "train_1128",
+    "train_0973",
+    "train_1675",
+    "train_0254",
+    "train_0129",
+    "train_1645",
+    "train_0091",
+    "train_1521",
+    "train_0237",
+    "train_0796",
+    "train_1024",
+    "train_1442",
+    "train_1527",
+    "train_0599",
+    "train_0201",
+    "train_0187",
+    "train_1315",
+    "train_1275"
+  ]
+}

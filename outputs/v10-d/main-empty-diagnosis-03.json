@@ -1,0 +1,4947 @@
+{
+  "predictions": "outputs/v10-d/main-empty-recheck-03.jsonl",
+  "sha256": "e914b023169fe003ef79bb0ecc039cf8ebe8a9096d6de90366e05c4db3a65bb8",
+  "partition": "dev-A",
+  "metrics": {
+    "kind": "TRAIN PROXY — not official scorer or competition score",
+    "limitations": [
+      "whitespace tokenization for fuzzy text",
+      "exact argument keys and JSON value types",
+      "timings are from the development machine, excluding model load; no hard GPU watchdog"
+    ],
+    "samples": 152,
+    "missing_predictions": 0,
+    "score": 31.469298245614027,
+    "score_with_recorded_timeouts": 31.469298245614027,
+    "state_match_rate": 0.46710526315789475,
+    "timeouts": 0,
+    "execution_errors": 0,
+    "details": [
+      {
+        "id": "train_0572",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 10.2952
+      },
+      {
+        "id": "train_1030",
+        "score": 0.4444444444444444,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.4444444444444444,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.4444444444444444,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 5,
+        "gold_calls": 4,
+        "elapsed_seconds": 19.7229
+      },
+      {
+        "id": "train_0242",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 16.2437
+      },
+      {
+        "id": "train_0677",
+        "score": 0.6666666666666666,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.6666666666666666,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 14.3074
+      },
+      {
+        "id": "train_1346",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 11.9137
+      },
+      {
+        "id": "train_1730",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 12.996
+      },
+      {
+        "id": "train_0948",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 15.1592
+      },
+      {
+        "id": "train_1093",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.2857142857142857,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 4,
+        "elapsed_seconds": 15.9662
+      },
+      {
+        "id": "train_1520",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 11.4018
+      },
+      {
+        "id": "train_0087",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 4,
+        "call_f1_ignoring_state": 0.8,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 5,
+        "gold_calls": 5,
+        "elapsed_seconds": 18.5799
+      },
+      {
+        "id": "train_1017",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 12.0211
+      },
+      {
+        "id": "train_1131",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 13.1189
+      },
+      {
+        "id": "train_0816",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 14.2281
+      },
+      {
+        "id": "train_0126",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 16.0439
+      },
+      {
+        "id": "train_0005",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 2,
+        "elapsed_seconds": 18.6508
+      },
+      {
+        "id": "train_1339",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 5,
+        "elapsed_seconds": 12.103
+      },
+      {
+        "id": "train_1664",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 1,
+        "elapsed_seconds": 15.6736
+      },
+      {
+        "id": "train_1638",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 16.9573
+      },
+      {
+        "id": "train_0034",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 12.9762
+      },
+      {
+        "id": "train_1119",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 11.7812
+      },
+      {
+        "id": "train_0055",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 17.115
+      },
+      {
+        "id": "train_0966",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.4,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 3,
+        "elapsed_seconds": 11.9408
+      },
+      {
+        "id": "train_0274",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 4,
+        "call_f1_ignoring_state": 0.8,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 5,
+        "gold_calls": 5,
+        "elapsed_seconds": 19.7173
+      },
+      {
+        "id": "train_1590",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.8,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 3,
+        "elapsed_seconds": 12.2003
+      },
+      {
+        "id": "train_0628",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 10.8654
+      },
+      {
+        "id": "train_1054",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 7.5254
+      },
+      {
+        "id": "train_0415",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.8,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 3,
+        "elapsed_seconds": 13.7728
+      },
+      {
+        "id": "train_0793",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.3333333333333333,
+        "has_history": true,
+        "stop_reason": "ask_missing_info",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 16.0863
+      },
+      {
+        "id": "train_1374",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 14.2312
+      },
+      {
+        "id": "train_0573",
+        "score": 0.5,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.5,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 12.17
+      },
+      {
+        "id": "train_1055",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 3,
+        "elapsed_seconds": 13.9656
+      },
+      {
+        "id": "train_1085",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.4,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 3,
+        "elapsed_seconds": 9.819
+      },
+      {
+        "id": "train_0855",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 14.2711
+      },
+      {
+        "id": "train_1143",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 0,
+        "elapsed_seconds": 8.926
+      },
+      {
+        "id": "train_1700",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 18.9652
+      },
+      {
+        "id": "train_0926",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 0,
+        "elapsed_seconds": 8.1771
+      },
+      {
+        "id": "train_0259",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 4,
+        "call_f1_ignoring_state": 0.8888888888888888,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 4,
+        "gold_calls": 5,
+        "elapsed_seconds": 20.1285
+      },
+      {
+        "id": "train_1296",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 12.8105
+      },
+      {
+        "id": "train_0294",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 3,
+        "elapsed_seconds": 12.9138
+      },
+      {
+        "id": "train_0108",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 3,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 5,
+        "gold_calls": 4,
+        "elapsed_seconds": 20.8762
+      },
+      {
+        "id": "train_0940",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 6.9992
+      },
+      {
+        "id": "train_1692",
+        "score": 0.5,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.5,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 16.0601
+      },
+      {
+        "id": "train_1697",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 12.7609
+      },
+      {
+        "id": "train_1040",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.3333333333333333,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 4,
+        "elapsed_seconds": 15.8542
+      },
+      {
+        "id": "train_0979",
+        "score": 0.6666666666666666,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.6666666666666666,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 1,
+        "elapsed_seconds": 11.2159
+      },
+      {
+        "id": "train_1183",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 10.1918
+      },
+      {
+        "id": "train_0635",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 9.1284
+      },
+      {
+        "id": "train_1358",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 0,
+        "elapsed_seconds": 10.0781
+      },
+      {
+        "id": "train_0273",
+        "score": 0.6666666666666666,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.6666666666666666,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 16.9783
+      },
+      {
+        "id": "train_0283",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 3,
+        "call_f1_ignoring_state": 0.6,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 6,
+        "gold_calls": 4,
+        "elapsed_seconds": 25.1029
+      },
+      {
+        "id": "train_0156",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.4444444444444444,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 4,
+        "gold_calls": 5,
+        "elapsed_seconds": 26.2021
+      },
+      {
+        "id": "train_1436",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 0,
+        "elapsed_seconds": 7.2305
+      },
+      {
+        "id": "train_1449",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 13.437
+      },
+      {
+        "id": "train_0372",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 4,
+        "call_f1_ignoring_state": 0.8888888888888888,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 5,
+        "gold_calls": 4,
+        "elapsed_seconds": 19.6261
+      },
+      {
+        "id": "train_0316",
+        "score": 0.3333333333333333,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.3333333333333333,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.3333333333333333,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 19.6789
+      },
+      {
+        "id": "train_1153",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 14.5184
+      },
+      {
+        "id": "train_0945",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.4,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 2,
+        "elapsed_seconds": 13.3389
+      },
+      {
+        "id": "train_1291",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 3,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 11.2087
+      },
+      {
+        "id": "train_1751",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 14.9361
+      },
+      {
+        "id": "train_1698",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 13.414
+      },
+      {
+        "id": "train_1237",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 15.8008
+      },
+      {
+        "id": "train_1128",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 14.8509
+      },
+      {
+        "id": "train_0973",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 3,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 14.0594
+      },
+      {
+        "id": "train_1675",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 17.5177
+      },
+      {
+        "id": "train_0235",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 4,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 4,
+        "gold_calls": 4,
+        "elapsed_seconds": 20.7892
+      },
+      {
+        "id": "train_0250",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 3,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "ask_missing_info",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 16.2764
+      },
+      {
+        "id": "train_0229",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.5714285714285714,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 4,
+        "elapsed_seconds": 15.7602
+      },
+      {
+        "id": "train_1172",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 0,
+        "elapsed_seconds": 10.0223
+      },
+      {
+        "id": "train_1338",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 12.1741
+      },
+      {
+        "id": "train_1504",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 9.6643
+      },
+      {
+        "id": "train_0482",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 10.4116
+      },
+      {
+        "id": "train_0254",
+        "score": 0.8,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.8,
+        "execution_error": false,
+        "matched_calls": 4,
+        "call_f1_ignoring_state": 0.8,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 5,
+        "gold_calls": 5,
+        "elapsed_seconds": 24.9251
+      },
+      {
+        "id": "train_0311",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 20.5122
+      },
+      {
+        "id": "train_1582",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 0,
+        "elapsed_seconds": 11.2637
+      },
+      {
+        "id": "train_1125",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 9.4751
+      },
+      {
+        "id": "train_1158",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 4,
+        "elapsed_seconds": 8.5621
+      },
+      {
+        "id": "train_1523",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 11.386
+      },
+      {
+        "id": "train_0069",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 3,
+        "call_f1_ignoring_state": 0.75,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 4,
+        "gold_calls": 4,
+        "elapsed_seconds": 20.893
+      },
+      {
+        "id": "train_1066",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 4,
+        "elapsed_seconds": 10.5473
+      },
+      {
+        "id": "train_1440",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 11.8237
+      },
+      {
+        "id": "train_1227",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.4,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 2,
+        "elapsed_seconds": 12.8676
+      },
+      {
+        "id": "train_1330",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 13.6824
+      },
+      {
+        "id": "train_0184",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 17.9486
+      },
+      {
+        "id": "train_1270",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 1,
+        "elapsed_seconds": 8.5234
+      },
+      {
+        "id": "train_0129",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 16.507
+      },
+      {
+        "id": "train_1584",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 1,
+        "elapsed_seconds": 15.2507
+      },
+      {
+        "id": "train_0447",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 0,
+        "elapsed_seconds": 7.9795
+      },
+      {
+        "id": "train_1478",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 10.4913
+      },
+      {
+        "id": "train_1645",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 3,
+        "elapsed_seconds": 16.2775
+      },
+      {
+        "id": "train_0609",
+        "score": 0.25,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.25,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.25,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 4,
+        "gold_calls": 4,
+        "elapsed_seconds": 16.433
+      },
+      {
+        "id": "train_1487",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 12.589
+      },
+      {
+        "id": "train_1605",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 14.4683
+      },
+      {
+        "id": "train_0091",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.4,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 3,
+        "elapsed_seconds": 16.234
+      },
+      {
+        "id": "train_1114",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 0,
+        "elapsed_seconds": 9.3381
+      },
+      {
+        "id": "train_0083",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.8,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 3,
+        "elapsed_seconds": 16.2143
+      },
+      {
+        "id": "train_0986",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 3,
+        "elapsed_seconds": 13.422
+      },
+      {
+        "id": "train_0403",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 18.3927
+      },
+      {
+        "id": "train_1365",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 10.86
+      },
+      {
+        "id": "train_0753",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 10.3736
+      },
+      {
+        "id": "train_0805",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 3,
+        "elapsed_seconds": 15.0678
+      },
+      {
+        "id": "train_0260",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.4,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 3,
+        "elapsed_seconds": 17.9673
+      },
+      {
+        "id": "train_0815",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 12.2122
+      },
+      {
+        "id": "train_0730",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 9.4928
+      },
+      {
+        "id": "train_0636",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 9.9015
+      },
+      {
+        "id": "train_0666",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 11.0924
+      },
+      {
+        "id": "train_1104",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 8.4805
+      },
+      {
+        "id": "train_1212",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 1,
+        "elapsed_seconds": 10.7097
+      },
+      {
+        "id": "train_1588",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 0,
+        "elapsed_seconds": 9.1078
+      },
+      {
+        "id": "train_1521",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 11.6629
+      },
+      {
+        "id": "train_0496",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 0,
+        "elapsed_seconds": 6.2251
+      },
+      {
+        "id": "train_1387",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 11.5328
+      },
+      {
+        "id": "train_0664",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 4,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 4,
+        "gold_calls": 4,
+        "elapsed_seconds": 14.9324
+      },
+      {
+        "id": "train_1392",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 14.2385
+      },
+      {
+        "id": "train_0237",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 10.4773
+      },
+      {
+        "id": "train_0796",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 16.2198
+      },
+      {
+        "id": "train_1071",
+        "score": 0.8,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.8,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.8,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 2,
+        "elapsed_seconds": 13.6954
+      },
+      {
+        "id": "train_0109",
+        "score": 0.75,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.75,
+        "execution_error": false,
+        "matched_calls": 3,
+        "call_f1_ignoring_state": 0.75,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 5,
+        "gold_calls": 3,
+        "elapsed_seconds": 24.2919
+      },
+      {
+        "id": "train_1551",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 1,
+        "elapsed_seconds": 9.6528
+      },
+      {
+        "id": "train_0334",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 14.2365
+      },
+      {
+        "id": "train_1106",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.4,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 3,
+        "elapsed_seconds": 10.2823
+      },
+      {
+        "id": "train_1084",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 12.1984
+      },
+      {
+        "id": "train_0589",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 7.7144
+      },
+      {
+        "id": "train_1024",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 9.9835
+      },
+      {
+        "id": "train_0897",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 14.0252
+      },
+      {
+        "id": "train_1442",
+        "score": 0.5,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.5,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 12.3099
+      },
+      {
+        "id": "train_1687",
+        "score": 0.6666666666666666,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.6666666666666666,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 16.1716
+      },
+      {
+        "id": "train_1527",
+        "score": 0.6666666666666666,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.6666666666666666,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 14.9057
+      },
+      {
+        "id": "train_1547",
+        "score": 0.6666666666666666,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.6666666666666666,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 9.8791
+      },
+      {
+        "id": "train_0725",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 8.7294
+      },
+      {
+        "id": "train_1311",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 10.0306
+      },
+      {
+        "id": "train_1610",
+        "score": 0.8888888888888888,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.8888888888888888,
+        "execution_error": false,
+        "matched_calls": 4,
+        "call_f1_ignoring_state": 0.8888888888888888,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 5,
+        "gold_calls": 4,
+        "elapsed_seconds": 20.4183
+      },
+      {
+        "id": "train_0011",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 3,
+        "call_f1_ignoring_state": 0.6,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 6,
+        "gold_calls": 4,
+        "elapsed_seconds": 25.498
+      },
+      {
+        "id": "train_1479",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 10.4449
+      },
+      {
+        "id": "train_0461",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 8.0118
+      },
+      {
+        "id": "train_0843",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 16.9765
+      },
+      {
+        "id": "train_1083",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 5,
+        "elapsed_seconds": 12.4779
+      },
+      {
+        "id": "train_0332",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.2857142857142857,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 4,
+        "gold_calls": 3,
+        "elapsed_seconds": 18.7197
+      },
+      {
+        "id": "train_0481",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 9.1987
+      },
+      {
+        "id": "train_0479",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 1,
+        "elapsed_seconds": 7.9286
+      },
+      {
+        "id": "train_1612",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 16.4898
+      },
+      {
+        "id": "train_0599",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 10.7104
+      },
+      {
+        "id": "train_1575",
+        "score": 0.6666666666666666,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.6666666666666666,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.6666666666666666,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 1,
+        "elapsed_seconds": 14.0809
+      },
+      {
+        "id": "train_0201",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.4,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 5,
+        "gold_calls": 5,
+        "elapsed_seconds": 23.3186
+      },
+      {
+        "id": "train_0394",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 0,
+        "elapsed_seconds": 14.4772
+      },
+      {
+        "id": "train_0187",
+        "score": 0.4,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.4,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 0.4,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 5,
+        "gold_calls": 5,
+        "elapsed_seconds": 21.922
+      },
+      {
+        "id": "train_1315",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.5,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 12.2326
+      },
+      {
+        "id": "train_0728",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 3,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 3,
+        "gold_calls": 3,
+        "elapsed_seconds": 13.689
+      },
+      {
+        "id": "train_1168",
+        "score": 0.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": false,
+        "stop_reason": "final_text",
+        "predicted_calls": 0,
+        "gold_calls": 2,
+        "elapsed_seconds": 9.335
+      },
+      {
+        "id": "train_0404",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 4,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": false,
+        "stop_reason": "ask_missing_info",
+        "predicted_calls": 4,
+        "gold_calls": 4,
+        "elapsed_seconds": 19.0659
+      },
+      {
+        "id": "train_1368",
+        "score": 1.0,
+        "state_match": true,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 1.0,
+        "execution_error": false,
+        "matched_calls": 2,
+        "call_f1_ignoring_state": 1.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 2,
+        "gold_calls": 2,
+        "elapsed_seconds": 13.6848
+      },
+      {
+        "id": "train_1275",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 0,
+        "call_f1_ignoring_state": 0.0,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 1,
+        "gold_calls": 2,
+        "elapsed_seconds": 9.9648
+      },
+      {
+        "id": "train_0117",
+        "score": 0.0,
+        "state_match": false,
+        "hash_valid": true,
+        "schema_rejections": 0,
+        "timed_out": false,
+        "score_with_recorded_timeouts": 0.0,
+        "execution_error": false,
+        "matched_calls": 1,
+        "call_f1_ignoring_state": 0.3333333333333333,
+        "has_history": true,
+        "stop_reason": "final_text",
+        "predicted_calls": 4,
+        "gold_calls": 2,
+        "elapsed_seconds": 19.6451
+      }
+    ]
+  },
+  "groups": {
+    "correct": {
+      "samples": 37,
+      "percent": 24.342105263157894,
+      "gold_replacement_upper_bound_points": 0.0
+    },
+    "extra_calls": {
+      "samples": 18,
+      "percent": 11.842105263157896,
+      "gold_replacement_upper_bound_points": 9.067982456140351
+    },
+    "wrong_tool": {
+      "samples": 42,
+      "percent": 27.63157894736842,
+      "gold_replacement_upper_bound_points": 26.809210526315795
+    },
+    "wrong_argument": {
+      "samples": 33,
+      "percent": 21.710526315789473,
+      "gold_replacement_upper_bound_points": 19.057017543859647
+    },
+    "missing_read": {
+      "samples": 5,
+      "percent": 3.289473684210526,
+      "gold_replacement_upper_bound_points": 2.850877192982456
+    },
+    "intent_or_incomplete": {
+      "samples": 10,
+      "percent": 6.578947368421052,
+      "gold_replacement_upper_bound_points": 6.578947368421052
+    },
+    "false_empty": {
+      "samples": 6,
+      "percent": 3.9473684210526314,
+      "gold_replacement_upper_bound_points": 3.9473684210526314
+    },
+    "needs_clarification": {
+      "samples": 1,
+      "percent": 0.6578947368421053,
+      "gold_replacement_upper_bound_points": 0.2192982456140351
+    }
+  },
+  "labels": "outputs/v10-d/main-empty-diagnosis-03.labels.jsonl",
+  "counterfactuals": {
+    "name_only": {
+      "score": 32.86915204678362,
+      "details": [
+        {
+          "id": "train_0572",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1030",
+          "score": 0.2222222222222222,
+          "state_match": true
+        },
+        {
+          "id": "train_0242",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0677",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1346",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1730",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0948",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1093",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1520",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0087",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1017",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1131",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0816",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0126",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0005",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1339",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1664",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1638",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0034",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1119",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0055",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0966",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0274",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1590",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0628",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1054",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0415",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0793",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1374",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0573",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_1055",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1085",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0855",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1143",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1700",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_0926",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0259",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1296",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0294",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0108",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0940",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1692",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_1697",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1040",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0979",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1183",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0635",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1358",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0273",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0283",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0156",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1436",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1449",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_0372",
+          "score": 0.8888888888888888,
+          "state_match": true
+        },
+        {
+          "id": "train_0316",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1153",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0945",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1291",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1751",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1698",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1237",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1128",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0973",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1675",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0235",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0250",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0229",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1172",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1338",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1504",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0482",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0254",
+          "score": 0.8,
+          "state_match": true
+        },
+        {
+          "id": "train_0311",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1582",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1125",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1158",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1523",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0069",
+          "score": 0.75,
+          "state_match": true
+        },
+        {
+          "id": "train_1066",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1440",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1227",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1330",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0184",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1270",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0129",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1584",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0447",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1478",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1645",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0609",
+          "score": 0.25,
+          "state_match": true
+        },
+        {
+          "id": "train_1487",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1605",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0091",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1114",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0083",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0986",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0403",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1365",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0753",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0805",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0260",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0815",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0730",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0636",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0666",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1104",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1212",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1588",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1521",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0496",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1387",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0664",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1392",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0237",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0796",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1071",
+          "score": 0.4,
+          "state_match": true
+        },
+        {
+          "id": "train_0109",
+          "score": 0.75,
+          "state_match": true
+        },
+        {
+          "id": "train_1551",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0334",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_1106",
+          "score": 0.4,
+          "state_match": true
+        },
+        {
+          "id": "train_1084",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0589",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1024",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0897",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1442",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_1687",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1527",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1547",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0725",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1311",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1610",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0011",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1479",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0461",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0843",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1083",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0332",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0481",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0479",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1612",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_0599",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1575",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0201",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0394",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0187",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1315",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0728",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1168",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0404",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1368",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1275",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0117",
+          "score": 0.0,
+          "state_match": false
+        }
+      ]
+    },
+    "argument_only": {
+      "score": 49.432957393483704,
+      "details": [
+        {
+          "id": "train_0572",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1030",
+          "score": 0.8888888888888888,
+          "state_match": true
+        },
+        {
+          "id": "train_0242",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0677",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1346",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1730",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0948",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1093",
+          "score": 0.8571428571428571,
+          "state_match": true
+        },
+        {
+          "id": "train_1520",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0087",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1017",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1131",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0816",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0126",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0005",
+          "score": 0.4,
+          "state_match": true
+        },
+        {
+          "id": "train_1339",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1664",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1638",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0034",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1119",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0055",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0966",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0274",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1590",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0628",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1054",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0415",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0793",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1374",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0573",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1055",
+          "score": 0.8,
+          "state_match": true
+        },
+        {
+          "id": "train_1085",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0855",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1143",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1700",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0926",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0259",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1296",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0294",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0108",
+          "score": 0.8888888888888888,
+          "state_match": true
+        },
+        {
+          "id": "train_0940",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1692",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1697",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1040",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0979",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1183",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0635",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1358",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0273",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0283",
+          "score": 0.8,
+          "state_match": true
+        },
+        {
+          "id": "train_0156",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1436",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1449",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0372",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0316",
+          "score": 0.3333333333333333,
+          "state_match": true
+        },
+        {
+          "id": "train_1153",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0945",
+          "score": 0.8,
+          "state_match": true
+        },
+        {
+          "id": "train_1291",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1751",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1698",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1237",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1128",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0973",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1675",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0235",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0250",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0229",
+          "score": 0.8571428571428571,
+          "state_match": true
+        },
+        {
+          "id": "train_1172",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1338",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1504",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0482",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0254",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0311",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1582",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1125",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1158",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1523",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0069",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1066",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1440",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1227",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1330",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0184",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1270",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0129",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1584",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0447",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1478",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1645",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0609",
+          "score": 0.75,
+          "state_match": true
+        },
+        {
+          "id": "train_1487",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1605",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0091",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1114",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0083",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0986",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0403",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1365",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0753",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0805",
+          "score": 0.8,
+          "state_match": true
+        },
+        {
+          "id": "train_0260",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0815",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0730",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0636",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0666",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1104",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1212",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1588",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1521",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0496",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1387",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0664",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1392",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0237",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0796",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1071",
+          "score": 0.8,
+          "state_match": true
+        },
+        {
+          "id": "train_0109",
+          "score": 0.75,
+          "state_match": true
+        },
+        {
+          "id": "train_1551",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0334",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1106",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1084",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0589",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1024",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0897",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1442",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1687",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1527",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1547",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0725",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1311",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1610",
+          "score": 0.8888888888888888,
+          "state_match": true
+        },
+        {
+          "id": "train_0011",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1479",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0461",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0843",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1083",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0332",
+          "score": 0.8571428571428571,
+          "state_match": true
+        },
+        {
+          "id": "train_0481",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0479",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1612",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0599",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1575",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0201",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0394",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0187",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1315",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0728",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1168",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0404",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1368",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1275",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0117",
+          "score": 0.0,
+          "state_match": false
+        }
+      ]
+    },
+    "best_prefix": {
+      "score": 37.6033834586466,
+      "details": [
+        {
+          "id": "train_0572",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1030",
+          "score": 0.4444444444444444,
+          "state_match": true
+        },
+        {
+          "id": "train_0242",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0677",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1346",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1730",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0948",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1093",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1520",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0087",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1017",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1131",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0816",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0126",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0005",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1339",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1664",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1638",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0034",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1119",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0055",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0966",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0274",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1590",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0628",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1054",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0415",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0793",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1374",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0573",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_1055",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1085",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0855",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1143",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1700",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0926",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0259",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1296",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0294",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0108",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0940",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1692",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_1697",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1040",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0979",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1183",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0635",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1358",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0273",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0283",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0156",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1436",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1449",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0372",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0316",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_1153",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0945",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1291",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1751",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1698",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1237",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1128",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0973",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1675",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0235",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0250",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0229",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1172",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1338",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1504",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0482",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0254",
+          "score": 0.8,
+          "state_match": true
+        },
+        {
+          "id": "train_0311",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1582",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1125",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1158",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1523",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0069",
+          "score": 0.8571428571428571,
+          "state_match": true
+        },
+        {
+          "id": "train_1066",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1440",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1227",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1330",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0184",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1270",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0129",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1584",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0447",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1478",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1645",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0609",
+          "score": 0.25,
+          "state_match": true
+        },
+        {
+          "id": "train_1487",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1605",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0091",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1114",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0083",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0986",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0403",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1365",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0753",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0805",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0260",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0815",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0730",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0636",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0666",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1104",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1212",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1588",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1521",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0496",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1387",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0664",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1392",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0237",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0796",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1071",
+          "score": 0.8,
+          "state_match": true
+        },
+        {
+          "id": "train_0109",
+          "score": 0.75,
+          "state_match": true
+        },
+        {
+          "id": "train_1551",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0334",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1106",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_1084",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0589",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1024",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0897",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1442",
+          "score": 0.5,
+          "state_match": true
+        },
+        {
+          "id": "train_1687",
+          "score": 0.8,
+          "state_match": true
+        },
+        {
+          "id": "train_1527",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_1547",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0725",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1311",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1610",
+          "score": 0.8888888888888888,
+          "state_match": true
+        },
+        {
+          "id": "train_0011",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1479",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0461",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0843",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1083",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0332",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0481",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0479",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1612",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0599",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_1575",
+          "score": 0.6666666666666666,
+          "state_match": true
+        },
+        {
+          "id": "train_0201",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0394",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0187",
+          "score": 0.4,
+          "state_match": true
+        },
+        {
+          "id": "train_1315",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0728",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1168",
+          "score": 0.0,
+          "state_match": true
+        },
+        {
+          "id": "train_0404",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1368",
+          "score": 1.0,
+          "state_match": true
+        },
+        {
+          "id": "train_1275",
+          "score": 0.0,
+          "state_match": false
+        },
+        {
+          "id": "train_0117",
+          "score": 0.0,
+          "state_match": false
+        }
+      ]
+    }
+  },
+  "caveat": "Oracle replay excludes latency; grouped full-gold replacement is an upper bound, not a deployable causal fix. Prefix/name/argument probes are independent, not additive."
+}

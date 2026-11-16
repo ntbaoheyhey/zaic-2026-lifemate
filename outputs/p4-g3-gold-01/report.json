@@ -1,0 +1,55 @@
+{
+  "kind": "CPU re-render from audited original-train replay; no inference or new replay",
+  "selected_controller": "native",
+  "flags": [],
+  "baseline_files": "Compatibility material for existing gold causal auditor; excluded from final bundle",
+  "system_sha256": "8b95626a16d7b940a272b0785b64af09a4a3b2ed10437392872d7c351e97a8ef",
+  "counts": {
+    "sources": 1080,
+    "reused_actual_calls": 2472
+  },
+  "tokens": {
+    "baseline-train": {
+      "count": 3370,
+      "p50": 4242.0,
+      "p95": 6182,
+      "max": 7745,
+      "above_8192": 0
+    },
+    "baseline-train-heldout": {
+      "count": 182,
+      "p50": 4748.0,
+      "p95": 6700,
+      "max": 7300,
+      "above_8192": 0
+    },
+    "native-train": {
+      "count": 3370,
+      "p50": 5567.0,
+      "p95": 8087,
+      "max": 9603,
+      "above_8192": 137
+    },
+    "native-train-heldout": {
+      "count": 182,
+      "p50": 6269.0,
+      "p95": 8770,
+      "max": 9425,
+      "above_8192": 24
+    }
+  },
+  "files_sha256": {
+    "outputs/p4-g3-gold-01/baseline-train-heldout.jsonl": "603f321f791bf516a2701d3943c6ba9e7c581873695332da13e647dc548d5ab0",
+    "outputs/p4-g3-gold-01/baseline-train.jsonl": "cdc2d5c88348a162650282c138e9dbc01971d3614795bd8d39c1d6e99c069523",
+    "outputs/p4-g3-gold-01/native-train-heldout.jsonl": "69d4bb74077d17716ac0bc24261a4ee97dcb2575e9d99f70ad5b2a2da551426e",
+    "outputs/p4-g3-gold-01/native-train.jsonl": "8b2b9059bb4c23d970fc73e1a816b2e24393a3152ebe6444945a91af2d41d719",
+    "outputs/p4-g3-gold-01/replay.jsonl": "8b5dbff9f69501bfdb95395aa6bbc9a9bbfea1601f117b608c15df442c0077ff"
+  },
+  "source_sha256": {
+    "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T017-g3-01/render_gold.py": "e095c3e04f2329b52dc046514847f72e54179d2eb567f4cd3c452689878302d0",
+    "scripts/build_trajectories.py": "f9dc59291aadef14c1a44101c0af2803e8fc4a8d82ee14811229b0755ae84050",
+    "src/lifemate/native_agent.py": "34b110e7e381a5ec77e211ddfb6f2ffaa0d0242123b437133e78ee9e1adbb5e3",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/p4-gold-trajectories-01/replay.jsonl": "8b5dbff9f69501bfdb95395aa6bbc9a9bbfea1601f117b608c15df442c0077ff"
+  }
+}

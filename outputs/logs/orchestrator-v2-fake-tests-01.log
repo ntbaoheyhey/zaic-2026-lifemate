@@ -1,0 +1,45 @@
+S1 planner -> worker/verifier -> follow-up -> retry -> corrective -> WAITING -> audit gap -> COMPLETED
+  ok   exit 0
+  ok   status COMPLETED
+  ok   planner task without criteria rejected
+  ok   follow-up added, no-link follow-up rejected
+  ok   failonce retried with feedback then done
+  ok   corrective task added and parent depends on it
+  ok   WAITING not counted as attempt
+  ok   all tasks done
+  ok   final-audit.md written
+  ok   state dir in .git/info/exclude
+  ok   lock released
+S2 STUCK task blocked + dependents blocked; auditor complete but blocked -> NEEDS_REVIEW
+  ok   exit 2
+  ok   NEEDS_REVIEW, not COMPLETED
+  ok   stuck detected by same failure + unchanged repo after 2 attempts
+  ok   dependent blocked
+  ok   worker BLOCKED honoured
+  ok   review.md lists blocked tasks
+S3 auditor repeats the same gaps -> NEEDS_REVIEW
+  ok   exit 2 with same-gaps reason
+S4 rate limit backoff (not an attempt) + inbox + kill -9 mid-run + resume
+  ok   killed while T003 running
+  ok   verifier capacity error: retried verify only, not an attempt
+  ok   inbox line marked and queued as P0
+  ok   rate limit not counted
+  ok   resume: running -> pending logged
+  ok   resume finishes COMPLETED (stale lock of dead pid ignored)
+S5 second instance refused while one runs; STOP flag and SIGTERM stop after the current step
+  ok   second instance exits 3
+  ok   SIGTERM: T001 finished its step, T002 untouched
+  ok   STOP file: exits without running codex
+S6 global: MAX_CONSEC_FAIL and MAX_RUNS -> NEEDS_REVIEW exit 2
+  ok   6 consecutive FAILs -> exit 2
+  ok   MAX_RUNS 3 -> exit 2
+S8 always-on mode polls inbox after COMPLETED and resumes work
+  ok   inbox task after COMPLETED done and re-audited
+S9 not_before keeps validation pending; unrelated work remains ready
+[2026-11-03 00:32:37] queue +['T001'] from seed
+[2026-11-03 00:32:37] queue +['T002'] from seed
+  ok   future date persisted, timezone respected, eligible CPU work continues
+S10 STOP_AT prevents any worker start after freeze
+  ok   expired STOP_AT exits2 with zero codex runs
+
+RESULT: 32 passed, 0 failed  (work dir /var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmp.OFSiEta5Vw)

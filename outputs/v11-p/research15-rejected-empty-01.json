@@ -1,0 +1,458 @@
+{
+  "id": "research15-rejected-empty-01",
+  "time": "2026-11-05T10:26:04+07:00",
+  "script_sha256": "874fc8557eb48392d493d15d552ba3af3ab24fa9d077e5a454045cd755dbd1e6",
+  "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+  "arms": {
+    "main-e5-gold": {
+      "source": "outputs/v10-d/main-gold152-01.jsonl",
+      "prediction_sha256": "ae29ba2451bc55627dfb6813d2bc14e26d1a68b4170503bb967e5c66563f9a45",
+      "trace_sha256": "9aa4d7bf9c029f94ae5251513e27bb93825d0f436f2e9243b1b258faa18cc554",
+      "run_sha256": "be17f8feb7ebcd350d0206d4ab1648db1d8171e158c3f14b4d61b9777492d425",
+      "samples": 152,
+      "false_empty": 7,
+      "mechanisms": {
+        "immediate_empty_eos": 7
+      },
+      "false_empty_with_rejection": 0,
+      "repair_reachable_false_empty": 0,
+      "length_finish_false_empty": 0,
+      "rejected_tools": {},
+      "cases": [
+        {
+          "id": "train_0294",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1128",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1066",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1270",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1212",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1551",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1168",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        }
+      ]
+    },
+    "main-bm25-gold": {
+      "source": "outputs/v11-p/v11-p-main-bm25-gold152-01.jsonl",
+      "prediction_sha256": "036c1946e8e0f3df89fd35e00f370a45480cea9ea1be1658083c81b4ab7a1f6f",
+      "trace_sha256": "f029ed94d34f55077338139f8b8b445fa9abd4956faf4776003b7076f8e06523",
+      "run_sha256": "ec49775f05c2bc241ac4c8161398c20ca7d3de364c1bba096baa4ab3f071aa55",
+      "samples": 152,
+      "false_empty": 10,
+      "mechanisms": {
+        "immediate_empty_eos": 9,
+        "empty_eos_after_rejection": 1
+      },
+      "false_empty_with_rejection": 1,
+      "repair_reachable_false_empty": 0,
+      "length_finish_false_empty": 0,
+      "rejected_tools": {
+        "medication.add": 1
+      },
+      "cases": [
+        {
+          "id": "train_0966",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_0294",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1128",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1125",
+          "mechanism": "empty_eos_after_rejection",
+          "generation_turns": 2,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": [
+            {
+              "step": 0,
+              "recorded_error": "sai tham số: days phải là một trong ['daily', 'weekdays']",
+              "parser_ok": true,
+              "tool": "medication.add",
+              "before": {
+                "ok": false,
+                "error": "sai tham số: days phải là một trong ['daily', 'weekdays']"
+              },
+              "after": {
+                "ok": false,
+                "error": "sai tham số: days phải là một trong ['daily', 'weekdays']"
+              },
+              "changed": false,
+              "repair_reachable": false
+            }
+          ]
+        },
+        {
+          "id": "train_1066",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1270",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1478",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1551",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1084",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1168",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        }
+      ]
+    },
+    "main-e5-audio": {
+      "source": "outputs/v10-d/main-audio152-01.jsonl",
+      "prediction_sha256": "eae67ebf613414ad87e0c6a20831df2c1074f008d235883ef0c11d242f4b9103",
+      "trace_sha256": "e1f8698e7f3409e115edd73c5b7169bfe0fb1e6a2ee9628e90403a0b4b4f9854",
+      "run_sha256": "a396cc2feb2c0f57a9d7eadc713a23113349e115bc4235b0000855c100a3d5a2",
+      "samples": 152,
+      "false_empty": 8,
+      "mechanisms": {
+        "immediate_empty_eos": 8
+      },
+      "false_empty_with_rejection": 0,
+      "repair_reachable_false_empty": 0,
+      "length_finish_false_empty": 0,
+      "rejected_tools": {},
+      "cases": [
+        {
+          "id": "train_0940",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1128",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1066",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1330",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1478",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1212",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1551",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1168",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        }
+      ]
+    },
+    "main-bm25-audio": {
+      "source": "outputs/v11-p/v11-p-main-bm25-audio152-02.jsonl",
+      "prediction_sha256": "0d1ee768f0a99292a44759a5435c0581797b670634bc358ffd2a240b1063a1bf",
+      "trace_sha256": "9ba550f2cef27e297d5e180e90373bcc838c5d176b2e99329b17e6842d900722",
+      "run_sha256": "80eaab9903e0006a7b25bc0331c93a279c97a8ca6e6d9cfb7b30f3f156f5fee5",
+      "samples": 152,
+      "false_empty": 12,
+      "mechanisms": {
+        "immediate_empty_eos": 11,
+        "empty_eos_after_rejection": 1
+      },
+      "false_empty_with_rejection": 1,
+      "repair_reachable_false_empty": 0,
+      "length_finish_false_empty": 0,
+      "rejected_tools": {
+        "medication.add": 1
+      },
+      "cases": [
+        {
+          "id": "train_1017",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1119",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_0966",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_0940",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1128",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1125",
+          "mechanism": "empty_eos_after_rejection",
+          "generation_turns": 2,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": [
+            {
+              "step": 0,
+              "recorded_error": "sai tham số: days phải là một trong ['daily', 'weekdays']",
+              "parser_ok": true,
+              "tool": "medication.add",
+              "before": {
+                "ok": false,
+                "error": "sai tham số: days phải là một trong ['daily', 'weekdays']"
+              },
+              "after": {
+                "ok": false,
+                "error": "sai tham số: days phải là một trong ['daily', 'weekdays']"
+              },
+              "changed": false,
+              "repair_reachable": false
+            }
+          ]
+        },
+        {
+          "id": "train_1066",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1330",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1551",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1106",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1084",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        },
+        {
+          "id": "train_1168",
+          "mechanism": "immediate_empty_eos",
+          "generation_turns": 1,
+          "stop_reason": "final_text",
+          "timed_out": false,
+          "length_finish_turns": 0,
+          "rejected": []
+        }
+      ]
+    }
+  },
+  "no_model": true,
+  "calls_executed": 0,
+  "limitations": [
+    "Descriptive devA audit only; no thresholds or rules changed.",
+    "Validation success is not semantic correctness or live agent gain.",
+    "Previous research8 replay excluded rejected proposals; this audit covers them.",
+    "Scorer schema_rejections cover executed predictions; trace validation errors cover rejected proposals."
+  ],
+  "ToolEnv_count": 1
+}

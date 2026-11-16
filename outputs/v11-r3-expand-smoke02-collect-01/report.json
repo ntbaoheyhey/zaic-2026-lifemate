@@ -1,0 +1,41 @@
+{
+  "time": "2026-11-05T05:35:23+00:00",
+  "job": "v11-r3-expand-smoke-02",
+  "sources": 2,
+  "tasks": 8,
+  "full_success_rollouts": 2,
+  "timeouts": 4,
+  "execution_errors": 0,
+  "actual_calls": 32,
+  "kept_unique_trajectories": 1,
+  "non_gold_needing_semantic_review": 0,
+  "input_and_observation_replay_verified": true,
+  "pip_evidence_supplement": {
+    "huggingface-hub": {
+      "version": "1.10.1",
+      "evidence": "successful pinned pip install log; not runtime version metadata"
+    }
+  },
+  "details": [
+    {
+      "id": "train_1050:r3:3",
+      "exact_gold_calls": true,
+      "row_sha256": "8e3ad5e299c468eaf97368e7a8724ab8597db0369baaf2dbdc1a2cc365e4e658"
+    }
+  ],
+  "input_sha256": {
+    "outputs/kaggle/v11-r3-expand-smoke-02/generation.json": "e39e1b34b117586d9fde9e64573ac9a7f7b8f4d2672cc06baf1a322ec4bfd3bf",
+    "outputs/kaggle/v11-r3-expand-smoke-02/tasks.jsonl": "203436cbaaa6a22ca6d66ef817f48199c31d94163b27ae97f32d731eb6d62c95",
+    "outputs/kaggle/v11-r3-expand-smoke-02/results/generation/run.json": "5c2c93eceb502696987ab69f78ed9837dacb49a1c4484b06971923361def7fdf",
+    "outputs/kaggle/v11-r3-expand-smoke-02/results/generation/rollouts.jsonl": "650f51015408fe3c46e7fb6a1e7df78f195a40d359275bcc109ad23f845c39cc",
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/v8-r-agent-heldout-150-01/manifest.json": "ca2993b8de320c014c00501c1304e52319579894b970c28dcfedc60ac3e3fa3e",
+    "outputs/kaggle/v11-r3-expand-smoke-02/results/install.log": "b9693f63dd8510c1be3af0537d6a72ce3f6f98cd3bc4b46a7fff3be96151d5ca"
+  },
+  "files_sha256": {
+    "outputs/v11-r3-expand-smoke02-collect-01/scored-rollouts.jsonl": "3f596e3e77676863b5ef2c9b5500a4b8df826627ea852092f63674305cb8d32b",
+    "outputs/v11-r3-expand-smoke02-collect-01/stripped-trajectories.jsonl": "4302c312b443f7af5ecf46648c77747f7a8d88afb6830f47c92c2105358e6576"
+  },
+  "scope": "CUDA TRAIN data yield only; no CUDA greedy control, no Mac/T4 paired gain; non-gold targets require pinned semantic review before SFT"
+}

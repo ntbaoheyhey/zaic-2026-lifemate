@@ -1,0 +1,58 @@
+{
+  "time": "2026-11-05T19:15:54+07:00",
+  "plan": "research/lifemate/v11-p-research52-plan.json",
+  "plan_sha256": "d0d62addbf26da9ebb26ef62307de803cc18ad205ac7db3299b63d22d0b7d29c",
+  "script_sha256": "437b713b3e4138fb42a919a19cf224401abee3a0da4f43cd885f64ebb0d3245f",
+  "prior_details_sha256": "498e8561a1182f187a9e7eb1f37382f111ad0602bad416685d6a256a60dbeffe",
+  "local_proxy_sha256": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+  "raw_fields": 52,
+  "reconstructed_nonmatching_calls": 41,
+  "semantic_classes": {
+    "fuzzy_fail": 12,
+    "exact_fail": 24,
+    "key_presence": 12,
+    "fuzzy_pass": 4
+  },
+  "field_kinds": {
+    "boolean": {
+      "key_presence": 1
+    },
+    "container": {
+      "exact_fail": 1
+    },
+    "number": {
+      "exact_fail": 3
+    },
+    "reference_id": {
+      "exact_fail": 1
+    },
+    "temporal_iso": {
+      "key_presence": 7,
+      "exact_fail": 9
+    },
+    "text_or_other": {
+      "fuzzy_fail": 12,
+      "exact_fail": 10,
+      "key_presence": 4,
+      "fuzzy_pass": 4
+    }
+  },
+  "nonmatching_prior_result_exposure_by_kind": {
+    "number": 3,
+    "text_or_other": 1
+  },
+  "nonmatching_text_exposure": {
+    "gold_in_asr_request": 1,
+    "gold_in_asr_history": 1,
+    "gold_in_prior_tool_results": 1,
+    "gold_in_gold_request": 7
+  },
+  "model_loaded": false,
+  "ToolEnv_created": false,
+  "score_counterfactual": false,
+  "limits": [
+    "Local train proxy only, not official BTC scorer. Research50 wording official call_matches was inaccurate; its measured results remain raw descriptive counts.",
+    "Field equivalence under call matching does not imply equal final state; no recoverable-point estimate.",
+    "Ambiguous Research50 call alignments remain excluded. No devA rows copied to training, no model/ToolEnv/public/devB/validation."
+  ]
+}

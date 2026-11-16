@@ -1,0 +1,30 @@
+{
+  "status": "export-complete",
+  "training_completed": true,
+  "training_steps": 396,
+  "epochs": 1.0,
+  "best_loss": 0.5162326693534851,
+  "quality_measured": false,
+  "base_model": "Qwen/Qwen3-ASR-0.6B",
+  "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+  "base_parameters": 782426112,
+  "adapter_parameters": 5046272,
+  "merged_layers_verified": 196,
+  "combined_bound": 5458523648,
+  "training_model_manifest_sha256": "d3b2f37f337c2c116f6ad05e8046a05b0c1cff47001dbefc03a1a9a4cc7c23f0",
+  "local_equivalent_base_manifest_sha256": "efc36cad3605d426b97d160e4115f8b69e26689d67064d7a8570561ea329628c",
+  "native_converter_sha256": "7e941879c62b5d391f8af953fb1fac211ac464d6abb8429f7a7afbe0e0127da7",
+  "source_tensor_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea",
+  "adapter_sha256": "903a9fc7196462f98d3f411b1f268e03a0926d95de59e28ffa04435fd1b30f74",
+  "exporter_sha256": "bd2b423563591c4aafa408855081c0bc2487010056497b6772466beda947f55a",
+  "generation_fix": "Remove inactive sampling settings; preserve greedy decoding",
+  "files_sha256": {
+    "model.safetensors": "e23f210cb084fd05a6bea7fefafb00da9bc3dbb65c7ffe15b2ab9060c4a40c30",
+    "tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+    "config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+    "tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+    "processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+    "generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+    "chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d"
+  }
+}

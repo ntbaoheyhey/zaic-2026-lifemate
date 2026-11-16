@@ -1,0 +1,131 @@
+# HANDOFF — cập nhật 2026-11-02T17:29:37+07:00, RUNNING
+## Giai đoạn và cổng hiện tại
+P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
+Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
+Không helper/subagent. User đã yêu cầu RESUME và bảo toàn WIP.
+Ủy quyền GOAL§0: orchestrator gọi tuần tự codex exec là hợp lệ; worker không tự gọi Codex/subagent/helper/AI khác.
+T001 chỉ resume/cleanup; không launch job. Kaggle chỉ chuẩn bị artifact.
+L1 đã xong/chấm/discard,không chạy lại;E2n resume đã kiểm PID+command+start time.
+Branch codex/lifemate-autopilot; draft PR#6 vào codex/lifemate-baseline, không merge.
+Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
+## Cấu hình tốt nhất hiện tại
+C1=native E1, Qwen3.5-4B MLX4bit; ASR Qwen3-ASR-0.6B8bit; chưa adapter; flags OFF.
+Dev-A gold29.0883458647/100;9 timeout;P95=30.0214s; audio chưa đo.
+So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
+G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đến G1.
+Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
+## Job đang chạy
+T002 WAITING: E2n-dev-A-gold-01 đã resume từ87/152, cùng provenance và reservation.
+Supervisor 9057; worker 9058; started 2026-11-02T17:16:42+07:00.
+PID+command+start time đã khớp state lúc 2026-11-02T17:18:04+07:00; job dùng src/lifemate bất biến.
+Worker log outputs/logs/e2n-dev-a-gold-01-worker.log; supervisor log cùng prefix-supervisor.log.
+Command nguyên trạng tại state.running_jobs[0].cmd / e2n-experiment-plan.json commands.full; --resume --ask-continues.
+Output outputs/e2n-dev-a-gold-01.jsonl + .traces.jsonl + .run.json; không sửa/ghi đè source hoặc output.
+26 preflight checks qua; source/model/data/config/selection giống87 partial; bytes87 giữ nguyên; repairs0.
+Report research/lifemate/e2n-resume-t002-01.json; evidence .codex-orchestrator/verification/T002-resume-01/.
+Recheck khoảng1200s; chưa chấm partial, chưa quyết định E2n; best C1/discards1/ngân sách giữ nguyên.
+Sau đủ152: evaluate, diagnose C1/bootstrap1000, v3 iteration gate, đếm ask_continued; quyết định+commit+push.
+## Bước vừa xong
+A0: git pull ff-only đồng bộ; lưu v3; đổi AGENTS; re-gate E1/E2/E3 không chạy model.
+E1 promote dưới luật v3; E2/E3 baseline vẫn discard (delta0,timeouts15).
+research/lifemate/v3-regate.json giữ cả legacy/v3; journal append quyết định mới.
+143 unittest xanh không skip (LIFEMATE_DATA_ROOT); Ruff lint/format sạch.
+Automation30phút đã đặt PAUSED qua tool; không tạo lịch/heartbeat/backup định kỳ mới.
+PR#6 đã cập nhật; giữ draft. A0 commit b034b00 đã push lên origin.
+Latency CPU đã review/test: native prefill65.706%,length4/466=0.858%; không đủ E4n>3%.
+E2 baseline ask_continued kích hoạt24/152; không sửa journal/summary cũ.
+L1 token audit: prompt mean5231.01→4274.66 (-18.282%); SYSTEM376 token.
+Không suy ra chất lượng/tốc độ từ token audit;L1 full152 đã chấm/discard,giữ C1.
+Tool/overhead không đo riêng; timeout prompt không ghi nên báo unknown, không bịa.
+P4 scripts/asr_slot_audit.py đã code/test8; toàn suite138 unittest/Ruff qua, không skip.
+Lọc mọi non-fuzzy scalar target theo ASR user turns; gold-absent không gọi là ASR-loss.
+Chưa chạy train ASR; slot audit chỉ synthetic tests, không phải model quality/G3.
+P4 train prep: original1081 bỏ1 near-duplicate;1026 train+54 train-heldout.
+P4 replay1080 samples/2472 calls,77 empty,108 ask-plus-action; một ToolEnv/source.
+Mỗi renderer baseline/native3370 train+182 loss-heldout assistant examples; roundtrip7104/7104.
+Raw outputs/p4-gold-trajectories-01; manifest outputs/p4-training-partition-01/manifest.json.
+Loader scripts/completion_dataset.py tránh chat template lần2; tokenizer audit baseline3552 kept.
+Native3391 kept/drop161>8192;8192 là cap audit, chưa config training cuối.
+MLX0.32.2 default_loss đếm padding; custom loss scripts/completion_loss.py đã test CPU.
+162 unittest PASS/no skip; Ruff lint+format PASS. Loss loại padding+gradient đúng.
+Report p4-exclusive-end-loss-01.json; G3 chưa qua, chưa training.
+G1 pair reservation đã integration-test supervisor: cặp chỉ1 use, chưa dùng dev-B.
+P4 transcribe_training.py --resume đã test4, preflight1080 nguồn/3516 audio hashes.
+Report p4-training-asr-preflight-01.json; queue P4-train-ASR-01, chưa chạy ASR.
+Report p4-loss-mask-audit.json; chưa patch dependency hoặc train.
+P4 gold export audit:1080 sources/2472 calls replay một lần,7104 examples khớp causal reconstruction.
+Không trùng held-out theo exact/Jaccard>0.8; metadata-only, không tốn held-out use.
+Report p4-gold-export-audit-01.json;165 tests PASS/no skip,Ruff PASS;G3 vẫn thiếu ASR/final G1 render.
+CUDA prep WIP đã review:169 tests PASS/no skip, Ruff sạch; source L1 giữ nguyên.
+Bundle outputs/cuda-latency-c1-02 verified224 files/152 dev-A; label/final_state bị loại.
+HF base revisions/licence/date đã kiểm qua metadata, không chạy model remote.
+Report cuda-latency-preparation-01.json; docs/kaggle-latency.md; G5 chưa có evidence.
+P4 ASR export audit hoàn tất code/test:178 unittest PASS/no skip,Ruff PASS.
+Report p4-asr-export-audit-implementation-01.json; audit thực chưa chạy vì ASR còn queued.
+Kiểm đầy đủ hash provenance, causal examples, slot filters và aggregate counts/groups/tokens;G3 chưa qua.
+P5 checkpoint storage CPU đã xong:186 unittest/no skip,Ruff sạch;chưa tích hợp full trainer.
+Report p5-checkpoint-storage-01.json;Adam synthetic resume bit-identical,RNG/cursor/BF16 được giữ.
+## Bước tiếp theo
+T004 WAITING: E9 --ask-policy-fix default OFF,native-only; đã chuẩn bị ngoài source job.
+Patch research/lifemate/e9-ask-policy-fix-prepared.patch; report e9-ask-policy-preparation-01.json.
+Isolated outputs/t004-e9-prep-01:202 tests/no skip+Ruff PASS;live195+Ruff PASS;src chưa đổi.
+Train1081 audit:151/151 ask cuối;91/151 params thuộc required;required-only theo v3,không suy chất lượng.
+T004 evidence .codex-orchestrator/verification/T004-e9-01/;PID9057/9058,start17:16:42 vẫn khớp.
+Sau E2n xong152 và không job dùng src:kiểm hash+git apply --check,apply patch,full tests/Ruff,commit/push.
+T004 recheck600s;không launch job/held-out/P2 use;T005 inference vẫn theo budget/plateau.
+T001 RESUME-0: trainer library hoàn tất,195 unittest/no skips,Ruff lint+format PASS.
+Report p5-completion-trainer-01.json; evidence .codex-orchestrator/verification/T001-20261102T165752/.
+Queue orchestrator: T001 DONE; T002 E2n WAITING detached → T003 E3n; T004/006 policy CPU, T008 G1.
+T005/T007 chạy E9/E10 sau implementation và khi ngân sách/plateau cho phép; queue.json chỉ đọc.
+Sau đó T009/010 ASR/G3, T011 audio, T012/013 trainer/G4, T014 CUDA, T015 G5, T016 bundle.
+scripts/completion_trainer.py có9 CPU tests; RNG MLX0.32.4 restore in-place, exact resume/dropout/Adam.
+Có accumulation/final-short-group, token-weighted eval, patience, provenance/cursor/nonfinite guards.
+User-edited codex-cli-resume-prompt.md giữ nguyên byte;SHA256 a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f.
+WIP gốc được giữ ở evidence/completion_trainer.py.before; không mất code; không launch model.
+ASR audit c799e83 đã push;LoRA static plan code/report đã hoàn tất,không phải G3/G4.
+P5 static plan đã kiểm181 unittest/Ruff;report p5-lora-static-plan-01.json;chưa training.
+Static LoRA:124 modules/16 layers,16,232,448 adapter params dự kiến;scale2=alpha32/rank16;chưa train.
+Custom trainer giữ optimizer/RNG/data position; chưa real LoRA, BF16/memory/smoke50; G1/G3 vẫn bắt buộc.
+T012/T013 tiếp runner/provenance thật và training; không cần làm lại cleanup library của T001.
+P4 ASR augmentation WIP đã review/hoàn tất; 174 unittest PASS/no skip,Ruff lint+format PASS.
+Report research/lifemate/p4-asr-augmentation-implementation-01.json; chưa chạy ASR/export thực.
+Thêm hash weights/config/tokenizer ASR cho provenance; source src/lifemate không đổi.
+L1 đã chấm,discard; summary l1-compact-spec-dev-a-summary.json; C1 giữ nguyên.
+E2n plan e2n-experiment-plan.json: native C1 + ask-continues duy nhất; smoke10 rồi full152.
+Giữ nguyên user-edited codex-cli-resume-prompt.md; không helpers/subagents/AI ngoài phiên.
+## Giả thuyết và giới hạn
+Đã đo: native tăng điểm có CI dương và ít timeout hơn baseline; chưa biết audio/CUDA.
+Native truncation4/466; L1:timeout9→6,P9529.709 nhưng quality/noninferiority fail,discard. L2 SYSTEM376<512 chunk;
+chưa có bằng chứng prefix cache chung đủ lợi; không tự kết luận parity.
+Unit tests/replay/parity/smoke không phải model quality. Mọi L/P2 changes one-factor.
+## Lỗi đã gặp và xử lý
+Bare nohup từng mất worker; dùng detach_job/launch_job + PID identity/start time.
+Cache aligned512 có parity:baseline26/26,native36/36. Không tái chạy E1/E2/E3 cũ.
+Ruff ở .venv/bin/ruff; Python ở .venv-full/bin/python; no-dev-leak cần LIFEMATE_DATA_ROOT.
+## Lịch và hạn (mục 4)
+Hôm nay02/11 VN:A0/CUDA prep/L1 xong;T002 resume E2n từ87 cùng provenance theo GOAL§0.
+Ngày VN02/11 chưa trễ hạn;RESUME theo GOAL§0;không tạo automation/heartbeat.
+03/11 latency;03–05/11 P2<=10 vòng mới gồm<=4 L;plateau3 discard thì sang việc tiếp.
+04/11 đêm train ASR;05/11 G1;06/11 audio G2/G3;06–09/11 LoRA;10/11 G4.
+11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
+Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
+## Hàng đợi job
+State queue: E2n running-resumed (T002 WAITING);E3n/P4 ASR planned,chỉ khởi khi slot trống+đủ điều kiện.
+L-analysis/L1 đã chấm/discard,không chạy lại;E2n chưa quyết định;consecutive discards1;P2 mới2/10.
+Sau L-run đủ điều kiện:E2n ask-continues, E3n recheck-empty-done trên best native.
+P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
+## Compaction
+CLI0.166.0; observed context258400; setting180880 scope total; runtime chưa xác minh.
+Receipt ~/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json.
+Chỉ native compaction sau lưu handoff; không app-server khác hoặc sửa history.
+## Việc người dùng làm sau
+Đã chuẩn bị bundle/scripts+docs/kaggle-latency.md; chưa đo CUDA/watchdog/audio.
+User chỉ cho làm trong phiên này: không chạy Kaggle; phải rebuild bundle theo best cuối.
+Người dùng sẽ cần chạy notebook GPU bằng tài khoản Kaggle; không dừng việc Mac.
+## Đã bỏ qua vì vượt giới hạn
+Không có. Không chi tiền/thêm model-data/merge/force-push/vượt ngân sách.
+## Ngân sách held-out
+Dev-B1/6 (G0 replay),validation0/2; P2 cũ3, v3 mới2/10 (E2n reserved); latency1/4; consecutive discards1.
+V3§7.3 cho G1 baseline+candidate cặp=1 use; các pair khác tính từng run, journal đủ.
+P4 held-out chỉ metadata id/audio_text để dedup, không labels/results/evaluation.
+splits SHA2565ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 bất biến.

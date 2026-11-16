@@ -1,0 +1,129 @@
+{
+  "time": "2026-11-05T04:56:44+00:00",
+  "status": "CPU-prepared-not-training",
+  "arms": {
+    "main": {
+      "trajectories": 771,
+      "pairs": 2234,
+      "no_call_trajectories": 61
+    },
+    "R4": {
+      "trajectories": 1177,
+      "pairs": 3648,
+      "no_call_trajectories": 93
+    },
+    "R3": {
+      "trajectories": 23,
+      "pairs": 53,
+      "no_call_trajectories": 2
+    }
+  },
+  "pairs": 5935,
+  "trajectories": 1971,
+  "no_call_trajectories": 156,
+  "empty_fraction": 0.0791476407914764,
+  "source_count": 724,
+  "max_total_tokens": 8068,
+  "exact_prompt_groups": 5744,
+  "extra_exact_prompt_target_repetitions": 184,
+  "nonterminal_target_alternatives": [
+    {
+      "ids": [
+        "train_0680:main:gold:0",
+        "train_0680:r3:4:0",
+        "train_0680:r3:1:0"
+      ],
+      "trajectory_ids": [
+        "train_0680:main:gold",
+        "train_0680:r3:1",
+        "train_0680:r3:4"
+      ],
+      "target_count": 3
+    },
+    {
+      "ids": [
+        "train_0469:main:gold:1",
+        "train_0469:r3:3:1"
+      ],
+      "trajectory_ids": [
+        "train_0469:main:gold",
+        "train_0469:r3:3"
+      ],
+      "target_count": 2
+    },
+    {
+      "ids": [
+        "train_1023:main:gold:0",
+        "train_1023:r3:2:0"
+      ],
+      "trajectory_ids": [
+        "train_1023:main:gold",
+        "train_1023:r3:2"
+      ],
+      "target_count": 2
+    },
+    {
+      "ids": [
+        "train_0874:main:gold:1",
+        "train_0874:r3:1:1",
+        "train_0874:r3:2:1"
+      ],
+      "trajectory_ids": [
+        "train_0874:main:gold",
+        "train_0874:r3:1",
+        "train_0874:r3:2"
+      ],
+      "target_count": 2
+    },
+    {
+      "ids": [
+        "train_0514:main:gold:0",
+        "train_0514:r3:1:0"
+      ],
+      "trajectory_ids": [
+        "train_0514:main:gold",
+        "train_0514:r3:1"
+      ],
+      "target_count": 2
+    },
+    {
+      "ids": [
+        "train_0623:main:gold:0",
+        "train_0623:r3:3:0"
+      ],
+      "trajectory_ids": [
+        "train_0623:main:gold",
+        "train_0623:r3:3"
+      ],
+      "target_count": 2
+    }
+  ],
+  "terminal_continuation_conflicts": 0,
+  "recipe": {
+    "retrieval": "e5",
+    "bank": {
+      "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+      "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+      "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+    },
+    "max_seq_length": 8072,
+    "training_empty_source_fraction": 0.07903402854006586
+  },
+  "sampler": "Concatenate all selected complete main/R4/R3 trajectories once; preserve previously chosen weights/duplicates; fixed-update seed and budget only after measured R7; no loss/heldout tuning.",
+  "input_sha256": {
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/v8-r-agent-heldout-150-01/manifest.json": "ca2993b8de320c014c00501c1304e52319579894b970c28dcfedc60ac3e3fa3e",
+    "outputs/v11-r5-render-main-e5-01/report.json": "b0601b39102d3c2393a13537c781e66932ca588de7dfe6679c24a464c3527fd1",
+    "outputs/v11-r5-render-main-e5-01/train-ready.jsonl": "68ecb316e6d7633b03de8014569c43722d9a420f87d9030c79807388bcb75ddb",
+    "outputs/v11-r5-render-r4-grounded-e5-02/report.json": "bc8850b539fec680aacd96f6e13cda4d4a2a1a35bb8d85d794f9a187b9f7f203",
+    "outputs/v11-r5-render-r4-grounded-e5-02/train-ready.jsonl": "7e030327270e773f7776f87eed6e29284bbe8ebd619718fd40071d75532863ed",
+    "outputs/v11-r5-render-r3-reviewed-e5-01/report.json": "b79c1585758d19f75e4275c9b5c9210207874b5e1b97f10b445cc95b8bdbec34",
+    "outputs/v11-r5-render-r3-reviewed-e5-01/train-ready.jsonl": "d67406d5a3f69d47aee9cca380330f89b3fcea898f187550f5e850afd0069273",
+    "outputs/v11-r5-mix-cpu-01.py": "7201b4f5639ef3152b1187170819a83f319f917018b21d6e9c21422df34cd020"
+  },
+  "files_sha256": {
+    "outputs/v11-r5-mixed-e5-cpu-01/train-ready.jsonl": "6bf6c2439716ed888bdb59c4b9be55f0af453b23f39b4485c328c40d052fb1cf"
+  },
+  "limits": "Train-only; heldout disjoint; complete untruncated prompts; R3 semantic curation independent of frozen proxy gate; no model loaded or trained."
+}

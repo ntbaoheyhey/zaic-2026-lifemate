@@ -1,0 +1,65 @@
+{
+  "id": "v9-r-repair-control-a152-01",
+  "partition": "dev-A-audio-replay-only",
+  "decision": "audit-only-not-for-rule-selection",
+  "kind": "CPU replay of frozen Kaggle control calls",
+  "factor": "repair",
+  "samples": 152,
+  "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+  "source_run_sha256": "a4b602e1322a3ff4824a53a743147e0360c0fbf0f83b3d66545ba0cdaaba5b44",
+  "source_predictions_sha256": "303c0d01e62fef523e51183975339350b115dd50ff9bfceb345b505cb841aafe",
+  "source_traces_sha256": "e62a491b6175ef4d6c4c7751bcaaf508a4ac0e605d843110a3dc95e988dcf0cf",
+  "predictions_sha256": "d8a71f52e4da87a7fd89aabb2d9ff2e9bd827c749dfa45753235388e9811981b",
+  "changed_call_samples": 4,
+  "paired": {
+    "samples": 152,
+    "delta_points": 0.2192982456140351,
+    "ci95": [
+      0.0,
+      0.6578947368421053
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 1,
+    "lower": 0,
+    "equal": 151,
+    "state_fixed": 0,
+    "state_regressed": 0
+  },
+  "arms": {
+    "control": {
+      "score_with_recorded_timeouts": 22.73026315789474,
+      "state_match_rate": 0.40131578947368424,
+      "timeouts": 10,
+      "execution_errors": 0,
+      "empty": 11,
+      "gold_no_call": 11,
+      "correct_zero_call": 3,
+      "false_empty": 8,
+      "false_empty_without_timeout": 8,
+      "empty_with_timeout": 0,
+      "empty_with_execution_error": 0,
+      "call_f1_ignoring_state": 0.37878028404344183
+    },
+    "postprocessed": {
+      "score_with_recorded_timeouts": 22.949561403508774,
+      "state_match_rate": 0.40131578947368424,
+      "timeouts": 10,
+      "execution_errors": 0,
+      "empty": 11,
+      "gold_no_call": 11,
+      "correct_zero_call": 3,
+      "false_empty": 8,
+      "false_empty_without_timeout": 8,
+      "empty_with_timeout": 0,
+      "empty_with_execution_error": 0,
+      "call_f1_ignoring_state": 0.3831662489557225
+    }
+  },
+  "elapsed_seconds": 0.4799835419980809,
+  "limitations": [
+    "No model inference; downstream calls frozen",
+    "Original timeout/error flags preserved",
+    "Rules and candidate decision fixed on train; dev-A audit does not select rules"
+  ]
+}

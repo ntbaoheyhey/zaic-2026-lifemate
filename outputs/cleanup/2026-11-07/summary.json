@@ -1,0 +1,71 @@
+{
+  "completed_at": "2026-11-07T08:52:34.799730+07:00",
+  "before_free_bytes": 264982147072,
+  "after_free_bytes": 280996687872,
+  "freed_bytes_observed": 16014540800,
+  "logical_bytes_deleted": 28558915896,
+  "logical_by_group": {
+    "A": 10643547288,
+    "C": 8307898514,
+    "E": 9096145414,
+    "F": 511324680
+  },
+  "observed_action_df_deltas_by_group": {
+    "A": 77037568,
+    "C": 8373121024,
+    "E": 4526366720,
+    "F": 815951872
+  },
+  "top5": [
+    [
+      "outputs/release/pipeline-02",
+      10643547288
+    ],
+    [
+      "models/v13-teacher-qwen3-14b-4bit",
+      8307898514
+    ],
+    [
+      "outputs/kaggle/v8-p-fla-soft275-a152-01",
+      1565202264
+    ],
+    [
+      "outputs/kaggle/v73-c-pipeline01-s5-01",
+      1564927472
+    ],
+    [
+      "outputs/kaggle/v7-c-asr2-fs1024-s20-02",
+      1564927472
+    ]
+  ],
+  "user_decision_bytes_by_group": {
+    "C": 4136078786,
+    "E": 197873731,
+    "B": 7334725441
+  },
+  "delete_actions": 152,
+  "tombstones": 152,
+  "file_hash_records": 21700,
+  "tests_before": {
+    "run": 1314,
+    "skipped": 23,
+    "exit": 0
+  },
+  "tests_after": {
+    "run": 1314,
+    "skipped": 23,
+    "exit": 0
+  },
+  "integrity": {
+    "git_exact_match": true,
+    "git_mismatch_worktrees": [],
+    "asr_hashes_match": true,
+    "active_files_checked": 101011,
+    "active_files_missing": [],
+    "active_files_changed": [],
+    "active_paths_missing": [],
+    "tombstone_location_correction": "Four new sidecars moved into their ignored retained directories under cleanup-v2 section 3. Original payloads and source files passed."
+  },
+  "docker": "Unavailable before and after; submission and runtime image inspect could not run",
+  "git_verification_scope": "Exact status, HEAD and all tracked/untracked source hashes matched in five worktrees before the explicitly required handoff metadata updates."
+}

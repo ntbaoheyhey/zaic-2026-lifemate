@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-11-05T08:41:34+00:00",
+  "method": "materialized-prefix final-block LoRA;independently evaluated capacity",
+  "gate": "stock initial loss relative<=1e-3,matched suffix eval/train gradient and loss<=1e-3,finite nonzero gradients,adapter-only update",
+  "stages": [
+    "tiny32",
+    "tiny128",
+    "whole2743",
+    "whole8068"
+  ],
+  "inspect_each_before_next": true,
+  "inputs_sha256": {
+    "scripts/r11_mlx_backward_probe.py": "492ccd81400ca6528a6149a73c3f84a028f9f342d57af6b99d85dbd85175a517",
+    "scripts/r11_materialized_prefix.py": "47276b41cc9a066abd2f5a4db9a50d7f59dfba7b85a195e032c5ade9e1f7625f",
+    "scripts/r11_mac_job.py": "3f3d199231021757222de3f5f633ec529803f81b6a46125f2fced1ce33b82c15",
+    "outputs/v11-r5-feasibility-final64-input-03.json": "b84d90417b59aed3f7605b597a740136fb8bf0c7159004bd22c0edfa5fc92fb0",
+    "outputs/v11-r5-feasibility-final64-max-input-03.json": "bcf5bda174ab2c79338357a6e469f3cc575b3f937d83a0cc24eebff240cb1dfc",
+    "outputs/v11-r5-mixed-e5-cpu-01/report.json": "5a39d12a6ba72c790960d158130f7cd69762da413c5f7d8ba080261369445bff"
+  },
+  "scope": "Runtime only;not quality,not old whole-autodiff equivalence;no tolerance change",
+  "tiny_job": "v11-r7-l1-t32-materialized-01"
+}

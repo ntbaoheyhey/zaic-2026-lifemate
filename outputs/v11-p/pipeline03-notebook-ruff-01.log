@@ -1,0 +1,136 @@
+I001 [*] Import block is un-sorted or un-formatted
+   --> notebooks/pipeline-03/part0/notebook.ipynb:cell 1:255:1
+    |
+253 | config = prepared["config"]
+254 |
+255 | import os, subprocess
+    | ^^^^^^^^^^^^^^^^^^^^^
+256 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+257 | assert plan["smoke_samples"] == 5
+    |
+help: Organize imports
+   ::: cell 1
+    |
+254 |
+    - import os, subprocess
+255 + import os
+256 + import subprocess
+257 +
+258 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+    |
+
+F811 [*] Redefinition of unused `os` from cell 1, line 5
+   --> notebooks/pipeline-03/part0/notebook.ipynb:cell 1:255:8
+    |
+253 | config = prepared["config"]
+254 |
+255 | import os, subprocess
+    |        ^^ `os` redefined here
+256 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+257 | assert plan["smoke_samples"] == 5
+    |
+   ::: notebooks/pipeline-03/part0/notebook.ipynb:cell 1:5:8
+    |
+  3 | import hashlib
+  4 | import json
+  5 | import os
+    |        -- previous definition of `os` here
+  6 | import shutil
+  7 | import sys
+    |
+help: Remove definition: `os`
+   ::: cell 1
+    |
+254 |
+    - import os, subprocess
+255 + import subprocess
+256 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> notebooks/pipeline-03/part0/notebook.ipynb:cell 1:262:1
+    |
+260 | assert plan["selection"]["count"] != 1 or plan.get("trial_authorization")
+261 |
+262 | from stage_kaggle_llm import locate_export
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+263 | LLM_EXPORT = locate_export(INPUT, prepared["manifest"]["merged_checkpoints"]["model"])
+264 | assert sha256_file(LLM_EXPORT / "download-manifest.json") == '60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b'
+    |
+help: Organize imports
+   ::: cell 1
+    |
+262 | from stage_kaggle_llm import locate_export
+263 +
+264 | LLM_EXPORT = locate_export(INPUT, prepared["manifest"]["merged_checkpoints"]["model"])
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> notebooks/pipeline-03/part1/notebook.ipynb:cell 1:255:1
+    |
+253 | config = prepared["config"]
+254 |
+255 | import os, subprocess
+    | ^^^^^^^^^^^^^^^^^^^^^
+256 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+257 | assert plan["smoke_samples"] == 5
+    |
+help: Organize imports
+   ::: cell 1
+    |
+254 |
+    - import os, subprocess
+255 + import os
+256 + import subprocess
+257 +
+258 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+    |
+
+F811 [*] Redefinition of unused `os` from cell 1, line 5
+   --> notebooks/pipeline-03/part1/notebook.ipynb:cell 1:255:8
+    |
+253 | config = prepared["config"]
+254 |
+255 | import os, subprocess
+    |        ^^ `os` redefined here
+256 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+257 | assert plan["smoke_samples"] == 5
+    |
+   ::: notebooks/pipeline-03/part1/notebook.ipynb:cell 1:5:8
+    |
+  3 | import hashlib
+  4 | import json
+  5 | import os
+    |        -- previous definition of `os` here
+  6 | import shutil
+  7 | import sys
+    |
+help: Remove definition: `os`
+   ::: cell 1
+    |
+254 |
+    - import os, subprocess
+255 + import subprocess
+256 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> notebooks/pipeline-03/part1/notebook.ipynb:cell 1:262:1
+    |
+260 | assert plan["selection"]["count"] != 1 or plan.get("trial_authorization")
+261 |
+262 | from stage_kaggle_llm import locate_export
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+263 | LLM_EXPORT = locate_export(INPUT, prepared["manifest"]["merged_checkpoints"]["model"])
+264 | assert sha256_file(LLM_EXPORT / "download-manifest.json") == '60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b'
+    |
+help: Organize imports
+   ::: cell 1
+    |
+262 | from stage_kaggle_llm import locate_export
+263 +
+264 | LLM_EXPORT = locate_export(INPUT, prepared["manifest"]["merged_checkpoints"]["model"])
+    |
+
+Found 6 errors.
+[*] 6 fixable with `--fix`.

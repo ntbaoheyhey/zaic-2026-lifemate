@@ -1,0 +1,51 @@
+{
+  "time": "2026-11-05T09:19:52+00:00",
+  "status": "protocol-only-not-executable",
+  "scope": "Short CUDA pilot after independent real whole-prompt gate, followed by paired Mac heldout screening; no full training",
+  "input_sha256": {
+    "outputs/v11-r5-mixed-e5-cpu-01/train-ready.jsonl": "6bf6c2439716ed888bdb59c4b9be55f0af453b23f39b4485c328c40d052fb1cf",
+    "outputs/v11-r5-mixed-e5-cpu-01/report.json": "5a39d12a6ba72c790960d158130f7cd69762da413c5f7d8ba080261369445bff",
+    "outputs/v11-r5-current-recipe-gate-01.json": "f894ad6fb6c100e284062fa52d48226e1c56519bb054078dfa6d6d9ed332cc38",
+    "outputs/v11-r3-pilot64-final-01/report.json": "b3ee5d91d843b43eade060cb94f3089251a52037d45a32f730e095f8bd19c832",
+    "outputs/v11-r5-main-h150-launch-plan-02.json": "76c6e08ec500e83aedd09710331f39d107dc1316f634059cd28b0c7e16f6b67b",
+    "outputs/v11-r5-lastlayer-parameter-audit-01.json": "6b8d7379795fec7d7f46fd4020b925693b2cd3245a59df3acb99ea9dddd5361b",
+    "outputs/kaggle/v11-r5-cuda-probe-02/cuda-probe.json": "135b8614acd2fecadc92a1ed5d7a1517e02d60d8c5be5008884a0b2ee226a8f5",
+    "outputs/v11-r29-adapter-portability-cpu-01/report.json": "ff0d14797fad4dfe43de3b7448432b37a42a7be12a5f415d6c6308300706f700"
+  },
+  "recipe": "Unchanged main + reviewed R3 + grounded R4, E5, 5935pairs/1971trajectories; source-disjoint heldout150",
+  "config": {
+    "capacity": "last-full-attention-block",
+    "rank": 4,
+    "alpha": 4,
+    "adapter_parameters": 239616,
+    "seed": 2026,
+    "accumulation": 4,
+    "peak_lr": 1e-05,
+    "optimizer": "Adam",
+    "checkpoint_selection": "external train-heldout150 agent score only"
+  },
+  "budget": {
+    "total_gpu_hours": 2.0,
+    "probe_reserved_gpu_hours": 0.5,
+    "pilot_maximum_gpu_hours": 1.5,
+    "maximum_notebook_seconds": 2700,
+    "maximum_worker_seconds": 2400,
+    "allowed_microbatches": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "selection_rule": "Choose largest allowed count whose worst whole-prompt probe seconds times count times1.5 plus600s setup fits2400s; based on runtime only, not score/loss. Freeze before launch.",
+    "checkpoint_steps_rule": "Half and final planned updates; never select on loss. Failed attempts count toward same total budget."
+  },
+  "blocking_requirements": [
+    "Actual CUDA probe tiny32/tiny128/whole2743/whole8068 all pass with unchanged tolerance and frozen tensors.",
+    "Concrete pinned CUDA pilot runner and CPU2/preflight4, independent tests including finite gradients/adapter-only update, complete input masks and bounded failure.",
+    "Live trainer must verify exact recipe/model/runtime fingerprints and exact fourteen final-block tensors.",
+    "PEFT export to MLX must verify source main identity, mapping of every tensor, rank/scale/dtype and stock adapter loader. R29 proves only linear module arithmetic.",
+    "Mac main/control and candidate use identical config and lock. Require heldout150 delta CI lower bound>0 before Kaggle FP16 export/handoff.",
+    "No trained model has yet been saved; do not execute or claim from this protocol file alone."
+  ],
+  "quality_claim": false
+}

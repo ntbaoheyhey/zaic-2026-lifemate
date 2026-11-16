@@ -1,0 +1,86 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> kaggle/jobs/t6k-lora-c1l3-lr5e5/notebook.ipynb:cell 2:1:1
+  |
+1 | / import os
+2 | | import json
+3 | | import shutil
+4 | | import subprocess
+5 | | import sys
+6 | | from pathlib import Path
+  | |________________________^
+7 |
+8 |   os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+  |
+help: Organize imports
+ ::: cell 2
+  |
+1 + import json
+2 | import os
+  - import json
+3 | import shutil
+  |
+
+PLW1510 `subprocess.run` without explicit `check` argument
+  --> kaggle/jobs/t6k-lora-c1l3-lr5e5/notebook.ipynb:cell 5:23:14
+   |
+21 |     command += ["--resume", str(RESUME_CHECKPOINT)]
+22 | with (WORK / "training.log").open("a") as log:
+23 |     result = subprocess.run(
+   |              ^^^^^^^^^^^^^^
+24 |         command, cwd=BUNDLE, env=env, stdout=log, stderr=subprocess.STDOUT
+25 |     )
+   |
+help: Add explicit `check=False`
+  ::: cell 5
+   |
+23 |     result = subprocess.run(
+   -         command, cwd=BUNDLE, env=env, stdout=log, stderr=subprocess.STDOUT
+24 +         command, check=False, cwd=BUNDLE, env=env, stdout=log, stderr=subprocess.STDOUT
+25 |     )
+   |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> kaggle/jobs/t6k-lora-c1l3-main/notebook.ipynb:cell 2:1:1
+  |
+1 | / import os
+2 | | import json
+3 | | import shutil
+4 | | import subprocess
+5 | | import sys
+6 | | from pathlib import Path
+  | |________________________^
+7 |
+8 |   os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+  |
+help: Organize imports
+ ::: cell 2
+  |
+1 + import json
+2 | import os
+  - import json
+3 | import shutil
+  |
+
+PLW1510 `subprocess.run` without explicit `check` argument
+  --> kaggle/jobs/t6k-lora-c1l3-main/notebook.ipynb:cell 5:23:14
+   |
+21 |     command += ["--resume", str(RESUME_CHECKPOINT)]
+22 | with (WORK / "training.log").open("a") as log:
+23 |     result = subprocess.run(
+   |              ^^^^^^^^^^^^^^
+24 |         command, cwd=BUNDLE, env=env, stdout=log, stderr=subprocess.STDOUT
+25 |     )
+   |
+help: Add explicit `check=False`
+  ::: cell 5
+   |
+23 |     result = subprocess.run(
+   -         command, cwd=BUNDLE, env=env, stdout=log, stderr=subprocess.STDOUT
+24 +         command, check=False, cwd=BUNDLE, env=env, stdout=log, stderr=subprocess.STDOUT
+25 |     )
+   |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+Found 4 errors.
+[*] 2 fixable with `--fix`.

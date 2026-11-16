@@ -1,0 +1,14 @@
+{
+  "time": "2026-11-05T20:58:05+07:00",
+  "script": "outputs/v11-p/pipeline03-export-01.local.py",
+  "sha256": "3abc6185b163dec19929dc48b1e356c783bc68aa9037285f05947fbc15ec2e2e",
+  "syntax": "PASS",
+  "gzip_blob_vs_uncompressed_diffid_check": "PASS on first old-image layer",
+  "export_started": false,
+  "gates": "Complete private137part backup and remote manifest verified; oldtar retired; disk>=200GiB; shared cleanup lock; no Macmodel.",
+  "preflight_corrections": [
+    "Two inline newline syntax errors executed no Python.",
+    "Initial compressed SHA versus uncompressed diff_id assertion failed; corrected gzip support.",
+    "Systempython lacks file_digest; use repository .venv-full."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "time": "2026-11-05T09:42:07+07:00",
+  "user_paused": false,
+  "job": "v11-r3-pilot64-part0-01",
+  "pid": 56587,
+  "command": [
+    "../../.venv-full/bin/python",
+    "scripts/r11_mac_job.py",
+    "--job",
+    "v11-r3-pilot64-part0-01",
+    "--output",
+    "outputs/v11-r3-pilot64-part0-01-supervisor",
+    "--seconds",
+    "2700",
+    "--",
+    "../../.venv-full/bin/python",
+    "scripts/r11_rationalize.py",
+    "--job",
+    "v11-r3-pilot64-part0-01",
+    "--part",
+    "0",
+    "--output",
+    "outputs/v11-r3-pilot64-part0-01"
+  ],
+  "launch_plan": "outputs/v11-r3-launch-plan-01.json",
+  "automations": [
+    {
+      "id": "lifemate-v10-l-nghi-n-c-u-m-i-gi",
+      "status": "PAUSED"
+    }
+  ],
+  "note": "R schedule absent;do not recreate forbidden schedule;P remains paused"
+}

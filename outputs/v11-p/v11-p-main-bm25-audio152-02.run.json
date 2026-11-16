@@ -1,0 +1,210 @@
+{
+  "status": "complete",
+  "mode": "aggregate_of_disjoint_chunks",
+  "source_sha256": {
+    "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+    "argument_repair.py": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+    "asr.py": "66f9080ed6e751acd22ae36fd1347501f98610676efdb7e35dc945685f0aecd7",
+    "backends.py": "8e62204b17eba0af404fb766184e961183d4967aead4ca09a283650cff747438",
+    "baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "cli.py": "d1f364d2641db652abe9df3bd236e1ae9eb9049cbd30e0b30848398c8e71e729",
+    "cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+    "cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+    "data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+    "evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+    "native_agent.py": "76127d600179f8be51ac80a13f0ff55d4f3fffc8af1bea03ad12441ca00060d4",
+    "numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+    "pipeline.py": "24ba53d61269f4201325a9700897b4df14aca5255beeff80f406b6a201a8dcc2",
+    "run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "models": {
+    "llm": {
+      "repo_id": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "declared_parameters": 4659865088,
+      "files_sha256": {
+        "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+        "README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+        "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "model.safetensors-00001-of-00002.safetensors": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+        "model.safetensors-00002-of-00002.safetensors": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188",
+        "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+      },
+      "conversion": {
+        "status": "completed",
+        "created": "2026-11-05T00:18:34+07:00",
+        "quality_measured": false,
+        "base_model": "Qwen/Qwen3.5-4B",
+        "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "source_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+        "checkpoint_sha256": {
+          "adapter_model.safetensors": "287d7c4ef0b21855ff12873f4f037c206e199f39203858e03afe774327242007",
+          "adapter_config.json": "2d03b6aac2dae8f5c1df1727c36e58ef97e129a56b307a8a3413aaa807ac1894",
+          "training.pt": "e769559391cdff8cf2696cdddc2f1c099eeaa1cac41128569db084a48f1702a9",
+          "progress.json": "3b90976f84cc77ac0dca3f940a989c82801c8da8004a4da05507efa8d2331427"
+        },
+        "output_tensor_elements": 4205751296,
+        "source_tensor_elements": 4539265536,
+        "text_inventory": {
+          "tensor_count": 426,
+          "text_parameters": 4205751296,
+          "source_parameters": 4539265536,
+          "source_excluded_parameters": 333514240,
+          "control_excluded_parameters": 333514240,
+          "inventory_sha256": "c7f4ef9867abe146409383af515c14c63f92d5361b9b5cec39815c38aff015c6",
+          "policy": "Standard Qwen3.5 text runtime excludes vision and unused MTP tensors; compare every remaining name and logical shape with FP16 source and control."
+        },
+        "conservative_llm": 4337150976,
+        "conservative_total": 5138201600,
+        "quantization": {
+          "group_size": 64,
+          "bits": 4,
+          "mode": "affine"
+        },
+        "converter_sha256": "729f033768f1710389855062b4466b8bfbac08c4a4839b527c5ee45a0c9df943",
+        "method": "mlx_lm standard Qwen3.5 sanitize; CPU-merged FP16 source; control-matched affine 4-bit.",
+        "output_sha256": {
+          "model.safetensors": "b544eb7dc74a263cbe09f86301eff3060a251a184360bf38fe8270a8812c0ede",
+          "tokenizer_config.json": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892",
+          "config.json": "8ab327d76d33b62e65eb233f300d0fdd5fd40c5bfad803143ffc00aa84f4b657",
+          "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+          "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+          "README.md": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6",
+          "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+          "model.safetensors.index.json": "5a3779ecc1a94f395f26612fdc9a491c1884250eda9353d214322717564a69c7"
+        }
+      }
+    },
+    "asr": {
+      "repo_id": "Qwen/Qwen3-ASR-0.6B",
+      "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+      "base_parameter_count": 938008576,
+      "license": "Apache-2.0",
+      "conversion": {
+        "kind": "fine-tuned-ASR-conversion",
+        "status": "completed",
+        "created": "2026-11-04T04:23:28+07:00",
+        "commit": "35b922a745e7c39399c93cf18024aa6f696f8fe5",
+        "source": "models/v7-b-asr2-fp16-01",
+        "output": "models/v7-b-asr2-8bit-01",
+        "base_model": "Qwen/Qwen3-ASR-0.6B",
+        "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+        "license": "Apache-2.0",
+        "release_date": "2026-01-28",
+        "source_run_sha256": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+        "source_sha256": {
+          "model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+          "tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+          "config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+          "tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+          "processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+          "generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+          "chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d"
+        },
+        "source_tensor_elements": 782426112,
+        "adapter_sha256": "838c22821796db8ae1b28a3408be05b70b71aa8a5d26e43189e932beec883e63",
+        "method": "Restore original tensor names without changing payload; mlx_audio.convert, bf16, standard sanitize; optional control-matched affine 8-bit.",
+        "quality_measured": false,
+        "restored_payload_sha256": "d970370d838e711c0465dfa297968dee47c670e9ab718598667029ee23a71b5b",
+        "completed": "2026-11-04T04:23:33+07:00",
+        "output_tensor_elements": 782426112,
+        "conservative_total": 5471715840,
+        "output_sha256": {
+          "model.safetensors": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+          "tokenizer_config.json": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c",
+          "chat_template.json": "75a8cfca24f00de72d796fbfed6858fc9614ef3dabd8696684cc3bc03a9c58ff",
+          "config.json": "5d104a945fed08728ab010f12bf3ce5ab4d0794bba276d81bff5bd83ae9d2be0",
+          "generation_config.json": "1da527824d81e07118facff437e03f2e24a23311e3bdeb2368973fe77e5f275c",
+          "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "model.safetensors.index.json": "d6c53daf260d68b8f901044bbc331ed884d43cb01ee8efed330be74350f5fbfc",
+          "preprocessor_config.json": "45e120a4eda2c20c5d7f2ea9354e63536bf35e27aa573fb7cdf78017b378770d"
+        }
+      }
+    },
+    "declared_parameters": null,
+    "status": "undeclared; verify size before submission"
+  },
+  "samples": 152,
+  "config": {
+    "command": "infer",
+    "root": "../../../Downloads/train+public_test",
+    "manifest": "outputs/dev-ab.json",
+    "partition": "dev-A",
+    "limit": null,
+    "output": "outputs/v11-p/v11-p-main-bm25-audio152-02.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "no_prefix_cache": false,
+    "controller": "native",
+    "model": "models/v10-d-main-4bit",
+    "transcripts": null,
+    "asr_model": "models/v7-b-asr2-8bit-01",
+    "asr_language": "Vietnamese",
+    "repair_env_arguments": null,
+    "asr_context_from_env": false,
+    "asr_backend": "mlx",
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "block_repeated_calls": true,
+    "soft_stop_seconds": 0.0,
+    "timeout": 60.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "context_limit": 16384,
+    "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+    "fewshot_token_budget": 2048,
+    "min_generation_seconds": 3.0,
+    "soft_deadline_seconds": 0.0,
+    "asr_aware_prompt": false,
+    "current_read_prompt": false,
+    "batch_grounded_reads": false,
+    "fewshot_provenance": {
+      "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+      "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+      "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+      "retrieval": "bm25_request_history_v1",
+      "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+      "bm25_k1": 1.2,
+      "bm25_b": 0.75,
+      "request_weight": 2,
+      "history_user_turns": 2
+    }
+  },
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "manifest_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+  "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c",
+  "parts": [
+    "outputs/v11-p/v11-p-main-bm25-audio-part1-02.jsonl",
+    "outputs/v11-p/v11-p-main-bm25-audio-part2-02.jsonl"
+  ],
+  "part_hashes": [
+    "15a357d0bf2e8e1287c7dce28c8176dcc3efde0b6ca7bceb9c923acec034a28c",
+    "53a9a36e42111a05ddfe7e41bcf8766a17d202b9a2b2c99c8f7b0e35ff52d922"
+  ],
+  "part_run_sha256": [
+    "f538f87dc3e8a0d63f2db7ac1a1a5012c04bfa652bc8c44da8cda0578b0fc2f9",
+    "c0e3a24e56bb77dd03cbd38de5468f7bf7be3ead9eff7f53a1129d791c8618c8"
+  ],
+  "part_trace_sha256": [
+    "8d201a72a3672c253c28acd3d90cd768ee3d9eae3010090b6db6c1522a266b94",
+    "0b2b2dbbc330a2e6690e59aedd67fd95d06197f55e013642f17781ac059f0381"
+  ],
+  "script_sha256": "2306a6a00585dbbfba78b7eeb4dddee1808f48036ea0606e1e658b9a00b1d99b",
+  "chunk_note": "Verified paired118 prefix from user-interrupted run plus34 fresh samples, disjoint complete same-day; identical config/source/model. No partial score or single-process latency claim."
+}

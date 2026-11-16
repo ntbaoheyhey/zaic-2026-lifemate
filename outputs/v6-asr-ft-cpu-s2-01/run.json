@@ -1,0 +1,68 @@
+{
+  "identity": {
+    "ids": [
+      "train_0572",
+      "train_1030"
+    ],
+    "selection_sha256": "bb4dc7e181fd30385fabac6c083bc34b43102a52ed02d43baef24ef7eff188ae",
+    "manifest_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+    "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+    "catalog_sha256": "a994984bb580d7e0d60166641858901d428549682ba3614dbf9269037a33cce0",
+    "audio_sha256": {
+      "audio/train_0572/train_0572.wav": "5a2f94d470aad836b1b3b9f43f5d70b83ac67a1350653d40295553f97905e6af",
+      "audio/train_1030/train_1030.wav": "78a558391e7b61024d50bea556ab69241ebd1e83de4fea31970f0e8a5b84c5c5"
+    },
+    "model": "models/p2-asr-ft-396-fp16-v5-02",
+    "export_sha256": "7ea08d0882ff430eee4795c82a15972b9c457edc5cbfa6ca6012a5c93c5283eb",
+    "files_sha256": {
+      "model.safetensors": "e23f210cb084fd05a6bea7fefafb00da9bc3dbb65c7ffe15b2ab9060c4a40c30",
+      "tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+      "config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+      "tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+      "processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+      "generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+      "chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d"
+    },
+    "parameters": 782426112,
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "language": "Vietnamese",
+    "max_tokens": 256,
+    "context": "none",
+    "decoding": "greedy",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.13.0",
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0"
+    },
+    "source_sha256": {
+      "scripts/asr_eval_cpu.py": "fd1e51321613999693d2ac2209eca9af00ca45eb7612f2ff35335739b992a3ea",
+      "scripts/asr_eval.py": "7e15460fbe257e0dcd6705ac0e3d68362987a699c111dac1a0fcb13575fb018c",
+      "scripts/audio_gap.py": "050777184e262e9e42a4808e410015b40ca9c16430715772c14722a92bf5c6f5",
+      "scripts/asr_slot_audit.py": "982c1b34555b03c1e7f9aeee34dc31a169512b30f9f032c16211b72d7bafa922",
+      "src/lifemate/asr.py": "6ed96dccb56402854b2c6cd52a644415f739a65f167818a17c83025c588dfc4a",
+      "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c"
+    },
+    "backend_sha256": {
+      "configuration_qwen3_asr.py": "5474a741f0c75c9c5ed176c57620dacbaf7f48b016dc652d58b5f6df381f0924",
+      "modular_qwen3_asr.py": "4f41954fc45d466fc77b02a7d3af97c2ce42e63f13ed990bc25ca2ed2aa95e63",
+      "feature_extraction_qwen3_asr.py": "95d23cca9645546b9f6a97885eace5c02a95f5048bf3616e03f00041fd993a74",
+      "processing_qwen3_asr.py": "c8aac6dc0ae9e8818a1f2dc7353a4f90e9f9f727888111adb5dee1cf5c16895d",
+      "__init__.py": "29d19bbcdbc250a6c12e063be74a2ec62309350ce3dcc183a15a71e129874054",
+      "modeling_qwen3_asr.py": "a3001e0e8c6cbbf922e097489357953131ba7573526cbd4676ef0d2a448d74c8"
+    }
+  },
+  "commit": "2aca42dd4d3ec16d1069e1b970b908c33336649c",
+  "created": "2026-11-03T23:56:29+07:00",
+  "status": "completed",
+  "load_events": [
+    {
+      "at": "2026-11-03T23:56:32+07:00",
+      "seconds": 3.44555841699912
+    }
+  ],
+  "completed_at": "2026-11-03T23:56:37+07:00",
+  "completed_samples": 2
+}

@@ -1,0 +1,44 @@
+{
+  "status": "completed",
+  "created": "2026-11-04T06:31:14+07:00",
+  "quality_measured": false,
+  "base_model": "Qwen/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "source_run_sha256": "fb02b49829db2858fcd817b283933a41837edf411ff8374f72e56aedbdf705b0",
+  "checkpoint_sha256": {
+    "adapter_model.safetensors": "a57464e4d87591abf5d75474b0de95dda45599f1da4a9ecf66b9f0fac590b921",
+    "adapter_config.json": "095615fcdb1c3cc892f1d467d9c5415024d62d60c0b9ac579d7b528793a1eec8",
+    "training.pt": "a716ff7a04ffeeb3da6915b8b97284085d894bbf9d2c3c4fe82b18fbfbeb40b6",
+    "progress.json": "81a067ffa4f44767c67fd4e28367b6607960b0227ccad7890cba92bd34a44e94"
+  },
+  "output_tensor_elements": 4205751296,
+  "source_tensor_elements": 4539265536,
+  "text_inventory": {
+    "tensor_count": 426,
+    "text_parameters": 4205751296,
+    "source_parameters": 4539265536,
+    "source_excluded_parameters": 333514240,
+    "control_excluded_parameters": 333514240,
+    "inventory_sha256": "c7f4ef9867abe146409383af515c14c63f92d5361b9b5cec39815c38aff015c6",
+    "policy": "Standard Qwen3.5 text runtime excludes vision and unused MTP tensors; compare every remaining name and logical shape with FP16 source and control."
+  },
+  "conservative_llm": 4337150976,
+  "conservative_total": 5138201600,
+  "quantization": {
+    "group_size": 64,
+    "bits": 4,
+    "mode": "affine"
+  },
+  "converter_sha256": "729f033768f1710389855062b4466b8bfbac08c4a4839b527c5ee45a0c9df943",
+  "method": "mlx_lm standard Qwen3.5 sanitize; CPU-merged FP16 source; control-matched affine 4-bit.",
+  "output_sha256": {
+    "model.safetensors": "07df457ccb3c222c1bf5997598b113bd99fa2de9c659f025cbdc8485eee73c5c",
+    "tokenizer_config.json": "86f01837a638275f2d3479804e79802aaff0e3ccef15e5f29dd6afbe6551daed",
+    "config.json": "8ab327d76d33b62e65eb233f300d0fdd5fd40c5bfad803143ffc00aa84f4b657",
+    "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+    "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+    "README.md": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6",
+    "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "model.safetensors.index.json": "5a3779ecc1a94f395f26612fdc9a491c1884250eda9353d214322717564a69c7"
+  }
+}

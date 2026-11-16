@@ -1,0 +1,361 @@
+{
+  "time": "2026-11-06T13:22:15+07:00",
+  "ticket": "T-042",
+  "summary": "outputs/v13-eng/t042-launch-01/terminal-summary.json",
+  "summary_sha256": "ed9fc388430c630a37bb7c3bc942ec07003bc6602adee66ff8ed46fa2b96d902",
+  "receipt_sha256": "82814f386723b6d047a9fc926896553170adca55c91ea2b4f1fd6a481c79f57c",
+  "collector_freeze_sha256": "c8746c03f16d17a354de119cd0b3c4b7d28bbd349f588929c2b78c7af1d62800",
+  "metrics": {
+    "status": "KernelWorkerStatus.ERROR",
+    "classification": "incomplete_or_failed",
+    "component_classification": "isolated_default_variation_strict_exact",
+    "complete": false,
+    "files": 25,
+    "bytes": 22141303,
+    "gpu_h": 0.46047888888888977,
+    "installer_error": {
+      "type": "ValueError",
+      "message": "Isolated subprocess failed: component-child"
+    },
+    "wrapper_error": null,
+    "final_provenance_error": {
+      "type": "ValueError",
+      "message": "Final isolated provenance gate failed"
+    },
+    "final_source_error": null,
+    "component_error": null,
+    "routes": 6,
+    "comparisons": [
+      {
+        "name": "D1-S1",
+        "exact": false,
+        "changed_tensor_count": 1,
+        "changed_element_count": 15652,
+        "max_abs": 2.384185791015625e-07,
+        "all_tensor_bytes_equal": false,
+        "exact_values_different_bytes": [],
+        "max_normalized_l2": 2.1556410169009656e-05
+      },
+      {
+        "name": "D1-D2",
+        "exact": false,
+        "changed_tensor_count": 1,
+        "changed_element_count": 7926,
+        "max_abs": 2.384185791015625e-07,
+        "all_tensor_bytes_equal": false,
+        "exact_values_different_bytes": [],
+        "max_normalized_l2": 1.5597137260560357e-05
+      },
+      {
+        "name": "S1-S2",
+        "exact": true,
+        "changed_tensor_count": 0,
+        "changed_element_count": 0,
+        "max_abs": 0,
+        "all_tensor_bytes_equal": true,
+        "exact_values_different_bytes": [],
+        "max_normalized_l2": 0.0
+      },
+      {
+        "name": "D1-D3",
+        "exact": false,
+        "changed_tensor_count": 1,
+        "changed_element_count": 7644,
+        "max_abs": 2.384185791015625e-07,
+        "all_tensor_bytes_equal": false,
+        "exact_values_different_bytes": [],
+        "max_normalized_l2": 1.5293822977400804e-05
+      },
+      {
+        "name": "S1-S3",
+        "exact": true,
+        "changed_tensor_count": 0,
+        "changed_element_count": 0,
+        "max_abs": 0,
+        "all_tensor_bytes_equal": true,
+        "exact_values_different_bytes": [],
+        "max_normalized_l2": 0.0
+      }
+    ],
+    "failed_checks": [
+      "installer_complete",
+      "wrapper_complete",
+      "exit_success",
+      "after_accepted",
+      "after_active_origins"
+    ],
+    "boundaries": {
+      "preimport": {
+        "accepted": true,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 0,
+        "mappings": 0,
+        "refusals": {
+          "metadata": [],
+          "modules": [],
+          "mappings": []
+        }
+      },
+      "before": {
+        "accepted": true,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 855,
+        "mappings": 35,
+        "refusals": {
+          "metadata": [],
+          "modules": [],
+          "mappings": []
+        }
+      },
+      "after": {
+        "accepted": false,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 1713,
+        "mappings": 47,
+        "refusals": {
+          "metadata": [],
+          "modules": [
+            {
+              "name": "triton._C.libtriton.amd",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.amd.hipblas",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.amd.passes",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.amd.passes.ttgpuir",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.gluon_ir",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.interpreter",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.ir",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.linear_layout",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.llvm",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.nvidia",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.nvidia.cublas",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.nvidia.passes",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.nvidia.passes.hopper",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.nvidia.passes.nvws",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.nvidia.passes.ttgpuir",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.nvidia.passes.ttnvgpuir",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.passes",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.passes.analysis",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.passes.common",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.passes.convert",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.passes.gluon",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.passes.llvmir",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.passes.ttgpuir",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.passes.ttir",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            },
+            {
+              "name": "triton._C.libtriton.proton",
+              "path": "/kaggle/temp/v13-eng-t042-exports-01/probe/venv/lib/python3.13/site-packages/triton/_C/libtriton.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins missing"
+              }
+            }
+          ],
+          "mappings": []
+        }
+      }
+    },
+    "startup": {
+      "preimport": {
+        "accepted": true,
+        "kind": "reviewed_early_failure",
+        "errors": [],
+        "complete_observation": true
+      },
+      "before": {
+        "accepted": true,
+        "kind": "reviewed_early_failure",
+        "errors": [],
+        "complete_observation": true
+      },
+      "after": {
+        "accepted": true,
+        "kind": "reviewed_early_failure",
+        "errors": [],
+        "complete_observation": true
+      }
+    },
+    "actual_child_startup_accepted": true
+  },
+  "claim_closed": true,
+  "source_commit": "885df05cea2da1500ca631d9072e9e48af0bcded",
+  "readiness_granted": false,
+  "model_or_targets": false,
+  "limitations": [
+    "Synthetic component only; no full-model cause or readiness",
+    "No training or BEST decision",
+    "Timings include observer/hash/profiler overhead"
+  ],
+  "next": "ARCH independent terminal review and separate prospective ticket decision"
+}

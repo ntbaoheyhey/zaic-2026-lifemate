@@ -1,0 +1,371 @@
+{
+  "source": "outputs/v11-p/v11-p-main-bm25-gold152-01.score.json",
+  "groups_by_control": {
+    "correct": {
+      "samples": 37,
+      "gain": 0,
+      "loss": 6,
+      "delta_contribution": -2.8947368421052633
+    },
+    "extra_calls": {
+      "samples": 18,
+      "gain": 2,
+      "loss": 3,
+      "delta_contribution": -0.27412280701754377
+    },
+    "wrong_tool": {
+      "samples": 42,
+      "gain": 8,
+      "loss": 0,
+      "delta_contribution": 3.776629072681705
+    },
+    "wrong_argument": {
+      "samples": 32,
+      "gain": 6,
+      "loss": 2,
+      "delta_contribution": 2.4122807017543857
+    },
+    "missing_read": {
+      "samples": 5,
+      "gain": 1,
+      "loss": 0,
+      "delta_contribution": 0.4385964912280701
+    },
+    "intent_or_incomplete": {
+      "samples": 10,
+      "gain": 4,
+      "loss": 0,
+      "delta_contribution": 2.3026315789473686
+    },
+    "false_empty": {
+      "samples": 7,
+      "gain": 1,
+      "loss": 0,
+      "delta_contribution": 0.6578947368421053
+    },
+    "needs_clarification": {
+      "samples": 1,
+      "gain": 0,
+      "loss": 1,
+      "delta_contribution": -0.4385964912280701
+    }
+  },
+  "candidate_group_counts": {
+    "correct": 42,
+    "extra_calls": 19,
+    "intent_or_incomplete": 13,
+    "wrong_argument": 35,
+    "wrong_tool": 26,
+    "missing_read": 3,
+    "false_empty": 10,
+    "needs_clarification": 4
+  },
+  "transitions": [
+    {
+      "from": "correct",
+      "to": "correct",
+      "samples": 31
+    },
+    {
+      "from": "correct",
+      "to": "extra_calls",
+      "samples": 3
+    },
+    {
+      "from": "correct",
+      "to": "intent_or_incomplete",
+      "samples": 1
+    },
+    {
+      "from": "correct",
+      "to": "needs_clarification",
+      "samples": 1
+    },
+    {
+      "from": "correct",
+      "to": "wrong_argument",
+      "samples": 1
+    },
+    {
+      "from": "extra_calls",
+      "to": "correct",
+      "samples": 1
+    },
+    {
+      "from": "extra_calls",
+      "to": "extra_calls",
+      "samples": 13
+    },
+    {
+      "from": "extra_calls",
+      "to": "wrong_argument",
+      "samples": 3
+    },
+    {
+      "from": "extra_calls",
+      "to": "wrong_tool",
+      "samples": 1
+    },
+    {
+      "from": "false_empty",
+      "to": "correct",
+      "samples": 1
+    },
+    {
+      "from": "false_empty",
+      "to": "false_empty",
+      "samples": 6
+    },
+    {
+      "from": "intent_or_incomplete",
+      "to": "correct",
+      "samples": 3
+    },
+    {
+      "from": "intent_or_incomplete",
+      "to": "extra_calls",
+      "samples": 1
+    },
+    {
+      "from": "intent_or_incomplete",
+      "to": "intent_or_incomplete",
+      "samples": 4
+    },
+    {
+      "from": "intent_or_incomplete",
+      "to": "wrong_argument",
+      "samples": 2
+    },
+    {
+      "from": "missing_read",
+      "to": "missing_read",
+      "samples": 2
+    },
+    {
+      "from": "missing_read",
+      "to": "wrong_argument",
+      "samples": 3
+    },
+    {
+      "from": "needs_clarification",
+      "to": "wrong_tool",
+      "samples": 1
+    },
+    {
+      "from": "wrong_argument",
+      "to": "correct",
+      "samples": 3
+    },
+    {
+      "from": "wrong_argument",
+      "to": "false_empty",
+      "samples": 1
+    },
+    {
+      "from": "wrong_argument",
+      "to": "intent_or_incomplete",
+      "samples": 3
+    },
+    {
+      "from": "wrong_argument",
+      "to": "wrong_argument",
+      "samples": 22
+    },
+    {
+      "from": "wrong_argument",
+      "to": "wrong_tool",
+      "samples": 3
+    },
+    {
+      "from": "wrong_tool",
+      "to": "correct",
+      "samples": 3
+    },
+    {
+      "from": "wrong_tool",
+      "to": "extra_calls",
+      "samples": 2
+    },
+    {
+      "from": "wrong_tool",
+      "to": "false_empty",
+      "samples": 3
+    },
+    {
+      "from": "wrong_tool",
+      "to": "intent_or_incomplete",
+      "samples": 5
+    },
+    {
+      "from": "wrong_tool",
+      "to": "missing_read",
+      "samples": 1
+    },
+    {
+      "from": "wrong_tool",
+      "to": "needs_clarification",
+      "samples": 3
+    },
+    {
+      "from": "wrong_tool",
+      "to": "wrong_argument",
+      "samples": 4
+    },
+    {
+      "from": "wrong_tool",
+      "to": "wrong_tool",
+      "samples": 21
+    }
+  ],
+  "false_empty_cases": [
+    {
+      "id": "train_0966",
+      "control_category": "wrong_tool",
+      "control_score": 0.0,
+      "demos": 3,
+      "empty_demos": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "decoded_outputs": [
+        ""
+      ],
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0294",
+      "control_category": "false_empty",
+      "control_score": 0.0,
+      "demos": 3,
+      "empty_demos": 0,
+      "finish_reasons": [
+        "stop"
+      ],
+      "decoded_outputs": [
+        ""
+      ],
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1128",
+      "control_category": "false_empty",
+      "control_score": 0.0,
+      "demos": 3,
+      "empty_demos": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "decoded_outputs": [
+        ""
+      ],
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1125",
+      "control_category": "wrong_argument",
+      "control_score": 0.0,
+      "demos": 3,
+      "empty_demos": 0,
+      "finish_reasons": [
+        "stop"
+      ],
+      "decoded_outputs": [
+        "<tool_call>\n<function=medication.add>\n<parameter=name>\nThuốc bao tử\n</parameter>\n<parameter=times>\n[\"05:30\", \"19:00\"]\n</parameter>\n<parameter=days>\n\"daily\"\n</parameter>\n</function>\n</tool_call>",
+        ""
+      ],
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1066",
+      "control_category": "false_empty",
+      "control_score": 0.0,
+      "demos": 3,
+      "empty_demos": 2,
+      "finish_reasons": [
+        "stop"
+      ],
+      "decoded_outputs": [
+        ""
+      ],
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1270",
+      "control_category": "false_empty",
+      "control_score": 0.0,
+      "demos": 3,
+      "empty_demos": 0,
+      "finish_reasons": [
+        "stop"
+      ],
+      "decoded_outputs": [
+        ""
+      ],
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1478",
+      "control_category": "wrong_tool",
+      "control_score": 0.0,
+      "demos": 3,
+      "empty_demos": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "decoded_outputs": [
+        ""
+      ],
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1551",
+      "control_category": "false_empty",
+      "control_score": 0.0,
+      "demos": 3,
+      "empty_demos": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "decoded_outputs": [
+        ""
+      ],
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1084",
+      "control_category": "wrong_tool",
+      "control_score": 0.0,
+      "demos": 3,
+      "empty_demos": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "decoded_outputs": [
+        ""
+      ],
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1168",
+      "control_category": "false_empty",
+      "control_score": 0.0,
+      "demos": 3,
+      "empty_demos": 0,
+      "finish_reasons": [
+        "stop"
+      ],
+      "decoded_outputs": [
+        ""
+      ],
+      "stop_reason": "final_text"
+    }
+  ],
+  "false_empty_by_demo_empty_count": {
+    "1": 5,
+    "0": 4,
+    "2": 1
+  },
+  "false_empty_regressed": 4,
+  "false_empty_retained": 6,
+  "limitation": "Posthoc descriptive heuristic labels; categories are not causal; no policy/threshold/model selection. Source Rubin etal2022 and Min etal2022 in P11-004/011 support retrieval investigation only."
+}

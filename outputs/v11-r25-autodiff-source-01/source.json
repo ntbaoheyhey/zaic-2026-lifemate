@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-05T08:22:57+00:00",
+  "query": "Read MLX0.32.4 fast.cpp scaled_dot_product_attention kernel selection under global grad tracing",
+  "question": "Does global grad tracing switch SDPA even in frozen prefix blocks? Test precomputed frozenprefix31 versus original full-autodiff at same32tokens and same finalblock adapters,then inspect before advancing.",
+  "url": "https://raw.githubusercontent.com/ml-explore/mlx/v0.32.4/mlx/fast.cpp",
+  "authors": "Apple / MLX maintainers",
+  "year": 2026,
+  "quote": "bool is_training = detail::in_grad_tracing();",
+  "sha256": "ab38eb7d6f5d3faeaf4f9fe7a3ea2009ce724f30f59e6af208f975193d3d7580",
+  "scope": "Source supports a possible path difference;not yet causal localization."
+}

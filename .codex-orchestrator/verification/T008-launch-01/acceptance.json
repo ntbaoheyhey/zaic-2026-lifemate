@@ -1,0 +1,92 @@
+{
+  "task": "T008",
+  "at": "2026-11-02T19:43:10+07:00",
+  "status": "WAITING",
+  "model_job_active": true,
+  "job": {
+    "id": "G1-control-dev-B-gold-01",
+    "pid": 44118,
+    "identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id G1-control-dev-B-gold-01 --partition dev-B --purpose g1-confirmation --log outputs/logs/g1-control-dev-b-gold-01-worker.log --output outputs/g1-control-dev-b-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+    "worker_pid": 44121,
+    "worker_identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+    "cmd": [
+      ".venv-full/bin/python",
+      "-m",
+      "lifemate.cli",
+      "infer",
+      "--root",
+      "/Users/bao/Downloads/train+public_test",
+      "--manifest",
+      "outputs/dev-ab.json",
+      "--partition",
+      "dev-B",
+      "--backend",
+      "mlx",
+      "--controller",
+      "baseline",
+      "--model",
+      "models/qwen3.5-4b-4bit",
+      "--timeout",
+      "30",
+      "--max-tokens",
+      "256",
+      "--resume",
+      "--output",
+      "outputs/g1-control-dev-b-gold-01.jsonl"
+    ],
+    "log": "outputs/logs/g1-control-dev-b-gold-01-worker.log",
+    "output": "outputs/g1-control-dev-b-gold-01.jsonl",
+    "started": "2026-11-02T19:37:59+07:00",
+    "estimate": "unknown until measured",
+    "partition": "dev-B"
+  },
+  "counts": {
+    "jsonl": 27,
+    "traces.jsonl": 27
+  },
+  "recheck_after_s": 1200,
+  "commit": "e7d80c4dba20fcfd0908a7650a606546279cad70",
+  "remote_head": "e7d80c4dba20fcfd0908a7650a606546279cad70",
+  "reservation_commit": "bf4b9bf48bc59f67a3fc151b484fb48a294eb660",
+  "tests": {
+    "unittest": 225,
+    "skips": 0,
+    "ruff": "PASS",
+    "format": "PASS",
+    "default_cli_mock_parse": "baseline, flags OFF; no dataset/model/environment loaded"
+  },
+  "criteria": [
+    {
+      "criterion": "Reservation + both runs journaled, dev-B counter exactly 2",
+      "status": "PARTIAL",
+      "evidence": "reserve_g1_pair.py exit0; pair+both member reservation events journaled before launch; dev_b_uses=2; control active and candidate unstarted; final run aggregates pending"
+    },
+    {
+      "criterion": "G1 decision with all v3 section7.3 checks in research/lifemate",
+      "status": "PENDING",
+      "evidence": "g1-preflight-gate-01.json has all5 dev-A checks PASS. Both80 dev-B runs and final G1 decision are pending; no gate falsely marked passed"
+    },
+    {
+      "criterion": "If passed: default switched with tests; full suite + Ruff green",
+      "status": "PENDING_G1",
+      "evidence": "CLI default baseline confirmed by mocked real parser; full225 tests/no skips and Ruff green. Switch deferred until G1 decision"
+    },
+    {
+      "criterion": "Commit pushed",
+      "status": "PASS",
+      "evidence": "e7d80c4dba20fcfd0908a7650a606546279cad70 matches origin/codex/lifemate-autopilot; clean worktree; reservation and launch commits pushed"
+    }
+  ],
+  "invariants": {
+    "source_and_pair_fingerprints_unchanged": true,
+    "split_queue_prompt_unchanged": true,
+    "historical_journal_prefix_preserved": true,
+    "validation_uses": 0,
+    "candidate_unstarted": true,
+    "run_provenance_matches": true,
+    "live_job_identity_matches": true,
+    "raw_artifacts_ignored": true,
+    "dev_b_uses": 2
+  },
+  "followups": []
+}

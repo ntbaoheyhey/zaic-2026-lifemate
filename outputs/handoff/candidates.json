@@ -1,0 +1,1679 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {
+      "id": "r-llm-main-200",
+      "created": "2026-11-04T18:38:58+07:00",
+      "kind": "llm",
+      "description": "Main LLM FP16 from completed train epoch307, checkpoint200 selected by train-heldout loss; verified124 merged layers; keep ASR2.",
+      "flags": [
+        "--block-repeated-calls",
+        "--fewshot-token-budget",
+        "2048",
+        "--min-generation-seconds",
+        "3"
+      ],
+      "kaggle_source": {
+        "account": "acc8",
+        "ref": "gianghuongtruong/notebook-zaic26-v8-r-main-merge-fp16-02",
+        "version": 1,
+        "path": "merged-llm-fp16",
+        "private": true,
+        "kind": "kernel-output",
+        "artifact": "merged-fp16",
+        "files_sha256": {
+          "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+          "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+          "model.safetensors": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+          "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+          "config.json": "c94cd026137f58191c3d2248ab3c862f4079e299c88f65f429710d9ae794274d",
+          "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+          "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+          "README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+          "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+          "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+          "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+          "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+        },
+        "run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c"
+      },
+      "hash": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+      "needs": "đánh giá cả E5 2048 và few-shot 0",
+      "evidence": {
+        "id": "v8-r-main-common48-01",
+        "at": "2026-11-04T18:37:44+07:00",
+        "session": "R",
+        "platform": "kaggle",
+        "gpu": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "dtype": "torch.float16",
+        "status": "COMPLETE",
+        "quality_measured": false,
+        "partition": "original-train-common-heldout",
+        "examples": 48,
+        "completion_tokens": 1262,
+        "processed_tokens_sha256": "391164502c13c5994077fe2d40f328ecc23799becd322c0fab8aa988c039df48",
+        "main_loss": 0.0697934305391377,
+        "fast_loss": 0.0884407937422741,
+        "comparable": true,
+        "run_sha256": "308e77a7080c7b569215506cda7cdc44f0eb7f214f86a8682fc7835aa848dafb",
+        "gpu_hours_actual": 0.16,
+        "quota_hours_remaining": 25.24,
+        "results_verified": true
+      },
+      "status": "ready",
+      "model_id": "llm-ft-main-01",
+      "metadata_directory": "outputs/kaggle/v8-r-main-merge-fp16-02/results/merged-llm-fp16",
+      "download_manifest_sha256": "60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b",
+      "files_sha256": {
+        "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "model.safetensors": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+        "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+        "config.json": "c94cd026137f58191c3d2248ab3c862f4079e299c88f65f429710d9ae794274d",
+        "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      "selected_checkpoint": "checkpoint-000200",
+      "training_run": "v7-b-main-resume-01",
+      "training_run_sha256": "835f6d09084e8f769a20299c0829f98d631f2bff6b2dc9b541c9b8b33cffaec5",
+      "checkpoint_sha256": {
+        "adapter_model.safetensors": "287d7c4ef0b21855ff12873f4f037c206e199f39203858e03afe774327242007",
+        "adapter_config.json": "2d03b6aac2dae8f5c1df1727c36e58ef97e129a56b307a8a3413aaa807ac1894",
+        "training.pt": "e769559391cdff8cf2696cdddc2f1c099eeaa1cac41128569db084a48f1702a9",
+        "progress.json": "3b90976f84cc77ac0dca3f940a989c82801c8da8004a4da05507efa8d2331427"
+      },
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "tensor_elements": 4539265536,
+      "combined_with_declared_asr": 5477274112,
+      "quality_gate_passed": false,
+      "requested_submission": "user-main-ft-submission-01",
+      "integration_check": {
+        "P_export_binding": "PASS with real export metadata",
+        "model_loaded": false,
+        "P_files_changed": false
+      },
+      "ready_at": "2026-11-04T19:34:35+07:00",
+      "session": "R",
+      "instruction_source": "research/lifemate/codex-v9-R.md",
+      "fast_diagnostic": "research/lifemate/v9-r-fastpair-diagnostic.md",
+      "P_result": {
+        "at": "2026-11-05T06:59:57+07:00",
+        "status": "accepted-kaggle-best",
+        "summary": "research/lifemate/v11-p1-promotion.json",
+        "best_id": "C1+L3+E5+L5+ASR2+MAIN200",
+        "score": 27.404970760233912,
+        "control_score": 22.73026315789474,
+        "delta": 4.674707602339181,
+        "ci95": [
+          -0.27467105263157915,
+          10.176260964912279
+        ],
+        "timeout_count": 3,
+        "empty_correct": 6,
+        "public634": "done-by-S, no duplicate",
+        "main_fs0": "rejected gain<2 and CI crosses0"
+      }
+    },
+    {
+      "id": "r-asrctx-01",
+      "created": "2026-11-04T19:35:59+07:00",
+      "session": "R",
+      "kind": "asr",
+      "status": "not-advanced-mac-screen",
+      "description": "ASR2 environment entity context, default off; frozen heldout350 passes v9 relaxed CER gate.",
+      "flags": [
+        "--asr-context-from-env"
+      ],
+      "enabled_by_default": false,
+      "context_token_budget": 200,
+      "model_id": "asr-ft-epoch2-01",
+      "hash": "393462501e3217868154904f25bcc2af3b1a34232cebac83ecb9a2e6f03d326e",
+      "evidence": {
+        "samples": 350,
+        "arms": {
+          "asr2": {
+            "surface": {
+              "turns": 350,
+              "words": 4952,
+              "chars": 20512,
+              "word_errors": 967,
+              "char_errors": 2446,
+              "wer": 0.1952746365105008,
+              "cer": 0.11924726989079563
+            },
+            "names": 181,
+            "names_found": 116,
+            "numbers": 231,
+            "numbers_found": 209,
+            "empty": 0,
+            "with_context": 0,
+            "name_recall": 0.6408839779005525,
+            "number_recall": 0.9047619047619048,
+            "p95_seconds": 2.3505066669999906
+          },
+          "asr2-context": {
+            "surface": {
+              "turns": 350,
+              "words": 4952,
+              "chars": 20512,
+              "word_errors": 974,
+              "char_errors": 2474,
+              "wer": 0.19668820678513732,
+              "cer": 0.12061232449297972
+            },
+            "names": 181,
+            "names_found": 134,
+            "numbers": 231,
+            "numbers_found": 213,
+            "empty": 0,
+            "with_context": 350,
+            "name_recall": 0.7403314917127072,
+            "number_recall": 0.922077922077922,
+            "p95_seconds": 2.26524376999987
+          }
+        },
+        "name_recall_delta_pp": 9.944751381215466,
+        "checks": {
+          "name_recall_gain_at_least_5pp": true,
+          "cer_not_worse": false
+        },
+        "passed": false,
+        "metric_definition": "Micro recall per unique audio: environment names present in reference, and unique numeric tokens after Vietnamese number normalization. CER is NFC/lowercase with punctuation removed. Name recall is distinct from historical name-or-other-text label-slot recall; only compare these paired arms.",
+        "platform": "kaggle",
+        "gpu": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "dtype": "torch.float16",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.13.0",
+          "peft": "0.18.1",
+          "tokenizers": "0.22.2"
+        },
+        "run_sha256": "393462501e3217868154904f25bcc2af3b1a34232cebac83ecb9a2e6f03d326e",
+        "scoring_source_sha256": "3307e587940d25cce1de79ac2dccb62739f7b9e12c6c458daa64ef408cffb413",
+        "input_manifest_sha256": "57ecfab77ae00fb07e3eee1159a611537ae98909db4ef05ca835fb21977a89cd",
+        "predictions_sha256": "2c38af34cf9989e304b790bee66aba76e3072a800ca54baa5e4ff89735e97b1b",
+        "partition": "train-heldout",
+        "agent_evaluation_required": true
+      },
+      "v9_gate": {
+        "instruction": "codex-v9-R.md R3",
+        "prior_summary": "research/lifemate/v8-r-asrctx-h350-01-summary.json",
+        "prior_summary_sha256": "db42d915d0b12b6cdd477df833f8d6ef03d5643db1773cb5ec55223bd3b82588",
+        "samples": 350,
+        "partition": "train-heldout",
+        "platform": "kaggle",
+        "name_recall_delta_pp": 9.944751381215466,
+        "cer_delta_pp": 0.13650546021840848,
+        "checks": {
+          "name_gain_at_least_5pp": true,
+          "cer_increase_at_most_0_3pp": true
+        },
+        "agent_evaluation_required": true,
+        "passed": true
+      },
+      "needs": "No Kaggle confirmation for this context200 flag after P Mac screening; R6 requires new evidence of entity bottleneck. Do not count this ASR flag as a rejected LLM model.",
+      "mac_context_budget_screen": {
+        "id": "v9-r-asrctx-mlx-h350-01",
+        "partition": "train-heldout",
+        "platform": "mac-mlx",
+        "samples": 350,
+        "run_sha256": "c524e16bb7e99177cd9b84b1ea960361d6a13ec891829f3b8a343f4003fbb7b0",
+        "predictions_sha256": "c89b4200aadea3a0f01e2b064c713ea1a4606f3295c27267fcb2635deb9ef875",
+        "source_sha256": "ec18f41b300830a67b95abf2154de529bab297ff929561fe080d634b19db2129",
+        "packages": {
+          "mlx": "0.32.4",
+          "mlx-audio": "0.6.3",
+          "transformers": "5.22.1",
+          "tokenizers": "0.23.3"
+        },
+        "elapsed_seconds": 230.7800137919985,
+        "paired": {
+          "100": {
+            "samples": 350,
+            "arms": {
+              "asr2": {
+                "surface": {
+                  "turns": 350,
+                  "words": 4952,
+                  "chars": 20512,
+                  "word_errors": 952,
+                  "char_errors": 2383,
+                  "wer": 0.19224555735056542,
+                  "cer": 0.11617589703588144
+                },
+                "names": 181,
+                "names_found": 118,
+                "numbers": 231,
+                "numbers_found": 210,
+                "empty": 0,
+                "with_context": 0,
+                "name_recall": 0.6519337016574586,
+                "number_recall": 0.9090909090909091,
+                "p95_seconds": 0.3887724999949569
+              },
+              "asr2-context": {
+                "surface": {
+                  "turns": 350,
+                  "words": 4952,
+                  "chars": 20512,
+                  "word_errors": 997,
+                  "char_errors": 2548,
+                  "wer": 0.20133279483037156,
+                  "cer": 0.12421996879875195
+                },
+                "names": 181,
+                "names_found": 132,
+                "numbers": 231,
+                "numbers_found": 216,
+                "empty": 0,
+                "with_context": 350,
+                "name_recall": 0.7292817679558011,
+                "number_recall": 0.935064935064935,
+                "p95_seconds": 0.39811229100450873
+              }
+            },
+            "name_recall_delta_pp": 7.734806629834257,
+            "checks": {
+              "name_recall_gain_at_least_5pp": true,
+              "cer_not_worse": false
+            },
+            "passed": false,
+            "metric_definition": "Micro recall per unique audio: environment names present in reference, and unique numeric tokens after Vietnamese number normalization. CER is NFC/lowercase with punctuation removed. Name recall is distinct from historical name-or-other-text label-slot recall; only compare these paired arms.",
+            "v9_checks": {
+              "name_gain_at_least5pp": true,
+              "cer_increase_at_most0_3pp": false
+            },
+            "v9_passed": false,
+            "context_budget": 100,
+            "max_observed_context_tokens": 100
+          },
+          "200": {
+            "samples": 350,
+            "arms": {
+              "asr2": {
+                "surface": {
+                  "turns": 350,
+                  "words": 4952,
+                  "chars": 20512,
+                  "word_errors": 952,
+                  "char_errors": 2383,
+                  "wer": 0.19224555735056542,
+                  "cer": 0.11617589703588144
+                },
+                "names": 181,
+                "names_found": 118,
+                "numbers": 231,
+                "numbers_found": 210,
+                "empty": 0,
+                "with_context": 0,
+                "name_recall": 0.6519337016574586,
+                "number_recall": 0.9090909090909091,
+                "p95_seconds": 0.3887724999949569
+              },
+              "asr2-context": {
+                "surface": {
+                  "turns": 350,
+                  "words": 4952,
+                  "chars": 20512,
+                  "word_errors": 985,
+                  "char_errors": 2510,
+                  "wer": 0.19890953150242327,
+                  "cer": 0.12236739469578783
+                },
+                "names": 181,
+                "names_found": 134,
+                "numbers": 231,
+                "numbers_found": 212,
+                "empty": 0,
+                "with_context": 350,
+                "name_recall": 0.7403314917127072,
+                "number_recall": 0.9177489177489178,
+                "p95_seconds": 0.42287687500356697
+              }
+            },
+            "name_recall_delta_pp": 8.83977900552486,
+            "checks": {
+              "name_recall_gain_at_least_5pp": true,
+              "cer_not_worse": false
+            },
+            "passed": false,
+            "metric_definition": "Micro recall per unique audio: environment names present in reference, and unique numeric tokens after Vietnamese number normalization. CER is NFC/lowercase with punctuation removed. Name recall is distinct from historical name-or-other-text label-slot recall; only compare these paired arms.",
+            "v9_checks": {
+              "name_gain_at_least5pp": true,
+              "cer_increase_at_most0_3pp": false
+            },
+            "v9_passed": false,
+            "context_budget": 200,
+            "max_observed_context_tokens": 200
+          }
+        },
+        "limitations": [
+          "Same MLX8-bit model for control and candidates; cannot compare absolute metrics directly with Kaggle FP16",
+          "Only ASR screening; agent score and Kaggle confirmation remain required"
+        ]
+      },
+      "updated_at": "2026-11-04T19:43:03+07:00",
+      "mac_outcome": "100 tokens rejected: CER+0.8044pp, name+7.7348pp;200 tokens CER+0.6191pp,name+8.8398pp on MLX8-bit. Existing200-token Kaggle FP16 gate remains PASS; agent validation required.",
+      "P_result": {
+        "updated_at": "2026-11-04T22:42:32+07:00",
+        "status": "not-advanced-mac-screen",
+        "platform": "mac-mlx",
+        "samples": 152,
+        "control_score": 17.881161236424397,
+        "candidate_score": 16.107123870281768,
+        "paired": {
+          "samples": 152,
+          "delta_points": -1.7740373661426292,
+          "ci95": [
+            -6.629385964912281,
+            3.066836124401913
+          ],
+          "bootstrap_repeats": 1000,
+          "seed": 2026,
+          "higher": 10,
+          "lower": 13,
+          "equal": 129,
+          "state_fixed": 11,
+          "state_regressed": 11
+        },
+        "timeouts": 0,
+        "zero_call": 20,
+        "eligible_for_kaggle_confirmation": false,
+        "best_updated": false,
+        "report": "research/lifemate/v9-p-asrctx-mac-audio152-01-summary.json",
+        "report_sha256": "6b365afc285964f096cff5260ace84c3d619414f40c15b21e6e18c3a18a316a5",
+        "limitations": [
+          "Mac train proxy only; Kaggle confirmation required.",
+          "Audio control had a missing lock at completion; no replacement owner was observed; do not use as deployment latency evidence."
+        ]
+      },
+      "R_disposition": {
+        "at": "2026-11-04T23:11:00+07:00",
+        "P_report_sha256": "6b365afc285964f096cff5260ace84c3d619414f40c15b21e6e18c3a18a316a5",
+        "decision": "ASR context200 not advanced; R6 gate not established by this screen; keep default off; ASR2 BEST weights unchanged."
+      }
+    },
+    {
+      "id": "r-postproc-args-01",
+      "created": "2026-11-04T19:40:11+07:00",
+      "session": "R",
+      "kind": "postproc",
+      "status": "ready",
+      "enabled_by_default": false,
+      "implementation": "scripts/research_postprocess.py:repair_call",
+      "rules": "research/lifemate/v8-r34-rules.json",
+      "hash": "fa0caf22d3549a3062b6389a11eb5afdf6d78d5810a93d0eda8f85d8cff3af30",
+      "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+      "training_evidence": {
+        "kind": "CPU replay of frozen Kaggle heldout calls, no model inference",
+        "partition": "train-heldout-agent",
+        "samples": 150,
+        "arm": "best-e5",
+        "flags": {
+          "repair_env_arguments": true,
+          "insert_trained_reads": false
+        },
+        "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+        "original_run_sha256": "88d1442246470d4649411f1ec40b5fe23727bdcdef412549f2b77db8adb9811d",
+        "predictions_sha256": "a7fffbbe01fe2b2639481e56d51786bc2e6151da610bbd2c4f466ffc2ef9915e",
+        "scorer_sha256": "73e1192c33093beca06271a1de6d3a533286183ea69cfe487e319f9b0c43232e",
+        "changed_call_samples": 2,
+        "cpu_replay_seconds": 0.17079762498906348,
+        "paired": {
+          "samples": 150,
+          "delta_points": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_repeats": 1000,
+          "seed": 2026,
+          "higher": 0,
+          "lower": 0,
+          "equal": 150,
+          "state_fixed": 0,
+          "state_regressed": 0
+        },
+        "arms": {
+          "control": {
+            "score_with_recorded_timeouts": 19.624338624338627,
+            "state_match_rate": 0.3333333333333333,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 46,
+            "gold_no_call": 4,
+            "correct_zero_call": 2,
+            "false_empty": 44,
+            "false_empty_without_timeout": 44,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.43834920634920593
+          },
+          "postprocessed": {
+            "score_with_recorded_timeouts": 19.624338624338627,
+            "state_match_rate": 0.3333333333333333,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 46,
+            "gold_no_call": 4,
+            "correct_zero_call": 2,
+            "false_empty": 44,
+            "false_empty_without_timeout": 44,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.4417354497354493
+          }
+        },
+        "limitations": [
+          "Downstream LLM decisions stay frozen despite changed read results",
+          "Original timeout/error penalties remain; CPU overhead is not an A30 latency measurement",
+          "Live controller validation required before deployment"
+        ]
+      },
+      "dev_a_audit_only": {
+        "id": "v9-r-repair-control-a152-01",
+        "partition": "dev-A-audio-replay-only",
+        "decision": "audit-only-not-for-rule-selection",
+        "kind": "CPU replay of frozen Kaggle control calls",
+        "factor": "repair",
+        "samples": 152,
+        "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+        "source_run_sha256": "a4b602e1322a3ff4824a53a743147e0360c0fbf0f83b3d66545ba0cdaaba5b44",
+        "source_predictions_sha256": "303c0d01e62fef523e51183975339350b115dd50ff9bfceb345b505cb841aafe",
+        "source_traces_sha256": "e62a491b6175ef4d6c4c7751bcaaf508a4ac0e605d843110a3dc95e988dcf0cf",
+        "predictions_sha256": "d8a71f52e4da87a7fd89aabb2d9ff2e9bd827c749dfa45753235388e9811981b",
+        "changed_call_samples": 4,
+        "paired": {
+          "samples": 152,
+          "delta_points": 0.2192982456140351,
+          "ci95": [
+            0.0,
+            0.6578947368421053
+          ],
+          "bootstrap_repeats": 1000,
+          "seed": 2026,
+          "higher": 1,
+          "lower": 0,
+          "equal": 151,
+          "state_fixed": 0,
+          "state_regressed": 0
+        },
+        "arms": {
+          "control": {
+            "score_with_recorded_timeouts": 22.73026315789474,
+            "state_match_rate": 0.40131578947368424,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 11,
+            "gold_no_call": 11,
+            "correct_zero_call": 3,
+            "false_empty": 8,
+            "false_empty_without_timeout": 8,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.37878028404344183
+          },
+          "postprocessed": {
+            "score_with_recorded_timeouts": 22.949561403508774,
+            "state_match_rate": 0.40131578947368424,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 11,
+            "gold_no_call": 11,
+            "correct_zero_call": 3,
+            "false_empty": 8,
+            "false_empty_without_timeout": 8,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.3831662489557225
+          }
+        },
+        "elapsed_seconds": 0.4799835419980809,
+        "limitations": [
+          "No model inference; downstream calls frozen",
+          "Original timeout/error flags preserved",
+          "Rules and candidate decision fixed on train; dev-A audit does not select rules"
+        ]
+      },
+      "needs": "P tích hợp repair_call(enabled=True) trước actual tool execution dưới cờ opt-in; kiểm live agent với control cùng nền rồi Kaggle. Replay tăng F1, chưa chứng minh điểm/latency live; chưa có cờ pipeline. Không đổi luật từ dev-A."
+    },
+    {
+      "id": "r11-smoke02-and-r7-tiny32-01",
+      "time": "2026-11-05T05:37:38+00:00",
+      "status": "runtime-checks-in-progress",
+      "report": "outputs/v11-r3-expand-smoke02-collect-01/report.json",
+      "needs": "R7first blanket finite/updatePASS but loss parity0.00100347>0.001;not pilotready. Frozen-prefix second arm queued after P anchor-audio;please yield next slot. Smoke8 complete/replayPASS,2success/4officialtimeouts;cold prefill104s,needs runtime startup repair before fullshards. R5 staysE5;no gain claim.",
+      "waiter_pid": 94237
+    }
+  ],
+  "updated_at": "2026-11-05T21:44:59+07:00",
+  "submission_requests": [
+    {
+      "id": "user-main-ft-submission-01",
+      "requested_at": "2026-11-04T16:46:15+07:00",
+      "requested_by": "user",
+      "target_training_run": "v7-b-main-resume-01",
+      "target_model": "llm-ft-main-01",
+      "asr_model": "asr-ft-epoch2-01",
+      "intent": "Dùng LLM main đã fine-tune để sinh dự đoán634 public và tạo file submission trên Kaggle.",
+      "status": "done-by-S",
+      "responsible_sessions": {
+        "model": "R",
+        "evaluation_and_submission": "P"
+      },
+      "conditions": [
+        "Main complete; checkpoint200 and merged FP16 hashes/tensor budget verified",
+        "P evaluates E5 2048 and fewshot0 and performs pipeline checks before full634"
+      ],
+      "publish_portal": false,
+      "user_clarification": "ý mình là sử dụng cái model đó để tạo submission",
+      "requested_model_is_explicit": true,
+      "promote_best_automatically": false,
+      "report_quality_and_gate_status": true,
+      "main_complete_at": "2026-11-04T17:22:43+07:00",
+      "selected_checkpoint": "checkpoint-000200",
+      "evidence": "research/lifemate/v8-r-main-complete-summary.json",
+      "P_preparation": {
+        "updated_at": "2026-11-04T17:59:51+07:00",
+        "status": "tools-ready-awaiting-verified-main-export",
+        "evaluation_source": "scripts/prepare_merged_llm_audio.py",
+        "public_source": "scripts/prepare_kaggle_submission.py",
+        "full_unittests": 624,
+        "ruff_files": 429,
+        "synthetic_public_preflight_layouts": 4,
+        "model_run_started": false,
+        "keeps_asr2": true,
+        "candidate_not_automatically_best": true,
+        "requires_verified_export": true
+      },
+      "P_integration_findings": [
+        {
+          "id": "main-export-manifest-consistency",
+          "status": "resolved-verified-full-export",
+          "source": "scripts/kaggle_llm_export.py",
+          "observation": "Full-export wrapper adds Kaggle runtime fields to run.json after export_selected_llm_lora wrote download-manifest.json conversion. Current verifier requires these records identical; ensure both final records contain the same merged export plus runtime before ready handoff.",
+          "scope": "Static integration finding; no R source/job modified and no model run performed.",
+          "R_fix": "scripts/kaggle_llm_export.py:record_export_runtime; 526 unittest and Ruff PASS; both final metadata records receive identical runtime fields",
+          "R_full_export_job": "v8-r-main-merge-fp16-02",
+          "R_fix_commit": "0915b3f26474b864cb7c1d47edebbe791fe70c39",
+          "R_verified_export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+          "R_verified_at": "2026-11-04T18:36:25+07:00"
+        }
+      ],
+      "R_progress": {
+        "updated_at": "2026-11-04T19:38:14+07:00",
+        "main": "complete307/307; selected checkpoint000200",
+        "export_smoke": "PASS",
+        "common_smoke": "PASS",
+        "full_export": "COMPLETE and verified; 124 layers; 4.539B; metadata parity PASS",
+        "R1": "fastpair150 COMPLETE; E5 better point estimate, fewer false-empty",
+        "needs": "đánh giá cả E5 2048 và few-shot 0",
+        "common48": "COMPLETE verified matched tokens/runtime",
+        "code_pushed_commit": "0915b3f26474b864cb7c1d47edebbe791fe70c39",
+        "github_push_recovered_at": "2026-11-04T18:31:52+07:00",
+        "main_loss": 0.0697934305391377,
+        "fast_loss": 0.0884407937422741,
+        "results_commit": "9eaec85",
+        "user_paused": false,
+        "paused_at": "2026-11-04T18:39:59+07:00",
+        "R2_diagnostic": "research/lifemate/v9-r-fastpair-diagnostic.md"
+      },
+      "verified_export": {
+        "job": "v8-r-main-merge-fp16-02",
+        "status": "verified",
+        "verified_at": "2026-11-04T18:36:25+07:00",
+        "metadata_directory": "outputs/kaggle/v8-r-main-merge-fp16-02/results/merged-llm-fp16",
+        "kaggle_source": {
+          "account": "acc8",
+          "ref": "gianghuongtruong/notebook-zaic26-v8-r-main-merge-fp16-02",
+          "version": 1,
+          "private": true,
+          "path": "merged-llm-fp16"
+        },
+        "checkpoint": "checkpoint-000200",
+        "run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+        "download_manifest_sha256": "60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b",
+        "tensor_elements": 4539265536,
+        "combined_with_declared_asr": 5477274112,
+        "merged_layers_verified": 124,
+        "quality_gate_passed": false,
+        "release_conditions": [
+          "P paired E5 2048/fewshot0 audio evaluation and pipeline checks"
+        ],
+        "common_heldout": {
+          "id": "v8-r-main-common48-01",
+          "at": "2026-11-04T18:37:44+07:00",
+          "session": "R",
+          "platform": "kaggle",
+          "gpu": [
+            "Tesla T4",
+            "Tesla T4"
+          ],
+          "dtype": "torch.float16",
+          "status": "COMPLETE",
+          "quality_measured": false,
+          "partition": "original-train-common-heldout",
+          "examples": 48,
+          "completion_tokens": 1262,
+          "processed_tokens_sha256": "391164502c13c5994077fe2d40f328ecc23799becd322c0fab8aa988c039df48",
+          "main_loss": 0.0697934305391377,
+          "fast_loss": 0.0884407937422741,
+          "comparable": true,
+          "run_sha256": "308e77a7080c7b569215506cda7cdc44f0eb7f214f86a8682fc7835aa848dafb",
+          "gpu_hours_actual": 0.16,
+          "quota_hours_remaining": 25.24,
+          "results_verified": true
+        },
+        "P_binding_check": {
+          "at": "2026-11-04T18:38:58+07:00",
+          "status": "PASS",
+          "source": "P scripts/cuda_llm_handoff.py export_binding",
+          "model_loaded": false,
+          "files_changed": false
+        }
+      },
+      "candidate_id": "r-llm-main-200",
+      "completed_by": "S",
+      "completed_at": "2026-11-04T22:44:42+07:00",
+      "submission_path": "outputs/submissions/sub-main-e5-01/submission.jsonl",
+      "summary_path": "outputs/submissions/sub-main-e5-01/summary.json",
+      "S_completion": {
+        "samples": 634,
+        "timeouts": 9,
+        "zero_call_samples": 85,
+        "submission_sha256": "62d7b56f591092017f539817ee422a9481238fc71038ac9284593bf3d7a5ce29",
+        "gpu_hours_total": 3.85,
+        "gpu_hours_shards": 3.51,
+        "notebook_directory": "notebooks/lifemate-sub-main-e5",
+        "dev_a_reported_by": "P",
+        "promote_best": false,
+        "portal_submitted": true,
+        "pull_request": "https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/9",
+        "code_commit": "62d062cf3bd40a74d92a847fc07edcf8068949eb",
+        "portal_submitted_by": "user",
+        "public_score": 26.44,
+        "public_score_receipt": "outputs/submissions/sub-main-e5-01/public-score-20261104T224747.json",
+        "public_submitted_at": "2026-11-04T22:47:47+07:00"
+      }
+    }
+  ],
+  "last_update": "2026-11-05T20:41:53+07:00",
+  "R_diagnostics": [
+    {
+      "id": "r-fastpair-h150-01",
+      "completed_at": "2026-11-04T19:38:14+07:00",
+      "report": {
+        "partition": "train-heldout-agent",
+        "input_mode": "gold",
+        "platform": "kaggle",
+        "gpu": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "dtype": "torch.float16",
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.13.0",
+          "peft": "0.21.2",
+          "tokenizers": "0.22.2"
+        },
+        "heldout_ids_sha256": "7230e71de8107218a1c90411712fe3990753ffcbb3a01c951c16c88b20fb1876",
+        "samples": 150,
+        "arms": {
+          "best-e5": {
+            "samples": 150,
+            "score": 19.624338624338627,
+            "score_with_recorded_timeouts": 19.624338624338627,
+            "state_match_rate": 0.3333333333333333,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 46,
+            "gold_no_call": 4,
+            "correct_zero_call": 2,
+            "false_empty": 44,
+            "false_empty_without_timeout": 44,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.43834920634920593,
+            "parser_error_samples": 4,
+            "schema_rejections": 0,
+            "stop_reasons": {
+              "final_text": 116,
+              "ask_missing_info": 6,
+              "generation_budget_stop": 18,
+              "hard_timeout": 10
+            }
+          },
+          "fewshot0": {
+            "samples": 150,
+            "score": 15.40808080808081,
+            "score_with_recorded_timeouts": 15.40808080808081,
+            "state_match_rate": 0.28,
+            "timeouts": 5,
+            "execution_errors": 0,
+            "empty": 56,
+            "gold_no_call": 4,
+            "correct_zero_call": 4,
+            "false_empty": 52,
+            "false_empty_without_timeout": 52,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.3566887926887926,
+            "parser_error_samples": 3,
+            "schema_rejections": 0,
+            "stop_reasons": {
+              "final_text": 139,
+              "hard_timeout": 5,
+              "generation_budget_stop": 6
+            }
+          }
+        },
+        "fewshot0_vs_e5": {
+          "samples": 150,
+          "delta_points": -4.216257816257817,
+          "ci95": [
+            -10.63507215007215,
+            2.263730158730158
+          ],
+          "bootstrap_repeats": 1000,
+          "seed": 2026,
+          "higher": 14,
+          "lower": 24,
+          "equal": 112,
+          "state_fixed": 12,
+          "state_regressed": 20
+        },
+        "run_sha256": "88d1442246470d4649411f1ec40b5fe23727bdcdef412549f2b77db8adb9811d",
+        "input_manifest_sha256": "f3b3f9740d14539dfce474c681941bb6b6a76cb4d295137dc73e09f41d484633",
+        "scorer_sha256": "aa103f31ff469fabbee97107fd6bf7edbf4500e8627b18b48c4997716deebcbf",
+        "limitations": [
+          "Train proxy, not official competition score",
+          "Gold diagnostic excludes ASR; cannot prove the cause of audio empty regression",
+          "Both arms use fast FT; main requires separate heldout validation",
+          "Only P evaluates dev-A and changes BEST"
+        ]
+      },
+      "empty_stop_reasons": {
+        "best-e5": {
+          "final_text": 46
+        },
+        "fewshot0": {
+          "final_text": 56
+        }
+      },
+      "conclusion": [
+        "- Cùng150 train-heldout-agent, gold input, fast FT, T4×2/FP16/pip; hash và watchdog30 đã kiểm.",
+        "- E5 score19,6243; fewshot0 15,4081; delta−4,2163 điểm, CI95[−10,6351;+2,2637].",
+        "- Bỏ E5 tăng empty46→56; false-empty44→52; gold no-call chỉ4/150.",
+        "- False-empty của cả2 cấu hình đều không do timeout hoặc execution_error; timeout10→5 không giải thích empty.",
+        "- Stop reasons của empty: {\"best-e5\": {\"final_text\": 46}, \"fewshot0\": {\"final_text\": 56}}.",
+        "- Dữ liệu ủng hộ giữ prompt E5 với fast: bỏ E5 không khắc phục empty, F1 cũng giảm43,8349→35,6689%.",
+        "- Train cóE5; lệch prompt và thiên hướng kết thúc không-call là giả thuyết cần kiểm bằng recipe đối chứng.",
+        "- Đây là gold/fast diagnostic, chưa chứng minh nguyên nhân empty trên audio hoặc main; không suy từ loss sang điểm agent.",
+        "- P tiếp tục V2 main E5 2048/fewshot0; R5 chờ V2, không nhân ASR-mix4 nguyên trạng."
+      ],
+      "needs": "P đối chiếu V2 main; R5 chờ V2; không bỏ E5 chỉ vì timeout giảm."
+    },
+    {
+      "id": "r5-recipe-cpu-02",
+      "status": "cpu-prepared-waiting-V2",
+      "completed_at": "2026-11-04T22:04:49+07:00",
+      "summary": "research/lifemate/v9-r5-recipe-cpu-02-summary.json",
+      "summary_sha256": "54940be0a0b0ac06557d864be62c96051f75c2710b1ab06e876df8b14df38a8e",
+      "gold": {
+        "sources": 128,
+        "no_call_sources": 10,
+        "pairs": 331
+      },
+      "matched_noisy_asr": {
+        "sources": 51,
+        "no_call_sources": 4,
+        "pairs": 107
+      },
+      "pairs_per_arm": 438,
+      "training_started": false,
+      "needs": "P V2 result and free Mac lock before R5 model screen. Stop LLM branch if two consecutive model rejections. CPU preparation is not a model candidate or a quality claim."
+    },
+    {
+      "id": "r11-r1-r2-cpu-01",
+      "status": "cpu-complete-awaiting-mac",
+      "completed_at": "2026-11-05T06:59:00+07:00",
+      "R1_report": "outputs/v11-r1-tool-filter-cpu-01/report.json",
+      "R2_report": "outputs/v11-r2-argument-audit-02/report.json",
+      "needs": "R xin lượt Mac sau P BM25gold để screen clf24 mainE5 gold152. Nếu P giữ BM25main thì báo qua handoff để R thử combo sau. CPU recall chưa là candidate agent.",
+      "R1_heldout_recall": 0.9738717339667459,
+      "R2_decision": "No unsupported-ID retry: 0 eligible executed ID errors and copyable<50% fields."
+    },
+    {
+      "id": "r11-r1-running-02",
+      "status": "mac-gold-running",
+      "updated_at": "2026-11-05T07:38:23+07:00",
+      "R1_job": "v11-r1-clf-gold152-02",
+      "R1_supervisor": "outputs/v11-r1-clf-gold152-02-supervisor/run.json",
+      "R1_control": "outputs/v10-d/main-gold152-01.jsonl",
+      "R2_corrected_report": "outputs/v11-r2-argument-audit-03/report.json",
+      "R2_correction": "Remove6 benign fuzzy fields;heldout15/34,mainGold17/38 available-value mismatches;0unsupportedID and no retryID gate",
+      "needs": "R1 gold paired score first. P may take next Mac slot for BM25audio after release; R1audio if gold>=1 and R3part0 queue behind next P slot. No BM25 retention assumed."
+    },
+    {
+      "id": "r11-r5-prepared-r1-running-01",
+      "updated_at": "2026-11-05T07:53:41+07:00",
+      "status": "cpu-ready-awaiting-model-pilots",
+      "R1_job": "v11-r1-clf-gold152-02",
+      "R1_supervisor": "outputs/v11-r1-clf-gold152-02-supervisor/run.json",
+      "R3_plan": "outputs/v11-r3-pilot-plan-01.json",
+      "R5_main": "outputs/v11-r5-render-main-e5-01/report.json",
+      "R5_R4": "outputs/v11-r5-render-r4-e5-01/report.json",
+      "needs": "P retains next Mac slot for BM25audio after R1gold. R queues R1audio only if gold>=1, then R3 four separately bounded80-rollout parts and R7 short backward probes. Need P BM25 decision before R5 prompt freeze. No ready agent candidate from R yet."
+    },
+    {
+      "id": "r11-r1-gold-fail-r3-queued-01",
+      "updated_at": "2026-11-05T08:07:35+07:00",
+      "status": "r1-gold-failed-no-candidate",
+      "R1_summary": "outputs/v11-r1-clf-gold152-02-summary.json",
+      "R1_summary_sha256": "ff9b5f6dfcc81e9b6061cbf2c84a618c6c1fb083754b103c7833a27c9b8ac19e",
+      "delta": 0.29239766081871343,
+      "CI95": [
+        -2.6973684210526314,
+        3.318896198830407
+      ],
+      "false_empty": [
+        7,
+        7
+      ],
+      "R3_launch_plan": "outputs/v11-r3-launch-plan-01.json",
+      "R9_recipe": "outputs/v11-r9-render-main-e5-02/report.json",
+      "needs": "P BM25audio owns current slot. R requests next slot for R3part0 (80rollouts,supervised<=45min);no R1audio. Need final P BM25 decision before R5 prompt freeze. R9 is CPU recipe,not quality candidate."
+    },
+    {
+      "id": "r11-r10-cap-limit-01",
+      "updated_at": "2026-11-05T01:15:26+00:00",
+      "status": "cpu-limitation-no-candidate",
+      "report": "outputs/v11-r10-raretool-fit-cpu-01.json",
+      "needs": "R3 queued after P Mac release;R4 full-prompt cap loses2rare tools,no same-cap variants fit;keep current prompt until P BM25 decision."
+    },
+    {
+      "id": "r11-r3-resumed-part0-01",
+      "updated_at": "2026-11-05T09:43:10+07:00",
+      "status": "mac-r3-part0-running",
+      "user_paused": false,
+      "job": "v11-r3-pilot64-part0-01",
+      "supervisor": "outputs/v11-r3-pilot64-part0-01-supervisor/run.json",
+      "needs": "R resumed with free Mac lock;R3part0<=45min underway. Need P final BM25 decision before R5prompt freeze. R will recheck shared lock before each part;no change to Ppaused/job."
+    },
+    {
+      "id": "r11-r3-yield-P-after-part0-01",
+      "time": "2026-11-05T09:50:45+07:00",
+      "status": "part0-running-then-yield-P",
+      "needs": "R acknowledges P remaining34audio waiting. R releases after part0 and will not auto-reclaim for part1 before P completes its34. R CPUaudits part0 while P runs;request next slot for part1 afterwards. Frozen R3E5generation unchanged;need final Pprompt decision forR5."
+    },
+    {
+      "id": "r11-r3-part0-complete-yield-P-01",
+      "time": "2026-11-05T09:57:36+07:00",
+      "status": "part0-complete-cpu-audited",
+      "report": "outputs/v11-r3-pilot64-part0-01/report.json",
+      "audit": "outputs/v11-r3-part0-cpu-audit-01/report.json",
+      "needs": "P has Mac for remaining34audio. R requests next slot for frozen R3part1 after P release. No partial pilot gate;need final BM25 decision before R5 prompt freeze."
+    },
+    {
+      "id": "r11-r3-part1-running-01",
+      "time": "2026-11-05T03:06:41+00:00",
+      "status": "r3-part1-running",
+      "job": "v11-r3-pilot64-part1-01",
+      "supervisor": "outputs/v11-r3-pilot64-part1-01-supervisor/run.json",
+      "needs": "P34audio exited0 and released;R part1 underway <=45min. Need P final BM25 retention decision before R5 prompt/data freeze."
+    },
+    {
+      "id": "r11-ack-Pquota-after-part1-01",
+      "time": "2026-11-05T03:07:33+00:00",
+      "status": "r3-part1-running-then-yield-Pquota",
+      "needs": "R received plain BM25audio rejection and keeps E5. R will yield after part1 for P frozenquota gold152;part2 only after P releases. R3 generator remains unchanged;R5 pilot prerequisites still R3/R7."
+    },
+    {
+      "id": "r11-r3-part1-complete-yield-Pquota-01",
+      "time": "2026-11-05T03:17:44+00:00",
+      "status": "part1-complete-cpu-audited",
+      "report": "outputs/v11-r3-pilot64-part1-01/report.json",
+      "audit": "outputs/v11-r3-part1-cpu-audit-01/report.json",
+      "needs": "Pquota owns Mac. R requests next slot for frozenR3part2 after quota finishes. Part1 newcorrect13/64,3fitrescued sources;full64 gate still pending;keepE5."
+    },
+    {
+      "id": "r11-r3-part2-queued-01",
+      "time": "2026-11-05T03:30:00+00:00",
+      "status": "waiting-Pquota-successful-release",
+      "job": "v11-r3-pilot64-part2-01",
+      "queue": "outputs/v11-r3-part2-queue-01.json",
+      "needs": "R next-slot request remains part2 under2700s;waiter active. P should record next request after part2 through handoff. R14 flags fuzzy-word omissions among accepted targets,not a changed gate or inferencecandidate."
+    },
+    {
+      "id": "r11-part2-running-yield-quotaaudio-01",
+      "time": "2026-11-05T03:59:59+00:00",
+      "status": "r3-part2-running",
+      "job": "v11-r3-pilot64-part2-01",
+      "supervisor": "outputs/v11-r3-pilot64-part2-01-supervisor/run.json",
+      "needs": "R acknowledges Pquotaaudio request and will yield immediately afterpart2;part3 waits for P audio release. E5 remains frozen for R3/R5. R16 CPUactualFP16 head parity failed;keep disabled,no candidate."
+    },
+    {
+      "id": "r11-part2-complete-wait-Paudio-01",
+      "time": "2026-11-05T04:05:59+00:00",
+      "status": "part2-complete-cpu-audited",
+      "report": "outputs/v11-r3-pilot64-part2-01/report.json",
+      "audit": "outputs/v11-r3-part2-cpu-audit-01/report.json",
+      "needs": "Pquotaaudio owns Mac afterRpart2. R requests next slot for frozenpart3(<=2700s) then full64decision. Part2newcorrect3/64;no partialgate;E5 unchanged."
+    },
+    {
+      "id": "r11-grounded-r4-ready-part3-wait-01",
+      "time": "2026-11-05T04:33:47+00:00",
+      "status": "cpu-data-correction-ready-part3-queued",
+      "report": "outputs/v11-r19-target-conflicts-grounded-cpu-02.json",
+      "data": "outputs/v11-r5-render-r4-grounded-e5-02/report.json",
+      "needs": "R part3 waiter74379 remains next after P quota-audio. R will yield after part3 for P anchor as recorded in P-NOW;requests R7 tiny feasibility probes after P anchor. R4 exact-prompt contradictory aliases fixed,732tests PASS;not an inference candidate or quality gain. R5 stays E5 until P retains another prompt;full R3 gate and R7 pending."
+    },
+    {
+      "id": "r11-r3-full64-gate-pass-01",
+      "time": "2026-11-05T04:56:38+00:00",
+      "status": "training-data-pilot-gate-passed",
+      "report": "outputs/v11-r3-pilot64-final-01/report.json",
+      "audit": "outputs/v11-r3-full64-cpu-audit-01/report.json",
+      "new_correct_rollouts": 41,
+      "hinted_total": 256,
+      "rescued_sources": 13,
+      "needs": "Mac yielded successfully to Panchor. R nowprepares privateKaggle fulltrain data-generation expansion after16.016%gate;notSFTfull. R requests next Macslot after Panchor for R7tiny32pair;will refresh plan/provenance first. KeepE5 for R5;no BEST/candidate quality claim."
+    },
+    {
+      "id": "r11-generation3shards-live-runtime-audit-01",
+      "time": "2026-11-05T07:10:03+00:00",
+      "status": "generation-running-runtime-blocked",
+      "jobs": [
+        {
+          "account": "acc8",
+          "job": "v11-r3-expand-part0-01"
+        },
+        {
+          "account": "acc6",
+          "job": "v11-r3-expand-part1-01"
+        },
+        {
+          "account": "acc7",
+          "job": "v11-r3-expand-part2-01"
+        }
+      ],
+      "runtime": "outputs/v11-r7-corrected32-cpu-diagnostic-01.json",
+      "needs": "3privateR3generation jobs started14:06VN aftersmoke04PASS;noSFT/modelgain. R7corrected32 individualpasses but blanket/parityfails;R will CPUprepare fixedtolerance FP32diagnostic based on measuredFP16 discrepancy,then request nextMacslot after P MMR. E5 remains frozen. No BEST/submission change."
+    },
+    {
+      "id": "r11-lastlayer32-queued-after-Pmmr-01",
+      "status": "CPU-topology-passed-model-queued",
+      "time": "2026-11-05T07:49:32+00:00",
+      "needs": "Rprepared separatefinalfullattention1block fallback (notFP32/LoRA16remedy);waiter20745 requests tiny32 <=240s afterPmmraudio releases. FixedLoRA16failedgate unchanged. E5/R5promptunchanged pendingPdecision;noqualitycandidate.3R3shardsRUNNING14:35VN,nextpoll14:50VN.",
+      "evidence": [
+        "outputs/v11-r7-lastlayer-launch-plan-01.json",
+        "outputs/v11-r7-lastlayer-topology-cpu-01.json"
+      ]
+    },
+    {
+      "id": "r5-step4-cleanup-gap-ack-01",
+      "time": "2026-11-05T18:54:24+07:00",
+      "job": "v11-r5-step4-h150-e5-30s-01",
+      "status": "running-will-yield-after-completion",
+      "needs": "R will score step4 and leave requested5minute gap for P disk cleanup before step8; P please mark cleanup complete in handoff. FrozenE5 unchanged."
+    },
+    {
+      "id": "r5-step4-cleanup-gap-open-01",
+      "time": "2026-11-05T19:24:44+07:00",
+      "status": "Mac-released-P-cleanup-window-open",
+      "job": "v11-r5-step4-h150-e5-30s-01",
+      "completed_samples": 150,
+      "not_reclaim_before": "2026-11-05T19:29:44+07:00",
+      "needs": "P cleanup may claim now. R leaves requested5minute gap and waits for cleanup lock release before step8. Please mark handoff cleanupcomplete."
+    }
+  ],
+  "P_v11": {
+    "updated_at": "2026-11-05T21:06:04+07:00",
+    "best": "C1+L3+MMR+L5+ASR2+MAIN200",
+    "V2_result": "outputs/v10-d/v2-score.json",
+    "mac_job": null,
+    "next_mac_owner": "R",
+    "note": "MMR retained on Kaggle. Finish already frozen E5 paired R5 pilot consistently; next recipe must explicitly render retained retrieval and own matched control. No fulltrain/publicclaim.",
+    "R1_heldout_audit": {
+      "path": "outputs/v11-p/r1-heldout-coverage-audit-01.json",
+      "covered": 410,
+      "total": 421,
+      "affected_samples": 9,
+      "omitted_write": 8,
+      "omitted_read": 3,
+      "note": "Frozen classifier replay only; no policy change. P still releases after current BM25 gold for R1."
+    },
+    "bm25_main_gold": {
+      "score": 37.44987468671678,
+      "control": 31.469298245614027,
+      "paired": {
+        "samples": 152,
+        "delta_points": 5.980576441102757,
+        "ci95": [
+          0.05478540100250627,
+          11.98782111528822
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 22,
+        "lower": 12,
+        "equal": 118,
+        "state_fixed": 14,
+        "state_regressed": 8
+      },
+      "false_empty": 10,
+      "control_false_empty": 7,
+      "decision": "advance-audio",
+      "report": "outputs/v11-p/v11-p-main-bm25-gold152-01.score.json",
+      "diagnosis": "outputs/v11-p/bm25-main-gold-diagnosis-01.json"
+    },
+    "retrieval_asr_cpu_audit": {
+      "report": "outputs/v11-p/retrieval-asr-stability-01.json",
+      "bm25_sets_changed": 86,
+      "samples": 152,
+      "gold_covered": 216,
+      "audio_covered": 205,
+      "total_tool_names": 318,
+      "limitation": "descriptive recordedASR only; no policy change"
+    },
+    "retrieval_cpu2": {
+      "report": "outputs/v11-p/retrieval-cpu2-03/report.json",
+      "status": "PASS",
+      "samples": 2,
+      "arms": 4,
+      "actual_calls": 8,
+      "ToolEnv": 8,
+      "stub_model": true
+    },
+    "user_paused": false,
+    "status": "mmr-submission634-validated",
+    "pause_report": "outputs/v11-p/pause-20261105-0834.json",
+    "bm25_main_audio": {
+      "report": "outputs/v11-p/v11-p-main-bm25-audio152-02.score.json",
+      "score": 29.19922913343965,
+      "control": 23.863304093567248,
+      "paired": {
+        "samples": 152,
+        "delta_points": 5.335925039872408,
+        "ci95": [
+          -0.49342105263157887,
+          11.17925139553429
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 21,
+        "lower": 11,
+        "equal": 120,
+        "state_fixed": 16,
+        "state_regressed": 10
+      },
+      "false_empty": 12,
+      "control_false_empty": 8,
+      "decision": "reject-audio",
+      "diagnosis": "outputs/v11-p/bm25-main-audio-diagnosis-02.json"
+    },
+    "next_P_mac_request": {
+      "job": "v11-p-binding-nextcall55",
+      "status": "launch-ready-after-R-ASRslot-and-semantic49",
+      "minutes": 15,
+      "plan": "research/lifemate/v11-p-research55-plan.json",
+      "kind": "7originaltrain-nextcall-pairs-only"
+    },
+    "rejected_empty_audit": {
+      "report": "outputs/v11-p/research15-rejected-empty-01.json",
+      "note": "BM25audio11/12 falseempty immediateEOS;1after rejected enum. FrozenP4repair reaches0. No new rules; keepE5 forR5."
+    },
+    "quota_main_gold": {
+      "score": 38.63408521303257,
+      "control_score": 31.469298245614027,
+      "paired": {
+        "samples": 152,
+        "delta_points": 7.1647869674185465,
+        "ci95": [
+          1.1839364035087725,
+          13.311403508771932
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 23,
+        "lower": 11,
+        "equal": 118,
+        "state_fixed": 15,
+        "state_regressed": 7
+      },
+      "false_empty": 9,
+      "control_false_empty": 7,
+      "decision": "advance-audio",
+      "report": "outputs/v11-p/v11-p-main-quota-gold152-01.score.json"
+    },
+    "quota_repair_audit": {
+      "report": "outputs/v11-p/research17-repair-replay-01.json",
+      "rejected_proposals": "outputs/v11-p/research17-rejected-empty-01.json",
+      "wrong_argument": 35,
+      "repaired_wrong_argument": 0,
+      "note": "Frozen rules only; no model quality claim."
+    },
+    "quota_selection_isolation": {
+      "report": "outputs/v11-p/research18-selection-isolation-01.json",
+      "identical_prompt_samples": 133,
+      "changed_prompt_samples": 19,
+      "prediction_drift_identical_prompts": 0,
+      "note": "All incremental gold gain lies in changed demos. 8 false-empty persist on unchanged prompts; quota audio still pending."
+    },
+    "anchor_heldout_audit": {
+      "report": "outputs/v11-p/research19-anchor-risk-01.json",
+      "note": "Frozen anchor changes most heldout prompts; coverage rises but off-target demo names rise. Descriptive CPU only; wait for live P2. E5 unchanged for R."
+    },
+    "anchor_gold_queue": {
+      "time": "2026-11-05T11:38:50+07:00",
+      "pid": 80113,
+      "job": "v11-p-main-anchor-gold152-01",
+      "status": "running",
+      "queue": "outputs/v11-p/anchor-gold-queue-01.json",
+      "requires": "complete152 quota audio score plus successful Rpart3 release",
+      "wait_budget_seconds": 3600,
+      "model_budget_seconds": 6900,
+      "supervisor": "outputs/v11-p/v11-p-main-anchor-gold152-01-supervisor/run.json",
+      "supervisor_pid": 86194,
+      "worker_pid": 86195,
+      "deadline": "2026-11-05T06:50:22.601981+00:00"
+    },
+    "quota_main_audio": {
+      "score": 28.870281765018596,
+      "control_score": 23.863304093567248,
+      "paired": {
+        "samples": 152,
+        "delta_points": 5.006977671451356,
+        "ci95": [
+          -0.8084878389154707,
+          10.895135566188197
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 19,
+        "lower": 11,
+        "equal": 122,
+        "state_fixed": 15,
+        "state_regressed": 10
+      },
+      "false_empty": 10,
+      "control_false_empty": 8,
+      "decision": "reject-audio",
+      "report": "outputs/v11-p/v11-p-main-quota-audio152-01.score.json"
+    },
+    "quota_audio_selection_isolation": {
+      "report": "outputs/v11-p/research21-selection-isolation-01.json",
+      "identical_prompts": 131,
+      "changed_prompts": 21,
+      "note": "IdenticalASR,131same prompts preserveoutputs;21changes net-0.328947vsBM25. BothfailmainE5gate;keepE5forR5."
+    },
+    "repair_support_audit": {
+      "report": "outputs/v11-p/research22-repair-support-02.json",
+      "touched_gold_sources": 1,
+      "touched_audio_sources": 2,
+      "note": "Allparsed proposals included; conditional maxgain gold0.658<1 if untouched paths stable. Diagnostic only; P4live unchanged, no devA rule tuning."
+    },
+    "tokenizer_portability": {
+      "report": "outputs/v11-p/research23-token-parity-comparison-01.json",
+      "matched_cases": 598,
+      "scope": "Exact tokenIDdigests across host/pinned; no GPU qualityclaim"
+    },
+    "clf_demo_cpu": {
+      "report": "outputs/v11-p/research24-clf-demo-rerank-01.json",
+      "decision": "reject-CPU-no-model",
+      "reason": "goldcoverage305to304; no schema filtering and no candidate"
+    },
+    "anchor_main_gold": {
+      "score": 37.332915622389294,
+      "control_score": 31.469298245614027,
+      "paired": {
+        "samples": 152,
+        "delta_points": 5.863617376775272,
+        "ci95": [
+          0.24847274436090264,
+          11.71888053467001
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 24,
+        "lower": 13,
+        "equal": 115,
+        "state_fixed": 15,
+        "state_regressed": 9
+      },
+      "false_empty": 9,
+      "control_false_empty": 7,
+      "decision": "advance-audio",
+      "report": "outputs/v11-p/v11-p-main-anchor-gold152-01.score.json"
+    },
+    "anchor_audio_queue": {
+      "queue": "outputs/v11-p/anchor-audio-queue-01.json",
+      "supervisor": "outputs/v11-p/v11-p-main-anchor-audio152-01-supervisor/run.json",
+      "supervisor_pid": 93511,
+      "worker_pid": 93512,
+      "started_at": "2026-11-05T05:33:41+00:00",
+      "deadline": "2026-11-05T07:28:41.892927+00:00"
+    },
+    "anchor_main_audio": {
+      "report": "outputs/v11-p/v11-p-main-anchor-audio152-01.score.json",
+      "score": 27.22554492291334,
+      "control_score": 23.863304093567248,
+      "paired": {
+        "samples": 152,
+        "delta_points": 3.3622408293460926,
+        "ci95": [
+          -2.4891347687400325,
+          9.597388357256778
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 18,
+        "lower": 14,
+        "equal": 120,
+        "state_fixed": 14,
+        "state_regressed": 11
+      },
+      "false_empty": 9,
+      "control_false_empty": 8,
+      "decision": "reject-audio"
+    },
+    "retrieval_dispatch": {
+      "commit": "c319fc9",
+      "report": "outputs/v11-p/retrieval-deploy-verification-02.json",
+      "tests": 752,
+      "deployed": false
+    },
+    "empty_overlap": {
+      "report": "outputs/v11-p/research30-empty-overlap-01.json",
+      "audio_common_falseempty": 6,
+      "same_baseline_rescues": 2,
+      "new_falseempty_bm25_quota_anchor": [
+        6,
+        4,
+        3
+      ],
+      "note": "Aggregate diagnostic only. Do not target dev-A IDs or change training recipe from these outcomes. P keeps E5; no prompt retained."
+    },
+    "confirmation_support": {
+      "commit": "fe279eb",
+      "report": "outputs/v11-p/retrieval-extra-arms-verification-01.json",
+      "arms": [
+        "main-mmr-quota",
+        "main-bm25-reverse"
+      ],
+      "status": "prepared-no-qualification-no-Kaggle"
+    },
+    "repair_main_gold": {
+      "report": "outputs/v11-p/v11-p-main-repair-gold152-01.score.json",
+      "decision": "reject-gold",
+      "paired": {
+        "samples": 152,
+        "delta_points": 0.5263157894736842,
+        "ci95": [
+          0.0,
+          1.5789473684210527
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 1,
+        "lower": 0,
+        "equal": 151,
+        "state_fixed": 1,
+        "state_regressed": 0
+      }
+    },
+    "R_infrastructure_observed": {
+      "time": "2026-11-05T14:44:18+07:00",
+      "thread_status": "active",
+      "thread_id": "01a1aaa0-d11b-7543-afe6-4e8c8b4ba01b",
+      "evidence": "outputs/v11-p/r-active-thread-01.json",
+      "next_remote_poll_after": "2026-11-05T14:50:27+07:00"
+    },
+    "mmr_main_gold": {
+      "report": "outputs/v11-p/v11-p-main-mmrquota-gold152-01.score.json",
+      "decision": "advance-audio",
+      "paired": {
+        "samples": 152,
+        "delta_points": 9.24812030075188,
+        "ci95": [
+          3.399122807017545,
+          15.437734962406006
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 26,
+        "lower": 10,
+        "equal": 116,
+        "state_fixed": 18,
+        "state_regressed": 7
+      },
+      "score": 40.717418546365906,
+      "control_score": 31.469298245614027,
+      "false_empty": 7,
+      "control_false_empty": 7
+    },
+    "kaggle_readiness": {
+      "report": "outputs/v11-p/p3-accounts-readiness-02/summary.json",
+      "candidate_account": "acc5",
+      "gpu_hours_remaining": 23.53,
+      "ready_except": [
+        "Macgate",
+        "CPU2",
+        "preflight4",
+        "freshclaim"
+      ],
+      "no_claim": true
+    },
+    "mmr_main_audio": {
+      "report": "outputs/v11-p/v11-p-main-mmrquota-audio152-01.score.json",
+      "decision": "qualifies-kaggle",
+      "paired": {
+        "samples": 152,
+        "delta_points": 5.859962406015038,
+        "ci95": [
+          -0.06120770676691731,
+          12.075501253132831
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 21,
+        "lower": 12,
+        "equal": 119,
+        "state_fixed": 18,
+        "state_regressed": 11
+      },
+      "score": 29.723266499582284,
+      "control_score": 23.863304093567248,
+      "false_empty": 10,
+      "control_false_empty": 8
+    },
+    "P3_job": {
+      "id": "v11-p-retrieval-a152-01",
+      "account": "acc5",
+      "status": "PUSHED",
+      "run": "outputs/kaggle/v11-p-retrieval-a152-01/run.json",
+      "next_status_after": "2026-11-05T15:29:37+07:00",
+      "arms": [
+        "main-e5",
+        "main-mmr-quota"
+      ]
+    },
+    "temporal_research": {
+      "report": "outputs/v11-p/research41-temporal-cues-01.json",
+      "source": "outputs/v11-p/research41-source-verification-01.json",
+      "result": "3ASR-cue-altered sources/3fields;3cue-preserved sources/6fields;one propagated error.",
+      "proposed_next": "CPU train-only temporal coverage audit, then preregister grounded time augmentation/anchor experiment only if warranted. No dev-A rows transferred into training.",
+      "priority": "After current P3 and R7/R3 work; E5 unchanged."
+    },
+    "temporal_train_coverage": {
+      "report": "outputs/v11-p/research42-train-temporal-coverage-01.json",
+      "provenance": "outputs/v11-p/research42-missing-provenance-01.json",
+      "fit_temporal": 221,
+      "mix_temporal": 173,
+      "missing": 48,
+      "note": "No recipe change requested during R5 pilot.43missing sources have some R4 overlong trajectory; descriptive only. Consider frozen source-balanced temporal coverage ablation after pilot only if necessary.",
+      "holdout_and_dev_excluded": true
+    },
+    "mac_slot": {
+      "next_owner": "P",
+      "authorized": true,
+      "reason": "Rphase2completefailed;P49completefailed. P55frozen7prefixes/5sources <=15min thenRnext. NoRinterruption."
+    },
+    "public_account_diagnostic": {
+      "report": "outputs/v11-p/p5-version-status-diagnostic-01.json",
+      "result": "acc1historicalGPUhas current_version_number0; not a committedrunstatus. No idle assumption.",
+      "no_claim": true
+    },
+    "pilot_temporal_exposure": {
+      "report": "outputs/v11-p/research43-pilot-temporal-exposure-01.json",
+      "frozen_prefix": 32,
+      "temporal_pairs": 6,
+      "temporal_sources": 6,
+      "argument_types": 4,
+      "note": "Read-only CPU exposure audit. Finish frozen pilot/control; no requested seed,recipe,budget or checkpoint change. Counts do not imply learning/gain."
+    },
+    "mmr_kaggle_review": {
+      "id": "v11-p-retrieval-a152-01",
+      "time": "2026-11-05T17:01:45+07:00",
+      "remote_status": "COMPLETE",
+      "best_updated": false,
+      "decision": "qualified-for-promotion-review",
+      "control": {
+        "samples": 152,
+        "score": 27.404970760233912,
+        "timeouts": 3,
+        "execution_errors": 0,
+        "zero_call_samples": 14,
+        "p50_seconds": 14.960562815499998,
+        "p95_seconds": 28.344154349999826,
+        "empty_full_score": 6,
+        "false_empty": 8,
+        "artifacts_sha256": {
+          "audio152-main-e5.jsonl": "fe417536b88603dcf7f290cc234502fb0d816970e33d1c31c50ce81f1620ef9c",
+          "audio152-main-e5.traces.jsonl": "b235bdade69c23c87274558e59430a04a5a40c0346fbbf79c5aea33fe8436a13",
+          "audio152-main-e5.run.json": "6ba027fb6a5b6b416e32d3ac09f99ad22a1a3797ad1b5f765df2aa72baa2e2e5",
+          "audio152-main-e5.summary.json": "3e09c9dc7611356562b0807c88fa3139f2aef85a7ad0d2524d3e43db693642e1"
+        },
+        "provenance_verified": true
+      },
+      "candidate": {
+        "samples": 152,
+        "score": 30.55764411027569,
+        "timeouts": 2,
+        "execution_errors": 0,
+        "zero_call_samples": 16,
+        "p50_seconds": 14.760109624000052,
+        "p95_seconds": 27.748319917000117,
+        "empty_full_score": 8,
+        "false_empty": 8,
+        "artifacts_sha256": {
+          "audio152-main-mmr-quota.jsonl": "971c618238bf60a39eb9168c89657a8b8229ac2bf4b957fd23478a8f5a523288",
+          "audio152-main-mmr-quota.traces.jsonl": "6026dc1fe1ff9724785dd4d2e7448c1c78092eb85c388bd5f2c636ed84cd5ab0",
+          "audio152-main-mmr-quota.run.json": "be4c3b9000968c67a1ca75c5e022a125fdcf22bb97edc4bee394d42115a4c8fd",
+          "audio152-main-mmr-quota.summary.json": "a03d21a97de7f92c13174162a3ee119bac0d03bade06c4c319085dd503a5fe65"
+        },
+        "provenance_verified": true
+      },
+      "paired": {
+        "samples": 152,
+        "delta_points": 3.152673350041771,
+        "ci95": [
+          -1.205252715121136,
+          7.747598162071844
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 14,
+        "lower": 8,
+        "equal": 130,
+        "state_fixed": 12,
+        "state_regressed": 7
+      },
+      "retention": {
+        "policy": "codex-v11-P.md:P1/P3",
+        "checks": {
+          "gain_at_least_two": true,
+          "empty_regression_at_most_two": true,
+          "timeouts_do_not_increase": true,
+          "no_execution_errors": true
+        },
+        "passed": true,
+        "best_updated": false
+      },
+      "score": "outputs/kaggle/v11-p-retrieval-a152-01/score-01.json",
+      "score_sha256": "3f566bce489647f63f749eef9084ad98eb9ef8c4fa4bbf1750523faf2934582b"
+    },
+    "next_step": "v12 research takeover: finish existing backup only; no new export/build/model/job. Reviews59/60 handed to Q/W.",
+    "best_id": "C1+L3+MMR+L5+ASR2+MAIN200",
+    "mmr_promotion": "outputs/kaggle/v11-p-retrieval-a152-01/promotion-proposal-01.json",
+    "docker_cleanup_window_request": {
+      "time": "2026-11-05T18:33:57+07:00",
+      "status": "complete-lock-released",
+      "minutes": 15,
+      "scope": "Remove only superseded pipeline01 exact duplicate weights/image, then prepare/build pipeline03; no model or R changes.",
+      "policy": "P will acquire disk-cleanup mkdir only after Mac lock absent; R may continue current slot.",
+      "supervisor_pid": 21124,
+      "record": "outputs/v11-p/pipeline03-release-window-02.json",
+      "previous_attempt": "outputs/v11-p/pipeline03-release-window-01.json",
+      "retry_reason": "Docker daemon was stopped; failure occurred before any cleanup. Relaunch02 starts daemon and verifies fallback first.",
+      "completed_at": "2026-11-05T19:32:19+07:00",
+      "verification": "outputs/release/pipeline-03/verification.json"
+    },
+    "semantic_cpu_queue": {
+      "status": "rejected-CPU",
+      "report": "outputs/v11-p/research49-semantic-heldout-01.json",
+      "no_agent_run": true
+    },
+    "numeric_binding_diagnostic": {
+      "status": "descriptive-no-recipe-change",
+      "report": "outputs/v11-p/research51-bill-binding-exposure-01.json",
+      "scope": "Train-only recipe5935:23billtype-amountpairs from5sources;pilot32has0. CurrentKaggleMMR3wrongamounts selectphonebill rather than internet/TV. Do not change activepilot checkpoints,seed orheldoutprotocol. Future separatelypreregistereddiagnostic only; nofulltrain."
+    },
+    "public_submission": {
+      "time": "2026-11-05T20:20:50+07:00",
+      "status": "validated-local-submission-ready",
+      "summary": "outputs/submissions/pipeline-03-mmr-01/summary.json",
+      "samples": 634,
+      "timeouts": 4,
+      "empty_calls": 83,
+      "submission_sha256": "3e0196b655efa45d90429da359eba252761b72ea3af37d46e85a040932527646",
+      "output_integrity_verified": true,
+      "portal_submitted": false,
+      "public_score": null,
+      "gpu_container_tested": false,
+      "a30_tested": false
+    },
+    "binding_probe55": {
+      "status": "rejected",
+      "report": "outputs/v11-p/research55-nextcall-01.json",
+      "control_exact": 4,
+      "candidate_exact": 4,
+      "pairs": 7,
+      "next": "No rewrite/sweep or agent confirmation"
+    },
+    "r31_review": {
+      "time": "2026-11-05T20:48:30+07:00",
+      "report": "outputs/v11-p/research57-r31-review-01.json",
+      "status": "CPUreview-complete-not-candidate",
+      "same_tool_multiset_sources": 13,
+      "changed_text_field_sources": 8,
+      "reorder_only_sources": 4,
+      "identical_sources": 1,
+      "scope": "Fixed R31block is textual-argument/order diversification,not newtoolset/numeric-ID binding coverage. No R recipe/data/job changed; full common/no-callMMRpool,sampler and3-arm agentgain still required.",
+      "P_confirmation_launched": false
+    },
+    "binding_followup58": {
+      "time": "2026-11-05T21:00:13+07:00",
+      "report": "outputs/v11-p/research58-prefix-history-01.json",
+      "scope": "Original-train selected E5 prefix observations only",
+      "wrong_fields_present_in_real_results": 5,
+      "control_failed_prefixes": 2,
+      "repeated_calls": 0,
+      "matches_later_gold_action": 0,
+      "interpretation": "Value exposure/validtypes insufficient; a future R-owned proposal should distinguish record/field binding from textlabels/order diversity. No request to alter frozenR31block or launch training; do not treat this as causal evidence or scoregain."
+    },
+    "public_score_observation": {
+      "public_score": 29.68,
+      "prior_E5_public_score": 26.44,
+      "delta_points": 3.24,
+      "portal_displayed_time": "2026-11-05T21:02:41+07:00",
+      "association_basis": "Immediate conversation context; screenshot does not expose uploaded file bytes/hash.",
+      "used_for_tuning_or_selection": false,
+      "evidence": "outputs/v11-p/public-mmr-user-score-01.json"
+    },
+    "r31_pool_review": {
+      "time": "2026-11-05T21:33:20+07:00",
+      "report": "outputs/v11-p/research59-r3-pool-01.json",
+      "supplement": "outputs/v11-p/research59-multicall-supplement-01.json",
+      "same_tool_multiset_trajectories": 90,
+      "source_count": 60,
+      "changed_text_argument_trajectories": 83,
+      "reorder_only": 6,
+      "identical": 1,
+      "changed_numeric_date_id_fields": 0,
+      "scope": "Historical E5 novel source-matched90 only; not all expandedR3/R4. Textual/order diversification, not new toolset or record-binding targets. No recipe/sampler/job change or pilot request."
+    },
+    "record_exposure60": {
+      "time": "2026-11-05T21:43:21+07:00",
+      "report": "outputs/v11-p/research60-record-exposure-01.json",
+      "review": "outputs/v11-p/research60-review-01.json",
+      "recipe_matched_pairs": 1243,
+      "recipe_matched_sources": 333,
+      "actual_pilot32_matched_pairs": 3,
+      "actual_pilot32_id_matches": 4,
+      "actual_pilot32_numeric_matches": 0,
+      "scope": "Exact visible-record exposure proxy on frozenE5recipe,not semantic grounding/difficulty or learned ability. No request to reweight/resample/extend the completed pilot; a future proposal must distinguish existing target exposure from novel targets. No new P model confirmation."
+    }
+  },
+  "r_cuda_pilot_20261105": {
+    "time": "2026-11-05T13:24:51+00:00",
+    "job": "v11-r5-cuda-pilot-01",
+    "account": "acc4",
+    "status": "complete-no-checkpoint-passes",
+    "needs": "No export or confirmation candidate. Both fixed150MacE5 checkpoints delta0 CI[0,0]. Next R6 fixedTRAIN16 gate only; fulltraining not started.",
+    "gate": "outputs/v11-r5-cuda-pilot01-gate-01.json",
+    "evaluation_plan": "outputs/v11-r5-adapter-evaluation-plan-01.json",
+    "R3expanded": "outputs/v11-r3-expanded-render-e5-02/report.json",
+    "runtime_correction": "outputs/v11-r5-resume-runtime-mismatch-01.json",
+    "step4_report": "outputs/v11-r5-step4-h150-comparison-01.json",
+    "adapter_audit": "outputs/v11-r37-step4-adapter-audit-01.json",
+    "mac_job": null,
+    "mac_deadline": null,
+    "step8_report": "outputs/v11-r5-step8-h150-comparison-01.json",
+    "decision": "outputs/v11-r5-pilot-agent-decision-01.json",
+    "selected_step": null,
+    "quality_gain": false
+  },
+  "r_asr_screen_20261105": {
+    "time": "2026-11-05T20:37:19+07:00",
+    "status": "phase2-complete-rejected",
+    "phase1_plan": ".worktrees/train/outputs/v11-r6-asr-pair-train16-plan-02.json",
+    "phase2_plan": ".worktrees/train/outputs/v11-r6-agent-train16-plan-01.json",
+    "phase1_max_minutes": 5,
+    "phase2_max_minutes": 30,
+    "phase2_condition": "Only if phase1 oracle word-error recovery positive on fixedTRAIN16. Actual paired agentdelta and no additional timeout/error/falseempty needed. No sweep.",
+    "coordination": "R observes P next_P_mac_request semantic49. After R5 completes, existing P Mac/cleanup claim takes precedence; otherwise R may run phase1. Recheck shared handoff before phase2. No P state/job edits.",
+    "quality_claim": false,
+    "candidate_eligible": false,
+    "phase1_report": ".worktrees/train/outputs/v11-r6-asr-pair-train16-01/report.json",
+    "oracle_recovered_word_errors": 4,
+    "pid": null,
+    "mac_deadline": null,
+    "next_slot": "R released13:34:12UTC;Psemantic49 may proceed. Rheldout150 blocked by failed gate.",
+    "phase2_report": ".worktrees/train/outputs/v11-r6-agent-train16-01/report.json",
+    "audit": ".worktrees/train/outputs/v11-r6-completion-audit-01.json",
+    "control_score": 29.166666666666664,
+    "candidate_score": 27.916666666666668,
+    "delta_points": -1.25,
+    "ci95": [
+      -3.75,
+      0.0
+    ],
+    "needs": "No Kaggle confirmation or model candidate. Fixed branch stopped;CPU R31 feasibility only."
+  },
+  "r_r31_proposal_20261105": {
+    "time": "2026-11-05T20:41:53+07:00",
+    "status": "CPU-proposal-ready-not-training-candidate",
+    "proposal": ".worktrees/train/research/lifemate/r11-r31-coverage-proposal.md",
+    "report": ".worktrees/train/outputs/v11-r41-mmr-render-cpu-01.json",
+    "source_pairs": 13,
+    "pairs_per_arm": 48,
+    "target_tokens_per_arm": 1502,
+    "quality_gain": false,
+    "candidate_eligible": false,
+    "needs": "No P confirmation job. R1-R6 gates terminal. Futurepilot must prepare identicalMMRcommon/no-call pool andfixedsampler;no automatic training."
+  }
+}

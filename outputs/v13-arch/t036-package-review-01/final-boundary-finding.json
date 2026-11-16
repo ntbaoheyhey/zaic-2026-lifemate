@@ -1,0 +1,10 @@
+{
+  "time": "2026-11-06T08:00:31+07:00",
+  "finding": "Final route source/RECORD/image stability is not checked after arithmetic. Existing guard executes only before each route; CUDA post observer does not recheck these module/source/image bindings. A last-route-only source or image change can leave summary complete.",
+  "source_pins": {
+    "outputs/v13-eng/t036-cpu-02/payload/v13_reviewed_sdpa.py": "c5f3095bfe49451fb82954de037e91407c7c5f9224e1c4262f09db124ef9a1f8",
+    "outputs/v13-eng/t036-cpu-02/payload/v13_sdpa_diagnostic.py": "2b681c0d96189df73cad34a419250d3d39042e059312946a44cfbc1ea0d8aef1"
+  },
+  "scope": "source-only inspection; no numerical execution",
+  "requested_correction": "Call the existing exact guard in a finally after run_component, keep post-CUDA collection and durable refusal. This changes the provenance wrapper only, not the inherited numerical function. Add an artificial last-route mutation check and exception-path check."
+}

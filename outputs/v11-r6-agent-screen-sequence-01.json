@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-05T19:14:17+07:00",
+  "status": "preregistered-not-executable-until-frozen-runtime",
+  "source": "outputs/v11-r6-asr-pair-train16-plan-02.json",
+  "candidate": "one extra sampled transcript for current utterance only; all historical audio still freshly decoded greedy; sameASR2 and MAIN200 LLM, retainedMMR prompt",
+  "phase1": "ASR feasibility fixedTRAIN16 from plan02; if zero observed oracle worderror recovery, stop arm; no reference-based inference text choice",
+  "phase2": {
+    "ids": "same16 TRAINsources,unchanged fromphase1",
+    "control": "primarygreedy allhistory/currentASR,MAIN200+retainedMMR",
+    "candidate": "control plus one distinct alternative appended as uncertain evidence to current agent message; primary request and retrieval query remain unchanged",
+    "timing": "Allgreedyhistory/currentASR andextra sampling plus agent under30s eachsample,oneToolEnv andactualcalls. Model loading reported separately.",
+    "gate": "Positive aggregate paired agentdelta and no timeout/error/falseempty increase on16 required before fullheldout; if not, stop this fixed arm without tweaking temperature/prompt/seed."
+  },
+  "phase3": "Only afterphase2 passes: complete paired agent-heldout150,identical runtime/models/data/source hashes,CI95lower>0,no falseempty/timeouts increase. Then P Kaggleconfirmation.",
+  "limits": "No new model,externalASR,parameter sweep,fulltraining or BEST changes. TRAIN16 has selection bias from sequential feasibility,therefore no generalizationclaim fromphase2."
+}

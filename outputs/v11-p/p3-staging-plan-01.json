@@ -1,0 +1,32 @@
+{
+  "id": "v11-p-retrieval-a152-01",
+  "status": "planned-not-staged-or-qualified",
+  "command_prefix": [
+    ".venv-full/bin/python",
+    "scripts/prepare_retrieval_audio.py",
+    "--control",
+    "outputs/kaggle/v9-p-main-control-source-01",
+    "--export-metadata",
+    "outputs/kaggle/v8-r-main-merge-fp16-02/results/merged-llm-fp16",
+    "--best",
+    "outputs/v11-p/p3-best-fp16-01.json",
+    "--output",
+    "outputs/kaggle/v11-p-retrieval-a152-01",
+    "--job-id",
+    "v11-p-retrieval-a152-01",
+    "--kernel-source",
+    "gianghuongtruong/notebook-zaic26-v8-r-main-merge-fp16-02",
+    "--asr-source",
+    "outputs/kaggle/v9-p-main-control-source-01/asr-source.json",
+    "--runtime-reference",
+    "outputs/kaggle/v9-p-main-control-source-01/runtime-reference.json"
+  ],
+  "append_only_after_mac_qualification": "--qualification <fresh real qualified-arms JSON>; one --arm per passed candidate; --calibration outputs/v11-p/quota-calibration-01.policy.json if quota qualifies",
+  "notes": [
+    "Do not fabricate gate evidence",
+    "CPU2 and preflight4 required against actual final payload",
+    "Choose idle source-authorized account with highest live quota, using shared mkdir claim",
+    "Private dataset/notebook only; no labels/finalstate/devB/validation",
+    "Refresh currentBEST hash against readiness before staging"
+  ]
+}

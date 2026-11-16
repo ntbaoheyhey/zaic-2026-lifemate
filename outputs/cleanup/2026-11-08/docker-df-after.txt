@@ -1,0 +1,56 @@
+Images space usage:
+
+REPOSITORY                     TAG                       IMAGE ID       CREATED        SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+lifemate                       pipeline-03-v16-cleanup   a9dc02103d34   16 hours ago   32.7GB    13.15GB       19.55GB       1
+lifemate                       pipeline-03-main-mmr      ee8f9579f2e2   2 days ago     32.7GB    13.15GB       19.55GB       0
+lifemate-runtime               v7-c-py313-02             85fcd34ab84e   4 days ago     13.1GB    13.15GB       25.69kB       0
+cs201-lab                      latest                    b655c2c5d2ba   9 days ago     600MB     117.5MB       482.1MB       0
+cs201-datalab                  local                     5004869c00ab   10 days ago    605MB     117.5MB       487.6MB       0
+mcr.microsoft.com/playwright   v1.64.1-noble             2f05f8a73450   56 years ago   3.61GB    0B            3.613GB       0
+python                         3.11.14-slim              c8271b1f627d   56 years ago   188MB     0B            188.4MB       0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE                              COMMAND                  LOCAL VOLUMES   SIZE      CREATED        STATUS                    NAMES
+15e33e157cb2   lifemate:pipeline-03-v16-cleanup   "python /opt/lifemat…"   0               20.5kB    16 hours ago   Exited (0) 16 hours ago   lifemate-v16-cpu-production-04
+84caa14678ef   bfc87090f02f                       "python /diagnostic.…"   0               12.3kB    18 hours ago   Exited (1) 18 hours ago   lifemate-v16-s1-cpu-01
+
+Local Volumes space usage:
+
+VOLUME NAME   LINKS     SIZE
+
+Build cache usage: 64.03GB
+
+CACHE ID       CACHE TYPE     SIZE      CREATED        LAST USED      USAGE     SHARED
+j49gmevs1mbf   regular        117MB     10 days ago    10 days ago    1         true
+uxcpzwrjjc4v   regular        488MB     10 days ago    10 days ago    1         true
+j263bfrkr58d   regular        12.4kB    10 days ago    10 days ago    3         true
+0hiyoef7pfw5   regular        483MB     9 days ago     9 days ago     1         true
+dhp6c4vf9r5l   regular        12.4kB    9 days ago     9 days ago     1         true
+sjhur6itennh   regular        117MB     4 days ago     4 days ago     1         true
+6qyrr9aoz6dg   regular        16.6MB    4 days ago     4 days ago     1         true
+9bq76m4z72q2   regular        428MB     4 days ago     4 days ago     1         true
+jc354egi6t13   regular        16.6kB    4 days ago     4 days ago     1         true
+nbjqjighj14q   regular        31.5kB    4 days ago     4 days ago     1         true
+65pzatxb7wv1   regular        3.63GB    4 days ago     4 days ago     1         true
+o3yl73dot434   regular        326kB     4 days ago     4 days ago     1         true
+atxr6jttiv78   regular        46.7kB    4 days ago     4 days ago     1         true
+4j5peroumt2e   regular        17.9kB    4 days ago     4 days ago     1         true
+zv2ty08m9ovz   regular        44.3kB    4 days ago     4 days ago     1         true
+yy2ire0pb1rp   regular        47.8MB    4 days ago     4 days ago     1         true
+ctey4yqh8ggw   regular        12.4kB    4 days ago     4 days ago     1         true
+dax2rh3uiuup   regular        815MB     4 days ago     4 days ago     1         true
+ligyrx691wkl   regular        7.73GB    4 days ago     4 days ago     1         true
+heiqkpub47fv   regular        25.8MB    4 days ago     4 days ago     2         true
+mj1mv90nhd5i   regular        336MB     4 days ago     4 days ago     1         true
+fvzvcq1kktjh   regular        30.9kB    4 days ago     4 days ago     1         true
+yfb725mln6um   regular        4.13kB    4 days ago     4 days ago     2         true
+9vzikg3olb4y   regular        4.13kB    4 days ago     4 days ago     1         true
+eh5h4lxb4ye6   regular        32.1kB    2 days ago     2 days ago     1         true
+ouj05w8c1x1d   regular        4.13kB    2 days ago     2 days ago     1         true
+24bj4cjcupvo   regular        19.6GB    2 days ago     2 days ago     1         true
+mdepes4blgkc   regular        19.6GB    18 hours ago   18 hours ago   1         false
+lj8hu0iqh7kz   regular        32.2kB    18 hours ago   18 hours ago   1         false
+nn8cjarim7b4   regular        20.6kB    18 hours ago   18 hours ago   1         false
+qs02w4ne96z2   regular        4.13kB    18 hours ago   18 hours ago   1         false
+ymli9445po56   source.local   10.7GB    18 hours ago   16 hours ago   4         false

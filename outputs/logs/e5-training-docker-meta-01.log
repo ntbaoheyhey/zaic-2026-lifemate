@@ -1,0 +1,12 @@
+Collecting peft==0.18.1
+  Downloading peft-0.18.1-py3-none-any.whl.metadata (14 kB)
+Downloading peft-0.18.1-py3-none-any.whl (556 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 557.0/557.0 kB 1.2 MB/s eta 0:00:00
+Installing collected packages: peft
+Successfully installed peft-0.18.1
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+{"kind": "CPU tokenization/meta-only adapter audit", "dataset_rows": {"train": 2450, "train-heldout": 91}, "target_modules": 124, "adapter_parameters": 16232448, "base_parameters": 4539265536, "torch": "2.6.0+cu124", "transformers": "5.13.0", "peft": "0.18.1", "pretrained_weights_loaded": false, "forward_or_training_steps": 0}

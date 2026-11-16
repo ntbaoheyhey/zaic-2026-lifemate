@@ -1,0 +1,89 @@
+{
+  "time": "2026-11-05T18:44:54+07:00",
+  "plan": "research/lifemate/v11-p-research48-plan.json",
+  "plan_sha256": "0e7b8d7c2454bc898180a149a5bf1259c2be81c48a1913c3207c8a38c6cff6ad",
+  "script_sha256": "1ec6532bffb6ef8fa0e698182768c99435d4fa34ae193ea1b8071c8f9954cf2c",
+  "prior_control_sha256": "25967c755f710434ec2524c569ffbf937e9c649558046f0582ab285e96abcd99",
+  "control_choices_verified": 299,
+  "partition": "train-heldout",
+  "model_loaded": false,
+  "ToolEnv_created": false,
+  "bank_pin": {
+    "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+    "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "retrieval": "bm25_request_history_v1",
+    "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "request_weight": 2,
+    "history_user_turns": 2,
+    "v11_policy": "mmr_quota",
+    "mmr_lambda": 0.7,
+    "quota_max_empty": 1,
+    "policy_source_sha256": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb"
+  },
+  "stats": {
+    "mmr": {
+      "gold": {
+        "samples": 150,
+        "covered_names": 311,
+        "extra_names": 356,
+        "empty_demos": 69,
+        "zero_coverage_nonempty": 12
+      },
+      "audio": {
+        "samples": 149,
+        "covered_names": 285,
+        "extra_names": 380,
+        "empty_demos": 76,
+        "zero_coverage_nonempty": 19
+      }
+    },
+    "setcoverage": {
+      "gold": {
+        "samples": 150,
+        "covered_names": 325,
+        "extra_names": 536,
+        "empty_demos": 58,
+        "zero_coverage_nonempty": 13
+      },
+      "audio": {
+        "samples": 149,
+        "covered_names": 299,
+        "extra_names": 480,
+        "empty_demos": 69,
+        "zero_coverage_nonempty": 16
+      }
+    }
+  },
+  "stability_set_changed": {
+    "mmr": 113,
+    "setcoverage": 140
+  },
+  "cpu_gates": {
+    "gold_covered_names_strict_increase": true,
+    "gold_extra_names_no_increase": false,
+    "gold_empty_demos_no_increase": true,
+    "gold_zero_coverage_nonempty_no_increase": false,
+    "audio_covered_names_strict_increase": true,
+    "audio_extra_names_no_increase": false,
+    "audio_empty_demos_no_increase": true,
+    "audio_zero_coverage_nonempty_no_increase": true,
+    "gold_audio_demo_set_change_no_increase": false
+  },
+  "host_cpu_timing": {
+    "mmr": {
+      "p50_ms": 94.79316600004495,
+      "p95_ms": 311.7902920000688,
+      "max_ms": 486.66966699988734
+    },
+    "setcoverage": {
+      "p50_ms": 106.83054099990841,
+      "p95_ms": 225.80945799995789,
+      "max_ms": 524.1961670001274
+    }
+  },
+  "decision": "reject-CPU",
+  "limitation": "Old-ASR cache and tool-name exposure only; no agent quality, GPU timing or causal gain claim."
+}

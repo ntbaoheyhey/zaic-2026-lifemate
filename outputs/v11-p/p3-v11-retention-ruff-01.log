@@ -1,0 +1,24 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_score_retrieval_audio.py:1:1
+  |
+1 | / import copy
+2 | | import unittest
+3 | |
+4 | | import test_cuda_gate_report as fixtures
+5 | | from score_retrieval_audio import expected_pin, retention_v11, verify_arm, verify_progress
+  | |__________________________________________________________________________________________^
+help: Organize imports
+   |
+4  | import test_cuda_gate_report as fixtures
+   - from score_retrieval_audio import expected_pin, retention_v11, verify_arm, verify_progress
+5  + from score_retrieval_audio import (
+6  +     expected_pin,
+7  +     retention_v11,
+8  +     verify_arm,
+9  +     verify_progress,
+10 + )
+11 |
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

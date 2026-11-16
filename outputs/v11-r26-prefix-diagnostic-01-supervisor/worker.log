@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r26-prefix-diagnostic-01.py", line 70, in <module>
+    manual_loss, plain = manual(model)
+                         ^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r26-prefix-diagnostic-01.py", line 68, in manual
+    logits = m.language_model.lm_head(m.language_model.model.norm(h))
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv-full/lib/python3.11/site-packages/mlx/nn/layers/base.py", line 103, in __getattr__
+    super(Module, self).__getattribute__(key)
+AttributeError: 'TextModel' object has no attribute 'lm_head'

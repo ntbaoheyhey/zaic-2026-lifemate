@@ -1,0 +1,8 @@
+  PID STARTED                      COMMAND
+29817 Mon Nov  2 18:25:39 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E3n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e3n-dev-a-gold-01-worker.log --output outputs/e3n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-dev-a-gold-01.jsonl --recheck-empty-done
+29818 Mon Nov  2 18:25:39 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-dev-a-gold-01.jsonl --recheck-empty-done
+49/152 train_0273: 1 calls, final_text, 13.87s
+50/152 train_0283: 3 calls, final_text, 19.12s
+51/152 train_0156: 5 calls, final_text, 27.10s
+52/152 train_1436: 7 calls, final_text, 19.10s
+53/152 train_1449: 2 calls, final_text, 12.93s

@@ -1,0 +1,23 @@
+{
+  "time": "2026-11-05T13:25:50+07:00",
+  "scope": "Four current release/submission packaging paths; no inference or model source changed",
+  "tests": 755,
+  "unittest_log": "outputs/v11-p/apfs-copy-unittest-01.log",
+  "ruff_log": "outputs/v11-p/apfs-copy-ruff-01.log",
+  "changed_format": "PASS",
+  "native_apfs_clone": {
+    "bytes": 524288042,
+    "same_hash_before_edit": true,
+    "source_unchanged_after_destination_write": true,
+    "temporary_files_removed": true
+  },
+  "source_sha256": {
+    "scripts/artifact_copy.py": "4056637777df7beeab7bd0838f6a99907d41598fac70d86fd46e43d9ca726d51",
+    "scripts/prepare_cuda_release.py": "849dae81f02d7e6fe029392dba31fa5c65563d80c4d0c64a3042959f37e01aca",
+    "scripts/prepare_pipeline_release.py": "8db1ac56b81e0d7f43e5ffa2764dc9233510d7b72fe243762dcb01ab7470c334",
+    "scripts/prepare_submission_package.py": "14ed4ad94257882811225cfb7a8498e49e55aba1bb451b3d5732664b961d29b8",
+    "scripts/seal_cuda_package.py": "4d3ea38a642bbab44747686d0301921a2b3eed1911fe71943a21c039cc4c700c",
+    "tests/test_artifact_copy.py": "a25fcd7fdc2e30e8c3b95ce9d47b9c7a5cdccd7d6d99311a0e0e44daf6cd9888"
+  },
+  "free_gib": 451.27
+}

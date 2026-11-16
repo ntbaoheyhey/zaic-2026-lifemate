@@ -1,0 +1,180 @@
+{
+  "pilot_yield": {
+    "samples": 16,
+    "greedy_full_successes": 3,
+    "greedy_failures": 13,
+    "new_correct_rollouts": 13,
+    "new_correct_rollout_fraction": 0.203125,
+    "rescued_sources": 4,
+    "rescued_source_fraction": 0.25,
+    "rescue_fraction_among_greedy_failures": 0.3076923076923077,
+    "hinted_full_successes": 20,
+    "expand_gate_met": false,
+    "scope": "TRAIN data-yield pilot; not heldout gain or deployable oracle inference"
+  },
+  "accepted_unique_trajectories": 7,
+  "accepted_rescued_sources": 4,
+  "exact_gold_call_trajectories": 5,
+  "exact_prior_training_duplicates": 4,
+  "rescue_by_call_novelty": {
+    "rescued_different_calls": 1,
+    "rescued_gold_calls": 3,
+    "already_correct_gold_calls": 2,
+    "already_correct_different_calls": 1
+  },
+  "input_and_observation_replay_verified": true,
+  "details": [
+    {
+      "id": "train_0514:r3:1",
+      "source_id": "train_0514",
+      "rescued_greedy_failure": true,
+      "exact_gold_calls": false,
+      "exact_prior_training_trajectory": false,
+      "calls": 1,
+      "max_total_tokens": 4320,
+      "fits8072": true
+    },
+    {
+      "id": "train_0752:r3:1",
+      "source_id": "train_0752",
+      "rescued_greedy_failure": true,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": true,
+      "calls": 1,
+      "max_total_tokens": 6235,
+      "fits8072": true
+    },
+    {
+      "id": "train_1405:r3:1",
+      "source_id": "train_1405",
+      "rescued_greedy_failure": true,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": true,
+      "calls": 1,
+      "max_total_tokens": 3194,
+      "fits8072": true
+    },
+    {
+      "id": "train_0887:r3:2",
+      "source_id": "train_0887",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": true,
+      "calls": 1,
+      "max_total_tokens": 6736,
+      "fits8072": true
+    },
+    {
+      "id": "train_1644:r3:1",
+      "source_id": "train_1644",
+      "rescued_greedy_failure": true,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": false,
+      "calls": 2,
+      "max_total_tokens": 8451,
+      "fits8072": false
+    },
+    {
+      "id": "train_1023:r3:2",
+      "source_id": "train_1023",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": false,
+      "exact_prior_training_trajectory": false,
+      "calls": 1,
+      "max_total_tokens": 4818,
+      "fits8072": true
+    },
+    {
+      "id": "train_0531:r3:1",
+      "source_id": "train_0531",
+      "rescued_greedy_failure": false,
+      "exact_gold_calls": true,
+      "exact_prior_training_trajectory": true,
+      "calls": 0,
+      "max_total_tokens": 3446,
+      "fits8072": true
+    }
+  ],
+  "scope": "Exact equality audit only, not semantic novelty or heldout gain; frozen R3 expansion gate unchanged",
+  "subgroups": {
+    "prior_main_gold": {
+      "samples": 13,
+      "greedy_full_successes": 3,
+      "greedy_failures": 10,
+      "new_correct_rollouts": 11,
+      "new_correct_rollout_fraction": 0.21153846153846154,
+      "rescued_sources": 3,
+      "rescued_source_fraction": 0.23076923076923078,
+      "rescue_fraction_among_greedy_failures": 0.3,
+      "hinted_full_successes": 18,
+      "expand_gate_met": false,
+      "scope": "TRAIN data-yield pilot; not heldout gain or deployable oracle inference"
+    },
+    "no_prior_main_gold": {
+      "samples": 3,
+      "greedy_full_successes": 0,
+      "greedy_failures": 3,
+      "new_correct_rollouts": 2,
+      "new_correct_rollout_fraction": 0.16666666666666666,
+      "rescued_sources": 1,
+      "rescued_source_fraction": 0.3333333333333333,
+      "rescue_fraction_among_greedy_failures": 0.3333333333333333,
+      "hinted_full_successes": 2,
+      "expand_gate_met": false,
+      "scope": "TRAIN data-yield pilot; not heldout gain or deployable oracle inference"
+    },
+    "first_prompt_over8072": {
+      "samples": 2,
+      "greedy_full_successes": 0,
+      "greedy_failures": 2,
+      "new_correct_rollouts": 0,
+      "new_correct_rollout_fraction": 0.0,
+      "rescued_sources": 0,
+      "rescued_source_fraction": 0.0,
+      "rescue_fraction_among_greedy_failures": 0.0,
+      "hinted_full_successes": 0,
+      "expand_gate_met": false,
+      "scope": "TRAIN data-yield pilot; not heldout gain or deployable oracle inference"
+    },
+    "first_prompt_not_over8072": {
+      "samples": 14,
+      "greedy_full_successes": 3,
+      "greedy_failures": 11,
+      "new_correct_rollouts": 13,
+      "new_correct_rollout_fraction": 0.23214285714285715,
+      "rescued_sources": 4,
+      "rescued_source_fraction": 0.2857142857142857,
+      "rescue_fraction_among_greedy_failures": 0.36363636363636365,
+      "hinted_full_successes": 20,
+      "expand_gate_met": false,
+      "scope": "TRAIN data-yield pilot; not heldout gain or deployable oracle inference"
+    }
+  },
+  "restored_schema": {
+    "cap": 8072,
+    "fit_unique_trajectories": 6,
+    "fit_unique_sources": 6,
+    "fit_rescued_sources": 3,
+    "fit_prior_duplicates": 4,
+    "fit_exact_gold_calls": 4,
+    "fit_pairs": 11,
+    "fit_no_call_trajectories": 1,
+    "balanced_for_training": false
+  },
+  "time": "2026-11-05T03:17:02+00:00",
+  "source": "outputs/v11-r3-pilot64-part1-01",
+  "input_sha256": {
+    "outputs/v11-r3-pilot-plan-01.json": "99e9d8f8e41b0b75e3a7794eed3ffca5470e5fb5f774d3633d2f1c15cfc2770a",
+    "outputs/v11-r3-pilot64-part1-01/report.json": "5e17667e10f0c0d3a9f37c1aaa955db0f0712b266efe5f70365d2387f00da2f0",
+    "outputs/v11-r3-pilot64-part1-01/rollouts.jsonl": "c5baa9ee335886c75f738785f09e5a9254ec6afc7943f371d984f83da443fea3",
+    "outputs/v11-r3-pilot64-part1-01/stripped-trajectories.jsonl": "8a89b9e4f9c1db9a2ce00b79c4a9c479fb62eb367224f1af1756eaad9304d0f6",
+    "outputs/v11-r5-main-trajectories-01/trajectories.jsonl": "c8991c4294277f15ed1341012434cb9e90a9edccfcb89cbe96cb3ba59478ded0",
+    "outputs/v11-r5-main-trajectories-01/report.json": "5343f4711657eee91a35725f2551503ee8adf749139ceb5f0510feb216c4334c",
+    "outputs/v11-r3-firstprompt-bound-cpu-01.json": "717365fa7762e8d4f77bef04c5a36d6934b61905ec78c6c15c1ab93227d6b559",
+    "outputs/v11-r3-subgroup-render-audit-03.py": "bd22712c81525924a436efd0e056f9928f5b85d8576291b3ffe3e32e49df81d6"
+  },
+  "files_sha256": {
+    "outputs/v11-r3-part1-cpu-audit-01/fit-trajectories.jsonl": "2a3a90f954dc8d197a8dbf23fee5bea5e1d1d95245bb12ca19ca69e1700a50d0",
+    "outputs/v11-r3-part1-cpu-audit-01/rendered-fit.jsonl": "d3e155aa76433df03890b6a0d4e90ab275e2900899fe9ac519aea54a1b697d56"
+  }
+}

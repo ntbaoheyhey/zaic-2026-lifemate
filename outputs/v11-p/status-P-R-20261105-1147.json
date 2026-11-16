@@ -1,0 +1,47 @@
+{
+  "time": "2026-11-05T11:48:05+07:00",
+  "P": {
+    "job": "v11-p-main-quota-audio152-01",
+    "completed": 152,
+    "target": 152,
+    "status": "complete-rejected",
+    "next": "Rpart3 release then frozen anchor gold; original gates unchanged",
+    "audio_score": 28.870281765018596,
+    "ci95": [
+      -0.8084878389154707,
+      10.895135566188197
+    ]
+  },
+  "R": {
+    "source": ".worktrees/train/research/lifemate/R-NOW.md",
+    "R3_sources_complete": 48,
+    "R3_sources_total": 64,
+    "R3_new_correct_rollouts": 24,
+    "R3_hinted_rollouts_complete": 192,
+    "full_gate": "at least39/256 new-correct hinted rollouts; no partial decision",
+    "current": "part3 running since11:42:28VN; grounded R4 repaired, combined5882pairs zero conflicting targets",
+    "pilot_prerequisites": [
+      "R3 final gate",
+      "grounded R4 replay/hash",
+      "R7 actual backward length/memory checks",
+      "frozen inference prompt",
+      "heldout150 control"
+    ],
+    "pilot_keep": "agent heldout150 paired CI95 lower bound >0; not training loss",
+    "full_training": "Only after exact user instruction train full",
+    "training_started": false
+  },
+  "existing_submission": {
+    "path": "outputs/submissions/sub-main-e5-01/submission.jsonl",
+    "samples": 634,
+    "public_score": 26.44,
+    "submitted_by": "user",
+    "docker": "outputs/release/pipeline-02/pipeline-02-main-e5.tar"
+  },
+  "sources": [
+    "research/lifemate/P-NOW.md",
+    ".worktrees/train/research/lifemate/R-NOW.md",
+    ".worktrees/train/research/lifemate/codex-v11-R.md",
+    "outputs/handoff/candidates.json"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "job": "l10-train-bon12-01",
+  "started_at": "2026-11-04T18:28:51+00:00",
+  "status": "complete",
+  "config": {
+    "root": "data",
+    "manifest": "outputs/splits.json",
+    "model": "models/qwen3.5-4b-4bit",
+    "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+    "output": "outputs/l10-train-bon12-01.jsonl",
+    "limit": 12,
+    "n": 4,
+    "job": "l10-train-bon12-01"
+  },
+  "strata": {
+    "empty": 3,
+    "ask": 3,
+    "action": 6
+  },
+  "selection": [
+    "train_0428",
+    "train_0920",
+    "train_0738",
+    "train_1712",
+    "train_0161",
+    "train_1223",
+    "train_1389",
+    "train_1318",
+    "train_0771",
+    "train_1482",
+    "train_0147",
+    "train_0594"
+  ],
+  "manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "source_sha256": {
+    "l10_train_bon.py": "d0087929023afedce1aafe1e5c6323112e45c8342f2ff126faeb9e3e32037eda",
+    "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+    "src/lifemate/environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+    "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+    "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+    "src/lifemate/asr.py": "c6a4cf8720aaaf4adcc49b112e8f87701a67f4490ed10b8d9af271919bb36e7a",
+    "src/lifemate/native_agent.py": "b4a396bf2d086f0a66c26549e9d0b83d639e7e95f53925c9c697a69baf2e4858",
+    "src/lifemate/backends.py": "8e62204b17eba0af404fb766184e961183d4967aead4ca09a283650cff747438",
+    "src/lifemate/cli.py": "d9f8a043e33a9a677327ad0e57a746fcacf9fca310e80878d7bdce25874e6e3a",
+    "src/lifemate/pipeline.py": "f41effccab34d1118aa1c68c2023b8aae6e9eec0913ff32b07f3f9cbcf69ba5e",
+    "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "src/lifemate/fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+    "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164"
+  },
+  "sampling": "greedy control; N samples temp0.7 top_p0.9, fixed per-trial seeds",
+  "limits": "cooperative30s/sample; <=45min run; no ASR; no A30 claim",
+  "fewshot": {
+    "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+    "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+  },
+  "completed_at": "2026-11-04T18:43:41+00:00"
+}

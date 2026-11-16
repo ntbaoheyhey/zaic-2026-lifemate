@@ -1,0 +1,18 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_r11_mlx_backward_probe.py:1:1
+  |
+1 | / import unittest
+2 | |
+3 | | import numpy as np
+4 | |
+5 | | from r11_mlx_backward_probe import audit_update, configure_training_mode
+  | |________________________________________________________________________^
+help: Organize imports
+  |
+3 | import numpy as np
+  -
+4 | from r11_mlx_backward_probe import audit_update, configure_training_mode
+  |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

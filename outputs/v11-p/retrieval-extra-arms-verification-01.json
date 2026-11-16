@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-05T13:32:54+07:00",
+  "status": "PASS",
+  "tests": 758,
+  "unittest_log": "outputs/v11-p/retrieval-extra-arms-unittest-01.log",
+  "ruff_log": "outputs/v11-p/retrieval-extra-arms-ruff-01.log",
+  "changed_format": "PASS",
+  "cpu2": "outputs/v11-p/retrieval-cpu2-05/report.json",
+  "cpu2_cases": 12,
+  "model_loaded": false,
+  "actual_policy_pin_matches": [
+    "main-e5",
+    "main-bm25",
+    "main-anchor",
+    "main-mmr-quota",
+    "main-bm25-reverse"
+  ],
+  "source_sha256": {
+    "scripts/paired_retrieval_audio.py": "ac7839836c947636547c46ee8dfa76245e592c5b9086ec7bbac7d4dceab4c968",
+    "scripts/prepare_retrieval_audio.py": "d569e1399aa40c72c6147a585adf7b20f9463f33bda3ec30e59a792aa20fdf2e",
+    "scripts/score_retrieval_audio.py": "a874c4033da1fd73ce648b7cccec5ca1986d5b95e77b33dda791da5284179d8f",
+    "scripts/l10_dynamic_fewshot.py": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+    "scripts/p11_fewshot_policy.py": "6b7d1b4408b7be444d3e93353d103ad83c071171f55c5e346065df8f3dc826e5",
+    "scripts/p11_mmr_quota.py": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb",
+    "scripts/p11_reverse_fewshot.py": "a7d51758e77cd20acd0b50effee62c821d682189eb2456768e39e3201de8566e",
+    "tests/test_paired_retrieval_audio.py": "089bb5a3621e9c74d9999432105190b619a42476b18557b3af1385b7d4b5ee95",
+    "tests/test_score_retrieval_audio.py": "c7190f1c47faef6f969d647da9a87dfe0aa1f552555370a1fca8b202a54f3854"
+  },
+  "frozen_Mac_core_files_unchanged": 19,
+  "scope": "Kaggle worker/scorer/staging now support frozen MMRquota and BM25reverse; existing maximum3candidates and qualification gates unchanged. No Kaggle push or inference-score claim.",
+  "prior_cpu2_failure": "04 missing image root in PYTHONPATH; preserved;05corrects module path."
+}

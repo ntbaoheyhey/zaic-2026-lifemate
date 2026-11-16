@@ -1,0 +1,26 @@
+{
+  "time": "2026-11-05T16:21:15+07:00",
+  "plan_sha256": "1b450c7b061348c1d1976bd9cd19dece5bd115d57f35cd78d158436fa194e86f",
+  "score_sha256": "b45e9a673e94aa53d84f87ef712ab40cace69e90ec2724124f629600bc4f61f2",
+  "prior_sha256": "4772636c3460fb1accb7aa2cf47b036c6d5dcda906cbebeee63955ea3e383fd7",
+  "trace_sha256": "abc612d9abb867fc2d32662412dfae79c2f1dbedb4f425250fdb3fa0b31be590",
+  "sources": 6,
+  "fields": 9,
+  "source_cues": {
+    "altered": 3,
+    "preserved": 3
+  },
+  "field_cues": {
+    "altered": 3,
+    "preserved": 6
+  },
+  "clock_preserved_sources": 6,
+  "dependent_error_fields": 1,
+  "source": "outputs/v11-p/research41-source-verification-01.json",
+  "interpretation": "Temporal errors are mixed: 3 sources/3fields have altered ASR cues, while3sources/6fields retain temporal cues. A clock-formatting-only repair cannot cover them. One alarm error propagates an incorrect earlier event shift.",
+  "limitations": [
+    "Manual semantic review of6preselected sources; not full dataset rate or causal attribution.",
+    "Preserved temporal cue does not imply every entity/content word is correctly transcribed.",
+    "No model rerun, candidate, repair, threshold tuning or quality gain; data remains local."
+  ]
+}

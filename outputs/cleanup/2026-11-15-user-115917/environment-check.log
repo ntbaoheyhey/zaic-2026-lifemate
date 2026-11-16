@@ -1,0 +1,15 @@
+W1115 12:05:34.852000 2900 work/v20/asr-venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+/Users/bao/Documents/ChatGPT/zaic/work/v20/asr-venv/lib/python3.11/site-packages/peft/tuners/tuners_utils.py:1463: UserWarning: Model has `tie_word_embeddings=True` and a tied layer is part of the adapter, but `ensure_weight_tying` is not set to True. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. Check the discussion here: https://github.com/huggingface/peft/issues/2777
+  warnings.warn(msg)
+======================================================================
+FAIL: test_actual_trainer_checkpoint_lora_gradients_and_adam_are_identical (test_v26a_cpu_offload.OffloadArithmeticTests.test_actual_trainer_checkpoint_lora_gradients_and_adam_are_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_v26a_cpu_offload.py", line 208, in test_actual_trainer_checkpoint_lora_gradients_and_adam_are_identical
+    self.assertTrue(
+AssertionError: False is not true : gradients
+
+----------------------------------------------------------------------
+Ran 35 tests in 3.200s
+
+FAILED (failures=1)

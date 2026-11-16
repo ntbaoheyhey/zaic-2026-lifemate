@@ -1,0 +1,274 @@
+{
+  "task": "T009",
+  "status": "WAITING",
+  "at": "2026-11-02T19:46:44+07:00",
+  "head": "e7d80c4dba20fcfd0908a7650a606546279cad70",
+  "goal_link": "criterion 4",
+  "reason": "G1 baseline holds the only Mac model slot; E3n completed; ASR remains queued and was not launched.",
+  "blocking_job": "G1-control-dev-B-gold-01",
+  "processes": [
+    {
+      "pid": 44118,
+      "identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id G1-control-dev-B-gold-01 --partition dev-B --purpose g1-confirmation --log outputs/logs/g1-control-dev-b-gold-01-worker.log --output outputs/g1-control-dev-b-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+      "verified": true
+    },
+    {
+      "pid": 44121,
+      "identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+      "verified": true
+    }
+  ],
+  "blocking_job_started": "2026-11-02T19:37:59+07:00",
+  "blocking_job_completed_rows": 43,
+  "blocking_job_total_rows": 80,
+  "previous_E3n_pids_absent": true,
+  "command": [
+    ".venv-full/bin/python",
+    "scripts/transcribe_training.py",
+    "--root",
+    "/Users/bao/Downloads/train+public_test",
+    "--manifest",
+    "outputs/p4-training-partition-01/manifest.json",
+    "--asr-model",
+    "models/qwen3-asr-0.6b-8bit",
+    "--output-dir",
+    "outputs/p4-train-asr-01",
+    "--resume"
+  ],
+  "asr_output_exists": false,
+  "asr_completed_audio_files": 0,
+  "target_sources": 1080,
+  "target_audio_files": 3516,
+  "target_counts_evidence": "research/lifemate/p4-training-asr-preflight-01.json",
+  "full_current_model_audio_source_hash_check": "PENDING at launch; no new preflight/model load during this waiting check.",
+  "asr_final_journal_records": 0,
+  "heldout": {
+    "dev_b": 2,
+    "validation": 0
+  },
+  "no_model_launched": true,
+  "recheck_after_s": 1800,
+  "protected_hashes": {
+    ".codex-orchestrator/queue.json": "172db648e9b7e0224bd0430e99cd4e3f624b536edefe301ce3708d6cf7e7cfa8",
+    "research/lifemate/experiments.jsonl": "81a22ae4a27d9c4cd1df274686872fb2a1384c5631e1adc0f90cb1f11ac7c142",
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "scripts/transcribe_training.py": "598240b5426df497882959581f7a34eac3f00ed5c51503b74f5eedf3fd38f805",
+    "research/lifemate/codex-cli-resume-prompt.md": "a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f",
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "src/lifemate/argument_normalization.py": "8c41879351ceb39a050628f1538559b8d10eebaec794be78a59d19f36ac49059",
+    "src/lifemate/asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "src/lifemate/backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "src/lifemate/cli.py": "cf4d01dc375d55ef6c278fd98ebfe610606f8757e39942e1ae3edbd36f6bb071",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "src/lifemate/native_agent.py": "8d791501a972e852e3985128a520848256158c51a6ca9e3cb356085968d1c17c",
+    "src/lifemate/pipeline.py": "7c4655c52512f30956935d382c181eb7d1af6333bdadb718f376d0f655d7108d",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "state_preserved": {
+    "running_jobs": [
+      {
+        "id": "G1-control-dev-B-gold-01",
+        "pid": 44118,
+        "identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id G1-control-dev-B-gold-01 --partition dev-B --purpose g1-confirmation --log outputs/logs/g1-control-dev-b-gold-01-worker.log --output outputs/g1-control-dev-b-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+        "worker_pid": 44121,
+        "worker_identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+        "cmd": [
+          ".venv-full/bin/python",
+          "-m",
+          "lifemate.cli",
+          "infer",
+          "--root",
+          "/Users/bao/Downloads/train+public_test",
+          "--manifest",
+          "outputs/dev-ab.json",
+          "--partition",
+          "dev-B",
+          "--backend",
+          "mlx",
+          "--controller",
+          "baseline",
+          "--model",
+          "models/qwen3.5-4b-4bit",
+          "--timeout",
+          "30",
+          "--max-tokens",
+          "256",
+          "--resume",
+          "--output",
+          "outputs/g1-control-dev-b-gold-01.jsonl"
+        ],
+        "log": "outputs/logs/g1-control-dev-b-gold-01-worker.log",
+        "output": "outputs/g1-control-dev-b-gold-01.jsonl",
+        "started": "2026-11-02T19:37:59+07:00",
+        "estimate": "unknown until measured",
+        "partition": "dev-B"
+      }
+    ],
+    "reserved_runs": {
+      "P0-cache-parity-01": {
+        "partition": "dev-A",
+        "purpose": "cache-parity",
+        "fingerprint": "e1fb85ab69e64b09789da071a52e3fc09fa9679ed29ebb7822c013f6dd2d0359",
+        "reserved_at": "2026-11-01T23:23:56+07:00"
+      },
+      "P0-cache-parity-02": {
+        "partition": "dev-A",
+        "purpose": "cache-parity",
+        "fingerprint": "73ad5ff98d1591d72be08c66f9bb6183af0ad98a8e90e4c1e217870b536446cb",
+        "reserved_at": "2026-11-01T23:31:27+07:00"
+      },
+      "P0-gold-replay-B-01": {
+        "partition": "dev-B",
+        "purpose": "gold-replay",
+        "fingerprint": "4bcb83faf5c3aa082a6f613a6ce70b91c3762d86cef590980b000545af882f18",
+        "reserved_at": "2026-11-01T23:32:13+07:00"
+      },
+      "P0-control-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "control",
+        "fingerprint": "01b77c49487ec2d4c38d5ba7f6291ce3ac089d02fba9f9e45df4332b301910e4",
+        "reserved_at": "2026-11-01T23:43:41+07:00"
+      },
+      "E1-native-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "cb13bafffb19f73fc4de70cd2c4453ad5fc43a72c08fc0e9a497557d7c918875",
+        "reserved_at": "2026-11-02T01:42:54+07:00"
+      },
+      "E1-native-smoke-02": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "3745b753f34b7eb91f6a29c4c57fb27568728f5d3590af5757d360ce0d39f5f8",
+        "reserved_at": "2026-11-02T01:47:58+07:00"
+      },
+      "E1-native-parity-01": {
+        "partition": "dev-A",
+        "purpose": "cache-parity",
+        "fingerprint": "31497c7eac5411d6ac2f161aebac60d8b39643d5794749070de9a70e8a00850a",
+        "reserved_at": "2026-11-02T07:45:24+07:00"
+      },
+      "E1-native-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "579c5c620677ede67aa5f05ce1c2d1046f39220ab8a1deb50e1fb3baa0076d0a",
+        "reserved_at": "2026-11-02T07:55:19+07:00"
+      },
+      "E2-ask-continues-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "973bc3392f84eb16b5ea4303ef2b508e84c1b53f895fd652758941b13519b893",
+        "reserved_at": "2026-11-02T09:52:37+07:00"
+      },
+      "E2-ask-continues-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "08dd70f7d013d9f9d6f63279b34fc2cad54ef47a58343d6e97872f4515cc3d92",
+        "reserved_at": "2026-11-02T09:56:22+07:00"
+      },
+      "E3-recheck-empty-done-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "fdc81a97927aea55ce378389ac4507619c07718e75395ffbd39a5ab065345ead",
+        "reserved_at": "2026-11-02T11:33:59+07:00"
+      },
+      "E3-recheck-empty-done-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "dcb1a1b46d4233673b2f599a648babb17f81e37460ea7f46cea9dc9c1c7f4cac",
+        "reserved_at": "2026-11-02T11:42:42+07:00"
+      },
+      "L1-compact-spec-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "06166c068a7adbbe864dc047c2d970001e521dac35db15617721483e93524dab",
+        "reserved_at": "2026-11-02T13:27:15+07:00"
+      },
+      "L1-compact-spec-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "114f7b4239512659290780d9fbc8a1788fa603cf55693446ee1b7218fc441735",
+        "reserved_at": "2026-11-02T13:31:51+07:00"
+      },
+      "E2n-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "4b7c234429cbf9ae600d7d95a2038a7c28e38ec053e6320dc059aba99a340ff5",
+        "reserved_at": "2026-11-02T14:33:02+07:00"
+      },
+      "E2n-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "9d8d385581be8e2566a582fded174a59f38d87ca2ae50b44ed75c106e09c2b00",
+        "reserved_at": "2026-11-02T14:37:05+07:00"
+      },
+      "E3n-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "bfa29b8c64b037a779becd9f6a85774166eea2801c6d77da741907cab0936843",
+        "reserved_at": "2026-11-02T18:22:20+07:00"
+      },
+      "E3n-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "49191972283da460c6aa0a669da6ae840809a6eaf95f3d9ccb1b0f0255c61aac",
+        "reserved_at": "2026-11-02T18:25:39+07:00"
+      },
+      "G1-control-dev-B-gold-01": {
+        "partition": "dev-B",
+        "purpose": "g1-confirmation",
+        "fingerprint": "5cdb31624d95a74cfdbaae68668ba397aaec01b5b296f79b0c6c2eac84a61665",
+        "pair_id": "G1-baseline-C1-dev-B-gold-01",
+        "pair_role": "control",
+        "reserved_at": "2026-11-02T19:34:51+07:00"
+      },
+      "G1-C1-dev-B-gold-01": {
+        "partition": "dev-B",
+        "purpose": "g1-confirmation",
+        "fingerprint": "1ad9093667a86315081d07425af2b95e771c59181b6700752704ac3f30d8293f",
+        "pair_id": "G1-baseline-C1-dev-B-gold-01",
+        "pair_role": "candidate",
+        "reserved_at": "2026-11-02T19:34:51+07:00"
+      }
+    },
+    "dev_b_uses": 2,
+    "validation_uses": 0,
+    "g1_pairs": {
+      "G1-baseline-C1-dev-B-gold-01": {
+        "members": {
+          "control": {
+            "id": "G1-control-dev-B-gold-01",
+            "partition": "dev-B",
+            "purpose": "g1-confirmation",
+            "fingerprint": "5cdb31624d95a74cfdbaae68668ba397aaec01b5b296f79b0c6c2eac84a61665"
+          },
+          "candidate": {
+            "id": "G1-C1-dev-B-gold-01",
+            "partition": "dev-B",
+            "purpose": "g1-confirmation",
+            "fingerprint": "1ad9093667a86315081d07425af2b95e771c59181b6700752704ac3f30d8293f"
+          }
+        },
+        "reserved_at": "2026-11-02T19:34:51+07:00",
+        "charged_uses": 1
+      }
+    },
+    "g1_pair_reservation": {
+      "script": "scripts/reserve_g1_pair.py",
+      "status": "control-running-candidate-reserved",
+      "tests": 3,
+      "pair_id": "G1-baseline-C1-dev-B-gold-01",
+      "report": "research/lifemate/g1-reservation-01.json",
+      "plan": "research/lifemate/g1-confirmation-plan-01.json"
+    }
+  },
+  "acceptance": {
+    "1080_sources_3516_audio_with_hashes": "PENDING: ASR has not started; no transcripts/checkpoint.",
+    "aggregate_report_committed_and_journal_appended": "PENDING: no ASR run exists to summarize or journal.",
+    "commit_pushed": "PENDING final ASR-result commit; waiting documentation will be committed and pushed separately."
+  }
+}

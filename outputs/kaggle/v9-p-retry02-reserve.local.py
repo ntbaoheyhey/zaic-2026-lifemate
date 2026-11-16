@@ -1,0 +1,79 @@
+import concurrent.futures as cf
+import datetime as dt
+import json, os, re, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, 'scripts')
+from autopilot_state import atomic_write, now, update_state
+from kaggle_claims import edit_claims
+root=Path('outputs/kaggle/v9-p-main-pair-a152-02');job=root.name
+run=json.loads((root/'run.json').read_text());pre=json.loads((root/'preflight-ready.json').read_text())
+assert len(pre['layouts'])==4 and all(v['passed'] for v in pre['layouts']) and pre['notebook_sha256']==run['notebook_sha256']
+assert len((root/'cpu2.log').read_text().splitlines())==3
+assert not run.get('submitted_at')
+accounts=json.loads(Path('kaggle/accounts.local.json').read_text());cli=str(Path('~/.kaggle-venv/bin/kaggle').expanduser())
+meta=json.loads((root/'kernel/kernel-metadata.json').read_text())
+def call(account,args,tag):
+    c=Path(accounts[account]).expanduser();env=dict(os.environ,KAGGLE_CONFIG_DIR=str(c),KAGGLE_API_TOKEN=(c/'access_token').read_text().strip())
+    r=subprocess.run([cli,*args],env=env,capture_output=True,text=True,timeout=55)
+    atomic_write(root/(account+'-'+tag+'.local.json'),dict(at=now(),exit=r.returncode,stdout=r.stdout,stderr=r.stderr))
+    assert r.returncode==0,(account,tag,r.stderr[-300:])
+    return r.stdout
+claims=json.loads(Path('outputs/handoff/kaggle-claims.json').read_text())['claims']
+blocked={c['account'] for c in claims if c['status'] in {'claimed','running','unavailable'}}
+available=sorted(set(accounts)-blocked)
+def quota(a):
+    q=json.loads(call(a,['quota','--format','json'],'quota'))
+    return a,float(next(x for x in q if x['resource']=='GPU')['remaining'].rstrip('h'))
+with cf.ThreadPoolExecutor(max_workers=4) as pool:quotas=dict(pool.map(quota,available))
+terminal={}
+for p in Path('outputs/kaggle/v9-p-account-check-02').glob('*inventory-status*.local.json'):
+    d=json.loads(p.read_text());m=re.search(r'([^\s]+/[^\s]+) has status [\"\']?(?:KernelWorkerStatus\.)?([A-Z_]+)',d['stdout'])
+    if m and m[2] in {'COMPLETE','ERROR','CANCELLED'}:terminal[m[1]]=d['at']
+for c in claims:
+    if c['status'] in {'done','failed'} and '/' in c.get('kernel_slug',''):
+        stamp=c.get('completed_at') or c.get('finished_at')
+        if stamp:terminal[c['kernel_slug']]=stamp
+# P run01 was fully reconciled and journaled; use its terminal evidence.
+old=json.loads(Path('outputs/kaggle/v9-p-main-pair-a152-01/run.json').read_text())
+terminal['thvy2507/notebook-zaic26-v9-p-main-pair-a152-01']=old['completed_at']
+chosen=None
+for a in sorted(quotas,key=lambda x:(-quotas[x],x)):
+    if quotas[a]<6:continue
+    items=json.loads(call(a,['kernels','list','--mine','--page-size','200','--sort-by','dateRun','--format','json'],'inventory'))
+    assert len(items)<200
+    assert not any(job in x['ref'] for x in items),'Existing retry job; reconcile instead'
+    idle=True;checks=[]
+    for i,x in enumerate(items):
+        ref=x['ref'];started=dt.datetime.fromisoformat(x['lastRunTime'].replace('Z','+00:00')) if x.get('lastRunTime') else None
+        if started and not started.tzinfo:started=started.replace(tzinfo=dt.timezone.utc)
+        if ref in terminal and (not started or dt.datetime.fromisoformat(terminal[ref])>=started):
+            checks.append(dict(ref=ref,status='terminal-cached',at=terminal[ref]));continue
+        r=call(a,['kernels','status',ref],'status-'+str(i));m=re.search(r'KernelWorkerStatus\.([A-Z_]+)',r);status=m[1] if m else 'UNKNOWN'
+        checks.append(dict(ref=ref,status=status,at=now()))
+        if status not in {'COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED'}:idle=False
+    if not idle:continue
+    for i,ref in enumerate(meta['kernel_sources']):
+        files=json.loads(call(a,['kernels','files',ref,'--page-size','200','--format','json'],'source-'+str(i)))
+        assert files,'Empty source'
+    chosen=dict(account=a,owner=items[0]['ref'].split('/')[0],quota_remaining=quotas[a],eligible_quotas=quotas,checks=checks,private_sources_readable=True)
+    break
+assert chosen,'No eligible account'
+a=chosen['account'];owner=chosen['owner'];stamp=now()
+with edit_claims(handoff='research/lifemate/HANDOFF.md') as d:
+    assert not any(c['account']==a and c['status'] in {'claimed','running','unavailable'} for c in d['claims'])
+    assert not any(c['job']==job for c in d['claims'])
+    assert len({c['account'] for c in d['claims'] if c.get('session')=='P' and c['status'] in {'claimed','running'}})<3
+    d['claims'].append(dict(account=a,session='P',job=job,kernel_slug=owner+'/notebook-zaic26-'+job,status='claimed',claimed_at=stamp,expected_end=(dt.datetime.fromisoformat(stamp)+dt.timedelta(hours=3.3)).isoformat(timespec='seconds'),gpu_hours_estimate=3,quota_remaining_at_claim=quotas[a],note='V2 fresh retry after setup verifier fix; CPU2 exact pip and preflight4 PASS; highest eligible quota; both private model sources readable.'))
+chosen['claimed_at']=stamp;atomic_write(root/'selected-account-ready.local.json',chosen)
+meta.update(id=owner+'/notebook-zaic26-'+job,dataset_sources=[owner+'/lifemate-'+job]);atomic_write(root/'kernel/kernel-metadata.json',meta)
+dataset=json.loads((root/'dataset/dataset-metadata.json').read_text());dataset['id']=meta['dataset_sources'][0];atomic_write(root/'dataset/dataset-metadata.json',dataset)
+run.update(status='PREPARED-NOT-PUSHED',account=a,claimed_at=stamp,preflight=pre,gpu_budget_seconds=10800,gpu_hours_estimate=3,quota_remaining_at_claim=quotas[a]);atomic_write(root/'run.json',run)
+def update(s):
+    assert s['user_paused'] is False
+    s['v9_P'].update(stage='V2-retry02-claimed;V4-Mac-gold-running',prepared_job=job,cpu2='PASS structural exact Kaggle requirements',preflight_layouts=4,implementation_commit=run['source_commit'])
+    s['kaggle_jobs'].append(dict(id=job,session='P',account=a,status='PREPARED-NOT-PUSHED',slug=meta['id'].split('/')[1],claimed_at=stamp,gpu_budget_seconds=10800,run_record=str(root/'run.json')))
+    return s
+update_state('outputs/autopilot-state.json',update)
+p=Path('research/lifemate/P-NOW.md');t=p.read_text();t=t.replace('V2 retry02: đãsửa prepare_merged_llm_audio copy setup/cuda_asr_handoff bảnmới;regressionPASS;full664+RuffPASS;chuẩn bị snapshotmới,CPU2,preflight4 rồi claim/push.',f'V2 retry02 commitc38b244;CPU2 exactpip PASS,preflight4 PASS;claim{a} quota{quotas[a]:.2f}h lúc{stamp};nguồnASR+main đọcđược;tiếp uploadprivate/push1lần.')
+p.write_text(t)
+print(json.dumps(dict(job=job,account=a,quota=quotas[a],claim_at=stamp,cpu2='PASS',preflight=4)),flush=True)

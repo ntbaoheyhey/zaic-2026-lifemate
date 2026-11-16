@@ -1,0 +1,105 @@
+unformatted: File would be reformatted
+  --> notebooks/kaggle-latency.ipynb:cell 2:3:1
+ ::: cell 2
+  |
+2 | import os, shutil, subprocess, sys
+3 +
+4 | # Edit this path to the PRIVATE dataset's bundle root (contains bundle.json).
+  - BUNDLE_INPUT = Path('/kaggle/input/your-private-dataset/cuda-latency-c1-03')
+  - BUNDLE = Path('/kaggle/working/lifemate')
+  - assert (BUNDLE_INPUT / 'bundle.json').is_file(), 'Set the private dataset path first'
+5 + BUNDLE_INPUT = Path("/kaggle/input/your-private-dataset/cuda-latency-c1-03")
+6 + BUNDLE = Path("/kaggle/working/lifemate")
+7 + assert (BUNDLE_INPUT / "bundle.json").is_file(), "Set the private dataset path first"
+8 | # Fresh copy only; on resume skip setup cells and retain all prior artifacts.
+9 | shutil.copytree(BUNDLE_INPUT, BUNDLE)
+  -
+  |
+  ::: cell 3
+   |
+1  | # Setup only. Internet may be enabled for packages and the pinned checkpoint.
+   - subprocess.run([sys.executable, '-m', 'pip', 'install', '-e', '.[cuda]'], cwd=BUNDLE, check=True)
+   - with Path('/kaggle/working/requirements-measured.txt').open('x') as output:
+   -     subprocess.run([sys.executable, '-m', 'pip', 'freeze'], stdout=output, check=True)
+   - subprocess.run([sys.executable, 'scripts/cuda_latency.py', 'download', '--bundle', '.',
+   -                 '--model', '/kaggle/working/hf-model'], cwd=BUNDLE, check=True)
+   -
+2  + subprocess.run(
+3  +     [sys.executable, "-m", "pip", "install", "-e", ".[cuda]"], cwd=BUNDLE, check=True
+4  + )
+5  + with Path("/kaggle/working/requirements-measured.txt").open("x") as output:
+6  +     subprocess.run([sys.executable, "-m", "pip", "freeze"], stdout=output, check=True)
+7  + subprocess.run(
+8  +     [
+9  +         sys.executable,
+10 +         "scripts/cuda_latency.py",
+11 +         "download",
+12 +         "--bundle",
+13 +         ".",
+14 +         "--model",
+15 +         "/kaggle/working/hf-model",
+16 +     ],
+17 +     cwd=BUNDLE,
+18 +     check=True,
+19 + )
+   |
+  ::: cell 5
+   |
+   - env = dict(os.environ, CUDA_VISIBLE_DEVICES='0', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1')
+   - subprocess.run([sys.executable, 'scripts/cuda_latency.py', 'run', '--bundle', '.',
+   -                 '--model', '/kaggle/working/hf-model', '--output',
+   -                 '/kaggle/working/cuda-dev-a-01.jsonl', '--resume'], cwd=BUNDLE, env=env, check=True)
+   -
+1  + env = dict(
+2  +     os.environ, CUDA_VISIBLE_DEVICES="0", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1"
+3  + )
+4  + subprocess.run(
+5  +     [
+6  +         sys.executable,
+7  +         "scripts/cuda_latency.py",
+8  +         "run",
+9  +         "--bundle",
+10 +         ".",
+11 +         "--model",
+12 +         "/kaggle/working/hf-model",
+13 +         "--output",
+14 +         "/kaggle/working/cuda-dev-a-01.jsonl",
+15 +         "--resume",
+16 +     ],
+17 +     cwd=BUNDLE,
+18 +     env=env,
+19 +     check=True,
+20 + )
+   |
+  ::: cell 6
+   |
+2  | import json
+   - summary = json.loads(Path('/kaggle/working/cuda-dev-a-01.cuda-summary.json').read_text())
+   - keys = ['samples', 'gpu_name', 'dtype', 'p50_seconds', 'p95_seconds', 'max_seconds',
+   -         'timeouts', 'execution_errors', 'cuda_peak_allocated_gib', 'parity',
+   -         'watchdog_seconds', 'watchdog_firings', 'uncertain_tool_calls', 'g5_passed']
+   - print(json.dumps({key: summary[key] for key in keys}, indent=2))
+3  |
+4  + summary = json.loads(
+5  +     Path("/kaggle/working/cuda-dev-a-01.cuda-summary.json").read_text()
+6  + )
+7  + keys = [
+8  +     "samples",
+9  +     "gpu_name",
+10 +     "dtype",
+11 +     "p50_seconds",
+12 +     "p95_seconds",
+13 +     "max_seconds",
+14 +     "timeouts",
+15 +     "execution_errors",
+16 +     "cuda_peak_allocated_gib",
+17 +     "parity",
+18 +     "watchdog_seconds",
+19 +     "watchdog_firings",
+20 +     "uncertain_tool_calls",
+21 +     "g5_passed",
+22 + ]
+23 + print(json.dumps({key: summary[key] for key in keys}, indent=2))
+   |
+
+1 file would be reformatted, 108 files already formatted

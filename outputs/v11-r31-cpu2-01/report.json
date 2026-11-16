@@ -1,0 +1,30 @@
+{
+  "time": "2026-11-05T09:48:53+00:00",
+  "passed": true,
+  "requirements": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.13.0",
+    "accelerate": "1.12.0",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.10.1",
+    "flash-linear-attention": "0.6.0",
+    "fla-core": "0.6.0",
+    "peft": "0.18.1"
+  },
+  "pairs": [
+    {
+      "id": "train_1036:main:asr:0",
+      "tokens": 2743,
+      "offset": 2724,
+      "source_id": "train_1036"
+    },
+    {
+      "id": "train_0833:main:gold:3",
+      "tokens": 8068,
+      "offset": 8066,
+      "source_id": "train_0833"
+    }
+  ],
+  "full_bundle_verified": true,
+  "scope": "Pinned complete pilot bundle, unchanged recipe and CUDA gate, two actual complete train pairs/tokenizer/masks. Actual reduced Qwen training separately tested in same pinned runtime."
+}

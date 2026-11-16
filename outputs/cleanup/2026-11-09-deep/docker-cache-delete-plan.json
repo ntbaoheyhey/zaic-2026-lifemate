@@ -1,0 +1,98 @@
+[
+  {
+    "id": "9vzikg3olb4yciqbnrs2lgacq",
+    "text": "ID:           9vzikg3olb4yciqbnrs2lgacq\nParents:\n - yfb725mln6ump5we8zr4fzmvc\nCreated at:   2026-11-04 07:09:11.122345845 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         4.128kB\nDescription:  [2/5] WORKDIR /opt/lifemate\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "ouj05w8c1x1d060cd8n09ulvl",
+    "text": "ID:           ouj05w8c1x1d060cd8n09ulvl\nParents:\n - eh5h4lxb4ye6fhv688u9k21r8\nCreated at:   2026-11-05 12:27:28.219597044 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         4.128kB\nDescription:  mount / from exec /bin/sh -c python -c \"import json; from cuda_release_entrypoint import verify_runtime; verify_runtime(json.load(open('release.json'))['runtime'], structural=True)\"\nUsage count:  1\nLast used:    4 days ago\nType:         regular"
+  },
+  {
+    "id": "yfb725mln6ump5we8zr4fzmvc",
+    "text": "ID:           yfb725mln6ump5we8zr4fzmvc\nParents:\n - fvzvcq1kktjh95zu3ingbk6bp\nCreated at:   2026-11-03 21:16:11.710765337 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         4.128kB\nDescription:  mount / from exec /bin/sh -c python -c \"import json; from cuda_release_entrypoint import verify_runtime; print(verify_runtime(json.load(open('release.json'))['runtime'], structural=True))\"\nUsage count:  2\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "ctey4yqh8ggw3wyx6yap35n62",
+    "text": "ID:           ctey4yqh8ggw3wyx6yap35n62\nParents:\n - dax2rh3uiuupr5bsx443eauq2\nCreated at:   2026-11-03 21:08:43.815168213 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         12.41kB\nDescription:  [stage-1 2/9] WORKDIR /opt/lifemate\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "jc354egi6t13rd5b9mrb6ca16",
+    "text": "ID:           jc354egi6t13rd5b9mrb6ca16\nParents:\n - 9bq76m4z72q23st7wfrq2c2li\nCreated at:   2026-11-03 21:06:10.738316878 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         16.57kB\nDescription:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "4j5peroumt2ef2g3mwu4657i8",
+    "text": "ID:           4j5peroumt2ef2g3mwu4657i8\nParents:\n - atxr6jttiv78le9r57druk0ts\nCreated at:   2026-11-03 21:06:10.761211128 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         17.91kB\nDescription:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "nn8cjarim7b4webv4beifycod",
+    "text": "ID:           nn8cjarim7b4webv4beifycod\nParents:\n - 9vzikg3olb4yciqbnrs2lgacq\nCreated at:   2026-11-07 14:57:06.075965554 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       false\nSize:         20.65kB\nDescription:  mount / from exec /bin/sh -c mkdir -p /result && ln -s /result result\nUsage count:  2\nLast used:    30 hours ago\nType:         regular"
+  },
+  {
+    "id": "fvzvcq1kktjh95zu3ingbk6bp",
+    "text": "ID:           fvzvcq1kktjh95zu3ingbk6bp\nParents:\n - mj1mv90nhd5ikpye2gp68qn3h\nCreated at:   2026-11-03 21:16:08.205662335 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         30.93kB\nDescription:  [stage-1 8/9] COPY release.json cuda_release_entrypoint.py ./\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "nbjqjighj14qgfwx26k8ueqkb",
+    "text": "ID:           nbjqjighj14qgfwx26k8ueqkb\nParents:\n - jc354egi6t13rd5b9mrb6ca16\nCreated at:   2026-11-03 21:06:10.743766795 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         31.46kB\nDescription:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "eh5h4lxb4ye6fhv688u9k21r8",
+    "text": "ID:           eh5h4lxb4ye6fhv688u9k21r8\nParents:\n - 24bj4cjcupvo151ohoh6yseuf\nCreated at:   2026-11-05 12:27:23.301207708 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         32.06kB\nDescription:  [4/5] COPY release.json cuda_release_entrypoint.py ./\nUsage count:  1\nLast used:    4 days ago\nType:         regular"
+  },
+  {
+    "id": "zv2ty08m9ovzl7mkgkhlubt6x",
+    "text": "ID:           zv2ty08m9ovzl7mkgkhlubt6x\nParents:\n - ctey4yqh8ggw3wyx6yap35n62\nCreated at:   2026-11-03 21:08:43.836870004 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         44.3kB\nDescription:  [stage-1 3/9] COPY gate-constraints.txt ./\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "atxr6jttiv78le9r57druk0ts",
+    "text": "ID:           atxr6jttiv78le9r57druk0ts\nParents:\n - o3yl73dot434q6ey72e5jc7ij\nCreated at:   2026-11-03 21:06:10.758727628 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         46.74kB\nDescription:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "o3yl73dot434q6ey72e5jc7ij",
+    "text": "ID:           o3yl73dot434q6ey72e5jc7ij\nParents:\n - 65pzatxb7wv1r1ijtblau79l4\nCreated at:   2026-11-03 21:06:10.75600267 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         325.9kB\nDescription:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "6qyrr9aoz6dg0ifbbwppq4k14",
+    "text": "ID:           6qyrr9aoz6dg0ifbbwppq4k14\nParents:\n - sjhur6itennhfnh1oxdwou96k\nCreated at:   2026-11-03 21:06:10.723833253 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         16.57MB\nDescription:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "heiqkpub47fvk17zeuyyobg2t",
+    "text": "ID:           heiqkpub47fvk17zeuyyobg2t\nParents:\n - yy2ire0pb1rpiggm4px7i0pn0\nCreated at:   2026-11-03 21:09:44.93049938 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         25.8MB\nDescription:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends ca-certificates libexpat1 libffi8 libssl3t64 libbz2-1.0 liblzma5 zlib1g libsqlite3-0 libreadline8t64 libncursesw6 libuuid1 && rm -rf /var/lib/apt/lists/* && ldconfig\nUsage count:  2\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "yy2ire0pb1rpiggm4px7i0pn0",
+    "text": "ID:           yy2ire0pb1rpiggm4px7i0pn0\nParents:\n - zv2ty08m9ovzl7mkgkhlubt6x\nCreated at:   2026-11-03 21:08:43.976051213 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         47.82MB\nDescription:  [stage-1 4/9] COPY --from=python-runtime /usr/local/ /usr/local/\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "sjhur6itennhfnh1oxdwou96k",
+    "text": "ID:           sjhur6itennhfnh1oxdwou96k\nCreated at:   2026-11-03 21:06:10.718115211 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         117.3MB\nDescription:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "mj1mv90nhd5ikpye2gp68qn3h",
+    "text": "ID:           mj1mv90nhd5ikpye2gp68qn3h\nParents:\n - ligyrx691wklwouyjmap404oi\nCreated at:   2026-11-03 21:16:08.152680502 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         335.9MB\nDescription:  mount / from exec /bin/sh -c python -m pip uninstall -y causal-conv1d && python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt transformers==5.13.0 tokenizers==0.22.2 accelerate==1.12.0 numpy==2.1.3 huggingface-hub==1.10.1 flash-linear-attention==0.6.0 fla-core==0.6.0\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "9bq76m4z72q23st7wfrq2c2li",
+    "text": "ID:           9bq76m4z72q23st7wfrq2c2li\nParents:\n - 6qyrr9aoz6dg0ifbbwppq4k14\nCreated at:   2026-11-03 21:06:10.733680836 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         428.3MB\nDescription:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "dax2rh3uiuupr5bsx443eauq2",
+    "text": "ID:           dax2rh3uiuupr5bsx443eauq2\nParents:\n - 4j5peroumt2ef2g3mwu4657i8\nCreated at:   2026-11-03 21:06:10.763978503 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         815.1MB\nDescription:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "65pzatxb7wv1r1ijtblau79l4",
+    "text": "ID:           65pzatxb7wv1r1ijtblau79l4\nParents:\n - nbjqjighj14qgfwx26k8ueqkb\nCreated at:   2026-11-03 21:06:10.752847503 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         3.628GB\nDescription:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "ligyrx691wklwouyjmap404oi",
+    "text": "ID:           ligyrx691wklwouyjmap404oi\nParents:\n - heiqkpub47fvk17zeuyyobg2t\nCreated at:   2026-11-03 21:15:44.694484505 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         7.733GB\nDescription:  mount / from exec /bin/sh -c python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch==2.11.0+cu130 --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple\nUsage count:  1\nLast used:    5 days ago\nType:         regular"
+  },
+  {
+    "id": "ymli9445po56zgmjpc0nmt6ev",
+    "text": "ID:           ymli9445po56zgmjpc0nmt6ev\nCreated at:   2026-11-07 14:57:04.905666387 +0000 UTC\nMutable:      true\nReclaimable:  true\nShared:       false\nSize:         10.68GB\nDescription:  local source for context\nUsage count:  4\nLast used:    46 hours ago\nType:         source.local"
+  },
+  {
+    "id": "24bj4cjcupvo151ohoh6yseuf",
+    "text": "ID:           24bj4cjcupvo151ohoh6yseuf\nParents:\n - 9vzikg3olb4yciqbnrs2lgacq\nCreated at:   2026-11-05 12:27:23.234275833 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         19.55GB\nDescription:  [3/5] COPY package/ package/\nUsage count:  1\nLast used:    4 days ago\nType:         regular"
+  }
+]

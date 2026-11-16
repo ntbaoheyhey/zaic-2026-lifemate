@@ -1,0 +1,938 @@
+{
+  "time": "2026-11-05T04:09:19+00:00",
+  "sources": 48,
+  "totals": {
+    "hinted_rollouts": 192,
+    "same_multiset": 115,
+    "multiset_mismatch": 77,
+    "missing_only": 70,
+    "has_missing_write": 46,
+    "has_missing_read": 17,
+    "has_extra_read": 4,
+    "has_extra_meta": 0,
+    "has_outside_hint_calls": 4,
+    "extra_count_of_expected_name": 3,
+    "false_empty": 14,
+    "extra_only": 7
+  },
+  "missing_tools": {
+    "smart_home.climate_set": 4,
+    "email.create_draft": 1,
+    "loyalty.redeem": 4,
+    "email.reply": 4,
+    "weather.get_forecast": 4,
+    "exchange_rate.convert": 4,
+    "sys.ask_missing_info": 18,
+    "contacts.search": 5,
+    "ewallet.transfer": 3,
+    "food_delivery.place_order": 3,
+    "smart_home.light_set": 5,
+    "contacts.update": 1,
+    "reminders.create": 3,
+    "flights.book": 1,
+    "tasks.complete": 2,
+    "food_delivery.order_history": 3,
+    "robot_vacuum.stop": 4,
+    "reminders.complete": 4,
+    "door_lock.set_lock": 2,
+    "door_lock.list_locks": 1,
+    "banking.transfer": 3,
+    "robot_vacuum.start": 4,
+    "alarm.create": 2
+  },
+  "extra_tools": {
+    "library.search": 4,
+    "banking.transfer": 3
+  },
+  "outside_hint_tools": {
+    "library.search": 4
+  },
+  "stop_reasons": {
+    "final_text": 76,
+    "ask_missing_info": 1
+  },
+  "details": [
+    {
+      "id": "train_0252",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "smart_home.climate_set": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0252",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "smart_home.climate_set": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0252",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "smart_home.climate_set": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0252",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "smart_home.climate_set": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0886",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "email.create_draft": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1204",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "loyalty.redeem": 1,
+        "email.reply": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1204",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "loyalty.redeem": 1,
+        "email.reply": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1204",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "loyalty.redeem": 1,
+        "email.reply": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1204",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "loyalty.redeem": 1,
+        "email.reply": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0807",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "weather.get_forecast": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0807",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "weather.get_forecast": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0807",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "weather.get_forecast": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0807",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "weather.get_forecast": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1144",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "exchange_rate.convert": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1144",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "exchange_rate.convert": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1144",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "exchange_rate.convert": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1144",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "exchange_rate.convert": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1705",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1705",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1705",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "contacts.search": 1,
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1705",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0418",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "contacts.search": 1,
+        "ewallet.transfer": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0418",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "contacts.search": 1,
+        "ewallet.transfer": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0418",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "contacts.search": 1,
+        "ewallet.transfer": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0136",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "food_delivery.place_order": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0136",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "food_delivery.place_order": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0136",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "food_delivery.place_order": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0427",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "smart_home.light_set": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0427",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "smart_home.light_set": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1606",
+      "trial": 1,
+      "bucket": "extra_only",
+      "missing": {},
+      "extra": {
+        "library.search": 1
+      },
+      "outside_hint": {
+        "library.search": 1
+      },
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1606",
+      "trial": 2,
+      "bucket": "extra_only",
+      "missing": {},
+      "extra": {
+        "library.search": 1
+      },
+      "outside_hint": {
+        "library.search": 1
+      },
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1606",
+      "trial": 3,
+      "bucket": "extra_only",
+      "missing": {},
+      "extra": {
+        "library.search": 1
+      },
+      "outside_hint": {
+        "library.search": 1
+      },
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1606",
+      "trial": 4,
+      "bucket": "extra_only",
+      "missing": {},
+      "extra": {
+        "library.search": 1
+      },
+      "outside_hint": {
+        "library.search": 1
+      },
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0541",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "contacts.update": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1681",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "reminders.create": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1681",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "reminders.create": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1681",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "reminders.create": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1111",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1111",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1111",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0331",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0331",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "smart_home.light_set": 1,
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0331",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "smart_home.light_set": 1,
+        "contacts.search": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "ask_missing_info"
+    },
+    {
+      "id": "train_0331",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "smart_home.light_set": 1,
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0887",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "flights.book": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1644",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "tasks.complete": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1644",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "tasks.complete": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0343",
+      "trial": 1,
+      "bucket": "extra_only",
+      "missing": {},
+      "extra": {
+        "banking.transfer": 1
+      },
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0343",
+      "trial": 3,
+      "bucket": "extra_only",
+      "missing": {},
+      "extra": {
+        "banking.transfer": 1
+      },
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0343",
+      "trial": 4,
+      "bucket": "extra_only",
+      "missing": {},
+      "extra": {
+        "banking.transfer": 1
+      },
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0654",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0654",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0998",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "food_delivery.order_history": 1,
+        "robot_vacuum.stop": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0998",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "food_delivery.order_history": 1,
+        "robot_vacuum.stop": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0998",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "food_delivery.order_history": 1,
+        "robot_vacuum.stop": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0998",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "robot_vacuum.stop": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1218",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "reminders.complete": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1218",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "reminders.complete": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1218",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "reminders.complete": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_1218",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "reminders.complete": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0761",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "door_lock.set_lock": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0761",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "door_lock.list_locks": 1,
+        "door_lock.set_lock": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0279",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "banking.transfer": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0279",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "banking.transfer": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0279",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "banking.transfer": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0869",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "robot_vacuum.start": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0869",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "robot_vacuum.start": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0869",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "robot_vacuum.start": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0869",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "robot_vacuum.start": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0822",
+      "trial": 1,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0822",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0822",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0166",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "alarm.create": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0166",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "alarm.create": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0429",
+      "trial": 2,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0429",
+      "trial": 3,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    },
+    {
+      "id": "train_0429",
+      "trial": 4,
+      "bucket": "missing_only",
+      "missing": {
+        "sys.ask_missing_info": 1
+      },
+      "extra": {},
+      "outside_hint": {},
+      "stop_reason": "final_text"
+    }
+  ],
+  "input_sha256": {
+    "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r17-oracle-call-gaps-01.py": "1c1f4b67a62789f2d6dcc5086c6e70abd17b7aa72a1f537e110e3dc3452218ac",
+    "outputs/v11-r3-pilot-plan-01.json": "99e9d8f8e41b0b75e3a7794eed3ffca5470e5fb5f774d3633d2f1c15cfc2770a",
+    "src/lifemate/native_agent.py": "bb0bc5f073e9e0b6d200b921905c96a95f56d0706d68f2f51bb438b417cd0e90",
+    "outputs/v11-r3-pilot64-part0-01/report.json": "99f152b1880ac2e355c609dfa06441aca3994b062d15e5a5234a9a7967123a0b",
+    "outputs/v11-r3-pilot64-part0-01/rollouts.jsonl": "b6596115dedc6ea60ffd37eb46671152483bc3a582ff5d8ba5d35eb0b7a4e1b3",
+    "outputs/v11-r3-pilot64-part1-01/report.json": "5e17667e10f0c0d3a9f37c1aaa955db0f0712b266efe5f70365d2387f00da2f0",
+    "outputs/v11-r3-pilot64-part1-01/rollouts.jsonl": "c5baa9ee335886c75f738785f09e5a9254ec6afc7943f371d984f83da443fea3",
+    "outputs/v11-r3-pilot64-part2-01/report.json": "2ef03863382dadb7ed22aaef9372ad47ec8c118709b17b224b8c9fb50637e757",
+    "outputs/v11-r3-pilot64-part2-01/rollouts.jsonl": "c0f1ba27e26e6099c600aaaab534abeec23d998db90ca89456b97e35f69de0b9"
+  },
+  "scope": "Completed train sources only;overlapping has_* features,not causal attribution or independent192samples. Schema filtering does not replace runtime installed-tool allowlist. No new arm,threshold,generation or expansion decision."
+}

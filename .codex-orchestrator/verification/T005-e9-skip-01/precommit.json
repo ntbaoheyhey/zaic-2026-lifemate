@@ -1,0 +1,38 @@
+{
+  "task": "T005",
+  "stage": "precommit",
+  "checks": {
+    "correct_branch": true,
+    "protected_files_unchanged": true,
+    "p2_v3_unchanged": true,
+    "p2_stop_unchanged": true,
+    "best_unchanged": true,
+    "dev_b_uses_unchanged": true,
+    "validation_uses_unchanged": true,
+    "reserved_runs_unchanged": true,
+    "queue_unchanged": true,
+    "g1_pairs_unchanged": true,
+    "no_unrelated_state_change": true,
+    "plateau_reached": true,
+    "skip_report_eligibility": true,
+    "state_records_skip": true,
+    "handoff_records_skip": true,
+    "handoff_at_most_150_lines": true,
+    "no_E9_model_or_heldout_use": true,
+    "journal_old_bytes_preserved": true,
+    "exactly_one_skip_event": true,
+    "three_prior_discards_in_journal": true,
+    "no_quality_claim_from_skip": true,
+    "full_unittest_passed": true,
+    "ruff_lint_passed": true,
+    "ruff_format_passed": true,
+    "git_diff_check": true,
+    "only_expected_tracked_changes": true
+  },
+  "all_pass": true,
+  "acceptance": {
+    "152_run_or_limits_skip": "PASS: documented v3 plateau skip, no E9 model run",
+    "state_and_HANDOFF_updated": "PASS",
+    "commit_pushed": "PENDING: see final.json after commit and remote verification"
+  }
+}

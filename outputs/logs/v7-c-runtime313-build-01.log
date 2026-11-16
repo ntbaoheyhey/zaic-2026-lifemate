@@ -1,0 +1,391 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.47kB done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 2)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [auth] nvidia/cuda:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+#5 DONE 5.9s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+#2 DONE 7.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 55B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 23.05kB done
+#7 DONE 0.0s
+
+#8 [python-runtime 1/1] FROM docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+#8 resolve docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd done
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 0B / 12.60MB 0.2s
+#8 sha256:0dc8c4ec7f3c32564a7b3edfb1f41f985f0ff30de1290c4f5705ab0f9f12ed1b 0B / 249B 0.2s
+#8 sha256:4512b1e098dd48172dbbb82f43136e431e581c4e6f5a7898dde75dfc33654b7e 0B / 3.34MB 0.2s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 0B / 28.25MB 0.2s
+#8 sha256:0dc8c4ec7f3c32564a7b3edfb1f41f985f0ff30de1290c4f5705ab0f9f12ed1b 249B / 249B 0.3s done
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 1.05MB / 12.60MB 0.8s
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 2.10MB / 12.60MB 0.9s
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 3.15MB / 12.60MB 1.1s
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 4.19MB / 12.60MB 1.2s
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 6.29MB / 12.60MB 1.4s
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 7.34MB / 12.60MB 1.5s
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 8.39MB / 12.60MB 1.7s
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 9.44MB / 12.60MB 1.8s
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 10.49MB / 12.60MB 2.0s
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 11.53MB / 12.60MB 2.1s
+#8 sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 12.60MB / 12.60MB 2.2s done
+#8 sha256:4512b1e098dd48172dbbb82f43136e431e581c4e6f5a7898dde75dfc33654b7e 1.05MB / 3.34MB 2.3s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 2.10MB / 28.25MB 2.6s
+#8 sha256:4512b1e098dd48172dbbb82f43136e431e581c4e6f5a7898dde75dfc33654b7e 2.10MB / 3.34MB 2.7s
+#8 sha256:4512b1e098dd48172dbbb82f43136e431e581c4e6f5a7898dde75dfc33654b7e 3.15MB / 3.34MB 3.0s
+#8 sha256:4512b1e098dd48172dbbb82f43136e431e581c4e6f5a7898dde75dfc33654b7e 3.34MB / 3.34MB 3.0s done
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 4.19MB / 28.25MB 3.2s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 6.29MB / 28.25MB 3.8s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 8.39MB / 28.25MB 4.4s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 10.49MB / 28.25MB 5.4s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 12.58MB / 28.25MB 7.2s
+#8 ...
+
+#9 [stage-1 1/9] FROM docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+#9 resolve docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49 done
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 26.21MB / 351.51MB 8.1s
+#9 sha256:b04c4b3cf9a5fb095cb81ca94ef4a3051739069c1edb0f9c4018a2e683705979 1.52kB / 1.52kB 0.3s done
+#9 sha256:aead5daed6c7318ad6cb916cc2ac9338f31bbce34b36868d6175ccaca552e5e5 1.69kB / 1.69kB 0.3s done
+#9 sha256:e90f006789bd0a58169918e92fbf2821eef8ca8e13ba7b172adb0a160cbf6617 59.65kB / 59.65kB 0.4s done
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 10.49MB / 1.51GB 5.4s
+#9 sha256:526d5438c009ab7178af1646fed10ff6f47a73f5a1ae7b9f49e63e4ade7e3ae6 6.89kB / 6.89kB 0.7s done
+#9 sha256:70f87b6ed43e1cbbe67ce74c7877fb771bf352b25d602a82ee4f840f2e265155 182B / 182B 0.3s done
+#9 sha256:0b3b5bd928240da4156c41fcfb400c1f4f8674acd2faee0413ab5a032dfb5f76 30.41MB / 105.17MB 4.2s
+#9 ...
+
+#8 [python-runtime 1/1] FROM docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 14.68MB / 28.25MB 10.5s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 16.78MB / 28.25MB 13.8s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 18.87MB / 28.25MB 15.3s
+#8 ...
+
+#9 [stage-1 1/9] FROM docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 33.55MB / 351.51MB 15.0s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 17.83MB / 1.51GB 12.3s
+#9 sha256:0b3b5bd928240da4156c41fcfb400c1f4f8674acd2faee0413ab5a032dfb5f76 105.17MB / 105.17MB 10.7s done
+#9 sha256:c567a87f21d2f8e46feb4f6c427eb5559d45a1a222f73d601352403d13af1ada 0B / 4.55MB 0.3s
+#9 sha256:c567a87f21d2f8e46feb4f6c427eb5559d45a1a222f73d601352403d13af1ada 1.05MB / 4.55MB 0.5s
+#9 ...
+
+#8 [python-runtime 1/1] FROM docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 20.97MB / 28.25MB 16.2s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 23.07MB / 28.25MB 17.0s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 25.17MB / 28.25MB 17.9s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 27.26MB / 28.25MB 18.9s
+#8 sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 28.25MB / 28.25MB 19.1s done
+#8 extracting sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26
+#8 extracting sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 0.4s done
+#8 extracting sha256:4512b1e098dd48172dbbb82f43136e431e581c4e6f5a7898dde75dfc33654b7e 0.1s done
+#8 DONE 19.7s
+
+#9 [stage-1 1/9] FROM docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+#9 sha256:c567a87f21d2f8e46feb4f6c427eb5559d45a1a222f73d601352403d13af1ada 4.55MB / 4.55MB 0.9s done
+#9 sha256:4b3ffd8ccb5201a0fc03585952effb4ed2d1ea5e704d2e7330212fb8b16c86a3 26.21MB / 29.72MB 3.6s
+#9 sha256:4b3ffd8ccb5201a0fc03585952effb4ed2d1ea5e704d2e7330212fb8b16c86a3 29.72MB / 29.72MB 3.9s done
+#9 ...
+
+#8 [python-runtime 1/1] FROM docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+#8 extracting sha256:1980b8d09ed5c1f9b8a6c02c21fa5c87e6701966e53862bd083ad9cf9dec8820 0.2s done
+#8 extracting sha256:0dc8c4ec7f3c32564a7b3edfb1f41f985f0ff30de1290c4f5705ab0f9f12ed1b done
+#8 DONE 19.9s
+
+#9 [stage-1 1/9] FROM docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+#9 extracting sha256:4b3ffd8ccb5201a0fc03585952effb4ed2d1ea5e704d2e7330212fb8b16c86a3
+#9 extracting sha256:4b3ffd8ccb5201a0fc03585952effb4ed2d1ea5e704d2e7330212fb8b16c86a3 0.4s done
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 50.33MB / 351.51MB 20.1s
+#9 extracting sha256:c567a87f21d2f8e46feb4f6c427eb5559d45a1a222f73d601352403d13af1ada 0.1s done
+#9 extracting sha256:0b3b5bd928240da4156c41fcfb400c1f4f8674acd2faee0413ab5a032dfb5f76
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 30.41MB / 1.51GB 17.4s
+#9 extracting sha256:0b3b5bd928240da4156c41fcfb400c1f4f8674acd2faee0413ab5a032dfb5f76 0.8s done
+#9 extracting sha256:70f87b6ed43e1cbbe67ce74c7877fb771bf352b25d602a82ee4f840f2e265155 done
+#9 extracting sha256:526d5438c009ab7178af1646fed10ff6f47a73f5a1ae7b9f49e63e4ade7e3ae6 done
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 68.16MB / 351.51MB 22.2s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 85.98MB / 351.51MB 24.6s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 63.96MB / 1.51GB 22.5s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 103.81MB / 351.51MB 26.9s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 121.63MB / 351.51MB 29.2s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 102.76MB / 1.51GB 27.6s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 139.46MB / 351.51MB 32.1s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 157.29MB / 351.51MB 34.3s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 141.56MB / 1.51GB 32.7s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 175.11MB / 351.51MB 36.8s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 192.94MB / 351.51MB 39.2s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 180.36MB / 1.51GB 37.8s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 211.81MB / 351.51MB 41.4s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 229.64MB / 351.51MB 43.6s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 247.46MB / 351.51MB 45.6s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 212.86MB / 1.51GB 42.9s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 266.34MB / 351.51MB 47.7s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 284.16MB / 351.51MB 49.8s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 241.17MB / 1.51GB 48.0s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 301.99MB / 351.51MB 52.2s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 319.82MB / 351.51MB 53.9s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 337.64MB / 351.51MB 55.2s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 254.80MB / 1.51GB 53.1s
+#9 sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 351.51MB / 351.51MB 56.4s done
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 322.96MB / 1.51GB 58.2s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 398.46MB / 1.51GB 63.2s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 473.96MB / 1.51GB 68.3s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 550.50MB / 1.51GB 73.4s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 616.56MB / 1.51GB 78.5s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 687.87MB / 1.51GB 83.6s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 758.12MB / 1.51GB 88.7s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 817.89MB / 1.51GB 93.8s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 883.95MB / 1.51GB 98.9s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 959.45MB / 1.51GB 103.7s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 1.03GB / 1.51GB 108.8s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 1.10GB / 1.51GB 113.9s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 1.17GB / 1.51GB 119.0s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 1.24GB / 1.51GB 124.1s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 1.30GB / 1.51GB 129.2s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 1.38GB / 1.51GB 134.3s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 1.45GB / 1.51GB 139.4s
+#9 sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 1.51GB / 1.51GB 143.7s done
+#9 extracting sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed
+#9 extracting sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed 5.0s done
+#9 DONE 151.8s
+
+#9 [stage-1 1/9] FROM docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+#9 extracting sha256:e90f006789bd0a58169918e92fbf2821eef8ca8e13ba7b172adb0a160cbf6617 done
+#9 extracting sha256:aead5daed6c7318ad6cb916cc2ac9338f31bbce34b36868d6175ccaca552e5e5 done
+#9 extracting sha256:b04c4b3cf9a5fb095cb81ca94ef4a3051739069c1edb0f9c4018a2e683705979 done
+#9 extracting sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55
+#9 extracting sha256:3b680fb57bcf61d31b7fa369c946e026c80183b8943fe08c6b1e6b5e0bc34a55 1.2s done
+#9 DONE 153.0s
+
+#10 [stage-1 2/9] WORKDIR /opt/lifemate
+#10 DONE 0.1s
+
+#11 [stage-1 3/9] COPY gate-constraints.txt ./
+#11 DONE 0.0s
+
+#12 [stage-1 4/9] COPY --from=python-runtime /usr/local/ /usr/local/
+#12 DONE 0.1s
+
+#13 [stage-1 5/9] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libexpat1 libffi8 libssl3t64 libbz2-1.0 liblzma5 zlib1g libsqlite3-0 libreadline8t64 libncursesw6 libuuid1 && rm -rf /var/lib/apt/lists/* && ldconfig
+#13 0.802 Get:1 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+#13 0.897 Get:2 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+#13 1.901 Get:3 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease [1578 B]
+#13 2.341 Get:4 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1422 kB]
+#13 2.383 Get:5 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+#13 2.752 Get:6 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+#13 3.528 Get:7 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2132 kB]
+#13 3.820 Get:8 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1552 kB]
+#13 3.983 Get:9 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [55.6 kB]
+#13 4.478 Get:10 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+#13 4.850 Get:11 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  Packages [2002 kB]
+#13 6.067 Get:12 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+#13 6.367 Get:13 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+#13 7.393 Get:14 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+#13 10.87 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1741 kB]
+#13 11.72 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2172 kB]
+#13 12.15 Get:17 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.7 kB]
+#13 13.06 Get:18 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2240 kB]
+#13 13.47 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.0 kB]
+#13 13.72 Get:20 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+#13 14.05 Get:21 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+#13 14.10 Fetched 35.7 MB in 14s (2575 kB/s)
+#13 14.10 Reading package lists...
+#13 14.81 W: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+#13 14.87 Reading package lists...
+#13 15.58 Building dependency tree...
+#13 15.80 Reading state information...
+#13 16.03 libffi8 is already the newest version (3.4.6-1build1).
+#13 16.03 libreadline8t64 is already the newest version (8.2-4build1).
+#13 16.03 libreadline8t64 set to manually installed.
+#13 16.03 The following additional packages will be installed:
+#13 16.03   bsdutils libblkid1 libmount1 libsmartcols1 libtinfo6 mount ncurses-base
+#13 16.03   ncurses-bin openssl util-linux
+#13 16.03 Suggested packages:
+#13 16.03   cryptsetup-bin nfs-common dosfstools kbd util-linux-extra util-linux-locales
+#13 16.03 Recommended packages:
+#13 16.03   bsdextrautils libgpm2 uuid-runtime
+#13 16.10 The following NEW packages will be installed:
+#13 16.10   libexpat1
+#13 16.11 The following packages will be upgraded:
+#13 16.11   bsdutils ca-certificates libblkid1 libbz2-1.0 liblzma5 libmount1
+#13 16.11   libncursesw6 libsmartcols1 libsqlite3-0 libssl3t64 libtinfo6 libuuid1 mount
+#13 16.11   ncurses-base ncurses-bin openssl util-linux zlib1g
+#13 16.74 18 upgraded, 1 newly installed, 0 to remove and 48 not upgraded.
+#13 16.74 Need to get 6288 kB of archives.
+#13 16.74 After this operation, 383 kB of additional disk space will be used.
+#13 16.74 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bsdutils amd64 1:2.39.3-9ubuntu6.6 [96.4 kB]
+#13 17.80 Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 ncurses-bin amd64 6.4+20240113-1ubuntu2.2 [188 kB]
+#13 18.19 Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 util-linux amd64 2.39.3-9ubuntu6.6 [1128 kB]
+#13 18.90 Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 ncurses-base all 6.4+20240113-1ubuntu2.2 [25.8 kB]
+#13 18.90 Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 mount amd64 2.39.3-9ubuntu6.6 [118 kB]
+#13 18.93 Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libblkid1 amd64 2.39.3-9ubuntu6.6 [124 kB]
+#13 18.96 Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libbz2-1.0 amd64 1.0.8-5.1ubuntu0.1 [34.6 kB]
+#13 18.97 Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 liblzma5 amd64 5.6.1+really5.4.5-1ubuntu0.4 [128 kB]
+#13 18.99 Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libmount1 amd64 2.39.3-9ubuntu6.6 [134 kB]
+#13 19.03 Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libsmartcols1 amd64 2.39.3-9ubuntu6.6 [66.3 kB]
+#13 19.03 Get:11 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libssl3t64 amd64 3.0.13-0ubuntu3.16 [1945 kB]
+#13 19.39 Get:12 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libncursesw6 amd64 6.4+20240113-1ubuntu2.2 [148 kB]
+#13 19.41 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libtinfo6 amd64 6.4+20240113-1ubuntu2.2 [108 kB]
+#13 19.41 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libuuid1 amd64 2.39.3-9ubuntu6.6 [36.6 kB]
+#13 19.42 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 zlib1g amd64 1:1.3.dfsg-3.1ubuntu2.3 [63.2 kB]
+#13 19.42 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 openssl amd64 3.0.13-0ubuntu3.16 [1004 kB]
+#13 19.51 Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 ca-certificates all 20260816ubuntu0.24.04.1 [139 kB]
+#13 19.52 Get:18 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1 amd64 2.6.1-2ubuntu0.6 [98.9 kB]
+#13 19.52 Get:19 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libsqlite3-0 amd64 3.45.1-1ubuntu2.8 [702 kB]
+#13 19.80 debconf: delaying package configuration, since apt-utils is not installed
+#13 19.85 Fetched 6288 kB in 3s (1827 kB/s)
+#13 19.93 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 19.93 Preparing to unpack .../bsdutils_1%3a2.39.3-9ubuntu6.6_amd64.deb ...
+#13 19.93 Unpacking bsdutils (1:2.39.3-9ubuntu6.6) over (1:2.39.3-9ubuntu6.3) ...
+#13 20.02 Setting up bsdutils (1:2.39.3-9ubuntu6.6) ...
+#13 20.10 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 20.11 Preparing to unpack .../ncurses-bin_6.4+20240113-1ubuntu2.2_amd64.deb ...
+#13 20.11 Unpacking ncurses-bin (6.4+20240113-1ubuntu2.2) over (6.4+20240113-1ubuntu2) ...
+#13 20.18 Setting up ncurses-bin (6.4+20240113-1ubuntu2.2) ...
+#13 20.27 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 20.27 Preparing to unpack .../util-linux_2.39.3-9ubuntu6.6_amd64.deb ...
+#13 20.29 Unpacking util-linux (2.39.3-9ubuntu6.6) over (2.39.3-9ubuntu6.3) ...
+#13 20.44 Setting up util-linux (2.39.3-9ubuntu6.6) ...
+#13 20.93 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 20.93 Preparing to unpack .../ncurses-base_6.4+20240113-1ubuntu2.2_all.deb ...
+#13 20.94 Unpacking ncurses-base (6.4+20240113-1ubuntu2.2) over (6.4+20240113-1ubuntu2) ...
+#13 21.02 Setting up ncurses-base (6.4+20240113-1ubuntu2.2) ...
+#13 21.11 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 21.11 Preparing to unpack .../mount_2.39.3-9ubuntu6.6_amd64.deb ...
+#13 21.11 Unpacking mount (2.39.3-9ubuntu6.6) over (2.39.3-9ubuntu6.3) ...
+#13 21.21 Preparing to unpack .../libblkid1_2.39.3-9ubuntu6.6_amd64.deb ...
+#13 21.22 Unpacking libblkid1:amd64 (2.39.3-9ubuntu6.6) over (2.39.3-9ubuntu6.3) ...
+#13 21.28 Setting up libblkid1:amd64 (2.39.3-9ubuntu6.6) ...
+#13 21.36 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 21.37 Preparing to unpack .../libbz2-1.0_1.0.8-5.1ubuntu0.1_amd64.deb ...
+#13 21.37 Unpacking libbz2-1.0:amd64 (1.0.8-5.1ubuntu0.1) over (1.0.8-5.1build0.1) ...
+#13 21.44 Setting up libbz2-1.0:amd64 (1.0.8-5.1ubuntu0.1) ...
+#13 21.52 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 21.53 Preparing to unpack .../liblzma5_5.6.1+really5.4.5-1ubuntu0.4_amd64.deb ...
+#13 21.53 Unpacking liblzma5:amd64 (5.6.1+really5.4.5-1ubuntu0.4) over (5.6.1+really5.4.5-1ubuntu0.2) ...
+#13 21.60 Setting up liblzma5:amd64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+#13 21.69 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 21.69 Preparing to unpack .../libmount1_2.39.3-9ubuntu6.6_amd64.deb ...
+#13 21.69 Unpacking libmount1:amd64 (2.39.3-9ubuntu6.6) over (2.39.3-9ubuntu6.3) ...
+#13 21.77 Setting up libmount1:amd64 (2.39.3-9ubuntu6.6) ...
+#13 21.85 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 21.85 Preparing to unpack .../libsmartcols1_2.39.3-9ubuntu6.6_amd64.deb ...
+#13 21.85 Unpacking libsmartcols1:amd64 (2.39.3-9ubuntu6.6) over (2.39.3-9ubuntu6.3) ...
+#13 21.93 Setting up libsmartcols1:amd64 (2.39.3-9ubuntu6.6) ...
+#13 22.01 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 22.01 Preparing to unpack .../libssl3t64_3.0.13-0ubuntu3.16_amd64.deb ...
+#13 22.02 Unpacking libssl3t64:amd64 (3.0.13-0ubuntu3.16) over (3.0.13-0ubuntu3.6) ...
+#13 22.11 Setting up libssl3t64:amd64 (3.0.13-0ubuntu3.16) ...
+#13 22.19 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 22.20 Preparing to unpack .../libncursesw6_6.4+20240113-1ubuntu2.2_amd64.deb ...
+#13 22.20 Unpacking libncursesw6:amd64 (6.4+20240113-1ubuntu2.2) over (6.4+20240113-1ubuntu2) ...
+#13 22.30 Preparing to unpack .../libtinfo6_6.4+20240113-1ubuntu2.2_amd64.deb ...
+#13 22.30 Unpacking libtinfo6:amd64 (6.4+20240113-1ubuntu2.2) over (6.4+20240113-1ubuntu2) ...
+#13 22.36 Setting up libtinfo6:amd64 (6.4+20240113-1ubuntu2.2) ...
+#13 22.45 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 22.45 Preparing to unpack .../libuuid1_2.39.3-9ubuntu6.6_amd64.deb ...
+#13 22.45 Unpacking libuuid1:amd64 (2.39.3-9ubuntu6.6) over (2.39.3-9ubuntu6.3) ...
+#13 22.52 Setting up libuuid1:amd64 (2.39.3-9ubuntu6.6) ...
+#13 22.61 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 22.61 Preparing to unpack .../zlib1g_1%3a1.3.dfsg-3.1ubuntu2.3_amd64.deb ...
+#13 22.62 Unpacking zlib1g:amd64 (1:1.3.dfsg-3.1ubuntu2.3) over (1:1.3.dfsg-3.1ubuntu2.1) ...
+#13 22.69 Setting up zlib1g:amd64 (1:1.3.dfsg-3.1ubuntu2.3) ...
+#13 22.77 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5340 files and directories currently installed.)
+#13 22.77 Preparing to unpack .../openssl_3.0.13-0ubuntu3.16_amd64.deb ...
+#13 22.78 Unpacking openssl (3.0.13-0ubuntu3.16) over (3.0.13-0ubuntu3.6) ...
+#13 22.88 Preparing to unpack .../ca-certificates_20260816ubuntu0.24.04.1_all.deb ...
+#13 22.88 Unpacking ca-certificates (20260816ubuntu0.24.04.1) over (20240203) ...
+#13 23.02 Selecting previously unselected package libexpat1:amd64.
+#13 23.02 Preparing to unpack .../libexpat1_2.6.1-2ubuntu0.6_amd64.deb ...
+#13 23.02 Unpacking libexpat1:amd64 (2.6.1-2ubuntu0.6) ...
+#13 23.11 Preparing to unpack .../libsqlite3-0_3.45.1-1ubuntu2.8_amd64.deb ...
+#13 23.11 Unpacking libsqlite3-0:amd64 (3.45.1-1ubuntu2.8) over (3.45.1-1ubuntu2.5) ...
+#13 23.18 Setting up libexpat1:amd64 (2.6.1-2ubuntu0.6) ...
+#13 23.18 Setting up libsqlite3-0:amd64 (3.45.1-1ubuntu2.8) ...
+#13 23.19 Setting up libncursesw6:amd64 (6.4+20240113-1ubuntu2.2) ...
+#13 23.19 Setting up mount (2.39.3-9ubuntu6.6) ...
+#13 23.19 Setting up openssl (3.0.13-0ubuntu3.16) ...
+#13 23.21 Setting up ca-certificates (20260816ubuntu0.24.04.1) ...
+#13 23.50 debconf: unable to initialize frontend: Dialog
+#13 23.50 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#13 23.50 debconf: falling back to frontend: Readline
+#13 23.51 debconf: unable to initialize frontend: Readline
+#13 23.51 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.38.2 /usr/local/share/perl/5.38.2 /usr/lib/x86_64-linux-gnu/perl5/5.38 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.38 /usr/share/perl/5.38 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#13 23.51 debconf: falling back to frontend: Teletype
+#13 43.42 Updating certificates in /etc/ssl/certs...
+#13 53.74 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#13 53.77 17 added, 43 removed; done.
+#13 53.84 Processing triggers for libc-bin (2.39-0ubuntu8.6) ...
+#13 53.89 Processing triggers for ca-certificates (20260816ubuntu0.24.04.1) ...
+#13 53.95 Updating certificates in /etc/ssl/certs...
+#13 60.78 0 added, 0 removed; done.
+#13 60.78 Running hooks in /etc/ca-certificates/update.d...
+#13 60.79 done.
+#13 DONE 61.0s
+
+#14 [stage-1 6/9] RUN python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch==2.11.0+cu130 --index-url https://download.pytorch.org/whl/cu130
+#14 2.454 Looking in indexes: https://download.pytorch.org/whl/cu130
+#14 2.563 Collecting torch==2.11.0+cu130
+#14 3.158   Downloading torch-2.11.0%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (29 kB)
+#14 3.236 Collecting filelock (from torch==2.11.0+cu130)
+#14 3.471   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+#14 3.524 Collecting typing-extensions>=4.10.0 (from torch==2.11.0+cu130)
+#14 3.566   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#14 3.654 INFO: pip is looking at multiple versions of torch to determine which version is compatible with other requirements. This could take a while.
+#14 3.656 ERROR: Cannot install torch==2.11.0+cu130 because these package versions have conflicting dependencies.
+#14 3.657 
+#14 3.657 The conflict is caused by:
+#14 3.657     torch 2.11.0+cu130 depends on setuptools<82
+#14 3.657     The user requested (constraint) setuptools==81.0.0
+#14 3.657 
+#14 3.657 Additionally, some packages in these conflicts have no matching distributions available for your environment:
+#14 3.657     setuptools
+#14 3.657 
+#14 3.657 To fix this you could try to:
+#14 3.657 1. loosen the range of package versions you've specified
+#14 3.657 2. remove package versions to allow pip to attempt to solve the dependency conflict
+#14 3.657 
+#14 3.659 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+#14 ERROR: process "/bin/sh -c python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch==2.11.0+cu130 --index-url https://download.pytorch.org/whl/cu130" did not complete successfully: exit code: 1
+------
+ > [stage-1 6/9] RUN python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch==2.11.0+cu130 --index-url https://download.pytorch.org/whl/cu130:
+3.657     The user requested (constraint) setuptools==81.0.0
+3.657 
+3.657 Additionally, some packages in these conflicts have no matching distributions available for your environment:
+3.657     setuptools
+3.657 
+3.657 To fix this you could try to:
+3.657 1. loosen the range of package versions you've specified
+3.657 2. remove package versions to allow pip to attempt to solve the dependency conflict
+3.657 
+3.659 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+------
+
+ [33m2 warnings found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+ - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 2)
+Dockerfile:8
+--------------------
+   6 |     COPY --from=python-runtime /usr/local/ /usr/local/
+   7 |     RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libexpat1 libffi8 libssl3t64 libbz2-1.0 liblzma5 zlib1g libsqlite3-0 libreadline8t64 libncursesw6 libuuid1 && rm -rf /var/lib/apt/lists/* && ldconfig
+   8 | >>> RUN python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch==2.11.0+cu130 --index-url https://download.pytorch.org/whl/cu130
+   9 |     RUN python -m pip uninstall -y causal-conv1d && python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt transformers==5.13.0 tokenizers==0.22.2 accelerate==1.12.0 numpy==2.1.3 huggingface-hub==1.10.1 flash-linear-attention==0.6.0 fla-core==0.6.0
+  10 |     COPY release.json cuda_release_entrypoint.py ./
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch==2.11.0+cu130 --index-url https://download.pytorch.org/whl/cu130" did not complete successfully: exit code: 1
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/kcva827vvyyi7ie8utj502avl

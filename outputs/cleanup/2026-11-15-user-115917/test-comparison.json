@@ -1,0 +1,37 @@
+{
+  "status": "NO_NEW_TEST_FAILURES_OR_ERRORS",
+  "before": {
+    "log": "tests-before-corrected.log",
+    "tests": 2131,
+    "issues": [
+      "ERROR: test_preference_coefficient_moves_both_sides_in_correct_direction (test_v2010_preference.PreferenceGradientTests.test_preference_coefficient_moves_both_sides_in_correct_direction)",
+      "ERROR: test_sequential_gradients_equal_joint_autograd_with_shared_parameters (test_v2010_preference.PreferenceGradientTests.test_sequential_gradients_equal_joint_autograd_with_shared_parameters)",
+      "ERROR: test_sft_control_never_scores_rejected_and_retains_history_gradient (test_v2010_preference.PreferenceGradientTests.test_sft_control_never_scores_rejected_and_retains_history_gradient)",
+      "ERROR: test_split_training_matches_independent_two_rate_adam (test_v2010_rates.FactorRateTests.test_split_training_matches_independent_two_rate_adam)",
+      "ERROR: test_accumulated_resume_matches_uninterrupted_adam (test_v2010_stable.StableTests.test_accumulated_resume_matches_uninterrupted_adam)",
+      "ERROR: test_real_lora_head_gradients_and_rollback_survive_method_patch (test_v208_liger_probe.LigerProbeTests.test_real_lora_head_gradients_and_rollback_survive_method_patch)",
+      "ERROR: test_averaged_replica_gradients_match_serial_variable_length_mean (test_v20_ddp.ReplicaTests.test_averaged_replica_gradients_match_serial_variable_length_mean)",
+      "ERROR: test_sparse_assistant_logits_and_gradients_match_dense_causal_loss (test_v20_train_core.V20Tests.test_sparse_assistant_logits_and_gradients_match_dense_causal_loss)",
+      "ERROR: test_actual_trainer_checkpoint_lora_gradients_and_adam_are_identical (test_v26a_cpu_offload.OffloadArithmeticTests.test_actual_trainer_checkpoint_lora_gradients_and_adam_are_identical)"
+    ],
+    "summary": "FAILED (errors=9, skipped=41)"
+  },
+  "after": {
+    "log": "tests-after.log",
+    "tests": 2131,
+    "issues": [
+      "ERROR: test_preference_coefficient_moves_both_sides_in_correct_direction (test_v2010_preference.PreferenceGradientTests.test_preference_coefficient_moves_both_sides_in_correct_direction)",
+      "ERROR: test_sequential_gradients_equal_joint_autograd_with_shared_parameters (test_v2010_preference.PreferenceGradientTests.test_sequential_gradients_equal_joint_autograd_with_shared_parameters)",
+      "ERROR: test_sft_control_never_scores_rejected_and_retains_history_gradient (test_v2010_preference.PreferenceGradientTests.test_sft_control_never_scores_rejected_and_retains_history_gradient)",
+      "ERROR: test_split_training_matches_independent_two_rate_adam (test_v2010_rates.FactorRateTests.test_split_training_matches_independent_two_rate_adam)",
+      "ERROR: test_accumulated_resume_matches_uninterrupted_adam (test_v2010_stable.StableTests.test_accumulated_resume_matches_uninterrupted_adam)",
+      "ERROR: test_real_lora_head_gradients_and_rollback_survive_method_patch (test_v208_liger_probe.LigerProbeTests.test_real_lora_head_gradients_and_rollback_survive_method_patch)",
+      "ERROR: test_averaged_replica_gradients_match_serial_variable_length_mean (test_v20_ddp.ReplicaTests.test_averaged_replica_gradients_match_serial_variable_length_mean)",
+      "ERROR: test_sparse_assistant_logits_and_gradients_match_dense_causal_loss (test_v20_train_core.V20Tests.test_sparse_assistant_logits_and_gradients_match_dense_causal_loss)",
+      "ERROR: test_actual_trainer_checkpoint_lora_gradients_and_adam_are_identical (test_v26a_cpu_offload.OffloadArithmeticTests.test_actual_trainer_checkpoint_lora_gradients_and_adam_are_identical)"
+    ],
+    "summary": "FAILED (errors=9, skipped=41)"
+  },
+  "full_suite_green": false,
+  "limitation": "The same nine pre-existing optional-dependency/import errors remain; no code or dependency changes were made."
+}

@@ -1,0 +1,40 @@
+{
+  "verdict": "FAIL",
+  "criteria": [
+    {
+      "criterion": "Transcripts for all 1080 sources / 3516 audio files with provenance hashes",
+      "result": "PASS",
+      "evidence": "Independent metadata reconstruction and 28 read-only integrity checks passed. All 1080 unique sources belong to the original train partition: 1026 train and 54 train-heldout, all fully covered. Exactly 3516 ordered, unique, nonempty transcripts match checkpoint records. Recomputed every one of 3516 audio, 10 ASR model and 15 source file hashes; all match launch provenance, checkpoint and report. Source hashes also match dd6b571c87c7d0cba04dd508d32ea625a98c9433. Recomputed artifact SHA256: checkpoint 61092660f5f270dc1a823365756cbaff30b839c1bc303669fa40badf1fb5f505; transcripts 4d0e3d55c6b7e7d0243f340918a7f453a818e8938074896ffd6268926c90c41e; report 7a87a3fc9a65ed9af1d77a3dfe022081bd1fd5f0be31a11673c0032d287ff912. No inference or transcription was rerun."
+    },
+    {
+      "criterion": "Aggregate report committed, journal line appended",
+      "result": "PASS",
+      "evidence": "Inspected commit 5b592f0ddfc8ecb179b3799d80e3a784d5c8321b and verified research/lifemate/p4-train-asr-completion-01.json and research/lifemate/experiments.jsonl are byte-identical to its committed versions. Journal contains exactly one launch record at line 58 and one completion record P4-train-ASR-01 at line 61; final counts, configuration, timing and artifact hashes match independently checked files. Inspected 6a921d3e458b6041a22d00c2317f721cfcd8874e; its recheck report matches the committed bytes and original report/journal remain unchanged. Raw ASR artifacts are gitignored and untracked."
+    },
+    {
+      "criterion": "Commit pushed",
+      "result": "PASS",
+      "evidence": "Fresh git ls-remote reports refs/heads/codex/lifemate-autopilot at 6a921d3e458b6041a22d00c2317f721cfcd8874e, matching local HEAD. git merge-base --is-ancestor confirms original completion commit 5b592f0ddfc8ecb179b3799d80e3a784d5c8321b is included. Inspected both commit diffs and fast-forward push receipt. Fresh gh pr view confirms PR #6 is OPEN and draft, from codex/lifemate-autopilot into codex/lifemate-baseline, with no merge commit."
+    },
+    {
+      "criterion": "ASR launched detached with --resume and one model job at a time",
+      "result": "PASS",
+      "evidence": "T009-launch-01/commands.txt, launch-receipt.json and job-identity.json record detach_job.py -> launch_job.py -> transcribe_training.py --resume, supervisor 62063 and worker 62064, both started 2026-11-02T21:02:22+07:00. Prelaunch process snapshot contains no matching Python model jobs; prelaunch state has zero running jobs and preceding G1 job exit 0 at 20:44:55. Actual worker/supervisor log tails show 3516/3516 and exit 0. Checkpoint completed at 2026-11-02T14:13:58+00:00 with one model load; state records 695.933 seconds overall and 657.932 seconds ASR. Fresh ps finds the original PIDs absent and no matching model jobs."
+    },
+    {
+      "criterion": "Independent full unittest suite and Ruff checks",
+      "result": "PASS",
+      "evidence": "Fresh .venv-full/bin/python -B -m unittest discover -s tests with LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test: exit 0, Ran 228 tests in 1.843s, OK, no skips. Fresh .venv/bin/ruff check --no-cache .: exit 0, All checks passed. Fresh .venv/bin/ruff format --check --no-cache .: exit 0, 106 files already formatted. git diff --check passed and tracked worktree is clean. Captured command output in memory; no additional verification logs or source changes were written."
+    },
+    {
+      "criterion": "Mandatory safety rules, including AGENTS.md prohibition on dumping raw transcripts",
+      "result": "FAIL",
+      "evidence": "Independently scanned .codex-orchestrator/logs/0033-worker-T009.log without emitting transcript contents. Line 1231 contains 341790 characters and at least 3043 exact audio-reference/transcript pairs from outputs/p4-train-asr-01/transcripts.json; line SHA256 2940162f1fe3000dd0c075415d2e943283522a1ce33187f6595d7bd7a45fb2fa. This directly establishes a bulk raw-transcript disclosure, prohibited by AGENTS.md. Both committed reports and T009 handoff acknowledge the disclosure; the later aggregate-only recheck explicitly says it does not retract it. Other checked guards passed: dev-B 2/6 and validation 0/2 unchanged from prelaunch; splits SHA256 5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 unchanged; only original-train sources; allowlisted Qwen3-ASR revision; fresh read-only tensor audit matches saved counts (LLM conservative 4670665216, ASR 801050624, combined 5471715840, declared combined 5597873664), within limits. Passing these guards does not negate the confirmed output-policy violation."
+    }
+  ],
+  "reasons": [
+    "T009 dumped raw training transcripts into tool output, violating binding AGENTS.md safety rules.",
+    "Aggregate-only rechecking does not undo the historical disclosure; the required safety criterion remains FAIL."
+  ],
+  "corrective_tasks": []
+}

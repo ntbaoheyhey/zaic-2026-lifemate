@@ -1,0 +1,34 @@
+{
+  "time": "2026-11-05T07:13:30+07:00",
+  "source": "outputs/v11-r4-entities-cpu911-02/report.json",
+  "sample_selection": {
+    "ids": [
+      "train_0230_r4_1",
+      "train_0418_r4_1",
+      "train_0319_r4_2",
+      "train_0655_r4_1",
+      "train_1257_r4_4",
+      "train_0638_r4_4",
+      "train_0252_r4_3",
+      "train_0275_r4_1",
+      "train_0329_r4_1",
+      "train_1552_r4_4",
+      "train_1223_r4_2",
+      "train_0345_r4_4"
+    ],
+    "method": "SHA-ranked diversity across overall/numeric/time/ask;one per source"
+  },
+  "assessment": "No obvious changed-target contradiction found in the 12 inspected requests/calls. Numeric examples preserve direct brightness/temperature intent. Alias suffixes can sound unnatural, particularly event title and account name; replay does not prove linguistic quality. Full history/environment was not manually exhaustively verified.",
+  "naturalness_caution": [
+    "train_0230_r4_1",
+    "train_1257_r4_4"
+  ],
+  "source_sha256": {
+    "scripts/r11_augment_entities.py": "5c9ec886464a72c35ca22fa5999a8940687899ef9ef1fb11adefb149898df0b2",
+    "scripts/r11_rationalize.py": "ff4bcd4c4b7453a0b52a5db9f86c990510849cdfd7e4fa6dc5394de728f73e45",
+    "tests/test_r11_training_data.py": "3a886a92cf06df9aaa1c84ca1ff9b846a14ee84cdce783415e88462893cb2686"
+  },
+  "text_only": true,
+  "tts": false,
+  "training_started": false
+}

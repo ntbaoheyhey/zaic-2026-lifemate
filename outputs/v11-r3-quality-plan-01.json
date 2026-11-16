@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-05T00:19:29+00:00",
+  "pilot": "outputs/v11-r3-pilot-plan-01.json",
+  "primary_gate": "New full-success hinted rollouts on greedy-failed inputs /256 >=0.15, unchanged",
+  "secondary_audits": [
+    "Compare accepted ordered actual calls against original train gold calls",
+    "Compare stripped item+action+observation serialization against existing gold trajectory before adding to SFT",
+    "Report identical-gold repeats separately from novel trajectories; do not call source reweighting new information",
+    "Never put correct-tool hint, filtered schema, final_state or evaluator result into SFT prompt"
+  ],
+  "basis": {
+    "url": "https://arxiv.org/abs/2203.14465",
+    "authors": "Zelikman et al.",
+    "year": 2022,
+    "distinction": "Original STaR learns generated rationales. This adaptation learns only tool actions/observations, so maximal-score trajectories may duplicate already available gold data."
+  },
+  "training_status": "not started",
+  "gate_changes": false
+}

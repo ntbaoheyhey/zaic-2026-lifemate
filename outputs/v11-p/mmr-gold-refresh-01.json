@@ -1,0 +1,33 @@
+{
+  "time": "2026-11-05T13:36:58+07:00",
+  "status": "prepared-not-launched",
+  "frozen_plan": "outputs/v11-p/mmrquota-gold-supervised-plan-01.json",
+  "plan_sha256": "1970fb3316fdd0e0c2e854ef0a9cf45ddca75f93d52cddf72b7848fb7adbdf0e",
+  "same_core_verified": 19,
+  "policy_pin_verified": true,
+  "control_run_sha256": "be17f8feb7ebcd350d0206d4ab1648db1d8171e158c3f14b4d61b9777492d425",
+  "score_command": [
+    ".venv-full/bin/python",
+    "scripts/score_mac_retrieval.py",
+    "--candidate",
+    "outputs/v11-p/v11-p-main-mmrquota-gold152-01.jsonl",
+    "--control",
+    "outputs/v10-d/main-gold152-01.jsonl",
+    "--root",
+    "../../../Downloads/train+public_test",
+    "--manifest",
+    "outputs/dev-ab.json",
+    "--mode",
+    "gold",
+    "--supervisor",
+    "outputs/v11-p/v11-p-main-mmrquota-gold152-01-supervisor/run.json",
+    "--output",
+    "outputs/v11-p/v11-p-main-mmrquota-gold152-01.score.json"
+  ],
+  "prerequisites": [
+    "P4repair terminal and scored; do not overlap",
+    "R owns next turn after P4; wait for actual R release or explicit handoff",
+    "Refresh disk/day/model/source/lock immediately before launch"
+  ],
+  "prior_gates_unchanged": true
+}

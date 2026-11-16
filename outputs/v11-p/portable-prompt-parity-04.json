@@ -1,0 +1,7258 @@
+{
+  "time": "2026-11-05T04:43:15+00:00",
+  "status": "PASS",
+  "runtime": {
+    "transformers": "5.13.0",
+    "tokenizers": "0.22.2"
+  },
+  "cross_runtime_messages_selections_token_counts_match": true,
+  "sources": 150,
+  "queries": 299,
+  "policies": [
+    "quota",
+    "anchor"
+  ],
+  "matched_rendered_messages_and_selections": 598,
+  "elapsed_seconds": 145.21801156399997,
+  "script_sha256": "830c3664b0c6d8fab4a321cd13cd43486149598805f571eb6c99bd93c0a31c03",
+  "package_sha256": "0c3453ed10adad87e6cda453180802d2bffc88088728afe8158ee80b003adafc",
+  "calibration_sha256": "844816d30f90eac8c59b319f621768afd00cd05fb10fc53adf4b2e5a51c2fc4e",
+  "audit_sha256": "d855382bc2b2e60756fa9d090daee36d7fae279b7d6415dda006a1587b08df46",
+  "source_runtime_pins": {
+    "quota": [
+      {
+        "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+        "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+        "retrieval": "bm25_request_history_v1",
+        "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "request_weight": 2,
+        "history_user_turns": 2,
+        "calibration_sha256": "5c63810f1aa72c2cf942ac8366bbc7479bc79a630d92ce2231a16ade29060b5d",
+        "v11_policy": "quota",
+        "policy_source_sha256": "6b7d1b4408b7be444d3e93353d103ad83c071171f55c5e346065df8f3dc826e5"
+      },
+      {
+        "manifest_sha256": "fed372ff81ab388a609c2c9bafec639a0486f36a76ab64a2b4be49dac7acea38",
+        "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "original_manifest_sha256": "d40f9b0dced84478d28c38cdf71b4065eeabc2d1a1a39ea4270fda3564d7aacd",
+        "retrieval": "bm25_request_history_v1",
+        "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "request_weight": 2,
+        "history_user_turns": 2,
+        "calibration_sha256": "844816d30f90eac8c59b319f621768afd00cd05fb10fc53adf4b2e5a51c2fc4e",
+        "v11_policy": "quota",
+        "policy_source_sha256": "6b7d1b4408b7be444d3e93353d103ad83c071171f55c5e346065df8f3dc826e5"
+      }
+    ],
+    "anchor": [
+      {
+        "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+        "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+        "retrieval": "bm25_request_history_v1",
+        "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "request_weight": 2,
+        "history_user_turns": 2,
+        "v11_policy": "anchor",
+        "policy_source_sha256": "6b7d1b4408b7be444d3e93353d103ad83c071171f55c5e346065df8f3dc826e5"
+      },
+      {
+        "manifest_sha256": "fed372ff81ab388a609c2c9bafec639a0486f36a76ab64a2b4be49dac7acea38",
+        "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "original_manifest_sha256": "d40f9b0dced84478d28c38cdf71b4065eeabc2d1a1a39ea4270fda3564d7aacd",
+        "retrieval": "bm25_request_history_v1",
+        "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "request_weight": 2,
+        "history_user_turns": 2,
+        "v11_policy": "anchor",
+        "policy_source_sha256": "6b7d1b4408b7be444d3e93353d103ad83c071171f55c5e346065df8f3dc826e5"
+      }
+    ]
+  },
+  "details": [
+    {
+      "id": "train_0266",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0128",
+        "train_0082",
+        "train_0002"
+      ],
+      "prompt_tokens": 10593,
+      "message_sha256": "496d2a2ec0140874a8cb3b556676e182e4bc9aab18f0aaf05614633657275990"
+    },
+    {
+      "id": "train_0266",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0128",
+        "train_0002"
+      ],
+      "prompt_tokens": 10278,
+      "message_sha256": "36dc6df538cc012890a653b5f7d00cf958a03af78c4283982ca98a166e4e3331"
+    },
+    {
+      "id": "train_0266",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0082",
+        "train_0128",
+        "train_0002"
+      ],
+      "prompt_tokens": 10584,
+      "message_sha256": "d5ea88ea293ef8a02bf76a93e7fcbd289274f97f4226d622092be92d7a18867e"
+    },
+    {
+      "id": "train_0266",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0082",
+        "train_0002"
+      ],
+      "prompt_tokens": 10332,
+      "message_sha256": "59a8d3b8003a5d2b560ecc3dd7a8e7c508c54ad84dce890299259f4a727dd29e"
+    },
+    {
+      "id": "train_1741",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1035",
+        "train_0606",
+        "train_1188"
+      ],
+      "prompt_tokens": 9238,
+      "message_sha256": "36338f89ab79df2b5249eb622a0bea4a8a6a571d231bfcf93de7fdc70e2a4904"
+    },
+    {
+      "id": "train_1741",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0889",
+        "train_1035",
+        "train_0606"
+      ],
+      "prompt_tokens": 8928,
+      "message_sha256": "d2de77f43e4f6b65d5aa1c1223a658e4a311904486256e369dcd860cbcc325d7"
+    },
+    {
+      "id": "train_1741",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1035",
+        "train_1091",
+        "train_0896"
+      ],
+      "prompt_tokens": 9181,
+      "message_sha256": "7f4106ab702387bee33947be6c669e6d6a59140d9c5c7fc1496ea6377a2e306b"
+    },
+    {
+      "id": "train_1741",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0889",
+        "train_1035",
+        "train_1091"
+      ],
+      "prompt_tokens": 8886,
+      "message_sha256": "f87d04814ae40e36d08f7fe6bb10e00edf94b41a407c919c0663fd9b73324f2f"
+    },
+    {
+      "id": "train_0208",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ],
+      "prompt_tokens": 8937,
+      "message_sha256": "0e4ecc98bc9aec2321a594c701a28b6bdb64fe772abb924b97007ee58a665d90"
+    },
+    {
+      "id": "train_0208",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0059",
+        "train_0163",
+        "train_0151"
+      ],
+      "prompt_tokens": 8803,
+      "message_sha256": "8f70ccd3e54cddba0089d66b4a9ad8b184db004bd3af3351d965a7790a5668b2"
+    },
+    {
+      "id": "train_0208",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ],
+      "prompt_tokens": 8928,
+      "message_sha256": "786813412ac8b62403d9ee6158de3563696a0fafc209c964e379effde98904cb"
+    },
+    {
+      "id": "train_0208",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0059",
+        "train_0163",
+        "train_0151"
+      ],
+      "prompt_tokens": 8794,
+      "message_sha256": "45cbaf35f5134df6cbf528fc0b2a64a27b49131f48d4d699990427048562ea07"
+    },
+    {
+      "id": "train_0161",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0153",
+        "train_0336",
+        "train_0314"
+      ],
+      "prompt_tokens": 8038,
+      "message_sha256": "1f4725260939332da47416b23eda5dd5c13b3e2489ae3d85cf2333ce6b29e8fe"
+    },
+    {
+      "id": "train_0161",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0268",
+        "train_0153",
+        "train_0336"
+      ],
+      "prompt_tokens": 7979,
+      "message_sha256": "e382d79005e1e7e9c647aba12db3da71b759c0c0122112eb65182035170c4b8a"
+    },
+    {
+      "id": "train_0161",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0153",
+        "train_0336",
+        "train_0314"
+      ],
+      "prompt_tokens": 8037,
+      "message_sha256": "83fbf7f4b00fd6eea569b6d9a316bca6adee88fc5788badd17b9ff5a0c8e9749"
+    },
+    {
+      "id": "train_0161",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0268",
+        "train_0153",
+        "train_0336"
+      ],
+      "prompt_tokens": 7978,
+      "message_sha256": "588d151e5046fdb67404e933ef5397f245e7fd185a2b5fd4debea67943a70473"
+    },
+    {
+      "id": "train_1604",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0248",
+        "train_0860",
+        "train_0533"
+      ],
+      "prompt_tokens": 7764,
+      "message_sha256": "6a442619bd10debbece84f5f35ab897daf65933fc7b99512b5e334aa4c2d0e67"
+    },
+    {
+      "id": "train_1604",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0944",
+        "train_0248",
+        "train_0860"
+      ],
+      "prompt_tokens": 8383,
+      "message_sha256": "6fd2defa30d162719e1e8522d317941f28f6b7b5000573e5f8754221987598ad"
+    },
+    {
+      "id": "train_1604",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0248",
+        "train_0860",
+        "train_0533"
+      ],
+      "prompt_tokens": 7752,
+      "message_sha256": "20a8c6e11305c2151bfe9b0e175e25d89266f63854a4bfac03111d84ccc31e11"
+    },
+    {
+      "id": "train_1604",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0944",
+        "train_0248",
+        "train_0860"
+      ],
+      "prompt_tokens": 8371,
+      "message_sha256": "dbf9a34b9ba966ca4be1f541651a4578766bdd0b1a10eced08f2d02cc68591d2"
+    },
+    {
+      "id": "train_1673",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1499",
+        "train_1016",
+        "train_0036"
+      ],
+      "prompt_tokens": 8615,
+      "message_sha256": "aaa27ac325b29308c3afbd2168198ba2f713efcf31ae11cd57926390c6322dee"
+    },
+    {
+      "id": "train_1673",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1510",
+        "train_1499",
+        "train_0036"
+      ],
+      "prompt_tokens": 8807,
+      "message_sha256": "ef92a3a4d9125995f4a8937b6ba1825d97e26e11c4917f14cea687ec0e8ef303"
+    },
+    {
+      "id": "train_1673",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1016",
+        "train_0715",
+        "train_0629"
+      ],
+      "prompt_tokens": 8949,
+      "message_sha256": "87822d2da97940c50ef17263c5def1114fad9932fa62cc721b41192843c3337b"
+    },
+    {
+      "id": "train_1673",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1510",
+        "train_1016",
+        "train_0629"
+      ],
+      "prompt_tokens": 8969,
+      "message_sha256": "8f921ef7dfeb1ae2f6052a407c676f475481b08eccd3fb9feabd20b49f653bb6"
+    },
+    {
+      "id": "train_0192",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0373",
+        "train_0275",
+        "train_0606"
+      ],
+      "prompt_tokens": 9691,
+      "message_sha256": "f5a07554178129de9164ec656ea9740ba56583f49fee6b27c500cd7f72539922"
+    },
+    {
+      "id": "train_0192",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0272",
+        "train_0373",
+        "train_0606"
+      ],
+      "prompt_tokens": 9574,
+      "message_sha256": "93829b34c50b47b4b3b7265ebc01af2f4397943b4d3268ff3e8ba15574e96a00"
+    },
+    {
+      "id": "train_0192",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0227",
+        "train_0140",
+        "train_0606"
+      ],
+      "prompt_tokens": 9686,
+      "message_sha256": "819a60d87ced1092f2d6cd653d8e79ef26ea148d6d2070db3bb0f3cc0c236f6c"
+    },
+    {
+      "id": "train_0192",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0272",
+        "train_0227",
+        "train_0606"
+      ],
+      "prompt_tokens": 9557,
+      "message_sha256": "77e45dbed5f9c5db2a6ce351f9d8a70118ff95f424adf5eb568416519c2ffc22"
+    },
+    {
+      "id": "train_0679",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0085",
+        "train_0668",
+        "train_1505"
+      ],
+      "prompt_tokens": 7363,
+      "message_sha256": "fa68a876dc0786809b065ad3424c8b3d9905a3de0ceaed2d2ea67bf0fd6b54dc"
+    },
+    {
+      "id": "train_0679",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0653",
+        "train_0085",
+        "train_0668"
+      ],
+      "prompt_tokens": 7317,
+      "message_sha256": "c8daff1f4ff61a9fa40ec97d2ba624bcabb72edc3b70d6d32c90a00c0c6de494"
+    },
+    {
+      "id": "train_0679",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0887",
+        "train_0588",
+        "train_0653"
+      ],
+      "prompt_tokens": 7378,
+      "message_sha256": "719220d45c5ab9bf019b8f40132d7b3b573737a2e4e559c3ce3f13f8bf6b1332"
+    },
+    {
+      "id": "train_0679",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0653",
+        "train_0887",
+        "train_0588"
+      ],
+      "prompt_tokens": 7378,
+      "message_sha256": "b6780cbfda4a1585655b574bf0b308fe7f55c8de09c17b1f796a8d4d54dddae0"
+    },
+    {
+      "id": "train_1709",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1256",
+        "train_1091",
+        "train_0627"
+      ],
+      "prompt_tokens": 9279,
+      "message_sha256": "1dfba3191634458f6976a0ed0655226502b939952686036c97f65f42e396853c"
+    },
+    {
+      "id": "train_1709",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1016",
+        "train_1256",
+        "train_1091"
+      ],
+      "prompt_tokens": 9448,
+      "message_sha256": "4d308905747fc82e84fad4908aa7050fc724d705c3b0c00d7e7612e7e1fa9ec8"
+    },
+    {
+      "id": "train_1709",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1256",
+        "train_0459",
+        "train_0775"
+      ],
+      "prompt_tokens": 9519,
+      "message_sha256": "f98f0b6ea123ca87e0c23f21e5ea5ae676857e8cb5a4b690a46a98da858aa0d6"
+    },
+    {
+      "id": "train_1709",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1016",
+        "train_1256",
+        "train_0459"
+      ],
+      "prompt_tokens": 9407,
+      "message_sha256": "c4106b2f99f350f2725f9c80fe85bbc24ec0d2b8f73e607d66a94a011ef0e4fa"
+    },
+    {
+      "id": "train_1721",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0123",
+        "train_0272",
+        "train_1384"
+      ],
+      "prompt_tokens": 8954,
+      "message_sha256": "7a15e638c8bb7edd61c7d3cb3d4126d9bb692009ccf9f658e5a862c74c84e534"
+    },
+    {
+      "id": "train_1721",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1156",
+        "train_0123",
+        "train_1384"
+      ],
+      "prompt_tokens": 8927,
+      "message_sha256": "60b59d9a55080b63ebdd3076b961d90ac7fc2e379bc9234dfad628c5261bcfb3"
+    },
+    {
+      "id": "train_1721",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0182",
+        "train_0255",
+        "train_0272"
+      ],
+      "prompt_tokens": 8962,
+      "message_sha256": "25f5cefb3f64159b9fa10d53abf9d3511f43dade002efe0c26f6e33e6bd8f0e6"
+    },
+    {
+      "id": "train_1721",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1156",
+        "train_0182",
+        "train_0255"
+      ],
+      "prompt_tokens": 8935,
+      "message_sha256": "4d7bc7bf5b20b9868983186d2df5d16ea1505bebcc470394cb7917f228ad5df2"
+    },
+    {
+      "id": "train_1618",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1286",
+        "train_0449",
+        "train_0669"
+      ],
+      "prompt_tokens": 9457,
+      "message_sha256": "a56eb0590ec67eec61c2758b9dd2d1b2c029381e7b51bbdc50687e755153374a"
+    },
+    {
+      "id": "train_1618",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1078",
+        "train_1286",
+        "train_0449"
+      ],
+      "prompt_tokens": 9435,
+      "message_sha256": "d6f174db3a2b71cbc163e789828941d21c24ae4b28c6444a93368e53a40f22de"
+    },
+    {
+      "id": "train_1618",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0449",
+        "train_1286",
+        "train_0669"
+      ],
+      "prompt_tokens": 9440,
+      "message_sha256": "60061dd7d29e2398e6f03975c054ac33dee2dead27e75ccda48dd442d03472bd"
+    },
+    {
+      "id": "train_1618",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1078",
+        "train_0449",
+        "train_1286"
+      ],
+      "prompt_tokens": 9418,
+      "message_sha256": "f0b041a5091c2da3ee551d073477339942848e649514fcfbe209143e6183f7b8"
+    },
+    {
+      "id": "train_0092",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "prompt_tokens": 8367,
+      "message_sha256": "f600ed3db7d65e367f9b2759f24e851e15125071a754c82ddd6cf202d8c8180b"
+    },
+    {
+      "id": "train_0092",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0350",
+        "train_0136",
+        "train_1150"
+      ],
+      "prompt_tokens": 8528,
+      "message_sha256": "249d8252faae80a4d7cd1ca0986b47c90a3333d1290f5fc8adc1127534b3c8cc"
+    },
+    {
+      "id": "train_0092",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "prompt_tokens": 8359,
+      "message_sha256": "a1ffefde7900f00ea8dc6041e97071dfecc8d1aaa25099d166142c8fa7fa8df3"
+    },
+    {
+      "id": "train_0092",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0350",
+        "train_0136",
+        "train_1150"
+      ],
+      "prompt_tokens": 8520,
+      "message_sha256": "aa0fdbfd5c3f4c6ad7d996593abf39f48335b230dc58656257052547cf783092"
+    },
+    {
+      "id": "train_0264",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0329",
+        "train_0140",
+        "train_0533"
+      ],
+      "prompt_tokens": 8426,
+      "message_sha256": "8de7750b49d0ecd2d5a5cfa7306bb1a05b1a32a2a97640a709e3786b57853457"
+    },
+    {
+      "id": "train_0264",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0329",
+        "train_0535"
+      ],
+      "prompt_tokens": 8434,
+      "message_sha256": "f682d7f63f3fd817aed6fda09cf32027868749f91f39220212965cb958e701f9"
+    },
+    {
+      "id": "train_0264",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0329",
+        "train_0140",
+        "train_0533"
+      ],
+      "prompt_tokens": 8421,
+      "message_sha256": "cf6f3017a79537671e12c073a015a0214abc02353e88df8fbcfbd5941c8b8135"
+    },
+    {
+      "id": "train_0264",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0329",
+        "train_0533"
+      ],
+      "prompt_tokens": 8319,
+      "message_sha256": "b3a7814d33b5233fda7c0b8f2ac15cb478506591c794860a190405cade3bc708"
+    },
+    {
+      "id": "train_0172",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0128",
+        "train_0002",
+        "train_0154"
+      ],
+      "prompt_tokens": 9013,
+      "message_sha256": "e6c6cf1982b0029903246e951c931d3f973285c764a8d969247ce42018593cb6"
+    },
+    {
+      "id": "train_0172",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0362",
+        "train_0128",
+        "train_0002"
+      ],
+      "prompt_tokens": 8940,
+      "message_sha256": "649c4b69839b8b259145f66cd9090f07951b1fa1b3da66caf5db54f14c57a74f"
+    },
+    {
+      "id": "train_1736",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1417",
+        "train_1116",
+        "train_0624"
+      ],
+      "prompt_tokens": 8357,
+      "message_sha256": "602ff0597d77915cfcbf0d11eac9e66be461b91523ff61f60787514de31136a2"
+    },
+    {
+      "id": "train_1736",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0962",
+        "train_1417",
+        "train_1116"
+      ],
+      "prompt_tokens": 7996,
+      "message_sha256": "02e5d18a2aeaf39e49144fd1303429ce24b0a877e8c246abc65a5d58369c7896"
+    },
+    {
+      "id": "train_1736",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1169",
+        "train_1417",
+        "train_0532"
+      ],
+      "prompt_tokens": 8565,
+      "message_sha256": "7b75299ade2a55cbd982b1ef75b68d6ee8ef238bf4eaa1b1a65d16ce4c2d455a"
+    },
+    {
+      "id": "train_1736",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0962",
+        "train_1169",
+        "train_1417"
+      ],
+      "prompt_tokens": 8512,
+      "message_sha256": "4ac2cc5ebe574ea040e32ff5aec639db8be5b2e4fa832164525503f437996802"
+    },
+    {
+      "id": "train_1628",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1318",
+        "train_0937",
+        "train_1116"
+      ],
+      "prompt_tokens": 9837,
+      "message_sha256": "52f5caef614ae2f307a3c849d4576df3939396029d4d8a972687f110fc9383f3"
+    },
+    {
+      "id": "train_1628",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1490",
+        "train_1318",
+        "train_1116"
+      ],
+      "prompt_tokens": 9858,
+      "message_sha256": "6d50e9e65caededa244a38cf09c7b63fe852e4f237b1d703736c367e043ef9a6"
+    },
+    {
+      "id": "train_1628",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0937",
+        "train_1067",
+        "train_0008"
+      ],
+      "prompt_tokens": 9555,
+      "message_sha256": "35b6d209213e6be91cdcd1243ac66b04e95f3dae39f7a7a10fd94a0d39b893b6"
+    },
+    {
+      "id": "train_1628",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1490",
+        "train_0937",
+        "train_1067"
+      ],
+      "prompt_tokens": 9598,
+      "message_sha256": "93264e77f5315cdd6e4a35025975ca5adb5f266e96bc805ef43e51725f849710"
+    },
+    {
+      "id": "train_1529",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0626",
+        "train_0634",
+        "train_0710"
+      ],
+      "prompt_tokens": 6249,
+      "message_sha256": "551d9bb66bbff82890f03df9b5b15ec27f0a8207a65919e177afa2177fe49458"
+    },
+    {
+      "id": "train_1529",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0991",
+        "train_0626",
+        "train_0634"
+      ],
+      "prompt_tokens": 6119,
+      "message_sha256": "974ea49822a6d141295f48611a13f8da219d681f9b8d7adaaa3614b13d4970e5"
+    },
+    {
+      "id": "train_1529",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0634",
+        "train_0626",
+        "train_1169"
+      ],
+      "prompt_tokens": 6359,
+      "message_sha256": "654b151d1cbce911e11f01fff8105bee51c185de6e72da6f68dcb1c0d446ae86"
+    },
+    {
+      "id": "train_1529",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0991",
+        "train_0634",
+        "train_0626"
+      ],
+      "prompt_tokens": 6114,
+      "message_sha256": "4ebe0efb136fc556785929cbe01a1485af34cdbf81b6ca39d564fb4bae51e10c"
+    },
+    {
+      "id": "train_0035",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0047",
+        "train_0405",
+        "train_0019"
+      ],
+      "prompt_tokens": 5548,
+      "message_sha256": "9dab84187a3eba1f1788e498a3a7d700ea28bc3e53b7586c204f7b55e5449162"
+    },
+    {
+      "id": "train_0035",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0182",
+        "train_0047",
+        "train_0405"
+      ],
+      "prompt_tokens": 5679,
+      "message_sha256": "f90d7ae751cff8b91351965effd67cc140fbfda21b706d4907ca92377f3cd2ac"
+    },
+    {
+      "id": "train_0035",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0559",
+        "train_0490",
+        "train_0443"
+      ],
+      "prompt_tokens": 5559,
+      "message_sha256": "6d7c9c6efcc46e34d2eb6694a2a25f8b53eeeb901864542b6037d0509d58362e"
+    },
+    {
+      "id": "train_0035",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0182",
+        "train_0559",
+        "train_0490"
+      ],
+      "prompt_tokens": 5371,
+      "message_sha256": "f1992b30f71761b3c07efac5a8634d8c80b07761f1c0282d1c079d0fd074da6f"
+    },
+    {
+      "id": "train_1427",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0904",
+        "train_0036",
+        "train_0329"
+      ],
+      "prompt_tokens": 9828,
+      "message_sha256": "7f23fdc0d2c664ee37e0127eac58327aa3ba36b74a2831d4298c98cad4a3d08d"
+    },
+    {
+      "id": "train_1427",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0825",
+        "train_0904",
+        "train_0036"
+      ],
+      "prompt_tokens": 9267,
+      "message_sha256": "ed1883e594fc0e2beb6fc9c82f85d30b59e25261bf0cba74a2f24ee7da9edb0e"
+    },
+    {
+      "id": "train_1427",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0741",
+        "train_0329",
+        "train_0587"
+      ],
+      "prompt_tokens": 10239,
+      "message_sha256": "f6c8bc4171a05554639c34061df82e192a934517f6cc994558afadd2e84f7bde"
+    },
+    {
+      "id": "train_1427",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0825",
+        "train_0741",
+        "train_0329"
+      ],
+      "prompt_tokens": 9858,
+      "message_sha256": "24d07a333aa88ce2be1dce86960ca9b2d60a57d6c14d3a937b19d4234f65e7aa"
+    },
+    {
+      "id": "train_1274",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1505",
+        "train_1097",
+        "train_1397"
+      ],
+      "prompt_tokens": 7848,
+      "message_sha256": "18e3aaa6d48daca12219ed6de42279cf666d2d3ea2d09f0ce77251eef34587bc"
+    },
+    {
+      "id": "train_1274",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0140",
+        "train_1505",
+        "train_1097"
+      ],
+      "prompt_tokens": 7866,
+      "message_sha256": "d8c9aa317e3cd654bb902a0a5be563f4e2ba1396414944c9693db4835cd87da0"
+    },
+    {
+      "id": "train_1274",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1505",
+        "train_1097",
+        "train_1397"
+      ],
+      "prompt_tokens": 7844,
+      "message_sha256": "5d18111a259f40671c8a2e53b964a3aeb1838955ba3685c0c20bea98efc6d56c"
+    },
+    {
+      "id": "train_1274",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0140",
+        "train_1505",
+        "train_1097"
+      ],
+      "prompt_tokens": 7862,
+      "message_sha256": "f6bde627a07771b3108efb66161fc88a81c3a5dcba85e986a23a54839f96f831"
+    },
+    {
+      "id": "train_0203",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0317"
+      ],
+      "prompt_tokens": 10241,
+      "message_sha256": "f8eb16100c7599bf7f4ed2bddd63017e9d5d2f2fe5b00abfb02a0925fcdb633e"
+    },
+    {
+      "id": "train_0203",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0059",
+        "train_0112",
+        "train_0151"
+      ],
+      "prompt_tokens": 10291,
+      "message_sha256": "6792078c024ad8fe607ed4d66ccc6d1889eda113ae03c10a750888edd45735e0"
+    },
+    {
+      "id": "train_0203",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0151",
+        "train_0317",
+        "train_0112"
+      ],
+      "prompt_tokens": 10236,
+      "message_sha256": "c1d1601bb3013bb8774d0b38d1fce478e3dcddfe26504dd015cb90388b9c2012"
+    },
+    {
+      "id": "train_0203",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0059",
+        "train_0151",
+        "train_0317"
+      ],
+      "prompt_tokens": 10287,
+      "message_sha256": "0a107faae2ed9ed7454773a6c54e94b72131963a95f7f625fcd633e250203143"
+    },
+    {
+      "id": "train_1389",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0008",
+        "train_0278",
+        "train_0559"
+      ],
+      "prompt_tokens": 8843,
+      "message_sha256": "4008838405937d8af1b22b1fa0d8cc3833d83947bc92a30b436546881da8854a"
+    },
+    {
+      "id": "train_1389",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0202",
+        "train_0008",
+        "train_0559"
+      ],
+      "prompt_tokens": 8930,
+      "message_sha256": "6498fab2b14115354ab5c12cc22bab72a5258fa444c02fcf387f95ffb810495f"
+    },
+    {
+      "id": "train_1389",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1244",
+        "train_0008",
+        "train_0559"
+      ],
+      "prompt_tokens": 8900,
+      "message_sha256": "aff8d29d000d8ce2ec44d77cde3268e7313d01ee9fe25bb88ee5fc37c422dfdc"
+    },
+    {
+      "id": "train_1389",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0202",
+        "train_1244",
+        "train_1076"
+      ],
+      "prompt_tokens": 8956,
+      "message_sha256": "ebde3fc861fba7f2fce6b99354897f90627ea5e72df106d4faec01ae783db3db"
+    },
+    {
+      "id": "train_1616",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1381",
+        "train_0880",
+        "train_1185"
+      ],
+      "prompt_tokens": 8195,
+      "message_sha256": "3c5534598e36aa1c29976c4f792ef34c465ec3226582a8f3577c801169b22bb4"
+    },
+    {
+      "id": "train_1616",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0963",
+        "train_1381",
+        "train_1035"
+      ],
+      "prompt_tokens": 8546,
+      "message_sha256": "140f516f1a3c3c951c881ed75954963f7ab263422b72e59c2724ec9be0be5b90"
+    },
+    {
+      "id": "train_1616",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0735",
+        "train_1499",
+        "train_0880"
+      ],
+      "prompt_tokens": 8295,
+      "message_sha256": "28d69412ee0297c9515aec2a80a6c94e8d49f38e061da93f4a5e7a2b126d72ea"
+    },
+    {
+      "id": "train_1616",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0963",
+        "train_0735",
+        "train_1587"
+      ],
+      "prompt_tokens": 7916,
+      "message_sha256": "d29420340b6aecf081d485e114d9954c6ac781e3b2c3c864a57f842dca2d1ada"
+    },
+    {
+      "id": "train_0883",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0902",
+        "train_1294",
+        "train_1019"
+      ],
+      "prompt_tokens": 7617,
+      "message_sha256": "fe7af34026b4ecde97edde430c484a9d564f9c1560f5ebbc685a9c90a200d697"
+    },
+    {
+      "id": "train_0883",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0884",
+        "train_0902",
+        "train_1294"
+      ],
+      "prompt_tokens": 7679,
+      "message_sha256": "cd6b288e11c027f3298af505c160b69314889bd22e238ed027e4cc038d9825cf"
+    },
+    {
+      "id": "train_0883",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0486",
+        "train_0803",
+        "train_0993"
+      ],
+      "prompt_tokens": 7461,
+      "message_sha256": "f94922d5f2f18856b358b0524db0be30a94d4221b5b578e6c45986336ce67805"
+    },
+    {
+      "id": "train_0883",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0884",
+        "train_0486",
+        "train_0803"
+      ],
+      "prompt_tokens": 7770,
+      "message_sha256": "b71e96d3bbc2355b07004adaa4e57ab782e86ab34ee91a8775410ff599d2e0ce"
+    },
+    {
+      "id": "train_0226",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0230",
+        "train_0049",
+        "train_0798"
+      ],
+      "prompt_tokens": 9708,
+      "message_sha256": "c9ce9a6793c80d7f2907b550e8d8cd0c8a6f6c0f833414b1ebc76d9aceb63588"
+    },
+    {
+      "id": "train_0226",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0059",
+        "train_0230",
+        "train_0151"
+      ],
+      "prompt_tokens": 9740,
+      "message_sha256": "80deaf112f7bbcad4ae13b8f971a22c641dcf28232a7741ed360867b29590475"
+    },
+    {
+      "id": "train_0226",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0230",
+        "train_0049",
+        "train_0798"
+      ],
+      "prompt_tokens": 9702,
+      "message_sha256": "d5f3566a5eda4567fd38427d6f0b92c704573cbb522daa01fa6b586c009bd7bc"
+    },
+    {
+      "id": "train_0226",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0059",
+        "train_0230",
+        "train_0151"
+      ],
+      "prompt_tokens": 9734,
+      "message_sha256": "73327c66c4a9479cfe7028bcbb2be28ded63a6c4f382f86294f6dd8939341fc4"
+    },
+    {
+      "id": "train_0001",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0082",
+        "train_0008",
+        "train_0002"
+      ],
+      "prompt_tokens": 8546,
+      "message_sha256": "afe9dd24136266afd1c2dd7004a8e0596b0aa42e1640e72bbf8b91e321750db8"
+    },
+    {
+      "id": "train_0001",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0363",
+        "train_0082",
+        "train_0008"
+      ],
+      "prompt_tokens": 8708,
+      "message_sha256": "e11b4a1165cff1e2f64d5b66151c05fe79a0b7c8fec005d76aff4d3f723c4926"
+    },
+    {
+      "id": "train_0001",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0082",
+        "train_0008",
+        "train_0002"
+      ],
+      "prompt_tokens": 8544,
+      "message_sha256": "7aa2f13ebd5dbb844b37ff81a105e736d9ac4a93ba1e8f4198b2e3a7ad121b6c"
+    },
+    {
+      "id": "train_0001",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0363",
+        "train_0082",
+        "train_0008"
+      ],
+      "prompt_tokens": 8706,
+      "message_sha256": "526537bb02175c6ff244c3f4db54d885f8f9ef9cc1e8d16dce74351fe043a2d2"
+    },
+    {
+      "id": "train_1266",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1025",
+        "train_0634",
+        "train_0534"
+      ],
+      "prompt_tokens": 5172,
+      "message_sha256": "b23fbb43cf68cef78df2746fe1d913eb79c9803dd67e5d54453fd7e1b5414bbd"
+    },
+    {
+      "id": "train_1266",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0920",
+        "train_1025",
+        "train_0634"
+      ],
+      "prompt_tokens": 5180,
+      "message_sha256": "971ed8b00066bda379ee0a806585065c0d2df156b475c599c4adfe83f000b612"
+    },
+    {
+      "id": "train_1266",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1025",
+        "train_0634",
+        "train_0534"
+      ],
+      "prompt_tokens": 5168,
+      "message_sha256": "0d4c4b7cd7470863a263a421cda3e4b6783f7fb2351d5883e9436abe899b60e6"
+    },
+    {
+      "id": "train_1266",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0920",
+        "train_1025",
+        "train_0634"
+      ],
+      "prompt_tokens": 5176,
+      "message_sha256": "19c9a832f27340048ef385a2262e91d0d8ea877ad42986e33d26891291c636ca"
+    },
+    {
+      "id": "train_1716",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1188",
+        "train_0624",
+        "train_0828"
+      ],
+      "prompt_tokens": 9108,
+      "message_sha256": "252c7e7c2f4468cb56ad47437e6a5461d4d173371138cd5703f02310e677b150"
+    },
+    {
+      "id": "train_1716",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0963",
+        "train_1188",
+        "train_0828"
+      ],
+      "prompt_tokens": 9213,
+      "message_sha256": "35c7bbe891805da562b4d6cf88e1b4860e5c04ab9c8a079cd99d8d6d66ea858e"
+    },
+    {
+      "id": "train_1716",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0624",
+        "train_1417",
+        "train_1116"
+      ],
+      "prompt_tokens": 8788,
+      "message_sha256": "548cc96e8b31462b1de7d20bc55267fcc66409cf3073c6e5d1c459a8172d6521"
+    },
+    {
+      "id": "train_1716",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0963",
+        "train_0624",
+        "train_1417"
+      ],
+      "prompt_tokens": 9318,
+      "message_sha256": "dba8b89662c6e9d0df50b9fc74256bd692443f8fabb9a507e8e7ae5fd54dfec0"
+    },
+    {
+      "id": "train_1634",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1360",
+        "train_1310",
+        "train_1208"
+      ],
+      "prompt_tokens": 9312,
+      "message_sha256": "6dce839db5efe1763f0e40dbd4d53f2535719aae6826108217daf3be8461dffd"
+    },
+    {
+      "id": "train_1634",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1360",
+        "train_0920",
+        "train_1310"
+      ],
+      "prompt_tokens": 9389,
+      "message_sha256": "ae7ce4b621e3a276ac38a2411613e533d6b9c9d31e44a52a3ac661a6fc5be522"
+    },
+    {
+      "id": "train_1634",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0920",
+        "train_1310",
+        "train_1208"
+      ],
+      "prompt_tokens": 9297,
+      "message_sha256": "ba7d3998f8c25d282e386b0c1792fddae8cf96197160ab27e2148957baebeecb"
+    },
+    {
+      "id": "train_1634",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1360",
+        "train_0920",
+        "train_1310"
+      ],
+      "prompt_tokens": 9381,
+      "message_sha256": "bf181f36b4b3a391c83c695f5cfcc894cae2a43a47d5ec71ca3461ae797ad23e"
+    },
+    {
+      "id": "train_0194",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0026",
+        "train_0040",
+        "train_0326"
+      ],
+      "prompt_tokens": 8487,
+      "message_sha256": "bde9963ad6ac00e485b0a076177fd0a365aeca046c5f7073ccf47b7b565d3a7d"
+    },
+    {
+      "id": "train_0194",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0026",
+        "train_0028"
+      ],
+      "prompt_tokens": 8554,
+      "message_sha256": "6b85b5e4e84243931ace7f28554eb257dbf9c65bc30a410b21692a4012c9c2fc"
+    },
+    {
+      "id": "train_0194",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0026",
+        "train_0040",
+        "train_0326"
+      ],
+      "prompt_tokens": 8477,
+      "message_sha256": "ac4b546e3afa5f505a1ff9b0e3aaacd27718a58170a93637a7b70feebb3ea677"
+    },
+    {
+      "id": "train_0194",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0026",
+        "train_0028"
+      ],
+      "prompt_tokens": 8544,
+      "message_sha256": "8a17c97bf4d4d29814757782d5753b6e6d3c5f9a80b7519f090949d71751f156"
+    },
+    {
+      "id": "train_0971",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1208",
+        "train_1310",
+        "train_0920"
+      ],
+      "prompt_tokens": 7089,
+      "message_sha256": "05bb4f8c6d5b7abedbcc9dfcc9c91c8557829327814d6453df6ebda3d941b6b6"
+    },
+    {
+      "id": "train_0971",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1510",
+        "train_1208",
+        "train_1310"
+      ],
+      "prompt_tokens": 7453,
+      "message_sha256": "81468999da08e10a55aa34389615b619b373633ab852358b16440dac0a3978da"
+    },
+    {
+      "id": "train_0971",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1310",
+        "train_1208",
+        "train_0920"
+      ],
+      "prompt_tokens": 7083,
+      "message_sha256": "e3ba643224628bdfa3ab922005dc35d716f06c4106f90c29818e5adc0d764586"
+    },
+    {
+      "id": "train_0971",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1510",
+        "train_1310",
+        "train_1208"
+      ],
+      "prompt_tokens": 7447,
+      "message_sha256": "a630aa917687dbd4312bdbb1610fb3c7d584fcceb9c2f90019c8d8e22f118723"
+    },
+    {
+      "id": "train_1670",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0879",
+        "train_0506",
+        "train_0513"
+      ],
+      "prompt_tokens": 8238,
+      "message_sha256": "e43aefd3ee55b100d99631d79b8b975be7820a6637e1e47f17d7d2294d0f5f56"
+    },
+    {
+      "id": "train_1670",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0879",
+        "train_0506",
+        "train_0513"
+      ],
+      "prompt_tokens": 8238,
+      "message_sha256": "e43aefd3ee55b100d99631d79b8b975be7820a6637e1e47f17d7d2294d0f5f56"
+    },
+    {
+      "id": "train_1670",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0647",
+        "train_1351",
+        "train_0879"
+      ],
+      "prompt_tokens": 7882,
+      "message_sha256": "08779433ae7e649e99eacf0d0ee1a8ff096b97f51ace50c3561a1f5dd38d2181"
+    },
+    {
+      "id": "train_1670",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0879",
+        "train_0647",
+        "train_1351"
+      ],
+      "prompt_tokens": 7882,
+      "message_sha256": "2f22454cf7025e6d9efb81eb882dac74c929a64062aaf9df0b3b345f95c0778a"
+    },
+    {
+      "id": "train_0307",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0202",
+        "train_0159",
+        "train_0036"
+      ],
+      "prompt_tokens": 8850,
+      "message_sha256": "70b82b0c9b71628f50aabfa60ae57db852ad41e78339010784ef99be3979aacc"
+    },
+    {
+      "id": "train_0307",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0076",
+        "train_0202",
+        "train_0036"
+      ],
+      "prompt_tokens": 8862,
+      "message_sha256": "141dd5589ff603b0348a8c55cbd271baa23a261a539a06fa15ac0c5ba3285d21"
+    },
+    {
+      "id": "train_0307",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0202",
+        "train_0159",
+        "train_0036"
+      ],
+      "prompt_tokens": 8845,
+      "message_sha256": "041fe55d196f37fda3899fc5f1fe19f4f59ab63d4ed4eb9ce5910142eefafcb9"
+    },
+    {
+      "id": "train_0307",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0076",
+        "train_0202",
+        "train_0036"
+      ],
+      "prompt_tokens": 8857,
+      "message_sha256": "ef24bea2187a54b7806be5dff411a87308a15ebd429b646fe1171ae67a0224b3"
+    },
+    {
+      "id": "train_0369",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0269",
+        "train_0243",
+        "train_0068"
+      ],
+      "prompt_tokens": 8313,
+      "message_sha256": "d46984f766bc115ad020c2fe2bd788859651e94ce4078b40f81fbded1d06b3d3"
+    },
+    {
+      "id": "train_0369",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0217",
+        "train_0269",
+        "train_0243"
+      ],
+      "prompt_tokens": 8335,
+      "message_sha256": "41e7d062fcf98b0e5d234f942a4f363dce872069d36cdd1d32ceb189ccc9c577"
+    },
+    {
+      "id": "train_0369",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0086",
+        "train_0269",
+        "train_0068"
+      ],
+      "prompt_tokens": 8665,
+      "message_sha256": "4307798068b873336282e65d3e45417977358a0bfe56a5a6824f4c790e5d50ef"
+    },
+    {
+      "id": "train_0369",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0217",
+        "train_0086",
+        "train_0269"
+      ],
+      "prompt_tokens": 8687,
+      "message_sha256": "a1f288b0d397256617673b2fb50c9de6034c5327fa880f1839425da587c8195d"
+    },
+    {
+      "id": "train_1711",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0554",
+        "train_1403",
+        "train_1156"
+      ],
+      "prompt_tokens": 7583,
+      "message_sha256": "cef9ca7835ed8e6dfa2a676d00b8ff7c490e65b8de8573dcdbaa65f4478144cb"
+    },
+    {
+      "id": "train_1711",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0902",
+        "train_0554",
+        "train_1403"
+      ],
+      "prompt_tokens": 7515,
+      "message_sha256": "c2ea8e57f88201dc084e24ead3a105602e48f551c70c799ba237a6b316893b9d"
+    },
+    {
+      "id": "train_1711",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1097",
+        "train_0002",
+        "train_0910"
+      ],
+      "prompt_tokens": 6853,
+      "message_sha256": "e48431a354f1ffe48dc37320799cc049e1ce52298204917a47d8bccca9ef4bf2"
+    },
+    {
+      "id": "train_1711",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0902",
+        "train_1097",
+        "train_0002"
+      ],
+      "prompt_tokens": 6759,
+      "message_sha256": "667080b4a30428388f966952d2b7956fea3570f83a03e299d2d3c5513dadfbfc"
+    },
+    {
+      "id": "train_1608",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0008",
+        "train_0278",
+        "train_0248"
+      ],
+      "prompt_tokens": 8984,
+      "message_sha256": "f177a6898bfd05734ce0c8485995b77a3629f637b9ba1e74698636772bad0294"
+    },
+    {
+      "id": "train_1608",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0068",
+        "train_0008",
+        "train_0278"
+      ],
+      "prompt_tokens": 9029,
+      "message_sha256": "257f54ce779e926cdccbc6962ecfc54c521af25b0752988987af0e5be0995f67"
+    },
+    {
+      "id": "train_1608",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0176",
+        "train_0295",
+        "train_0611"
+      ],
+      "prompt_tokens": 9050,
+      "message_sha256": "46505ba5e143bab9ac576e279bcebd366d009fa0c535bebb7b1e7e20a3db6f01"
+    },
+    {
+      "id": "train_1608",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0068",
+        "train_0176",
+        "train_0008"
+      ],
+      "prompt_tokens": 9039,
+      "message_sha256": "903b7c76bd676be23dfa7d253e381f4a3b4cb987091c220004a83f0ca2d4f442"
+    },
+    {
+      "id": "train_1704",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0919",
+        "train_0824",
+        "train_0760"
+      ],
+      "prompt_tokens": 8531,
+      "message_sha256": "0bbeca77bc0bf35a464a95f504025105b8fcf3f83c7ac677707bc5bdecfa50c8"
+    },
+    {
+      "id": "train_1704",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0068",
+        "train_0919",
+        "train_0824"
+      ],
+      "prompt_tokens": 8589,
+      "message_sha256": "0834968b9bed5ea249c2566a87d69b9d5717a9e22213febcfefab556e097cafa"
+    },
+    {
+      "id": "train_1704",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0824",
+        "train_0907",
+        "train_0886"
+      ],
+      "prompt_tokens": 8723,
+      "message_sha256": "33a8b51469d64af18b6da63a57f2cfc762acb5bfbcebdc23e52e6121f1bbe244"
+    },
+    {
+      "id": "train_1704",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0068",
+        "train_0824",
+        "train_0565"
+      ],
+      "prompt_tokens": 8315,
+      "message_sha256": "ef5a83ac38c32feab3958fce5a0ecd87f49c7e06f41d64c8572621ea986c00e4"
+    },
+    {
+      "id": "train_0333",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "prompt_tokens": 8463,
+      "message_sha256": "2471f17a86bf16f3cbd59b70bfe1b6e5f7ccb1ba163e6d34bb772ac45bc9a704"
+    },
+    {
+      "id": "train_0333",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0125",
+        "train_0112",
+        "train_0151"
+      ],
+      "prompt_tokens": 8473,
+      "message_sha256": "3889e4934613014ddf619d901535fe0d9683cfba1305c031bbdc23c55ad29164"
+    },
+    {
+      "id": "train_0333",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0064",
+        "train_0112",
+        "train_0151"
+      ],
+      "prompt_tokens": 8458,
+      "message_sha256": "900da51d486b6e222f9f9b610055607b355b5ae8e32bf45bc5d54be98d671571"
+    },
+    {
+      "id": "train_0333",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0125",
+        "train_0064",
+        "train_0112"
+      ],
+      "prompt_tokens": 8520,
+      "message_sha256": "26bdbc4a7831bd646f130bd058fed1206e1d037ff90b39f93fb62485244cb838"
+    },
+    {
+      "id": "train_1748",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0731",
+        "train_0771",
+        "train_0543"
+      ],
+      "prompt_tokens": 8912,
+      "message_sha256": "7ca20c28317d3eecf5057419b64a35f007d129e7592c9e78d7c0cb910a6ae7eb"
+    },
+    {
+      "id": "train_1748",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1256",
+        "train_0731",
+        "train_0771"
+      ],
+      "prompt_tokens": 8768,
+      "message_sha256": "cb8a3f7e99fda5e6d58966d5a139c2515cb753b0d0567b51a519509194a21458"
+    },
+    {
+      "id": "train_1748",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0771",
+        "train_0653",
+        "train_0938"
+      ],
+      "prompt_tokens": 8143,
+      "message_sha256": "1181e7c1d5a0a7768ba018f71398f8ea4fe0b80f6a6867beab0945129ea3c5e8"
+    },
+    {
+      "id": "train_1748",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1256",
+        "train_0771",
+        "train_0653"
+      ],
+      "prompt_tokens": 8546,
+      "message_sha256": "11e43eead054fa5eef7c5010c2519b778865ae9bb989ef1ab07ef7bc9cf309a4"
+    },
+    {
+      "id": "train_1712",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1543",
+        "train_1403",
+        "train_1405"
+      ],
+      "prompt_tokens": 9681,
+      "message_sha256": "50ce501abe55750066919b5e53b1cbec3db9496d853c3f457e66f17ce001489f"
+    },
+    {
+      "id": "train_1712",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1208",
+        "train_1543",
+        "train_0743"
+      ],
+      "prompt_tokens": 9404,
+      "message_sha256": "525f4dca06ea805f47a7c842d1e0ad63a7cd582dad24a40a9c0c09f171283f3e"
+    },
+    {
+      "id": "train_1712",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1543",
+        "train_1403",
+        "train_0019"
+      ],
+      "prompt_tokens": 9559,
+      "message_sha256": "444d60b59f2c998b4b840ae7f9891da3df1575315377d49c5afcfb859f910c4b"
+    },
+    {
+      "id": "train_1712",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1208",
+        "train_1543",
+        "train_0899"
+      ],
+      "prompt_tokens": 9532,
+      "message_sha256": "828ee3230c0340d80cbcbabaece2681d185a1981717da0b4467ab54694a6673a"
+    },
+    {
+      "id": "train_0445",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0531",
+        "train_1206",
+        "train_0879"
+      ],
+      "prompt_tokens": 3740,
+      "message_sha256": "8e88cd8efa0577310ae32143353c80e5a26947baec945032f7b018b311d8dd86"
+    },
+    {
+      "id": "train_0445",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0491",
+        "train_0531",
+        "train_0459"
+      ],
+      "prompt_tokens": 3501,
+      "message_sha256": "d0d33727af4aeb0c50f2d1901dd575859b6fa79a2573c7d51058cee21783a83c"
+    },
+    {
+      "id": "train_0445",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0531",
+        "train_1206",
+        "train_0879"
+      ],
+      "prompt_tokens": 3737,
+      "message_sha256": "253102c83d01526d0bbe1626bb3b46e2394bdb1094748706240f51e4136d0d68"
+    },
+    {
+      "id": "train_0445",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0491",
+        "train_0531",
+        "train_0459"
+      ],
+      "prompt_tokens": 3498,
+      "message_sha256": "fa2a1cd95dd7f5b231e83b03d46c29eab81b61877b8bdd393b5883beb0c3925b"
+    },
+    {
+      "id": "train_0377",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0076",
+        "train_0193"
+      ],
+      "prompt_tokens": 8351,
+      "message_sha256": "74501dbed68d2ae4f58d1f90b88aa63bbbd75bc4d148e7aee5d82f7203fdd795"
+    },
+    {
+      "id": "train_0377",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0123",
+        "train_0076",
+        "train_1004"
+      ],
+      "prompt_tokens": 8674,
+      "message_sha256": "3d643111ca82264d1bfdb329e154949e92f38a4d0a6cae9c59d64ea54939c65c"
+    },
+    {
+      "id": "train_0377",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0076",
+        "train_0193"
+      ],
+      "prompt_tokens": 8343,
+      "message_sha256": "ba9ca9f12cb3dfdbe3f3aafb622ef4d2027da4013cbba9adb192e3d3f3497db2"
+    },
+    {
+      "id": "train_0377",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0123",
+        "train_0076",
+        "train_1004"
+      ],
+      "prompt_tokens": 8666,
+      "message_sha256": "940889560274ab68a28b61d4ecdaa846be3ec551bd0379d4e4417c96ef5d9d60"
+    },
+    {
+      "id": "train_0105",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0193",
+        "train_0076",
+        "train_1505"
+      ],
+      "prompt_tokens": 9209,
+      "message_sha256": "a6ba001580865e57b9f146e4525e3dc90856af8039f75ed7f191d875b317b745"
+    },
+    {
+      "id": "train_0105",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0085",
+        "train_0193",
+        "train_1505"
+      ],
+      "prompt_tokens": 9207,
+      "message_sha256": "433353e8a3311cb3b4189fdd8c62207c5b0e37e97c24c5f94c6edfb212053fdc"
+    },
+    {
+      "id": "train_0105",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0193",
+        "train_0076"
+      ],
+      "prompt_tokens": 8875,
+      "message_sha256": "b642597cb2ea3f7ee95e8f98000c1dfebd6ea7e185889201ef9871d63ebccd6f"
+    },
+    {
+      "id": "train_0105",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0085",
+        "train_0193",
+        "train_0532"
+      ],
+      "prompt_tokens": 9202,
+      "message_sha256": "b7fd60964014d1b32e44f47788609facd8f05fb610445cac32b7f94d374298ca"
+    },
+    {
+      "id": "train_0111",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0193",
+        "train_0085",
+        "train_0006"
+      ],
+      "prompt_tokens": 9639,
+      "message_sha256": "9bcd2ced72dd47387786a350cc76686d358954bd644634aa2d7e29e121cb01f0"
+    },
+    {
+      "id": "train_0111",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0362",
+        "train_0193",
+        "train_1587"
+      ],
+      "prompt_tokens": 9627,
+      "message_sha256": "2921a0ded4a5f6e1cb4a817d871d98943df2d50ac3995a52630b49550435e245"
+    },
+    {
+      "id": "train_0111",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0193",
+        "train_0085",
+        "train_0006"
+      ],
+      "prompt_tokens": 9635,
+      "message_sha256": "3f1e91ba4120fd8899aaf14a75148e4039a3ce5c18aa808ae9911ba155f1c702"
+    },
+    {
+      "id": "train_0111",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0362",
+        "train_0193",
+        "train_1004"
+      ],
+      "prompt_tokens": 9642,
+      "message_sha256": "98495406e817af5a047c06c1b8b2ce1100c22f6477fb3231570448f7a51afb84"
+    },
+    {
+      "id": "train_1475",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0925",
+        "train_0625",
+        "train_1557"
+      ],
+      "prompt_tokens": 6642,
+      "message_sha256": "99df89de2095a5181f2c31c600037256796384006db282aeb9571335dd154a60"
+    },
+    {
+      "id": "train_1475",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1557",
+        "train_0925",
+        "train_0625"
+      ],
+      "prompt_tokens": 6642,
+      "message_sha256": "478b2a57037a380f60a2c1c4123875f93d81e17524c91c3c2048dbe8d5a44de2"
+    },
+    {
+      "id": "train_1475",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0625",
+        "train_0925",
+        "train_0559"
+      ],
+      "prompt_tokens": 6562,
+      "message_sha256": "24415df42351b4b1618f3170e27c5fb585e8dabcccdcb1245fe5cae49e1f0253"
+    },
+    {
+      "id": "train_1475",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1557",
+        "train_0625",
+        "train_0925"
+      ],
+      "prompt_tokens": 6640,
+      "message_sha256": "01ef063ed767006b1d5ebd197733a0ac2fa8fd71b72df577b6612e78f7d9f7ad"
+    },
+    {
+      "id": "train_0393",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0269",
+        "train_0152",
+        "train_0345"
+      ],
+      "prompt_tokens": 8063,
+      "message_sha256": "072471009174f5cb68641b97da2b60b857592917e78bc97a2aa5b5a8e4daee2f"
+    },
+    {
+      "id": "train_0393",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0341",
+        "train_0269",
+        "train_0152"
+      ],
+      "prompt_tokens": 7940,
+      "message_sha256": "ff8d087e7f1e6708ed7bf4ab1f621eab447bb960c33e660bf8a1864f92648ae1"
+    },
+    {
+      "id": "train_0393",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0269",
+        "train_0859",
+        "train_0345"
+      ],
+      "prompt_tokens": 8006,
+      "message_sha256": "ee0c0af845c5463cb4d5c32ee12dedabf4d83327bb15866191418304f755e425"
+    },
+    {
+      "id": "train_0393",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0341",
+        "train_0269",
+        "train_0859"
+      ],
+      "prompt_tokens": 7883,
+      "message_sha256": "a5f58217a38587f82e2b06dbaf5fc73e0f6fb70b78986d34ec32d4dfa89205d6"
+    },
+    {
+      "id": "train_0290",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0014",
+        "train_0202",
+        "train_0036"
+      ],
+      "prompt_tokens": 8573,
+      "message_sha256": "f8adbec5d3beb35b4147f3eb6a4f757076a834d3cf5ebde5d80fffe1541db04f"
+    },
+    {
+      "id": "train_0290",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0014",
+        "train_0632"
+      ],
+      "prompt_tokens": 8723,
+      "message_sha256": "5dcda4b7b9f4bcf0b5b243ad697c1c124d0b25e7ab911d856abd172c0e8943a1"
+    },
+    {
+      "id": "train_0290",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0014",
+        "train_0202",
+        "train_0036"
+      ],
+      "prompt_tokens": 8562,
+      "message_sha256": "27800d8e950b300effab5e7b041ad49766925db9db764bb64f1ebc313835674b"
+    },
+    {
+      "id": "train_0290",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0014",
+        "train_0548"
+      ],
+      "prompt_tokens": 8602,
+      "message_sha256": "f7f74253df8c8292222da3b00a50b15a16711b9a5b6153bdd71c915560217a7f"
+    },
+    {
+      "id": "train_0209",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0151",
+        "train_0112",
+        "train_0317"
+      ],
+      "prompt_tokens": 9111,
+      "message_sha256": "5d7830aff436887bcc7166958859f8f0b51803b35bc4f55fb8bbd549c14e3534"
+    },
+    {
+      "id": "train_0209",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0151",
+        "train_0112"
+      ],
+      "prompt_tokens": 9346,
+      "message_sha256": "983bd81eb2b6fbebf60c069c49906bc63b6729af9c8dd7ea630290bca6561965"
+    },
+    {
+      "id": "train_0209",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0151",
+        "train_0112",
+        "train_0064"
+      ],
+      "prompt_tokens": 9115,
+      "message_sha256": "7af3f7fa89bfc45f90b56f6822dd28b6c37fbb967b9c5ab97416a406fa9e3938"
+    },
+    {
+      "id": "train_0209",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0151",
+        "train_0112"
+      ],
+      "prompt_tokens": 9345,
+      "message_sha256": "96ac92ebae93f3c8ca2f2d44fc2045ea3b335dd8c4475609fa8e460ccd4a42a6"
+    },
+    {
+      "id": "train_0292",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0800",
+        "train_0176",
+        "train_0363"
+      ],
+      "prompt_tokens": 9534,
+      "message_sha256": "722deff4883d2d331f390ceca6e5d65fb7ac982e21fa952cf0ebe200b4440154"
+    },
+    {
+      "id": "train_0292",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0336",
+        "train_0800",
+        "train_0008"
+      ],
+      "prompt_tokens": 9433,
+      "message_sha256": "8629384bcfa48827f5d6bc54992724ae46748ed1c1d75879b57c6f6c70c7b384"
+    },
+    {
+      "id": "train_0292",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0800",
+        "train_0008",
+        "train_0028"
+      ],
+      "prompt_tokens": 9410,
+      "message_sha256": "b01fa14bfab3317b5a0d5d03ea1691c65546512e04a9c0a6af241521f2201e09"
+    },
+    {
+      "id": "train_0292",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0336",
+        "train_0800",
+        "train_0008"
+      ],
+      "prompt_tokens": 9433,
+      "message_sha256": "de661321b81cc051343e06abe7f8c3c9e251e96173127fe341e84476021c628c"
+    },
+    {
+      "id": "train_1735",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0490",
+        "train_0625",
+        "train_1091"
+      ],
+      "prompt_tokens": 8478,
+      "message_sha256": "21eebaf5e4f096a9e6cafc9310ccacd0235f50e47968950b860bf3788cad33a4"
+    },
+    {
+      "id": "train_1735",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1231",
+        "train_0490",
+        "train_0625"
+      ],
+      "prompt_tokens": 8964,
+      "message_sha256": "8ebb4dadf05983f2e08f4793bfdb63699ca0dffcd62bec3ef9bb1b9e2332873f"
+    },
+    {
+      "id": "train_1735",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0490",
+        "train_1067",
+        "train_0625"
+      ],
+      "prompt_tokens": 8435,
+      "message_sha256": "5c4a70b0b2eb2701d0a458e594e3060d02365c06657f7c7ddcf411b9402dd2f1"
+    },
+    {
+      "id": "train_1735",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1231",
+        "train_0490",
+        "train_1067"
+      ],
+      "prompt_tokens": 8475,
+      "message_sha256": "ad33c8bab08dc21f04bafe894505a522a5b10400aee508f3d45c85447d579c18"
+    },
+    {
+      "id": "train_0323",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0798"
+      ],
+      "prompt_tokens": 8565,
+      "message_sha256": "3ececc645a12a1532317492426a02913f7d13b9a597de42f25d8c7db7afb81c7"
+    },
+    {
+      "id": "train_0323",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0391",
+        "train_0163",
+        "train_0798"
+      ],
+      "prompt_tokens": 8507,
+      "message_sha256": "33467f17f7d81dc72643d5e4a02fa18a7526de844b85920b9f1c0ef959c78bbc"
+    },
+    {
+      "id": "train_0323",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0032",
+        "train_0163",
+        "train_0798"
+      ],
+      "prompt_tokens": 8565,
+      "message_sha256": "0bb72a139b2e47faf218f0ce9ab7040a764d4bd8db7397e76fc48c90cba781b4"
+    },
+    {
+      "id": "train_0323",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0391",
+        "train_0032",
+        "train_0798"
+      ],
+      "prompt_tokens": 8549,
+      "message_sha256": "8edc018d270dee705779c067c86e0a28976e541226c1f8ff93b9bb2f2b270eff"
+    },
+    {
+      "id": "train_0084",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0193",
+        "train_0085",
+        "train_0653"
+      ],
+      "prompt_tokens": 8905,
+      "message_sha256": "30b90adb3e8907dd537740674aa7c5d8cc1c6f19a5fda205495e4c59e2faa6d8"
+    },
+    {
+      "id": "train_0084",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0193",
+        "train_1242"
+      ],
+      "prompt_tokens": 8814,
+      "message_sha256": "2953dc4caddfb988d004fa48301ac5a3b7b78e16a2c2adbd25468bb52d221179"
+    },
+    {
+      "id": "train_0084",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0193",
+        "train_0085",
+        "train_0653"
+      ],
+      "prompt_tokens": 8898,
+      "message_sha256": "1d4fdd1ecf8a8ea8e9a3210215334e8d0613f8b015aad1b34d581d4d55829418"
+    },
+    {
+      "id": "train_0084",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0193",
+        "train_1242"
+      ],
+      "prompt_tokens": 8807,
+      "message_sha256": "33cf1c4448b1d02265cb284165c6fd20c8cb342002386bf6d580a9f59f9e0286"
+    },
+    {
+      "id": "train_0397",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0217",
+        "train_1076",
+        "train_0047"
+      ],
+      "prompt_tokens": 8013,
+      "message_sha256": "15d22cf97c73cd87a6cc1adfc27e7e5f6504e1fb487a551a87419d37769c52a6"
+    },
+    {
+      "id": "train_0397",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0162",
+        "train_0217",
+        "train_1076"
+      ],
+      "prompt_tokens": 8212,
+      "message_sha256": "c2cd2d5bf2b9213168af37f6f94a9ad49295537de255c7417ee3aa9acfaebe20"
+    },
+    {
+      "id": "train_0397",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0217",
+        "train_0798",
+        "train_0047"
+      ],
+      "prompt_tokens": 7934,
+      "message_sha256": "c0ac4d9e5bbfaf4bbe02532777e025bb02d97efa117f867d4d6d37aafec01825"
+    },
+    {
+      "id": "train_0397",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0162",
+        "train_0217",
+        "train_0798"
+      ],
+      "prompt_tokens": 8133,
+      "message_sha256": "b3e1a8caad44e091a70c2b4bef458e3d46c654c29fdabe6d2c5ac0448bac368c"
+    },
+    {
+      "id": "train_1652",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0925",
+        "train_0611",
+        "train_0278"
+      ],
+      "prompt_tokens": 8588,
+      "message_sha256": "29b8694a8c499eaa285c1789ac9391c76768e9166381b007c8de790208465351"
+    },
+    {
+      "id": "train_1652",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0925",
+        "train_0611",
+        "train_0278"
+      ],
+      "prompt_tokens": 8588,
+      "message_sha256": "29b8694a8c499eaa285c1789ac9391c76768e9166381b007c8de790208465351"
+    },
+    {
+      "id": "train_1652",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0925",
+        "train_0611",
+        "train_0711"
+      ],
+      "prompt_tokens": 8434,
+      "message_sha256": "830398068a32813f2e95a57f67bf6a2bcdd7685e4781d2e90310f1c967eca2b2"
+    },
+    {
+      "id": "train_1652",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0925",
+        "train_0611",
+        "train_0711"
+      ],
+      "prompt_tokens": 8434,
+      "message_sha256": "830398068a32813f2e95a57f67bf6a2bcdd7685e4781d2e90310f1c967eca2b2"
+    },
+    {
+      "id": "train_1599",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1502",
+        "train_1006",
+        "train_1386"
+      ],
+      "prompt_tokens": 9637,
+      "message_sha256": "b231828c262859a945795a219b91b0babf9be54ae7a748659c2b6b1e4aee4b97"
+    },
+    {
+      "id": "train_1599",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1433",
+        "train_1502",
+        "train_1386"
+      ],
+      "prompt_tokens": 9587,
+      "message_sha256": "8b8d84034bb96d64a6a745d31a96d5bff5e1eea8330f1a8b9493e77d48e4d38c"
+    },
+    {
+      "id": "train_1599",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1502",
+        "train_1080",
+        "train_0606"
+      ],
+      "prompt_tokens": 9741,
+      "message_sha256": "8df35e74da4edb67aa00943052553a89575f4a18fcc961f81fa4663b84732341"
+    },
+    {
+      "id": "train_1599",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1433",
+        "train_1502",
+        "train_0606"
+      ],
+      "prompt_tokens": 9615,
+      "message_sha256": "05336e8736ff9ae14f7da0aeef9215eb1072202fbfd14e3ec5aac8125fe59eaf"
+    },
+    {
+      "id": "train_1320",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0533",
+        "train_0329",
+        "train_0275"
+      ],
+      "prompt_tokens": 8456,
+      "message_sha256": "7d24bb9aa80ffc1cd5a63b2f68358beaea68e3b7b0000d938583a9f2dacd3206"
+    },
+    {
+      "id": "train_1320",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0854",
+        "train_0533",
+        "train_0329"
+      ],
+      "prompt_tokens": 8311,
+      "message_sha256": "353cf18e584369b365c5d78fa5cacab0c938409c1640b5a27d0814d29354794a"
+    },
+    {
+      "id": "train_1320",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0606",
+        "train_0896",
+        "train_0629"
+      ],
+      "prompt_tokens": 7925,
+      "message_sha256": "5164907ecb7a99f3c2cf3223b980a68023a6418116320a415720f6ed23cade62"
+    },
+    {
+      "id": "train_1320",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0854",
+        "train_0606",
+        "train_0896"
+      ],
+      "prompt_tokens": 8093,
+      "message_sha256": "dbf8c2ca8f82d223fe7e8f1d95834d0f11d363b3537768384a9aa44168b076da"
+    },
+    {
+      "id": "train_1219",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0442",
+        "train_1411",
+        "train_0626"
+      ],
+      "prompt_tokens": 5113,
+      "message_sha256": "d6f88daae01bbddf365092f83ebdf29c2d4c03ad12d840c812fdf185fe06667d"
+    },
+    {
+      "id": "train_1219",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0938",
+        "train_0442",
+        "train_1411"
+      ],
+      "prompt_tokens": 4860,
+      "message_sha256": "df9fa97c4645a2000e6fdcebce0f5eaab234737859f0c56ee5ed4d1937278664"
+    },
+    {
+      "id": "train_1219",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1411",
+        "train_0442",
+        "train_0788"
+      ],
+      "prompt_tokens": 5057,
+      "message_sha256": "ebacb6fa207af8b331f6da5a9ea662d03f7960b8d229874dc918eaa4d184f48c"
+    },
+    {
+      "id": "train_1219",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0938",
+        "train_1411",
+        "train_0442"
+      ],
+      "prompt_tokens": 4856,
+      "message_sha256": "94921678018e00d522b9846e228001919e26c1865f921225fc05fed71a86a256"
+    },
+    {
+      "id": "train_0280",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0047",
+        "train_0042",
+        "train_1154"
+      ],
+      "prompt_tokens": 9457,
+      "message_sha256": "b0536e497f0545cfedd639ed78e7dcaf20ed5aa48b900a9b210fbf22fa11bf28"
+    },
+    {
+      "id": "train_0280",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0047",
+        "train_0042"
+      ],
+      "prompt_tokens": 9475,
+      "message_sha256": "3cdfbcb94054085195982681e084d8e74f3baf399e765222d39a19b95a8660bd"
+    },
+    {
+      "id": "train_0280",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0446",
+        "train_1505",
+        "train_0977"
+      ],
+      "prompt_tokens": 8521,
+      "message_sha256": "c81e1fa177dabff753cb01da7d86c9152619ce82f23684f7b7abcc6e43c08415"
+    },
+    {
+      "id": "train_0280",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0446",
+        "train_1505"
+      ],
+      "prompt_tokens": 9007,
+      "message_sha256": "f21bffe9df50ddb887d48a8edfb752bd8108ebd9672a403cbc8a84689b6a94aa"
+    },
+    {
+      "id": "train_1720",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1256",
+        "train_0731",
+        "train_0803"
+      ],
+      "prompt_tokens": 8295,
+      "message_sha256": "03189e0fcc75d6946910ed12e2f77c518febc4b102ec01e19563a65f43e6b7f1"
+    },
+    {
+      "id": "train_1720",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1403",
+        "train_1256",
+        "train_0731"
+      ],
+      "prompt_tokens": 8532,
+      "message_sha256": "b55061e48fcbac889f246b66902ba75be085fd20cc7a5a45fae9a1a04e41bfc2"
+    },
+    {
+      "id": "train_1720",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0803",
+        "train_1256",
+        "train_0731"
+      ],
+      "prompt_tokens": 8285,
+      "message_sha256": "7e6249f9cf17c7079dce9bb46bc7de25836c6d8c678a11197fa3d2e0bdd02576"
+    },
+    {
+      "id": "train_1720",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1403",
+        "train_0803",
+        "train_1256"
+      ],
+      "prompt_tokens": 8562,
+      "message_sha256": "65e6b1b0cbf2c2beb9fefe529e59c6bc888be35338a08b81d4dcbd095835b9bf"
+    },
+    {
+      "id": "train_0012",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0030",
+        "train_1367",
+        "train_0891"
+      ],
+      "prompt_tokens": 9645,
+      "message_sha256": "4338e5fe7bc51a9d56e837263a3cf9e0676fc87d508160a25712e8d761fb8e19"
+    },
+    {
+      "id": "train_0012",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0030",
+        "train_1367"
+      ],
+      "prompt_tokens": 9671,
+      "message_sha256": "40f36741f17f2aed39698a8dd5bd041a0b4074783d440e82788a230b01a1e343"
+    },
+    {
+      "id": "train_0012",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0030",
+        "train_1367",
+        "train_0500"
+      ],
+      "prompt_tokens": 9536,
+      "message_sha256": "091efbcaa3e10a1323a7896471b3b7fa3ee5d5e62ca2e75b919493c404be6956"
+    },
+    {
+      "id": "train_0012",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0030",
+        "train_1367"
+      ],
+      "prompt_tokens": 9678,
+      "message_sha256": "8ec972c938dc057baf7c86fc4a166f94de98b5f8101c9ed48e9177af2f4a7b0f"
+    },
+    {
+      "id": "train_1214",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1006",
+        "train_1097",
+        "train_1359"
+      ],
+      "prompt_tokens": 6044,
+      "message_sha256": "15ab0caf9ad9076fbbbe26f2a2d558f927d035d8d0967fd45f1eb411bc2bff84"
+    },
+    {
+      "id": "train_1214",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0556",
+        "train_1006",
+        "train_1097"
+      ],
+      "prompt_tokens": 5909,
+      "message_sha256": "5ca7f79dc0631e446381b34843e9a5396cf869b132d99ad1f3fd186dc2c1864d"
+    },
+    {
+      "id": "train_1214",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1006",
+        "train_1097",
+        "train_1359"
+      ],
+      "prompt_tokens": 6035,
+      "message_sha256": "58a80914df6b0c91342c0d89f53860dcc0709269bbfc94be4b0a545f52acf198"
+    },
+    {
+      "id": "train_1214",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0556",
+        "train_1006",
+        "train_1097"
+      ],
+      "prompt_tokens": 5900,
+      "message_sha256": "1f0d040c19f07ea2fc3263c90dcd5040f8adfd95f5391d6b58cf12f4827535ed"
+    },
+    {
+      "id": "train_1362",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0919",
+        "train_0532",
+        "train_0823"
+      ],
+      "prompt_tokens": 6731,
+      "message_sha256": "61e5ee77a1f22378b678f3fc51b62d51d00793aa5e4827b3b426ef64b1c30f4f"
+    },
+    {
+      "id": "train_1362",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0642",
+        "train_0919",
+        "train_0532"
+      ],
+      "prompt_tokens": 6834,
+      "message_sha256": "15067c83c91568fa756ed04d226c5d13cabe3b6f9929aa87f1c68de201c600a9"
+    },
+    {
+      "id": "train_1362",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0823",
+        "train_0919",
+        "train_0606"
+      ],
+      "prompt_tokens": 6648,
+      "message_sha256": "f5ca00a2b5671e8fbced49f7d638399daf733eddcb1d3667252a9d5c6301bfe7"
+    },
+    {
+      "id": "train_1362",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0642",
+        "train_0823",
+        "train_0919"
+      ],
+      "prompt_tokens": 6972,
+      "message_sha256": "cff3d79ea0b2c204ad4025a583e6bd532307dce6b79ec64285fbe24f659ddd97"
+    },
+    {
+      "id": "train_0365",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0269",
+        "train_0243",
+        "train_0152"
+      ],
+      "prompt_tokens": 8771,
+      "message_sha256": "df90e3dfc031b1b9fba72f0090a294ed4e98318a1cf87f8cec188784b84e3bd0"
+    },
+    {
+      "id": "train_0365",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0243",
+        "train_0152"
+      ],
+      "prompt_tokens": 8771,
+      "message_sha256": "df90e3dfc031b1b9fba72f0090a294ed4e98318a1cf87f8cec188784b84e3bd0"
+    },
+    {
+      "id": "train_0365",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0269",
+        "train_0152",
+        "train_0345"
+      ],
+      "prompt_tokens": 8760,
+      "message_sha256": "58a7e7d25b8b6fbc6feb5b21fa31811b3e78c3d7a865a850163a960f4f36cf02"
+    },
+    {
+      "id": "train_0365",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0152",
+        "train_0345"
+      ],
+      "prompt_tokens": 8760,
+      "message_sha256": "58a7e7d25b8b6fbc6feb5b21fa31811b3e78c3d7a865a850163a960f4f36cf02"
+    },
+    {
+      "id": "train_1074",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0686",
+        "train_1522",
+        "train_1159"
+      ],
+      "prompt_tokens": 6407,
+      "message_sha256": "4a12b16d0b0b4e3c5dc7281b93291de7acdad80f624471aab0b629b16556ebe6"
+    },
+    {
+      "id": "train_1074",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1510",
+        "train_0686",
+        "train_1185"
+      ],
+      "prompt_tokens": 6182,
+      "message_sha256": "21c38981a7a6e39a325f96e35b427491e673b82bbd083e4dfaaff96d0a9fa2e0"
+    },
+    {
+      "id": "train_1074",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1185",
+        "train_1010",
+        "train_1522"
+      ],
+      "prompt_tokens": 6344,
+      "message_sha256": "7b5b572bff7b18f804c8cc1875a15d5090c74c42151054653d2fd0cd5c801ac6"
+    },
+    {
+      "id": "train_1074",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1510",
+        "train_1185",
+        "train_0686"
+      ],
+      "prompt_tokens": 6175,
+      "message_sha256": "6e1cfe25b77720d4a97075158c09f8df157ed52cd1335ad606d1da0a76e6e80a"
+    },
+    {
+      "id": "train_1682",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1012",
+        "train_0453",
+        "train_0668"
+      ],
+      "prompt_tokens": 10715,
+      "message_sha256": "bccbabacc8f620f09bf266fe2b77031b84759a6855e0704363b9def8d57d1f4c"
+    },
+    {
+      "id": "train_1682",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0268",
+        "train_1012",
+        "train_0453"
+      ],
+      "prompt_tokens": 10577,
+      "message_sha256": "581ce1eea8393e80c2788999762b2f6e89f43086f43fdf9b3bdb677c707817b9"
+    },
+    {
+      "id": "train_1682",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1012",
+        "train_0428",
+        "train_0887"
+      ],
+      "prompt_tokens": 10170,
+      "message_sha256": "b4e174eea5719112a17aa8a3817b6bfee4118c765902ec466c0e14d8050e8673"
+    },
+    {
+      "id": "train_1682",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0268",
+        "train_1012",
+        "train_0428"
+      ],
+      "prompt_tokens": 9941,
+      "message_sha256": "4d9a333b5995bef499eecab40022963436fa581b539da19c1f4fc5fe24e06faf"
+    },
+    {
+      "id": "train_0378",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0154",
+        "train_0128",
+        "train_0002"
+      ],
+      "prompt_tokens": 9696,
+      "message_sha256": "cf46118cd98c8d412774534de051d4e23a04c6afed467c6b5b021ed56cec4a86"
+    },
+    {
+      "id": "train_0378",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0128",
+        "train_0002"
+      ],
+      "prompt_tokens": 9696,
+      "message_sha256": "cf46118cd98c8d412774534de051d4e23a04c6afed467c6b5b021ed56cec4a86"
+    },
+    {
+      "id": "train_0378",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0176",
+        "train_0295",
+        "train_0002"
+      ],
+      "prompt_tokens": 9649,
+      "message_sha256": "cc6e66a383f0e630228e9382131deee0cfdd763850473a0d63d5445b48487937"
+    },
+    {
+      "id": "train_0378",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0176",
+        "train_0002"
+      ],
+      "prompt_tokens": 9634,
+      "message_sha256": "fb9b6c9efeabca55db2797d7c33f298d18a58d9191de181651ff2767148b5d3c"
+    },
+    {
+      "id": "train_0972",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1505",
+        "train_1097",
+        "train_0632"
+      ],
+      "prompt_tokens": 7985,
+      "message_sha256": "04dc7e4572fad193be99640dc2a1f81093237c34b1d8e507478264406be063cc"
+    },
+    {
+      "id": "train_0972",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0151",
+        "train_1505",
+        "train_1097"
+      ],
+      "prompt_tokens": 7865,
+      "message_sha256": "c26dd34fa67c39b90dfa93e2bac44a723e075b87a58bb262e9aedbd981b85ecd"
+    },
+    {
+      "id": "train_0972",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1505",
+        "train_1167",
+        "train_0632"
+      ],
+      "prompt_tokens": 7961,
+      "message_sha256": "eaea9c292c10897f836897f3a582d277f20a6f9aaf3faa028f028e97477d6247"
+    },
+    {
+      "id": "train_0972",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0151",
+        "train_1505",
+        "train_1167"
+      ],
+      "prompt_tokens": 7841,
+      "message_sha256": "cbfed6468dd1fa7184b020ac07ce1141eba194e8a786d4254c73779d264ec200"
+    },
+    {
+      "id": "train_1733",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0668",
+        "train_0453",
+        "train_0894"
+      ],
+      "prompt_tokens": 8789,
+      "message_sha256": "4a94c433ec533b90e5cf152c87818484ece05bdb94654e9ccd152f6922cdd07f"
+    },
+    {
+      "id": "train_1733",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1360",
+        "train_0668",
+        "train_0453"
+      ],
+      "prompt_tokens": 8796,
+      "message_sha256": "d94c7723e98b968e24236c04d7391887539c253289e889dd71da5d6bcc49621d"
+    },
+    {
+      "id": "train_1733",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0668",
+        "train_0529",
+        "train_0894"
+      ],
+      "prompt_tokens": 8832,
+      "message_sha256": "2cf07783694035b8af9ba95d7945e00c842b3ae5147c9c49cd8013aab1d97622"
+    },
+    {
+      "id": "train_1733",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1360",
+        "train_0668",
+        "train_0529"
+      ],
+      "prompt_tokens": 8839,
+      "message_sha256": "e48f07770d1e51e35ffb3aaa868bcf43385f9e8f45fa6e06466514210de84c51"
+    },
+    {
+      "id": "train_0257",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1150",
+        "train_0019"
+      ],
+      "prompt_tokens": 8735,
+      "message_sha256": "5bac46491245c723f12dc487ddc33f8ced245734fd6202c00ecb49851e0a9c4b"
+    },
+    {
+      "id": "train_0257",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0136",
+        "train_1016"
+      ],
+      "prompt_tokens": 8924,
+      "message_sha256": "b060fdf2538650deec99372e42bd7685ee93b8813ce1a954f794aa77a6b82181"
+    },
+    {
+      "id": "train_0257",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1150",
+        "train_0654"
+      ],
+      "prompt_tokens": 8812,
+      "message_sha256": "e91702cf533d03fb554a9793361d574f77fc8cc1bef2054d99cd86f069bf682e"
+    },
+    {
+      "id": "train_0257",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0136",
+        "train_1016"
+      ],
+      "prompt_tokens": 8919,
+      "message_sha256": "ae3d47f444b929cf380f08bccadc4a5f60978666f1196be43781f63a53a761ca"
+    },
+    {
+      "id": "train_1661",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1300",
+        "train_1080",
+        "train_1067"
+      ],
+      "prompt_tokens": 8787,
+      "message_sha256": "dfadda815cd12453f26ca41dbbe383c7727498ef0dd63c09606aa39a5ffbe92c"
+    },
+    {
+      "id": "train_1661",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1367",
+        "train_1300",
+        "train_1067"
+      ],
+      "prompt_tokens": 8731,
+      "message_sha256": "d9d4bd545815475bfe0fbf99a9045da1635fa36a3aa412a28dcdd185f37e1985"
+    },
+    {
+      "id": "train_1661",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1300",
+        "train_1498",
+        "train_0825"
+      ],
+      "prompt_tokens": 8790,
+      "message_sha256": "84c549fbe9a833abac28d752f0dd314fe87fee00edcd6a9bc31da1ba82b6a2a1"
+    },
+    {
+      "id": "train_1661",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1367",
+        "train_1300",
+        "train_0825"
+      ],
+      "prompt_tokens": 8806,
+      "message_sha256": "61df164808e1febd72f22e2c410b7fd45ac003e44dc757717bb6c7ed8421f969"
+    },
+    {
+      "id": "train_1651",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0196",
+        "train_0287",
+        "train_0006"
+      ],
+      "prompt_tokens": 8120,
+      "message_sha256": "712cc1b41b67a18dd3cf3f06d0c6b1f29e07531b98d65670592c3c23fdcbcf1a"
+    },
+    {
+      "id": "train_1651",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0030",
+        "train_0196",
+        "train_0006"
+      ],
+      "prompt_tokens": 8086,
+      "message_sha256": "2261d23716663671cea08d39386c168c8a4444ccc0cedb7e29fcd3fb848221a4"
+    },
+    {
+      "id": "train_1651",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0196",
+        "train_1329",
+        "train_0006"
+      ],
+      "prompt_tokens": 8117,
+      "message_sha256": "0eb596886e8bfeebeddb7c3cfe7da693dfed0971cde6e0fc1bc5c81e61076039"
+    },
+    {
+      "id": "train_1651",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0030",
+        "train_0196",
+        "train_0006"
+      ],
+      "prompt_tokens": 8077,
+      "message_sha256": "31642ad5f0f9f92761d88ecd22cc48477da849abfe7b73fd8bda2b517d369e42"
+    },
+    {
+      "id": "train_0390",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0336",
+        "train_0153",
+        "train_0162"
+      ],
+      "prompt_tokens": 9743,
+      "message_sha256": "ca12f5c9496129c5e1b629033be64d1ca3ebf25e1499d6f25f91ac5df3767853"
+    },
+    {
+      "id": "train_0390",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0336",
+        "train_0153"
+      ],
+      "prompt_tokens": 9442,
+      "message_sha256": "b1804884d8b3b5c0d25d332877186aacdc38071933d482315be34e02370a9345"
+    },
+    {
+      "id": "train_0390",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0336",
+        "train_0153",
+        "train_0162"
+      ],
+      "prompt_tokens": 9741,
+      "message_sha256": "f12a75d80dd7cad4cd2267c67521c8e3846b23275943cad3442dfd433de2db02"
+    },
+    {
+      "id": "train_0390",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0336",
+        "train_0153"
+      ],
+      "prompt_tokens": 9440,
+      "message_sha256": "cc0a3099d975b76ca057ba56d7ab9275df2ecaed35a404885941d55c0e01b448"
+    },
+    {
+      "id": "train_0165",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0176",
+        "train_0128",
+        "train_0002"
+      ],
+      "prompt_tokens": 10438,
+      "message_sha256": "416bf5c67597f0cc097d55df28803396c55ba351fce8ea7ad3ac75009db49348"
+    },
+    {
+      "id": "train_0165",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0193",
+        "train_0176",
+        "train_0002"
+      ],
+      "prompt_tokens": 10457,
+      "message_sha256": "9d319f895fe89ac77e1ca4566888276a994ddcad64f59339a7d449aa7eb18875"
+    },
+    {
+      "id": "train_0165",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0176",
+        "train_0128",
+        "train_0002"
+      ],
+      "prompt_tokens": 10437,
+      "message_sha256": "bcb8e2bba59958662e89f1be367e887de1ecb114e6fcf54b9c7517bf92605804"
+    },
+    {
+      "id": "train_0165",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0193",
+        "train_0176",
+        "train_0002"
+      ],
+      "prompt_tokens": 10456,
+      "message_sha256": "949cda2241f3299d3151177eee3ffa5e902e4fb1c439676b229ec7ba7d50a4e2"
+    },
+    {
+      "id": "train_0376",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0190",
+        "train_1395",
+        "train_0892"
+      ],
+      "prompt_tokens": 10048,
+      "message_sha256": "264fabf8ad5e484e0a35023594e9b0c1dfcc7d442748cce87a12d5fd79eb5582"
+    },
+    {
+      "id": "train_0376",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0227",
+        "train_0190",
+        "train_0686"
+      ],
+      "prompt_tokens": 10033,
+      "message_sha256": "c52d4840bff1133aa5414ef886ab4412627a3fa4259e2fdd254d340a55cf4c45"
+    },
+    {
+      "id": "train_0376",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0190",
+        "train_1395",
+        "train_0892"
+      ],
+      "prompt_tokens": 10046,
+      "message_sha256": "4f7022a976fbe70daa7ca182591d38e1d2f6143ceaa0cdb5754722bba929ae2b"
+    },
+    {
+      "id": "train_0376",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0227",
+        "train_0190"
+      ],
+      "prompt_tokens": 9815,
+      "message_sha256": "308bd88368dd25fdf41fe829bb6d3f424503f53e87e7b8e3e0de089740cbdfd4"
+    },
+    {
+      "id": "train_0262",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0345",
+        "train_0152",
+        "train_0042"
+      ],
+      "prompt_tokens": 8651,
+      "message_sha256": "ba47c6d7275f2dc1edba348b7783a8a79ef35a99af03f2aec6740301f20621c2"
+    },
+    {
+      "id": "train_0262",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0006",
+        "train_0345",
+        "train_0152"
+      ],
+      "prompt_tokens": 8453,
+      "message_sha256": "186708d0ff8010df99dcefc8faffcf30998def6bc08f8039bb0c19d27488e213"
+    },
+    {
+      "id": "train_0262",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0341",
+        "train_0345",
+        "train_0625"
+      ],
+      "prompt_tokens": 8695,
+      "message_sha256": "199eb4b9dd99dca0cc991f183a062352f923464a351dc1693ce8dc6d52e109db"
+    },
+    {
+      "id": "train_0262",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0006",
+        "train_0341",
+        "train_0345"
+      ],
+      "prompt_tokens": 8343,
+      "message_sha256": "8c961ce037e6007f691268ae60521481ba19973cc5125fa53f534e2b6f50e288"
+    },
+    {
+      "id": "train_0119",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0416"
+      ],
+      "prompt_tokens": 8206,
+      "message_sha256": "d0128806f0e78fcc46f0312f4f65364f46141baacc460864c3a80c4cde8c8a3f"
+    },
+    {
+      "id": "train_0119",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0006",
+        "train_0163",
+        "train_0049"
+      ],
+      "prompt_tokens": 8050,
+      "message_sha256": "e9121425e7df1b456ac9d8c3bdb259b74ef2320f2754af6fd7dae5e6f6eeb7dc"
+    },
+    {
+      "id": "train_0119",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0416"
+      ],
+      "prompt_tokens": 8205,
+      "message_sha256": "9d6e6d68cb5d89127d47c8c34f97a9eea7bce2d5f52e9416f9e9de0db1d706ac"
+    },
+    {
+      "id": "train_0119",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0006",
+        "train_0163",
+        "train_0049"
+      ],
+      "prompt_tokens": 8049,
+      "message_sha256": "a564c1ba804792fe67e75b23780e8b60c9dd60538623c2ca9f6d8421e88ead75"
+    },
+    {
+      "id": "train_0135",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0269",
+        "train_0859",
+        "train_0068"
+      ],
+      "prompt_tokens": 7985,
+      "message_sha256": "51d75509fe22049ccb7ff312e2d880a5c5b7e9d4d069e0847c6dbc4c225a01c7"
+    },
+    {
+      "id": "train_0135",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0336",
+        "train_0269",
+        "train_0859"
+      ],
+      "prompt_tokens": 8013,
+      "message_sha256": "7fcae299888f4728f3ce798ce59368171214f854b18c11e6a4328002111f4294"
+    },
+    {
+      "id": "train_0135",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0859",
+        "train_0269",
+        "train_0068"
+      ],
+      "prompt_tokens": 7980,
+      "message_sha256": "ebb50b3069b8b1ad144e563fa52646533ec9c282ef0cc2365abe0dd7a6ce35da"
+    },
+    {
+      "id": "train_0135",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0336",
+        "train_0859",
+        "train_0269"
+      ],
+      "prompt_tokens": 8008,
+      "message_sha256": "29e0faf8da1c46e54de0b9f1117132179d5c4670e2a0dd71e9a6e94cc257f1f2"
+    },
+    {
+      "id": "train_1317",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1546",
+        "train_0634",
+        "train_1242"
+      ],
+      "prompt_tokens": 4309,
+      "message_sha256": "f552ffec1a8346968a4abd8bd11ecd1daf599bacb5fb5b324827fb461ac88f09"
+    },
+    {
+      "id": "train_1317",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0301",
+        "train_1546",
+        "train_0634"
+      ],
+      "prompt_tokens": 4445,
+      "message_sha256": "d0f188708a64e1d761a4f5bfa30960a8a83d19391b3b45482756d6bc5e39ca58"
+    },
+    {
+      "id": "train_1317",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0825",
+        "train_1546",
+        "train_0634"
+      ],
+      "prompt_tokens": 4365,
+      "message_sha256": "0565d800e510bab67b8c5ad617521c2ebb699103ea0f06f625120357e448f086"
+    },
+    {
+      "id": "train_1317",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0301",
+        "train_0825",
+        "train_1546"
+      ],
+      "prompt_tokens": 4195,
+      "message_sha256": "2bf954ac01fbd6905ba3afb352348e8a6362333e8052b3ada3e6be31dc07b0a9"
+    },
+    {
+      "id": "train_1591",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0486",
+        "train_1397",
+        "train_1076"
+      ],
+      "prompt_tokens": 8716,
+      "message_sha256": "e9a7851912aeab53455f782bb6578d2bb7558d0b284eb01d445afc419277d5ad"
+    },
+    {
+      "id": "train_1591",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0938",
+        "train_0486",
+        "train_1397"
+      ],
+      "prompt_tokens": 8549,
+      "message_sha256": "8e8875754b4a483ace9a34de74503f70db3842ea0fce24f959c012078eaeb63f"
+    },
+    {
+      "id": "train_1591",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0486",
+        "train_1397",
+        "train_0825"
+      ],
+      "prompt_tokens": 8604,
+      "message_sha256": "4655cc780a7daff812e018b6a358e96a74a37859ad26609091ad906a82a63933"
+    },
+    {
+      "id": "train_1591",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0938",
+        "train_0486",
+        "train_1397"
+      ],
+      "prompt_tokens": 8544,
+      "message_sha256": "680f9408884904601473b0d4a4d9ee29687b83bb434b88e1a5a5416db8d8972a"
+    },
+    {
+      "id": "train_1753",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0125",
+        "train_1412",
+        "train_0006"
+      ],
+      "prompt_tokens": 8528,
+      "message_sha256": "002b57097d1b88f495327558c976c005c6a3bf4f411787b373b2fd048e5e9038"
+    },
+    {
+      "id": "train_1753",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1003",
+        "train_0125",
+        "train_1412"
+      ],
+      "prompt_tokens": 8819,
+      "message_sha256": "6ac310f56a144f550e44e31970cb457c0474cae1abbaae1649c722453b0eed79"
+    },
+    {
+      "id": "train_1753",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0125",
+        "train_0182",
+        "train_0006"
+      ],
+      "prompt_tokens": 8049,
+      "message_sha256": "cd1e8d814c02abd1af5c98d3ab183a3f213f09fb77c3f75a1c76c24d3367f8f6"
+    },
+    {
+      "id": "train_1753",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1003",
+        "train_0125",
+        "train_0532"
+      ],
+      "prompt_tokens": 8346,
+      "message_sha256": "afbaf4f119d1c9d7f41f3db8917a82682504f3177c5fb955d3aeab6aae83237e"
+    },
+    {
+      "id": "train_0071",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0268",
+        "train_0363",
+        "train_0152"
+      ],
+      "prompt_tokens": 9026,
+      "message_sha256": "4127c7ceac990d13083463275c4b95162c84545e8bcb474e0384e84918078774"
+    },
+    {
+      "id": "train_0071",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0268",
+        "train_0363"
+      ],
+      "prompt_tokens": 9083,
+      "message_sha256": "0f15c58d3c6174d9134f58e66abbf09dd2f552370f67f577289ad82a3e283b8e"
+    },
+    {
+      "id": "train_0071",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0654",
+        "train_0363",
+        "train_0752"
+      ],
+      "prompt_tokens": 8854,
+      "message_sha256": "06ba73c5af4740cc90aeea488e46d21abe6b73a0e598b34ba113afbb0a99b6f6"
+    },
+    {
+      "id": "train_0071",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0654",
+        "train_0363"
+      ],
+      "prompt_tokens": 8859,
+      "message_sha256": "92bb8987c0a0a39f0f4720937fd5574a96f71f5ba9bafb0ed6e92bc5c4f6875e"
+    },
+    {
+      "id": "train_0325",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "prompt_tokens": 8864,
+      "message_sha256": "b65bb9ad5bc5497beb1f92e4959792f41fda255f419ec018364edb46a46ad23d"
+    },
+    {
+      "id": "train_0325",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0112",
+        "train_0151"
+      ],
+      "prompt_tokens": 8852,
+      "message_sha256": "a88d631ade26b7ddc1c56587aaa10f40ecc35e7a96598ecb9bf7a65be99395fc"
+    },
+    {
+      "id": "train_0325",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "prompt_tokens": 8861,
+      "message_sha256": "41d7eae6e1f0a7d16f1b2dae44f74ee1c231537ff9f207a835fdff0fbfd50feb"
+    },
+    {
+      "id": "train_0325",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0112",
+        "train_0151"
+      ],
+      "prompt_tokens": 8849,
+      "message_sha256": "cf0d587de5f8878e49504fc914221232e7933167630051874b7a96e21bf401c7"
+    },
+    {
+      "id": "train_1749",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1417",
+        "train_1329",
+        "train_0890"
+      ],
+      "prompt_tokens": 9734,
+      "message_sha256": "660543241c190ba9a01c478fe3c11a6df9e1071a47fa0b7d43132ec4bb7892a9"
+    },
+    {
+      "id": "train_1749",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1417",
+        "train_1329",
+        "train_0890"
+      ],
+      "prompt_tokens": 9734,
+      "message_sha256": "660543241c190ba9a01c478fe3c11a6df9e1071a47fa0b7d43132ec4bb7892a9"
+    },
+    {
+      "id": "train_1749",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1417",
+        "train_0890",
+        "train_0624"
+      ],
+      "prompt_tokens": 9729,
+      "message_sha256": "a68ea7834182bad9c2656503849bd478a765304cb457543cb47aed6d46b7741d"
+    },
+    {
+      "id": "train_1749",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1417",
+        "train_0890",
+        "train_0624"
+      ],
+      "prompt_tokens": 9729,
+      "message_sha256": "a68ea7834182bad9c2656503849bd478a765304cb457543cb47aed6d46b7741d"
+    },
+    {
+      "id": "train_1617",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1566",
+        "train_1381",
+        "train_0526"
+      ],
+      "prompt_tokens": 8943,
+      "message_sha256": "db2a41dd330a2fb42f242de4b4c6c1270ba341db62421254768d78605b1c8e45"
+    },
+    {
+      "id": "train_1617",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1286",
+        "train_1566",
+        "train_1381"
+      ],
+      "prompt_tokens": 8963,
+      "message_sha256": "cc19af79be178db45c822ce7faf2165d6418913b43aa94bbd2ae5bf9852d19f4"
+    },
+    {
+      "id": "train_1617",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1566",
+        "train_1286",
+        "train_1023"
+      ],
+      "prompt_tokens": 8624,
+      "message_sha256": "b304ab8127f6f568eb253582d11b8588811a6b484698df10093290735d44bcb5"
+    },
+    {
+      "id": "train_1617",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1286",
+        "train_1566",
+        "train_1023"
+      ],
+      "prompt_tokens": 8624,
+      "message_sha256": "efa8102a463c94a91471a606b22d567afdf4f1cebfd43e8d19476f2cec54329e"
+    },
+    {
+      "id": "train_1332",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0919",
+        "train_1135",
+        "train_0692"
+      ],
+      "prompt_tokens": 7295,
+      "message_sha256": "04ad5e2f47aa401fa830775bff777e454fd649a495996f0473e0d63b2727cc07"
+    },
+    {
+      "id": "train_1332",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0907",
+        "train_0919",
+        "train_1135"
+      ],
+      "prompt_tokens": 7347,
+      "message_sha256": "b0e24a512c18cda59d7deec97245e07afefa5bb0652943775429eddfd4ce82af"
+    },
+    {
+      "id": "train_1332",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0919",
+        "train_0780",
+        "train_0686"
+      ],
+      "prompt_tokens": 7575,
+      "message_sha256": "af9324c017e3db646c7dbec1b9319b164dd1fc5d40201e8309d0aaf32945c29d"
+    },
+    {
+      "id": "train_1332",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0907",
+        "train_0919",
+        "train_0780"
+      ],
+      "prompt_tokens": 7976,
+      "message_sha256": "97674354a35de6062dc93b84a507e3656ab33d36807e3e59846044a2507141bc"
+    },
+    {
+      "id": "train_0240",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0363",
+        "train_0268",
+        "train_0152"
+      ],
+      "prompt_tokens": 8307,
+      "message_sha256": "c619946eb2325c5f67c275e0de1816c6af71495576d04ea5dd796419f485ce41"
+    },
+    {
+      "id": "train_0240",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0182",
+        "train_0363",
+        "train_0268"
+      ],
+      "prompt_tokens": 8135,
+      "message_sha256": "8b6cb8081b053882212952eb770c793f83203e9f823d7d5c8d65098c16ce63a9"
+    },
+    {
+      "id": "train_0240",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0363",
+        "train_0425",
+        "train_0268"
+      ],
+      "prompt_tokens": 8433,
+      "message_sha256": "63b21bbc94a22e6c29399bea6d6f29def48691cd27d148d7f680e17f759a3a33"
+    },
+    {
+      "id": "train_0240",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0182",
+        "train_0363",
+        "train_0425"
+      ],
+      "prompt_tokens": 8263,
+      "message_sha256": "65853443695f1f5ad5326ed38b66f454739fd20e4fc215349b64f9c1a47c2c7a"
+    },
+    {
+      "id": "train_0265",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0314",
+        "train_0336",
+        "train_0004"
+      ],
+      "prompt_tokens": 10264,
+      "message_sha256": "6cba7dcf6491dbfe8ed99dd1e563838c962a74be6e1f7b38a358737e74bc5fa1"
+    },
+    {
+      "id": "train_0265",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0336",
+        "train_0004"
+      ],
+      "prompt_tokens": 10264,
+      "message_sha256": "6cba7dcf6491dbfe8ed99dd1e563838c962a74be6e1f7b38a358737e74bc5fa1"
+    },
+    {
+      "id": "train_0265",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0004",
+        "train_0047",
+        "train_0632"
+      ],
+      "prompt_tokens": 10443,
+      "message_sha256": "512556a9208b139067bb27637735ee140a8e55aa5779e322b47ecdfdbaa7476f"
+    },
+    {
+      "id": "train_0265",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0004",
+        "train_0047"
+      ],
+      "prompt_tokens": 10363,
+      "message_sha256": "9ec5934c476401379cf36c4f7bcdb13f5a4e16246675f7b0c9af123eb368566f"
+    },
+    {
+      "id": "train_0309",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0949",
+        "train_1438",
+        "train_1395"
+      ],
+      "prompt_tokens": 7551,
+      "message_sha256": "53b813df5eb33637577670441558864feb917847211b35706e1b5f60fb4d7774"
+    },
+    {
+      "id": "train_0309",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0006",
+        "train_0949",
+        "train_1438"
+      ],
+      "prompt_tokens": 7215,
+      "message_sha256": "3a8eee420a6c61e6a8f85439c62e3b374c5f425dd39dc26003b46120232c077a"
+    },
+    {
+      "id": "train_0309",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1438",
+        "train_1395",
+        "train_0949"
+      ],
+      "prompt_tokens": 7545,
+      "message_sha256": "0de9eeace0df53d268207b0edbbf2753f4820eb595464274c6a418b1a83264a0"
+    },
+    {
+      "id": "train_0309",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0006",
+        "train_1438",
+        "train_1395"
+      ],
+      "prompt_tokens": 7346,
+      "message_sha256": "725e6e3595c3a33319cb1d24dc4ef9af146e70494bdcff61c619c5f7ac20a7a9"
+    },
+    {
+      "id": "train_0412",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1367",
+        "train_0059",
+        "train_0891"
+      ],
+      "prompt_tokens": 8354,
+      "message_sha256": "9250a516530c6a15acd0a907c1112c4c69e8b7ce4ec5688c2739dd55ba039d64"
+    },
+    {
+      "id": "train_0412",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0268",
+        "train_1367",
+        "train_0059"
+      ],
+      "prompt_tokens": 8344,
+      "message_sha256": "76c464af34559847d14d614d9b0a711a11a9124aa6f307cec0d7f2e2f101674d"
+    },
+    {
+      "id": "train_0412",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0665",
+        "train_0798",
+        "train_0059"
+      ],
+      "prompt_tokens": 7964,
+      "message_sha256": "4a33c20ecbc65ae542f168c9fc6be4dd7e443102d738f92d95d254762159a606"
+    },
+    {
+      "id": "train_0412",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0268",
+        "train_0665",
+        "train_0798"
+      ],
+      "prompt_tokens": 7848,
+      "message_sha256": "6c4ede44ff8d73e05f307a30f7129094a7bfbbd1594b202d78b406358161e5f9"
+    },
+    {
+      "id": "train_0186",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0326",
+        "train_0026",
+        "train_0040"
+      ],
+      "prompt_tokens": 8717,
+      "message_sha256": "3ac169d983f58f308c0bff0229fd00de688e9af99dcfb16a48854080aa7cddde"
+    },
+    {
+      "id": "train_0186",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0268",
+        "train_0326",
+        "train_0026"
+      ],
+      "prompt_tokens": 8561,
+      "message_sha256": "269e47ae4052fab639814077410ac5a56c02e717e7c49ffe0ae7b0380ade1936"
+    },
+    {
+      "id": "train_0186",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0326",
+        "train_0026",
+        "train_0040"
+      ],
+      "prompt_tokens": 8714,
+      "message_sha256": "76136bd63071c35f1d11311c480f0e0d7a4443260ee1ba50777fb4feff339d47"
+    },
+    {
+      "id": "train_0186",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0268",
+        "train_0326",
+        "train_0026"
+      ],
+      "prompt_tokens": 8558,
+      "message_sha256": "f852c33482de747c3e3fa0a3ab009bff264490f997ffb51b8fe3775dc5e29afc"
+    },
+    {
+      "id": "train_0360",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0314",
+        "train_0031",
+        "train_0066"
+      ],
+      "prompt_tokens": 8269,
+      "message_sha256": "0db8f7276fb8b794b70bb654e61cefed0f78d691099c1925f2f57233d84701d0"
+    },
+    {
+      "id": "train_0360",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0002",
+        "train_0314",
+        "train_0031"
+      ],
+      "prompt_tokens": 8248,
+      "message_sha256": "06c1cec21b58bd0504f2f9e18cc68455a0645ad4d580529cea576a62e7ac4416"
+    },
+    {
+      "id": "train_0360",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0031",
+        "train_0066",
+        "train_0061"
+      ],
+      "prompt_tokens": 8072,
+      "message_sha256": "4946aa3b3f763b6ac0f19e420a6a9c333e438a58825733488e0511021f14d116"
+    },
+    {
+      "id": "train_0360",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0002",
+        "train_0031",
+        "train_0066"
+      ],
+      "prompt_tokens": 8041,
+      "message_sha256": "bbace235af55e59c9902d7a2ac56b2572a8ae1e5c2d8cc155167e5c8bc355e0e"
+    },
+    {
+      "id": "train_1414",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1287",
+        "train_1510",
+        "train_0938"
+      ],
+      "prompt_tokens": 8112,
+      "message_sha256": "d227b9151829b03af57167e18dc98e38340e0159075fa865ad4fad23a542ba73"
+    },
+    {
+      "id": "train_1414",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1510",
+        "train_1287",
+        "train_0938"
+      ],
+      "prompt_tokens": 8112,
+      "message_sha256": "bcb53f68c4bd097b6a4d255b6cdb2675625058b4db93a00026301bae5783bce0"
+    },
+    {
+      "id": "train_1414",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0708",
+        "train_1518",
+        "train_1510"
+      ],
+      "prompt_tokens": 8148,
+      "message_sha256": "188905dbf927350300b2702f008f26ac79ef5369dda7203348a594cfb4f1ad09"
+    },
+    {
+      "id": "train_1414",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1510",
+        "train_0708",
+        "train_1518"
+      ],
+      "prompt_tokens": 8148,
+      "message_sha256": "c9ce935e85f67b29928b97d7b40c90f1b6ecc0dbd38ddd87904c26ac9bd765c7"
+    },
+    {
+      "id": "train_0025",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0037"
+      ],
+      "prompt_tokens": 9721,
+      "message_sha256": "97d522beef793e55b0f448099c7f1ad445fafc6013523b5631976c01645b4dc2"
+    },
+    {
+      "id": "train_0025",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0002",
+        "train_0128"
+      ],
+      "prompt_tokens": 9610,
+      "message_sha256": "ce158844b33d920f2223ea5bdbe5c6dfa2d3b507b26120354a1ab484b457e041"
+    },
+    {
+      "id": "train_0025",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0008"
+      ],
+      "prompt_tokens": 9649,
+      "message_sha256": "58a89de869763cd464c800896df14cd935a97e23ad39bd1475e6a3e27d848a7b"
+    },
+    {
+      "id": "train_0025",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0002",
+        "train_0128"
+      ],
+      "prompt_tokens": 9611,
+      "message_sha256": "d2a8652d436c058d48cac87ba5ad6725cfd921db86c1081aa210a4eccbcbcd16"
+    },
+    {
+      "id": "train_0204",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "prompt_tokens": 10676,
+      "message_sha256": "a6b47c1763e31a0bd587f77cc81a5575138d63fd320eb813035af836c122f4b2"
+    },
+    {
+      "id": "train_0204",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0112",
+        "train_0151"
+      ],
+      "prompt_tokens": 10906,
+      "message_sha256": "369afd5cf6fa2dbae5a988da57a7d3a86bc73b959374b36f079ee64c75ad3ce4"
+    },
+    {
+      "id": "train_0204",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0317"
+      ],
+      "prompt_tokens": 10674,
+      "message_sha256": "4aeb805eac5e333055aa8349588c5e4c4b8be8ae75535b23dad722666ab25cdd"
+    },
+    {
+      "id": "train_0204",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0112",
+        "train_0151"
+      ],
+      "prompt_tokens": 10909,
+      "message_sha256": "2506829fed552b35f628cac130ecb738c62954a4925b07f24b60b701739a799a"
+    },
+    {
+      "id": "train_0399",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0066",
+        "train_0061",
+        "train_0301"
+      ],
+      "prompt_tokens": 7437,
+      "message_sha256": "0fe9e82d52107267fbe9763ca13e23e8bdf4f4a8b1087ec165a0818543e5e4c4"
+    },
+    {
+      "id": "train_0399",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0066",
+        "train_0061"
+      ],
+      "prompt_tokens": 7611,
+      "message_sha256": "05a77b03e8027c927817c7e763af2c26153435bd36700e53ef80739afe47f729"
+    },
+    {
+      "id": "train_0399",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1522",
+        "train_0301",
+        "train_0895"
+      ],
+      "prompt_tokens": 7756,
+      "message_sha256": "596a7da761882d4e696e09125bd3cb5e84f25197c1993a56ce4e3a3b3d8ccfc9"
+    },
+    {
+      "id": "train_0399",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_1522",
+        "train_0301"
+      ],
+      "prompt_tokens": 7848,
+      "message_sha256": "d68aa8e388f3f7a489c6ac1568a088c0c4c9857ec382dea56d9e1f91673ff8b3"
+    },
+    {
+      "id": "train_0392",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0363",
+        "train_0268",
+        "train_0425"
+      ],
+      "prompt_tokens": 8211,
+      "message_sha256": "097141d22714e41fd8d08d97cec8bc6495bab673f60bb61f21ffc4f0ed826fe8"
+    },
+    {
+      "id": "train_0392",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0020",
+        "train_0363",
+        "train_0268"
+      ],
+      "prompt_tokens": 8401,
+      "message_sha256": "6a7a3291816993f46935aa37c43c172dabda5ec4f6a2ed93679bb36bc840baad"
+    },
+    {
+      "id": "train_0392",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0363",
+        "train_0425",
+        "train_0243"
+      ],
+      "prompt_tokens": 8239,
+      "message_sha256": "3e5d64b2e14fc76416bf1166815dde284f8c9a0d2b5df4abf252083c52c2d8f6"
+    },
+    {
+      "id": "train_0392",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0020",
+        "train_0363",
+        "train_0425"
+      ],
+      "prompt_tokens": 8535,
+      "message_sha256": "043962b80fcb8d8fe9430ae7a6d5162a06f5836c0c75ffb0e0954c20d188aa34"
+    },
+    {
+      "id": "train_1641",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0896",
+        "train_0823",
+        "train_0583"
+      ],
+      "prompt_tokens": 8785,
+      "message_sha256": "3a3eaa6fe6cfaa0f207c60531dc6253c3b0626bf282706a0027b21a66f6f0a68"
+    },
+    {
+      "id": "train_1641",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0350",
+        "train_0896",
+        "train_0823"
+      ],
+      "prompt_tokens": 8440,
+      "message_sha256": "678a7c6dc916c7dfcc0299c2cb671538d44fde1040501644ea844ec05b367bf2"
+    },
+    {
+      "id": "train_1641",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0823",
+        "train_0896",
+        "train_1502"
+      ],
+      "prompt_tokens": 8914,
+      "message_sha256": "d38d3b0caa579a9842312514332ecc037585567455f6363f5d89f288295d579a"
+    },
+    {
+      "id": "train_1641",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0350",
+        "train_0823",
+        "train_0896"
+      ],
+      "prompt_tokens": 8437,
+      "message_sha256": "fc66390dcd7b077327e75d76960d0a40f4a36eb580335718287fbaf9b92590f4"
+    },
+    {
+      "id": "train_1184",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1078",
+        "train_1381",
+        "train_1023"
+      ],
+      "prompt_tokens": 7214,
+      "message_sha256": "124ddeb7039f5f7e0c3023fd991d06d22240c5f8de0187d52d681e30a3e3eb3d"
+    },
+    {
+      "id": "train_1184",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0182",
+        "train_1078",
+        "train_1381"
+      ],
+      "prompt_tokens": 7243,
+      "message_sha256": "b5fd7bfdd30e5d3c03ffe1c4661ab3ec50153818dcbb66ece024ecf14e65f2b3"
+    },
+    {
+      "id": "train_1184",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1078",
+        "train_1381",
+        "train_1023"
+      ],
+      "prompt_tokens": 7203,
+      "message_sha256": "7d3bd336ba80c6baebb4d3d323c5c437140ad7c0a9605566c8c93058bc5588ad"
+    },
+    {
+      "id": "train_1184",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0182",
+        "train_1078",
+        "train_1381"
+      ],
+      "prompt_tokens": 7232,
+      "message_sha256": "6c16ace203f4944c8f5718db4cf66db6894e5750a17c77d477b1a5bdf412d479"
+    },
+    {
+      "id": "train_0716",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0888",
+        "train_0486",
+        "train_1512"
+      ],
+      "prompt_tokens": 6215,
+      "message_sha256": "6dccd285bfa98b402b3368d010ccc24381d1ec44796e0d502b0cc844616a91e1"
+    },
+    {
+      "id": "train_0716",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0687",
+        "train_0888",
+        "train_0486"
+      ],
+      "prompt_tokens": 5842,
+      "message_sha256": "d88e6b15086220aafe9d2b1d9eae1f50face61fdf57f6b5d7b790cb3001ff5dc"
+    },
+    {
+      "id": "train_0716",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0888",
+        "train_0486",
+        "train_1512"
+      ],
+      "prompt_tokens": 6214,
+      "message_sha256": "03760766f5c9fa4c6c73bcda4630ed2d745618d6a66a7729167360c07cda019f"
+    },
+    {
+      "id": "train_0716",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0687",
+        "train_0888",
+        "train_0486"
+      ],
+      "prompt_tokens": 5841,
+      "message_sha256": "6990fa4a6a1e12571d1881ca2687f38e4c4d6206bb549e886a2434b3cd5e8e1f"
+    },
+    {
+      "id": "train_0288",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1016",
+        "train_0634"
+      ],
+      "prompt_tokens": 10116,
+      "message_sha256": "46d5b9440df1144f6b585c4f1cd9c580687733f19866ad7492df70a3d0cd14d7"
+    },
+    {
+      "id": "train_0288",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0362",
+        "train_0136",
+        "train_0788"
+      ],
+      "prompt_tokens": 10110,
+      "message_sha256": "8d542d539ca9615385e063821d1c6fef41c8430a69fec8e54385661d07b9e8a7"
+    },
+    {
+      "id": "train_0288",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1016",
+        "train_0634"
+      ],
+      "prompt_tokens": 10114,
+      "message_sha256": "b0a902b875d47871cdca348a7b7fec39adf73fc8dc339bd8d26b5ddf2bd4e007"
+    },
+    {
+      "id": "train_0288",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0362",
+        "train_0136",
+        "train_0788"
+      ],
+      "prompt_tokens": 10108,
+      "message_sha256": "6365aac4f8d745a5d8d7f5cb3050cbae22adb965fa017eae54e41b118cc816da"
+    },
+    {
+      "id": "train_0244",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0363",
+        "train_0425",
+        "train_0243"
+      ],
+      "prompt_tokens": 8557,
+      "message_sha256": "7ad1c547e156d8dbbaa9c77ddac0689f0710a8a7daa01404f66791de6dfe6486"
+    },
+    {
+      "id": "train_0244",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0363",
+        "train_0425"
+      ],
+      "prompt_tokens": 8785,
+      "message_sha256": "252fbc21fcc3f3ee4272a598cf63899402c26b934b21ebcded4894f8490f6706"
+    },
+    {
+      "id": "train_0244",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0363",
+        "train_0652",
+        "train_0446"
+      ],
+      "prompt_tokens": 8191,
+      "message_sha256": "e4fc65bb78756cb828be341c6c77687eed5fbbf84db3e957c6b5ebfd2e238d3a"
+    },
+    {
+      "id": "train_0244",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0363",
+        "train_0652"
+      ],
+      "prompt_tokens": 8558,
+      "message_sha256": "4bf1ef0b5815050bee8fdffa2b78cc3518a771c311fd3cf21ef83f4b99bb3376"
+    },
+    {
+      "id": "train_0310",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "prompt_tokens": 8923,
+      "message_sha256": "fab9ef3d507c0bb4ed7a04b71a70bc7166f96412a27bd33a7843da55cb6f5627"
+    },
+    {
+      "id": "train_0310",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0279",
+        "train_0136",
+        "train_1091"
+      ],
+      "prompt_tokens": 8866,
+      "message_sha256": "140a6feff72de6bc81cae3bcd6b7bd18fcdaf53bdb1f4e7a400c720931a9b50d"
+    },
+    {
+      "id": "train_0310",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_0715",
+        "train_0847"
+      ],
+      "prompt_tokens": 9020,
+      "message_sha256": "dbca1e2fabca6872c9f434c3ed1b987eb3d5d2094f037a987263b6c23d67e12e"
+    },
+    {
+      "id": "train_0310",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0279",
+        "train_0136",
+        "train_1091"
+      ],
+      "prompt_tokens": 8865,
+      "message_sha256": "c25e80d47bf9be9b0a74291df02a5420851cdaf120ba1469f07f1ccb43e1b258"
+    },
+    {
+      "id": "train_0221",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0190",
+        "train_0949",
+        "train_0317"
+      ],
+      "prompt_tokens": 8822,
+      "message_sha256": "2f8bfe2ac88f7c62fe3df9be7ca69191c97e4573b9587d543cc920868f9b4678"
+    },
+    {
+      "id": "train_0221",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0317",
+        "train_0190",
+        "train_0949"
+      ],
+      "prompt_tokens": 8822,
+      "message_sha256": "1c8111fe16ce1c79617bc283cae70a47c0229940a5e044ad0adccdb26be54781"
+    },
+    {
+      "id": "train_0221",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0190",
+        "train_1395",
+        "train_0892"
+      ],
+      "prompt_tokens": 8809,
+      "message_sha256": "61c7aac999f4f22102475ff7636b49dcc60433fb22cf37e94f2f27236969bdf0"
+    },
+    {
+      "id": "train_0221",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0317",
+        "train_0190",
+        "train_0892"
+      ],
+      "prompt_tokens": 8712,
+      "message_sha256": "a7aecb2421aeb3f38633d773f9de3b3b4bf95d5b35ee9f29784868e73b741b38"
+    },
+    {
+      "id": "train_0406",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0176",
+        "train_0154",
+        "train_0002"
+      ],
+      "prompt_tokens": 9615,
+      "message_sha256": "94ea159aa5ede79d7efaae1d155904d11b2fdb578033836fe014f433f2ac6f5f"
+    },
+    {
+      "id": "train_0406",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0154",
+        "train_0002"
+      ],
+      "prompt_tokens": 9615,
+      "message_sha256": "94ea159aa5ede79d7efaae1d155904d11b2fdb578033836fe014f433f2ac6f5f"
+    },
+    {
+      "id": "train_0406",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0154",
+        "train_0176",
+        "train_0002"
+      ],
+      "prompt_tokens": 9607,
+      "message_sha256": "2cc3b49eafcf9e6ad0da6ab8c25bb436d47f6485516dda748735edc829f15223"
+    },
+    {
+      "id": "train_0406",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0154",
+        "train_0002"
+      ],
+      "prompt_tokens": 9607,
+      "message_sha256": "9fb86eee9b00a609da7816fed288f600e96f79ca2be4ac79c596d19e588b8b77"
+    },
+    {
+      "id": "train_0199",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0140",
+        "train_0275",
+        "train_0533"
+      ],
+      "prompt_tokens": 8209,
+      "message_sha256": "07c3f0518c21fb6f01a0a6554c341b2b5e9382436ba8fc0fb78f91e8a2cb6023"
+    },
+    {
+      "id": "train_0199",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0411",
+        "train_0140",
+        "train_0548"
+      ],
+      "prompt_tokens": 8104,
+      "message_sha256": "eb85662be51176b5ea4bc77aeb0a7a39336c65c00129cf5c721fad97af248d54"
+    },
+    {
+      "id": "train_0199",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0329",
+        "train_0140",
+        "train_0533"
+      ],
+      "prompt_tokens": 8203,
+      "message_sha256": "6c87357cea8eeba27d81c3622d95f9bf237138ea38ac7bd6fc8345a48e48f817"
+    },
+    {
+      "id": "train_0199",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0411",
+        "train_0329",
+        "train_0548"
+      ],
+      "prompt_tokens": 8086,
+      "message_sha256": "86e530aadd1a2c759c6032a793e295a542066f2626a61ab1eba49ca7e2b4f6d5"
+    },
+    {
+      "id": "train_0212",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1150"
+      ],
+      "prompt_tokens": 8829,
+      "message_sha256": "8d9be321c8add81b6af86d8b0cdad63668c11fdfd957087570359e01f66832db"
+    },
+    {
+      "id": "train_0212",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0136",
+        "train_1091"
+      ],
+      "prompt_tokens": 9077,
+      "message_sha256": "648c890320a5f968c1431d930f4fab488a2d616898575cc18ecbaf27150b2349"
+    },
+    {
+      "id": "train_0212",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1150",
+        "train_0683"
+      ],
+      "prompt_tokens": 9101,
+      "message_sha256": "06e6231a7b12526431e74d2af69e55d8a9768ca3325a269d3bca977dd690fa30"
+    },
+    {
+      "id": "train_0212",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0136",
+        "train_1091"
+      ],
+      "prompt_tokens": 9067,
+      "message_sha256": "f9483b3a30b66a78cd58c5edc67182473c7e612e17d0780584d07224747f38d9"
+    },
+    {
+      "id": "train_0293",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0008",
+        "train_0154",
+        "train_0002"
+      ],
+      "prompt_tokens": 8681,
+      "message_sha256": "3f2a9edf4a768ce53e7ccbf1ed9b0f47e0756c2a0d286bb230fb9d0b77204fe8"
+    },
+    {
+      "id": "train_0293",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0193",
+        "train_0008",
+        "train_0002"
+      ],
+      "prompt_tokens": 8710,
+      "message_sha256": "0c814714109b8aef59a6dbf13932f1dcd68fa5c510f2c8f9c04254bbf52c4ee9"
+    },
+    {
+      "id": "train_0293",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0853",
+        "train_0295",
+        "train_0002"
+      ],
+      "prompt_tokens": 8892,
+      "message_sha256": "79b69e8b9f2da2bbe77cc123c1a3fcdd5c7d7fe6e469ac4736e2167d4eb99cb6"
+    },
+    {
+      "id": "train_0293",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0193",
+        "train_0853",
+        "train_0002"
+      ],
+      "prompt_tokens": 8906,
+      "message_sha256": "9e0566cab4f5242d221623d83b3cd06fcf575e2a93fd8186dca08a1c5307477c"
+    },
+    {
+      "id": "train_1432",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1502",
+        "train_1526",
+        "train_0825"
+      ],
+      "prompt_tokens": 8859,
+      "message_sha256": "f36cba3d8acbd7b82db3d343fcae9cc96a8ab02b7aa70343347d4db2220bcec4"
+    },
+    {
+      "id": "train_1432",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1433",
+        "train_1502",
+        "train_0886"
+      ],
+      "prompt_tokens": 8958,
+      "message_sha256": "d0fd30ce58c8ff1d7fa6a5f3cf71f583d61bfc256b93bc11a691b07b7f54ec1d"
+    },
+    {
+      "id": "train_1432",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1499",
+        "train_0715",
+        "train_0825"
+      ],
+      "prompt_tokens": 8788,
+      "message_sha256": "d27d35b24c3e1450395079c5d72011ca9b0abdab94d00797c6d7b48e83c66da1"
+    },
+    {
+      "id": "train_1432",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1433",
+        "train_1499",
+        "train_0825"
+      ],
+      "prompt_tokens": 8605,
+      "message_sha256": "111e40f990a27d6ede3257da176363ae33a48e493342994aa28b7790f6e019a3"
+    },
+    {
+      "id": "train_0188",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0193",
+        "train_0534",
+        "train_0031"
+      ],
+      "prompt_tokens": 7716,
+      "message_sha256": "643371f5b6fd4ff7c79653557d6e8f4200b2e16801cc5128c81b6e1b0ead11e5"
+    },
+    {
+      "id": "train_0188",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0068",
+        "train_0193",
+        "train_0534"
+      ],
+      "prompt_tokens": 7882,
+      "message_sha256": "82a8d4024ec9e0977f5d6916d69dfd28af99ad3780f0753037f5d56b4dd8afde"
+    },
+    {
+      "id": "train_0188",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0634",
+        "train_1169",
+        "train_0474"
+      ],
+      "prompt_tokens": 8032,
+      "message_sha256": "5fe5da284eabb53a2e6f9d5c098d8b0f382dbeeffb2d076cd69ba9ad45cada67"
+    },
+    {
+      "id": "train_0188",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0068",
+        "train_0634",
+        "train_1169"
+      ],
+      "prompt_tokens": 7878,
+      "message_sha256": "31742d41c53aad32929a5910a31e21703f2bdd49cc0333cd9e34ddcd468fe232"
+    },
+    {
+      "id": "train_0211",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "prompt_tokens": 9061,
+      "message_sha256": "57f8835c0f22c08f7029f3a0d64b95223f5175e2f776e3325fdb110ab056b380"
+    },
+    {
+      "id": "train_0211",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0136",
+        "train_1016"
+      ],
+      "prompt_tokens": 9216,
+      "message_sha256": "24fe8f469805b32e5e19aedab8d6cb2abe2f814ec0e1b44631ba9c4b26f18fd4"
+    },
+    {
+      "id": "train_0211",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "prompt_tokens": 9050,
+      "message_sha256": "b6f8311a6ada7adf7f86421057451e1b7366c9278f76a8efb2baed50eb21aa38"
+    },
+    {
+      "id": "train_0211",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0136",
+        "train_1016"
+      ],
+      "prompt_tokens": 9205,
+      "message_sha256": "67a1ce6d64f908b71325f33d956f5e9f6ae11932d2d3fed6d0559d6c360e3de7"
+    },
+    {
+      "id": "train_1631",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1417",
+        "train_0890",
+        "train_0624"
+      ],
+      "prompt_tokens": 9413,
+      "message_sha256": "c800cc4581bc4996fe7eaad7c943a21e8a1c46480ec1c24c5cdcaec9c901c7d8"
+    },
+    {
+      "id": "train_1631",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0925",
+        "train_1417",
+        "train_0890"
+      ],
+      "prompt_tokens": 9424,
+      "message_sha256": "34ce88057bb3dd4d10337a1d9d230db4e9b2b151028fd9e40244763766bc75fc"
+    },
+    {
+      "id": "train_1631",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1417",
+        "train_0896",
+        "train_0624"
+      ],
+      "prompt_tokens": 9481,
+      "message_sha256": "02275a8959b5ceb98278769cd8e57109b36c3d564d1d60ab2414236b4bad838b"
+    },
+    {
+      "id": "train_1631",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0925",
+        "train_1417",
+        "train_0896"
+      ],
+      "prompt_tokens": 9492,
+      "message_sha256": "34cf28dd1e389cf065bc9b4753092761245382cae23dcd369e711021a10469c4"
+    },
+    {
+      "id": "train_0424",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0314",
+        "train_0082",
+        "train_0217"
+      ],
+      "prompt_tokens": 9793,
+      "message_sha256": "e891586656c6b8328e9cbed79520fdfcf23fbdbbbd50e2375182366e08910d0b"
+    },
+    {
+      "id": "train_0424",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0243",
+        "train_0314",
+        "train_0082"
+      ],
+      "prompt_tokens": 9768,
+      "message_sha256": "203d5aefb60b009ca5f1e44ddea77d61d1992e0fc33cd3cb4b6968a0b4a29dbf"
+    },
+    {
+      "id": "train_0424",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0047",
+        "train_0159",
+        "train_0977"
+      ],
+      "prompt_tokens": 9559,
+      "message_sha256": "e9dff6dd569f1b875ef15deed9696735aa4afff23790e93b0255fa78ca31dca1"
+    },
+    {
+      "id": "train_0424",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0243",
+        "train_0047",
+        "train_0159"
+      ],
+      "prompt_tokens": 9817,
+      "message_sha256": "4222737f2c965df40fe2c2c322a1107a52cd089d91e5e9c4bd22908a1e92fb47"
+    },
+    {
+      "id": "train_0282",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0128",
+        "train_0002",
+        "train_0082"
+      ],
+      "prompt_tokens": 10066,
+      "message_sha256": "6de1f5f0eaa93296e656a338bce61944e944dd6c8150be29ce7af6d992f6b876"
+    },
+    {
+      "id": "train_0282",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0128",
+        "train_0002"
+      ],
+      "prompt_tokens": 9751,
+      "message_sha256": "9440c080a9ceb8832d634184572cf7ee9e5cb52d575a9d28da721ec5b3db8c95"
+    },
+    {
+      "id": "train_0282",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0082"
+      ],
+      "prompt_tokens": 10058,
+      "message_sha256": "850d46c02fd5ceffb2c707c11fe20bd37080ffed657cd849611a191f3773b216"
+    },
+    {
+      "id": "train_0282",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0002",
+        "train_0128"
+      ],
+      "prompt_tokens": 9743,
+      "message_sha256": "3028688f5b2290c7cbea2bfbefbd849446ed377ab796d09fbec38561d20effd4"
+    },
+    {
+      "id": "train_0147",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0648",
+        "train_0140",
+        "train_0039"
+      ],
+      "prompt_tokens": 9821,
+      "message_sha256": "5ab86830781d88e0935fc00cf5773ce6312ce8714d63f97b94fa18fcb7a6f756"
+    },
+    {
+      "id": "train_0147",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0648",
+        "train_0140"
+      ],
+      "prompt_tokens": 9883,
+      "message_sha256": "664cfd71cd399d2d662c537562b181e2723a40ce25d76e91b20d8ea38545ef10"
+    },
+    {
+      "id": "train_0147",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0140",
+        "train_0275",
+        "train_0428"
+      ],
+      "prompt_tokens": 9794,
+      "message_sha256": "e1683e223332fda7b1c0b21dce8fdbfa37143015d76dc0ee28b5cb32cdf7db7e"
+    },
+    {
+      "id": "train_0147",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0140",
+        "train_0822"
+      ],
+      "prompt_tokens": 9873,
+      "message_sha256": "42deed8f632b8f17d3d4bea43802ada11bccb17d1bd8a011330d6d347126828e"
+    },
+    {
+      "id": "train_1402",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1397",
+        "train_1499",
+        "train_1076"
+      ],
+      "prompt_tokens": 4913,
+      "message_sha256": "b5ea6e55837dba4e543ff9f360775e06293d2efbdb026350d78447fe15002115"
+    },
+    {
+      "id": "train_1402",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1397",
+        "train_1499",
+        "train_1076"
+      ],
+      "prompt_tokens": 4913,
+      "message_sha256": "b5ea6e55837dba4e543ff9f360775e06293d2efbdb026350d78447fe15002115"
+    },
+    {
+      "id": "train_1402",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1397",
+        "train_0036",
+        "train_1076"
+      ],
+      "prompt_tokens": 4372,
+      "message_sha256": "3e92510b5914f49f3c2d331997298f08edf0580fab0cba32eb3cbe7daf5d7888"
+    },
+    {
+      "id": "train_1402",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1397",
+        "train_0036",
+        "train_1076"
+      ],
+      "prompt_tokens": 4372,
+      "message_sha256": "3e92510b5914f49f3c2d331997298f08edf0580fab0cba32eb3cbe7daf5d7888"
+    },
+    {
+      "id": "train_0238",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0193",
+        "train_0076"
+      ],
+      "prompt_tokens": 9945,
+      "message_sha256": "0a265027896bc33bd7d785734057daf7a70d5bb25e41e579d001551c45ee3065"
+    },
+    {
+      "id": "train_0238",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0193",
+        "train_0532"
+      ],
+      "prompt_tokens": 10239,
+      "message_sha256": "2e82364705de75f09385d16154dfe420c5601d4db2a585af6e538326bf795ec4"
+    },
+    {
+      "id": "train_0238",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0193",
+        "train_0076",
+        "train_0653"
+      ],
+      "prompt_tokens": 10215,
+      "message_sha256": "021ab8e685e0f3b3c9a7d294ca9d86f9a104b4552ba35b47be17175b410a1257"
+    },
+    {
+      "id": "train_0238",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0193",
+        "train_0532"
+      ],
+      "prompt_tokens": 10232,
+      "message_sha256": "64d895463165fc69de9e34fb85fc910036a7c12933f325df2ba794e09dcbe8ed"
+    },
+    {
+      "id": "train_0189",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0317"
+      ],
+      "prompt_tokens": 10298,
+      "message_sha256": "34c1e72c3cf33a1c3d1af7fffd9a3f8610f5840c1dd2fbf6881e841f41d39bb1"
+    },
+    {
+      "id": "train_0189",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0193",
+        "train_0112",
+        "train_0151"
+      ],
+      "prompt_tokens": 10562,
+      "message_sha256": "f7a3b653cac5ce33e18c0e0fc77df917f4f02a3c9f81dad9172bc2c5d753c79f"
+    },
+    {
+      "id": "train_0189",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0112",
+        "train_0527",
+        "train_0151"
+      ],
+      "prompt_tokens": 10301,
+      "message_sha256": "8b24e237fdc7e18033396e97038514524f4be0e700b62f0d48e427906e5f27c6"
+    },
+    {
+      "id": "train_0189",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0193",
+        "train_0112",
+        "train_0527"
+      ],
+      "prompt_tokens": 10612,
+      "message_sha256": "9da24b22ce2eced74c730e7d6f9b67f5c339126d1c8b38b062c5079c71c0b407"
+    },
+    {
+      "id": "train_0996",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1078",
+        "train_1023",
+        "train_1381"
+      ],
+      "prompt_tokens": 7770,
+      "message_sha256": "9d5170be981fa23c4b961589f7f20fd4aff953239db5039fbcec78c76454179a"
+    },
+    {
+      "id": "train_0996",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0373",
+        "train_1078",
+        "train_1023"
+      ],
+      "prompt_tokens": 7993,
+      "message_sha256": "6201c3668b06bd5cca9d82c2c6e78455fd370cd8feec1a40156297b89de29104"
+    },
+    {
+      "id": "train_0996",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1078",
+        "train_1566",
+        "train_1023"
+      ],
+      "prompt_tokens": 7963,
+      "message_sha256": "b428fefc46b46e24053ba246449eb21ae01a0de24dcfbcf48e8d13a82fc8a6a5"
+    },
+    {
+      "id": "train_0996",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0373",
+        "train_1078",
+        "train_1023"
+      ],
+      "prompt_tokens": 7993,
+      "message_sha256": "04cc05407ab406ba9960879c4800489f1cd5000c9c3fd8ac751194bc7242768c"
+    },
+    {
+      "id": "train_0408",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ],
+      "prompt_tokens": 8826,
+      "message_sha256": "9967215b2c79803d620829fcf07c1ef766fa2753421afe42578318f5b4e36535"
+    },
+    {
+      "id": "train_0408",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0362",
+        "train_0163",
+        "train_0411"
+      ],
+      "prompt_tokens": 8770,
+      "message_sha256": "d6a2d8a07fb1d5ac339a6493cd63628523fac7eae7792de03eb3c51d40b45eff"
+    },
+    {
+      "id": "train_0408",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0163",
+        "train_0230",
+        "train_0151"
+      ],
+      "prompt_tokens": 8806,
+      "message_sha256": "c028d4b24cffe4d176ba48529c169593cca92a0107a1c8b8c80ec7d142feea44"
+    },
+    {
+      "id": "train_0408",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0362",
+        "train_0163",
+        "train_0151"
+      ],
+      "prompt_tokens": 8802,
+      "message_sha256": "f2cc002fbe5ecf5b1fc18e8bf34ffb61a06c9d95a8bb8e03a662f32322fb491f"
+    },
+    {
+      "id": "train_1676",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0949",
+        "train_1438",
+        "train_1395"
+      ],
+      "prompt_tokens": 8892,
+      "message_sha256": "217f103c8b2d6197ed001b436dd72e0210bdbe74fc8058c6f0f7c7156d525185"
+    },
+    {
+      "id": "train_1676",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1154",
+        "train_0949",
+        "train_1395"
+      ],
+      "prompt_tokens": 8848,
+      "message_sha256": "27ae480b5739ac2c5be7bd60db6250671c62c58599a40ed493738e8006a908d2"
+    },
+    {
+      "id": "train_1676",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1438",
+        "train_0949",
+        "train_1395"
+      ],
+      "prompt_tokens": 8874,
+      "message_sha256": "97f165d49bd87d469a0c351a025abefb85de0b3656dc1bac9c94ef31c665169f"
+    },
+    {
+      "id": "train_1676",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1154",
+        "train_1438",
+        "train_1076"
+      ],
+      "prompt_tokens": 8820,
+      "message_sha256": "146b93a859170ea4b18a9d0daafd7bfd267722ec2c25ccc34bd78666259f8863"
+    },
+    {
+      "id": "train_1653",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1417",
+        "train_1305",
+        "train_0859"
+      ],
+      "prompt_tokens": 10303,
+      "message_sha256": "ecb36208b0899a7ad733158ff08c7e421d74141ccd02adfd701d24190682a098"
+    },
+    {
+      "id": "train_1653",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0048",
+        "train_1417",
+        "train_1305"
+      ],
+      "prompt_tokens": 10244,
+      "message_sha256": "fef168ccaf3292dfffa4ca11425749bc4b55871d982635f76b7c2597a10cbc67"
+    },
+    {
+      "id": "train_1653",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1417",
+        "train_0624",
+        "train_0890"
+      ],
+      "prompt_tokens": 10180,
+      "message_sha256": "cd789e5a80e2f27977f992cfb73ab9d4fda7de0ecbaa9389d6bcb75bbe5a8431"
+    },
+    {
+      "id": "train_1653",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0048",
+        "train_1417",
+        "train_0624"
+      ],
+      "prompt_tokens": 10004,
+      "message_sha256": "4db9035bcadcb51f5d7f4b3af28ed82c60f24c1fc29448ebcfceedbc66c99af4"
+    },
+    {
+      "id": "train_1537",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1249",
+        "train_0896",
+        "train_0653"
+      ],
+      "prompt_tokens": 7984,
+      "message_sha256": "f02ca5a573dec3f8ef7a536935eefe3c25a07e2021e8af17bd119deee629f070"
+    },
+    {
+      "id": "train_1537",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1510",
+        "train_1249",
+        "train_0653"
+      ],
+      "prompt_tokens": 8155,
+      "message_sha256": "b02f35bc8729adf82c2eaa02e52fdaf25419dd4f8f64f0b3e8058d2ad6870157"
+    },
+    {
+      "id": "train_1537",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0896",
+        "train_0653",
+        "train_1280"
+      ],
+      "prompt_tokens": 7544,
+      "message_sha256": "58ed4675e389ea1089472289d0124921cc2c78eb503a368d033b34c9ab1cfbef"
+    },
+    {
+      "id": "train_1537",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1510",
+        "train_0896",
+        "train_0653"
+      ],
+      "prompt_tokens": 8014,
+      "message_sha256": "8ea24cb115c19b7fc50df0ca81fd51653a01bac03adaf988a34e275c84663824"
+    },
+    {
+      "id": "train_0150",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_1150"
+      ],
+      "prompt_tokens": 8050,
+      "message_sha256": "04c9af6c58a1b456b05780c737f20e3b9cf0fb7d00f3eee52d3297d35d1d38d4"
+    },
+    {
+      "id": "train_0150",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0350",
+        "train_0136",
+        "train_1150"
+      ],
+      "prompt_tokens": 8437,
+      "message_sha256": "48a70b5f3aa7d27958fece6e1cd1445934b2078b3ed975e725020c7f78608f06"
+    },
+    {
+      "id": "train_0150",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0136",
+        "train_0775",
+        "train_0997"
+      ],
+      "prompt_tokens": 8222,
+      "message_sha256": "5de53f82cd8191c3f554942b60c9643b3d892f5f907c27468baf9fdf7ae2ceff"
+    },
+    {
+      "id": "train_0150",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0350",
+        "train_0136",
+        "train_0775"
+      ],
+      "prompt_tokens": 8397,
+      "message_sha256": "b740779a2e9207d43e2e97919f32905d8acfe4cec6a4512bb3d2ae4be51821f2"
+    },
+    {
+      "id": "train_1431",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0606",
+        "train_0871",
+        "train_0683"
+      ],
+      "prompt_tokens": 9015,
+      "message_sha256": "d8069b32f155b68d18a689e17efa3654c3f8f047243d6d9a9eb891c7194e4d40"
+    },
+    {
+      "id": "train_1431",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1360",
+        "train_0606",
+        "train_0871"
+      ],
+      "prompt_tokens": 9192,
+      "message_sha256": "b1c8f2603a78060ef5b95c35e05784504706b92cdc88c16cfd936d5c1d4141e5"
+    },
+    {
+      "id": "train_1431",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0606",
+        "train_0871",
+        "train_0683"
+      ],
+      "prompt_tokens": 9012,
+      "message_sha256": "f3c6cbf3c1cc16108c371b609de0ef75ad8cd881f656dfdaeeadb8f69ee786b9"
+    },
+    {
+      "id": "train_1431",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1360",
+        "train_0606",
+        "train_0871"
+      ],
+      "prompt_tokens": 9189,
+      "message_sha256": "fbe7b258a0497b61bd76f34517e0c2982f93862798322bafa7d694377400525f"
+    },
+    {
+      "id": "train_0379",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0049",
+        "train_0230",
+        "train_0798"
+      ],
+      "prompt_tokens": 8985,
+      "message_sha256": "930eaabb51842067625abea2c874429db8b8d83910a07231a55509ca4cca7d4f"
+    },
+    {
+      "id": "train_0379",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0049",
+        "train_0501"
+      ],
+      "prompt_tokens": 9043,
+      "message_sha256": "303337cb5754c2a05ab293202ef307d1b4ee3682ebed5adf19207fdb293efbf8"
+    },
+    {
+      "id": "train_0379",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0049",
+        "train_0163",
+        "train_0798"
+      ],
+      "prompt_tokens": 8990,
+      "message_sha256": "f934525a9124f09f1ae1e4385fb602966ed4be49ad7de3a3ff6453f13baa5689"
+    },
+    {
+      "id": "train_0379",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0269",
+        "train_0049",
+        "train_0030"
+      ],
+      "prompt_tokens": 9068,
+      "message_sha256": "e509983c4d964d3e2f3b1fd5b04e6bad9a4985e1c1b7feef392f1986c1119aed"
+    },
+    {
+      "id": "train_0256",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0028",
+        "train_0033",
+        "train_0193"
+      ],
+      "prompt_tokens": 10575,
+      "message_sha256": "9257ee3a7362883a675e53ab22c293de6350b1deeb3984cd194b6335d1cbed80"
+    },
+    {
+      "id": "train_0256",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0028",
+        "train_0033"
+      ],
+      "prompt_tokens": 10304,
+      "message_sha256": "9fc4f7cecb9cacdcfcec4a6f1f7618e8e71317110e381cc9ebe53e9eb25b114a"
+    },
+    {
+      "id": "train_0256",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0162",
+        "train_0287",
+        "train_0621"
+      ],
+      "prompt_tokens": 10614,
+      "message_sha256": "0ccfd46ccc7eafb4060be66b865c4725d8f7e809d6928dfd41bf1b6bab82b6af"
+    },
+    {
+      "id": "train_0256",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0162",
+        "train_0217"
+      ],
+      "prompt_tokens": 10639,
+      "message_sha256": "46d9011d678c89262a9b15601e9de161b5dfd68175066804aa322b70d0b9c3b2"
+    },
+    {
+      "id": "train_1668",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0248",
+        "train_0611",
+        "train_0002"
+      ],
+      "prompt_tokens": 8357,
+      "message_sha256": "15ba2716e8f07cb313cb17f42fe3ae735973742a93f06e56efcfef426e7b8778"
+    },
+    {
+      "id": "train_1668",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0202",
+        "train_0248",
+        "train_0611"
+      ],
+      "prompt_tokens": 8843,
+      "message_sha256": "dd1e62f6a640dec5e8aafef7bc328c29aa1d442954cdbe1d7af3d3fc3b16db6d"
+    },
+    {
+      "id": "train_1668",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0611",
+        "train_0788",
+        "train_0002"
+      ],
+      "prompt_tokens": 8286,
+      "message_sha256": "fa374d8a5349b5358a0dde1b5cfb290eedf1d1b5e01c87b8f1d36504e5e76c9c"
+    },
+    {
+      "id": "train_1668",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0202",
+        "train_0611",
+        "train_0788"
+      ],
+      "prompt_tokens": 8772,
+      "message_sha256": "c3c2fa89872e536672ec027fb167c787abcbcaff001acb5051cb798025f4bb9a"
+    },
+    {
+      "id": "train_0436",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0537",
+        "train_0468",
+        "train_0513"
+      ],
+      "prompt_tokens": 5403,
+      "message_sha256": "3ef6cd5a0fb2a4850ef01411af99307c77b7024987f0e953f6e01eb50fcfa489"
+    },
+    {
+      "id": "train_0436",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0879",
+        "train_0537",
+        "train_0468"
+      ],
+      "prompt_tokens": 5329,
+      "message_sha256": "eab38749a90be9e0cb7a61e5fe6e675e27776d66760a23b4a9b9d1d3f2733561"
+    },
+    {
+      "id": "train_0436",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0537",
+        "train_0468",
+        "train_0513"
+      ],
+      "prompt_tokens": 5404,
+      "message_sha256": "4efc2cccbf0ef0766aa717be0c792f6c3aec13a6603e4cb92030d69d77298e8a"
+    },
+    {
+      "id": "train_0436",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0879",
+        "train_0537",
+        "train_0468"
+      ],
+      "prompt_tokens": 5330,
+      "message_sha256": "162377f1006fe24580af91e77e3925afbc4c3d922369286e35db01be4c718cba"
+    },
+    {
+      "id": "train_0070",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0076",
+        "train_0085",
+        "train_1505"
+      ],
+      "prompt_tokens": 9670,
+      "message_sha256": "6af496daa9d5d8f1af9e82b380aaf473c3e469309c17b7cb551b644510ab0564"
+    },
+    {
+      "id": "train_0070",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0076",
+        "train_1505"
+      ],
+      "prompt_tokens": 9637,
+      "message_sha256": "db6d45f3793d161b1399fd175382ebb5c82ff7f77b82855866ac2a03fcf98bea"
+    },
+    {
+      "id": "train_0070",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0076",
+        "train_0085",
+        "train_1505"
+      ],
+      "prompt_tokens": 9667,
+      "message_sha256": "b4e83d7c9d41457096706a8a1d31a249270aaca041767085d7bbe839426641c5"
+    },
+    {
+      "id": "train_0070",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0076",
+        "train_1505"
+      ],
+      "prompt_tokens": 9634,
+      "message_sha256": "0afcc99caf47bbb113fe75272e5da68c093f2048c205b72ad1ff5c0fb0ed6961"
+    },
+    {
+      "id": "train_1598",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1428",
+        "train_0459",
+        "train_0268"
+      ],
+      "prompt_tokens": 8456,
+      "message_sha256": "d17966d36e5204c7a2b2e9c8f82d80cd96bc2816fa43be11c1e05be5959f996b"
+    },
+    {
+      "id": "train_1598",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0140",
+        "train_1428",
+        "train_0459"
+      ],
+      "prompt_tokens": 8816,
+      "message_sha256": "19e208a1360072de270b5fb14aef7224fe97888640575b772145d12432d3a244"
+    },
+    {
+      "id": "train_1598",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0248",
+        "train_0268",
+        "train_0020"
+      ],
+      "prompt_tokens": 8739,
+      "message_sha256": "c603dc7dfdd877819ee1b2b7535b4fb1e36c37452e4480cbca819a817282b9d8"
+    },
+    {
+      "id": "train_1598",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0140",
+        "train_0248",
+        "train_0798"
+      ],
+      "prompt_tokens": 8592,
+      "message_sha256": "6f12a010f8797060b84735e6bcdd2b23e3cbfc891c1c0414baea221ad7eb7ba2"
+    },
+    {
+      "id": "train_1728",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1262",
+        "train_1127",
+        "train_1247"
+      ],
+      "prompt_tokens": 8339,
+      "message_sha256": "285b008bd9f23e23fb2bea71fd42969ad8e1ebaeb25aaa70ed272953aa29a363"
+    },
+    {
+      "id": "train_1728",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0720",
+        "train_1262",
+        "train_1127"
+      ],
+      "prompt_tokens": 8402,
+      "message_sha256": "ac61a0db3cfd007378cd60c6425cdf4611a4a4621a278a799151000e1010faee"
+    },
+    {
+      "id": "train_1728",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1262",
+        "train_1127",
+        "train_1247"
+      ],
+      "prompt_tokens": 8323,
+      "message_sha256": "5ed46a9265ad99b046d8d01951afb540fd48df64e952398e81b9540beeec821e"
+    },
+    {
+      "id": "train_1728",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0720",
+        "train_1262",
+        "train_1127"
+      ],
+      "prompt_tokens": 8386,
+      "message_sha256": "6dd4cc2279e97efc41e528e72e68ab96297b5b1ebf7caa79d62d973e6bb89e5b"
+    },
+    {
+      "id": "train_0346",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0798"
+      ],
+      "prompt_tokens": 7886,
+      "message_sha256": "91098c8fca797d230df9754786466e6d920b5b9b702d07f15c295b8d37cb17f4"
+    },
+    {
+      "id": "train_0346",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0202",
+        "train_0163",
+        "train_0798"
+      ],
+      "prompt_tokens": 7927,
+      "message_sha256": "c2a0ae5c907c2c9bcabb11489593e7b71334bc8b3bfb3b4fc8eea22146afe21d"
+    },
+    {
+      "id": "train_0346",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0049",
+        "train_0163",
+        "train_0798"
+      ],
+      "prompt_tokens": 7877,
+      "message_sha256": "47f7770ab3f63bcaf589da8feaf3dbb3ebef5c0689e83265f55c37b0bfcc2c02"
+    },
+    {
+      "id": "train_0346",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0202",
+        "train_0049",
+        "train_0798"
+      ],
+      "prompt_tokens": 7960,
+      "message_sha256": "ed82024b84db8311c26e9106e4bead625f356ecdc6a24694f3cecd7f63f12109"
+    },
+    {
+      "id": "train_1632",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1384",
+        "train_1412",
+        "train_1441"
+      ],
+      "prompt_tokens": 7925,
+      "message_sha256": "b8556c5211382a7e43dad10ed76c04eba308de90561923accb49dd1c23279ebd"
+    },
+    {
+      "id": "train_1632",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0123",
+        "train_1384",
+        "train_1412"
+      ],
+      "prompt_tokens": 8345,
+      "message_sha256": "cdb67af647a4c5be5ed426ca2fc8f738f0477149d781ced2766c0954eca9c576"
+    },
+    {
+      "id": "train_1632",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1384",
+        "train_1441",
+        "train_1412"
+      ],
+      "prompt_tokens": 7915,
+      "message_sha256": "61f2f863c1220cdb57e518e37153282483a5dc9a85269a88a17551c00b4f9ba6"
+    },
+    {
+      "id": "train_1632",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0123",
+        "train_1384",
+        "train_1441"
+      ],
+      "prompt_tokens": 7830,
+      "message_sha256": "736165f70e5cd740f5cdf9fe625f64b4b54eba1e69c4fa92deca61e9505ab6ef"
+    },
+    {
+      "id": "train_0258",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0159",
+        "train_0202",
+        "train_0036"
+      ],
+      "prompt_tokens": 8468,
+      "message_sha256": "85f8dbc0df3b329f3c6d5fd2c5ce56cda30bdc4f368e6c03f3730e0e6726ae50"
+    },
+    {
+      "id": "train_0258",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0159",
+        "train_0036"
+      ],
+      "prompt_tokens": 8444,
+      "message_sha256": "6065226b41780303433e30579383cd65e8cf59e90995701bfa32395a01c5bf8d"
+    },
+    {
+      "id": "train_0258",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0096",
+        "train_0159",
+        "train_0532"
+      ],
+      "prompt_tokens": 8454,
+      "message_sha256": "338292e1a92aa143d39295aa79c1390f8a3f3d02120e0e3c545ec26af3b7cae3"
+    },
+    {
+      "id": "train_0258",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0096",
+        "train_0532"
+      ],
+      "prompt_tokens": 8431,
+      "message_sha256": "e36d66b0432c6b8f4c1f9f9505764371512a6f853c19d6dee821627dbf3229ab"
+    },
+    {
+      "id": "train_0382",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0159",
+        "train_0202",
+        "train_0036"
+      ],
+      "prompt_tokens": 8304,
+      "message_sha256": "6cbe463b219ab2f15a2f5b1cd42587cdeacb54bc5de357438befab958a310beb"
+    },
+    {
+      "id": "train_0382",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0159",
+        "train_0036"
+      ],
+      "prompt_tokens": 8280,
+      "message_sha256": "b49cf3d46f745a9015c3e932616a8c7098f2b37845e8e9d7149296504c155a42"
+    },
+    {
+      "id": "train_0382",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0329",
+        "train_0159",
+        "train_0036"
+      ],
+      "prompt_tokens": 8324,
+      "message_sha256": "be3f3ba73b28ceb5d33d45d7e787fd07603035f70a3dafdc829771af9ea142fc"
+    },
+    {
+      "id": "train_0382",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0154",
+        "train_0329",
+        "train_0036"
+      ],
+      "prompt_tokens": 8301,
+      "message_sha256": "ed191ec9df6bbeedf43ccf7118dc1b4e059784acca50d93c95cda8a902b6461e"
+    },
+    {
+      "id": "train_0065",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0037"
+      ],
+      "prompt_tokens": 9001,
+      "message_sha256": "e5922293cc4ccd829ec8c14a0c823daaa55bf68ad1e6022fd30370d53108e9f0"
+    },
+    {
+      "id": "train_0065",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0002",
+        "train_0128"
+      ],
+      "prompt_tokens": 9089,
+      "message_sha256": "17bb360ae996912816c5b8d6a475eabf2524c534903afea41340ccf1712c8c6d"
+    },
+    {
+      "id": "train_0065",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0934",
+        "train_1027",
+        "train_0533"
+      ],
+      "prompt_tokens": 8960,
+      "message_sha256": "058f90448bcb80c6bd8f635cad86c4de32dd5de33e071b3a8a9eae3088bf0019"
+    },
+    {
+      "id": "train_0065",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0934",
+        "train_0533"
+      ],
+      "prompt_tokens": 8943,
+      "message_sha256": "4b39ba3586f15e741a352c24a5649df90fb2e87b373a5413c3f6b1a18e9f40e4"
+    },
+    {
+      "id": "train_0179",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0151",
+        "train_0112",
+        "train_0064"
+      ],
+      "prompt_tokens": 7990,
+      "message_sha256": "1053b454ca2e8f49ec500de4e3946d782a000134a0af1d5b2d16f3d544ba0629"
+    },
+    {
+      "id": "train_0179",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0151",
+        "train_0112"
+      ],
+      "prompt_tokens": 8177,
+      "message_sha256": "bab3f9c163849853ab172f559717c1c53f714f9d553a2e7a39cf3969f19249d9"
+    },
+    {
+      "id": "train_0179",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "prompt_tokens": 7987,
+      "message_sha256": "dd9b5a40ec9bca1328fa46b56cae7869f026e693d258b697279f483d45236343"
+    },
+    {
+      "id": "train_0179",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0176",
+        "train_0112",
+        "train_0151"
+      ],
+      "prompt_tokens": 8174,
+      "message_sha256": "f333216773a9518336ce2129a44547d6388f7092b6a8ecbeef07c15f4eb0f1a6"
+    },
+    {
+      "id": "train_0312",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1395",
+        "train_0949",
+        "train_1438"
+      ],
+      "prompt_tokens": 8250,
+      "message_sha256": "4a8b4777f70629b489862fe8fe75eb944230d9c68fc19842323370053546da53"
+    },
+    {
+      "id": "train_0312",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0278",
+        "train_1395",
+        "train_0949"
+      ],
+      "prompt_tokens": 8204,
+      "message_sha256": "6054662956d90756c8e7ddf97b209dc89a62ad6f70deff64623c08b3ba5111c2"
+    },
+    {
+      "id": "train_0312",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1395",
+        "train_1438",
+        "train_0949"
+      ],
+      "prompt_tokens": 8239,
+      "message_sha256": "6cbeeef4d7bd0c62207175e4755a39799f7bf6c8cc960da481d52c1f5107e0af"
+    },
+    {
+      "id": "train_0312",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0278",
+        "train_1395",
+        "train_0949"
+      ],
+      "prompt_tokens": 8193,
+      "message_sha256": "4002a706a7360d5ed220dc3abc178892ef62fe77197446161cb8b03fd0742cb9"
+    },
+    {
+      "id": "train_1500",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1397",
+        "train_0486",
+        "train_0497"
+      ],
+      "prompt_tokens": 8922,
+      "message_sha256": "d7643b6e36caaa1a43652b32140eaeb81a3975b4fbcab1f4e95fef48b0feae83"
+    },
+    {
+      "id": "train_1500",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0048",
+        "train_1397",
+        "train_0486"
+      ],
+      "prompt_tokens": 8823,
+      "message_sha256": "74441c0231934b63da2cd85dbd38c8a4dc4fdc68857742c4a532a7d7310ca30b"
+    },
+    {
+      "id": "train_1500",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0896",
+        "train_0907",
+        "train_0687"
+      ],
+      "prompt_tokens": 8394,
+      "message_sha256": "175af286fd006d0e4f2f2ce2bffed4c24373a6cac9e6dbc23d75ee38bc617d55"
+    },
+    {
+      "id": "train_1500",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0048",
+        "train_0896",
+        "train_0907"
+      ],
+      "prompt_tokens": 8577,
+      "message_sha256": "ae653484b239cf5a9b08082ca021582c7d2f01e8460ff610997418a14c469bbc"
+    },
+    {
+      "id": "train_0145",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1367",
+        "train_0152",
+        "train_0151"
+      ],
+      "prompt_tokens": 8737,
+      "message_sha256": "3545292bd71b2ea47e2bba32cbc8954b33217e20d9a59db19ef9a0e5a0e13bfe"
+    },
+    {
+      "id": "train_0145",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_1367",
+        "train_0798"
+      ],
+      "prompt_tokens": 8594,
+      "message_sha256": "7441a49963387df3eb6a8335ec14a8a2b15cb827a1e3c90dee1d49cf359bf1c0"
+    },
+    {
+      "id": "train_0145",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0798",
+        "train_0045",
+        "train_0163"
+      ],
+      "prompt_tokens": 8822,
+      "message_sha256": "fd140eb5ba7045df7775dca5381dc9cc3a82b1f8957266be71b19f4df149f409"
+    },
+    {
+      "id": "train_0145",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0314",
+        "train_0798",
+        "train_0045"
+      ],
+      "prompt_tokens": 8639,
+      "message_sha256": "caaf587cd767036fdda314d69bc632c6724b80b13d1c6c378cf80e727ca7578c"
+    },
+    {
+      "id": "train_0414",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0047",
+        "train_0269",
+        "train_0159"
+      ],
+      "prompt_tokens": 9240,
+      "message_sha256": "43b939bef165e7771746898e0c2c89c1e3e8cad3360560d7982b1af9b666b1ae"
+    },
+    {
+      "id": "train_0414",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0373",
+        "train_0047",
+        "train_1076"
+      ],
+      "prompt_tokens": 9131,
+      "message_sha256": "427949cf019bf866799dd2cfdeed0194f02a5603cbb8605dbd8891c3ffe0c34a"
+    },
+    {
+      "id": "train_0414",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0710",
+        "train_0269",
+        "train_0634"
+      ],
+      "prompt_tokens": 8917,
+      "message_sha256": "a0a1e13758bef2139cf9c9dd143a3ab94adebe774a4340d5ef22f6848b55c498"
+    },
+    {
+      "id": "train_0414",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0373",
+        "train_0710",
+        "train_0634"
+      ],
+      "prompt_tokens": 9237,
+      "message_sha256": "918982ca78f2dea2bc8576e085cc495976f5d2c0ef8284f4ffc035cf81021493"
+    },
+    {
+      "id": "train_1271",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0523",
+        "train_1075",
+        "train_0151"
+      ],
+      "prompt_tokens": 8407,
+      "message_sha256": "f2897b1b115a80f8292252e6ecf2a8ddb43a5ff5886ebb11d794f1ebcdb5880d"
+    },
+    {
+      "id": "train_1271",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1428",
+        "train_0523",
+        "train_0151"
+      ],
+      "prompt_tokens": 8362,
+      "message_sha256": "99c57b2b57511d511aa91339cd77b6b31f5a98ed4ecb06435bcf380b4fdeda00"
+    },
+    {
+      "id": "train_1271",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0523",
+        "train_1075",
+        "train_0151"
+      ],
+      "prompt_tokens": 8405,
+      "message_sha256": "30a6e267a04bb4273eafee37122154e8a355495986aa6f23bbe16805ef275425"
+    },
+    {
+      "id": "train_1271",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1428",
+        "train_0523",
+        "train_0151"
+      ],
+      "prompt_tokens": 8360,
+      "message_sha256": "094f6b2b3a6c2bf3a94395fc2d757c0992bef0f3af9eeef886cb9a4890b044c2"
+    },
+    {
+      "id": "train_0684",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0437",
+        "train_0913",
+        "train_0824"
+      ],
+      "prompt_tokens": 5726,
+      "message_sha256": "02020689c184537b3fd7d89203317f6566ad3fc1ce6f2948532acc83b0640764"
+    },
+    {
+      "id": "train_0684",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0629",
+        "train_0437",
+        "train_0913"
+      ],
+      "prompt_tokens": 5915,
+      "message_sha256": "cdb57674a70f4ec13a3771573e4ba61b2b1aea3272fb620579ff703bb0d230c0"
+    },
+    {
+      "id": "train_0684",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0913",
+        "train_0437",
+        "train_0908"
+      ],
+      "prompt_tokens": 5899,
+      "message_sha256": "32af15b3e2f82ceb4fcf6fd69e7fa8cfed2cfe5698f1bdf113b65d50c6e4eaed"
+    },
+    {
+      "id": "train_0684",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0629",
+        "train_0913",
+        "train_0437"
+      ],
+      "prompt_tokens": 5917,
+      "message_sha256": "e12fc317d3ea4d467e5e7c94223107e961f4f03d6a3c38ff812c2f014fb0532e"
+    },
+    {
+      "id": "train_1626",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_1256",
+        "train_0606",
+        "train_0559"
+      ],
+      "prompt_tokens": 8551,
+      "message_sha256": "6bad5341c11e0204ce38d3068ced66c6f72b77d98ed0ebc8d6aaf0eaf26c1336"
+    },
+    {
+      "id": "train_1626",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0992",
+        "train_1256",
+        "train_0606"
+      ],
+      "prompt_tokens": 8479,
+      "message_sha256": "dd46e172ce888e29cf584be1494d7a99a1946840e74375235e0bfbb30e5f190b"
+    },
+    {
+      "id": "train_1626",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0606",
+        "train_0227",
+        "train_0864"
+      ],
+      "prompt_tokens": 8857,
+      "message_sha256": "ef373df01f225210873f3f9b75ab26ee3677e8ccb329aa519af7db6187562f7c"
+    },
+    {
+      "id": "train_1626",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0992",
+        "train_0606",
+        "train_0227"
+      ],
+      "prompt_tokens": 8688,
+      "message_sha256": "74ab2199e0f83f379ac0573cde95d6b6d09bbc0d5bee57b6c53e0aa0e3c30c30"
+    },
+    {
+      "id": "train_0407",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0049",
+        "train_0163",
+        "train_0416"
+      ],
+      "prompt_tokens": 8599,
+      "message_sha256": "0ad305db57138d60a82accd3e3c324b92230a8afc19e7b39e6e33131acdc974f"
+    },
+    {
+      "id": "train_0407",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0411",
+        "train_0049",
+        "train_0163"
+      ],
+      "prompt_tokens": 8601,
+      "message_sha256": "f7959f3b1fb6421ad89828a27e85170e32f83c6a5ddb0f516d674d92f25e3828"
+    },
+    {
+      "id": "train_0407",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0230",
+        "train_0163",
+        "train_0151"
+      ],
+      "prompt_tokens": 8586,
+      "message_sha256": "44bb54fb0c26f83a0f5e76b00ef83c35bcb61ec4a563067bac9c0ba969be282f"
+    },
+    {
+      "id": "train_0407",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0411",
+        "train_0230",
+        "train_0163"
+      ],
+      "prompt_tokens": 8552,
+      "message_sha256": "326d0770646a72f8c5f3f1db91201b399e25875411903d9195d7b42339fbc6ce"
+    },
+    {
+      "id": "train_1746",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0992",
+        "train_1286",
+        "train_0991"
+      ],
+      "prompt_tokens": 8292,
+      "message_sha256": "815749e91e67638152db84678cf6d9e1a3b1c7957c08c0c1bf70bb2397b48613"
+    },
+    {
+      "id": "train_1746",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1543",
+        "train_0992",
+        "train_1286"
+      ],
+      "prompt_tokens": 8679,
+      "message_sha256": "7dd94fead46b91ea377f197ba559bfe7abcc6ec4d751a4b8f76dfdbb230079db"
+    },
+    {
+      "id": "train_1746",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1286",
+        "train_0991",
+        "train_0992"
+      ],
+      "prompt_tokens": 8273,
+      "message_sha256": "2d2f3bcacfd6092f64841451d90092043b4b5a201106f073a9a6f848509f940e"
+    },
+    {
+      "id": "train_1746",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1543",
+        "train_1286",
+        "train_0991"
+      ],
+      "prompt_tokens": 8669,
+      "message_sha256": "60545ae62dd9231183747da02df0a26f167f53a4bb39f2e89326937d03e2c638"
+    },
+    {
+      "id": "train_1379",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0715",
+        "train_0694",
+        "train_0825"
+      ],
+      "prompt_tokens": 8403,
+      "message_sha256": "c76c72e95b6aee08f864be85b03fcbfc8af31230ab4557613551fa6b0e0f25df"
+    },
+    {
+      "id": "train_1379",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1080",
+        "train_0715",
+        "train_0825"
+      ],
+      "prompt_tokens": 8465,
+      "message_sha256": "079de4ab1e2a175b40969c9d1da76c6af52531f5ce71d97e1f91026a7aa2f3a7"
+    },
+    {
+      "id": "train_1379",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1522",
+        "train_0039",
+        "train_0809"
+      ],
+      "prompt_tokens": 8502,
+      "message_sha256": "170d17c8b02a410056f7050ed1af5169028a018fed52ad47d3c96c2d011c6d20"
+    },
+    {
+      "id": "train_1379",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1080",
+        "train_1522",
+        "train_0039"
+      ],
+      "prompt_tokens": 8455,
+      "message_sha256": "2f3ba690decb9c58652e8c7365be67393c5abf8ee08231825f8b932d223ffcbd"
+    },
+    {
+      "id": "train_0195",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0050",
+        "train_0039",
+        "train_0125"
+      ],
+      "prompt_tokens": 9055,
+      "message_sha256": "9cc91450cc26cf0975083d31a17c0df15a87d46c55379ba5117b9144eff289c5"
+    },
+    {
+      "id": "train_0195",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0159",
+        "train_0050",
+        "train_0039"
+      ],
+      "prompt_tokens": 9298,
+      "message_sha256": "cab98297a2d628e40aa8b10f1b939c4649743bac428cc8e57bf846480fe9e8d3"
+    },
+    {
+      "id": "train_0195",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0050",
+        "train_0459",
+        "train_0822"
+      ],
+      "prompt_tokens": 8807,
+      "message_sha256": "62cc39ec0d15f66123369bf37e5f102a4abe90fa2dfcbb787e12b8bd2bb4b154"
+    },
+    {
+      "id": "train_0195",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0159",
+        "train_0050",
+        "train_0459"
+      ],
+      "prompt_tokens": 9033,
+      "message_sha256": "0ccbe6f1388c7ca2a8a64ea8ed0e06bb2c3f0b3c5c2b2af0ac067b8e62418058"
+    },
+    {
+      "id": "train_1602",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0798",
+        "train_1428",
+        "train_0651"
+      ],
+      "prompt_tokens": 8713,
+      "message_sha256": "c64a9a333ecfc4e534c16d2bbab2fcc594f4a9c477ad36d68d58ea28779dcc83"
+    },
+    {
+      "id": "train_1602",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1329",
+        "train_0798",
+        "train_1428"
+      ],
+      "prompt_tokens": 8955,
+      "message_sha256": "3cd017d835c48ace8542629c55a58849680c9b0ca42edc8dc2a5326885365df3"
+    },
+    {
+      "id": "train_1602",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_1428",
+        "train_0798",
+        "train_0665"
+      ],
+      "prompt_tokens": 8811,
+      "message_sha256": "5e8cc9fba4e7ea7079be4121dd59b9337b74e17bf0e8054be44c091a1f4ae6eb"
+    },
+    {
+      "id": "train_1602",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_1329",
+        "train_1428",
+        "train_0798"
+      ],
+      "prompt_tokens": 8955,
+      "message_sha256": "419c28ee6b48a83f009aeadac2cea853081f43db6b4775955c50f9a59eb112f6"
+    },
+    {
+      "id": "train_0380",
+      "mode": "gold",
+      "policy": "quota",
+      "source_ids": [
+        "train_0295",
+        "train_0176",
+        "train_1587"
+      ],
+      "prompt_tokens": 10510,
+      "message_sha256": "822dfa331c0f5a86902aab4687f79328b2a695ee9b5ae1a026ab90b561d30a4a"
+    },
+    {
+      "id": "train_0380",
+      "mode": "gold",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0193",
+        "train_0295",
+        "train_0007"
+      ],
+      "prompt_tokens": 10496,
+      "message_sha256": "aa47f237dfb9bb4c32583ac7459dcabb566ee89caf3a31a4c83e681b42e75347"
+    },
+    {
+      "id": "train_0380",
+      "mode": "audio",
+      "policy": "quota",
+      "source_ids": [
+        "train_0176",
+        "train_0295",
+        "train_0002"
+      ],
+      "prompt_tokens": 10422,
+      "message_sha256": "c623cdb88feb605d604fed6c6bf0bd9ec02dd0d5f7d414a55fa10ceb48803133"
+    },
+    {
+      "id": "train_0380",
+      "mode": "audio",
+      "policy": "anchor",
+      "source_ids": [
+        "train_0193",
+        "train_0176",
+        "train_0002"
+      ],
+      "prompt_tokens": 10436,
+      "message_sha256": "e39048f8e0c4953658c52005df7da06c575614d8426ec230e59183279450a801"
+    }
+  ],
+  "tokenizer_files_differ": true,
+  "tokenizer_comparison": "Both original tokenizer artifacts loaded independently; require exact tokenIDs per case, not byte-file identity",
+  "model_loaded": false,
+  "ToolEnv_created": false,
+  "quality_claim": false,
+  "limitation": "CPU real tokenizer and actual policy rendering only; final staged CPU2/preflight4 and live Kaggle remain required; cross-runtime comparison covers messages,selections and counts, not stored tokenID vectors. CachedASR is heldout reuse, not current ASR2 agent evidence."
+}

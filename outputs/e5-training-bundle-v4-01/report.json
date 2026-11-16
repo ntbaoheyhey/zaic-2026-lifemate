@@ -1,0 +1,72 @@
+{
+  "kind": "CPU E5 training renderer refresh; no ASR, model inference or replay",
+  "passed": true,
+  "controller": "native",
+  "flags": [
+    "--block-repeated-calls",
+    "--fewshot-bank",
+    "outputs/e5-fewshot-bank-v4-02",
+    "--fewshot-token-budget",
+    "2048"
+  ],
+  "max_seq_length": 8072,
+  "target_policy": "only previously G3-ready IDs; reproduce base prompt/target exactly, keep target bytes, drop whole overlength examples",
+  "counts": {
+    "train:gold:source_ready": 3196,
+    "train:gold:kept": 2272,
+    "selected_examples:3": 2541,
+    "train:gold:dropped_length": 924,
+    "train:asr:source_ready": 193,
+    "train:asr:kept": 178,
+    "train:asr:dropped_length": 15,
+    "train-heldout:gold:source_ready": 157,
+    "train-heldout:gold:kept": 87,
+    "train-heldout:gold:dropped_length": 70,
+    "train-heldout:asr:source_ready": 5,
+    "train-heldout:asr:kept": 4,
+    "train-heldout:asr:dropped_length": 1
+  },
+  "tokens": {
+    "train": {
+      "count": 2450,
+      "p50": 6374.5,
+      "p95": 7885,
+      "max": 8072,
+      "above_8192": 0
+    },
+    "train-heldout": {
+      "count": 91,
+      "p50": 6088,
+      "p95": 7749,
+      "max": 8027,
+      "above_8192": 0
+    }
+  },
+  "max_additional_tokens": 2046,
+  "bank": {
+    "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+    "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+  },
+  "input_sha256": {
+    "outputs/p4-g3-bundle-01/report.json": "9aa37a7d24f97a584f7ff76e8f9ea9b0e307320c69a84639da7427eb28b286e6",
+    "outputs/p4-g3-gold-01/replay.jsonl": "8b5dbff9f69501bfdb95395aa6bbc9a9bbfea1601f117b608c15df442c0077ff",
+    "outputs/p4-g3-gold-01/report.json": "6410c601594191633f09923cdd16b48bc61923add858c50d464fe110987664e6",
+    "outputs/p4-g3-asr-01/report.json": "7bdc90a4061c96cde38f9714017fbbd09ab4106c35f75a8a8e83a05543e68e9b",
+    "outputs/p4-train-asr-01/checkpoint.json": "61092660f5f270dc1a823365756cbaff30b839c1bc303669fa40badf1fb5f505",
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "/Users/bao/Documents/ChatGPT/zaic/scripts/render_fewshot_training.py": "b2a1e3554e81dfcc4eb6a78d05d6c6922112b717c5d7b1b44d99d66342993d08",
+    "scripts/build_trajectories.py": "f9dc59291aadef14c1a44101c0af2803e8fc4a8d82ee14811229b0755ae84050",
+    "scripts/completion_dataset.py": "41513dd2227f183b7513642f9143ee8f29c26316f8930023af24ffaaf1b0201b",
+    "src/lifemate/fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+    "src/lifemate/native_agent.py": "203267a76e8bc218f16ae64bb4d29943bf434ef76201b48d448c369bf0107e40"
+  },
+  "files_sha256": {
+    "outputs/e5-training-bundle-v4-01/train-ready.jsonl": "1c6ec8626d30c7a6b9116b1b6760fd5d440a70deea678e40d1e41331f361601c",
+    "outputs/e5-training-bundle-v4-01/train-heldout-ready.jsonl": "38ae55f4b53e6407aac14de98defc610e9ab9769f5d163d86773977043cf148e"
+  },
+  "self_demonstrations": 0,
+  "model_evaluation": false,
+  "quality_claim": false
+}

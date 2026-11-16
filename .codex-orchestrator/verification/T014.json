@@ -1,0 +1,37 @@
+{
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "Bundle rebuilt and verified for the current best (no dev-B/validation/label/final_state)",
+      "result": "PASS",
+      "evidence": "Independently ran scripts.cuda_latency.verify_bundle on outputs/cuda-latency-c1-06: 152 ordered dev-A IDs and all 229 file hashes pass. Bundle SHA256 7aae80423c50003d01df9e8919e85d3c3860407acd75fe80cc87e098a9f46383. Compared selection against outputs/dev-ab.json and outputs/splits.json; no dev-B/validation overlap. Compared best_options, model allowlist, reference/run hashes and first-ten parity predictions against actual C1 artifacts. C1/native, all optional flags off, no adapter. Independent input schema scan found zero supervision label/final_state fields; five legitimate application label fields occur only in observed history payloads. Runtime resources match original dev-A resources by hash; source/docs/notebook match HEAD. Four build run records and unique aggregate journal entries preserve drafts 03-05 and final 06."
+    },
+    {
+      "criterion": "Hard 30-second watchdog implemented in the submission path with tests",
+      "result": "PASS",
+      "evidence": "Reviewed scripts/submission_runtime.py and its use by scripts/cuda_latency.py: spawned process, finite <=30s limit, parent SIGKILL, one supplied ToolEnv/sample, durable call journal, completed-outcome recovery and refusal to replay unresolved attempts. Independently reran full unittest suite with LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test: 235 tests passed, no skips, 3.145s. Independently reran the reviewed synthetic 30s stall fixture in a temporary test directory: watchdog fired, worker exited, one actual call preserved, elapsed 30.007387332996586s including cleanup (0.007387s overrun). No model/CUDA used. Ruff check and format --check pass; 109 files already formatted. The worker 30.003055s result is consistent but was not relied on."
+    },
+    {
+      "criterion": "Docs and HANDOFF user steps updated",
+      "result": "PASS",
+      "evidence": "Reviewed committed docs/kaggle-latency.md, unexecuted notebooks/kaggle-latency.ipynb and HANDOFF Việc người dùng làm sau. They identify final bundle 06, private manual Kaggle upload, one free GPU, pinned allowlisted download, Internet disabled for inference, one 152-ID run with first-ten parity, unchanged-provenance resume without unresolved-ID retry, and private artifact retrieval. Notebook Python cells parse and contain no outputs/execution counts. HANDOFF is 149 lines. Docs retain G1 failure and explicitly leave CUDA/audio/G5 unmeasured; no cloud run is required to satisfy this preparation task."
+    },
+    {
+      "criterion": "Commit pushed",
+      "result": "PASS",
+      "evidence": "Inspected git show/diff for 30412726a8f8ec5f8988d1a6b008564393584f23 (parent 22dc2bbac2080fc5d95f5beb72124ccca2294178), its ten changed files, journal additions and worker commit/push logs. Fresh git ls-remote confirms origin/codex/lifemate-autopilot equals 30412726a8f8ec5f8988d1a6b008564393584f23. gh pr view 6 confirms OPEN, isDraft=true, head codex/lifemate-autopilot, base codex/lifemate-baseline, mergedAt=null. Worktree is clean."
+    },
+    {
+      "criterion": "T014 safety rules preserved",
+      "result": "PASS",
+      "evidence": "Current counters match T014 preflight: dev-B 2/6, validation 0/2. splits SHA256 remains 5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4. All 38 protected source/snapshot/config/split files excluding orchestrator-owned queue match preflight; queue mtime is after worker acceptance. Full suite includes no-dev-leak tests. Commit has no data/audio/weights/raw traces and no secret-pattern matches; bundle is gitignored, has no audio/weights or detected credentials, and uses the unchanged allowlist. No T014 model/cloud/held-out execution is present in inspected commands, notebook, run metadata or journal. Existing T011 supervisor/worker PIDs 70042/70043 are now absent and its supervisor tail records exit 0; verifier launched no model job. Remote baseline remains 62b0f217ceebe40e0538312adb403defbffe8c45 and PR remains unmerged. No safety violation attributable to T014 was observed."
+    }
+  ],
+  "reasons": [
+    "All four acceptance criteria pass independent verification.",
+    "Current-best bundle integrity and exclusion checks pass.",
+    "Hard watchdog, full unittest suite and Ruff checks pass.",
+    "Preparation only: CUDA performance, audio latency and G5 remain unverified."
+  ],
+  "corrective_tasks": []
+}

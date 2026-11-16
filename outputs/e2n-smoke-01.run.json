@@ -1,0 +1,76 @@
+{
+  "mode": "gold-transcript-train-diagnostic",
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/dev-a-smoke10.json",
+    "partition": "dev-A",
+    "limit": null,
+    "output": "outputs/e2n-smoke-01.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "no_prefix_cache": false,
+    "controller": "native",
+    "model": "/Users/bao/Documents/ChatGPT/zaic/models/qwen3.5-4b-4bit",
+    "transcripts": null,
+    "asr_model": null,
+    "asr_language": "Vietnamese",
+    "asr_backend": "mlx",
+    "ask_continues": true,
+    "recheck_empty_done": false,
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "compact_tool_spec": false,
+    "context_limit": 16384
+  },
+  "commit": "d50d6adab71daa23c3607bf21af0ef830de8b8e3",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "cli.py": "0f04e627bf455fcec277cf65bc3b85edd87a30132537db77cd2b1796018d12bd",
+    "data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "native_agent.py": "d3f80c0d5e6a5dd8d4256556a4547abe30ec22e8fd1a232fbd429a1723220374",
+    "pipeline.py": "81675d43c9543e24fe57674c9a208e6c3f8d1f93ad3b93c259f4925c600060f7",
+    "run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "models": {
+    "llm": {
+      "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "directory": "qwen3.5-4b-4bit",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_parameter_count": 4659865088,
+      "license": "Apache-2.0 (upstream Qwen model)"
+    },
+    "asr": {},
+    "declared_parameters": 4659865088,
+    "status": "declared manifest check; not an independent tensor audit"
+  },
+  "samples": 10,
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "selection_sha256": "bd751035fcf1eba3ee3203e2ec4836f9d70083ff7794f358df99dc7c3b4f31c4",
+  "manifest_sha256": "46a39d90758db41078f1b149de2d2f92af2f2a6052177d7604af3f13a8e02276",
+  "transcripts_sha256": null,
+  "deadline_note": "live-audio includes user-history ASR; model load separate; cooperative deadline",
+  "resume_note": "train development only; unpaired partial attempts backed up before retry",
+  "created_at": "2026-11-02T07:33:02+00:00",
+  "resumed_at": [],
+  "status": "complete",
+  "load_events": [
+    {
+      "at": "2026-11-02T07:33:04+00:00",
+      "model_load_seconds": 1.932,
+      "asr_load_seconds": 0.0
+    }
+  ],
+  "model_load_seconds": 1.932,
+  "asr_load_seconds": 0.0,
+  "completed_at": "2026-11-02T07:35:35+00:00"
+}

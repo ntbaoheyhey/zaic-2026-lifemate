@@ -1,0 +1,86 @@
+{
+  "time": "2026-11-05T14:23:22.134208+07:00",
+  "research": "P11-Research32",
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "source_url": "https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "license": "mit",
+  "config": {
+    "_name_or_path": "tmp/",
+    "architectures": [
+      "BertModel"
+    ],
+    "attention_probs_dropout_prob": 0.1,
+    "classifier_dropout": null,
+    "hidden_act": "gelu",
+    "hidden_dropout_prob": 0.1,
+    "hidden_size": 384,
+    "initializer_range": 0.02,
+    "intermediate_size": 1536,
+    "layer_norm_eps": 1e-12,
+    "max_position_embeddings": 512,
+    "model_type": "bert",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 12,
+    "pad_token_id": 0,
+    "position_embedding_type": "absolute",
+    "tokenizer_class": "XLMRobertaTokenizer",
+    "torch_dtype": "float32",
+    "transformers_version": "4.29.0",
+    "type_vocab_size": 2,
+    "use_cache": true,
+    "vocab_size": 250037
+  },
+  "tensors": 200,
+  "parameters": 117654272,
+  "header_bytes": 22456,
+  "downloaded_model_weight_bytes": 0,
+  "header_sha256": "7b9d69bdf8f273371779c60e1b32b8fac6795d30c416ba599263f5f6af18ad12",
+  "config_sha256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+  "readme_sha256": "0038de97aee16258cecbad7ffda4b4febd6953e747a00e0ddbc8e6ed241e9c1c",
+  "upstream_safetensors_metadata": {
+    "parameters": {
+      "I64": 512,
+      "F32": 117653760
+    },
+    "total": 117654272
+  },
+  "deploy_audit_path": "outputs/release/pipeline-02/tensor-audit.json",
+  "existing_deploy_parameters": 5321691648,
+  "hypothetical_total_parameters": 5439345920,
+  "under_6B": true,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2402.05672",
+      "authors": [
+        "Liang Wang",
+        "Nan Yang",
+        "Xiaolong Huang",
+        "Linjun Yang",
+        "Rangan Majumder",
+        "Furu Wei"
+      ],
+      "year": 2024,
+      "quote": "Three embedding models of different sizes (small / base / large) are provided",
+      "scope": "General multilingual embedding methodology; not Vietnamese tool-agent or noisy-ASR evidence."
+    },
+    {
+      "url": "https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md",
+      "authors": "intfloat / Liang Wang",
+      "year": 2024,
+      "quote": "Each input text should start with \"query: \" or \"passage: \", even for non-English texts.",
+      "verified_properties": [
+        "12layers",
+        "384dimension",
+        "mean pooling and L2 normalization",
+        "512token truncation",
+        "MIT license"
+      ],
+      "scope": "No end-to-end agent benefit or latency guarantee. Future experiment frozen separately."
+    }
+  ],
+  "model_loaded": false,
+  "latency_measured": false,
+  "quality_measured": false,
+  "decision": "Parameter feasibility only; no deployment or qualification; actual package audit required if selected."
+}

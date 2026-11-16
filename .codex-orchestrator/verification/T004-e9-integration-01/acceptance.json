@@ -1,0 +1,61 @@
+{
+  "task": "T004",
+  "status": "DONE",
+  "at": "2026-11-02T18:08:45+07:00",
+  "commit": "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1",
+  "remote_head": "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1",
+  "goal_link": "criterion 2",
+  "criteria": [
+    {
+      "criterion": "Flag implemented, default OFF, wired CLI->pipeline->native",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T004-e9-integration-01/cli-help.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/ask-policy-02.log"
+      ]
+    },
+    {
+      "criterion": "New tests cover policy and default-off behavior",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T004-e9-integration-01/ask-policy-02.log"
+      ]
+    },
+    {
+      "criterion": "No-dev-leak, full unittest suite, Ruff lint and format pass",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T004-e9-integration-01/unittest.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/no-dev-leak.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/ruff-check.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/ruff-format.log"
+      ]
+    },
+    {
+      "criterion": "Commit pushed",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T004-e9-integration-01/git-commit.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/git-push.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/remote-head.log"
+      ]
+    }
+  ],
+  "validation": {
+    "full_tests": 219,
+    "skips": 0,
+    "new_tests": 8,
+    "no_dev_leak_tests": 2,
+    "ruff": "PASS"
+  },
+  "integrity": {
+    "precommit_checks": 28,
+    "protected_artifacts_unchanged": true,
+    "source_matches_tested_commit": true,
+    "clean_worktree": true,
+    "pr_6_still_draft": true,
+    "no_model_or_heldout_run": true
+  },
+  "report": "research/lifemate/e9-ask-policy-integration-01.json",
+  "limitations": "CPU contract evidence only. Model compliance/quality/latency unmeasured. Existing T005 owns E9 inference subject to budget/plateau."
+}

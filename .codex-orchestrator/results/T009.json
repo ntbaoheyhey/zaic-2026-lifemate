@@ -1,0 +1,20 @@
+{
+  "status": "BLOCKED",
+  "summary": "ASR complete for 1080 sources/3516 audio;35 aggregate integrity checks,228 tests and Ruff pass. Existing report/journal and completion commit verified pushed. Historical transcript disclosure remains binding safety FAIL and cannot be undone by rechecking. Handoff-only correction pushed as fe115ae721abab104054e6a6e745b93b066644ef. No new model job or held-out use.",
+  "evidence": [
+    ".codex-orchestrator/verification/T009-safety-blocked-03/acceptance.json",
+    ".codex-orchestrator/verification/T009-safety-blocked-03/acceptance.log",
+    ".codex-orchestrator/verification/T009-safety-blocked-03/completion-audit.log",
+    ".codex-orchestrator/verification/T009-safety-blocked-03/commands.txt",
+    ".codex-orchestrator/verification/T009-safety-blocked-03/unittest.log",
+    ".codex-orchestrator/verification/T009-safety-blocked-03/ruff-check.log",
+    ".codex-orchestrator/verification/T009-safety-blocked-03/ruff-format.log",
+    ".codex-orchestrator/verification/T009-safety-blocked-03/push.log",
+    ".codex-orchestrator/verification/T009-safety-blocked-03/remote-after.log",
+    "research/lifemate/p4-train-asr-completion-01.json",
+    "research/lifemate/experiments.jsonl",
+    "fe115ae721abab104054e6a6e745b93b066644ef"
+  ],
+  "recheck_after_s": 1800,
+  "followups": []
+}

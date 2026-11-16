@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-11-02T18:55:26+07:00",
+  "source_sha256": {
+    "scripts/completion_trainer.py": "b6d8950908d162182631b3cbe34d87aa16443a87eb9114b325c482e08f6148c5",
+    "scripts/completion_loss.py": "aeb84f5f45088ce519940d59f434518b946187ff73dae78688fb8f7916590c8c",
+    "scripts/training_checkpoint.py": "7194fd3182a4220b83f0b706c39d7634db6508816e1078ba4d6cc3c05d96dfc0",
+    "scripts/completion_dataset.py": "41513dd2227f183b7513642f9143ee8f29c26316f8930023af24ffaaf1b0201b",
+    "tests/test_completion_trainer.py": "cd70e99ecdccad34ee22393ab624226b4b2f0b31f53531e8915fea21195e6985",
+    "tests/test_completion_loss.py": "19c7ab388045924558b1a973c7a3bc4ec8fa39f6293a91010a0af7b53a7d50fe",
+    "tests/test_training_checkpoint.py": "540671777f1840ae5821f6194d02a54e881212268d0cb145c96459c6e786b4df"
+  },
+  "protected_sha256": {
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    ".codex-orchestrator/queue.json": "4f5fab16302786d0778b116659268c54d45d01b007545fc701f745edd1feef9f",
+    "research/lifemate/codex-cli-resume-prompt.md": "a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f",
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "src/lifemate/argument_normalization.py": "8c41879351ceb39a050628f1538559b8d10eebaec794be78a59d19f36ac49059",
+    "src/lifemate/asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "src/lifemate/backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "src/lifemate/cli.py": "cf4d01dc375d55ef6c278fd98ebfe610606f8757e39942e1ae3edbd36f6bb071",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "src/lifemate/native_agent.py": "8d791501a972e852e3985128a520848256158c51a6ca9e3cb356085968d1c17c",
+    "src/lifemate/pipeline.py": "7c4655c52512f30956935d382c181eb7d1af6333bdadb718f376d0f655d7108d",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "checks": {
+    "completion-tests": {
+      "command": ".venv-full/bin/python -m unittest discover -s tests -p 'test_completion*.py' -v",
+      "exit_code": 0,
+      "tests": 25,
+      "seconds": 0.812,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/completion-tests.log",
+      "sha256": "a58ec844b6d8bd0f72c67f0df8d56653e7748a089a4c3e8dc92241e2cf1e09bf"
+    },
+    "unittest": {
+      "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests",
+      "exit_code": 0,
+      "tests": 225,
+      "seconds": 2.058,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/unittest.log",
+      "sha256": "370f9a73a5e3a3c7b7e82fd582da2adce63afdcfe47e8373e3b8207bb796489d"
+    },
+    "ruff-check": {
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/ruff-check.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "ruff-format": {
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/ruff-format.log",
+      "sha256": "567cf9662cb4d79c3e23b3904f6b02d25d7ae3d1f3da6155dd946d1e871cad4e"
+    }
+  },
+  "handoff_lines": 149,
+  "report": "research/lifemate/p5-completion-trainer-02.json"
+}

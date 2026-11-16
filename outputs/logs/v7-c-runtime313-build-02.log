@@ -1,0 +1,317 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.51kB done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 2)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 55B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/9] FROM docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+#5 resolve docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49 done
+#5 DONE 0.0s
+
+#6 [python-runtime 1/1] FROM docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+#6 resolve docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 23.05kB done
+#7 DONE 0.0s
+
+#8 [stage-1 4/9] COPY --from=python-runtime /usr/local/ /usr/local/
+#8 CACHED
+
+#9 [stage-1 2/9] WORKDIR /opt/lifemate
+#9 CACHED
+
+#10 [stage-1 3/9] COPY gate-constraints.txt ./
+#10 CACHED
+
+#11 [stage-1 5/9] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libexpat1 libffi8 libssl3t64 libbz2-1.0 liblzma5 zlib1g libsqlite3-0 libreadline8t64 libncursesw6 libuuid1 && rm -rf /var/lib/apt/lists/* && ldconfig
+#11 CACHED
+
+#12 [stage-1 6/9] RUN python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch==2.11.0+cu130 --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple
+#12 2.629 Looking in indexes: https://download.pytorch.org/whl/cu130, https://pypi.org/simple
+#12 3.007 Collecting torch==2.11.0+cu130
+#12 3.173   Downloading torch-2.11.0%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (29 kB)
+#12 3.268 Collecting filelock (from torch==2.11.0+cu130)
+#12 3.446   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+#12 3.515 Collecting typing-extensions>=4.10.0 (from torch==2.11.0+cu130)
+#12 3.558   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#12 3.710 Collecting setuptools<82 (from torch==2.11.0+cu130)
+#12 3.751   Downloading setuptools-81.0.0-py3-none-any.whl.metadata (6.6 kB)
+#12 3.817 Collecting sympy>=1.13.3 (from torch==2.11.0+cu130)
+#12 3.854   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+#12 3.941 Collecting networkx>=2.5.1 (from torch==2.11.0+cu130)
+#12 3.996   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+#12 4.208 Collecting jinja2 (from torch==2.11.0+cu130)
+#12 4.246   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#12 4.368 Collecting fsspec>=0.8.5 (from torch==2.11.0+cu130)
+#12 4.404   Downloading fsspec-2025.12.0-py3-none-any.whl.metadata (10 kB)
+#12 5.259 Collecting cuda-toolkit==13.0.2 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 5.299   Downloading cuda_toolkit-13.0.2-py2.py3-none-any.whl.metadata (9.4 kB)
+#12 7.145 Collecting cuda-bindings<14,>=13.0.3 (from torch==2.11.0+cu130)
+#12 7.180   Downloading cuda_bindings-13.0.3-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#12 7.271 Collecting nvidia-cudnn-cu13==9.19.0.56 (from torch==2.11.0+cu130)
+#12 7.314   Downloading nvidia_cudnn_cu13-9.19.0.56-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+#12 7.396 Collecting nvidia-cusparselt-cu13==0.8.0 (from torch==2.11.0+cu130)
+#12 7.442   Downloading nvidia_cusparselt_cu13-0.8.0-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+#12 7.534 Collecting nvidia-nccl-cu13==2.28.9 (from torch==2.11.0+cu130)
+#12 7.574   Downloading nvidia_nccl_cu13-2.28.9-py3-none-manylinux_2_18_x86_64.whl.metadata (2.0 kB)
+#12 7.660 Collecting nvidia-nvshmem-cu13==3.4.5 (from torch==2.11.0+cu130)
+#12 7.707   Downloading nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.1 kB)
+#12 7.820 Collecting triton==3.6.0 (from torch==2.11.0+cu130)
+#12 7.856   Downloading triton-3.6.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+#12 7.961 Collecting nvidia-cublas==13.1.0.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 7.998   Downloading nvidia_cublas-13.1.0.3-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+#12 8.096 Collecting nvidia-cuda-runtime==13.0.96.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 8.135   Downloading nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+#12 8.231 Collecting nvidia-cufft==12.0.0.61.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 8.268   Downloading nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+#12 8.368 Collecting nvidia-cufile==1.15.1.6.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 8.409   Downloading nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+#12 8.512 Collecting nvidia-cuda-cupti==13.0.85.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 8.552   Downloading nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl.metadata (1.7 kB)
+#12 8.657 Collecting nvidia-curand==10.4.0.35.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 8.699   Downloading nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+#12 8.798 Collecting nvidia-cusolver==12.0.4.66.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 8.838   Downloading nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+#12 8.929 Collecting nvidia-cusparse==12.6.3.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 8.967   Downloading nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+#12 9.068 Collecting nvidia-nvjitlink==13.0.88.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 9.114   Downloading nvidia_nvjitlink-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+#12 9.212 Collecting nvidia-cuda-nvrtc==13.0.88.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 9.251   Downloading nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+#12 9.364 Collecting nvidia-nvtx==13.0.85.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.11.0+cu130)
+#12 9.403   Downloading nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.8 kB)
+#12 10.26 Collecting cuda-pathfinder~=1.1 (from cuda-bindings<14,>=13.0.3->torch==2.11.0+cu130)
+#12 10.30   Downloading cuda_pathfinder-1.8.4-py3-none-any.whl.metadata (1.9 kB)
+#12 10.37 Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.11.0+cu130)
+#12 10.41   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+#12 10.55 Collecting MarkupSafe>=2.0 (from jinja2->torch==2.11.0+cu130)
+#12 10.60   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#12 10.88 Downloading torch-2.11.0%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl (531.1 MB)
+#12 58.04    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 531.1/531.1 MB 11.4 MB/s  0:00:47
+#12 58.09 Downloading cuda_toolkit-13.0.2-py2.py3-none-any.whl (2.4 kB)
+#12 58.14 Downloading nvidia_cudnn_cu13-9.19.0.56-py3-none-manylinux_2_27_x86_64.whl (366.1 MB)
+#12 91.43    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 366.1/366.1 MB 11.1 MB/s  0:00:33
+#12 91.47 Downloading nvidia_cusparselt_cu13-0.8.0-py3-none-manylinux2014_x86_64.whl (169.9 MB)
+#12 106.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 169.9/169.9 MB 11.3 MB/s  0:00:14
+#12 106.7 Downloading nvidia_nccl_cu13-2.28.9-py3-none-manylinux_2_18_x86_64.whl (196.5 MB)
+#12 124.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 196.5/196.5 MB 11.2 MB/s  0:00:17
+#12 124.3 Downloading nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (60.4 MB)
+#12 129.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.4/60.4 MB 11.0 MB/s  0:00:05
+#12 129.8 Downloading triton-3.6.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (188.3 MB)
+#12 146.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 188.3/188.3 MB 11.6 MB/s  0:00:16
+#12 146.0 Downloading cuda_bindings-13.0.3-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (11.9 MB)
+#12 147.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.9/11.9 MB 11.8 MB/s  0:00:01
+#12 147.1 Downloading cuda_pathfinder-1.8.4-py3-none-any.whl (62 kB)
+#12 147.1 Downloading nvidia_cublas-13.1.0.3-py3-none-manylinux_2_27_x86_64.whl (423.1 MB)
+#12 184.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 423.1/423.1 MB 11.6 MB/s  0:00:36
+#12 184.1 Downloading nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl (10.7 MB)
+#12 185.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 11.4 MB/s  0:00:00
+#12 185.1 Downloading nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (90.2 MB)
+#12 192.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.2/90.2 MB 12.1 MB/s  0:00:07
+#12 192.6 Downloading nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
+#12 192.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 13.2 MB/s  0:00:00
+#12 192.8 Downloading nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (214.1 MB)
+#12 211.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 214.1/214.1 MB 11.6 MB/s  0:00:18
+#12 211.4 Downloading nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+#12 211.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 11.7 MB/s  0:00:00
+#12 211.5 Downloading nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl (59.5 MB)
+#12 216.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.5/59.5 MB 11.9 MB/s  0:00:04
+#12 216.6 Downloading nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl (200.9 MB)
+#12 233.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.9/200.9 MB 12.1 MB/s  0:00:16
+#12 233.2 Downloading nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (145.9 MB)
+#12 245.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 145.9/145.9 MB 11.7 MB/s  0:00:12
+#12 245.8 Downloading nvidia_nvjitlink-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (40.7 MB)
+#12 249.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.7/40.7 MB 11.8 MB/s  0:00:03
+#12 249.3 Downloading nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (148 kB)
+#12 249.3 Downloading setuptools-81.0.0-py3-none-any.whl (1.1 MB)
+#12 249.4    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 11.5 MB/s  0:00:00
+#12 249.4 Downloading fsspec-2025.12.0-py3-none-any.whl (201 kB)
+#12 249.5 Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+#12 249.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 10.5 MB/s  0:00:00
+#12 249.8 Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+#12 250.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 11.8 MB/s  0:00:00
+#12 250.3 Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#12 250.4    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 10.8 MB/s  0:00:00
+#12 250.4 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#12 250.5 Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+#12 250.5 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#12 250.6 Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+#12 255.9 Installing collected packages: nvidia-cusparselt-cu13, mpmath, cuda-toolkit, typing-extensions, triton, sympy, setuptools, nvidia-nvtx, nvidia-nvshmem-cu13, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-curand, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cublas, networkx, MarkupSafe, fsspec, filelock, cuda-pathfinder, nvidia-cusparse, nvidia-cufft, nvidia-cudnn-cu13, jinja2, cuda-bindings, nvidia-cusolver, torch
+#12 279.8 
+#12 279.8 Successfully installed MarkupSafe-3.0.4 cuda-bindings-13.0.3 cuda-pathfinder-1.8.4 cuda-toolkit-13.0.2 filelock-4.2.4 fsspec-2025.12.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 nvidia-cublas-13.1.0.3 nvidia-cuda-cupti-13.0.85 nvidia-cuda-nvrtc-13.0.88 nvidia-cuda-runtime-13.0.96 nvidia-cudnn-cu13-9.19.0.56 nvidia-cufft-12.0.0.61 nvidia-cufile-1.15.1.6 nvidia-curand-10.4.0.35 nvidia-cusolver-12.0.4.66 nvidia-cusparse-12.6.3.3 nvidia-cusparselt-cu13-0.8.0 nvidia-nccl-cu13-2.28.9 nvidia-nvjitlink-13.0.88 nvidia-nvshmem-cu13-3.4.5 nvidia-nvtx-13.0.85 setuptools-81.0.0 sympy-1.14.0 torch-2.11.0+cu130 triton-3.6.0 typing-extensions-4.16.0
+#12 279.8 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 279.8 
+#12 279.8 [notice] A new release of pip is available: 26.2.1 -> 26.3
+#12 279.8 [notice] To update, run: pip install --upgrade pip
+#12 DONE 280.1s
+
+#13 [stage-1 7/9] RUN python -m pip uninstall -y causal-conv1d && python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt transformers==5.13.0 tokenizers==0.22.2 accelerate==1.12.0 numpy==2.1.3 huggingface-hub==1.10.1 flash-linear-attention==0.6.0 fla-core==0.6.0
+#13 1.281 WARNING: Skipping causal-conv1d as it is not installed.
+#13 1.281 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 3.012 Collecting transformers==5.13.0
+#13 3.196   Downloading transformers-5.13.0-py3-none-any.whl.metadata (32 kB)
+#13 3.496 Collecting tokenizers==0.22.2
+#13 3.532   Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+#13 3.588 Collecting accelerate==1.12.0
+#13 3.632   Downloading accelerate-1.12.0-py3-none-any.whl.metadata (19 kB)
+#13 3.953 Collecting numpy==2.1.3
+#13 3.988   Downloading numpy-2.1.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+#13 4.089 Collecting huggingface-hub==1.10.1
+#13 4.126   Downloading huggingface_hub-1.10.1-py3-none-any.whl.metadata (14 kB)
+#13 4.398 Collecting flash-linear-attention==0.6.0
+#13 4.439   Downloading flash_linear_attention-0.6.0-py3-none-any.whl.metadata (44 kB)
+#13 4.939 Collecting fla-core==0.6.0
+#13 4.987   Downloading fla_core-0.6.0-py3-none-any.whl.metadata (44 kB)
+#13 5.049 Collecting packaging>=20.0 (from transformers==5.13.0)
+#13 5.092   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+#13 5.175 Collecting pyyaml>=5.1 (from transformers==5.13.0)
+#13 5.210   Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+#13 5.748 Collecting regex>=2025.10.22 (from transformers==5.13.0)
+#13 5.787   Downloading regex-2025.11.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+#13 5.839 Collecting typer (from transformers==5.13.0)
+#13 5.879   Downloading typer-0.27.3-py3-none-any.whl.metadata (16 kB)
+#13 6.044 Collecting safetensors>=0.8.0 (from transformers==5.13.0)
+#13 6.087   Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+#13 6.150 Collecting tqdm>=4.60 (from transformers==5.13.0)
+#13 6.188   Downloading tqdm-4.67.3-py3-none-any.whl.metadata (57 kB)
+#13 6.206 Requirement already satisfied: filelock>=3.10.0 in /usr/local/lib/python3.13/site-packages (from huggingface-hub==1.10.1) (4.2.4)
+#13 6.207 Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/site-packages (from huggingface-hub==1.10.1) (2025.12.0)
+#13 6.290 Collecting hf-xet<2.0.0,>=1.4.3 (from huggingface-hub==1.10.1)
+#13 6.333   Downloading hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+#13 6.381 Collecting httpx<1,>=0.23.0 (from huggingface-hub==1.10.1)
+#13 6.422   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#13 6.429 Requirement already satisfied: typing-extensions>=4.1.0 in /usr/local/lib/python3.13/site-packages (from huggingface-hub==1.10.1) (4.16.0)
+#13 6.552 Collecting psutil (from accelerate==1.12.0)
+#13 6.588   Downloading psutil-5.9.5-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+#13 6.602 Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.13/site-packages (from accelerate==1.12.0) (2.11.0+cu130)
+#13 6.644 Collecting einops (from fla-core==0.6.0)
+#13 6.684   Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+#13 6.929 Collecting anyio (from httpx<1,>=0.23.0->huggingface-hub==1.10.1)
+#13 6.968   Downloading anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+#13 7.022 Collecting certifi (from httpx<1,>=0.23.0->huggingface-hub==1.10.1)
+#13 7.062   Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+#13 7.124 Collecting httpcore==1.* (from httpx<1,>=0.23.0->huggingface-hub==1.10.1)
+#13 7.165   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#13 7.248 Collecting idna (from httpx<1,>=0.23.0->huggingface-hub==1.10.1)
+#13 7.287   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#13 7.340 Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.23.0->huggingface-hub==1.10.1)
+#13 7.379   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#13 7.400 Requirement already satisfied: setuptools<82 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->accelerate==1.12.0) (81.0.0)
+#13 7.401 Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->accelerate==1.12.0) (1.14.0)
+#13 7.402 Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->accelerate==1.12.0) (3.7)
+#13 7.402 Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->accelerate==1.12.0) (3.1.6)
+#13 7.403 Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (13.0.2)
+#13 7.404 Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->accelerate==1.12.0) (13.0.3)
+#13 7.405 Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->accelerate==1.12.0) (9.19.0.56)
+#13 7.406 Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->accelerate==1.12.0) (0.8.0)
+#13 7.406 Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->accelerate==1.12.0) (2.28.9)
+#13 7.407 Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->accelerate==1.12.0) (3.4.5)
+#13 7.408 Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.13/site-packages (from torch>=2.0.0->accelerate==1.12.0) (3.6.0)
+#13 7.419 Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (13.1.0.3)
+#13 7.420 Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (13.0.96)
+#13 7.421 Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (12.0.0.61)
+#13 7.422 Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (1.15.1.6)
+#13 7.423 Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (13.0.85)
+#13 7.424 Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (10.4.0.35)
+#13 7.424 Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (12.0.4.66)
+#13 7.425 Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (12.6.3.3)
+#13 7.426 Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (13.0.88)
+#13 7.427 Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (13.0.88)
+#13 7.428 Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch>=2.0.0->accelerate==1.12.0) (13.0.85)
+#13 7.435 Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/site-packages (from cuda-bindings<14,>=13.0.3->torch>=2.0.0->accelerate==1.12.0) (1.8.4)
+#13 7.449 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/site-packages (from sympy>=1.13.3->torch>=2.0.0->accelerate==1.12.0) (1.3.0)
+#13 7.456 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.13/site-packages (from jinja2->torch>=2.0.0->accelerate==1.12.0) (3.0.4)
+#13 7.497 Collecting shellingham>=1.3.0 (from typer->transformers==5.13.0)
+#13 7.532   Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+#13 7.597 Collecting rich>=13.8.0 (from typer->transformers==5.13.0)
+#13 7.633   Downloading rich-13.9.4-py3-none-any.whl.metadata (18 kB)
+#13 7.676 Collecting annotated-doc>=0.0.2 (from typer->transformers==5.13.0)
+#13 7.713   Downloading annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+#13 7.768 Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer->transformers==5.13.0)
+#13 7.812   Downloading markdown_it_py-4.2.0-py3-none-any.whl.metadata (7.4 kB)
+#13 7.869 Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.8.0->typer->transformers==5.13.0)
+#13 7.907   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#13 7.956 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers==5.13.0)
+#13 7.993   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#13 8.044 Downloading transformers-5.13.0-py3-none-any.whl (11.5 MB)
+#13 9.683    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.5/11.5 MB 7.3 MB/s  0:00:01
+#13 9.727 Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+#13 9.990    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 12.3 MB/s  0:00:00
+#13 10.03 Downloading huggingface_hub-1.10.1-py3-none-any.whl (642 kB)
+#13 10.09    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 642.6/642.6 kB 12.9 MB/s  0:00:00
+#13 10.13 Downloading accelerate-1.12.0-py3-none-any.whl (380 kB)
+#13 10.20 Downloading numpy-2.1.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.0 MB)
+#13 11.44    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.0/16.0 MB 13.0 MB/s  0:00:01
+#13 11.48 Downloading flash_linear_attention-0.6.0-py3-none-any.whl (403 kB)
+#13 11.56 Downloading fla_core-0.6.0-py3-none-any.whl (1.1 MB)
+#13 11.65    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 12.2 MB/s  0:00:00
+#13 11.69 Downloading hf_xet-1.7.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.2 MB)
+#13 12.06    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 11.7 MB/s  0:00:00
+#13 12.10 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#13 12.15 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#13 12.19 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#13 12.24 Downloading packaging-26.3-py3-none-any.whl (129 kB)
+#13 12.28 Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+#13 12.35    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 12.9 MB/s  0:00:00
+#13 12.39 Downloading regex-2025.11.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (803 kB)
+#13 12.45    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 803.5/803.5 kB 15.3 MB/s  0:00:00
+#13 12.49 Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+#13 12.57 Downloading tqdm-4.67.3-py3-none-any.whl (78 kB)
+#13 12.62 Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+#13 12.66 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#13 12.71 Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+#13 12.76 Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+#13 12.81 Downloading psutil-5.9.5-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (282 kB)
+#13 12.87 Downloading typer-0.27.3-py3-none-any.whl (123 kB)
+#13 12.93 Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+#13 12.98 Downloading rich-13.9.4-py3-none-any.whl (242 kB)
+#13 13.04 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#13 13.16    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 10.7 MB/s  0:00:00
+#13 13.23 Downloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+#13 13.28 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#13 13.32 Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+#13 13.65 Installing collected packages: tqdm, shellingham, safetensors, regex, pyyaml, pygments, psutil, packaging, numpy, mdurl, idna, hf-xet, h11, einops, certifi, annotated-doc, markdown-it-py, httpcore, fla-core, anyio, rich, httpx, typer, huggingface-hub, tokenizers, accelerate, transformers, flash-linear-attention
+#13 23.18 
+#13 23.19 Successfully installed accelerate-1.12.0 annotated-doc-0.0.5 anyio-4.15.1 certifi-2026.10.23 einops-0.8.2 fla-core-0.6.0 flash-linear-attention-0.6.0 h11-0.16.0 hf-xet-1.7.0 httpcore-1.0.9 httpx-0.28.1 huggingface-hub-1.10.1 idna-3.20 markdown-it-py-4.2.0 mdurl-0.1.2 numpy-2.1.3 packaging-26.3 psutil-5.9.5 pygments-2.21.0 pyyaml-6.0.3 regex-2025.11.3 rich-13.9.4 safetensors-0.8.0 shellingham-1.5.4 tokenizers-0.22.2 tqdm-4.67.3 transformers-5.13.0 typer-0.27.3
+#13 23.19 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 23.19 
+#13 23.19 [notice] A new release of pip is available: 26.2.1 -> 26.3
+#13 23.19 [notice] To update, run: pip install --upgrade pip
+#13 DONE 23.4s
+
+#14 [stage-1 8/9] COPY release.json cuda_release_entrypoint.py ./
+#14 DONE 0.1s
+
+#15 [stage-1 9/9] RUN python -c "import json; from cuda_release_entrypoint import verify_runtime; print(verify_runtime(json.load(open('release.json'))['runtime'], structural=True))"
+#15 3.053 {'python_version': '3.13.16', 'torch_version': '2.11.0+cu130', 'cuda_version': '13.0', 'packages': {'transformers': '5.13.0', 'tokenizers': '0.22.2', 'accelerate': '1.12.0', 'numpy': '2.1.3'}}
+#15 DONE 3.5s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 81.6s done
+#16 exporting manifest sha256:d0b0137225c831049b8870d43699f27a21462b99c6f6bb371ff3623e78945e25 done
+#16 exporting config sha256:fe462c646b513ed34a1aefab9bd6458d25c2adcc2990799380ca4d2cc477afb2 done
+#16 exporting attestation manifest sha256:8b167429f760209831e4285fcd0d0e52c88d900ff39ce0be4b747d4a46b5970d done
+#16 exporting manifest list sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171 done
+#16 naming to docker.io/library/lifemate-runtime:v7-c-py313-02 done
+#16 DONE 81.6s
+
+ [33m2 warnings found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+ - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 2)
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/xeg5vz5bgykyk85t8zuxy58wq

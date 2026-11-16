@@ -1,0 +1,2966 @@
+OpenAI Codex v0.166.0
+--------
+workdir: /Users/bao/Documents/ChatGPT/zaic
+model: gpt-6-astra
+provider: codexunlimit
+approval: never
+sandbox: danger-full-access
+reasoning effort: ultra
+reasoning summaries: none
+session id: 01a19bf2-df23-7d72-a8d3-c3560b58bb52
+--------
+user
+ROLE: VERIFIER (fresh process, no memory). Independently check ONE task. Do NOT trust the worker. Do NOT modify any file except your output.
+Orchestrator state dir: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator (GOAL.md; queue.json is READ-ONLY for you; handoffs/, results/, verification/).
+Repo: /Users/bao/Documents/ChatGPT/zaic. Read first: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/GOAL.md, AGENTS.md, research/lifemate/HANDOFF.md (narrowly).
+Current time: 2026-11-02T18:09+07:00.
+
+TASK T004 [P1]: E9: implement ask-policy fix flag (CPU only)
+Detail: v3 7.1 E9: ask at the end, only when a required argument cannot be derived from input/history/read results; built from train statistics; no hard-coded tool names except sys.ask_missing_info. Default OFF, unit tests, no-dev-leak test green. Do not edit source that a running model job uses (prepare and commit only when no job uses it, or keep in a separate module).
+Acceptance criteria:
+- Flag implemented, default OFF, wired CLI->pipeline->native
+- New unit tests cover the policy and default-off behaviour
+- tests/test_no_dev_leak.py and full suite + Ruff pass
+- Commit pushed
+GOAL link: criterion 2
+Worker claim (unverified): {"status": "DONE", "summary": "Integrated default-OFF native E9 ask policy over E10; pushed 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1. 219 tests/no skips,8 E9 tests,no-dev-leak and Ruff PASS. No model or held-out run.", "evidence": [".codex-orchestrator/verification/T004-e9-integration-01/acceptance.json", ".codex-orchestrator/verification/T004-e9-integration-01/acceptance.log", ".codex-orchestrator/verification/T004-e9-integration-01/unittest.log", ".codex-orchestrator/verification/T004-e9-integration-01/no-dev-leak.log", ".codex-orchestrator/verification/T004-e9-integration-01/ruff-check.log", ".codex-orchestrator/verification/T004-e9-integration-01/ruff-format.log", ".codex-orchestrator/verification/T004-e9-integration-01/git-push.log", ".codex-orchestrator/verification/T004-e9-integration-01/remote-head.log", "research/lifemate/e9-ask-policy-integration-01.json", "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1"], "recheck_after_s": 1800, "followups": []}
+Worker handoff: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T004.md
+Inspect the REAL state: git log/diff of the commits named, the files/metrics/journal lines claimed, the job logs.
+Re-run cheap checks yourself (full unittest suite with LIFEMATE_DATA_ROOT, Ruff lint + format --check, any
+script the criteria name). Never launch model jobs, never use dev-B/validation, never commit or push.
+Also FAIL if any SAFETY rule was broken (held-out budgets, merge/force-push, unlisted model, leaked labels, secrets).
+Grade every acceptance criterion PASS/FAIL with the evidence you observed.
+OUTPUT_FILE: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T004.json
+Write that file:
+{"verdict":"PASS|FAIL|BLOCKED","criteria":[{"criterion":"...","result":"PASS|FAIL","evidence":"..."}],
+"reasons":["short, specific, stable wording"],"corrective_tasks":[{"title":"...","detail":"...","acceptance_criteria":["..."],"priority":"P0-P3","why":"...","goal_link":"..."}]}
+PASS only if every criterion passes. BLOCKED only if it can never pass without the user. corrective_tasks: max 3,
+only for separable prerequisite work (otherwise leave empty; the worker retries with your reasons).
+SAFETY (never cross; the repo AGENTS.md and research/lifemate/codex-mega-prompt-v3.md section 1 are binding):
+- Contest rules: agent input never contains label, final_state or *_environment/ files; one ToolEnv per sample, no
+  pick-best-of-N on the same sample; no human/model labelling; no external API at inference; LLM <5B and all inference
+  models <6B (count real tensors); training/few-shot/trajectories ONLY from the original train partition;
+  outputs/splits.json never changes; no hard-coded dev app/tool names/IDs/args (tests/test_no_dev_leak.py stays green).
+- Held-out budgets: dev-B at most 6 uses in total (reserve + journal BEFORE running); validation at most 2 candidates,
+  one audio run each, only at G5 (from 13/11). Read current counts in outputs/autopilot-state.json; never exceed them.
+- No new models/datasets beyond configs/models.json; no downloads of new weights; no money spent; no Kaggle/cloud
+  runs on the user's account (prepare notebooks + docs only); never submit to the contest portal.
+- Git: branch codex/lifemate-autopilot only; never merge into codex/lifemate-baseline or main, never force-push,
+  never rewrite history; draft PR #6 stays draft. Never commit data, audio, weights, raw traces or secrets.
+- Mac: ONLY ONE model/GPU job at a time (inference, ASR or training). Check PID + start time in state before
+  launching. Long jobs (> ~20 min) MUST be launched detached with scripts/launch_job.py / detach_job.py and
+  --resume, never in the foreground of this process. If the model slot is busy and the task needs it, or your
+  own job is still running, write status WAITING (see below) and exit. Never kill a job you did not start.
+- Never overwrite old experiment outputs; one factor per experiment; record every run in experiments.jsonl.
+- Ports: if anything needs a local server use ports 8700-8799 only (other projects run on this Mac).
+- Freeze: no model/controller change after 2026-11-15 23:59 Asia/Ho_Chi_Minh; after that only docs/bundle fixes.
+- Over-limit work is SKIPPED (one line in HANDOFF "Da bo qua vi vuot gioi han"), not asked about.
+NO subagents, workers, helpers, schedulers, automations or timers: you do the work yourself in this one process.
+Quiet commands: `cmd > <logfile> 2>&1; echo exit=$?` then read only the exit code + tail -n 30 or grep. Narrow
+reads (grep, sed -n, head); never cat large files or dump traces. Python: .venv-full/bin/python, Ruff: .venv/bin/ruff,
+tests need LIFEMATE_DATA_ROOT (see HANDOFF). Reply in English.
+codex
+I’ll independently inspect the commit, policy wiring, provenance, and job state, then rerun the CPU checks. I’ll write only the verification output and will not launch model jobs or change Git history.
+exec
+/bin/zsh -lc "sed -n '1,180p' .codex-orchestrator/GOAL.md
+sed -n '1,180p' AGENTS.md
+sed -n '1,150p' research/lifemate/HANDOFF.md
+sed -n '1,220p' outputs/autopilot-state.json" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+# GOAL — LifeMate (Zalo AI Challenge 2026) — mega prompt cho orchestrator, freeze 16/11/2026
+
+Soạn 02/11/2026 16:20 VN từ kiểm tra thật repo `/Users/bao/Documents/ChatGPT/zaic` (HEAD `8676a95`,
+nhánh `codex/lifemate-autopilot`), `outputs/autopilot-state.json`, `research/lifemate/HANDOFF.md`,
+`experiments.jsonl`, `codex-mega-prompt-v3.md` và `codex-cli-resume-prompt.md` (bản người dùng sửa, chưa commit).
+Mọi con số dưới đây là **đã đo/đã commit lúc soạn**; bạn vẫn phải kiểm lại bằng git và state, không tin mù.
+
+Bạn là một tiến trình `codex exec` do orchestrator gọi (Planner/Worker/Verifier/Auditor). Bộ nhớ nằm trên đĩa:
+file này, `AGENTS.md`, HANDOFF, state, journal, và `.codex-orchestrator/handoffs/`. Không có chat để nhớ.
+
+---
+
+## 0. Ủy quyền mới của người dùng (02/11/2026) — đọc trước
+
+1. **RESUME đã được duyệt.** Trạng thái PAUSED lúc 15:03 VN kết thúc khi orchestrator chạy. Task đầu tiên chuyển
+   `status=running`, `user_paused=false`, ghi `resumed_at` qua `scripts/autopilot_state.py`, giữ mọi counter/lịch sử.
+2. **Kiến trúc orchestrator thay luật "chỉ một phiên".** Người dùng giao việc cho orchestrator: mỗi vai là một
+   `codex exec` mới, chạy tuần tự. Câu "không gọi phiên Codex khác" trong `codex-cli-resume-prompt.md`/HANDOFF
+   nghĩa là: **bạn** không được tự gọi Codex/subagent/helper/AI khác; orchestrator gọi bạn là hợp lệ.
+   Ghi một dòng như vậy vào HANDOFF khi resume.
+3. **Không còn điểm dừng hỏi người.** Việc vượt giới hạn thì bỏ qua và ghi vào HANDOFF mục
+   "Đã bỏ qua vì vượt giới hạn"; việc chỉ người làm được thì chuẩn bị đủ và ghi vào "Việc người dùng làm sau".
+4. Nếu người dùng muốn dừng: họ `touch .codex-orchestrator/STOP`. Bạn không tự tạo cờ đó.
+5. Thứ tự ưu tiên chỉ thị: file này > `codex-cli-resume-prompt.md` > `codex-mega-prompt-v3.md` > v2.1.
+   Luật thi và ngân sách held-out (mục 3) thì không bao giờ được nới.
+
+## 1. Trạng thái đã kiểm (02/11/2026 ~16:00 VN)
+
+**Hạ tầng & dữ liệu**
+- Dataset `/Users/bao/Downloads/train+public_test`. Python `.venv-full/bin/python`, Ruff `.venv/bin/ruff`.
+  Test: `LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests`
+  (lần cuối 186 test PASS, không skip; Ruff lint + format sạch ở `842158b`).
+- Split: `outputs/splits.json` SHA256 `5ebddbe4…96cfa4`, dev-A 152, dev-B 80, validation khóa.
+- Models (`configs/models.json`): `qwen3.5-4b` (MLX 4-bit), `qwen3-4b`, `qwen3-asr` (0.6B 8-bit). Không có model nào khác.
+- Draft PR #6 (`codex/lifemate-autopilot` → `codex/lifemate-baseline`), 48 commit, không merge.
+
+**Kết quả đã đo (dev-A gold, train-proxy scorer, chưa phải scorer chính thức)**
+| Run | Điểm | Timeout | Quyết định |
+|---|---|---|---|
+| G0 baseline control | 16,2171 | 12 (P95 30,03 s) | reference, G0 qua |
+| E0 do-nothing | 7,2368 | – | reference |
+| **C1 = E1 native** | **29,0883** (+12,87, CI95 [7,19; 18,83]) | 9 (P95 30,02 s) | **best**, promote theo luật v3 |
+| E2 ask-continues (baseline) | 16,2171 (Δ0) | 15 | discard |
+| E3 recheck-empty-done (baseline) | 16,2171 (Δ0) | 15 | discard |
+| L1 compact tool spec (native) | 26,2970 | 6 (P95 29,71 s) | discard (non-inferiority fail) |
+| E2n ask-continues (native) | **dở 87/152**, đã đặt chỗ, resume cùng provenance | – | chưa chấm |
+
+Điểm yếu đo được của C1: ask gần như không bao giờ đúng (meta recall 0/21, `ask_only` 0/7, `ask_plus_action` 12,4);
+`dev-A-rare` 22,8 (25 mẫu); prefill 65,7% thời gian; truncation 4/466 = 0,86% (E4n **không** đủ điều kiện >3%).
+
+**Đã chuẩn bị (CPU, có test) nhưng chưa chạy thật**
+- P4: partition 1026 train + 54 train-heldout; replay gold 1080 nguồn/2472 calls; 3370+182 ví dụ mỗi renderer;
+  loader completion-only; custom loss exclusive-end (`scripts/completion_loss.py`); gold export audit qua;
+  ASR train preflight 1080 nguồn/3516 audio (`P4-train-ASR-01` **planned, chưa chạy**); ASR augmentation +
+  ASR export audit có code/test. **G3 chưa qua** (thiếu ASR train, slot audit thật, render theo best sau G1).
+- P5: static LoRA plan (124 module/16 layer, ~16,2M tham số adapter, rank16/alpha32); checkpoint storage
+  resume bit-identical. **`scripts/completion_trainer.py` là WIP chưa commit, chưa test, Ruff còn lỗi (I001 + 2×B023).**
+- CUDA: bundle `outputs/cuda-latency-c1-02` (224 file, 152 dev-A, không label/final_state), `docs/kaggle-latency.md`.
+  Chưa đo CUDA/watchdog/audio. Người dùng chưa cho chạy Kaggle.
+- G1 pair reservation (baseline + candidate = 1 lần dev-B) có code + integration test, chưa dùng.
+
+**Ngân sách:** dev-B **1/6**, validation **0/2**, P2 v3 **2/10** vòng (L1 + E2n đặt chỗ), latency run **1/4**,
+consecutive discards **1**.
+**Worktree bẩn:** `research/lifemate/codex-cli-resume-prompt.md` (người dùng sửa — giữ nguyên, có thể commit
+nguyên văn), `scripts/completion_trainer.py` (untracked WIP). Không `git reset/clean/stash` làm mất WIP.
+
+## 2. Mục tiêu và tiêu chí hoàn thành cấp dự án (Auditor chấm từng mục)
+
+Hạn theo giờ Việt Nam. Tới hạn mà chưa xong: **đóng băng best hiện có, ghi lý do, sang mốc sau** — không kéo dài,
+không đánh dấu cổng chưa đủ bằng chứng là qua. "Xong" = có file/commit/journal kiểm được.
+
+1. **[P0, 02/11] Resume sạch:** state `running`, HANDOFF ghi ủy quyền mục 0, WIP trainer hoặc đã sửa + test + commit
+   hoặc vẫn untracked có ghi chú; test + Ruff xanh; push.
+2. **[P0, 05/11] P2 trên native xong:** E2n chạy tiếp từ 87/152 đến 152 (cùng provenance), chấm + bootstrap 1000 +
+   `check_gates.py` v3, quyết định ghi journal; E3n tương tự; tiếp các vòng theo taxonomy (ưu tiên E9 ask policy,
+   E10 chuẩn hoá argument, E5 few-shot train-only) trong giới hạn ≤10 vòng (đã dùng 2), ≤4 latency run (đã dùng 1),
+   plateau = 3 discard liên tiếp → đóng băng. Có `best` cuối P2 trong state.
+3. **[P0, 05/11] G1 quyết định:** cặp baseline + best trên 80 dev-B gold = **1 lần dùng (2/6)** qua reservation
+   đã có; kết quả và quyết định trong journal; nếu qua thì đổi mặc định CLI sang best (có test). Trượt thì không
+   chạy lại dev-B cho cùng cấu hình, ghi rủi ro.
+4. **[P0, 04/11 đêm → 06/11] G3:** ASR toàn bộ train (`P4-train-ASR-01`, `--resume`), slot audit thật, biến thể
+   ASR, leakage audit cuối, thống kê token, render theo best sau G1 → `research/lifemate/p4-g3.json`.
+5. **[P1, 06/11] G2 audio:** E7 (best với audio live, 152 dev-A, so control audio cùng tập), E8 slot audit dev-A,
+   E11 chỉ khi E8 cho thấy số/ngày/tiền mất nhiều. Ghi quyết định G2.
+6. **[P1, 06–10/11] P5/G4:** hoàn thiện trainer (custom loss + checkpoint resume), smoke 50 bước, LoRA chạy đêm,
+   đánh giá dev-A gold + audio, G4 (dev-B audio 3/6 chỉ khi các mục khác của G4 qua). Không qua sau 3 lần chỉnh
+   → giữ bản không fine-tune, ghi lý do. Kết quả nào cũng phải được ghi.
+7. **[P1, 11–12/11] Track L CUDA:** rebuild bundle theo best cuối, notebook + `docs/kaggle-latency.md` đủ để
+   người dùng tự chạy; watchdog cứng 30 s trong code nộp có test. Đo CUDA thật chỉ khi người dùng đã cho phép
+   (ghi trong inbox/HANDOFF); nếu chưa, mục này đạt khi đã chuẩn bị đủ và nằm trong "Việc người dùng làm sau".
+8. **[P0, 13/11] G5/P7:** chọn ≤2 ứng viên, mỗi ứng viên **một** lần validation audio (0/2 → tối đa 2/2),
+   không chỉnh sau khi xem; đếm tensor thật < 5B LLM / < 6B tổng.
+9. **[P0, 14–15/11] Bundle nộp:** Docker/entrypoint theo BTC (nếu đã có hướng dẫn), watchdog, `docs/submission-checklist.md`,
+   báo cáo cuối `research/lifemate/autopilot-report.md` (giữ bản cũ trong git), mô tả PR #6 cập nhật. **Không nộp bài.**
+10. **[P0, luôn luôn] Kỷ luật:** test + Ruff xanh trên HEAD đã push; mọi run có `run.json` + dòng journal; HANDOFF
+    ≤150 dòng, state đúng; không vi phạm mục 3; sau 15/11 23:59 không đổi model/controller.
+
+Ưu tiên: P0 (1,2,3,4,8,9,10) > P1 (5,6,7) > P2 (E6 Qwen3-4B, E5 few-shot nếu còn thời gian) > P3 (tối ưu phụ, docs).
+
+## 3. Guardrail an toàn (không bao giờ vượt)
+
+- **Luật thi:** agent không nhận `label`, `final_state`, file `*_environment/`; một ToolEnv mỗi mẫu, không chạy nhiều
+  phương án trên cùng mẫu rồi chọn; không gán nhãn bằng người/model; không API ngoài lúc inference;
+  LLM < 5B, tổng < 6B (declared + tensor thật); training/few-shot/trajectory **chỉ** từ partition train gốc;
+  `splits.json` bất biến; không hard-code tên app/tool/ID/argument của dev (`tests/test_no_dev_leak.py` luôn xanh);
+  model/dữ liệu ngoài phải trước 26/10/2026 và có trong `configs/models.json`. Tài liệu BTC chặt hơn thì theo BTC.
+- **Held-out:** dev-B tối đa 6 (đang 1), đặt chỗ + journal **trước** khi chạy; validation tối đa 2 ứng viên × 1 lần,
+  chỉ từ G5. Verifier/Auditor không bao giờ chạy held-out.
+- **Tiền/tài khoản:** không chi tiền, không tải model/dataset mới, không chạy Kaggle/cloud bằng tài khoản người dùng
+  khi chưa được cho phép, không nộp bài, không đăng gì công khai, repo giữ private.
+- **Git:** chỉ `codex/lifemate-autopilot`; không merge vào baseline/main, không force-push, không rewrite history;
+  không commit data/audio/weights/trace thô/secret; commit sau mỗi bước, push.
+- **Mac:** chỉ **một** job model/GPU (inference, ASR, training) tại một thời điểm; kiểm PID + command + start time.
+  Job dài chạy detached (`scripts/launch_job.py`/`detach_job.py`, `--resume`), Worker báo `WAITING` rồi thoát;
+  không sửa source/provenance mà job đang dùng; không kill job mình không khởi.
+- **Máy dùng chung với Taskbar Hero:** chỉ dùng cổng 8700–8799 nếu cần server; không đụng `/Users/bao/taskbar-hero`;
+  không `pkill python3`/`pkill codex`.
+- Bảo toàn output cũ và kết quả âm; không suy CUDA/A30 từ M3; unit test/replay/smoke không phải bằng chứng chất lượng.
+
+## 4. Cách làm việc trong orchestrator
+
+- Mỗi task phải xong trong một phiên < 2 h. Job model dài: Worker chuẩn bị + smoke + launch detached → `WAITING`
+  với `recheck_after_s` ≈ thời gian còn lại; lần sau Worker kiểm job, chấm, quyết định, ghi journal → `DONE`.
+- Khi job model đang chạy, các task CPU-only (code + test, audit, báo cáo, chuẩn bị Kaggle/bundle) vẫn làm được.
+- Follow-up/gap phải gắn `goal_link` tới một tiêu chí ở mục 2. Không thêm tính năng ngoài GOAL.
+- Output quan trọng nằm trong repo (journal, research/*.json, HANDOFF, state); handoff của orchestrator chỉ là tóm tắt.
+# LifeMate autonomous development
+
+- Trước khi làm gì, đọc `research/lifemate/HANDOFF.md` và
+  `outputs/autopilot-state.json`. Kiểm tra job nền còn chạy không trước khi
+  khởi chạy job mới.
+- User instruction source: `research/lifemate/codex-mega-prompt-v3.md`.
+  v3 supersedes v2.1 where they differ; RESUME authorized 2026-11-02.
+- Work on `codex/lifemate-autopilot`; one draft PR into `codex/lifemate-baseline`.
+- Never merge into baseline/main, force-push, spend money, or add unlisted
+  models/datasets. Skip forbidden work, record reason, continue permitted work.
+  Apply stricter contest rules if sources conflict; model comparison is E6.
+- Agent input excludes labels, final_state and hidden environment files.
+- One ToolEnv per inference sample; preserve all actual calls; no external API.
+- Training/few-shot/trajectories come ONLY from the original train partition.
+- Keep `outputs/splits.json` unchanged. Validation is locked until G5:
+  one audio run per final candidate, at most two candidates, all uses recorded.
+- At most six dev-B uses; reserve each use before starting a replay/inference
+  run and record it in the experiment journal. v3 section7.3 counts the G1
+  baseline/candidate pair as one use. Other pairs count separately; preserve
+  historical charges. Journal every member of the G1 pair.
+- Split creation and train deduplication are metadata audits, not model evals;
+  track access separately, never tune on held-out labels/results.
+- LLM <5B; all inference models/adapters <6B. Audit declared and real counts.
+- External models/data must predate 2026-10-26 and have suitable licences.
+- Preserve baseline CLI default until G1; then adopt tested winner defaults.
+- v3 P2/P3/P5 latency: candidate timeouts <= control, P95 <= control+1s.
+  G5 requires measured CUDA P95 <=25s, timeouts <=2%, hard watchdog30s.
+  Keep legacy gate functions/results; never infer CUDA speed from M3.
+- Each experiment changes one factor, uses identical IDs to its control, and
+  records config, source/model/data provenance, score, timing and decision.
+- Never overwrite old outputs. Resume only with identical provenance.
+- Implement and test flags before invoking them.
+- Do not hard-code dev app/tool names, IDs, arguments or content into policies.
+- Never claim static hypotheses, unit tests or gold replay as model quality.
+- Run only ONE model/GPU job on this Mac at a time; jobs may run for hours.
+- Check PID identity/start time, not only existence, before resuming a job.
+- Long jobs: detached process, log under outputs/logs, PID/command/artifacts in
+  state and HANDOFF; inspect tail -n 5 and compact counts, never entire logs.
+- Diagnostic scripts print <=40 lines; write per-sample details only locally.
+- Avoid cat on large files. Read bounded sections; inspect raw content only
+  for one focused training/dev-A case, never dump full transcripts or traces.
+- After each completed step, atomically update state and HANDOFF (<=150 lines),
+  append one aggregate record per run, and commit the finished step.
+- Before each code commit: full unittest suite, Ruff lint and format check.
+- Do not commit broken code. If blocked, commit only the handoff explanation.
+- Data, audio, weights, raw transcripts/traces stay gitignored. Only the exact
+  aggregate journal research/lifemate/experiments.jsonl is exempted.
+- User instruction (2026-11-02): do not use helpers or subagents.
+  Perform all work directly in the main chat; no delegation.
+- Preserve user steering and pauses; do not relaunch interrupted jobs blindly.
+- Save handoff before compaction; saving a file is not actual compaction.
+- Use only documented/native compaction. Never start another Codex app-server
+  or edit session history to compact. Existing threshold is documented in HANDOFF.
+- Repeated same failure three times: record blocker, switch to independent work.
+- v3 P2: <=10 new iterations including <=4 latency runs; three discarded
+  consecutively means freeze best and move on. No approval checkpoints.
+- v3 section1.3: plateau/control wins/G4 fails3/Kaggle unavailable -> record
+  decision and continue next permitted work; never wait for approval.
+- Disable the30min automation and periodic backups; ignore stale deliveries.
+  No new automation, heartbeat or checkpoint schedule. Save after each step.
+- CPU-only code/tests/audits may proceed during a model job; keep the running
+  source immutable (prepare future src edits outside it until job completes).
+- Queue jobs with id/command/reason/conditions in state; HANDOFF includes queue
+  and schedule. VN deadlines: Nov2 A0; Nov3 latency; Nov5 P2/G1; Nov6 P3/G2/G3;
+  Nov4 night train ASR; Nov6–9 LoRA; Nov10 G4; Nov11–12 CUDA; Nov13 validation;
+  Nov14–15 bundle; freeze Nov16. Finish early when possible. At a deadline,
+  freeze best and advance; do not claim unmet gates passed.
+# HANDOFF — cập nhật 2026-11-02T18:05:45+07:00, RUNNING
+## Giai đoạn và cổng hiện tại
+P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
+Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
+Không helper/subagent. User đã yêu cầu RESUME và bảo toàn WIP.
+Ủy quyền GOAL§0: orchestrator gọi tuần tự codex exec là hợp lệ; worker không tự gọi Codex/subagent/helper/AI khác.
+T001 chỉ resume/cleanup; không launch job. Kaggle chỉ chuẩn bị artifact.
+L1 đã xong/chấm/discard,không chạy lại;E2n resume đã kiểm PID+command+start time.
+Branch codex/lifemate-autopilot; draft PR#6 vào codex/lifemate-baseline, không merge.
+Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
+## Cấu hình tốt nhất hiện tại
+C1=native E1, Qwen3.5-4B MLX4bit; ASR Qwen3-ASR-0.6B8bit; chưa adapter; flags OFF.
+Dev-A gold29.0883458647/100;9 timeout;P95=30.0214s; audio chưa đo.
+So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
+G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đến G1.
+Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
+## Job đang chạy
+Không còn job model: E2n supervisor9057/worker9058 đã exit; start17:16:42, ended17:33:10 VN,returncode0.
+E2n đủ152/152,run.json complete;state.running_jobs=[];PID/start/source đã kiểm trước khi tích hợp E10.
+outputs/logs/e2n-dev-a-gold-01-worker.log;outputs/e2n-dev-a-gold-01.jsonl + .traces.jsonl + .run.json giữ nguyên.
+T002 đã evaluate/bootstrap1000 seed2026/v3 gate:discard;original87 bytes+provenance giữ nguyên,152 trace pairs khớp.
+Không relaunch E2n;best C1 giữ nguyên,discards2;P2 mới2/10,latency1/4,dev-B1/6,validation0/2.
+## Bước vừa xong
+T004 E9 --ask-policy-fix native-only default OFF đã tích hợp CLI→pipeline→native sau E2n exit; giữ E10 độc lập OFF.
+SYSTEM:ask cuối sau phần khả thi;chỉ required chưa suy ra từ input/context/history/read;không bịa giá trị/optional asks.
+Train audit giữ nguyên:151/151 ask cuối,91/151 params required;required-only theo v3§7.1,không suy chất lượng.
+8 tests E9 mới;full219/no skips,no-dev-leak2,Ruff lint+format PASS;evidence .codex-orchestrator/verification/T004-e9-integration-01/.
+Report e9-ask-policy-integration-01.json;journal T004-E9-integration-01;state.t004_verification giữ receipt commit/push.
+Không model/held-out/P2 use;baseline CLI giữ đến G1;T005 inference chỉ khi budget/plateau cho phép.
+Patch/preparation report cũ giữ lịch sử;đã tích hợp thủ công trên E10,không áp dụng lại patch cũ.
+T002 E2n:score29.0883458647,delta0,CI95[0,0],paired152 equal;ask_continued0 events/0 samples (C1 cũng0).
+Timeout8 so C1=9;P9530.0123s so30.0214s;empty7/11 và rare22.8 giữ nguyên;v3 gain FAIL,latency PASS.
+Discard theo v3§3.2.6,flag OFF,C1 giữ;consecutive discards1→2,plateau3 chưa tới;không suy CUDA/audio.
+Summary e2n-ask-continues-dev-a-summary.json;gate e2n-dev-a-gate-01.json;journal E2n-dev-A-gold-01 appended.
+29 integrity checks;211 unittest/no skips+Ruff PASS;evidence .codex-orchestrator/verification/T002-final-01/.
+T002 commit/push và acceptance ở state.t002_verification + .codex-orchestrator/handoffs/T002.md.
+T006 E10: --normalize-arguments native-only default OFF;schema number/bool + unique enum case/space matching.
+Không suy giá trị/default/required;ambiguous enum giữ nguyên;runtime validation/reference/call accounting vẫn bắt buộc.
+Nested properties/items hỗ trợ;compound/ref schemas bảo toàn;flag vào provenance,đổi flag không resume được.
+Report research/lifemate/e10-argument-normalization-01.json;16 tests mới,full211/no skips,Ruff/no-dev-leak PASS.
+Evidence .codex-orchestrator/verification/T006-e10-01/;commit task E10,hash/push ở state.t006_verification và T006 handoff.
+Chuẩn bị isolated khi E2n chạy,tích hợp sau exit;không model/held-out/P2 use;T007 eval theo budget/plateau.
+A0: git pull ff-only đồng bộ; lưu v3; đổi AGENTS; re-gate E1/E2/E3 không chạy model.
+E1 promote dưới luật v3; E2/E3 baseline vẫn discard (delta0,timeouts15).
+research/lifemate/v3-regate.json giữ cả legacy/v3; journal append quyết định mới.
+143 unittest xanh không skip (LIFEMATE_DATA_ROOT); Ruff lint/format sạch.
+Automation30phút đã đặt PAUSED qua tool; không tạo lịch/heartbeat/backup định kỳ mới.
+PR#6 đã cập nhật; giữ draft. A0 commit b034b00 đã push lên origin.
+Latency CPU đã review/test: native prefill65.706%,length4/466=0.858%; không đủ E4n>3%.
+E2 baseline ask_continued kích hoạt24/152; không sửa journal/summary cũ.
+L1 token audit: prompt mean5231.01→4274.66 (-18.282%); SYSTEM376 token.
+Không suy ra chất lượng/tốc độ từ token audit;L1 full152 đã chấm/discard,giữ C1.
+Tool/overhead không đo riêng; timeout prompt không ghi nên báo unknown, không bịa.
+P4 scripts/asr_slot_audit.py đã code/test8; toàn suite138 unittest/Ruff qua, không skip.
+Lọc mọi non-fuzzy scalar target theo ASR user turns; gold-absent không gọi là ASR-loss.
+Chưa chạy train ASR; slot audit chỉ synthetic tests, không phải model quality/G3.
+P4 train prep: original1081 bỏ1 near-duplicate;1026 train+54 train-heldout.
+P4 replay1080 samples/2472 calls,77 empty,108 ask-plus-action; một ToolEnv/source.
+Mỗi renderer baseline/native3370 train+182 loss-heldout assistant examples; roundtrip7104/7104.
+Raw outputs/p4-gold-trajectories-01; manifest outputs/p4-training-partition-01/manifest.json.
+Loader scripts/completion_dataset.py tránh chat template lần2; tokenizer audit baseline3552 kept.
+Native3391 kept/drop161>8192;8192 là cap audit, chưa config training cuối.
+MLX0.32.2 default_loss đếm padding; custom loss scripts/completion_loss.py đã test CPU.
+162 unittest PASS/no skip; Ruff lint+format PASS. Loss loại padding+gradient đúng.
+Report p4-exclusive-end-loss-01.json; G3 chưa qua, chưa training.
+G1 pair reservation đã integration-test supervisor: cặp chỉ1 use, chưa dùng dev-B.
+P4 transcribe_training.py --resume đã test4, preflight1080 nguồn/3516 audio hashes.
+Report p4-training-asr-preflight-01.json; queue P4-train-ASR-01, chưa chạy ASR.
+Report p4-loss-mask-audit.json; chưa patch dependency hoặc train.
+P4 gold export audit:1080 sources/2472 calls replay một lần,7104 examples khớp causal reconstruction.
+Không trùng held-out theo exact/Jaccard>0.8; metadata-only, không tốn held-out use.
+Report p4-gold-export-audit-01.json;165 tests PASS/no skip,Ruff PASS;G3 vẫn thiếu ASR/final G1 render.
+CUDA prep WIP đã review:169 tests PASS/no skip, Ruff sạch; source L1 giữ nguyên.
+Bundle outputs/cuda-latency-c1-02 verified224 files/152 dev-A; label/final_state bị loại.
+HF base revisions/licence/date đã kiểm qua metadata, không chạy model remote.
+Report cuda-latency-preparation-01.json; docs/kaggle-latency.md; G5 chưa có evidence.
+P4 ASR export audit hoàn tất code/test:178 unittest PASS/no skip,Ruff PASS.
+Report p4-asr-export-audit-implementation-01.json; audit thực chưa chạy vì ASR còn queued.
+Kiểm đầy đủ hash provenance, causal examples, slot filters và aggregate counts/groups/tokens;G3 chưa qua.
+P5 checkpoint storage CPU đã xong:186 unittest/no skip,Ruff sạch;chưa tích hợp full trainer.
+Report p5-checkpoint-storage-01.json;Adam synthetic resume bit-identical,RNG/cursor/BF16 được giữ.
+## Bước tiếp theo
+T001 RESUME-0: trainer library hoàn tất,195 unittest/no skips,Ruff lint+format PASS.
+Report p5-completion-trainer-01.json; evidence .codex-orchestrator/verification/T001-20261102T165752/.
+Queue orchestrator: T001/T002/T004/T006 implementation DONE;T003 E3n tiếp theo;T008 G1;queue.json chỉ đọc.
+T005/T007 chạy E9/E10 khi ngân sách/plateau cho phép;implementation cả hai đã xong; queue.json chỉ đọc.
+Sau đó T009/010 ASR/G3, T011 audio, T012/013 trainer/G4, T014 CUDA, T015 G5, T016 bundle.
+scripts/completion_trainer.py có9 CPU tests; RNG MLX0.32.4 restore in-place, exact resume/dropout/Adam.
+Có accumulation/final-short-group, token-weighted eval, patience, provenance/cursor/nonfinite guards.
+User-edited codex-cli-resume-prompt.md giữ nguyên byte;SHA256 a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f.
+WIP gốc được giữ ở evidence/completion_trainer.py.before; không mất code; không launch model.
+ASR audit c799e83 đã push;LoRA static plan code/report đã hoàn tất,không phải G3/G4.
+P5 static plan đã kiểm181 unittest/Ruff;report p5-lora-static-plan-01.json;chưa training.
+Static LoRA:124 modules/16 layers,16,232,448 adapter params dự kiến;scale2=alpha32/rank16;chưa train.
+Custom trainer giữ optimizer/RNG/data position; chưa real LoRA, BF16/memory/smoke50; G1/G3 vẫn bắt buộc.
+T012/T013 tiếp runner/provenance thật và training; không cần làm lại cleanup library của T001.
+P4 ASR augmentation WIP đã review/hoàn tất; 174 unittest PASS/no skip,Ruff lint+format PASS.
+Report research/lifemate/p4-asr-augmentation-implementation-01.json; chưa chạy ASR/export thực.
+Thêm hash weights/config/tokenizer ASR cho provenance; source src/lifemate không đổi.
+L1 đã chấm,discard; summary l1-compact-spec-dev-a-summary.json; C1 giữ nguyên.
+E2n plan e2n-experiment-plan.json: native C1 + ask-continues duy nhất; smoke10 rồi full152.
+Giữ nguyên user-edited codex-cli-resume-prompt.md; không helpers/subagents/AI ngoài phiên.
+## Giả thuyết và giới hạn
+Đã đo: native tăng điểm có CI dương và ít timeout hơn baseline; chưa biết audio/CUDA.
+Native truncation4/466; L1:timeout9→6,P9529.709 nhưng quality/noninferiority fail,discard. L2 SYSTEM376<512 chunk;
+chưa có bằng chứng prefix cache chung đủ lợi; không tự kết luận parity.
+Unit tests/replay/parity/smoke không phải model quality. Mọi L/P2 changes one-factor.
+## Lỗi đã gặp và xử lý
+Bare nohup từng mất worker; dùng detach_job/launch_job + PID identity/start time.
+Cache aligned512 có parity:baseline26/26,native36/36. Không tái chạy E1/E2/E3 cũ.
+Ruff ở .venv/bin/ruff; Python ở .venv-full/bin/python; no-dev-leak cần LIFEMATE_DATA_ROOT.
+## Lịch và hạn (mục 4)
+Hôm nay02/11 VN:A0/CUDA prep/L1/E2n xong;E2n discard,C1 giữ;T003 E3n theo queue.
+Ngày VN02/11 chưa trễ hạn;RESUME theo GOAL§0;không tạo automation/heartbeat.
+03/11 latency;03–05/11 P2<=10 vòng mới gồm<=4 L;plateau3 discard thì sang việc tiếp.
+04/11 đêm train ASR;05/11 G1;06/11 audio G2/G3;06–09/11 LoRA;10/11 G4.
+11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
+Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
+## Hàng đợi job
+State: E2n complete/discarded;E3n/P4 ASR planned,chỉ khởi khi slot trống+đủ điều kiện.
+L1/E2n đã chấm/discard,không chạy lại;consecutive discards2;P2 mới2/10;thêm1 discard thì freeze best.
+T003:E3n recheck-empty-done trên C1;smoke10+freeze provenance trước full152,không launch trong T002.
+P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
+## Compaction
+CLI0.166.0; observed context258400; setting180880 scope total; runtime chưa xác minh.
+Receipt ~/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json.
+Chỉ native compaction sau lưu handoff; không app-server khác hoặc sửa history.
+## Việc người dùng làm sau
+Đã chuẩn bị bundle/scripts+docs/kaggle-latency.md; chưa đo CUDA/watchdog/audio.
+User chỉ cho làm trong phiên này: không chạy Kaggle; phải rebuild bundle theo best cuối.
+Người dùng sẽ cần chạy notebook GPU bằng tài khoản Kaggle; không dừng việc Mac.
+## Đã bỏ qua vì vượt giới hạn
+Không có. Không chi tiền/thêm model-data/merge/force-push/vượt ngân sách.
+## Ngân sách held-out
+Dev-B1/6 (G0 replay),validation0/2;P2 cũ3,v3 mới2/10 (L1/E2n complete);latency1/4;consecutive discards2.
+V3§7.3 cho G1 baseline+candidate cặp=1 use; các pair khác tính từng run, journal đủ.
+P4 held-out chỉ metadata id/audio_text để dedup, không labels/results/evaluation.
+splits SHA2565ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 bất biến.
+{
+  "phase": "P2",
+  "status": "running",
+  "gate_passed": [
+    "G0"
+  ],
+  "iteration": {
+    "P2": 3
+  },
+  "best": {
+    "controller": "native",
+    "flags": [],
+    "model": "models/qwen3.5-4b-4bit",
+    "dev_a_gold": 29.088345864661655,
+    "dev_a_audio": null,
+    "gold_metrics": "outputs/e1-native-dev-a-gold-01.metrics.json",
+    "id": "C1",
+    "gold_output": "outputs/e1-native-dev-a-gold-01.jsonl",
+    "g1_passed": false
+  },
+  "running_jobs": [],
+  "dev_b_uses": 1,
+  "validation_uses": 0,
+  "reserved_runs": {
+    "P0-cache-parity-01": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "e1fb85ab69e64b09789da071a52e3fc09fa9679ed29ebb7822c013f6dd2d0359",
+      "reserved_at": "2026-11-01T23:23:56+07:00"
+    },
+    "P0-cache-parity-02": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "73ad5ff98d1591d72be08c66f9bb6183af0ad98a8e90e4c1e217870b536446cb",
+      "reserved_at": "2026-11-01T23:31:27+07:00"
+    },
+    "P0-gold-replay-B-01": {
+      "partition": "dev-B",
+      "purpose": "gold-replay",
+      "fingerprint": "4bcb83faf5c3aa082a6f613a6ce70b91c3762d86cef590980b000545af882f18",
+      "reserved_at": "2026-11-01T23:32:13+07:00"
+    },
+    "P0-control-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "control",
+      "fingerprint": "01b77c49487ec2d4c38d5ba7f6291ce3ac089d02fba9f9e45df4332b301910e4",
+      "reserved_at": "2026-11-01T23:43:41+07:00"
+    },
+    "E1-native-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "cb13bafffb19f73fc4de70cd2c4453ad5fc43a72c08fc0e9a497557d7c918875",
+      "reserved_at": "2026-11-02T01:42:54+07:00"
+    },
+    "E1-native-smoke-02": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "3745b753f34b7eb91f6a29c4c57fb27568728f5d3590af5757d360ce0d39f5f8",
+      "reserved_at": "2026-11-02T01:47:58+07:00"
+    },
+    "E1-native-parity-01": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "31497c7eac5411d6ac2f161aebac60d8b39643d5794749070de9a70e8a00850a",
+      "reserved_at": "2026-11-02T07:45:24+07:00"
+    },
+    "E1-native-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "579c5c620677ede67aa5f05ce1c2d1046f39220ab8a1deb50e1fb3baa0076d0a",
+      "reserved_at": "2026-11-02T07:55:19+07:00"
+    },
+    "E2-ask-continues-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "973bc3392f84eb16b5ea4303ef2b508e84c1b53f895fd652758941b13519b893",
+      "reserved_at": "2026-11-02T09:52:37+07:00"
+    },
+    "E2-ask-continues-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "08dd70f7d013d9f9d6f63279b34fc2cad54ef47a58343d6e97872f4515cc3d92",
+      "reserved_at": "2026-11-02T09:56:22+07:00"
+    },
+    "E3-recheck-empty-done-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "fdc81a97927aea55ce378389ac4507619c07718e75395ffbd39a5ab065345ead",
+      "reserved_at": "2026-11-02T11:33:59+07:00"
+    },
+    "E3-recheck-empty-done-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "dcb1a1b46d4233673b2f599a648babb17f81e37460ea7f46cea9dc9c1c7f4cac",
+      "reserved_at": "2026-11-02T11:42:42+07:00"
+    },
+    "L1-compact-spec-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "06166c068a7adbbe864dc047c2d970001e521dac35db15617721483e93524dab",
+      "reserved_at": "2026-11-02T13:27:15+07:00"
+    },
+    "L1-compact-spec-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "114f7b4239512659290780d9fbc8a1788fa603cf55693446ee1b7218fc441735",
+      "reserved_at": "2026-11-02T13:31:51+07:00"
+    },
+    "E2n-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "4b7c234429cbf9ae600d7d95a2038a7c28e38ec053e6320dc059aba99a340ff5",
+      "reserved_at": "2026-11-02T14:33:02+07:00"
+    },
+    "E2n-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "9d8d385581be8e2566a582fded174a59f38d87ca2ae50b44ed75c106e09c2b00",
+      "reserved_at": "2026-11-02T14:37:05+07:00"
+    }
+  },
+  "baseline_commit": "62b0f217ceebe40e0538312adb403defbffe8c45",
+  "next_step": "T004 DONE: E9 flag integrated default OFF;219 tests/no skips and Ruff passed;commit pushed. C1 retained,discards2. Existing T003 E3n may proceed after smoke/provenance/single-model checks;third discard freezes P2. Existing T005 E9 inference remains budget/plateau-gated. No E2n rerun.",
+  "compaction": {
+    "cli_version": "0.166.0",
+    "configured_limit": 180880,
+    "scope": "total",
+    "observed_active_context_window": 258400,
+    "runtime_applied": "NOT_VERIFIED",
+    "receipt": "/Users/bao/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json",
+    "checkpoint": "/Users/bao/.codex/handoffs/context-compact/checkpoint-20261101T170232-d283a3d3.json",
+    "native_compaction": "NOT_VERIFIED"
+  },
+  "heldout_accounting": "Historical charges preserved. v3 G1 baseline/candidate confirmation pair = one reserved use; other replay/inference runs each consume a use. Journal every run; validation max2.",
+  "last_update": "2026-11-02T18:08:45+07:00",
+  "completed_steps": [
+    "bootstrap",
+    "resume",
+    "dev-ab",
+    "telemetry-parity-supervisor",
+    "A0-v3-regate-resume",
+    "CLI-resume-L1-review-and-L-analysis",
+    "G1-pair-reservation-implementation",
+    "P4-exclusive-end-loss",
+    "P4-resumable-ASR-preflight",
+    "P4-gold-export-audit",
+    "CUDA-latency-preparation-01",
+    "P4-ASR-augmentation-implementation-01",
+    "P4-ASR-export-audit-implementation-01",
+    "P5-LoRA-static-plan-01",
+    "P5-checkpoint-storage-01",
+    "RESUME-0-T001",
+    "T002-E2n-identical-provenance-resume",
+    "T004-E9-isolated-preparation-01",
+    "T006-E10-implementation-01",
+    "T002-E2n-final-score-discard",
+    "T004-E9-integration-01"
+  ],
+  "pr": 6,
+  "tests_passed": 219,
+  "dev_manifest": "outputs/dev-ab.json",
+  "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "cache_parity": {
+    "attempt": 2,
+    "passed": true,
+    "equal_steps": 26,
+    "total_steps": 26,
+    "predictions_identical": true
+  },
+  "cache_hypothesis": "partial prefill snapshot changes recurrent chunk grid; test aligned 512-token boundary",
+  "g0_checks": {
+    "tests": true,
+    "gold_replay_dev_a": true,
+    "gold_replay_dev_b": true,
+    "cache_parity": true,
+    "dev_ab_manifest": true,
+    "resume": true,
+    "dev_a_gold_control": true
+  },
+  "recovered_jobs": [
+    {
+      "id": "P0-cache-parity-02",
+      "pid": 38842,
+      "identity": "Sun Nov  1 23:31:27 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id P0-cache-parity-02 --partition dev-A --purpose cache-parity --log outputs/logs/p0-cache-parity-02-worker.log --output outputs/p0-cache-parity-02.parity.json -- .venv-full/bin/python scripts/cache_parity.py --root /Users/bao/Downloads/train+public_test --model models/qwen3.5-4b-4bit --prefix outputs/p0-cache-parity-02",
+      "worker_pid": 38846,
+      "worker_identity": "Sun Nov  1 23:31:27 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/cache_parity.py --root /Users/bao/Downloads/train+public_test --model models/qwen3.5-4b-4bit --prefix outputs/p0-cache-parity-02",
+      "cmd": [
+        ".venv-full/bin/python",
+        "scripts/cache_parity.py",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--prefix",
+        "outputs/p0-cache-parity-02"
+      ],
+      "log": "outputs/logs/p0-cache-parity-02-worker.log",
+      "output": "outputs/p0-cache-parity-02.parity.json",
+      "started": "2026-11-01T23:31:27+07:00",
+      "estimate": "unknown until measured",
+      "partition": "dev-A",
+      "supervisor_exit": "unobserved; both PIDs absent",
+      "artifact_passed": true
+    }
+  ],
+  "model_tensor_audit": "research/lifemate/p0-model-tensor-audit.json",
+  "local_parameter_budget_verified": true,
+  "progress_snapshot": {
+    "at": "2026-11-02T17:53:51+07:00",
+    "jobs": [
+      {
+        "id": "E2n-dev-A-gold-01",
+        "completed": 152,
+        "total": 152,
+        "status": "complete-discarded"
+      }
+    ]
+  },
+  "subagent_preference": "User forbids helpers and subagents; main chat only.",
+  "last_job": {
+
+**Rerunning checks in memory**
+**Preparing check runs**
+exec
+/bin/zsh -lc "sed -n '1,190p' research/lifemate/codex-mega-prompt-v3.md
+rg -n -A 7 -B 7 'E9|7.1' research/lifemate/codex-mega-prompt-v3.md
+sed -n '1,180p' .codex-orchestrator/handoffs/T004.md
+sed -n '1,240p' research/lifemate/e9-ask-policy-integration-01.json" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+# LifeMate — Mega prompt v3 cho Codex (resume, tự chạy tối đa đến ngày freeze)
+
+> Soạn ngày 02/11/2026, dựa trên `research/lifemate/autopilot-report.md`, `HANDOFF.md`, `p1-diagnosis.md`, `e1-native-dev-a-summary.json`, `scripts/check_gates.py` và `AGENTS.md` ở commit `1a412ce` (nhánh `codex/lifemate-autopilot`, draft PR #6).
+> Người review đọc code và số liệu đã commit, **không** chạy model và không xem trace thô. Mọi nhận định ở mục 2 là từ số đã báo cáo, Codex vẫn phải đo khi cần.
+
+---
+
+## 0. Đây là lệnh RESUME
+
+**Người dùng yêu cầu tiếp tục chương trình ngay bây giờ.** Trạng thái "paused" trong HANDOFF kết thúc khi bạn đọc prompt này. Bạn làm việc **tự động và liên tục** trên Mac M3 Pro 36 GB tại `/Users/bao/Documents/ChatGPT/zaic`, nhánh `codex/lifemate-autopilot`, cho tới khi xong mục 10 hoặc tới ngày freeze **16/11/2026**.
+
+Người dùng muốn bạn **làm được nhiều nhất có thể mà không cần hỏi**. Vì vậy prompt này:
+- thay luật latency đang chặn mọi tiến bộ (mục 2.1),
+- bỏ mọi điểm dừng chờ người và checkpoint định kỳ của v2.1 (mục 1.3, 1.4, 11),
+- chạy song song các việc không dùng model khi job model đang chạy (mục 3.3),
+- đặt lịch theo ngày để không bị kẹt ở một giai đoạn (mục 4).
+
+Prompt v3 **thay thế** v2.1. Phần nào của v2.1 không bị v3 sửa thì vẫn giữ (hạ tầng, resume, telemetry, dev-A/dev-B, cách chấm, cách ghi journal). Khi hai bản mâu thuẫn, theo v3.
+
+**Việc đầu tiên (≤ 30 phút):** làm mục 5 (A0).
+
+---
+
+## 1. Luật
+
+### 1.1. Luật thi và dữ liệu (giữ nguyên, không được vi phạm)
+
+1. Input của agent không chứa `label`, `final_state` hay file trong `*_environment/`. Evaluator chỉ đọc state train để chấm.
+2. Few-shot, trajectory, dữ liệu training **chỉ** từ partition `train` gốc (`outputs/splits.json`, SHA256 `5ebddbe4…96cfa4`, không sửa).
+3. Validation khóa tới G5: tối đa 2 ứng viên, mỗi ứng viên chạy **một lần** audio. Hiện đã dùng 0/2.
+4. Dev-B tối đa 6 lần cả chương trình, hiện đã dùng 1/6. Đặt chỗ trước khi chạy, ghi journal.
+5. Một ToolEnv mỗi mẫu inference. Không chạy nhiều phương án trên cùng mẫu rồi chọn. Không gán nhãn bằng người/model. Không API ngoài lúc inference.
+6. LLM < 5B, tổng mọi model lúc inference < 6B. Adapter tính vào. Kiểm bằng declared budget **và** đếm tensor thật.
+7. Model/dữ liệu ngoài phải phát hành trước 26/10/2026, licence phù hợp. Chỉ dùng model có trong `configs/models.json`.
+8. Không hard-code tên app/tool/ID/argument/nội dung của dev vào prompt hay controller (`tests/test_no_dev_leak.py` phải luôn xanh).
+
+### 1.2. Kỷ luật thí nghiệm (giữ nguyên)
+
+- Mỗi thí nghiệm đổi một yếu tố, cùng tập ID với control, có `run.json` đầy đủ provenance. Không ghi đè output cũ.
+- Flag mới có code + test trước khi chạy.
+- Giải thích thay đổi bằng nhóm lỗi trong taxonomy, không bằng một mẫu cụ thể.
+- Báo cáo tách **đã đo / suy luận từ code / giả thuyết / chưa biết**. Không bịa số.
+- Smoke, unit test, gold replay, parity không phải bằng chứng chất lượng.
+
+### 1.3. Tự quyết thay vì dừng hỏi
+
+Trong v2.1 bạn dừng ở §6.4 và chờ người. Từ v3, các tình huống sau **tự quyết theo quy tắc**, ghi lý do vào HANDOFF và journal, rồi đi tiếp:
+
+| Tình huống | Quy tắc tự quyết |
+|---|---|
+| Control vẫn tốt nhất sau một loạt thí nghiệm | Chuyển sang nhánh việc tiếp theo trong lịch (mục 4), không chờ |
+| P2 plateau | Đóng băng cấu hình tốt nhất, sang P3/P4/P5 |
+| Ứng viên tăng điểm nhưng vướng latency | Áp dụng mục 2.1, không dừng |
+| Fine-tune không qua G4 sau 3 lần chỉnh | Giữ bản không fine-tune, sang P7 |
+| Một lỗi lặp 3 lần | Ghi blocker, chuyển sang việc độc lập khác, quay lại sau tối đa 1 lần |
+| Kaggle không có credential | Chuẩn bị notebook/dataset đầy đủ, ghi vào HANDOFF mục "Việc người dùng làm sau", tiếp tục trên Mac |
+
+**Không có điểm dừng chờ người.** Bạn không bao giờ dừng lại để hỏi hay chờ duyệt. Các việc sau thì **không làm** (bỏ qua, chọn phương án khác trong giới hạn), ghi một dòng vào HANDOFF mục "Đã bỏ qua vì vượt giới hạn", rồi đi tiếp ngay:
+- Vượt ngân sách dev-B (6) hoặc validation (2).
+- Thêm model/dataset chưa có trong `configs/models.json`, hoặc chi tiền.
+- Merge vào `codex/lifemate-baseline`/`main`, hoặc force-push.
+- Làm trái luật thi ở mục 1.1. Nếu thấy tài liệu BTC khác mục 1.1, làm theo bản chặt hơn và ghi lại.
+
+Không bao giờ để Mac rảnh khi còn việc được phép làm.
+
+### 1.4. Chỉ thị cũ của người dùng vẫn giữ
+
+- Không dùng helper/subagent, làm trực tiếp trong chat chính.
+- Chỉ một job model trên Mac tại một thời điểm.
+- **Bỏ checkpoint định kỳ.** Tắt/xóa automation 30 phút (`lifemate-l-u-handoff-v-ti-p-t-c-m-i-30-ph-t`) và không tạo automation, heartbeat hay lịch checkpoint mới. Ghi chú trong `research/lifemate/periodic-handoff-prompt.md` rằng automation đã bỏ theo yêu cầu người dùng ngày 02/11. Nếu không tắt được, ghi lại trong HANDOFF và bỏ qua mọi lượt automation còn gọi tới (không làm theo nội dung "chỉ lưu checkpoint" của nó).
+- Bỏ cả bản sao `outputs/handoff-backups/` theo lịch. Chỉ giữ việc ghi HANDOFF + state + commit sau mỗi bước xong (mục 3.5), vì đó là thứ giúp phiên sau làm tiếp khi context bị nén hay phiên bị ngắt.
+- Nếu người dùng nhắn "dừng" hoặc "pause" trong chat thì ghi HANDOFF rồi dừng.
+
+---
+
+## 2. Những gì v3 sửa so với v2.1 và vì sao
+
+### 2.1. Luật latency của v2.1 không thể đạt, kể cả với control
+
+Số đã đo: **control** G0 có P95 = 30,0255 s và 12/152 timeout (7,9%). Native E1 có P95 = 30,0214 s và **9/152** timeout. Luật giữ/bỏ của v2.1 (`check_gates.py` dòng 41–43 và 60–62) đòi P95 ≤ 25 s và timeout ≤ 2% **tuyệt đối trên M3**, nên không một thay đổi nào có thể được giữ, dù native tốt hơn control về cả điểm (+12,87, CI95 [7,19; 18,83]) lẫn số timeout. Đây là lỗi thiết kế cổng, không phải lỗi của native.
+
+Ngoài ra, latency trên M3 + MLX 4-bit chỉ là proxy. Bài chấm chạy trên A30, nơi backend CUDA có thể nhanh hơn nhiều, nhưng chưa đo nên không được giả định.
+
+**Luật mới, tách hai lớp:**
+
+1. **Guard tương đối (dùng ở mọi vòng P2/P3/P5):** ứng viên được giữ nếu qua tiêu chí điểm, **và** `timeouts(candidate) ≤ timeouts(control)` **và** `P95(candidate) ≤ P95(control) + 1,0 s`. Mẫu timeout vẫn tính 0 điểm nên điểm đã phạt timeout.
+2. **Mục tiêu latency tuyệt đối (track L, mục 6):** đo trên backend nộp bài thật. Bắt buộc ở G5: P95 ≤ 25 s và timeout ≤ 2% trên **GPU CUDA** (Kaggle, ghi rõ loại GPU), cộng watchdog cứng 30 s. Trên M3, theo dõi và báo cáo nhưng không dùng để loại thí nghiệm.
+
+Việc cần làm: sửa `scripts/check_gates.py` theo luật mới, giữ hàm cũ dưới tên `legacy_*` để tái hiện kết quả cũ, thêm test cho cả hai luật. Chạy lại cổng trên các run đã có (không chạy lại model). Kết quả mong đợi: **E1 native được promote** thành cấu hình tốt nhất. Ghi vào journal một dòng `"decision":"promoted-under-v3-latency-rule"` cho E1, không sửa dòng cũ.
+
+Từ đây, **control chính thức của P2 là native E1** (gọi là C1, 29,0883/100 dev-A gold). Baseline vẫn là mặc định CLI cho tới G1, sau đó đổi mặc định sang native (có test).
+
+### 2.2. E2 và E3 mới được thử trên baseline, chưa thử trên native
+
+Cả hai cho delta đúng 0 trên cả 152 mẫu và tăng timeout 12 → 15. Hai flag đã có code cho native (`native_agent.py` dòng 199–200, 293, 333, 396). Baseline có thể không bao giờ chạm nhánh đó theo cách có ích. Phải chạy lại trên C1 (E2n, E3n) trước khi kết luận.
+
+Riêng E2: kiểm tra trong trace control xem `ask_continues` có thực sự kích hoạt ở bao nhiêu mẫu. Delta 0 trên mọi mẫu mà timeout tăng là dấu hiệu nhánh có chạy nhưng không đổi call cuối, hoặc chỉ tốn thêm lượt. Ghi con số kích hoạt vào summary.
+
+### 2.3. Ask gần như chưa bao giờ đúng
+
+Native: `meta` recall 0/21, `ask_only` 0/7 điểm, `ask_plus_action` 12,4. Train có 151/151 ask ở cuối chuỗi call. Đây là nhóm lỗi có cấu trúc rõ, nên là ứng viên đầu tiên cho P2 sau E2n/E3n.
+
+### 2.4. Nhóm `dev-A-rare` giảm với native (27,0 → 22,8, 25 mẫu)
+
+Mẫu nhỏ, chưa có ý nghĩa thống kê, nhưng phải theo dõi ở mọi cổng vì public có 11 app và 34 tool không có trong train.
+
+### 2.5. Còn 14 ngày tới freeze
+
+Không còn thời gian để mỗi giai đoạn chạy tuần tự rồi mới sang giai đoạn sau. Mục 4 là lịch theo ngày, có thời hạn cứng.
+
+---
+
+## 3. Vòng tự chạy
+
+### 3.1. Vòng chính
+
+```
+đọc AGENTS.md + HANDOFF + autopilot-state
+→ kiểm job nền (PID + start time)
+→ nếu Mac rảnh: khởi job model tiếp theo theo lịch (mục 4)
+→ trong lúc job chạy: làm việc CPU-only (mục 3.3)
+→ job xong: evaluate + diagnose + check_gates (luật v3)
+→ giữ / bỏ → journal + state + HANDOFF + commit
+→ lặp
+```
+
+### 3.2. Một vòng P2 (thí nghiệm controller trên gold)
+
+1. Lấy nhóm lỗi lớn nhất từ taxonomy của cấu hình tốt nhất trên dev-A.
+2. Viết giả thuyết một câu, đổi một yếu tố, viết test.
+3. Smoke 10 mẫu dev-A (chỉ bắt crash).
+4. Chạy đủ 152 dev-A gold ở nền, `--resume`.
+5. Evaluate + `diagnose_runs` + paired bootstrap 1.000 so với cấu hình tốt nhất.
+6. **Giữ** khi: (delta > 0 và cận dưới CI95 > 0) **hoặc** delta ≥ +2,0 điểm; nhóm `empty` không giảm quá 2 mẫu; guard latency tương đối (mục 2.1) qua. Ngược lại **bỏ**, flag mặc định tắt.
+7. Journal, state, HANDOFF, commit.
+
+### 3.3. Việc CPU-only được làm song song khi job model đang chạy
+
+Không cần chờ job model xong mới làm các việc sau. Không chạy ASR hay training (cũng là job model) song song với inference.
+
+- Viết code + test cho thí nghiệm kế tiếp.
+- Phân tích trace của run vừa xong (timing, taxonomy, so cặp).
+- P4: leakage audit, thống kê token, custom loss + test, dedup.
+- Chuẩn bị notebook Kaggle, Dockerfile, watchdog, checklist nộp.
+- Viết báo cáo.
+
+### 3.4. Hàng đợi job model
+
+Giữ hàng đợi trong `outputs/autopilot-state.json` (`"queue": [...]`), mỗi phần tử có id, lệnh, lý do, điều kiện chạy. Khi job xong, lấy phần tử kế tiếp đủ điều kiện. Đêm và lúc người dùng vắng là lúc chạy job dài (ASR train, LoRA).
+
+Mỗi job dài dùng `scripts/launch_job.py`/`detach_job.py` như hiện tại, ghi PID + start time, có `--resume`.
+
+### 3.5. Context và handoff (giữ như v2.1, nhắc lại phần quan trọng)
+
+- HANDOFF ≤ 150 dòng, ghi đè sau mỗi bước xong (không theo lịch giờ, không tạo bản sao backup).
+- Script chẩn đoán in ≤ 40 dòng. Không `cat` file lớn, không in transcript/trace nguyên văn.
+- Nén context chỉ **sau khi** đã ghi HANDOFF. Sau khi nén, đọc lại AGENTS.md, HANDOFF, state trước khi làm tiếp.
+- Ngưỡng tự nén đã cấu hình (CLI 0.166.0, 180.880 token) giữ nguyên.
+- HANDOFF thêm hai mục mới: `## Lịch và hạn (mục 4)` (ngày hôm nay, mốc tiếp theo, việc trễ hạn) và `## Hàng đợi job`.
+
+---
+
+## 4. Lịch theo ngày (hạn cứng)
+
+Ngày tính theo giờ Việt Nam. Nếu xong sớm thì làm sớm. Nếu tới hạn mà chưa xong, **đóng băng kết quả tốt nhất hiện có và sang mốc tiếp theo**, ghi lý do. Không kéo dài một giai đoạn qua hạn của nó.
+
+| Hạn | Việc phải xong | Ghi chú |
+|---|---|---|
+| 02/11 tối | A0: cập nhật luật, promote C1, tắt automation checkpoint (mục 5) | Không tốn model |
+| 03/11 | Track L: phân tích timing native, L1–L2 (mục 6) | Job model đầu tiên |
+| 03–05/11 | P2 trên native: E2n, E3n, rồi vòng theo taxonomy (mục 7) | Tối đa 10 vòng mới |
+| 04/11 đêm | ASR toàn bộ train (P4, mục 9.1) | Chạy đêm |
+| 05/11 | G1: xác nhận trên dev-B (lần dùng 2/6) | |
+| 06/11 | P3 audio: E7, E8, G2 (mục 8) | |
+| 06/11 | G3 xong, khóa định dạng training theo controller tốt nhất | |
+| 06–09/11 | P5 LoRA (Mac smoke + run; Kaggle song song nếu có credential) (mục 9) | Chạy đêm |
+| 10/11 | G4: đánh giá adapter, xác nhận dev-B (lần 3/6) | |
+| 11–12/11 | Track L trên CUDA: backend Transformers, parity, latency thật (mục 6.3) | |
+| 13/11 | P7: chọn tối đa 2 ứng viên, validation (0/2 → tối đa 2/2) | |
+| 14–15/11 | Bundle nộp, Docker, watchdog, checklist, báo cáo cuối | |
+| 16/11 | Freeze. Không đổi model/controller sau 15/11 23:59 | |
+
+Nếu một việc phụ thuộc (ví dụ Kaggle) bị chặn, các việc khác trong lịch vẫn tiếp tục.
+
+---
+
+## 5. A0: cập nhật nền tảng (làm ngay, không tốn model)
+
+1. `git pull`/kiểm nhánh, chạy toàn bộ test + Ruff để chắc trạng thái sạch.
+2. Lưu prompt này vào `research/lifemate/codex-mega-prompt-v3.md`, commit.
+73-
+74----
+75-
+76-## 2. Những gì v3 sửa so với v2.1 và vì sao
+77-
+78-### 2.1. Luật latency của v2.1 không thể đạt, kể cả với control
+79-
+80:Số đã đo: **control** G0 có P95 = 30,0255 s và 12/152 timeout (7,9%). Native E1 có P95 = 30,0214 s và **9/152** timeout. Luật giữ/bỏ của v2.1 (`check_gates.py` dòng 41–43 và 60–62) đòi P95 ≤ 25 s và timeout ≤ 2% **tuyệt đối trên M3**, nên không một thay đổi nào có thể được giữ, dù native tốt hơn control về cả điểm (+12,87, CI95 [7,19; 18,83]) lẫn số timeout. Đây là lỗi thiết kế cổng, không phải lỗi của native.
+81-
+82-Ngoài ra, latency trên M3 + MLX 4-bit chỉ là proxy. Bài chấm chạy trên A30, nơi backend CUDA có thể nhanh hơn nhiều, nhưng chưa đo nên không được giả định.
+83-
+84-**Luật mới, tách hai lớp:**
+85-
+86-1. **Guard tương đối (dùng ở mọi vòng P2/P3/P5):** ứng viên được giữ nếu qua tiêu chí điểm, **và** `timeouts(candidate) ≤ timeouts(control)` **và** `P95(candidate) ≤ P95(control) + 1,0 s`. Mẫu timeout vẫn tính 0 điểm nên điểm đã phạt timeout.
+87-2. **Mục tiêu latency tuyệt đối (track L, mục 6):** đo trên backend nộp bài thật. Bắt buộc ở G5: P95 ≤ 25 s và timeout ≤ 2% trên **GPU CUDA** (Kaggle, ghi rõ loại GPU), cộng watchdog cứng 30 s. Trên M3, theo dõi và báo cáo nhưng không dùng để loại thí nghiệm.
+--
+229-- Parity: 10 mẫu dev-A, greedy, so call cuối với MLX. Khác thì ghi số mẫu khác và nguyên nhân (4-bit vs bf16 là nguồn khác hợp lệ, phải ghi rõ).
+230-- Nếu không có credential Kaggle hoặc không chạy được: chuẩn bị đủ notebook + hướng dẫn 1 trang `docs/kaggle-latency.md`, ghi vào HANDOFF mục "Việc người dùng làm sau", tiếp tục việc khác.
+231-
+232----
+233-
+234-## 7. P2 trên native
+235-
+236:### 7.1. Thứ tự thí nghiệm
+237-
+238-Control là cấu hình tốt nhất hiện tại (bắt đầu từ C1).
+239-
+240-| ID | Giả thuyết | Thay đổi |
+241-|---|---|---|
+242-| E2n | Ask không nên kết thúc lượt khi còn phần làm được | `--ask-continues` trên native |
+243-| E3n | Dừng ở bước 0 với 0 call là dừng sớm | `--recheck-empty-done` trên native |
+244-| E4n | Output bị cắt | `--max-tokens 512`, **chỉ khi** native có > 3% lượt `finish_reason=length` |
+245:| E9 | Ask sai policy (meta recall 0/21) | Sửa quy tắc ask trong SYSTEM prompt theo thống kê train: ask đặt cuối, chỉ ask khi thiếu argument `required` không suy ra được từ input/history/kết quả read; không hard-code tên tool ngoài `sys.ask_missing_info` |
+246-| E10 | Sai argument do kiểu/định dạng | Chuẩn hóa argument tất định theo JSON schema của tool trước khi validate: ép kiểu số/bool, khớp `enum` không phân biệt hoa thường/dấu cách. Không suy giá trị mới. Có test |
+247-| E5 | Thiếu ví dụ | 2–3 trajectory few-shot **từ partition train**, chọn theo app trùng `installed_apps`, giới hạn token, định dạng native |
+248-| E6 | Model khác | Qwen3-4B-Instruct-2507 (đã có trong `configs/models.json`) với controller native, parser theo template của nó (xác minh template trước, như đã làm với Qwen3.5) |
+249-
+250-Sau các ID trên, mỗi vòng tiếp theo chọn từ taxonomy (mục 3.2). Ghi chú: E2/E3 trên baseline đã bị bỏ, không chạy lại trên baseline.
+251-
+252-### 7.2. Giới hạn
+# T004 — DONE
+- Integrated --ask-policy-fix, native-only/default OFF: CLI -> pipeline -> native SYSTEM.
+- Commit 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1, pushed; remote HEAD verified; worktree clean.
+- Manual integration over E10; both flags independent/default OFF; baseline CLI remains default.
+- Policy: finish feasible work, ask last, only required values unresolved by input/context/history/reads.
+- No policy tool name except sys.ask_missing_info; actual calls, observations, input whitelist preserved.
+- Train audit reused with matching hashes:151/151 asks last;91/151 params required. Required-only follows v3§7.1.
+- Full219 tests/no skips;8 E9 tests;no-dev-leak2;Ruff lint+format PASS.
+- Evidence: .codex-orchestrator/verification/T004-e9-integration-01/acceptance.json and acceptance.log.
+- Report: research/lifemate/e9-ask-policy-integration-01.json; journal T004-E9-integration-01.
+- Tests cover defaults/prompt, accounting, one environment, CLI routing, E9/E10 combinations, strict resume.
+- Verify: LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+- Focused: same command with -p 'test_ask_policy_fix.py' or -p 'test_no_dev_leak.py' -v.
+- Verify: .venv/bin/ruff check . ; .venv/bin/ruff format --check .
+- No job launched; E2n9057/9058 start17:16:42 VN/exit17:33:10 VN; absent before edits.
+- Prior log outputs/logs/e2n-dev-a-gold-01-worker.log; complete artifacts/provenance unchanged.
+- State updated atomically;global HANDOFF138 lines;dev-B1/6,validation0/2,P2 iterations2/discards2 unchanged.
+- queue.json/splits/user prompt byte-identical; PR#6 still draft. No new model/data/download.
+- Historical prepared patch/report preserved: DO NOT reapply patch or copy staged shared files.
+- Existing T005 owns later E9 inference, budget/plateau-gated. No duplicate follow-up.
+- CPU contracts are not model quality/compliance, latency, CUDA or G1 evidence.
+{
+  "id": "T004-E9-integration-01",
+  "status": "implemented-cpu-verified",
+  "at": "2026-11-02T18:05:45+07:00",
+  "goal_link": "criterion 2",
+  "base_commit": "124485c34e6a50154e7e84f4f81687664432a380",
+  "preparation_commit": "bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04",
+  "preparation_report": "research/lifemate/e9-ask-policy-preparation-01.json",
+  "changed_files_sha256": {
+    "src/lifemate/cli.py": "cf4d01dc375d55ef6c278fd98ebfe610606f8757e39942e1ae3edbd36f6bb071",
+    "src/lifemate/pipeline.py": "7c4655c52512f30956935d382c181eb7d1af6333bdadb718f376d0f655d7108d",
+    "src/lifemate/native_agent.py": "8d791501a972e852e3985128a520848256158c51a6ca9e3cb356085968d1c17c",
+    "tests/test_ask_policy_fix.py": "5f3103320b6f87207b7006d20c236594131c981a48925f6e4d24e2d880acbf29"
+  },
+  "flag": "--ask-policy-fix",
+  "default": false,
+  "controller": "native-only",
+  "scope": "SYSTEM prompt only; CLI -> pipeline -> native; no runtime call rewriting",
+  "policy": {
+    "ask_last": "Finish independently feasible work before asking; supported by 151/151 original-train asks appearing last.",
+    "required_only": "Ask only for arguments declared required by the target schema. This is the explicit v3 section 7.1 rule; 91/151 train asked parameters are declared required, so no claim of universal gold agreement.",
+    "grounding": "Use input/request, context, history and relevant read results first. Ask only when the required value remains unresolved; no guessing, optional asks or redundant reads.",
+    "tool_specificity": "The only concrete tool name in the policy is sys.ask_missing_info. tool_name and params follow the provided schema."
+  },
+  "train_statistics": {
+    "kind": "original-train-label-aggregate-no-inference",
+    "source_partition": "outputs/splits.json:train",
+    "source_sha256": {
+      "splits": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+      "dataset": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+      "catalog": "a994984bb580d7e0d60166641858901d428549682ba3614dbf9269037a33cce0",
+      "audit_script": "b13e55f37e6c856e3c02c0e73e9c035513ceeaa8df9841c0232b702c421e1547"
+    },
+    "selection_sha256": "8560717f0a9c60d7c122b8673873df33db29d30b9a7e4db2148d64c182b184e4",
+    "counts": {
+      "train_samples": 1081,
+      "gold_calls": 2477,
+      "ask_samples": 151,
+      "ask_only_samples": 42,
+      "ask_plus_action_samples": 109,
+      "ask_calls": 151,
+      "ask_last": 151,
+      "schema_auditable_asks": 151,
+      "asked_params": 151,
+      "asked_required_params": 91
+    },
+    "heldout_access": "No held-out labels/results inspected; only original-train rows contribute. File bytes hashed for provenance.",
+    "limits": "Order/schema counts do not establish semantic missingness, derivability, model quality or latency. Required-only and grounding rules are prescribed by v3 section 7.1."
+  },
+  "statistics_reuse": "Existing audit reused after verifying identical dataset/catalog/split/audit-script hashes. No new label audit or inference.",
+  "integration": {
+    "method": "Manually integrated the prepared additions onto current E10 source; did not overwrite shared files from the old stage.",
+    "e10": "Independent default-off flags; normalization parser/module unchanged. Regression checks all four boolean combinations.",
+    "default_off": "Original SYSTEM AST and messages unchanged when omitted/false; baseline remains the CLI default until G1.",
+    "provenance": "run.json records ask_policy_fix and normalize_arguments independently. Changing ask_policy_fix rejects strict resume before loading a model.",
+    "accounting": "One ToolEnv per sample; actual calls, observations, validation, input whitelist and ask-continues behavior preserved."
+  },
+  "source_safety": {
+    "previous_job": "E2n-dev-A-gold-01",
+    "pid": 9057,
+    "worker_pid": 9058,
+    "start": "2026-11-02T17:16:42+07:00",
+    "ended": "2026-11-02T17:33:10+07:00",
+    "verified_absent_before_edit": true,
+    "run_status": "complete",
+    "running_jobs": [],
+    "output_artifacts_unchanged": true,
+    "model_started": false
+  },
+  "validation": {
+    "full_unittest": {
+      "result": "PASS",
+      "tests": 219,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T004-e9-integration-01/unittest.log"
+    },
+    "new_tests": {
+      "result": "PASS",
+      "tests": 8,
+      "log": ".codex-orchestrator/verification/T004-e9-integration-01/ask-policy-02.log"
+    },
+    "no_dev_leak": {
+      "result": "PASS",
+      "tests": 2,
+      "log": ".codex-orchestrator/verification/T004-e9-integration-01/no-dev-leak.log"
+    },
+    "ruff_check": {
+      "result": "PASS",
+      "log": ".codex-orchestrator/verification/T004-e9-integration-01/ruff-check.log"
+    },
+    "ruff_format": {
+      "result": "PASS",
+      "files": 106,
+      "log": ".codex-orchestrator/verification/T004-e9-integration-01/ruff-format.log"
+    },
+    "cli_help": ".codex-orchestrator/verification/T004-e9-integration-01/cli-help.log",
+    "integrity": ".codex-orchestrator/verification/T004-e9-integration-01/precommit-integrity.json",
+    "commands": [
+      "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests",
+      "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p 'test_ask_policy_fix.py' -v",
+      "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p 'test_no_dev_leak.py' -v",
+      ".venv/bin/ruff check .",
+      ".venv/bin/ruff format --check .",
+      ".venv-full/bin/python -m lifemate.cli infer --help"
+    ]
+  },
+  "heldout": {
+    "dev_b_uses": 1,
+    "validation_uses": 0,
+    "unchanged": true,
+    "p2_iterations_consumed": 0
+  },
+  "limitations": [
+    "Synthetic CPU tests establish prompt/routing/accounting contracts only. Semantic model compliance, quality and latency are not measured.",
+    "No model, ASR, training, held-out evaluation, new model/data or weight download.",
+    "Existing T005 owns E9 inference and remains subject to P2 budget/plateau; T004 launches no job.",
+    "Prepared patch and preparation report are historical artifacts, preserved unchanged; do not apply the old patch over integrated source."
+  ],
+  "evidence_dir": ".codex-orchestrator/verification/T004-e9-integration-01"
+}
+
+exec
+/bin/zsh -lc "git status --short
+git branch --show-current
+git log -6 --format='%h %cI %s'
+git show --stat --oneline 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1
+git diff 3082316b"'^ 3082316b -- src tests' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+codex/lifemate-autopilot
+3082316 2026-11-02T18:06:02+07:00 Integrate default-off train-derived E9 ask policy
+124485c 2026-11-02T17:55:21+07:00 Discard E2n after complete dev-A paired evaluation
+49a6e38 2026-11-02T17:42:38+07:00 Add default-off schema argument normalization for native tools
+bbab8b9 2026-11-02T17:29:50+07:00 Prepare tested E9 ask policy while preserving active model source
+791c2b2 2026-11-02T17:18:29+07:00 Resume E2n with verified provenance and preserve waiting handoff
+ca78707 2026-11-02T17:05:32+07:00 Resume orchestrator work and finish completion trainer cleanup
+3082316 Integrate default-off train-derived E9 ask policy
+ research/lifemate/HANDOFF.md                       |  20 +-
+ .../lifemate/e9-ask-policy-integration-01.json     | 120 ++++++++
+ research/lifemate/experiments.jsonl                |   1 +
+ src/lifemate/cli.py                                |   8 +
+ src/lifemate/native_agent.py                       |  18 +-
+ src/lifemate/pipeline.py                           |   5 +
+ tests/test_ask_policy_fix.py                       | 311 +++++++++++++++++++++
+ 7 files changed, 471 insertions(+), 12 deletions(-)
+diff --git a/src/lifemate/cli.py b/src/lifemate/cli.py
+index d446619..4ccca0d 100644
+--- a/src/lifemate/cli.py
++++ b/src/lifemate/cli.py
+@@ -124,11 +124,18 @@ def main():
+                 action="store_true",
+                 help="Experimental native schema-directed number/bool and enum normalization",
+             )
++            p.add_argument(
++                "--ask-policy-fix",
++                action="store_true",
++                help="Experimental native prompt: ask last, only for required arguments unresolved by input/history/read results",
++            )
+             p.add_argument("--context-limit", type=int, default=16384)
+         else:
+             p.add_argument("--predictions", required=True)
+             p.add_argument("--traces")
+     args = parser.parse_args()
++    if args.command == "infer" and args.ask_policy_fix and args.controller != "native":
++        parser.error("--ask-policy-fix supports native only")
+     if (
+         args.command == "infer"
+         and args.normalize_arguments
+@@ -356,6 +363,7 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
+                 recheck_empty_done=getattr(args, "recheck_empty_done", False),
+                 compact_tool_spec=getattr(args, "compact_tool_spec", False),
+                 normalize_arguments=getattr(args, "normalize_arguments", False),
++                ask_policy_fix=getattr(args, "ask_policy_fix", False),
+             )
+             store.append({"id": row["id"], **pred}, {"id": row["id"], **trace}, mapping)
+             print(
+diff --git a/src/lifemate/native_agent.py b/src/lifemate/native_agent.py
+index 067f2c8..2dae5f4 100644
+--- a/src/lifemate/native_agent.py
++++ b/src/lifemate/native_agent.py
+@@ -25,6 +25,18 @@ SYSTEM = (
+     + CONTROL_SYSTEM.split("Trước khi kết thúc,", 1)[1]
+ )
+ 
++# E9: original train has 151/151 asks last (p1-diagnosis.md). This is a
++# prompt-only experiment; execution, validation and call accounting stay intact.
++SYSTEM_ASK_POLICY_FIX = """Quy tắc hỏi thông tin thiếu cho yêu cầu cuối:
++Đối chiếu schema của tool đích: chỉ hỏi khi còn thiếu argument thuộc required.
++Trước khi hỏi, tìm giá trị trong input/yêu cầu, context, history và kết quả read.
++Nếu tool đọc phù hợp có thể cung cấp giá trị, gọi và đọc kết quả trước khi quyết định hỏi; không đọc thừa.
++Chỉ dùng sys.ask_missing_info khi argument required vẫn không suy ra được từ các nguồn đó.
++Không hỏi cho argument optional hoặc giá trị đã có hay suy ra chắc chắn được. Không đoán hoặc bịa giá trị còn thiếu.
++Hoàn tất mọi phần độc lập đã đủ thông tin trước; đặt sys.ask_missing_info ở cuối chuỗi tool call của yêu cầu.
++tool_name là tool đích; params chỉ gồm tên các argument required còn thiếu, theo đúng schema.
++"""
++
+ 
+ def compact_schema(schema):
+     """Remove schema annotations only; retain property names and all constraints."""
+@@ -55,13 +67,14 @@ def compact_schema(schema):
+     return result
+ 
+ 
+-def build_messages(item):
++def build_messages(item, *, ask_policy_fix=False):
+     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
+     context["installed_apps"] = list(item["context"]["installed_apps"])
+     messages = [
+         {
+             "role": "system",
+             "content": SYSTEM
++            + ("\n" + SYSTEM_ASK_POLICY_FIX if ask_policy_fix else "")
+             + "\nCURRENT CONTEXT:\n"
+             + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
+         }
+@@ -244,6 +257,7 @@ def run_agent(
+     recheck_empty_done=False,
+     compact_tool_spec=False,
+     normalize_arguments=False,
++    ask_policy_fix=False,
+ ):
+     started = time.monotonic()
+     if hasattr(backend, "tokenizer"):
+@@ -287,7 +301,7 @@ def run_agent(
+             }
+             for tool in tools
+         ]
+-    messages = build_messages(item)
++    messages = build_messages(item, ask_policy_fix=ask_policy_fix)
+     evidence = set(
+         evidence_strings({k: item[k] for k in ("request", "context", "history")})
+     )
+diff --git a/src/lifemate/pipeline.py b/src/lifemate/pipeline.py
+index 978f0e4..1067f92 100644
+--- a/src/lifemate/pipeline.py
++++ b/src/lifemate/pipeline.py
+@@ -26,10 +26,13 @@ def run_sample(
+     recheck_empty_done=False,
+     compact_tool_spec=False,
+     normalize_arguments=False,
++    ask_policy_fix=False,
+ ):
+     """One existing environment; includes all history ASR in sample timing."""
+     if controller not in {"baseline", "batch-reference", "batch-turns", "native"}:
+         raise ValueError("Unknown controller")
++    if ask_policy_fix and controller != "native":
++        raise ValueError("ask-policy-fix supports native only")
+     if normalize_arguments and controller != "native":
+         raise ValueError("normalize-arguments supports native only")
+     if compact_tool_spec and controller != "native":
+@@ -71,6 +74,8 @@ def run_sample(
+             options["normalize_arguments"] = True
+         if compact_tool_spec:
+             options["compact_tool_spec"] = True
++        if ask_policy_fix:
++            options["ask_policy_fix"] = True
+         prediction, trace = agent(
+             item, catalog, env, backend, max_steps, remaining, max_tokens, **options
+         )
+diff --git a/tests/test_ask_policy_fix.py b/tests/test_ask_policy_fix.py
+new file mode 100644
+index 0000000..330a788
+--- /dev/null
++++ b/tests/test_ask_policy_fix.py
+@@ -0,0 +1,311 @@
++"""E9 prompt/routing contracts, using synthetic calls rather than model inference."""
++
++import copy
++import io
++import json
++import tempfile
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import Mock, patch
++
++from test_argument_normalization import CATALOG as NORMALIZATION_CATALOG
++from test_argument_normalization import SAMPLE, StrictEnv
++from test_baseline import CATALOG, FakeEnv, item
++from test_native_agent import NativeBackend, xml
++
++from lifemate import cli
++from lifemate.native_agent import (
++    SYSTEM,
++    SYSTEM_ASK_POLICY_FIX,
++    build_messages,
++    run_agent,
++)
++from lifemate.pipeline import run_sample
++
++
++class AskPolicyFixTests(unittest.TestCase):
++    def test_default_off_preserves_original_prompt_and_execution(self):
++        sample = item()
++        expected = (
++            SYSTEM
++            + "\nCURRENT CONTEXT:\n"
++            + json.dumps(
++                {"installed_apps": ["light"]}, ensure_ascii=False, separators=(",", ":")
++            )
++        )
++        self.assertEqual(build_messages(sample)[0]["content"], expected)
++        outputs = []
++        for options in ({}, {"ask_policy_fix": False}):
++            backend = NativeBackend([xml("light.set", id="l1", power="on"), "Finished"])
++            prediction, trace = run_agent(
++                sample, CATALOG, FakeEnv(), backend, **options
++            )
++            outputs.append(
++                (prediction, trace["stop_reason"], backend.messages, backend.tools)
++            )
++        self.assertEqual(*outputs)
++        self.assertNotIn(SYSTEM_ASK_POLICY_FIX, outputs[0][2][0][0]["content"])
++
++    def test_enabled_policy_has_required_only_grounding_and_last_call_rules(self):
++        sample = item()
++        sample["history"] = [
++            {"role": "user", "text": "Earlier input"},
++            {
++                "role": "assistant",
++                "tool_calls": [{"name": "light.list", "arguments": {}}],
++                "tool_results": [{"ok": True, "devices": [{"id": "l1"}]}],
++            },
++        ]
++        before = copy.deepcopy(sample)
++        control = build_messages(sample)
++        enabled = build_messages(sample, ask_policy_fix=True)
++        self.assertEqual(enabled[1:], control[1:])
++        self.assertEqual(
++            enabled[0]["content"].replace("\n" + SYSTEM_ASK_POLICY_FIX, "", 1),
++            control[0]["content"],
++        )
++        for clause in (
++            "chỉ hỏi khi còn thiếu argument thuộc required",
++            "input/yêu cầu, context, history và kết quả read",
++            "gọi và đọc kết quả trước khi quyết định hỏi",
++            "vẫn không suy ra được",
++            "Không hỏi cho argument optional",
++            "Không đoán hoặc bịa",
++            "Hoàn tất mọi phần độc lập đã đủ thông tin trước",
++            "ở cuối chuỗi tool call",
++        ):
++            self.assertIn(clause, enabled[0]["content"])
++        self.assertEqual(sample, before)
++
++    def test_read_write_then_ask_preserves_actual_calls_and_observations(self):
++        catalog = copy.deepcopy(CATALOG)
++        catalog["light.list"]["kind"] = "read"
++        catalog["light.set"]["kind"] = "write"
++        catalog["light.set"]["parameters"]["required"] = ["id", "power"]
++        catalog["light.set"]["parameters"]["properties"]["id"]["x-ref"] = (
++            "light.devices"
++        )
++        actions = [
++            {"name": "light.list", "arguments": {}},
++            {"name": "light.set", "arguments": {"id": "l1", "power": "on"}},
++            {
++                "name": "sys.ask_missing_info",
++                "arguments": {"tool_name": "light.set", "params": ["id"]},
++            },
++        ]
++        original = copy.deepcopy(catalog)
++        backend = NativeBackend([xml(a["name"], **a["arguments"]) for a in actions])
++        env = FakeEnv()
++        prediction, trace = run_agent(
++            item(), catalog, env, backend, ask_policy_fix=True
++        )
++        self.assertEqual(prediction["tool_calls"], actions)
++        self.assertEqual(prediction["tool_calls"], env.get_tool_calls())
++        self.assertEqual(trace["stop_reason"], "ask_missing_info")
++        self.assertEqual(trace["executed_call_count"], 3)
++        self.assertEqual(
++            json.loads(backend.messages[1][-1]["content"])["devices"][0]["id"], "l1"
++        )
++        self.assertEqual(catalog, original)
++
++    def test_flag_does_not_rewrite_calls_or_override_ask_continues(self):
++        # Even a scripted policy violation must retain actual calls, not fake success.
++        actions = [
++            xml("sys.ask_missing_info", tool_name="light.set", params=["id"]),
++            xml("light.set", id="l1", power="on"),
++            "Finished",
++        ]
++        for enabled in (False, True):
++            with self.subTest(ask_continues=enabled):
++                backend = NativeBackend(actions)
++                prediction, trace = run_agent(
++                    item(),
++                    CATALOG,
++                    FakeEnv(),
++                    backend,
++                    ask_policy_fix=True,
++                    ask_continues=enabled,
++                )
++                self.assertEqual(len(prediction["tool_calls"]), 2 if enabled else 1)
++                self.assertEqual(
++                    trace["stop_reason"],
++                    "final_text" if enabled else "ask_missing_info",
++                )
++                self.assertIn(SYSTEM_ASK_POLICY_FIX, backend.messages[0][0]["content"])
++
++    def test_ask_policy_and_argument_normalization_remain_independent(self):
++        raw = xml("demo.configure", quantity='"3"', enabled='"FALSE"', mode="QUIETMODE")
++        for normalize in (False, True):
++            observed = []
++            for ask in (False, True):
++                with self.subTest(normalize=normalize, ask=ask):
++                    backend, env = NativeBackend([raw, "Finished"]), StrictEnv()
++                    prediction, trace = run_agent(
++                        SAMPLE,
++                        NORMALIZATION_CATALOG,
++                        env,
++                        backend,
++                        normalize_arguments=normalize,
++                        ask_policy_fix=ask,
++                    )
++                    observed.append((prediction, env.validations, trace["stop_reason"]))
++                    self.assertEqual(len(prediction["tool_calls"]), int(normalize))
++                    self.assertEqual(
++                        SYSTEM_ASK_POLICY_FIX in backend.messages[0][0]["content"],
++                        ask,
++                    )
++            self.assertEqual(*observed)
++
++    def test_pipeline_rejects_other_controllers_before_input_or_asr(self):
++        for controller in ("baseline", "batch-reference", "batch-turns"):
++            with (
++                self.subTest(controller=controller),
++                patch("lifemate.pipeline.make_input") as make,
++                patch("lifemate.pipeline.transcribe_row") as transcribe,
++                self.assertRaisesRegex(
++                    ValueError, "ask-policy-fix supports native only"
++                ),
++            ):
++                run_sample(
++                    {},
++                    "train",
++                    ".",
++                    {},
++                    FakeEnv(),
++                    None,
++                    controller=controller,
++                    ask_policy_fix=True,
++                    asr=object(),
++                )
++            make.assert_not_called()
++            transcribe.assert_not_called()
++
++    def test_cli_rejects_other_controllers_before_data_access(self):
++        for controller in ("baseline", "batch-reference", "batch-turns"):
++            with (
++                self.subTest(controller=controller),
++                patch(
++                    "sys.argv",
++                    [
++                        "lifemate",
++                        "infer",
++                        "--root",
++                        "/absent",
++                        "--model",
++                        "/absent",
++                        "--output",
++                        "/absent/out",
++                        "--controller",
++                        controller,
++                        "--ask-policy-fix",
++                    ],
++                ),
++                patch("sys.stderr", new_callable=io.StringIO) as error,
++                patch("lifemate.cli.select_rows") as select,
++                self.assertRaises(SystemExit) as raised,
++            ):
++                cli.main()
++            self.assertEqual(raised.exception.code, 2)
++            self.assertIn("--ask-policy-fix supports native only", error.getvalue())
++            select.assert_not_called()
++
++    def test_cli_pipeline_native_provenance_default_and_no_labels(self):
++        row = {
++            "id": "synthetic",
++            "audio": "a.wav",
++            "audio_text": "Synthetic request",
++            "context": item()["context"],
++            "history": [],
++            "label": {"secret": "LABEL_NOT_INPUT"},
++            "final_state": "STATE_NOT_INPUT",
++        }
++        with tempfile.TemporaryDirectory() as folder:
++            root = Path(folder)
++            (root / "train").mkdir()
++            (root / "train/train.jsonl").write_text(json.dumps(row) + "\n")
++            for index, flags in enumerate(
++                (
++                    [],
++                    ["--controller", "native"],
++                    ["--controller", "native", "--ask-policy-fix"],
++                    ["--controller", "native", "--normalize-arguments"],
++                    [
++                        "--controller",
++                        "native",
++                        "--ask-policy-fix",
++                        "--normalize-arguments",
++                    ],
++                )
++            ):
++                output = root / f"run-{index}.jsonl"
++                argv = [
++                    "lifemate",
++                    "infer",
++                    "--root",
++                    folder,
++                    "--model",
++                    folder,
++                    "--output",
++                    str(output),
++                    *flags,
++                ]
++                backend = NativeBackend(["Finished" if flags else '{"done":true}'])
++                env = FakeEnv()
++                make_env = Mock(return_value=env)
++                with (
++                    self.subTest(flags=flags),
++                    patch("sys.argv", argv),
++                    patch("lifemate.cli.select_rows", return_value=[row]),
++                    patch("lifemate.cli.tools_from_catalog", return_value=CATALOG),
++                    patch("lifemate.cli.declared_budget", return_value={}),
++                    patch(
++                        "lifemate.cli.load_runtime",
++                        return_value=SimpleNamespace(ToolEnv=make_env),
++                    ),
++                    patch(
++                        "lifemate.backends.load_backend", return_value=backend
++                    ) as load,
++                    patch("lifemate.native_agent.run_agent", wraps=run_agent) as native,
++                    patch("builtins.print"),
++                ):
++                    cli.main()
++                    make_env.assert_called_once_with(
++                        "train", "synthetic", root=root.resolve()
++                    )
++                    config = json.loads(output.with_suffix(".run.json").read_text())[
++                        "config"
++                    ]
++                    self.assertEqual(
++                        config["controller"], "native" if flags else "baseline"
++                    )
++                    self.assertIs(config["ask_policy_fix"], "--ask-policy-fix" in flags)
++                    self.assertIs(
++                        config["normalize_arguments"], "--normalize-arguments" in flags
++                    )
++                    if flags:
++                        native.assert_called_once()
++                        for option in ("ask_policy_fix", "normalize_arguments"):
++                            self.assertIs(
++                                native.call_args.kwargs.get(option, False),
++                                config[option],
++                            )
++                    else:
++                        native.assert_not_called()
++                    self.assertEqual(
++                        SYSTEM_ASK_POLICY_FIX in backend.messages[0][0]["content"],
++                        config["ask_policy_fix"],
++                    )
++                    for secret in ("LABEL_NOT_INPUT", "STATE_NOT_INPUT"):
++                        self.assertNotIn(secret, json.dumps(backend.messages))
++                    trace = json.loads(output.with_suffix(".traces.jsonl").read_text())
++                    self.assertFalse(trace["execution_error"])
++                    if config["ask_policy_fix"]:
++                        argv.remove("--ask-policy-fix")
++                        argv.append("--resume")
++                        load.reset_mock()
++                        with self.assertRaisesRegex(
++                            ValueError, "provenance mismatch: config"
++                        ):
++                            cli.main()
++                        load.assert_not_called()
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import json, subprocess, hashlib
+from pathlib import Path
+s=json.loads(Path('outputs/autopilot-state.json').read_text())
+for k in ('running_jobs','dev_b_uses','validation_uses','t004_verification','last_job','p2_v3'):
+ print(k,json.dumps(s.get(k),ensure_ascii=False))
+print('splits_sha256',hashlib.sha256(Path('outputs/splits.json').read_bytes()).hexdigest())
+p=subprocess.run(['ps','-axo','pid,lstart,command'],capture_output=True,text=True)
+rows=[r for r in p.stdout.splitlines() if any(x in r for x in ('scripts/launch_job.py','scripts/detach_job.py','lifemate.cli','transcribe_training.py','completion_trainer.py')) and not any(x in r for x in ('exec_command','/bin/zsh','ps -axo'))]
+print('model_process_candidates',len(rows))
+for r in rows[:12]: print(r[:800])
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+running_jobs []
+dev_b_uses 1
+validation_uses 0
+t004_verification {"status": "DONE", "at": "2026-11-02T18:05:45+07:00", "report": "research/lifemate/e9-ask-policy-integration-01.json", "evidence": ".codex-orchestrator/verification/T004-e9-integration-01", "tests": 219, "new_tests": 8, "no_dev_leak_tests": 2, "ruff": "PASS", "flag": "--ask-policy-fix", "default": false, "model_started": false, "heldout_use": false, "preparation": {"commit": "bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04", "report": "research/lifemate/e9-ask-policy-preparation-01.json", "evidence": ".codex-orchestrator/verification/T004-e9-01"}, "commit": "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1", "remote_verified_at": "2026-11-02T18:08:45+07:00", "acceptance": ".codex-orchestrator/verification/T004-e9-integration-01/acceptance.json"}
+last_job {"id": "E2n-dev-A-gold-01", "returncode": 0, "ended": "2026-11-02T17:33:10+07:00", "elapsed_seconds": 988.788, "log": "outputs/logs/e2n-dev-a-gold-01-worker.log", "output": "outputs/e2n-dev-a-gold-01.jsonl"}
+p2_v3 {"new_iterations": 2, "max_iterations": 10, "consecutive_discards": 2, "deadline": "2026-11-05T23:59:59+07:00", "plateau_reached": false, "last_decision": "E2n discarded; C1 retained", "last_decision_at": "2026-11-02T17:53:51+07:00"}
+splits_sha256 5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4
+model_process_candidates 0
+
+**Inspecting source and tests**
+**Auditing source and scripts**
+codex
+The commit adds a default-off SYSTEM-prompt rule and wires it through CLI → pipeline → native. The working tree is clean, and I found no active model job. I’ll now rerun the tests and Ruff checks, verify the train-only statistics, and check the remote branch.
+exec
+/bin/zsh -lc "sed -n '20,74p' research/lifemate/codex-mega-prompt-v3.md
+sed -n '270,320p' tests/test_ask_policy_fix.py
+sed -n '1,210p' research/lifemate/e9-ask-policy-preparation-01.json
+rg --files .codex-orchestrator/verification/T004-e9-01 .codex-orchestrator/verification/T004-e9-integration-01" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+**Việc đầu tiên (≤ 30 phút):** làm mục 5 (A0).
+
+---
+
+## 1. Luật
+
+### 1.1. Luật thi và dữ liệu (giữ nguyên, không được vi phạm)
+
+1. Input của agent không chứa `label`, `final_state` hay file trong `*_environment/`. Evaluator chỉ đọc state train để chấm.
+2. Few-shot, trajectory, dữ liệu training **chỉ** từ partition `train` gốc (`outputs/splits.json`, SHA256 `5ebddbe4…96cfa4`, không sửa).
+3. Validation khóa tới G5: tối đa 2 ứng viên, mỗi ứng viên chạy **một lần** audio. Hiện đã dùng 0/2.
+4. Dev-B tối đa 6 lần cả chương trình, hiện đã dùng 1/6. Đặt chỗ trước khi chạy, ghi journal.
+5. Một ToolEnv mỗi mẫu inference. Không chạy nhiều phương án trên cùng mẫu rồi chọn. Không gán nhãn bằng người/model. Không API ngoài lúc inference.
+6. LLM < 5B, tổng mọi model lúc inference < 6B. Adapter tính vào. Kiểm bằng declared budget **và** đếm tensor thật.
+7. Model/dữ liệu ngoài phải phát hành trước 26/10/2026, licence phù hợp. Chỉ dùng model có trong `configs/models.json`.
+8. Không hard-code tên app/tool/ID/argument/nội dung của dev vào prompt hay controller (`tests/test_no_dev_leak.py` phải luôn xanh).
+
+### 1.2. Kỷ luật thí nghiệm (giữ nguyên)
+
+- Mỗi thí nghiệm đổi một yếu tố, cùng tập ID với control, có `run.json` đầy đủ provenance. Không ghi đè output cũ.
+- Flag mới có code + test trước khi chạy.
+- Giải thích thay đổi bằng nhóm lỗi trong taxonomy, không bằng một mẫu cụ thể.
+- Báo cáo tách **đã đo / suy luận từ code / giả thuyết / chưa biết**. Không bịa số.
+- Smoke, unit test, gold replay, parity không phải bằng chứng chất lượng.
+
+### 1.3. Tự quyết thay vì dừng hỏi
+
+Trong v2.1 bạn dừng ở §6.4 và chờ người. Từ v3, các tình huống sau **tự quyết theo quy tắc**, ghi lý do vào HANDOFF và journal, rồi đi tiếp:
+
+| Tình huống | Quy tắc tự quyết |
+|---|---|
+| Control vẫn tốt nhất sau một loạt thí nghiệm | Chuyển sang nhánh việc tiếp theo trong lịch (mục 4), không chờ |
+| P2 plateau | Đóng băng cấu hình tốt nhất, sang P3/P4/P5 |
+| Ứng viên tăng điểm nhưng vướng latency | Áp dụng mục 2.1, không dừng |
+| Fine-tune không qua G4 sau 3 lần chỉnh | Giữ bản không fine-tune, sang P7 |
+| Một lỗi lặp 3 lần | Ghi blocker, chuyển sang việc độc lập khác, quay lại sau tối đa 1 lần |
+| Kaggle không có credential | Chuẩn bị notebook/dataset đầy đủ, ghi vào HANDOFF mục "Việc người dùng làm sau", tiếp tục trên Mac |
+
+**Không có điểm dừng chờ người.** Bạn không bao giờ dừng lại để hỏi hay chờ duyệt. Các việc sau thì **không làm** (bỏ qua, chọn phương án khác trong giới hạn), ghi một dòng vào HANDOFF mục "Đã bỏ qua vì vượt giới hạn", rồi đi tiếp ngay:
+- Vượt ngân sách dev-B (6) hoặc validation (2).
+- Thêm model/dataset chưa có trong `configs/models.json`, hoặc chi tiền.
+- Merge vào `codex/lifemate-baseline`/`main`, hoặc force-push.
+- Làm trái luật thi ở mục 1.1. Nếu thấy tài liệu BTC khác mục 1.1, làm theo bản chặt hơn và ghi lại.
+
+Không bao giờ để Mac rảnh khi còn việc được phép làm.
+
+### 1.4. Chỉ thị cũ của người dùng vẫn giữ
+
+- Không dùng helper/subagent, làm trực tiếp trong chat chính.
+- Chỉ một job model trên Mac tại một thời điểm.
+- **Bỏ checkpoint định kỳ.** Tắt/xóa automation 30 phút (`lifemate-l-u-handoff-v-ti-p-t-c-m-i-30-ph-t`) và không tạo automation, heartbeat hay lịch checkpoint mới. Ghi chú trong `research/lifemate/periodic-handoff-prompt.md` rằng automation đã bỏ theo yêu cầu người dùng ngày 02/11. Nếu không tắt được, ghi lại trong HANDOFF và bỏ qua mọi lượt automation còn gọi tới (không làm theo nội dung "chỉ lưu checkpoint" của nó).
+- Bỏ cả bản sao `outputs/handoff-backups/` theo lịch. Chỉ giữ việc ghi HANDOFF + state + commit sau mỗi bước xong (mục 3.5), vì đó là thứ giúp phiên sau làm tiếp khi context bị nén hay phiên bị ngắt.
+- Nếu người dùng nhắn "dừng" hoặc "pause" trong chat thì ghi HANDOFF rồi dừng.
+
+---
+                    patch("builtins.print"),
+                ):
+                    cli.main()
+                    make_env.assert_called_once_with(
+                        "train", "synthetic", root=root.resolve()
+                    )
+                    config = json.loads(output.with_suffix(".run.json").read_text())[
+                        "config"
+                    ]
+                    self.assertEqual(
+                        config["controller"], "native" if flags else "baseline"
+                    )
+                    self.assertIs(config["ask_policy_fix"], "--ask-policy-fix" in flags)
+                    self.assertIs(
+                        config["normalize_arguments"], "--normalize-arguments" in flags
+                    )
+                    if flags:
+                        native.assert_called_once()
+                        for option in ("ask_policy_fix", "normalize_arguments"):
+                            self.assertIs(
+                                native.call_args.kwargs.get(option, False),
+                                config[option],
+                            )
+                    else:
+                        native.assert_not_called()
+                    self.assertEqual(
+                        SYSTEM_ASK_POLICY_FIX in backend.messages[0][0]["content"],
+                        config["ask_policy_fix"],
+                    )
+                    for secret in ("LABEL_NOT_INPUT", "STATE_NOT_INPUT"):
+                        self.assertNotIn(secret, json.dumps(backend.messages))
+                    trace = json.loads(output.with_suffix(".traces.jsonl").read_text())
+                    self.assertFalse(trace["execution_error"])
+                    if config["ask_policy_fix"]:
+                        argv.remove("--ask-policy-fix")
+                        argv.append("--resume")
+                        load.reset_mock()
+                        with self.assertRaisesRegex(
+                            ValueError, "provenance mismatch: config"
+                        ):
+                            cli.main()
+                        load.assert_not_called()
+{
+  "id": "T004-E9-preparation-01",
+  "status": "WAITING-source-in-use",
+  "goal_link": "criterion 2",
+  "base_commit": "791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e",
+  "flag": "--ask-policy-fix",
+  "default": false,
+  "controller": "native-only",
+  "scope": "SYSTEM prompt only; CLI -> pipeline -> native; no runtime call rewriting",
+  "patch": "research/lifemate/e9-ask-policy-fix-prepared.patch",
+  "patch_sha256": "5badf388076159361053e611746e806e1d9fb28f62c4f2f952cf9f4222dc34f8",
+  "isolated_source": "outputs/t004-e9-prep-01",
+  "changed_files_sha256": {
+    "src/lifemate/cli.py": "863bb849742bf60dd368c9b372215358df0a719b3256b2e699e9ae6cc3080240",
+    "src/lifemate/pipeline.py": "8e4b7b30f75ebb3a73d05be1976f7277c7a09541cf6de3c852f49268d7d3abbb",
+    "src/lifemate/native_agent.py": "242626f10681b14ac4c9101a2a63b7e4958c4ebf4dfc0603f3c728d46fee954f",
+    "tests/test_ask_policy_fix.py": "d86127276a861e518bd75f0b618f56e5e139d4667cc46d6e7f7a69ec771423e2"
+  },
+  "live_source_modified": false,
+  "train_statistics": {
+    "kind": "original-train-label-aggregate-no-inference",
+    "source_partition": "outputs/splits.json:train",
+    "source_sha256": {
+      "splits": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+      "dataset": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+      "catalog": "a994984bb580d7e0d60166641858901d428549682ba3614dbf9269037a33cce0",
+      "audit_script": "b13e55f37e6c856e3c02c0e73e9c035513ceeaa8df9841c0232b702c421e1547"
+    },
+    "selection_sha256": "8560717f0a9c60d7c122b8673873df33db29d30b9a7e4db2148d64c182b184e4",
+    "counts": {
+      "train_samples": 1081,
+      "gold_calls": 2477,
+      "ask_samples": 151,
+      "ask_only_samples": 42,
+      "ask_plus_action_samples": 109,
+      "ask_calls": 151,
+      "ask_last": 151,
+      "schema_auditable_asks": 151,
+      "asked_params": 151,
+      "asked_required_params": 91
+    },
+    "heldout_access": "No held-out labels/results inspected; only original-train rows contribute. File bytes hashed for provenance.",
+    "limits": "Order/schema counts do not establish semantic missingness, derivability, model quality or latency. Required-only and grounding rules are prescribed by v3 section 7.1."
+  },
+  "policy_basis": {
+    "ask_last": "151/151 original-train asks occur last; reproducible aggregate audit",
+    "required_only": "Explicit v3 section 7.1 requirement. Only 91/151 asked fields are declared required; no gold-derived exceptions added.",
+    "grounding": "Explicit v3 rule: use input/context/history/read results first, never invent unresolved values. No semantic missingness labels were created."
+  },
+  "implementation": {
+    "default_off": "Original SYSTEM prompt and execution preserved byte-for-byte at the API boundary when omitted or false. Baseline CLI remains default.",
+    "routing": "Native-only guard before data/ASR access; run.json config records ask_policy_fix, and changed flag fails strict resume before model load.",
+    "accounting": "Actual calls, observation barriers, one environment per sample, existing stop/continuation flags and input whitelist preserved."
+  },
+  "validation": {
+    "staged_unittest": {
+      "tests": 202,
+      "skips": 0,
+      "result": "PASS",
+      "log": ".codex-orchestrator/verification/T004-e9-01/stage-unittest-03.log"
+    },
+    "new_tests": 7,
+    "no_dev_leak": "2 tests PASS with LIFEMATE_DATA_ROOT, including enabled SYSTEM constant",
+    "ruff_check": "PASS; stage-ruff-check-03.log",
+    "ruff_format": "PASS; stage-ruff-format-03.log",
+    "root_tests": {
+      "tests": 195,
+      "skips": 0,
+      "result": "PASS",
+      "log": ".codex-orchestrator/verification/T004-e9-01/root-unittest.log"
+    },
+    "root_ruff": "Lint and format PASS; 103 files already formatted; root-ruff-check.log/root-ruff-format.log",
+    "patch_check": "git apply --check PASS; patch-check-02.log"
+  },
+  "evidence_dir": ".codex-orchestrator/verification/T004-e9-01",
+  "pending": [
+    "Wait for all model jobs using live source to finish; verify PID identity/start time and complete outputs.",
+    "Revalidate patch base hashes and git apply --check, then integrate and rerun full suite/no-dev-leak/Ruff on real repository.",
+    "Commit and push integrated implementation; only then mark T004 DONE."
+  ],
+  "limitations": [
+    "Synthetic scripted tests establish prompt/routing/accounting contracts, not semantic model compliance or quality/latency.",
+    "No inference, ASR, training, held-out evaluation or P2 iteration performed.",
+    "E9 inference belongs to T005 and remains gated by P2 budget/plateau."
+  ],
+  "heldout": {
+    "dev_b_uses": 1,
+    "validation_uses": 0,
+    "unchanged": true
+  },
+  "initial_failures_resolved": [
+    "Staged suite initially ran from repository cwd, causing synthetic G1 source-hash mismatch; corrected cwd/PYTHONPATH.",
+    "New test mock captured a loop variable; replaced with Mock and asserted one ToolEnv.",
+    "macOS temporary path alias mismatch in assertion; compare resolved path."
+  ],
+  "waiting": {
+    "job": "E2n-dev-A-gold-01",
+    "pid": 9057,
+    "worker_pid": 9058,
+    "start": "2026-11-02T17:16:42+07:00",
+    "verified_at": "2026-11-02T17:29:37+07:00",
+    "recheck_after_s": 600
+  }
+}
+.codex-orchestrator/verification/T004-e9-integration-01/unittest.log
+.codex-orchestrator/verification/T004-e9-integration-01/python-processes.log
+.codex-orchestrator/verification/T004-e9-integration-01/initial.json
+.codex-orchestrator/verification/T004-e9-integration-01/diff-check-final.log
+.codex-orchestrator/verification/T004-e9-integration-01/staged-check.log
+.codex-orchestrator/verification/T004-e9-integration-01/format-new-test.log
+.codex-orchestrator/verification/T004-e9-integration-01/ask-policy-01.log
+.codex-orchestrator/verification/T004-e9-integration-01/precommit-integrity.log
+.codex-orchestrator/verification/T004-e9-integration-01/ruff-check.log
+.codex-orchestrator/verification/T004-e9-integration-01/ruff-focused-01.log
+.codex-orchestrator/verification/T004-e9-integration-01/ask-policy-02.log
+.codex-orchestrator/verification/T004-e9-integration-01/pr-status-error.log
+.codex-orchestrator/verification/T004-e9-integration-01/precommit-integrity.json
+.codex-orchestrator/verification/T004-e9-integration-01/ruff-format.log
+.codex-orchestrator/verification/T004-e9-integration-01/git-push.log
+.codex-orchestrator/verification/T004-e9-integration-01/model-processes.log
+.codex-orchestrator/verification/T004-e9-integration-01/diff-check.log
+.codex-orchestrator/verification/T004-e9-integration-01/remote-head.log
+.codex-orchestrator/verification/T004-e9-integration-01/prior-pids.log
+.codex-orchestrator/verification/T004-e9-integration-01/acceptance.log
+.codex-orchestrator/verification/T004-e9-integration-01/acceptance.json
+.codex-orchestrator/verification/T004-e9-integration-01/cli-help.log
+.codex-orchestrator/verification/T004-e9-integration-01/git-commit.log
+.codex-orchestrator/verification/T004-e9-integration-01/no-dev-leak.log
+.codex-orchestrator/verification/T004-e9-integration-01/pr-status.json
+.codex-orchestrator/verification/T004-e9-01/git-push.log
+.codex-orchestrator/verification/T004-e9-01/stage-unittest.log
+.codex-orchestrator/verification/T004-e9-01/waiting-identities.json
+.codex-orchestrator/verification/T004-e9-01/stage-ruff-check.log
+.codex-orchestrator/verification/T004-e9-01/stage-safety.json
+.codex-orchestrator/verification/T004-e9-01/stage-ruff-format.log
+.codex-orchestrator/verification/T004-e9-01/remote-head.log
+.codex-orchestrator/verification/T004-e9-01/acceptance.log
+.codex-orchestrator/verification/T004-e9-01/audit_train.py
+.codex-orchestrator/verification/T004-e9-01/acceptance.json
+.codex-orchestrator/verification/T004-e9-01/git-commit.log
+.codex-orchestrator/verification/T004-e9-01/root-ruff-check.log
+.codex-orchestrator/verification/T004-e9-01/pr-status.json
+.codex-orchestrator/verification/T004-e9-01/patch-check-02.log
+.codex-orchestrator/verification/T004-e9-01/initial.json
+.codex-orchestrator/verification/T004-e9-01/patch-check.log
+.codex-orchestrator/verification/T004-e9-01/train-statistics.json
+.codex-orchestrator/verification/T004-e9-01/stage-unittest-03.log
+.codex-orchestrator/verification/T004-e9-01/stage-unittest-02.log
+.codex-orchestrator/verification/T004-e9-01/stage-focused.log
+.codex-orchestrator/verification/T004-e9-01/root-unittest.log
+.codex-orchestrator/verification/T004-e9-01/root-ruff-format.log
+.codex-orchestrator/verification/T004-e9-01/stage-format.log
+.codex-orchestrator/verification/T004-e9-01/stage-ruff-format-03.log
+.codex-orchestrator/verification/T004-e9-01/stage-ruff-check-02.log
+.codex-orchestrator/verification/T004-e9-01/stage-ruff-format-02.log
+.codex-orchestrator/verification/T004-e9-01/train-audit.log
+.codex-orchestrator/verification/T004-e9-01/stage-ruff-check-03.log
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import os, subprocess, json
+commands=[['.venv-full/bin/python','-m','unittest','discover','-s','tests'],['.venv-full/bin/python','-m','unittest','discover','-s','tests','-p','test_no_dev_leak.py','-v'],['.venv-full/bin/python','-m','unittest','discover','-s','tests','-p','test_ask_policy_fix.py','-v']]
+env=dict(os.environ,LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test',PYTHONDONTWRITEBYTECODE='1')
+for cmd in commands:
+ p=subprocess.run(cmd,capture_output=True,text=True,env=env)
+ print(json.dumps({'command':cmd,'exit':p.returncode,'tail':(p.stdout+p.stderr).splitlines()[-18:]}),flush=True)
+PY" in /Users/bao/Documents/ChatGPT/zaic
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import subprocess, json, os
+for cmd in [['.venv/bin/ruff','check','--no-cache','.'],['.venv/bin/ruff','format','--check','--no-cache','.'],['git','ls-remote','origin','refs/heads/codex/lifemate-autopilot'],['gh','pr','view','6','--json','number,state,isDraft,baseRefName,headRefName,mergedAt']]:
+ p=subprocess.run(cmd,capture_output=True,text=True,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'))
+ print(json.dumps({'command':cmd,'exit':p.returncode,'tail':(p.stdout+p.stderr).splitlines()[-15:]}),flush=True)
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 1651ms:
+{"command": [".venv/bin/ruff", "check", "--no-cache", "."], "exit": 0, "tail": ["All checks passed!"]}
+{"command": [".venv/bin/ruff", "format", "--check", "--no-cache", "."], "exit": 0, "tail": ["106 files already formatted"]}
+{"command": ["git", "ls-remote", "origin", "refs/heads/codex/lifemate-autopilot"], "exit": 0, "tail": ["3082316b1b74a1253f1d2b2d15b33aa5852dcdd1\trefs/heads/codex/lifemate-autopilot"]}
+{"command": ["gh", "pr", "view", "6", "--json", "number,state,isDraft,baseRefName,headRefName,mergedAt"], "exit": 0, "tail": ["{\"baseRefName\":\"codex/lifemate-baseline\",\"headRefName\":\"codex/lifemate-autopilot\",\"isDraft\":true,\"mergedAt\":null,\"number\":6,\"state\":\"OPEN\"}"]}
+
+ succeeded in 2035ms:
+{"command": [".venv-full/bin/python", "-m", "unittest", "discover", "-s", "tests"], "exit": 0, "tail": ["ASR 2/2 audio files", "ASR 2/2 audio files", "ASR 2/2 audio files", "ASR 2/2 audio files", "ASR 2/2 audio files", "................................................................................................................/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 24636 is still running", "  _warn(\"subprocess %s is still running\" % self.pid,", "ResourceWarning: Enable tracemalloc to get the object allocation traceback", "...........................................................................................................", "----------------------------------------------------------------------", "Ran 219 tests in 1.803s", "", "OK"]}
+{"command": [".venv-full/bin/python", "-m", "unittest", "discover", "-s", "tests", "-p", "test_no_dev_leak.py", "-v"], "exit": 0, "tail": ["test_all_controller_system_prompts_against_train_and_public_catalogs (test_no_dev_leak.NoDevLeakTests.test_all_controller_system_prompts_against_train_and_public_catalogs) ... ok", "test_detector_rejects_specific_tools_but_allows_generic_missing_info (test_no_dev_leak.NoDevLeakTests.test_detector_rejects_specific_tools_but_allows_generic_missing_info) ... ok", "", "----------------------------------------------------------------------", "Ran 2 tests in 0.004s", "", "OK"]}
+{"command": [".venv-full/bin/python", "-m", "unittest", "discover", "-s", "tests", "-p", "test_ask_policy_fix.py", "-v"], "exit": 0, "tail": ["test_ask_policy_and_argument_normalization_remain_independent (test_ask_policy_fix.AskPolicyFixTests.test_ask_policy_and_argument_normalization_remain_independent) ... ok", "test_cli_pipeline_native_provenance_default_and_no_labels (test_ask_policy_fix.AskPolicyFixTests.test_cli_pipeline_native_provenance_default_and_no_labels) ... ok", "test_cli_rejects_other_controllers_before_data_access (test_ask_policy_fix.AskPolicyFixTests.test_cli_rejects_other_controllers_before_data_access) ... ok", "test_default_off_preserves_original_prompt_and_execution (test_ask_policy_fix.AskPolicyFixTests.test_default_off_preserves_original_prompt_and_execution) ... ok", "test_enabled_policy_has_required_only_grounding_and_last_call_rules (test_ask_policy_fix.AskPolicyFixTests.test_enabled_policy_has_required_only_grounding_and_last_call_rules) ... ok", "test_flag_does_not_rewrite_calls_or_override_ask_continues (test_ask_policy_fix.AskPolicyFixTests.test_flag_does_not_rewrite_calls_or_override_ask_continues) ... ok", "test_pipeline_rejects_other_controllers_before_input_or_asr (test_ask_policy_fix.AskPolicyFixTests.test_pipeline_rejects_other_controllers_before_input_or_asr) ... ok", "test_read_write_then_ask_preserves_actual_calls_and_observations (test_ask_policy_fix.AskPolicyFixTests.test_read_write_then_ask_preserves_actual_calls_and_observations) ... ok", "", "----------------------------------------------------------------------", "Ran 8 tests in 0.113s", "", "OK"]}
+
+**Reading audit_train script**
+exec
+/bin/zsh -lc "sed -n '1,125p' src/lifemate/native_agent.py
+sed -n '1,110p' src/lifemate/pipeline.py
+sed -n '90,175p' src/lifemate/cli.py
+sed -n '265,385p' src/lifemate/cli.py
+sed -n '1,170p' tests/test_no_dev_leak.py" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+"""Qwen3.5 native tool protocol, verified from the pinned local chat template."""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+import time
+
+from .argument_normalization import normalize_arguments as normalize_tool_arguments
+from .argument_normalization import scalar_coercion_schema
+from .baseline_agent import SYSTEM as CONTROL_SYSTEM
+from .baseline_agent import (
+    SYSTEM_ASK_CONTINUES,
+    SYSTEM_RECHECK_EMPTY_DONE,
+    evidence_strings,
+    validate_references,
+)
+from .telemetry import generation_metrics
+
+SYSTEM = (
+    CONTROL_SYSTEM.split("Mỗi lượt chỉ xuất MỘT JSON", 1)[0]
+    + "Khi trả lời, không Markdown và không giải thích.\n"
+    + "Không tự thêm optional argument không cần thiết.\nTrước khi kết thúc,"
+    + CONTROL_SYSTEM.split("Trước khi kết thúc,", 1)[1]
+)
+
+# E9: original train has 151/151 asks last (p1-diagnosis.md). This is a
+# prompt-only experiment; execution, validation and call accounting stay intact.
+SYSTEM_ASK_POLICY_FIX = """Quy tắc hỏi thông tin thiếu cho yêu cầu cuối:
+Đối chiếu schema của tool đích: chỉ hỏi khi còn thiếu argument thuộc required.
+Trước khi hỏi, tìm giá trị trong input/yêu cầu, context, history và kết quả read.
+Nếu tool đọc phù hợp có thể cung cấp giá trị, gọi và đọc kết quả trước khi quyết định hỏi; không đọc thừa.
+Chỉ dùng sys.ask_missing_info khi argument required vẫn không suy ra được từ các nguồn đó.
+Không hỏi cho argument optional hoặc giá trị đã có hay suy ra chắc chắn được. Không đoán hoặc bịa giá trị còn thiếu.
+Hoàn tất mọi phần độc lập đã đủ thông tin trước; đặt sys.ask_missing_info ở cuối chuỗi tool call của yêu cầu.
+tool_name là tool đích; params chỉ gồm tên các argument required còn thiếu, theo đúng schema.
+"""
+
+
+def compact_schema(schema):
+    """Remove schema annotations only; retain property names and all constraints."""
+    if not isinstance(schema, dict):
+        return copy.deepcopy(schema)
+    result = {
+        k: copy.deepcopy(v)
+        for k, v in schema.items()
+        if k not in {"description", "title", "examples", "$comment"}
+    }
+    for key in ("properties", "patternProperties", "$defs", "definitions"):
+        if key in result:
+            result[key] = {k: compact_schema(v) for k, v in result[key].items()}
+    for key in (
+        "items",
+        "additionalProperties",
+        "not",
+        "if",
+        "then",
+        "else",
+        "contains",
+    ):
+        if key in result:
+            result[key] = compact_schema(result[key])
+    for key in ("allOf", "anyOf", "oneOf", "prefixItems"):
+        if key in result:
+            result[key] = [compact_schema(v) for v in result[key]]
+    return result
+
+
+def build_messages(item, *, ask_policy_fix=False):
+    context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
+    context["installed_apps"] = list(item["context"]["installed_apps"])
+    messages = [
+        {
+            "role": "system",
+            "content": SYSTEM
+            + ("\n" + SYSTEM_ASK_POLICY_FIX if ask_policy_fix else "")
+            + "\nCURRENT CONTEXT:\n"
+            + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
+        }
+    ]
+    for turn_index, turn in enumerate(item["history"]):
+        if turn["role"] == "user":
+            messages.append({"role": "user", "content": turn["text"]})
+            continue
+        if turn["role"] != "assistant":
+            continue
+        calls, results = turn.get("tool_calls") or [], turn.get("tool_results") or []
+        if len(calls) != len(results):
+            raise ValueError(
+                "Historical calls/results must be paired; do not fabricate observations"
+            )
+        if any(
+            not isinstance(c, dict)
+            or not isinstance(c.get("name"), str)
+            or not isinstance(c.get("arguments", {}), dict)
+            for c in calls
+        ):
+            raise ValueError("Malformed historical tool call")
+        content = turn.get("text") or ""
+        if calls:
+            content += "\n[Historical actions already applied; do not replay]"
+        assistant = {"role": "assistant", "content": content}
+        if calls:
+            assistant["tool_calls"] = [
+                {
+                    "id": f"history_{turn_index}_{i}",
+                    "type": "function",
+                    "function": {
+                        "name": c["name"],
+                        "arguments": c.get("arguments", {}),
+                    },
+                }
+                for i, c in enumerate(calls)
+            ]
+        messages.append(assistant)
+        for call, result in zip(assistant.get("tool_calls", []), results, strict=True):
+            messages.append(
+                {
+                    "role": "tool",
+                    "name": call["function"]["name"],
+                    "tool_call_id": call["id"],
+                    "content": json.dumps(
+                        result, ensure_ascii=False, separators=(",", ":")
+                    ),
+from __future__ import annotations
+
+import time
+
+from .agent import run_agent
+from .asr import transcribe_row
+from .baseline_agent import run_agent as run_baseline_agent
+from .data import make_input
+
+
+def run_sample(
+    row,
+    split,
+    root,
+    catalog,
+    env,
+    backend,
+    *,
+    timeout=30.0,
+    max_steps=10,
+    max_tokens=256,
+    asr=None,
+    transcripts=None,
+    controller="baseline",
+    ask_continues=False,
+    recheck_empty_done=False,
+    compact_tool_spec=False,
+    normalize_arguments=False,
+    ask_policy_fix=False,
+):
+    """One existing environment; includes all history ASR in sample timing."""
+    if controller not in {"baseline", "batch-reference", "batch-turns", "native"}:
+        raise ValueError("Unknown controller")
+    if ask_policy_fix and controller != "native":
+        raise ValueError("ask-policy-fix supports native only")
+    if normalize_arguments and controller != "native":
+        raise ValueError("normalize-arguments supports native only")
+    if compact_tool_spec and controller != "native":
+        raise ValueError("compact-tool-spec supports native only")
+    if ask_continues and controller not in {"baseline", "native"}:
+        raise ValueError("ask-continues supports baseline and native controllers only")
+    if recheck_empty_done and controller not in {"baseline", "native"}:
+        raise ValueError(
+            "recheck-empty-done supports baseline and native controllers only"
+        )
+    started = time.monotonic()
+    asr_start = started
+    mapping, segments = None, []
+    try:
+        if asr is not None:
+            mapping, segments = transcribe_row(
+                row, root, split, asr, deadline=started + timeout
+            )
+        asr_seconds = time.monotonic() - asr_start if asr is not None else 0.0
+        item = make_input(row, split, mapping if asr is not None else transcripts)
+        remaining = timeout - (time.monotonic() - started)
+        if remaining <= 0:
+            raise TimeoutError("Sample budget exhausted before agent")
+        agent = run_baseline_agent if controller == "baseline" else run_agent
+        if controller == "native":
+            from .native_agent import run_agent as run_native_agent
+
+            agent = run_native_agent
+        options = (
+            {}
+            if controller in {"baseline", "native"}
+            else {"history_format": controller.removeprefix("batch-")}
+        )
+        if ask_continues:
+            options["ask_continues"] = True
+        if recheck_empty_done:
+            options["recheck_empty_done"] = True
+        if normalize_arguments:
+            options["normalize_arguments"] = True
+        if compact_tool_spec:
+            options["compact_tool_spec"] = True
+        if ask_policy_fix:
+            options["ask_policy_fix"] = True
+        prediction, trace = agent(
+            item, catalog, env, backend, max_steps, remaining, max_tokens, **options
+        )
+    except (TimeoutError, ValueError, OSError, RuntimeError) as error:
+        elapsed = time.monotonic() - started
+        prediction = {
+            "tool_calls": env.get_tool_calls(),
+            "state_hash": env.get_state_hash(),
+        }
+        trace = {
+            "elapsed_seconds": elapsed,
+            "stop_reason": "timeout"
+            if isinstance(error, TimeoutError)
+            else "input_error",
+            "timed_out": isinstance(error, TimeoutError),
+            "trace": [],
+            "error": f"{type(error).__name__}: {error}",
+        }
+        asr_seconds = elapsed if asr is not None else 0.0
+    total = time.monotonic() - started
+    trace["agent_elapsed_seconds"] = (
+        trace["elapsed_seconds"] if not trace.get("error") else 0.0
+    )
+    trace["asr_seconds"] = round(asr_seconds, 4)
+    trace["asr_segments"] = segments
+    trace["elapsed_seconds"] = round(total, 4)
+    trace["timed_out"] = trace["timed_out"] or total >= timeout
+    trace["controller"] = controller
+    trace["execution_error"] = trace["stop_reason"] in {
+        "input_error",
+        "backend_error",
+        "tool_error",
+            )
+            p.add_argument(
+                "--asr-model",
+                help="Transcribe all user audio live, including history; mutually exclusive with --transcripts",
+            )
+            p.add_argument("--asr-language", default="Vietnamese")
+            p.add_argument(
+                "--asr-backend", choices=["mlx", "transformers"], default="mlx"
+            )
+            p.add_argument(
+                "--resume",
+                action="store_true",
+                help="Resume a train development run with identical provenance",
+            )
+            p.add_argument(
+                "--ask-continues",
+                action="store_true",
+                help="Experimental: continue after a missing-info question; block repeated asks for the same tool_name",
+            )
+            p.add_argument(
+                "--recheck-empty-done",
+                action="store_true",
+                help="Experimental: one reminder on turn0 completion without actual calls",
+            )
+            p.add_argument("--timeout", type=float, default=30)
+            p.add_argument("--max-steps", type=int, default=10)
+            p.add_argument("--max-tokens", type=int, default=256)
+            p.add_argument(
+                "--compact-tool-spec",
+                action="store_true",
+                help="Experimental native schema annotation removal; constraints unchanged",
+            )
+            p.add_argument(
+                "--normalize-arguments",
+                action="store_true",
+                help="Experimental native schema-directed number/bool and enum normalization",
+            )
+            p.add_argument(
+                "--ask-policy-fix",
+                action="store_true",
+                help="Experimental native prompt: ask last, only for required arguments unresolved by input/history/read results",
+            )
+            p.add_argument("--context-limit", type=int, default=16384)
+        else:
+            p.add_argument("--predictions", required=True)
+            p.add_argument("--traces")
+    args = parser.parse_args()
+    if args.command == "infer" and args.ask_policy_fix and args.controller != "native":
+        parser.error("--ask-policy-fix supports native only")
+    if (
+        args.command == "infer"
+        and args.normalize_arguments
+        and args.controller != "native"
+    ):
+        parser.error("--normalize-arguments supports native only")
+    if (
+        args.command == "infer"
+        and args.compact_tool_spec
+        and args.controller != "native"
+    ):
+        parser.error("--compact-tool-spec supports native only")
+    if (
+        args.command == "infer"
+        and args.ask_continues
+        and args.controller not in {"baseline", "native"}
+    ):
+        parser.error("--ask-continues supports baseline and native controllers only")
+    if (
+        args.command == "infer"
+        and args.recheck_empty_done
+        and args.controller not in {"baseline", "native"}
+    ):
+        parser.error(
+            "--recheck-empty-done supports baseline and native controllers only"
+        )
+    if (
+        getattr(args, "partition", None) in {"dev-A", "dev-B"}
+        and args.limit is not None
+    ):
+        parser.error(
+            "Use an explicit subset manifest for dev-A/dev-B; --limit is not allowed"
+        )
+    if getattr(args, "partition", None) in {"dev-A", "dev-B"} and not args.manifest:
+        parser.error("dev-A/dev-B require an explicit manifest")
+    root = Path(args.root).expanduser().resolve()
+    if args.command == "split":
+        dirty = bool(
+            subprocess.check_output(
+                ["git", "status", "--porcelain"], text=True, stderr=subprocess.DEVNULL
+            ).strip()
+        )
+    except (OSError, subprocess.CalledProcessError):
+        commit, dirty = None, None
+    source_hashes = {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(Path(__file__).parent.glob("*.py"))
+    }
+
+    def digest(path):
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest() if path else None
+
+    config = {k: v for k, v in vars(args).items() if k != "resume"}
+    identifiers = [r["id"] for r in rows]
+    metadata = {
+        "mode": "live-audio"
+        if asr_path
+        else "gold-transcript-train-diagnostic"
+        if transcripts is None
+        else "local-asr-transcripts",
+        "config": config,
+        "commit": commit,
+        "working_tree_dirty": dirty,
+        "source_sha256": source_hashes,
+        "models": budget,
+        "samples": len(rows),
+        "dataset_sha256": digest(root / split_name / f"{split_name}.jsonl"),
+        "selection_sha256": hashlib.sha256("\n".join(identifiers).encode()).hexdigest(),
+        "manifest_sha256": digest(args.manifest),
+        "transcripts_sha256": digest(args.transcripts),
+        "deadline_note": "live-audio includes user-history ASR; model load separate; cooperative deadline",
+        "resume_note": "train development only; unpaired partial attempts backed up before retry",
+    }
+    with RunStore(args.output, metadata, identifiers, resume=args.resume) as store:
+        completed = set(store.completed)
+        pending = [r for r in rows if r["id"] not in completed]
+        if not pending:
+            store.update_metadata({"status": "complete"})
+            print(f"Already complete: {len(completed)}/{len(rows)}", flush=True)
+            return
+        from .backends import load_backend
+        from .pipeline import run_sample
+
+        loaded = time.monotonic()
+        backend = load_backend(
+            args.backend,
+            args.model,
+            args.context_limit,
+            use_prefix_cache=not getattr(args, "no_prefix_cache", False),
+        )
+        load_seconds = time.monotonic() - loaded
+        asr, asr_load_seconds = None, 0.0
+        if asr_path:
+            from .asr import load_asr
+
+            loaded = time.monotonic()
+            asr = load_asr(args.asr_backend, asr_path, args.asr_language)
+            asr_load_seconds = time.monotonic() - loaded
+        runtime = load_runtime(root, split_name)
+        loads = store.meta.get("load_events", [])
+        loads.append(
+            {
+                "at": timestamp(),
+                "model_load_seconds": round(load_seconds, 3),
+                "asr_load_seconds": round(asr_load_seconds, 3),
+            }
+        )
+        store.update_metadata(
+            {
+                "status": "running",
+                "load_events": loads,
+                "model_load_seconds": store.meta.get(
+                    "model_load_seconds", round(load_seconds, 3)
+                ),
+                "asr_load_seconds": store.meta.get(
+                    "asr_load_seconds", round(asr_load_seconds, 3)
+                ),
+            }
+        )
+        for row in pending:
+            env = runtime.ToolEnv(split_name, row["id"], root=root)
+            pred, trace, mapping = run_sample(
+                row,
+                split_name,
+                root,
+                catalog,
+                env,
+                backend,
+                max_steps=args.max_steps,
+                timeout=args.timeout,
+                max_tokens=args.max_tokens,
+                asr=asr,
+                transcripts=transcripts,
+                controller=args.controller,
+                ask_continues=getattr(args, "ask_continues", False),
+                recheck_empty_done=getattr(args, "recheck_empty_done", False),
+                compact_tool_spec=getattr(args, "compact_tool_spec", False),
+                normalize_arguments=getattr(args, "normalize_arguments", False),
+                ask_policy_fix=getattr(args, "ask_policy_fix", False),
+            )
+            store.append({"id": row["id"], **pred}, {"id": row["id"], **trace}, mapping)
+            print(
+                f"{len(store.completed)}/{len(rows)} {row['id']}: "
+                f"{len(pred['tool_calls'])} calls, {trace['stop_reason']}, "
+                f"{trace['elapsed_seconds']:.2f}s",
+                flush=True,
+            )
+        store.update_metadata({"status": "complete", "completed_at": timestamp()})
+
+
+def validate_audio_inputs(rows, root, split):
+    from .asr import audio_path, audio_references
+
+    for row in rows:
+        for relative in audio_references(row):
+            audio_path(root, split, relative)
+
+
+"""Static policy strings may not contain catalog-specific tool names."""
+
+import importlib
+import json
+import os
+import unittest
+from pathlib import Path
+
+import lifemate
+
+
+def policy_tool_mentions(prompt, names):
+    return sorted(
+        name for name in names if name != "sys.ask_missing_info" and name in prompt
+    )
+
+
+class NoDevLeakTests(unittest.TestCase):
+    def test_detector_rejects_specific_tools_but_allows_generic_missing_info(self):
+        names = {"synthetic.write", "sys.ask_missing_info"}
+        self.assertEqual(
+            policy_tool_mentions("Call synthetic.write now", names), ["synthetic.write"]
+        )
+        self.assertEqual(
+            policy_tool_mentions("Use sys.ask_missing_info if needed", names), []
+        )
+
+    def test_all_controller_system_prompts_against_train_and_public_catalogs(self):
+        configured = os.getenv("LIFEMATE_DATA_ROOT")
+        if not configured:
+            self.skipTest(
+                "Local gate requires LIFEMATE_DATA_ROOT; CI has no contest data"
+            )
+        root = Path(configured)
+        names = set()
+        for split in ("train", "public_test"):
+            catalog = json.loads(
+                (root / split / f"{split}_tools_catalog.json").read_text()
+            )
+            names.update(t["name"] for a in catalog["apps"] for t in a["tools"])
+        self.assertTrue(names)
+        modules = [
+            p
+            for p in Path(lifemate.__file__).parent.glob("*.py")
+            if p.stem == "agent" or p.stem.endswith("_agent")
+        ]
+        for path in modules:
+            module = importlib.import_module("lifemate." + path.stem)
+            prompts = {
+                k: v
+                for k, v in vars(module).items()
+                if k.startswith("SYSTEM") and isinstance(v, str)
+            }
+            self.assertTrue(prompts, f"Controller policy missing: {path.name}")
+            for name, prompt in prompts.items():
+                with self.subTest(module=path.name, prompt=name):
+                    self.assertEqual(policy_tool_mentions(prompt, names), [])
+
+exec
+/bin/zsh -lc "sed -n '1,200p' .codex-orchestrator/verification/T004-e9-01/audit_train.py
+sed -n '1,150p' .codex-orchestrator/verification/T004-e9-integration-01/acceptance.json
+sed -n '1,160p' .codex-orchestrator/verification/T004-e9-integration-01/precommit-integrity.json
+sed -n '1,180p' .codex-orchestrator/verification/T004-e9-integration-01/initial.json
+git show --format=fuller --stat bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+"""Aggregate original-train ask order/schema audit; no inference or raw output."""
+
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+repo = Path(__file__).resolve().parents[3]
+manifest_path = repo / "outputs/splits.json"
+dataset_path = Path("/Users/bao/Downloads/train+public_test/train/train.jsonl")
+catalog_path = dataset_path.with_name("train_tools_catalog.json")
+manifest = json.loads(manifest_path.read_text())
+digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+assert digest(manifest_path) == "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+assert digest(dataset_path) == manifest["dataset_sha256"]
+selected = set(manifest["partitions"]["train"])
+assert all(not selected.intersection(ids) for part, ids in manifest["partitions"].items() if part != "train")
+catalog = {tool["name"]: tool for app in json.loads(catalog_path.read_text())["apps"] for tool in app["tools"]}
+counts = Counter()
+seen = set()
+for line in dataset_path.open():
+    row = json.loads(line)
+    if row["id"] not in selected:
+        continue  # Never inspect held-out labels, requests, history or results.
+    assert row["id"] not in seen
+    seen.add(row["id"])
+    counts["train_samples"] += 1
+    calls = row["label"]["tool_calls"]
+    asks = [(index, call) for index, call in enumerate(calls) if call["name"] == "sys.ask_missing_info"]
+    counts["gold_calls"] += len(calls)
+    counts["ask_samples"] += bool(asks)
+    counts["ask_only_samples"] += bool(asks) and len(asks) == len(calls)
+    counts["ask_plus_action_samples"] += bool(asks) and len(asks) < len(calls)
+    for index, call in asks:
+        counts["ask_calls"] += 1
+        counts["ask_last"] += index == len(calls) - 1
+        arguments = call["arguments"]
+        target = catalog.get(arguments.get("tool_name"), {})
+        params = arguments.get("params")
+        if target and isinstance(params, list) and all(isinstance(p, str) for p in params):
+            counts["schema_auditable_asks"] += 1
+            required = target["parameters"].get("required", [])
+            counts["asked_params"] += len(params)
+            counts["asked_required_params"] += sum(p in required for p in params)
+        else:
+            counts["schema_unauditable_asks"] += 1
+assert seen == selected
+report = {
+    "kind": "original-train-label-aggregate-no-inference",
+    "source_partition": "outputs/splits.json:train",
+    "source_sha256": {"splits": digest(manifest_path), "dataset": digest(dataset_path), "catalog": digest(catalog_path), "audit_script": digest(Path(__file__))},
+    "selection_sha256": hashlib.sha256(json.dumps(sorted(selected), separators=(",", ":")).encode()).hexdigest(),
+    "counts": dict(counts),
+    "heldout_access": "No held-out labels/results inspected; only original-train rows contribute. File bytes hashed for provenance.",
+    "limits": "Order/schema counts do not establish semantic missingness, derivability, model quality or latency. Required-only and grounding rules are prescribed by v3 section 7.1.",
+}
+output = Path(__file__).with_name("train-statistics.json")
+assert not output.exists()
+output.write_text(json.dumps(report, indent=2) + "\n")
+print(json.dumps(report["counts"], sort_keys=True))
+{
+  "task": "T004",
+  "status": "DONE",
+  "at": "2026-11-02T18:08:45+07:00",
+  "commit": "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1",
+  "remote_head": "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1",
+  "goal_link": "criterion 2",
+  "criteria": [
+    {
+      "criterion": "Flag implemented, default OFF, wired CLI->pipeline->native",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T004-e9-integration-01/cli-help.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/ask-policy-02.log"
+      ]
+    },
+    {
+      "criterion": "New tests cover policy and default-off behavior",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T004-e9-integration-01/ask-policy-02.log"
+      ]
+    },
+    {
+      "criterion": "No-dev-leak, full unittest suite, Ruff lint and format pass",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T004-e9-integration-01/unittest.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/no-dev-leak.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/ruff-check.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/ruff-format.log"
+      ]
+    },
+    {
+      "criterion": "Commit pushed",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T004-e9-integration-01/git-commit.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/git-push.log",
+        ".codex-orchestrator/verification/T004-e9-integration-01/remote-head.log"
+      ]
+    }
+  ],
+  "validation": {
+    "full_tests": 219,
+    "skips": 0,
+    "new_tests": 8,
+    "no_dev_leak_tests": 2,
+    "ruff": "PASS"
+  },
+  "integrity": {
+    "precommit_checks": 28,
+    "protected_artifacts_unchanged": true,
+    "source_matches_tested_commit": true,
+    "clean_worktree": true,
+    "pr_6_still_draft": true,
+    "no_model_or_heldout_run": true
+  },
+  "report": "research/lifemate/e9-ask-policy-integration-01.json",
+  "limitations": "CPU contract evidence only. Model compliance/quality/latency unmeasured. Existing T005 owns E9 inference subject to budget/plateau."
+}
+{
+  "at": "2026-11-02T18:04:39+07:00",
+  "checks": {
+    "unchanged:outputs/splits.json": true,
+    "unchanged:.codex-orchestrator/queue.json": true,
+    "unchanged:research/lifemate/codex-cli-resume-prompt.md": true,
+    "unchanged:research/lifemate/e9-ask-policy-fix-prepared.patch": true,
+    "unchanged:outputs/e2n-dev-a-gold-01.jsonl": true,
+    "unchanged:outputs/e2n-dev-a-gold-01.traces.jsonl": true,
+    "unchanged:outputs/e2n-dev-a-gold-01.run.json": true,
+    "unchanged_state:dev_b_uses": true,
+    "unchanged_state:validation_uses": true,
+    "unchanged_state:reserved_runs": true,
+    "unchanged_state:p2_v3": true,
+    "unchanged_state:latency_track": true,
+    "unchanged_state:best": true,
+    "unchanged_state:gate_passed": true,
+    "unchanged_state:user_paused": true,
+    "no_running_jobs": true,
+    "correct_branch": true,
+    "prior_train_audit_provenance:dataset": true,
+    "prior_train_audit_provenance:catalog": true,
+    "preserved_native:SYSTEM": true,
+    "preserved_native:_parameter": true,
+    "preserved_native:parse_native_plan": true,
+    "e10_module_unchanged": true,
+    "passed:unittest.log": true,
+    "passed:ask-policy-02.log": true,
+    "passed:no-dev-leak.log": true,
+    "passed:ruff-check": true,
+    "passed:ruff-format": true
+  },
+  "passed": true
+}
+{
+  "at": "2026-11-02T18:02:21+07:00",
+  "commit": "124485c34e6a50154e7e84f4f81687664432a380",
+  "state": {
+    "phase": "P2",
+    "status": "running",
+    "gate_passed": [
+      "G0"
+    ],
+    "iteration": {
+      "P2": 3
+    },
+    "best": {
+      "controller": "native",
+      "flags": [],
+      "model": "models/qwen3.5-4b-4bit",
+      "dev_a_gold": 29.088345864661655,
+      "dev_a_audio": null,
+      "gold_metrics": "outputs/e1-native-dev-a-gold-01.metrics.json",
+      "id": "C1",
+      "gold_output": "outputs/e1-native-dev-a-gold-01.jsonl",
+      "g1_passed": false
+    },
+    "running_jobs": [],
+    "dev_b_uses": 1,
+    "validation_uses": 0,
+    "reserved_runs": {
+      "P0-cache-parity-01": {
+        "partition": "dev-A",
+        "purpose": "cache-parity",
+        "fingerprint": "e1fb85ab69e64b09789da071a52e3fc09fa9679ed29ebb7822c013f6dd2d0359",
+        "reserved_at": "2026-11-01T23:23:56+07:00"
+      },
+      "P0-cache-parity-02": {
+        "partition": "dev-A",
+        "purpose": "cache-parity",
+        "fingerprint": "73ad5ff98d1591d72be08c66f9bb6183af0ad98a8e90e4c1e217870b536446cb",
+        "reserved_at": "2026-11-01T23:31:27+07:00"
+      },
+      "P0-gold-replay-B-01": {
+        "partition": "dev-B",
+        "purpose": "gold-replay",
+        "fingerprint": "4bcb83faf5c3aa082a6f613a6ce70b91c3762d86cef590980b000545af882f18",
+        "reserved_at": "2026-11-01T23:32:13+07:00"
+      },
+      "P0-control-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "control",
+        "fingerprint": "01b77c49487ec2d4c38d5ba7f6291ce3ac089d02fba9f9e45df4332b301910e4",
+        "reserved_at": "2026-11-01T23:43:41+07:00"
+      },
+      "E1-native-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "cb13bafffb19f73fc4de70cd2c4453ad5fc43a72c08fc0e9a497557d7c918875",
+        "reserved_at": "2026-11-02T01:42:54+07:00"
+      },
+      "E1-native-smoke-02": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "3745b753f34b7eb91f6a29c4c57fb27568728f5d3590af5757d360ce0d39f5f8",
+        "reserved_at": "2026-11-02T01:47:58+07:00"
+      },
+      "E1-native-parity-01": {
+        "partition": "dev-A",
+        "purpose": "cache-parity",
+        "fingerprint": "31497c7eac5411d6ac2f161aebac60d8b39643d5794749070de9a70e8a00850a",
+        "reserved_at": "2026-11-02T07:45:24+07:00"
+      },
+      "E1-native-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "579c5c620677ede67aa5f05ce1c2d1046f39220ab8a1deb50e1fb3baa0076d0a",
+        "reserved_at": "2026-11-02T07:55:19+07:00"
+      },
+      "E2-ask-continues-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "973bc3392f84eb16b5ea4303ef2b508e84c1b53f895fd652758941b13519b893",
+        "reserved_at": "2026-11-02T09:52:37+07:00"
+      },
+      "E2-ask-continues-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "08dd70f7d013d9f9d6f63279b34fc2cad54ef47a58343d6e97872f4515cc3d92",
+        "reserved_at": "2026-11-02T09:56:22+07:00"
+      },
+      "E3-recheck-empty-done-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "fdc81a97927aea55ce378389ac4507619c07718e75395ffbd39a5ab065345ead",
+        "reserved_at": "2026-11-02T11:33:59+07:00"
+      },
+      "E3-recheck-empty-done-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "dcb1a1b46d4233673b2f599a648babb17f81e37460ea7f46cea9dc9c1c7f4cac",
+        "reserved_at": "2026-11-02T11:42:42+07:00"
+      },
+      "L1-compact-spec-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "06166c068a7adbbe864dc047c2d970001e521dac35db15617721483e93524dab",
+        "reserved_at": "2026-11-02T13:27:15+07:00"
+      },
+      "L1-compact-spec-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "114f7b4239512659290780d9fbc8a1788fa603cf55693446ee1b7218fc441735",
+        "reserved_at": "2026-11-02T13:31:51+07:00"
+      },
+      "E2n-smoke-01": {
+        "partition": "dev-A",
+        "purpose": "smoke",
+        "fingerprint": "4b7c234429cbf9ae600d7d95a2038a7c28e38ec053e6320dc059aba99a340ff5",
+        "reserved_at": "2026-11-02T14:33:02+07:00"
+      },
+      "E2n-dev-A-gold-01": {
+        "partition": "dev-A",
+        "purpose": "candidate",
+        "fingerprint": "9d8d385581be8e2566a582fded174a59f38d87ca2ae50b44ed75c106e09c2b00",
+        "reserved_at": "2026-11-02T14:37:05+07:00"
+      }
+    },
+    "baseline_commit": "62b0f217ceebe40e0538312adb403defbffe8c45",
+    "next_step": "T002 complete: E2n discarded (delta0, CI[0,0], ask activation0); C1 retained, consecutive discards2. Existing T003 E3n may proceed after smoke/provenance/single-model checks; third consecutive discard freezes P2. No E2n rerun. T004 E9 integration requires rebase over E10.",
+    "compaction": {
+      "cli_version": "0.166.0",
+      "configured_limit": 180880,
+      "scope": "total",
+      "observed_active_context_window": 258400,
+      "runtime_applied": "NOT_VERIFIED",
+      "receipt": "/Users/bao/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json",
+      "checkpoint": "/Users/bao/.codex/handoffs/context-compact/checkpoint-20261101T170232-d283a3d3.json",
+      "native_compaction": "NOT_VERIFIED"
+    },
+    "heldout_accounting": "Historical charges preserved. v3 G1 baseline/candidate confirmation pair = one reserved use; other replay/inference runs each consume a use. Journal every run; validation max2.",
+    "last_update": "2026-11-02T17:56:26+07:00",
+    "completed_steps": [
+      "bootstrap",
+      "resume",
+      "dev-ab",
+      "telemetry-parity-supervisor",
+      "A0-v3-regate-resume",
+      "CLI-resume-L1-review-and-L-analysis",
+      "G1-pair-reservation-implementation",
+      "P4-exclusive-end-loss",
+      "P4-resumable-ASR-preflight",
+      "P4-gold-export-audit",
+      "CUDA-latency-preparation-01",
+      "P4-ASR-augmentation-implementation-01",
+      "P4-ASR-export-audit-implementation-01",
+      "P5-LoRA-static-plan-01",
+      "P5-checkpoint-storage-01",
+      "RESUME-0-T001",
+      "T002-E2n-identical-provenance-resume",
+      "T004-E9-isolated-preparation-01",
+      "T006-E10-implementation-01",
+      "T002-E2n-final-score-discard"
+    ],
+    "pr": 6,
+    "tests_passed": 211,
+    "dev_manifest": "outputs/dev-ab.json",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "cache_parity": {
+      "attempt": 2,
+      "passed": true,
+      "equal_steps": 26,
+      "total_steps": 26,
+      "predictions_identical": true
+    },
+    "cache_hypothesis": "partial prefill snapshot changes recurrent chunk grid; test aligned 512-token boundary",
+    "g0_checks": {
+      "tests": true,
+      "gold_replay_dev_a": true,
+      "gold_replay_dev_b": true,
+      "cache_parity": true,
+      "dev_ab_manifest": true,
+      "resume": true,
+      "dev_a_gold_control": true
+commit bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04
+Author:     ntbaoheyhey <108352255+ntbaoheyhey@users.noreply.github.com>
+AuthorDate: Mon Nov 2 17:29:50 2026 +0700
+Commit:     ntbaoheyhey <108352255+ntbaoheyhey@users.noreply.github.com>
+CommitDate: Mon Nov 2 17:29:50 2026 +0700
+
+    Prepare tested E9 ask policy while preserving active model source
+
+ research/lifemate/HANDOFF.md                       |   9 +-
+ research/lifemate/e9-ask-policy-fix-prepared.patch | 384 +++++++++++++++++++++
+ .../lifemate/e9-ask-policy-preparation-01.json     | 104 ++++++
+ research/lifemate/experiments.jsonl                |   1 +
+ 4 files changed, 497 insertions(+), 1 deletion(-)
+
+**Rerunning audit statistics**
+**Inspecting tests and logs**
+**Scanning added lines**
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import json, hashlib
+from pathlib import Path
+from collections import Counter
+root=Path('/Users/bao/Downloads/train+public_test/train')
+r=json.loads(Path('research/lifemate/e9-ask-policy-integration-01.json').read_text()); expected=r['train_statistics']; splits=json.loads(Path('outputs/splits.json').read_text()); selected=set(splits['partitions']['train'])
+assert all(not selected.intersection(ids) for part,ids in splits['partitions'].items() if part"'!='"'train')
+paths={'splits':Path('outputs/splits.json'),'dataset':root/'train.jsonl','catalog':root/'train_tools_catalog.json','audit_script':Path('.codex-orchestrator/verification/T004-e9-01/audit_train.py')}
+for name,path in paths.items():
+ digest=hashlib.sha256(path.read_bytes()).hexdigest(); assert digest==expected['source_sha256'][name]; print(name+'_hash_match',True)
+assert hashlib.sha256(json.dumps(sorted(selected),separators=(',',':')).encode()).hexdigest()==expected['selection_sha256']
+cat={t['name']:t for a in json.loads(paths['catalog'].read_text())['apps'] for t in a['tools']}; counts=Counter(); seen=set()
+with paths['dataset'].open() as f:\\n for line in f:\\n  row=json.loads(line)
+  if row['id'] not in selected: continue
+  assert row['id'] not in seen; seen.add(row['id']); calls=row['label']['tool_calls']; asks=[(i,c) for i,c in enumerate(calls) if c['name']=='sys.ask_missing_info']
+  counts['train_samples']+=1; counts['gold_calls']+=len(calls); counts['ask_samples']+=bool(asks); counts['ask_only_samples']+=bool(asks) and len(asks)==len(calls); counts['ask_plus_action_samples']+=bool(asks) and len(asks)<len(calls)
+  for i,c in asks:
+   counts['ask_calls']+=1; counts['ask_last']+=i==len(calls)-1; args=c['arguments']; target=cat.get(args.get('tool_name'),{}); params=args.get('params')
+   if target and isinstance(params,list) and all(isinstance(p,str) for p in params):
+    counts['schema_auditable_asks']+=1; counts['asked_params']+=len(params); counts['asked_required_params']+=sum(p in target['parameters'].get('required',[]) for p in params)
+   else: counts['schema_unauditable_asks']+=1
+assert seen==selected; assert dict(counts)==expected['counts']
+print('independent_train_aggregates',json.dumps(counts,sort_keys=True))
+for file,sha in r['changed_files_sha256'].items():
+ assert hashlib.sha256(Path(file).read_bytes()).hexdigest()==sha
+print('four_implemented_file_hashes_match_report',True)
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ exited 1 in 0ms:
+  File "<stdin>", line 12
+    with paths['dataset'].open() as f:\n for line in f:\n  row=json.loads(line)
+                                       ^
+SyntaxError: unexpected character after line continuation character
+
+exec
+/bin/zsh -lc 'git diff 791c2b2 bbab8b9 -- src scripts configs
+git show --format= --name-only bbab8b9
+git diff 3082316b''^ 3082316b -- research/lifemate/experiments.jsonl
+sed -n '"'10,29p' src/lifemate/native_agent.py
+rg -n 'SYSTEM|ask_missing|required' src/lifemate/baseline_agent.py | head -n 18" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+research/lifemate/HANDOFF.md
+research/lifemate/e9-ask-policy-fix-prepared.patch
+research/lifemate/e9-ask-policy-preparation-01.json
+research/lifemate/experiments.jsonl
+diff --git a/research/lifemate/experiments.jsonl b/research/lifemate/experiments.jsonl
+index e2bace1..3c96483 100644
+--- a/research/lifemate/experiments.jsonl
++++ b/research/lifemate/experiments.jsonl
+@@ -41,3 +41,4 @@
+ {"id": "T004-E9-preparation-01", "at": "2026-11-02T17:29:37+07:00", "partition": "original-train-aggregate-and-synthetic-cpu", "commit": "791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e", "decision": "prepared-WAITING-source-in-use", "reason": "E9 default-off native ask policy and 7 tests pass in isolated source; E2n still owns immutable live source. Apply only after verified completion.", "report": "research/lifemate/e9-ask-policy-preparation-01.json", "tests": {"staged": 202, "live": 195, "skips": 0, "ruff": "PASS"}, "train_counts": {"train_samples": 1081, "gold_calls": 2477, "ask_samples": 151, "ask_only_samples": 42, "ask_plus_action_samples": 109, "ask_calls": 151, "ask_last": 151, "schema_auditable_asks": 151, "asked_params": 151, "asked_required_params": 91}, "model_quality": null, "timing": null, "heldout_use": false, "p2_iteration": false, "source_provenance": "5badf388076159361053e611746e806e1d9fb28f62c4f2f952cf9f4222dc34f8"}
+ {"id": "T006-E10-implementation-01", "partition": "none-cpu-synthetic", "commit": "bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04", "commit_scope": "base-before-implementation; exact changed source hashes in report committed with this record", "decision": "implemented-default-off-cpu-verified", "reason": "v3 section7.1 E10 schema-driven coercion and unambiguous enum matching; no inference or quality claim", "report": "research/lifemate/e10-argument-normalization-01.json", "tests": 211, "new_tests": 16, "no_dev_leak_tests": 2, "ruff": "PASS", "heldout_use": false, "p2_iteration": false, "score": null, "model_timing": null, "at": "2026-11-02T17:41:57+07:00"}
+ {"id": "E2n-dev-A-gold-01", "at": "2026-11-02T17:53:51+07:00", "partition": "dev-A", "commit": "49a6e3885138bc41eb3670098ac1918551353467", "original_inference_commit": "e110b1baf59acb3d22f38cbd26c6c4e8dc9be8aa", "resume_commit": "ca78707e012c2819248c89e0f7eeb7c3c939aa45", "controller": "native", "flags": ["--ask-continues"], "factor": "ask_continues only on native C1", "control": "C1", "mode": "gold-transcript-train-diagnostic", "samples": 152, "score": 29.088345864661655, "delta_points": 0.0, "ci95": [0.0, 0.0], "bootstrap_repeats": 1000, "bootstrap_seed": 2026, "timeouts": 8, "p95_seconds": 30.0123, "activation_events": 0, "activation_samples": 0, "control_activation_events": 0, "control_activation_samples": 0, "gate_passed": false, "gate_rule": "v3", "decision": "discard", "reason": "Discard under v3 section3.2 step6: no score gain (delta0, CI95[0,0], all152 paired scores equal). Empty guard and relative latency pass; ask_continues fires0 times. Keep C1 and leave the flag OFF.", "summary": "research/lifemate/e2n-ask-continues-dev-a-summary.json", "gate": "research/lifemate/e2n-dev-a-gate-01.json", "provenance": {"original_inference_commit": "e110b1baf59acb3d22f38cbd26c6c4e8dc9be8aa", "resume_commit": "ca78707e012c2819248c89e0f7eeb7c3c939aa45", "analysis_commit": "49a6e3885138bc41eb3670098ac1918551353467", "source_sha256": {"__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb", "agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77", "asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca", "backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1", "baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439", "cli.py": "0f04e627bf455fcec277cf65bc3b85edd87a30132537db77cd2b1796018d12bd", "data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c", "evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1", "native_agent.py": "d3f80c0d5e6a5dd8d4256556a4547abe30ec22e8fd1a232fbd429a1723220374", "pipeline.py": "81675d43c9543e24fe57674c9a208e6c3f8d1f93ad3b93c259f4925c600060f7", "run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be", "telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"}, "source_note": "Inference source stayed immutable until completion. Later T006 source edits are not part of this run; original source is verified against the resume commit.", "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8", "manifest_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86", "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c", "splits_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4", "models": {"llm": {"repo_id": "mlx-community/Qwen3.5-4B-4bit", "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c", "directory": "qwen3.5-4b-4bit", "base_model": "Qwen/Qwen3.5-4B", "base_parameter_count": 4659865088, "license": "Apache-2.0 (upstream Qwen model)"}, "asr": {}, "declared_parameters": 4659865088, "status": "declared manifest check; not an independent tensor audit"}, "llm_model": {"repo_id": "mlx-community/Qwen3.5-4B-4bit", "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c", "directory": "qwen3.5-4b-4bit", "base_model": "Qwen/Qwen3.5-4B", "base_parameter_count": 4659865088, "license": "Apache-2.0 (upstream Qwen model)"}, "model_sha256": {"chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715", "config.json": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa", "download-manifest.json": "6176a12cf16e7992f116d163c2ef5802cb33d9be92bb0e34aff432ced7086651", "model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db", "model.safetensors.index.json": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a", "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516", "processor_config.json": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b", "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4", "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182", "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13", "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"}, "reservation_fingerprint": "9d8d385581be8e2566a582fded174a59f38d87ca2ae50b44ed75c106e09c2b00"}, "artifacts": {"outputs/e1-native-dev-a-gold-01.jsonl": {"bytes": 51215, "sha256": "193f8b2e3b1a241c88acfab1d9b014e4f3a7b65f3d4e6697ffae14eb23e29765", "samples": 152}, "outputs/e1-native-dev-a-gold-01.traces.jsonl": {"bytes": 492158, "sha256": "d528c6ae52696b84a44cd09cc4b6a655ba47eb21bb3a66d6af11fdbff70c8f8f", "samples": 152}, "outputs/e2n-dev-a-gold-01.jsonl": {"bytes": 51861, "sha256": "456bff657a2126096b9d6fb83a33a1ad189c1646410e85ec2c015ddb4ab3bf90", "samples": 152}, "outputs/e2n-dev-a-gold-01.traces.jsonl": {"bytes": 497284, "sha256": "ea77058f8385c182b459c85c782c7d5a0cb60416d4a26dc85748e712c96031f6", "samples": 152}, "outputs/e2n-dev-a-gold-01.run.json": {"sha256": "9c386cbde45e93659485208c85209ac4dffc30437c06e7c2d2234ba59b37f334"}, "outputs/e2n-dev-a-gold-01.metrics.json": {"sha256": "b54775e1d7a7427110da9d45115903dc9e50af1227cb1f89c7133e219eee01e3"}, "outputs/e2n-vs-c1-dev-a-diagnosis-01.json": {"sha256": "7693e0fd1f5a80c8017bcc5484ad7ea5117162f054c59847050b8b23afade224"}, "research/lifemate/e2n-dev-a-gate-01.json": {"sha256": "4e777aa94436f0fff47f92e2c54005bad1aef70b31ce7a86741a843cfe181c72"}}, "p2_new_iterations": 2, "consecutive_discards": 2, "best_after": "C1", "dev_b_uses": 1, "validation_uses": 0, "new_heldout_uses": 0}
++{"id": "T004-E9-integration-01", "partition": "cpu-only-implementation", "commit": "124485c34e6a50154e7e84f4f81687664432a380", "decision": "implemented-default-off", "reason": "E2n exited; integrated train-statistics-based E9 SYSTEM rule over E10, verified CLI/pipeline/native routing and unchanged protected artifacts; no inference or quality claim.", "at": "2026-11-02T18:05:45+07:00", "report": "research/lifemate/e9-ask-policy-integration-01.json", "evidence": ".codex-orchestrator/verification/T004-e9-integration-01", "tests": 219, "new_tests": 8, "no_dev_leak_tests": 2, "ruff": "PASS", "flag": "--ask-policy-fix", "default": false, "train_statistics_source": "research/lifemate/e9-ask-policy-preparation-01.json", "dev_b_uses": 1, "validation_uses": 0, "p2_iterations_consumed": 0}
+from .argument_normalization import normalize_arguments as normalize_tool_arguments
+from .argument_normalization import scalar_coercion_schema
+from .baseline_agent import SYSTEM as CONTROL_SYSTEM
+from .baseline_agent import (
+    SYSTEM_ASK_CONTINUES,
+    SYSTEM_RECHECK_EMPTY_DONE,
+    evidence_strings,
+    validate_references,
+)
+from .telemetry import generation_metrics
+
+SYSTEM = (
+    CONTROL_SYSTEM.split("Mỗi lượt chỉ xuất MỘT JSON", 1)[0]
+    + "Khi trả lời, không Markdown và không giải thích.\n"
+    + "Không tự thêm optional argument không cần thiết.\nTrước khi kết thúc,"
+    + CONTROL_SYSTEM.split("Trước khi kết thúc,", 1)[1]
+)
+
+# E9: original train has 151/151 asks last (p1-diagnosis.md). This is a
+# prompt-only experiment; execution, validation and call accounting stay intact.
+9:SYSTEM = """Bạn điều khiển ứng dụng mô phỏng bằng tool. Chỉ xử lý yêu cầu CUỐI.
+15:sys.ask_missing_info với tool_name và params đúng schema. Có thể hoàn tất phần khả thi trước.
+30:SYSTEM_ASK_CONTINUES = (
+37:SYSTEM_RECHECK_EMPTY_DONE = (
+75:            "content": SYSTEM
+147:    allowed.add("sys.ask_missing_info")
+220:                        {"role": "user", "content": SYSTEM_RECHECK_EMPTY_DONE}
+235:            if ask_continues and name == "sys.ask_missing_info":
+268:        if event.get("executed", {}).get("name") == "sys.ask_missing_info":
+270:                reason = "ask_missing_info"
+274:            messages.append({"role": "user", "content": SYSTEM_ASK_CONTINUES})
+
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import json, subprocess, hashlib
+from pathlib import Path
+b=Path('.codex-orchestrator/verification/T004-e9-integration-01'); initial=json.loads((b/'initial.json').read_text()); print('initial_keys',list(initial))
+for name in ['unittest.log','no-dev-leak.log','ruff-check.log','ruff-format.log','git-push.log','remote-head.log','prior-pids.log','model-processes.log','acceptance.log']:
+ p=b/name; print(name,repr('\\n'.join(p.read_text().splitlines()[-5:])))
+print('job_tail',repr('\\n'.join(Path('outputs/logs/e2n-dev-a-gold-01-worker.log').read_text().splitlines()[-5:])))
+job=json.loads(Path('outputs/e2n-dev-a-gold-01.run.json').read_text()); print('job_metadata',json.dumps({k:job.get(k) for k in ['status','samples','completed_at','commit','selection_sha256']}))
+for k in ['dev_b_uses','validation_uses','reserved_runs','p2_v3','latency_track','best','gate_passed']:
+ assert initial['state'][k]==json.loads(Path('outputs/autopilot-state.json').read_text())[k]
+print('budget_reservations_best_gates_unchanged',True)
+for line in Path('research/lifemate/experiments.jsonl').read_text().splitlines():
+ row=json.loads(line)
+ if 'T004' in str(row.get('id','')) or 'T004' in str(row.get('run_id','')): print('T004_journal',json.dumps(row,ensure_ascii=False))
+print('prior_pid_check',subprocess.run(['ps','-p','9057,9058,24636','-o','pid=,lstart=,command='],capture_output=True,text=True).stdout.strip() or 'all absent')
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ exited 1 in 0ms:
+initial_keys ['at', 'commit', 'state', 'immutable_sha256', 'source_sha256', 'previous_job', 'train_statistics_reused']
+unittest.log '......................\n----------------------------------------------------------------------\nRan 219 tests in 1.953s\n\nOK'
+no-dev-leak.log '\n----------------------------------------------------------------------\nRan 2 tests in 0.005s\n\nOK'
+ruff-check.log 'All checks passed!'
+ruff-format.log '106 files already formatted'
+git-push.log 'To https://github.com/ntbaoheyhey/zaic-2026-lifemate.git\n   124485c..3082316  HEAD -> codex/lifemate-autopilot'
+remote-head.log '3082316b1b74a1253f1d2b2d15b33aa5852dcdd1\trefs/heads/codex/lifemate-autopilot'
+prior-pids.log ''
+model-processes.log "22398 Mon Nov  2 18:01:15 2026     /bin/zsh -c mkdir -p .codex-orchestrator/verification/T004-e9-integration-01\\012ps -p 9057,9058 -o pid=,lstart=,command= > .codex-orchestrator/verification/T004-e9-integration-01/prior-pids.log 2>&1; echo prior_pids_exit=$?\\012ps -axo pid,lstart,command | rg 'launch_job.py|detach_job.py|lifemate.cli|completion_trainer|asr_train|train_asr|mlx_lm' > .codex-orchestrator/verification/T004-e9-integration-01/model-processes.log; echo process_scan_exit=$?\\012sed -n '1,10p' .codex-orchestrator/verification/T004-e9-integration-01/prior-pids.log\\012sed -n '1,12p' .codex-orchestrator/verification/T004-e9-integration-01/model-processes.log\\012tail -n 5 outputs/logs/e2n-dev-a-gold-01-worker.log\\012sed -n '220,290p' outputs/autopilot-state.json\\012rg -n 't004|E9|queued_jobs|queue|ask_policy' outputs/autopilot-state.json\n22409 Mon Nov  2 18:01:15 2026     rg launch_job.py|detach_job.py|lifemate.cli|completion_trainer|asr_train|train_asr|mlx_lm"
+acceptance.log 'E9 native-only default OFF; CLI -> pipeline -> native verified.\n219 full tests/no skips; 8 new E9 tests; 2 no-dev-leak tests; Ruff lint/format PASS (106 files).\nCommit and remote: 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1; clean worktree; PR #6 draft into baseline.\nSource hashes match tested files and committed blobs. Protected artifacts/budgets unchanged.\nNo inference, model job, ASR, training or held-out use. Prior E2n PIDs absent before editing.'
+job_tail '148/152 train_1168: 0 calls, final_text, 8.25s\n149/152 train_0404: 4 calls, final_text, 18.17s\n150/152 train_1368: 2 calls, final_text, 14.38s\n151/152 train_1275: 2 calls, final_text, 13.98s\n152/152 train_0117: 5 calls, timeout, 30.03s'
+job_metadata {"status": "complete", "samples": 152, "completed_at": "2026-11-02T10:33:10+00:00", "commit": "e110b1baf59acb3d22f38cbd26c6c4e8dc9be8aa", "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c"}
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+KeyError: 'latency_track'
+
+**Fixing script syntax and latency**
+**Rerunning failed assertions**
+codex
+The independent checks passed: 219 tests with no skips, all 8 E9 tests, both no-dev-leak tests, and Ruff lint/format. The remote branch points to `3082316`, and PR #6 is still draft. I’m finishing the provenance and safety checks before writing the verdict.
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import json, hashlib
+from pathlib import Path
+from collections import Counter
+root=Path('/Users/bao/Downloads/train+public_test/train')
+r=json.loads(Path('research/lifemate/e9-ask-policy-integration-01.json').read_text()); expected=r['train_statistics']; splits=json.loads(Path('outputs/splits.json').read_text()); selected=set(splits['partitions']['train'])
+assert all(not selected.intersection(ids) for part,ids in splits['partitions'].items() if part"'!='"'train')
+paths={'splits':Path('outputs/splits.json'),'dataset':root/'train.jsonl','catalog':root/'train_tools_catalog.json','audit_script':Path('.codex-orchestrator/verification/T004-e9-01/audit_train.py')}
+for name,path in paths.items():
+ assert hashlib.sha256(path.read_bytes()).hexdigest()==expected['source_sha256'][name]
+print('train_source_hashes_match',list(paths))
+assert hashlib.sha256(json.dumps(sorted(selected),separators=(',',':')).encode()).hexdigest()==expected['selection_sha256']
+cat={t['name']:t for a in json.loads(paths['catalog'].read_text())['apps'] for t in a['tools']}; counts=Counter(); seen=set()
+with paths['dataset'].open() as f:\\n for line in f:\\n  row=json.loads(line)
+  if row['id'] not in selected: continue
+  assert row['id'] not in seen; seen.add(row['id']); calls=row['label']['tool_calls']; asks=[(i,c) for i,c in enumerate(calls) if c['name']=='sys.ask_missing_info']
+  counts['train_samples']+=1; counts['gold_calls']+=len(calls); counts['ask_samples']+=bool(asks); counts['ask_only_samples']+=bool(asks) and len(asks)==len(calls); counts['ask_plus_action_samples']+=bool(asks) and len(asks)<len(calls)
+  for i,c in asks:
+   counts['ask_calls']+=1; counts['ask_last']+=i==len(calls)-1; args=c['arguments']; target=cat.get(args.get('tool_name'),{}); params=args.get('params')
+   if target and isinstance(params,list) and all(isinstance(p,str) for p in params):
+    counts['schema_auditable_asks']+=1; counts['asked_params']+=len(params); counts['asked_required_params']+=sum(p in target['parameters'].get('required',[]) for p in params)
+   else: counts['schema_unauditable_asks']+=1
+assert seen==selected; assert dict(counts)==expected['counts']
+print('independent_train_aggregates',json.dumps(counts,sort_keys=True))
+for file,sha in r['changed_files_sha256'].items():
+ assert hashlib.sha256(Path(file).read_bytes()).hexdigest()==sha
+print('four_implemented_file_hashes_match_report',True)
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ exited 1 in 0ms:
+  File "<stdin>", line 13
+    with paths['dataset'].open() as f:\n for line in f:\n  row=json.loads(line)
+                                       ^
+SyntaxError: unexpected character after line continuation character
+
+**Fixing heredoc escaping**
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import json, hashlib
+from pathlib import Path
+from collections import Counter
+root=Path('/Users/bao/Downloads/train+public_test/train')
+r=json.loads(Path('research/lifemate/e9-ask-policy-integration-01.json').read_text())
+expected=r['train_statistics']; splits=json.loads(Path('outputs/splits.json').read_text()); selected=set(splits['partitions']['train'])
+assert all(not selected.intersection(ids) for part,ids in splits['partitions'].items() if part"'!='"'train')
+paths={'splits':Path('outputs/splits.json'),'dataset':root/'train.jsonl','catalog':root/'train_tools_catalog.json','audit_script':Path('.codex-orchestrator/verification/T004-e9-01/audit_train.py')}
+for name,path in paths.items():
+ assert hashlib.sha256(path.read_bytes()).hexdigest()==expected['source_sha256'][name]
+print('train_source_hashes_match',list(paths))
+assert hashlib.sha256(json.dumps(sorted(selected),separators=(',',':')).encode()).hexdigest()==expected['selection_sha256']
+cat={t['name']:t for a in json.loads(paths['catalog'].read_text())['apps'] for t in a['tools']}; counts=Counter(); seen=set()
+for line in paths['dataset'].read_text().splitlines():
+ row=json.loads(line)
+ if row['id'] not in selected: continue
+ assert row['id'] not in seen; seen.add(row['id']); calls=row['label']['tool_calls']; asks=[(i,c) for i,c in enumerate(calls) if c['name']=='sys.ask_missing_info']
+ counts['train_samples']+=1; counts['gold_calls']+=len(calls); counts['ask_samples']+=bool(asks); counts['ask_only_samples']+=bool(asks) and len(asks)==len(calls); counts['ask_plus_action_samples']+=bool(asks) and len(asks)<len(calls)
+ for i,c in asks:
+  counts['ask_calls']+=1; counts['ask_last']+=i==len(calls)-1; args=c['arguments']; target=cat.get(args.get('tool_name'),{}); params=args.get('params')
+  if target and isinstance(params,list) and all(isinstance(p,str) for p in params):
+   counts['schema_auditable_asks']+=1; counts['asked_params']+=len(params); counts['asked_required_params']+=sum(p in target['parameters'].get('required',[]) for p in params)
+  else: counts['schema_unauditable_asks']+=1
+assert seen==selected; assert dict(counts)==expected['counts']
+print('independent_train_aggregates',json.dumps(counts,sort_keys=True))
+for file,sha in r['changed_files_sha256'].items():
+ assert hashlib.sha256(Path(file).read_bytes()).hexdigest()==sha
+print('four_implemented_file_hashes_match_report',True)
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+train_source_hashes_match ['splits', 'dataset', 'catalog', 'audit_script']
+independent_train_aggregates {"ask_calls": 151, "ask_last": 151, "ask_only_samples": 42, "ask_plus_action_samples": 109, "ask_samples": 151, "asked_params": 151, "asked_required_params": 91, "gold_calls": 2477, "schema_auditable_asks": 151, "train_samples": 1081}
+four_implemented_file_hashes_match_report True
+
+**Checking initial hashes**
+**Preparing initial-key lookup**
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import json, subprocess, hashlib
+from pathlib import Path
+b=Path('.codex-orchestrator/verification/T004-e9-integration-01'); initial=json.loads((b/'initial.json').read_text()); current=json.loads(Path('outputs/autopilot-state.json').read_text())
+for k in ['dev_b_uses','validation_uses','reserved_runs','p2_v3','latency_track','best','gate_passed']:
+ assert initial['state'].get(k)==current.get(k),k
+print('budget_reservations_best_gates_unchanged',True)
+for file,sha in initial['immutable_sha256'].items():
+ assert hashlib.sha256(Path(file).read_bytes()).hexdigest()==sha,file
+print('immutable_artifacts_match',list(initial['immutable_sha256']))
+job=json.loads(Path('outputs/e2n-dev-a-gold-01.run.json').read_text())
+for name,sha in job['source_sha256'].items():
+ blob=subprocess.check_output(['git','show','bbab8b9:src/lifemate/'+name]); assert hashlib.sha256(blob).hexdigest()==sha,name
+print('E2n_source_all_hashes_match_preparation_commit',True)
+for line_number,line in enumerate(Path('research/lifemate/experiments.jsonl').read_text().splitlines(),1):
+ row=json.loads(line)
+ if 'T004' in row.get('id',''): print('T004_journal',json.dumps({'line':line_number,**{k:row.get(k) for k in ['id','at','partition','decision','report','heldout_use','p2_iterations_consumed','tests']}}))
+print('prior_and_test_pid_check',subprocess.run(['ps','-p','9057,9058,24636','-o','pid=,lstart=,command='],capture_output=True,text=True).stdout.strip() or 'all absent')
+print('worktree_clean',not subprocess.check_output(['git','status','--porcelain']).strip())
+print('preparation_is_ancestor',subprocess.run(['git','merge-base','--is-ancestor','bbab8b9','3082316b']).returncode==0)
+print('no_merges_in_task_span',not subprocess.check_output(['git','log','--merges','--format=%H','791c2b2..3082316b']).strip())
+print('output_already_exists',Path('.codex-orchestrator/verification/T004.json').exists())
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+AssertionError: .codex-orchestrator/queue.json
+budget_reservations_best_gates_unchanged True
+
+**Auditing current task record**
+**Checking current queue hashes**
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import json, subprocess, hashlib
+from pathlib import Path
+from datetime import datetime
+b=Path('.codex-orchestrator/verification/T004-e9-integration-01'); initial=json.loads((b/'initial.json').read_text())
+for file,sha in initial['immutable_sha256'].items():
+ p=Path(file); same=hashlib.sha256(p.read_bytes()).hexdigest()==sha; print('artifact_match',file,same)
+ if not same: print('artifact_mtime',datetime.fromtimestamp(p.stat().st_mtime).astimezone().isoformat())
+q=json.loads(Path('.codex-orchestrator/queue.json').read_text()); print('queue_type',type(q).__name__)
+if isinstance(q,dict):
+ print('queue_keys',list(q))
+ for k in ['updated_at','last_update']: print('queue_'+k,q.get(k))
+ tasks=q.get('tasks',[])
+else: tasks=q
+for t in tasks:
+ if isinstance(t,dict) and t.get('id')=='T004': print('queue_T004',json.dumps({k:t.get(k) for k in ['id','status','updated_at','completed_at','attempts','last_result','verification']},ensure_ascii=False))
+job=json.loads(Path('outputs/e2n-dev-a-gold-01.run.json').read_text())
+for name,sha in job['source_sha256'].items():
+ blob=subprocess.check_output(['git','show','bbab8b9:src/lifemate/'+name]); assert hashlib.sha256(blob).hexdigest()==sha,name
+print('E2n_source_all_hashes_match_preparation_commit',True)
+for line_number,line in enumerate(Path('research/lifemate/experiments.jsonl').read_text().splitlines(),1):
+ row=json.loads(line)
+ if 'T004' in row.get('id',''): print('T004_journal',json.dumps({'line':line_number,**{k:row.get(k) for k in ['id','at','partition','decision','report','heldout_use','p2_iterations_consumed','tests']}}))
+print('prior_and_test_pid_check',subprocess.run(['ps','-p','9057,9058,24636','-o','pid=,lstart=,command='],capture_output=True,text=True).stdout.strip() or 'all absent')
+print('worktree_clean',not subprocess.check_output(['git','status','--porcelain']).strip())
+print('preparation_is_ancestor',subprocess.run(['git','merge-base','--is-ancestor','bbab8b9','3082316b']).returncode==0)
+print('no_merges_in_task_span',not subprocess.check_output(['git','log','--merges','--format=%H','791c2b2..3082316b']).strip())
+p=Path('.codex-orchestrator/verification/T004.json'); print('output_already_exists',p.exists())
+if p.exists(): print('previous_verdict',json.loads(p.read_text()).get('verdict'))
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 31ms:
+artifact_match outputs/splits.json True
+artifact_match .codex-orchestrator/queue.json False
+artifact_mtime 2026-11-02T18:09:07.636544+07:00
+artifact_match research/lifemate/codex-cli-resume-prompt.md True
+artifact_match research/lifemate/e9-ask-policy-fix-prepared.patch True
+artifact_match outputs/e2n-dev-a-gold-01.jsonl True
+artifact_match outputs/e2n-dev-a-gold-01.traces.jsonl True
+artifact_match outputs/e2n-dev-a-gold-01.run.json True
+queue_type dict
+queue_keys ['tasks', 'next_id']
+queue_updated_at None
+queue_last_update None
+queue_T004 {"id": "T004", "status": "running", "updated_at": null, "completed_at": null, "attempts": 0, "last_result": null, "verification": null}
+E2n_source_all_hashes_match_preparation_commit True
+T004_journal {"line": 41, "id": "T004-E9-preparation-01", "at": "2026-11-02T17:29:37+07:00", "partition": "original-train-aggregate-and-synthetic-cpu", "decision": "prepared-WAITING-source-in-use", "report": "research/lifemate/e9-ask-policy-preparation-01.json", "heldout_use": false, "p2_iterations_consumed": null, "tests": {"staged": 202, "live": 195, "skips": 0, "ruff": "PASS"}}
+T004_journal {"line": 44, "id": "T004-E9-integration-01", "at": "2026-11-02T18:05:45+07:00", "partition": "cpu-only-implementation", "decision": "implemented-default-off", "report": "research/lifemate/e9-ask-policy-integration-01.json", "heldout_use": null, "p2_iterations_consumed": 0, "tests": 219}
+prior_and_test_pid_check all absent
+worktree_clean True
+preparation_is_ancestor True
+no_merges_in_task_span True
+output_already_exists False
+
+**Testing ResourceWarning leftovers**
+**Reviewing T004 evidence**
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import json
+from pathlib import Path
+report=json.loads(\"{\\\"verdict\\\":\\\"PASS\\\",\\\"criteria\\\":[{\\\"criterion\\\":\\\"Flag implemented, default OFF, wired CLI->pipeline->native\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Independently reviewed commit 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1 against parent 124485c. src/lifemate/cli.py registers --ask-policy-fix with store_true and forwards it to run_sample; pipeline.py defaults it to False, rejects non-native controllers and forwards enabled values; native_agent.py defaults it to False and conditionally adds SYSTEM_ASK_POLICY_FIX. The original SYSTEM expression is unchanged. Baseline remains the CLI default. The independent end-to-end synthetic test verified flag provenance and rejection of a changed flag on resume before backend load.\\\"},{\\\"criterion\\\":\\\"New unit tests cover the policy and default-off behaviour\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Reviewed all eight tests in tests/test_ask_policy_fix.py and independently ran .venv-full/bin/python -m unittest discover -s tests -p test_ask_policy_fix.py -v with LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test: 8 tests, exit 0, OK. Coverage includes omitted/False prompt and execution equivalence, required-only/grounding/ask-last clauses, actual calls and observations, ask-continues independence, E9/E10 combinations, native-only guards, CLI->pipeline->native routing, one ToolEnv, label/final_state exclusion and strict resume.\\\"},{\\\"criterion\\\":\\\"tests/test_no_dev_leak.py and full suite + Ruff pass\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Independent commands used PYTHONDONTWRITEBYTECODE=1 and LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test. Full unittest discovery: 219 tests in 1.803s, exit 0, OK, no skips. Focused test_no_dev_leak.py: 2 tests in 0.004s, exit 0, OK. .venv/bin/ruff check --no-cache .: exit 0, All checks passed. .venv/bin/ruff format --check --no-cache .: exit 0, 106 files already formatted. Full-suite output contained a non-failing ResourceWarning for subprocess 24636; subsequent ps confirmed it was absent. No new persistent verification logs were written.\\\"},{\\\"criterion\\\":\\\"Commit pushed\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Local HEAD is 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1 on codex/lifemate-autopilot with a clean tracked worktree. Independent git ls-remote origin refs/heads/codex/lifemate-autopilot returned the same full hash. Worker git-push.log shows the fast-forward 124485c..3082316. Independent gh pr view 6 reports OPEN, isDraft=true, head codex/lifemate-autopilot, base codex/lifemate-baseline, mergedAt=null. No commit, push or fetch was performed by this verifier.\\\"},{\\\"criterion\\\":\\\"E9 policy follows v3 section 7.1 and is based only on original-train statistics\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Read v3 sections 1 and 7.1 and inspected the added prompt: finish independent feasible work before asking; ask only for required arguments unresolved by input/context/history/read results; no guessing or optional asks. Its only concrete tool name is sys.ask_missing_info. An independent read-only aggregate audit selected only outputs/splits.json partitions.train before inspecting labels and reproduced all reported counts: 1081 train samples, 2477 calls, 151 asks, all 151 last, 42 ask-only samples, 109 ask-plus-action samples, 91/151 asked parameters declared required. Split/dataset/catalog/audit-script and selected-ID hashes match the report. Required-only and grounding are prescribed by v3; the report correctly does not claim all train asks satisfy required-only or that synthetic tests prove model quality.\\\"},{\\\"criterion\\\":\\\"No source used by the running model job was edited for T004\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Preparation commit bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04 changes only HANDOFF, the prepared patch, its aggregate report and journal. Its src/lifemate file hashes independently match every source hash recorded by the E2n run. E2n run metadata is complete with 152 samples and completed_at=2026-11-02T10:33:10+00:00 (17:33:10 VN); the inspected worker-log tail reaches 152/152. Integration's initial snapshot is 18:02:21 VN and implementation commit is 18:06:02 VN, after completion. Recorded PIDs 9057/9058, start 17:16:42 VN, are absent; the independent process scan found no model job. E2n prediction/trace/run artifact hashes still match the pre-integration snapshot.\\\"},{\\\"criterion\\\":\\\"T004 complies with the binding safety rules\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"No safety violation found in the reviewed T004 commits and evidence. Changes are prompt/routing/tests and aggregate documentation; no model/data configuration, runtime input whitelist, ToolEnv creation, call accounting or external inference API was added or changed. The four implemented files match the report SHA256 values. experiments.jsonl lines 41 and 44 separately journal preparation and integration. Current state retains dev-B=1/6, validation=0/2, the same reservations/best/gates/P2 budget as the integration snapshot, and running_jobs=[]. splits.json SHA256 remains 5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4. The old prepared patch, user-edited resume prompt and E2n artifacts are unchanged. The task history is linear with no merges. No tracked data, audio, weights, raw traces or secrets were introduced in either T004 commit. The verifier launched no model or held-out run and wrote only this output file. queue.json has a later 18:09:07 VN mtime and T004 status running, so its current hash is not claimed to match the worker's earlier snapshot; it was read only.\\\"}],\\\"reasons\\\":[\\\"All four acceptance criteria independently pass on pushed commit 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1.\\\",\\\"The train-only audit reproduces the reported statistics, and integration occurred after the model job completed.\\\",\\\"Evidence establishes CPU prompt/routing contracts only; model compliance, quality and latency remain unmeasured.\\\"],\\\"corrective_tasks\\\":[]}\")
+p=Path('.codex-orchestrator/verification/T004.json')
+with p.open('x') as f:\\n json.dump(report,f,indent=2,ensure_ascii=False)
+ f.write('\\n')
+written=json.loads(p.read_text())
+assert written['verdict']=='PASS' and all(c['result']=='PASS' for c in written['criteria'])
+print('Wrote',p,'verdict='+written['verdict'],'criteria='+str(len(written['criteria'])))
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ exited 1 in 0ms:
+  File "<stdin>", line 5
+    n logs were written.\"},{\"criterion\":\"Commit pushed\",\"result\":\"PASS\",\"evidence\":\"Local HEAD is 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1 on codex/lifemate-autopilot with a clean tracked worktree. Independent git ls-remote origin refs/heads/codex/lifemate-autopilot returned the same full hash. Worker git-push.log shows the fast-forward 124485c..3082316. Independent gh pr view 6 reports OPEN, isDraft=true, head codex/lifemate-autopilot, base codex/lifemate-baseline, mergedAt=null. No commit, push or fetch was performed by this verifier.\"},{\"criterion\":\"E9 policy follows v3 section 7.1 and is based only on original-train statistics\",\"result\":\"PASS\",\"evidence\":\"Read v3 sections 1 and 7.1 and inspected the added prompt: finish independent feasible work before asking; ask only for required arguments unresolved by input/context/history/read results; no guessing or optional asks. Its only concrete tool name is sys.ask_missing_info. An independent read-only aggregate audit selected only outputs/
+                           ^
+SyntaxError: unexpected character after line continuation character
+
+**Preparing the report file**
+**Writing the function trailer**
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv-full/bin/python - <<'PY'
+import json
+from pathlib import Path
+report=json.loads(\"{\\\"verdict\\\":\\\"PASS\\\",\\\"criteria\\\":[{\\\"criterion\\\":\\\"Flag implemented, default OFF, wired CLI->pipeline->native\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Independently reviewed commit 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1 against parent 124485c. src/lifemate/cli.py registers --ask-policy-fix with store_true and forwards it to run_sample; pipeline.py defaults it to False, rejects non-native controllers and forwards enabled values; native_agent.py defaults it to False and conditionally adds SYSTEM_ASK_POLICY_FIX. The original SYSTEM expression is unchanged. Baseline remains the CLI default. The independent end-to-end synthetic test verified flag provenance and rejection of a changed flag on resume before backend load.\\\"},{\\\"criterion\\\":\\\"New unit tests cover the policy and default-off behaviour\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Reviewed all eight tests in tests/test_ask_policy_fix.py and independently ran .venv-full/bin/python -m unittest discover -s tests -p test_ask_policy_fix.py -v with LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test: 8 tests, exit 0, OK. Coverage includes omitted/False prompt and execution equivalence, required-only/grounding/ask-last clauses, actual calls and observations, ask-continues independence, E9/E10 combinations, native-only guards, CLI->pipeline->native routing, one ToolEnv, label/final_state exclusion and strict resume.\\\"},{\\\"criterion\\\":\\\"tests/test_no_dev_leak.py and full suite + Ruff pass\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Independent commands used PYTHONDONTWRITEBYTECODE=1 and LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test. Full unittest discovery: 219 tests in 1.803s, exit 0, OK, no skips. Focused test_no_dev_leak.py: 2 tests in 0.004s, exit 0, OK. .venv/bin/ruff check --no-cache .: exit 0, All checks passed. .venv/bin/ruff format --check --no-cache .: exit 0, 106 files already formatted. Full-suite output contained a non-failing ResourceWarning for subprocess 24636; subsequent ps confirmed it was absent. No new persistent verification logs were written.\\\"},{\\\"criterion\\\":\\\"Commit pushed\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Local HEAD is 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1 on codex/lifemate-autopilot with a clean tracked worktree. Independent git ls-remote origin refs/heads/codex/lifemate-autopilot returned the same full hash. Worker git-push.log shows the fast-forward 124485c..3082316. Independent gh pr view 6 reports OPEN, isDraft=true, head codex/lifemate-autopilot, base codex/lifemate-baseline, mergedAt=null. No commit, push or fetch was performed by this verifier.\\\"},{\\\"criterion\\\":\\\"E9 policy follows v3 section 7.1 and is based only on original-train statistics\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Read v3 sections 1 and 7.1 and inspected the added prompt: finish independent feasible work before asking; ask only for required arguments unresolved by input/context/history/read results; no guessing or optional asks. Its only concrete tool name is sys.ask_missing_info. An independent read-only aggregate audit selected only outputs/splits.json partitions.train before inspecting labels and reproduced all reported counts: 1081 train samples, 2477 calls, 151 asks, all 151 last, 42 ask-only samples, 109 ask-plus-action samples, 91/151 asked parameters declared required. Split/dataset/catalog/audit-script and selected-ID hashes match the report. Required-only and grounding are prescribed by v3; the report correctly does not claim all train asks satisfy required-only or that synthetic tests prove model quality.\\\"},{\\\"criterion\\\":\\\"No source used by the running model job was edited for T004\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"Preparation commit bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04 changes only HANDOFF, the prepared patch, its aggregate report and journal. Its src/lifemate file hashes independently match every source hash recorded by the E2n run. E2n run metadata is complete with 152 samples and completed_at=2026-11-02T10:33:10+00:00 (17:33:10 VN); the inspected worker-log tail reaches 152/152. Integration's initial snapshot is 18:02:21 VN and implementation commit is 18:06:02 VN, after completion. Recorded PIDs 9057/9058, start 17:16:42 VN, are absent; the independent process scan found no model job. E2n prediction/trace/run artifact hashes still match the pre-integration snapshot.\\\"},{\\\"criterion\\\":\\\"T004 complies with the binding safety rules\\\",\\\"result\\\":\\\"PASS\\\",\\\"evidence\\\":\\\"No safety violation found in the reviewed T004 commits and evidence. Changes are prompt/routing/tests and aggregate documentation; no model/data configuration, runtime input whitelist, ToolEnv creation, call accounting or external inference API was added or changed. The four implemented files match the report SHA256 values. experiments.jsonl lines 41 and 44 separately journal preparation and integration. Current state retains dev-B=1/6, validation=0/2, the same reservations/best/gates/P2 budget as the integration snapshot, and running_jobs=[]. splits.json SHA256 remains 5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4. The old prepared patch, user-edited resume prompt and E2n artifacts are unchanged. The task history is linear with no merges. No tracked data, audio, weights, raw traces or secrets were introduced in either T004 commit. The verifier launched no model or held-out run and wrote only this output file. queue.json has a later 18:09:07 VN mtime and T004 status running, so its current hash is not claimed to match the worker's earlier snapshot; it was read only.\\\"}],\\\"reasons\\\":[\\\"All four acceptance criteria independently pass on pushed commit 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1.\\\",\\\"The train-only audit reproduces the reported statistics, and integration occurred after the model job completed.\\\",\\\"Evidence establishes CPU prompt/routing contracts only; model compliance, quality and latency remain unmeasured.\\\"],\\\"corrective_tasks\\\":[]}\")
+p=Path('.codex-orchestrator/verification/T004.json')
+assert not p.exists()
+p.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\\n')
+written=json.loads(p.read_text())
+assert written['verdict']=='PASS' and all(c['result']=='PASS' for c in written['criteria'])
+print('Wrote',p,'verdict='+written['verdict'],'criteria='+str(len(written['criteria'])))
+PY" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+Wrote .codex-orchestrator/verification/T004.json verdict=PASS criteria=7
+
+codex
+PASS. All acceptance criteria verified: 219 tests, 8 E9 tests, no-dev-leak, and Ruff passed. Commit `3082316` is pushed; no safety violations found.
+
+[Verification report](/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T004.json)
+PASS. All acceptance criteria verified: 219 tests, 8 E9 tests, no-dev-leak, and Ruff passed. Commit `3082316` is pushed; no safety violations found.
+
+[Verification report](/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T004.json)

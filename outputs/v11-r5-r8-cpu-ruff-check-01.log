@@ -1,0 +1,33 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts/r11_calibrate_filter.py:3:1
+   |
+ 1 |   """Exploratory train-heldout-only threshold-set audit; never edit the R1 bank."""
+ 2 |
+ 3 | / import argparse
+ 4 | | import hashlib
+ 5 | | import json
+ 6 | | from pathlib import Path
+ 7 | |
+ 8 | | import numpy as np
+ 9 | | from scipy.special import expit
+10 | |
+11 | | from r11_rationalize import digest
+12 | | from r11_tool_filter_benchmark import metrics
+13 | |
+14 | | from lifemate.data import make_input, read_jsonl, tools_from_catalog
+15 | | from lifemate.run_io import atomic_json, timestamp
+16 | | from lifemate.tool_filter import ToolSetPredictor, available_tools, feature_text, matrix
+   | |________________________________________________________________________________________^
+help: Organize imports
+   |
+8  | import numpy as np
+   - from scipy.special import expit
+   -
+9  | from r11_rationalize import digest
+10 | from r11_tool_filter_benchmark import metrics
+11 + from scipy.special import expit
+12 |
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

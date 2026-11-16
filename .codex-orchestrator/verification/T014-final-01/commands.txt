@@ -1,0 +1,9 @@
+LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+.venv-full/bin/python .codex-orchestrator/verification/T014-final-01/watchdog-30s.py
+.venv-full/bin/python scripts/prepare_cuda_latency.py --root '/Users/bao/Downloads/train+public_test' --reference outputs/e1-native-dev-a-gold-01.jsonl --output-dir outputs/cuda-latency-c1-06
+git diff --cached --check
+git commit -m 'Prepare C1 CUDA bundle with hard submission watchdog'
+git push origin codex/lifemate-autopilot
+git ls-remote origin refs/heads/codex/lifemate-autopilot

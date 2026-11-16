@@ -1,0 +1,25 @@
+RUF007 Prefer `itertools.pairwise()` over `zip()` when iterating over successive pairs
+   --> tests/test_completion_trainer.py:290:48
+    |
+288 |         self.assertEqual(rates[4:6], [0.01, 0.01])
+289 |         self.assertEqual(rates[-1], 0.0)
+290 |         self.assertTrue(all(a >= b for a, b in zip(rates[5:], rates[6:])))
+    |                                                ^^^
+291 |         self.assertEqual(learning_rate(0, 1, 0.01), 0.01)
+292 |         for step, total in ((-1, 10), (10, 10), (0, 0)):
+    |
+help: Replace `zip()` with `itertools.pairwise()`
+    |
+13  | from training_checkpoint import load_checkpoint
+14  + import itertools
+15  |
+--------------------------------------------------------------------------------
+290 |         self.assertEqual(rates[-1], 0.0)
+    -         self.assertTrue(all(a >= b for a, b in zip(rates[5:], rates[6:])))
+291 +         self.assertTrue(all(a >= b for a, b in itertools.pairwise(rates)))
+292 |         self.assertEqual(learning_rate(0, 1, 0.01), 0.01)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 1 error.
+1 unsafe fix available with `--fix --unsafe-fixes`.

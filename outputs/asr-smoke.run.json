@@ -1,0 +1,17 @@
+{
+  "config": {
+    "command": "transcribe",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/splits.json",
+    "partition": "dev",
+    "limit": 1,
+    "output": "outputs/asr-smoke.json",
+    "transcripts": null,
+    "split": "train",
+    "asr_model": "models/qwen3-asr-0.6b-8bit",
+    "asr_language": "Vietnamese"
+  },
+  "samples": 1,
+  "asr_load_seconds": 1.575,
+  "note": "offline ASR-only diagnostic; no total agent deadline"
+}

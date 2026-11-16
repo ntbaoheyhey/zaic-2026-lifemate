@@ -1,0 +1,27 @@
+{
+  "time": "2026-11-05T15:38:14+07:00",
+  "plan": "research/lifemate/v11-p-research38-plan.json",
+  "plan_sha256": "0d03ecd9c497c0aa178e426e0dd3cacf62d9a14fb935972b49ee161d51f3b9ef",
+  "score_sha256": "b45e9a673e94aa53d84f87ef712ab40cace69e90ec2724124f629600bc4f61f2",
+  "wrong_argument_sources": 36,
+  "string_mismatches": 41,
+  "string_mismatch_sources": 26,
+  "exact_demo_match_fields": 3,
+  "exact_new_demo_match_fields": 3,
+  "in_real_context_fields": 9,
+  "in_prior_tool_result_fields": 4,
+  "iso_time_fields": 9,
+  "time_hhmm_demo_matches": 4,
+  "time_hhmm_new_demo_matches": 4,
+  "excluded_counts": {
+    "ambiguous gold pairing": 8,
+    "non-string scalar or empty; not matched": 1
+  },
+  "former_correct_mismatches": [],
+  "existing_prompt_boundary": "Already says not to use demonstration data as references in a final user boundary message.",
+  "limitations": [
+    "Exact substring overlap is not causal copying evidence. HH:MM overlaps are weaker and nonunique.",
+    "Only primary wrong_argument cases; string scalars with unique gold-call pairing. Other types and ties explicitly excluded.",
+    "No candidate repair, prompt mutation, model call or replay; no inference about Kaggle outcomes."
+  ]
+}

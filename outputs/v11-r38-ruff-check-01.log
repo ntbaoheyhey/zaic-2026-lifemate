@@ -1,0 +1,43 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_r11_asr_agent.py:1:1
+   |
+ 1 | / import copy
+ 2 | | import json
+ 3 | | import tempfile
+ 4 | | import unittest
+ 5 | | from pathlib import Path
+ 6 | | from types import SimpleNamespace
+ 7 | | from unittest.mock import Mock
+ 8 | |
+ 9 | | from r11_asr_agent import GuardedASRSample, alternative_evidence, visible_row
+10 | | import test_audio_pipeline
+11 | | from test_baseline import CATALOG, FakeEnv
+12 | | from test_native_agent import NativeBackend, xml
+13 | | from test_r11_asr_alternatives import FakeModel
+14 | |
+15 | | from lifemate import native_agent, pipeline
+16 | | from lifemate.data import make_input
+   | |____________________________________^
+help: Organize imports
+   |
+8  |
+9  + import test_audio_pipeline
+10 | from r11_asr_agent import GuardedASRSample, alternative_evidence, visible_row
+   - import test_audio_pipeline
+11 | from test_baseline import CATALOG, FakeEnv
+   |
+
+RUF012 Mutable default value for class attribute
+  --> tests/test_r11_asr_agent.py:54:19
+   |
+52 |     def test_live_history_primary_query_and_actual_calls_preserved(self):
+53 |         class Bank:
+54 |             pin = {"v11_policy": "mmr_quota"}
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+55 |
+56 |             def candidates(self, item, allowed, source):
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+Found 2 errors.
+[*] 1 fixable with `--fix`.

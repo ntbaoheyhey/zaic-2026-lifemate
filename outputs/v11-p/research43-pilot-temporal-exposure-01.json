@@ -1,0 +1,134 @@
+{
+  "time": "2026-11-05T16:54:50+07:00",
+  "plan_sha256": "e95b134e5d9b5390fa3153c0cfd92b219f95ea67e430d8445b6b02b051cb8781",
+  "input_sha256": {
+    "outputs/v11-r5-mixed-e5-cpu-01/train-ready.jsonl": "6bf6c2439716ed888bdb59c4b9be55f0af453b23f39b4485c328c40d052fb1cf",
+    "outputs/v11-r5-mixed-e5-cpu-01/report.json": "5a39d12a6ba72c790960d158130f7cd69762da413c5f7d8ba080261369445bff",
+    "outputs/kaggle/v11-r5-cuda-pilot-01/cuda-pilot.json": "b868174d92c0b2eabf91f201f8368de2644d2e88f8fe43707e9a17ffb5b241a4",
+    ".worktrees/train/scripts/r11_cuda_pilot_core.py": "45f4751ee111e59f3669a57fad1ce64ccf6a64666ac69b9c98a006368bcb35ac"
+  },
+  "config": {
+    "updates": 8,
+    "accumulation": 4,
+    "checkpoint_steps": [
+      4,
+      8
+    ],
+    "seed": 2026,
+    "peak_lr": 1e-05,
+    "seconds": 2400
+  },
+  "all": {
+    "pairs": 5935,
+    "sources": 724,
+    "terminal_pairs": 1971,
+    "completion_tokens": 167069,
+    "temporal_pairs": 515,
+    "temporal_sources": 173,
+    "temporal_fields": 607,
+    "completion_tokens_in_temporal_pairs": 35660,
+    "completion_token_share_in_temporal_pairs": 0.21344474438704966,
+    "by_tool_argument": {
+      "alarm.create.time": 56,
+      "alarm.update.time": 8,
+      "calendar.create_event.end": 43,
+      "calendar.create_event.start": 60,
+      "calendar.list_events.date_from": 27,
+      "calendar.list_events.date_to": 27,
+      "calendar.update_event.end": 22,
+      "calendar.update_event.start": 22,
+      "door_lock.grant_guest_code.valid_until": 16,
+      "fitness.get_activity.date": 17,
+      "fitness.log_workout.time": 8,
+      "flights.search.date": 5,
+      "home_security.list_alerts.since": 2,
+      "learning.schedule_lesson.time": 18,
+      "lottery.check_ticket.date": 29,
+      "medication.log_taken.time": 12,
+      "package_tracking.reschedule_delivery.time": 11,
+      "package_tracking.schedule_pickup.date": 10,
+      "reminders.create.time": 109,
+      "reminders.list.date": 7,
+      "ride_hailing.book.schedule_time": 4,
+      "tasks.add.due": 44,
+      "video_meeting.create.start": 19,
+      "weather.get_forecast.date": 31
+    }
+  },
+  "checkpoint_prefixes": {
+    "16": {
+      "pairs": 16,
+      "sources": 16,
+      "terminal_pairs": 3,
+      "completion_tokens": 504,
+      "temporal_pairs": 2,
+      "temporal_sources": 2,
+      "temporal_fields": 2,
+      "completion_tokens_in_temporal_pairs": 141,
+      "completion_token_share_in_temporal_pairs": 0.27976190476190477,
+      "by_tool_argument": {
+        "reminders.create.time": 1,
+        "tasks.add.due": 1
+      }
+    },
+    "32": {
+      "pairs": 32,
+      "sources": 32,
+      "terminal_pairs": 7,
+      "completion_tokens": 1148,
+      "temporal_pairs": 6,
+      "temporal_sources": 6,
+      "temporal_fields": 6,
+      "completion_tokens_in_temporal_pairs": 374,
+      "completion_token_share_in_temporal_pairs": 0.32578397212543553,
+      "by_tool_argument": {
+        "fitness.get_activity.date": 1,
+        "home_security.list_alerts.since": 1,
+        "reminders.create.time": 3,
+        "tasks.add.due": 1
+      }
+    }
+  },
+  "sampled_ids": [
+    "train_1399_r4_1:0",
+    "train_0057:main:gold:0",
+    "train_1425_r4_2:1",
+    "train_1240_r4_3:0",
+    "train_1407_r4_2:1",
+    "train_1545:main:gold:2",
+    "train_1734_r4_4:0",
+    "train_0301_r4_3:0",
+    "train_1528_r4_3:1",
+    "train_0706:main:gold:2",
+    "train_0931_r4_1:0",
+    "train_0680:r3:4:1",
+    "train_1433_r4_2:1",
+    "train_1585_r4_2:2",
+    "train_1025_r4_3:1",
+    "train_1667_r4_2:0",
+    "train_0902_r4_3:0",
+    "train_1564:main:gold:3",
+    "train_0993_r4_1:0",
+    "train_1497:main:gold:0",
+    "train_0577_r4_2:3",
+    "train_0849_r4_1:2",
+    "train_0692:main:gold:0",
+    "train_0980:main:gold:1",
+    "train_1569:main:gold:0",
+    "train_1439_r4_2:1",
+    "train_0836_r4_4:2",
+    "train_0665_r4_4:1",
+    "train_1394_r4_4:0",
+    "train_1003_r4_4:2",
+    "train_0921:main:gold:2",
+    "train_0036_r4_2:0"
+  ],
+  "model_loaded": false,
+  "recipe_changed": false,
+  "limitations": [
+    "Temporal-target presence is supervision exposure only; it does not establish learnability or quality gain.",
+    "Token share counts the entire completion of each temporal pair, not tokens inside temporal arguments.",
+    "First32 is the fixed production order, not selected by this audit. No source,seed,budget or checkpoint changes.",
+    "No evaluation labels were read; local training IDs stay outside committed report."
+  ]
+}

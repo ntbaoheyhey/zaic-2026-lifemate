@@ -1,0 +1,20 @@
+{
+  "baseline": "BEST gold Mac",
+  "candidate": "main gold Mac",
+  "pair": {
+    "samples": 152,
+    "delta_points": -0.7811194653299915,
+    "ci95": [
+      -7.525101817042607,
+      5.552461883876355
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 21,
+    "lower": 24,
+    "equal": 107,
+    "state_fixed": 15,
+    "state_regressed": 26
+  },
+  "caveat": "Same source/controller/model architecture/4bit/bank, different checkpoint. Base measured Nov4, main Nov5; gold diagnostic only, no BEST promotion."
+}

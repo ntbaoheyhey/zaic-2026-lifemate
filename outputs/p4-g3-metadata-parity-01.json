@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "gold_overlap": {
+    "scope": "Current user-request metadata, NFC/casefold/word 3-grams; exact equality also rejected for short texts",
+    "threshold_strictly_greater_than": 0.8,
+    "selected_train_samples": 1080,
+    "heldout_metadata_samples": 464,
+    "matches": 0,
+    "matches_by_partition": {
+      "dev-A": 0,
+      "dev-B": 0,
+      "validation": 0
+    },
+    "maximum_jaccard_or_exact": 0.8,
+    "passed": true
+  },
+  "eligible_asr_overlap": {
+    "scope": "Current user-request metadata, NFC/casefold/word 3-grams; exact equality also rejected for short texts",
+    "threshold_strictly_greater_than": 0.8,
+    "selected_train_samples": 133,
+    "heldout_metadata_samples": 464,
+    "matches": 0,
+    "matches_by_partition": {
+      "dev-A": 0,
+      "dev-B": 0,
+      "validation": 0
+    },
+    "maximum_jaccard_or_exact": 0.25,
+    "passed": true
+  },
+  "heldout_access": "Only id/current-request audio_text metadata for exact and word-trigram dedup; no held-out labels, results, replay or inference used.",
+  "g1_rendering": {
+    "passed": true,
+    "controller": "native",
+    "flags": [],
+    "g1_decided": true,
+    "g1_passed": false,
+    "risk": "C1 frozen downstream fallback; G1 latency failed; CLI remains baseline.",
+    "snapshot_source_files_verified": 13,
+    "gold_and_asr_message_arrays_equal_to_g1": 2160,
+    "system_sha256": "8b95626a16d7b940a272b0785b64af09a4a3b2ed10437392872d7c351e97a8ef",
+    "tokenizer": "Pinned local Qwen3.5 tokenizer; no weight loading or model generation"
+  },
+  "provenance": {
+    "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T017-g3-01/metadata_parity.py": "b01f44d974d223e98ce71fa50c702cb50ce6e198666e4858c8d2c34e8ac4f232",
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/dev-ab.json": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/g1-c1-dev-b-gold-01.run.json": "9630ad6da806bafc7094c8471cc7f5a053346ec02005128f570473eecbd4235a",
+    "outputs/p4-train-asr-01/transcripts.json": "4d0e3d55c6b7e7d0243f340918a7f453a818e8938074896ffd6268926c90c41e",
+    "/Users/bao/Downloads/train+public_test/train/train.jsonl": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8"
+  }
+}

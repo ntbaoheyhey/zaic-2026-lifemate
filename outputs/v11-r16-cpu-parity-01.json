@@ -1,0 +1,196 @@
+{
+  "time": "2026-11-05T03:38:25+00:00",
+  "device": "cpu",
+  "runtime": "isolated process;installed packages unchanged",
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "elapsed_seconds": 0.2839209999947343,
+  "criterion": "finite outputs/state/all6inputgradients and each relativeL2<=1e-3;synthetic fp32 only",
+  "summary": {
+    "1870-r16": {
+      "cases": 9,
+      "passed": 9,
+      "failed": []
+    }
+  },
+  "details": [
+    {
+      "case": "mild_short",
+      "pr": "1870-r16",
+      "T": 7,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.1847773534910251e-07,
+        "state": 9.796398167881317e-08,
+        "grad_q": 1.375487213816109e-07,
+        "grad_k": 1.329481561025766e-07,
+        "grad_v": 1.1057293977857112e-07,
+        "grad_g": 7.886298522601589e-08,
+        "grad_beta": 1.4920680003391913e-07,
+        "grad_state": 2.445508069309397e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.012590790982358158
+    },
+    {
+      "case": "mild_chunk",
+      "pr": "1870-r16",
+      "T": 64,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.4400849764200662e-07,
+        "state": 1.2595881465718402e-07,
+        "grad_q": 1.5538171183322125e-07,
+        "grad_k": 2.1728045253102046e-07,
+        "grad_v": 1.2934539253950235e-07,
+        "grad_g": 1.315234310420933e-07,
+        "grad_beta": 1.0717952741495725e-07,
+        "grad_state": 3.9148500455279536e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.010782666999148205
+    },
+    {
+      "case": "mild_tail",
+      "pr": "1870-r16",
+      "T": 96,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.5131533008190704e-07,
+        "state": 1.2692535897092142e-07,
+        "grad_q": 1.578510938554644e-07,
+        "grad_k": 1.8254176638318655e-07,
+        "grad_v": 1.7316818653630091e-07,
+        "grad_g": 8.295283384490681e-08,
+        "grad_beta": 8.965063392242259e-08,
+        "grad_state": 4.83140514522644e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.020003249985165894
+    },
+    {
+      "case": "mild_multichunk",
+      "pr": "1870-r16",
+      "T": 128,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.560400817566537e-07,
+        "state": 1.853716428222914e-07,
+        "grad_q": 1.540916085062203e-07,
+        "grad_k": 3.0496337408469685e-07,
+        "grad_v": 2.9004326948617867e-07,
+        "grad_g": 2.4978478255775154e-07,
+        "grad_beta": 2.2420778721260195e-07,
+        "grad_state": 3.668461709513102e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.01666112500242889
+    },
+    {
+      "case": "strong",
+      "pr": "1870-r16",
+      "T": 96,
+      "decay": 4,
+      "differences": {
+        "output": 9.968462906167087e-08,
+        "state": 5.4696886364238805e-08,
+        "grad_q": 1.0963101193228624e-07,
+        "grad_k": 9.193206224634943e-08,
+        "grad_v": 8.065803071842871e-08,
+        "grad_g": 3.164398311541749e-07,
+        "grad_beta": 8.544876389306941e-08,
+        "grad_state": 1.492096554917009e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.016665957984514534
+    },
+    {
+      "case": "extreme",
+      "pr": "1870-r16",
+      "T": 128,
+      "decay": 20,
+      "differences": {
+        "output": 9.4116247790484e-08,
+        "state": 8.517156787631334e-08,
+        "grad_q": 9.184281524473533e-08,
+        "grad_k": 1.408759428402162e-07,
+        "grad_v": 7.740408062059185e-08,
+        "grad_g": 1.7879678348384578e-07,
+        "grad_beta": 1.0173622800559709e-07,
+        "grad_state": 5.7976636171628774e-08
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.016376790998037905
+    },
+    {
+      "case": "beta_zero",
+      "pr": "1870-r16",
+      "T": 64,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.152041884604707e-07,
+        "state": 2.220287040549996e-07,
+        "grad_q": 1.1589846273023966e-07,
+        "grad_k": 0.0,
+        "grad_v": 0.0,
+        "grad_g": 1.1449984637051202e-07,
+        "grad_beta": 2.6420388655156044e-07,
+        "grad_state": 2.0993196912807805e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.010811333981109783
+    },
+    {
+      "case": "beta_double",
+      "pr": "1870-r16",
+      "T": 96,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.9009783155232894e-07,
+        "state": 1.838612013805615e-07,
+        "grad_q": 2.0377377513113667e-07,
+        "grad_k": 2.0342378062035047e-07,
+        "grad_v": 2.0773874974070243e-07,
+        "grad_g": 1.507311825835979e-07,
+        "grad_beta": 2.0224507961071898e-07,
+        "grad_state": 7.858563321166107e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.016304041986586526
+    },
+    {
+      "case": "zero_gate",
+      "pr": "1870-r16",
+      "T": 64,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.238092569937201e-07,
+        "state": 9.941639966516178e-08,
+        "grad_q": 1.3998970590503516e-07,
+        "grad_k": 1.5381584352775652e-07,
+        "grad_v": 1.4032847681892015e-07,
+        "grad_g": 1.4841223388412554e-07,
+        "grad_beta": 1.3535287049479299e-07,
+        "grad_state": 0.0
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.010612916987156495
+    }
+  ],
+  "input_sha256": {
+    "outputs/v11-r15-mlx-sources-01/gated_delta-pr1870-r16.py": "c5cc6b1d0b6104f416bc7a264cc122fae79a45ae1527b142718918d5e5718ed8",
+    "../../.venv-full/lib/python3.11/site-packages/mlx_lm/models/gated_delta.py": "f69e837ea68641dbb06fdb5dcc024a9a7e1d9353f08ae58c05275253a0c39428"
+  },
+  "scope": "No model loading, no GPU/model quality or performance claim. Default unmerged PR chunk64 is screened as-is; no tuning to heldout."
+}

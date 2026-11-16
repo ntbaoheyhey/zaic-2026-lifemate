@@ -1,0 +1,103 @@
+{
+  "time": "2026-11-05T09:16:52+00:00",
+  "gate_pass": true,
+  "cases": [
+    {
+      "tag": "case0_fp32",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp32",
+      "base_relative_l2": 6.134783794254848e-08,
+      "output_relative_l2": 7.274102421512704e-08,
+      "output_max_abs": 5.960464477539062e-07,
+      "pass": true
+    },
+    {
+      "tag": "case0_fp16",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp16",
+      "base_relative_l2": 3.0096550150443004e-06,
+      "output_relative_l2": 0.00017257701042065244,
+      "output_max_abs": 0.001953125,
+      "pass": true
+    },
+    {
+      "tag": "case1_fp32",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp32",
+      "base_relative_l2": 2.2455815465695848e-07,
+      "output_relative_l2": 2.235086079248915e-07,
+      "output_max_abs": 1.6689300537109375e-06,
+      "pass": true
+    },
+    {
+      "tag": "case1_fp16",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp16",
+      "base_relative_l2": 0.0,
+      "output_relative_l2": 0.00017806616811961616,
+      "output_max_abs": 0.001953125,
+      "pass": true
+    },
+    {
+      "tag": "case2_fp32",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp32",
+      "base_relative_l2": 6.736243283704349e-08,
+      "output_relative_l2": 7.556476205313861e-08,
+      "output_max_abs": 5.960464477539062e-07,
+      "pass": true
+    },
+    {
+      "tag": "case2_fp16",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp16",
+      "base_relative_l2": 0.0,
+      "output_relative_l2": 0.00011668764716741067,
+      "output_max_abs": 0.0009765625,
+      "pass": true
+    },
+    {
+      "tag": "case3_fp32",
+      "rank": 4,
+      "alpha": 8,
+      "scale": 2.0,
+      "dtype": "fp32",
+      "base_relative_l2": 6.079088406377014e-08,
+      "output_relative_l2": 7.664051719361684e-08,
+      "output_max_abs": 4.76837158203125e-07,
+      "pass": true
+    },
+    {
+      "tag": "case3_fp16",
+      "rank": 4,
+      "alpha": 8,
+      "scale": 2.0,
+      "dtype": "fp16",
+      "base_relative_l2": 2.593325106783771e-07,
+      "output_relative_l2": 0.00022381854136299537,
+      "output_max_abs": 0.001953125,
+      "pass": true
+    }
+  ],
+  "versions": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "numpy": "2.4.6"
+  },
+  "mlx_source_sha256": "4d3a8edab111d4ddba33398ba8700203db7b61621c39e9c348fdd50e57278b45",
+  "scope": "Synthetic CPU actual module output comparison only; excludes quantized main model, GPU arithmetic and agent quality",
+  "quality_claim": false,
+  "candidate_saved": false
+}

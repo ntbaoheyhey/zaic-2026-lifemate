@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://github.com/ml-explore/mlx/issues/4464#issuecomment-5595997328",
+    "author": "zcbenz",
+    "association": "MEMBER",
+    "created_at": "2026-09-09T04:51:08Z",
+    "body": "While having cache eviction would make the error go away, getting an error like this is a clear signal that you are doing something wrong: in this case calling a compiled function with inputs of different shapes, which means you are re-compiling the function every time it is called and it would kill any performance gain that you could get from compilation. So I would rather leave the problem loud rather than silent. A possible improvement on the situation is to throw a more clear error when a function is being re-compiled for a lot times."
+  }
+]

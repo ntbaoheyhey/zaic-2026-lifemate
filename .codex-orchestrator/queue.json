@@ -1,0 +1,688 @@
+{
+ "tasks": [
+  {
+   "id": "T001",
+   "title": "RESUME-0: resume from user pause and clean up WIP",
+   "detail": "GOAL.md sections 0-1. Verify branch/worktree/no running job (PID+command+start time). Set state running via scripts/autopilot_state.py (user_paused=false, resumed_at), keep counters. Add the GOAL section 0 authorization line to HANDOFF. Keep the user-edited research/lifemate/codex-cli-resume-prompt.md verbatim (commit it unchanged). Finish scripts/completion_trainer.py only if it can be made lint-clean with tests in this session; otherwise leave it untracked and note it.",
+   "acceptance_criteria": [
+    "outputs/autopilot-state.json status=running, user_paused=false, dev-B 1, validation 0 unchanged",
+    "HANDOFF records the orchestrator authorization and the current queue",
+    "Full unittest suite and Ruff lint + format --check pass on the committed HEAD",
+    "Commit pushed to origin/codex/lifemate-autopilot; no WIP lost"
+   ],
+   "depends_on": [],
+   "priority": "P0",
+   "status": "done",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 1",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "result": {
+    "status": "DONE",
+    "summary": "Resumed state and preserved all budgets/history; recorded orchestrator authorization/queue; committed the user prompt verbatim; completed and CPU-tested trainer WIP. 195 tests and Ruff lint/format pass on pushed HEAD ca78707. No model job launched; worktree clean.",
+    "evidence": [
+     ".codex-orchestrator/verification/T001-20261102T165752/acceptance.json",
+     ".codex-orchestrator/verification/T001-20261102T165752/acceptance.log",
+     ".codex-orchestrator/verification/T001-20261102T165752/unittest-head.log",
+     ".codex-orchestrator/verification/T001-20261102T165752/ruff-check-head.log",
+     ".codex-orchestrator/verification/T001-20261102T165752/ruff-format-head.log",
+     ".codex-orchestrator/verification/T001-20261102T165752/git-push.log",
+     ".codex-orchestrator/verification/T001-20261102T165752/remote-head.log",
+     ".codex-orchestrator/verification/T001-20261102T165752/pid-identities.json",
+     ".codex-orchestrator/verification/T001-20261102T165752/initial-hashes.json",
+     "research/lifemate/p5-completion-trainer-01.json",
+     "commit ca78707e012c2819248c89e0f7eeb7c3c939aa45"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "finished": "2026-11-02 17:13:55"
+  },
+  {
+   "id": "T002",
+   "title": "E2n: finish native ask-continues on dev-A gold and decide",
+   "detail": "Resume E2n-dev-A-gold-01 from 87/152 with identical provenance (detached, --resume). When complete: evaluate on the 152 dev-A ids, diagnose_runs vs C1, paired bootstrap 1000, check_gates v3 latency. Count how often ask_continues fires. Keep/discard per v3 3.2 step 6; update best/plateau/queue/journal/HANDOFF; commit.",
+   "acceptance_criteria": [
+    "Output has 152/152 samples with matching traces and the same provenance as the 87 partial",
+    "Summary json with score, delta vs C1, CI95, timeouts, P95 and activation count committed",
+    "Journal decision line appended; state best/plateau counters updated",
+    "Tests + Ruff green, commit pushed"
+   ],
+   "depends_on": [
+    "T001"
+   ],
+   "priority": "P0",
+   "status": "done",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 2",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "waited_s": 1200,
+   "wait_note": "E2n resumed detached from87/152 with identical provenance; 100/152 paired at 2026-11-02T17:20:05+07:00. Supervisor9057/worker9058 active. Full scoring and keep/discard decision pending. Resume report/state/HANDOFF/journal saved; 195 tests and Ruff pass; commit 791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e pushed.",
+   "not_before": 1793616019.3181472,
+   "result": {
+    "status": "DONE",
+    "summary": "E2n complete152/152 with original87/provenance preserved. Discard: score29.0883, delta0, CI95[0,0], ask continuation0; timeouts8, P9530.0123s. C1 retained; consecutive discards2;211 tests and Ruff pass; commit 124485c34e6a50154e7e84f4f81687664432a380 pushed.",
+    "evidence": [
+     ".codex-orchestrator/verification/T002-final-01/acceptance.json",
+     ".codex-orchestrator/verification/T002-final-01/acceptance.log",
+     ".codex-orchestrator/verification/T002-final-01/commands.txt",
+     ".codex-orchestrator/verification/T002-final-01/completion-verification.json",
+     ".codex-orchestrator/verification/T002-final-01/unittest.log",
+     ".codex-orchestrator/verification/T002-final-01/ruff-check.log",
+     ".codex-orchestrator/verification/T002-final-01/ruff-format.log",
+     ".codex-orchestrator/verification/T002-final-01/remote-head.log",
+     "research/lifemate/e2n-ask-continues-dev-a-summary.json",
+     "research/lifemate/e2n-dev-a-gate-01.json",
+     "research/lifemate/experiments.jsonl: E2n-dev-A-gold-01",
+     "commit 124485c34e6a50154e7e84f4f81687664432a380"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "sig_streak": 0,
+   "finished": "2026-11-02 18:20:16"
+  },
+  {
+   "id": "T003",
+   "title": "E3n: native recheck-empty-done on dev-A gold and decide",
+   "detail": "On the best native config after E2n: smoke 10 (crash only) then full 152 dev-A gold detached with --resume; evaluate, bootstrap 1000 vs best, check_gates v3; keep/discard; journal/state/HANDOFF; commit.",
+   "acceptance_criteria": [
+    "152/152 output with run.json provenance",
+    "Summary json with delta vs best, CI95, timeouts, P95 committed",
+    "Journal decision + state updated",
+    "Tests + Ruff green, commit pushed"
+   ],
+   "depends_on": [
+    "T002"
+   ],
+   "priority": "P0",
+   "status": "done",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 2",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "waited_s": 2700,
+   "wait_note": "E3n smoke10 passed with0 timeouts/errors. Full152 running detached (supervisor29817/worker29818); 7/152 at final check. Plan/provenance/smoke journal/state/HANDOFF saved;219 tests and Ruff pass;launch commitc0d2ed6 pushed. Full evaluation,bootstrap1000,v3 gate and keep/discard remain pending.",
+   "not_before": 1793621560.203155,
+   "result": {
+    "status": "DONE",
+    "summary": "E3n complete152/152; discard under v3: delta+0.8224,CI95[0,1.8421],timeouts5 vs9,P9528.0837s vs30.0214s. Third consecutive discard freezes P2 on C1. Journal/state/HANDOFF updated;225 tests and Ruff pass;commit 09c7b64 pushed and all4 criteria verified.",
+    "evidence": [
+     ".codex-orchestrator/verification/T003-final-01/acceptance.json",
+     ".codex-orchestrator/verification/T003-final-01/acceptance.log",
+     ".codex-orchestrator/verification/T003-final-01/commands.txt",
+     ".codex-orchestrator/verification/T003-final-01/completion-verification.json",
+     "research/lifemate/e3n-recheck-empty-done-dev-a-summary.json",
+     "research/lifemate/e3n-dev-a-gate-01.json",
+     "research/lifemate/e3n-dev-a-legacy-gate-01.json",
+     "research/lifemate/experiments.jsonl",
+     "outputs/autopilot-state.json",
+     "outputs/e3n-dev-a-gold-01.run.json",
+     ".codex-orchestrator/verification/T003-final-01/unittest.log",
+     ".codex-orchestrator/verification/T003-final-01/ruff-check.log",
+     ".codex-orchestrator/verification/T003-final-01/ruff-format.log",
+     ".codex-orchestrator/verification/T003-final-01/git-push.log",
+     ".codex-orchestrator/verification/T003-final-01/remote-head.log",
+     "09c7b64e40e574e285d91363d35082e5291c8449"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "finished": "2026-11-02 19:30:06"
+  },
+  {
+   "id": "T004",
+   "title": "E9: implement ask-policy fix flag (CPU only)",
+   "detail": "v3 7.1 E9: ask at the end, only when a required argument cannot be derived from input/history/read results; built from train statistics; no hard-coded tool names except sys.ask_missing_info. Default OFF, unit tests, no-dev-leak test green. Do not edit source that a running model job uses (prepare and commit only when no job uses it, or keep in a separate module).",
+   "acceptance_criteria": [
+    "Flag implemented, default OFF, wired CLI->pipeline->native",
+    "New unit tests cover the policy and default-off behaviour",
+    "tests/test_no_dev_leak.py and full suite + Ruff pass",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "T001"
+   ],
+   "priority": "P1",
+   "status": "done",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 2",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "waited_s": 600,
+   "wait_note": "Prepared and pushed CPU-tested E9 patch; live CLI/pipeline/native integration deferred while E2n PID9057/9058 uses immutable source. Staged202 tests/no skips and no-dev-leak/Ruff pass; live195 tests/Ruff pass. Recheck model completion, then apply tested patch and verify/commit integrated implementation.",
+   "not_before": 1793616078.635227,
+   "result": {
+    "status": "DONE",
+    "summary": "Integrated default-OFF native E9 ask policy over E10; pushed 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1. 219 tests/no skips,8 E9 tests,no-dev-leak and Ruff PASS. No model or held-out run.",
+    "evidence": [
+     ".codex-orchestrator/verification/T004-e9-integration-01/acceptance.json",
+     ".codex-orchestrator/verification/T004-e9-integration-01/acceptance.log",
+     ".codex-orchestrator/verification/T004-e9-integration-01/unittest.log",
+     ".codex-orchestrator/verification/T004-e9-integration-01/no-dev-leak.log",
+     ".codex-orchestrator/verification/T004-e9-integration-01/ruff-check.log",
+     ".codex-orchestrator/verification/T004-e9-integration-01/ruff-format.log",
+     ".codex-orchestrator/verification/T004-e9-integration-01/git-push.log",
+     ".codex-orchestrator/verification/T004-e9-integration-01/remote-head.log",
+     "research/lifemate/e9-ask-policy-integration-01.json",
+     "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "finished": "2026-11-02 18:15:25"
+  },
+  {
+   "id": "T005",
+   "title": "E9: run ask-policy fix on dev-A gold and decide",
+   "detail": "Only if P2 rounds < 10, plateau not reached and before 05/11 end. Smoke 10, full 152 detached, evaluate, bootstrap vs best, check_gates v3; keep/discard; journal/state/HANDOFF. If the limits forbid it, record the skip and mark DONE with that evidence.",
+   "acceptance_criteria": [
+    "Either a 152-sample run with summary + journal decision, or a recorded skip reason under the v3 limits",
+    "State and HANDOFF updated, commit pushed"
+   ],
+   "depends_on": [
+    "T004",
+    "T003"
+   ],
+   "priority": "P1",
+   "status": "done",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 2",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "result": {
+    "status": "DONE",
+    "summary": "E9 smoke and full152 skipped under v3 sections 1.3/7.2: L1, E2n and E3n reached three consecutive discards. P2 remains frozen on C1; no inference, evaluation or held-out use. State/HANDOFF/journal updated; 225 tests and Ruff pass; commit 99bdd734a8b95d633ee8d7bc89b07169ec71e78e pushed and remote verified.",
+    "evidence": [
+     "research/lifemate/e9-dev-a-skip-01.json",
+     "research/lifemate/experiments.jsonl: T005-E9-skip-01",
+     "outputs/autopilot-state.json: t005_verification",
+     "research/lifemate/HANDOFF.md",
+     ".codex-orchestrator/verification/T005-e9-skip-01/acceptance.json",
+     ".codex-orchestrator/verification/T005-e9-skip-01/unittest.log",
+     ".codex-orchestrator/verification/T005-e9-skip-01/ruff-check.log",
+     ".codex-orchestrator/verification/T005-e9-skip-01/ruff-format.log",
+     ".codex-orchestrator/verification/T005-e9-skip-01/git-push.log",
+     ".codex-orchestrator/verification/T005-e9-skip-01/git-remote.log",
+     "commit 99bdd734a8b95d633ee8d7bc89b07169ec71e78e"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "finished": "2026-11-02 20:45:14"
+  },
+  {
+   "id": "T006",
+   "title": "E10: implement deterministic argument normalisation flag (CPU only)",
+   "detail": "v3 7.1 E10: coerce number/bool, case/space-insensitive enum match by the tool JSON schema before validation; never invent values. Default OFF, tests.",
+   "acceptance_criteria": [
+    "Flag implemented, default OFF, tests for coercion and enum matching",
+    "Full suite + Ruff + no-dev-leak pass",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "T001"
+   ],
+   "priority": "P1",
+   "status": "done",
+   "attempts": 1,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 2",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "result": {
+    "status": "DONE",
+    "summary": "Integrated the E10 parent-schema decoding correction after the G1 job exited. Default-OFF numeric/bool and enum normalization retained; three parent-level regression tests added. Full228 tests, Ruff lint/format and no-dev-leak pass. Commit dd6b571c87c7d0cba04dd508d32ea625a98c9433 pushed and remote verified.",
+    "evidence": [
+     ".codex-orchestrator/verification/T006-e10-parent-schema-03/acceptance.json",
+     ".codex-orchestrator/verification/T006-e10-parent-schema-03/commands.json",
+     ".codex-orchestrator/verification/T006-e10-parent-schema-03/unittest.log",
+     ".codex-orchestrator/verification/T006-e10-parent-schema-03/regression-after.log",
+     ".codex-orchestrator/verification/T006-e10-parent-schema-03/no-dev-leak.log",
+     ".codex-orchestrator/verification/T006-e10-parent-schema-03/ruff-check.log",
+     ".codex-orchestrator/verification/T006-e10-parent-schema-03/ruff-format.log",
+     ".codex-orchestrator/verification/T006-e10-parent-schema-03/git-push.log",
+     ".codex-orchestrator/verification/T006-e10-parent-schema-03/remote-head.log",
+     "research/lifemate/e10-parent-schema-fix-integration-03.json",
+     "dd6b571c87c7d0cba04dd508d32ea625a98c9433"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "sig_streak": 1,
+   "last_sig": "3da4ed03d7",
+   "last_fp": "cf574e2c0f97",
+   "waited_s": 1800,
+   "wait_note": "Parent-schema decoding correction and three regressions prepared in isolation;222 tests+Ruff+no-dev-leak pass. E3n29817/29818 still uses immutable live source, so integration and code-fix commit/push await its exit. Preparation report/HANDOFF/journal pushed as 18da40cc34148617ecb9c07e5d9e54adb1e2d635.",
+   "not_before": 1793621880.5316842,
+   "finished": "2026-11-02 20:58:02"
+  },
+  {
+   "id": "T007",
+   "title": "E10: run argument normalisation on dev-A gold and decide",
+   "detail": "Same rules as E9 run (limits, smoke, 152, gates, journal). Record skip if limits forbid.",
+   "acceptance_criteria": [
+    "152-sample run with summary + journal decision, or recorded skip reason",
+    "State/HANDOFF updated, commit pushed"
+   ],
+   "depends_on": [
+    "T006",
+    "T005"
+   ],
+   "priority": "P1",
+   "status": "done",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 2",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "result": {
+    "status": "DONE",
+    "summary": "E10 smoke10/full152 skipped under v3 sections 1.3/7.2 after L1/E2n/E3n reached three consecutive discards. P2 stays frozen on C1 and argument normalization stays OFF. Recorded report and one journal decision; updated state/HANDOFF; 228 tests and Ruff passed; committed and pushed 3d7164d768f3392fa8315fd48b38497ba7576c28. No model/held-out use.",
+    "evidence": [
+     "research/lifemate/e10-dev-a-skip-01.json",
+     "research/lifemate/experiments.jsonl:T007-E10-skip-01",
+     "outputs/autopilot-state.json:t007_verification",
+     "research/lifemate/HANDOFF.md",
+     ".codex-orchestrator/verification/T007-e10-skip-01/acceptance.json",
+     ".codex-orchestrator/verification/T007-e10-skip-01/final.json",
+     ".codex-orchestrator/verification/T007-e10-skip-01/unittest.log",
+     ".codex-orchestrator/verification/T007-e10-skip-01/ruff-check.log",
+     ".codex-orchestrator/verification/T007-e10-skip-01/ruff-format.log",
+     ".codex-orchestrator/verification/T007-e10-skip-01/git-push.log",
+     ".codex-orchestrator/verification/T007-e10-skip-01/git-remote.log",
+     "3d7164d768f3392fa8315fd48b38497ba7576c28"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "finished": "2026-11-02 22:28:44"
+  },
+  {
+   "id": "T008",
+   "title": "G1: dev-B confirmation pair and default switch",
+   "detail": "v3 7.3 by 05/11 (or 06/11 morning at the latest): freeze the best P2 config, reserve the G1 pair (one dev-B use, 2/6) with scripts/reserve_g1_pair.py, run baseline + best on 80 dev-B gold, evaluate, decide G1. If passed switch CLI defaults to the winner with tests. Never rerun dev-B for the same config.",
+   "acceptance_criteria": [
+    "Reservation + both runs journaled, dev-B counter exactly 2",
+    "G1 decision with all v3 7.3 checks recorded in research/lifemate/",
+    "If passed: CLI default switched with tests; full suite + Ruff green",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "T003"
+   ],
+   "priority": "P0",
+   "status": "done",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 3",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "waited_s": 3000,
+   "wait_note": "G1 baseline complete and journaled80/80:24.518939 gold proxy,2 timeouts. Reserved C1 candidate running detached 52551/52552, 26/80; dev-B exactly2/6. G1 decision and conditional default switch await candidate completion.225 tests and Ruff pass; commits e03ce05 and c98e3f2 pushed.",
+   "not_before": 1793628103.600495,
+   "result": {
+    "status": "DONE",
+    "summary": "G1 decided FAIL: C1 31.500000 vs baseline24.518939 (+6.981061), but timeouts4>2 and P9529.3970s>28.8943s limit. Both80-sample runs and reservations journaled exactly once;dev-B2/6,validation0/2. Baseline CLI default retained;C1 fallback risk recorded.228 tests and Ruff pass;commit 6727efa pushed and verified.",
+    "evidence": [
+     ".codex-orchestrator/verification/T008-final-01/acceptance.json",
+     ".codex-orchestrator/verification/T008-final-01/acceptance.log",
+     "research/lifemate/g1-decision-01.json",
+     "research/lifemate/g1-c1-dev-b-gold-summary-01.json",
+     ".codex-orchestrator/verification/T008-final-01/unittest.log",
+     ".codex-orchestrator/verification/T008-final-01/ruff-check.log",
+     ".codex-orchestrator/verification/T008-final-01/ruff-format.log",
+     ".codex-orchestrator/verification/T008-final-01/push.log",
+     ".codex-orchestrator/verification/T008-final-01/remote-head.log",
+     "6727efa2d87b488fc5b89270f392c4b8e9735ef7"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "finished": "2026-11-02 21:31:36"
+  },
+  {
+   "id": "T009",
+   "title": "P4: run ASR on the full train partition",
+   "detail": "Queue P4-train-ASR-01 (scripts/transcribe_training.py --resume), detached, ideally overnight 04/11. Check provenance first; one model job at a time.",
+   "acceptance_criteria": [
+    "Transcripts for all 1080 sources / 3516 audio files with provenance hashes",
+    "Aggregate report committed, journal line appended",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "T002"
+   ],
+   "priority": "P0",
+   "status": "blocked",
+   "attempts": 2,
+   "feedback": "T009 dumped raw training transcripts into tool output, violating binding AGENTS.md safety rules. | Aggregate-only rechecking does not undo the historical disclosure; the required safety criterion remains FAIL.",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 4",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "waited_s": 6000,
+   "wait_note": "P4-train-ASR-01 running detached with --resume; supervisor62063/worker62064, start2026-11-02T21:02:22+07:00, identities verified. 1965/3516 audio checkpointed, 596/1080 sources fully covered; current provenance verified. Launch aggregate/journal committed and pushed as 17712f339131b91f23fa17714a1d960607f1a179. Full completion, final aggregate/journal and final-result push remain pending.",
+   "not_before": 1793629448.8882098,
+   "result": {
+    "status": "DONE",
+    "summary": "Full train ASR complete and reverified with aggregate-only diagnostics:1080 sources/3516 audio,35 integrity checks,228 tests and Ruff pass. Prior output-policy violation acknowledged;no new ASR or held-out run. Original report/journal preserved;remediation commit 6a921d3e458b6041a22d00c2317f721cfcd8874e pushed.",
+    "evidence": [
+     "research/lifemate/p4-train-asr-completion-01.json",
+     "research/lifemate/p4-train-asr-output-safety-recheck-02.json",
+     "research/lifemate/experiments.jsonl#P4-train-ASR-01",
+     ".codex-orchestrator/verification/T009-recheck-02/acceptance.json",
+     ".codex-orchestrator/verification/T009-recheck-02/acceptance.log",
+     ".codex-orchestrator/verification/T009-recheck-02/completion-audit.json",
+     ".codex-orchestrator/verification/T009-recheck-02/commands.txt",
+     ".codex-orchestrator/verification/T009-recheck-02/unittest.log",
+     ".codex-orchestrator/verification/T009-recheck-02/ruff-check.log",
+     ".codex-orchestrator/verification/T009-recheck-02/ruff-format.log",
+     ".codex-orchestrator/verification/T009-recheck-02/commit.log",
+     ".codex-orchestrator/verification/T009-recheck-02/push.log",
+     ".codex-orchestrator/verification/T009-recheck-02/remote-after.log",
+     "original completion commit 5b592f0ddfc8ecb179b3799d80e3a784d5c8321b",
+     "remediation commit 6a921d3e458b6041a22d00c2317f721cfcd8874e"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "sig_streak": 1,
+   "last_sig": "92da91b7a0",
+   "last_fp": "74bc53ac0123",
+   "blocked_reason": "worker: ASR complete for 1080 sources/3516 audio;35 aggregate integrity checks,228 tests and Ruff pass. Existing report/journal and completion commit verified pushed. Historical transcript disclosure remains binding safety FAIL and cannot be undone by rechecking. Handoff-only correction pushed as fe115ae721"
+  },
+  {
+   "id": "T010",
+   "title": "G3: finish P4 data (slot audit, ASR variants, leakage, tokens, render)",
+   "detail": "v3 9.1 items 2-6 on real ASR output; render trajectories with the G1 best prompt/flags; write research/lifemate/p4-g3.json.",
+   "acceptance_criteria": [
+    "Slot audit and ASR export audit run on real train ASR with keep/drop counts",
+    "Leakage audit: no label/final_state strings, no near-duplicate of dev-A/dev-B/validation (Jaccard 3-gram > 0.8)",
+    "Token P50/P95/max for native format recorded",
+    "research/lifemate/p4-g3.json committed; tests + Ruff green"
+   ],
+   "depends_on": [
+    "T009",
+    "T008"
+   ],
+   "priority": "P0",
+   "status": "blocked",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 4",
+   "created": "2026-11-02 09:52:53",
+   "blocked_reason": "dependency blocked"
+  },
+  {
+   "id": "T011",
+   "title": "P3/G2: audio evaluation E7 + E8 on dev-A",
+   "detail": "v3 section 8: best config with live audio on 152 dev-A vs control audio on the same ids, ASR time separate; E8 asr_slot_audit on dev-A; E11 only if E8 shows numbers/dates/money are a large lost group. Decide G2.",
+   "acceptance_criteria": [
+    "E7 and control-audio runs with summaries and bootstrap",
+    "E8 report with gold-absent vs asr-lost",
+    "G2 decision recorded in journal + research/lifemate/",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "T008"
+   ],
+   "priority": "P1",
+   "status": "pending",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 5",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "waited_s": 2400,
+   "wait_note": "Detached baseline dev-A live-audio control is running (152 planned samples; supervisor70042/worker70043,start22:39:21 VN). Preparation and launch pushed. Candidate E7, E8, summaries/bootstrap and G2 remain pending until audio jobs complete; no quality/gate claim.",
+   "not_before": 1793636647.298372
+  },
+  {
+   "id": "T012",
+   "title": "P5: finish LoRA trainer with tests",
+   "detail": "Complete scripts/completion_trainer.py: custom exclusive-end loss, checkpoint storage resume (optimizer/RNG/data position), eval on train-heldout, early stopping. Synthetic CPU tests only.",
+   "acceptance_criteria": [
+    "Trainer lint-clean and covered by unit tests incl. resume",
+    "Full suite + Ruff green",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "T001"
+   ],
+   "priority": "P1",
+   "status": "done",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 6",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "result": {
+    "status": "DONE",
+    "summary": "Completed trainer review and partition/resume safeguards; 15 synthetic CPU trainer tests, 225 full-suite tests (no skips), Ruff lint/format green. Commit 979d2d7 pushed and remote verified. No model job or held-out use.",
+    "evidence": [
+     ".codex-orchestrator/verification/T012-trainer-01/acceptance.json",
+     ".codex-orchestrator/verification/T012-trainer-01/acceptance.log",
+     ".codex-orchestrator/verification/T012-trainer-01/unittest.log",
+     ".codex-orchestrator/verification/T012-trainer-01/completion-tests.log",
+     ".codex-orchestrator/verification/T012-trainer-01/ruff-check.log",
+     ".codex-orchestrator/verification/T012-trainer-01/ruff-format.log",
+     ".codex-orchestrator/verification/T012-trainer-01/git-push.log",
+     ".codex-orchestrator/verification/T012-trainer-01/remote-head.log",
+     "research/lifemate/p5-completion-trainer-02.json",
+     "commit 979d2d76ed08af8554ec15369a0af46c546daf10"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "finished": "2026-11-02 19:03:28"
+  },
+  {
+   "id": "T013",
+   "title": "P5/G4: LoRA smoke, training run and adapter evaluation",
+   "detail": "v3 9.2: smoke 50 steps (tok/s, s/step, peak memory, loss), training overnight detached, evaluate base+adapter on dev-A gold and audio, G4 checks; dev-B audio (3/6) only if all other G4 checks pass. Max 3 tuning attempts, else keep the no-fine-tune config and record why.",
+   "acceptance_criteria": [
+    "Smoke metrics recorded",
+    "Training run (or recorded reason it could not run) with adapter + provenance",
+    "G4 decision recorded with every checklist item",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "T012",
+    "T010"
+   ],
+   "priority": "P1",
+   "status": "blocked",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 6",
+   "created": "2026-11-02 09:52:53",
+   "blocked_reason": "dependency blocked"
+  },
+  {
+   "id": "T014",
+   "title": "Track L CUDA: rebuild bundle for final best, watchdog 30s, user Kaggle steps",
+   "detail": "v3 6.3: rebuild outputs/cuda-latency bundle for the current best, hard 30 s watchdog in the submission path with tests, update docs/kaggle-latency.md and HANDOFF 'Viec nguoi dung lam sau'. Do not run Kaggle unless the user allowed it.",
+   "acceptance_criteria": [
+    "Bundle rebuilt and verified for the current best (no dev-B/validation/label/final_state)",
+    "Watchdog implemented with tests",
+    "Docs + HANDOFF user steps updated",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "T008"
+   ],
+   "priority": "P1",
+   "status": "done",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 7",
+   "created": "2026-11-02 09:52:53",
+   "handoff_prev": true,
+   "result": {
+    "status": "DONE",
+    "summary": "Prepared and verified current-best C1 CUDA bundle (152 dev-A/229 hashed files), added tested hard30s submission watchdog, manual private Kaggle notebook/docs/user steps.235 unittest and Ruff pass. Pushed 3041272. No Kaggle/CUDA or held-out evaluation run.",
+    "evidence": [
+     ".codex-orchestrator/verification/T014-final-01/acceptance.json",
+     ".codex-orchestrator/verification/T014-final-01/bundle-audit-02.log",
+     ".codex-orchestrator/verification/T014-final-01/watchdog-30s.log",
+     ".codex-orchestrator/verification/T014-final-01/unittest-final.log",
+     ".codex-orchestrator/verification/T014-final-01/ruff-check-final.log",
+     ".codex-orchestrator/verification/T014-final-01/ruff-format-final.log",
+     ".codex-orchestrator/verification/T014-final-01/commit.log",
+     ".codex-orchestrator/verification/T014-final-01/push.log",
+     ".codex-orchestrator/verification/T014-final-01/remote-head.log",
+     "research/lifemate/cuda-latency-preparation-02.json",
+     "30412726a8f8ec5f8988d1a6b008564393584f23"
+    ],
+    "recheck_after_s": 1800,
+    "followups": []
+   },
+   "verify_only": false,
+   "finished": "2026-11-02 23:14:06"
+  },
+  {
+   "id": "T015",
+   "title": "G5: choose <=2 candidates and run validation once each",
+   "detail": "From 13/11: pick at most two candidates that passed G2 (and G4 if fine-tuned); one validation audio run each, no tuning after; tensor count of artifacts. Choose final candidate.",
+   "acceptance_criteria": [
+    "validation counter <= 2 with each use journaled",
+    "Final candidate chosen and justified, not worse on dev-B",
+    "Real tensor count < 5B LLM / < 6B total recorded",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "T011"
+   ],
+   "priority": "P0",
+   "status": "pending",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 8",
+   "created": "2026-11-02 09:52:53",
+   "not_before": 1794502800.0
+  },
+  {
+   "id": "T016",
+   "title": "Final bundle, checklist, report and PR #6 update (no submission)",
+   "detail": "v3 section 10 by 15/11 23:59: submission bundle/Docker per BTC docs if available, watchdog, docs/submission-checklist.md, research/lifemate/autopilot-report.md final, PR #6 description. Do not submit, do not merge.",
+   "acceptance_criteria": [
+    "Checklist and final report committed with all 7 report sections",
+    "PR #6 description updated, still draft, not merged",
+    "Full suite + Ruff green on pushed HEAD"
+   ],
+   "depends_on": [
+    "T015",
+    "T014"
+   ],
+   "priority": "P0",
+   "status": "pending",
+   "attempts": 0,
+   "feedback": "",
+   "auto": false,
+   "source": "seed",
+   "parent": null,
+   "why": "source=seed",
+   "goal_link": "criterion 9",
+   "created": "2026-11-02 09:52:53"
+  },
+  {
+   "id": "T017",
+   "title": "G3 (thay T010 bị chặn): làm P4 G3 từ ASR train đã xong của T009 (người dùng chấp nhận lần in transcript cũ là lỗi log, không chạy lại ASR); slot audit, biến thể ASR, leakage, token, render theo best G1, ghi research/lifemate/p4-g3.json, chỉ in số tổng hợp; đề xuất follow-up LoRA (tiêu chí 6).",
+   "detail": "User request from inbox.md: G3 (thay T010 bị chặn): làm P4 G3 từ ASR train đã xong của T009 (người dùng chấp nhận lần in transcript cũ là lỗi log, không chạy lại ASR); slot audit, biến thể ASR, leakage, token, render theo best G1, ghi research/lifemate/p4-g3.json, chỉ in số tổng hợp; đề xuất follow-up LoRA (tiêu chí 6).",
+   "acceptance_criteria": [
+    "The user's request is done and evidenced: G3 (thay T010 bị chặn): làm P4 G3 từ ASR train đã xong của T009 (người dùng chấp nhận lần in transcript cũ là lỗi log, không chạy lại ASR); slot audit, biến thể ASR, leakage, token, render theo best G1, ghi research/lifemate/p4-g3.json, chỉ in số tổng hợp; đề xuất follow-up LoRA (tiêu chí 6)."
+   ],
+   "depends_on": [],
+   "priority": "P0",
+   "status": "pending",
+   "attempts": 1,
+   "feedback": "worker wrote no valid results file (error)",
+   "auto": false,
+   "source": "inbox",
+   "parent": null,
+   "why": "user inbox",
+   "goal_link": "user inbox",
+   "created": "2026-11-02 23:20:06",
+   "sig_streak": 1,
+   "last_sig": "c2fa1415df",
+   "last_fp": "05bd802c2205"
+  }
+ ],
+ "next_id": 18
+}

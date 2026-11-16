@@ -1,0 +1,37 @@
+........F...FF
+======================================================================
+FAIL: test_resume_rejects_changed_source_membership (test_completion_trainer.CompletionTrainerTests.test_resume_rejects_changed_source_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_completion_trainer.py", line 354, in test_resume_rejects_changed_source_membership
+    with self.assertRaisesRegex(ValueError, "provenance"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_training_and_heldout_overlap_fails_before_processing_or_update (test_completion_trainer.CompletionTrainerTests.test_training_and_heldout_overlap_fails_before_processing_or_update) (overlap='id')
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_completion_trainer.py", line 338, in test_training_and_heldout_overlap_fails_before_processing_or_update
+    with (
+AssertionError: "overlap" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_training_and_heldout_overlap_fails_before_processing_or_update (test_completion_trainer.CompletionTrainerTests.test_training_and_heldout_overlap_fails_before_processing_or_update) (overlap='source_id')
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_completion_trainer.py", line 338, in test_training_and_heldout_overlap_fails_before_processing_or_update
+    with (
+AssertionError: "overlap" does not match "not enough values to unpack (expected 2, got 0)"
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.799s
+
+FAILED (failures=3)

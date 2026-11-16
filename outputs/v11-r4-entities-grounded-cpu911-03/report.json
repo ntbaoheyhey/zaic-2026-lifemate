@@ -1,0 +1,39 @@
+{
+  "run": "v11-r4-entities-grounded-cpu911-03",
+  "time": "2026-11-05T04:24:03+00:00",
+  "source_samples": 911,
+  "source_no_call": 72,
+  "attempts": 3644,
+  "counts": {
+    "unsupported_aliases_removed": 252,
+    "variants_with_unsupported_aliases": 236,
+    "accepted": 3092,
+    "accepted_empty": 120,
+    "unchanged_visible_trajectory": 540,
+    "target_state_hash_mismatch": 12
+  },
+  "accepted_transforms": {
+    "entity": 3092,
+    "number": 30,
+    "relative_time": 2
+  },
+  "sources_augmented": 773,
+  "new_per_source": 3.3940724478594952,
+  "total_with_original_multiplier": 4.394072447859495,
+  "source_coverage": {
+    "4": 773
+  },
+  "input_sha256": {
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/v8-r-agent-heldout-150-01/manifest.json": "ca2993b8de320c014c00501c1304e52319579894b970c28dcfedc60ac3e3fa3e",
+    "scripts/r11_augment_entities.py": "23b74390b4f40f4e950b8e7c9c1db2eddda5ca36ab681d158e8cebff579a06e7"
+  },
+  "files_sha256": {
+    "outputs/v11-r4-entities-grounded-cpu911-03/trajectories.jsonl": "44f7d3276134243cf218e5a4f4528b02014526f2b19fb330e107e6510bc1d19e",
+    "outputs/v11-r4-entities-grounded-cpu911-03/lineage.jsonl": "4106f225dbf2d5a12a26389c2cae453185833c3a1c5b635f07f5675978ced99c",
+    "outputs/v11-r4-entities-grounded-cpu911-03/data/train/train.jsonl": "cf4e2eb826333bc2fc938958568929542e38425bbd7ac3385e478b6dbb06eec1"
+  },
+  "limits": "Text-only; no TTS, no new audio. Actual ToolEnv replay/hash match is necessary, not a proof of linguistic naturalness. Whole-value entity aliases are deterministic; number changes require visible digits; clock shifts refuse absolute anchors/day crossing. Balance empty-source ratio during SFT; do not upload labels/final_state.",
+  "alias_grounding": "Changed call aliases must be visible in the transformed input or earlier observations; never use the current/future result or hidden environment as evidence."
+}

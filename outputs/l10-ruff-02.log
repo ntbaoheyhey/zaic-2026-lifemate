@@ -1,0 +1,13 @@
+B008 Do not perform function call `len` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> scripts/l10_grammar_generate.py:101:31
+    |
+ 99 |                 tokens,
+100 |                 logits,
+101 |                 prefix_length=len(prompt),
+    |                               ^^^^^^^^^^^
+102 |                 enforcer=enforcer,
+103 |                 local_times=local_times,
+    |
+
+Found 1 error.
+487 files already formatted

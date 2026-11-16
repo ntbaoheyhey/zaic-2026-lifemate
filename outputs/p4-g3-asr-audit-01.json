@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "counts": {
+    "train_dropped": 897,
+    "asr_lost_slots": 172,
+    "gold_absent_slots": 2268,
+    "train_kept": 129,
+    "train-heldout_dropped": 50,
+    "train-heldout_kept": 4
+  },
+  "groups": {
+    "train:has_write": {
+      "dropped": 708,
+      "kept": 20
+    },
+    "train:read_only": {
+      "kept": 35,
+      "dropped": 48
+    },
+    "train:ask_plus_action": {
+      "dropped": 104
+    },
+    "train:empty": {
+      "kept": 74
+    },
+    "train:ask_only": {
+      "dropped": 37
+    },
+    "train-heldout:ask_only": {
+      "dropped": 5
+    },
+    "train-heldout:has_write": {
+      "dropped": 40,
+      "kept": 1
+    },
+    "train-heldout:empty": {
+      "kept": 3
+    },
+    "train-heldout:ask_plus_action": {
+      "dropped": 4
+    },
+    "train-heldout:read_only": {
+      "dropped": 1
+    }
+  },
+  "examples_verified": 202,
+  "tokens": {
+    "train": {
+      "count": 197,
+      "p50": 4178,
+      "p95": 6943,
+      "max": 9602,
+      "above_8192": 4
+    },
+    "train-heldout": {
+      "count": 5,
+      "p50": 3947,
+      "p95": 7715,
+      "max": 7715,
+      "above_8192": 0
+    }
+  },
+  "kind": "CPU causal ASR export audit; not model quality or G3",
+  "g3_passed": false,
+  "remaining": [
+    "Final G1 controller/flags rendering and combined training bundle"
+  ],
+  "method": "Exact reconstruction from hash-verified original-train replay, whitelisted ASR input, unchanged targets/observations and recomputed slot decisions/token boundaries.",
+  "overlap": {
+    "scope": "Current user-request metadata, NFC/casefold/word 3-grams; exact equality also rejected for short texts",
+    "threshold_strictly_greater_than": 0.8,
+    "selected_train_samples": 1080,
+    "heldout_metadata_samples": 464,
+    "matches": 0,
+    "matches_by_partition": {
+      "dev-A": 0,
+      "dev-B": 0,
+      "validation": 0
+    },
+    "maximum_jaccard_or_exact": 0.8,
+    "passed": true
+  },
+  "heldout_access": "Reused hash-bound metadata dedup audit; no new held-out access",
+  "provenance": {
+    "research/lifemate/p4-gold-export-audit-01.json": "9c4a850562e309d1cbda61dba93614731aa4ea12685d0f17185a47e2a997a512",
+    "outputs/p4-gold-trajectories-01/replay.jsonl": "8b5dbff9f69501bfdb95395aa6bbc9a9bbfea1601f117b608c15df442c0077ff",
+    "outputs/p4-train-asr-01/checkpoint.json": "61092660f5f270dc1a823365756cbaff30b839c1bc303669fa40badf1fb5f505",
+    "outputs/p4-g3-asr-01/filter-details.jsonl": "88d279c910147d10d41dcb6e889e31f5d096d73e547eeeebdc7874d9e669b980",
+    "outputs/p4-g3-asr-01/report.json": "7bdc90a4061c96cde38f9714017fbbd09ab4106c35f75a8a8e83a05543e68e9b",
+    "outputs/p4-g3-asr-01/train-heldout.jsonl": "c8699104a1923691fa9f0f62cf6fb88abdae2f7d63c84b61d280e983cea1aba6",
+    "outputs/p4-g3-asr-01/train.jsonl": "adf40a01a722f86d18163a7e05498d709bd43725c70e72f502fb1763375a75c8",
+    "/Users/bao/Documents/ChatGPT/zaic/scripts/audit_asr_trajectories.py": "a636fb43f14bd1cc5fbacdffe30a3b559b7b9d3dd879b56f63639ad9a345eab4",
+    "scripts/build_asr_trajectories.py": "ba0623c0453ca688d8ff85c6912cbcc04f0c88335d0023d531a9bc30b03b8962"
+  }
+}

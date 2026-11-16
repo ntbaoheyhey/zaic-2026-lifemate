@@ -1,0 +1,12 @@
+unformatted: File would be reformatted
+  --> scripts/prepare_merged_llm_audio.py:87:18
+   |
+86 |     # sibling verifier too: a frozen ASR-only copy would shadow the new one.
+   -     shutil.copy2(
+   -         "scripts/cuda_asr_handoff.py", payload / "setup/cuda_asr_handoff.py"
+   -     )
+87 +     shutil.copy2("scripts/cuda_asr_handoff.py", payload / "setup/cuda_asr_handoff.py")
+88 |     atomic_json(package / "package.json", meta)
+   |
+
+1 file would be reformatted, 503 files already formatted

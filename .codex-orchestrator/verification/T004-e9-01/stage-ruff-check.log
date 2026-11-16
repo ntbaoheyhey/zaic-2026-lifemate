@@ -1,0 +1,12 @@
+B023 Function definition does not bind loop variable `env`
+   --> outputs/t004-e9-prep-01/tests/test_ask_policy_fix.py:231:78
+    |
+229 |                     patch(
+230 |                         "lifemate.cli.load_runtime",
+231 |                         return_value=SimpleNamespace(ToolEnv=lambda *a, **k: env),
+    |                                                                              ^^^
+232 |                     ),
+233 |                     patch(
+    |
+
+Found 1 error.

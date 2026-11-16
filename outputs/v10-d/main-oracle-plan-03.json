@@ -1,0 +1,301 @@
+{
+  "job": "d10-main-oracle-chunks-03",
+  "max_seconds": 6900,
+  "stages": [
+    {
+      "id": "main-empty-recheck-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_empty_recheck_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--control",
+        "outputs/v10-d/main-gold152-01.jsonl",
+        "--output",
+        "outputs/v10-d/main-empty-recheck-03.jsonl"
+      ],
+      "log": "outputs/v10-d/main-empty-recheck-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-empty-recheck-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 900
+    },
+    {
+      "id": "main-empty-score-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnose_v10.py",
+        "arm",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--predictions",
+        "outputs/v10-d/main-empty-recheck-03.jsonl",
+        "--output",
+        "outputs/v10-d/main-empty-diagnosis-03.json"
+      ],
+      "log": "outputs/v10-d/main-empty-score-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-empty-diagnosis-03.json"
+      ],
+      "minimum_remaining_seconds": 30
+    },
+    {
+      "id": "main-oracle-names-part1-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "names",
+        "--offset",
+        "0",
+        "--limit",
+        "38",
+        "--output",
+        "outputs/v10-d/main-oracle-names-part1-03.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-names-part1-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-names-part1-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "main-oracle-names-part2-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "names",
+        "--offset",
+        "38",
+        "--limit",
+        "38",
+        "--output",
+        "outputs/v10-d/main-oracle-names-part2-03.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-names-part2-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-names-part2-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "main-oracle-names-part3-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "names",
+        "--offset",
+        "76",
+        "--limit",
+        "38",
+        "--output",
+        "outputs/v10-d/main-oracle-names-part3-03.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-names-part3-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-names-part3-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "main-oracle-names-part4-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "names",
+        "--offset",
+        "114",
+        "--limit",
+        "38",
+        "--output",
+        "outputs/v10-d/main-oracle-names-part4-03.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-names-part4-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-names-part4-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "main-oracle-names-merge-03",
+      "command": [
+        ".venv-full/bin/python",
+        "outputs/v10-d/merge_oracle_chunks.local.py",
+        "names",
+        "03"
+      ],
+      "log": "outputs/v10-d/main-oracle-names-merge-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-names-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 30
+    },
+    {
+      "id": "main-oracle-names-score-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnose_v10.py",
+        "arm",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--predictions",
+        "outputs/v10-d/main-oracle-names-03.jsonl",
+        "--output",
+        "outputs/v10-d/main-oracle-names-diagnosis-03.json"
+      ],
+      "log": "outputs/v10-d/main-oracle-names-score-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-names-diagnosis-03.json"
+      ],
+      "minimum_remaining_seconds": 30
+    },
+    {
+      "id": "main-oracle-sequence-part1-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "sequence",
+        "--offset",
+        "0",
+        "--limit",
+        "38",
+        "--output",
+        "outputs/v10-d/main-oracle-sequence-part1-03.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-part1-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-sequence-part1-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "main-oracle-sequence-part2-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "sequence",
+        "--offset",
+        "38",
+        "--limit",
+        "38",
+        "--output",
+        "outputs/v10-d/main-oracle-sequence-part2-03.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-part2-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-sequence-part2-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "main-oracle-sequence-part3-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "sequence",
+        "--offset",
+        "76",
+        "--limit",
+        "38",
+        "--output",
+        "outputs/v10-d/main-oracle-sequence-part3-03.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-part3-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-sequence-part3-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "main-oracle-sequence-part4-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "sequence",
+        "--offset",
+        "114",
+        "--limit",
+        "38",
+        "--output",
+        "outputs/v10-d/main-oracle-sequence-part4-03.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-part4-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-sequence-part4-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "main-oracle-sequence-merge-03",
+      "command": [
+        ".venv-full/bin/python",
+        "outputs/v10-d/merge_oracle_chunks.local.py",
+        "sequence",
+        "03"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-merge-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-sequence-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 30
+    },
+    {
+      "id": "main-oracle-sequence-score-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnose_v10.py",
+        "arm",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--predictions",
+        "outputs/v10-d/main-oracle-sequence-03.jsonl",
+        "--output",
+        "outputs/v10-d/main-oracle-sequence-diagnosis-03.json"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-score-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-sequence-diagnosis-03.json"
+      ],
+      "minimum_remaining_seconds": 30
+    }
+  ]
+}

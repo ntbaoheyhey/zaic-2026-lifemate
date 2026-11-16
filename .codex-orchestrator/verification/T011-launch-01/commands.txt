@@ -1,0 +1,15 @@
+READ ONLY: initial HANDOFF/state/GOAL/AGENTS/T008; git status/log; PID/start/command inventory.
+.venv-full/bin/python .codex-orchestrator/verification/T011-launch-01/prepare.py
+LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+Public Hugging Face pinned revision metadata checked before inference; model-release.log, no downloads.
+git commit/push preparation:commit-plan.log,push-plan.log
+Control invoked via scripts.detach_job.detach -> scripts/launch_job.py with --resume; exact worker command below:
+/usr/bin/env PYTHONPATH=/Users/bao/Documents/ChatGPT/zaic/outputs/g2-source-01 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /Users/bao/Documents/ChatGPT/zaic/.venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --asr-model models/qwen3-asr-0.6b-8bit --asr-backend mlx --asr-language Vietnamese --timeout 30 --max-steps 10 --max-tokens 256 --context-limit 16384 --resume --output outputs/g2-control-dev-a-audio-01.jsonl
+.venv-full/bin/python .codex-orchestrator/verification/T011-launch-01/acceptance.py
+git commit/push launch:commit-launch.log,push-launch.log
+.venv-full/bin/python .codex-orchestrator/verification/T011-launch-01/acceptance.py --postpush
+git ls-remote origin refs/heads/codex/lifemate-autopilot
+git status --short --branch
+No evaluate/diagnose/asr_slot_audit/check_gates/model candidate command executed yet. Do not rerun preparation/launch scripts or overwrite logs.

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/deploy/outputs/kaggle/v7-c-v72-inventory/claim_fla_conv_strided.py", line 29, in <module>
+    assert json.loads((folder/'run.json').read_text())['best_snapshot']==json.loads((R/'outputs/BEST.json').read_text()), 'BEST changed; prepare again before claim'
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/outputs/kaggle/v7-c-asr2-flaconv-s20-03/run.json'

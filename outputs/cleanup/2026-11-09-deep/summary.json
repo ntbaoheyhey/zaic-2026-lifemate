@@ -1,0 +1,111 @@
+{
+  "time": "2026-11-09T22:19:32.824040+07:00",
+  "df_before_gib": 110.20967864990234,
+  "df_after_gib": 227.3650131225586,
+  "observed_free_delta_gib": 117.15533447265625,
+  "docker_raw_before_gib": 95.5992202758789,
+  "docker_raw_after_gib": 9.387702941894531,
+  "docker_raw_reclaimed_gib": 86.21151733398438,
+  "deleted_docker_images": 3,
+  "deleted_stopped_containers": 2,
+  "deleted_scoped_cache_records": 24,
+  "deleted_retired_weight_paths": 53,
+  "best_weights_deduplicated_with_apfs_clones": 2,
+  "retired_tar_gib": 12.788676261901855,
+  "retired_archives": 7,
+  "retired_archive_gib": 0.588513576425612,
+  "removed_phoasr_native_libraries": 40,
+  "removed_phoasr_native_gib": 0.25257788598537445,
+  "duplicate_audio_files": 13653,
+  "duplicate_audio_gib": 2.0265926644206047,
+  "protected_hashes_verified": 51,
+  "protected_active_paths_verified": 27878,
+  "jobs": [
+    {
+      "account": "acc8",
+      "job": "v181-s1-w1-low-cuda-01",
+      "status": "running",
+      "last_remote_status": "RUNNING",
+      "last_verified_at": "2026-11-09T22:16:39.579351+07:00",
+      "quota_remaining_after": 2.516495977222222
+    },
+    {
+      "account": "acc6",
+      "job": "v181-s1-w1-high-cuda-01",
+      "status": "running",
+      "last_remote_status": "RUNNING",
+      "last_verified_at": "2026-11-09T22:16:33.346893+07:00",
+      "quota_remaining_after": 6.3773089630555555
+    },
+    {
+      "account": "acc5",
+      "job": "v181-s1-t1-cuda-02",
+      "status": "running",
+      "last_remote_status": "RUNNING",
+      "last_verified_at": "2026-11-09T22:16:30.424879+07:00",
+      "quota_remaining_after": 10.171241831666666
+    },
+    {
+      "account": "acc4",
+      "job": "v181-s1-w1-soup-cuda-04",
+      "status": "running",
+      "last_remote_status": "RUNNING",
+      "last_verified_at": "2026-11-09T22:16:27.671404+07:00",
+      "quota_remaining_after": 12.863493743055555
+    },
+    {
+      "account": "acc7",
+      "job": "v182-w1-a050-a152-01",
+      "status": "running",
+      "last_remote_status": "RUNNING",
+      "last_verified_at": "2026-11-09T22:16:36.137277+07:00",
+      "quota_remaining_after": 9.785157811944444
+    },
+    {
+      "account": "acc3",
+      "job": "v182-w1-a085-a152-01",
+      "status": "running",
+      "last_remote_status": "RUNNING",
+      "last_verified_at": "2026-11-09T22:16:24.229065+07:00",
+      "quota_remaining_after": 6.033246781666667
+    },
+    {
+      "account": "acc2",
+      "job": "v182-w1-a070-a152-01",
+      "status": "running",
+      "last_remote_status": "RUNNING",
+      "last_verified_at": "2026-11-09T22:16:20.769604+07:00",
+      "quota_remaining_after": 3.295284047777778
+    },
+    {
+      "account": "acc9",
+      "job": "v182-w1-next-public-p0-01",
+      "status": "running",
+      "last_remote_status": "RUNNING",
+      "last_verified_at": "2026-11-09T22:16:43.106338+07:00",
+      "quota_remaining_after": 28.4545551925
+    },
+    {
+      "account": "acc10",
+      "job": "v182-w1-next-public-p1-01",
+      "status": "running",
+      "last_remote_status": "RUNNING",
+      "last_verified_at": "2026-11-09T22:16:45.951659+07:00",
+      "quota_remaining_after": 28.461131769722222
+    }
+  ],
+  "idle_account": {
+    "account": "acc1",
+    "quota_hours": 2.4203091666666663,
+    "completed_uncollected_job": "v182-w1-next-a152-01",
+    "launch_blocker": "Prepared S1v2 estimates3h; next A152 launcher requires2.2h plus1h reserve. Neither fits the remaining quota. No runnable job fits a free eligible account."
+  },
+  "scope_note": "Observed df delta includes concurrent system activity. Docker image/cache logical sizes overlap; do not add them to physical raw recovery. Raw dataset and all checkpoints remain; only verified old staging audio duplicates were removed.",
+  "validation": {
+    "unittest_before": 1536,
+    "unittest_after": 1536,
+    "optional_skips": 25,
+    "ruff": "PASS",
+    "protected_integrity": "PASS"
+  }
+}

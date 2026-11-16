@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_cuda_prefix_cache (unittest.loader._FailedTest.test_cuda_prefix_cache)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cuda_prefix_cache
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/torch_checks/test_cuda_prefix_cache.py", line 9, in <module>
+    from lifemate.cuda_cache import CudaPrefixCache
+ModuleNotFoundError: No module named 'lifemate'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

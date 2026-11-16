@@ -1,0 +1,31 @@
+{
+  "control": "outputs/v10-d/main-gold152-01.jsonl",
+  "candidate": "outputs/v10-d/main-empty-recheck-03.jsonl",
+  "pair": {
+    "samples": 152,
+    "delta_points": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 0,
+    "lower": 0,
+    "equal": 152,
+    "state_fixed": 0,
+    "state_regressed": 0
+  },
+  "changed_output_ids": [
+    "train_1128"
+  ],
+  "controls_verified": 13,
+  "reused_unreachable": 139,
+  "same19coreSHA": true,
+  "false_empty_control": 7,
+  "false_empty_candidate": 6,
+  "true_empty_correct_control": 6,
+  "true_empty_correct_candidate": 6,
+  "decision": "reject this reminder variant; gold delta0 below+1 audio gate",
+  "caveat": "No training/EOS/template intervention; failure of this reminder does not establish a training cause."
+}

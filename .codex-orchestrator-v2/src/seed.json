@@ -1,0 +1,206 @@
+{
+  "tasks": [
+    {
+      "title": "RESUME-v2: verify startup, authorization and current draft PR",
+      "detail": "Read GOALv2/AGENTS/HANDOFF/state; recheck live PID+command+start before any launch. Preparation already recorded T009 acceptance and new main destination. Reuse its receipts; reconcile fresh runtime state and the single draft PR, no duplicate PR/experiment. Set running only on this user-started runtime; preserve counters/history.",
+      "acceptance_criteria": [
+        "State running/user_paused=false with current job identity audit and v2 authorization; T009 accepted for reuse, never rerun.",
+        "AGENTS/HANDOFF identify autopilot -> main and existing current draft PR; no baseline destination.",
+        "Full unittest and Ruff evidence on pushed HEAD; startup handoff <=150 lines; only necessary new changes committed/pushed."
+      ],
+      "depends_on": [],
+      "priority": "P0",
+      "goal_link": "criterion 8"
+    },
+    {
+      "title": "G1: verify recheck receipt and open only L3/L4",
+      "detail": "Reuse research/lifemate/g1-recheck.json and preflight aggregate. Recompute gate on existing aggregate reports only if receipt provenance differs, into fresh output. Task PASS means correct decision, not G1 passing. Record L3/L4 as v2-specific exception to frozen P2 without clearing historical3 discards. No same-config dev-B rerun.",
+      "acceptance_criteria": [
+        "g1-recheck.json agrees with v3 section7.3 and both latency failures: timeouts4>2, P9529.3970>27.8943+1; existing journal not duplicated.",
+        "C1 remains working best with risk and CLI baseline until actual G1 pass; state queue lists L3/L4 planned conditions, preserves3/10 rounds and1/4 latency before launches.",
+        "Evidence source hashes, budget2/6 and0/2 reconciled against live state; decision committed/pushed."
+      ],
+      "depends_on": [
+        "RESUME-v2: verify startup, authorization and current draft PR"
+      ],
+      "priority": "P0",
+      "goal_link": "criterion 1"
+    },
+    {
+      "title": "G2: score finished audio control, run E7 and E8, decide",
+      "detail": "Control G2-control-dev-A-audio-01 already complete152/152,534 ASR,exit0; do not resume/rerun it. Verify provenance against g2-audio-plan-01 and outputs/g2-source-01, score/journal once. Run planned E7-C1-dev-A-audio-01 on identical152 IDs, native versus baseline one factor; immutable snapshot/flagsOFF/live audio. Launch detached after model-slot identity check, then WAITING. Score candidate, bootstrap1000, E8 slot audit with gold-absent/asr-lost; E11 only if aggregate numeric/date/money evidence justifies, separate tested factor. Negative G2 decision still completes task.",
+      "acceptance_criteria": [
+        "Both audio runs have152 IDs, matching actual call records, source/model/data hashes, separate ASR and end-to-end timing, metrics and one aggregate completion journal each.",
+        "E8 aggregate audit differentiates gold-absent and asr-lost; E11 explicit measured keep/discard or evidence-based not-needed decision, no raw output.",
+        "Committed G2 report checks audio gain/CI>0, >=60% same-config gold, timeouts<=control and P95<=control+1; legacy report preserved; exact decision/state/HANDOFF pushed."
+      ],
+      "depends_on": [
+        "G1: verify recheck receipt and open only L3/L4"
+      ],
+      "priority": "P0",
+      "goal_link": "criterion 3"
+    },
+    {
+      "title": "G3: finish T017 decision using existing verified artifacts",
+      "detail": "Use completed T009 ASR and outputs/p4-g3-{gold-01,asr-01,bundle-01}, gold/asr audits, metadata-parity and slots reports. Preflight verified current hashes. T017 already completed slot,variants,leakage,tokens and rendering; only finalize provenance reconciliation, six G3 checks/report/journal. Do not rerun ASR or duplicate exports if provenance matches. Cap8072 from optimization-train P95, never tune on loss-heldout or external held-out. Preserve older intermediate remaining claims as history, explain final evidence.",
+      "acceptance_criteria": [
+        "research/lifemate/p4-g3.json records all6 G3 requirements with file hashes, actual counts, exclusive-end loss/test evidence and native flagsOFF render parity.",
+        "Report reconciles197+5 ASR examples, gold3370+182, combined ready3389+162, slot gold-absent/asr-lost and zero metadata overlap; no model-quality claim.",
+        "One G3 aggregate journal, source/metadata access accounting, state/HANDOFF updated and tested commit pushed; T009 historical log issue does not block."
+      ],
+      "depends_on": [
+        "G1: verify recheck receipt and open only L3/L4"
+      ],
+      "priority": "P0",
+      "goal_link": "criterion 2"
+    },
+    {
+      "title": "L3: implement repeated-call guard with default-OFF flag",
+      "detail": "Use latency taxonomy to implement only repeated identical name+arguments guard; no app/tool/ID/content hard-code. Preserve all actual calls and one ToolEnv. Do not add L4/time budget policy in this experiment. While E7 source is locked, prepare patch outside that source and test separately; integration waits for exit. Do not run model in this CPU task.",
+      "acceptance_criteria": [
+        "Implementation or reviewable staged patch plus flag tests cover deterministic duplicate comparison, actual-call preservation, no-dev-leak, unchanged default and disabled behavior.",
+        "One-factor plan versus frozen C1 records152 same dev-A IDs, expected provenance, new output paths, v3 latency criteria and launch conditions; no held-out use.",
+        "Full unittest/Ruff pass; tested code or prepared patch/manifest committed/pushed, active job source unchanged."
+      ],
+      "depends_on": [
+        "G1: verify recheck receipt and open only L3/L4"
+      ],
+      "priority": "P0",
+      "goal_link": "criterion 1"
+    },
+    {
+      "title": "L3: run152 dev-A versus C1 and record keep/discard",
+      "detail": "After G2/E7 source release, integrate verified L3 patch if needed and run tests. Reserve one new P2/latency iteration against live <=10/4 budgets without resetting historical discards. C1 flagsOFF control, enable only L3; crash-only smoke then full152 detached, WAITING. Reuse completed outputs with same provenance. Evaluate/bootstrap1000/check_gates latency v3+legacy, record keep/discard; no dev-B.",
+      "acceptance_criteria": [
+        "Plan/reservation/config/provenance and identical152 control IDs present; source immutable during run, actual calls preserved and timing measured.",
+        "Full152 metrics/bootstrap/gate report and explicit keep/discard recorded; score,CI,empty,timeouts/P95 criteria truthful; discarded result is valid completion.",
+        "One aggregate final journal and counter updates; best/risk/CLI policy preserved; tests+Ruff and pushed commit."
+      ],
+      "depends_on": [
+        "G2: score finished audio control, run E7 and E8, decide",
+        "L3: implement repeated-call guard with default-OFF flag"
+      ],
+      "priority": "P1",
+      "goal_link": "criterion 1"
+    },
+    {
+      "title": "L4: implement time-based soft stop with default-OFF flag",
+      "detail": "CPU-only implementation of a generic time-remaining soft stop as single factor; no repeated-call policy enabled. Use synthetic clock tests, do not tune threshold on held-out. Preserve actual calls, one ToolEnv, timeout accounting and hard watchdog. Stage patch outside locked model source if necessary; choose threshold in preregistered plan.",
+      "acceptance_criteria": [
+        "Flag implemented/tested before inference; synthetic timing boundaries, disabled behavior and call accounting covered; no hard-coded dev content.",
+        "Plan specifies threshold and same152 dev-A/C1 control, onlyL4 on and L3 off, output/provenance/budget conditions.",
+        "CPU tests/Ruff pass; source lock honored; implementation or staged patch/manifest committed/pushed."
+      ],
+      "depends_on": [
+        "G1: verify recheck receipt and open only L3/L4"
+      ],
+      "priority": "P0",
+      "goal_link": "criterion 1"
+    },
+    {
+      "title": "L4: run152 dev-A versus C1 and record keep/discard",
+      "detail": "Integrate tested L4 only after active model exits; reserve within global P2<=10 and latency<=4, historical discards preserved. Full152 dev-A versus C1 flagsOFF, enable onlyL4, not retainedL3 simultaneously. Smoke crash-only then detached run, WAITING. Bootstrap1000/latency gate; if both L3/L4 kept select supported configuration without untested stacking. No same-config dev-B rerun.",
+      "acceptance_criteria": [
+        "Full152 same-ID experiment has one-factor config, provenance and measured timing, metrics and bootstrap.",
+        "Keep/discard gate report uses relative guard and v3 latency non-inferiority/empty checks; legacy result preserved; negative result completes task.",
+        "Journal/counters/best/state/HANDOFF correct, tested commit pushed; only authorized L3/L4 track closed by deadline."
+      ],
+      "depends_on": [
+        "L3: run152 dev-A versus C1 and record keep/discard",
+        "L4: implement time-based soft stop with default-OFF flag"
+      ],
+      "priority": "P1",
+      "goal_link": "criterion 1"
+    },
+    {
+      "title": "Reconcile final working configuration, audio gates and G3 render",
+      "detail": "After L decisions and G2, freeze best supported single-factor config. If C1 unchanged, reuse existing measurements/render and record that no rerun is needed. If best changed, obtain only missing same-config gold/audio evidence on dev-A with single-factor control and render G3 using exact flags; detached jobs WAITING. Any genuinely new G1 confirmation needs advance reservation within6 and may not rerun either completed config; otherwise retain baseline CLI and G1 risk. Do not pretend C1 audio evidence qualifies a different L config.",
+      "acceptance_criteria": [
+        "Committed configuration-freeze report links exact controller/flags/model hashes to gold/audio/G2 and G3 rendering; missing gates explicitly false.",
+        "No duplicate completed experiment or same-config dev-B run; any new run preregistered, same IDs/control, one factor and journaled.",
+        "P5 eligibility requires G3 PASS and G1 decided; renderer/source match frozen best or P5 skip reason recorded; tests/Ruff/commit pushed."
+      ],
+      "depends_on": [
+        "G2: score finished audio control, run E7 and E8, decide",
+        "G3: finish T017 decision using existing verified artifacts",
+        "L4: run152 dev-A versus C1 and record keep/discard"
+      ],
+      "priority": "P0",
+      "goal_link": "criterion 1"
+    },
+    {
+      "title": "P5: finish real runner and LoRA smoke50",
+      "detail": "T012 trainer library is complete; only build real runner/train-only loader/provenance/BF16-memory integration. Reuse current G3 bundle and ensure rendering matches frozen best. Run exactly planned50-step smoke on allowed base, detached if long then WAITING; no externalAPI/newmodel. Report 4-bit limitations if BF16 memory insufficient, do not claim CUDA adapter compatibility. Smoke is diagnostics, not quality.",
+      "acceptance_criteria": [
+        "Runner/provenance/flags tested before launch, exact original-train membership and exclusive-end loss verified, models+adapter real tensor budget recorded.",
+        "Smoke50 artifact records steps,loss trajectory,token/s,seconds/step,peak memory and epoch estimate with hashes; or documented allowed fallback/unavailable reason.",
+        "Checkpoint/resume safety and warmup/cosine/accumulation settings documented; journal/state/HANDOFF and tested commit pushed."
+      ],
+      "depends_on": [
+        "Reconcile final working configuration, audio gates and G3 render"
+      ],
+      "priority": "P1",
+      "goal_link": "criterion 4"
+    },
+    {
+      "title": "P5/G4: detached overnight train, evaluate and decide",
+      "detail": "After smoke, one model slot: train LoRA with pinned G3/base/seed, original-train natural gold+ASR mix, loss-heldout only for stopping; checkpoint every100,patience3. Start long job detached and WAITING; same-provenance resume only. Evaluate dev-A gold and audio versus exact non-tuned control as one factor. G4 all v3 checks, real tensors and at most3 adjustments total. Dev-B audio only after other checks pass; reserve each non-G1 pair member separately. If budget/gates/deadline prevent promotion retain non-tuned best and continue.",
+      "acceptance_criteria": [
+        "Train/smoke/config/checkpoint provenance,loss/eval/earlystop and all actual runs journaled; no train/heldout leakage or parallel model jobs.",
+        "G4 report contains paired gold/audio gain+CI,empty/ask_plus_action/rare,relative latency and tensor checks; dev-B conditional reservation/results or explicit no-use reason.",
+        "At most3 adjustments, definitive keep/discard/fallback by10Nov, true gate status in state/HANDOFF and pushed tested commit."
+      ],
+      "depends_on": [
+        "P5: finish real runner and LoRA smoke50"
+      ],
+      "priority": "P1",
+      "goal_link": "criterion 4"
+    },
+    {
+      "title": "CUDA: reconcile final-best bundle and user Kaggle instructions",
+      "detail": "T014 watchdog/bundle/docs already exist. Compare final best with cuda-latency-c1-06; reuse if identical, otherwise rebuild fresh artifact and audit hashes, no overwrite. Include any retained adapter conversion/parity plan. Prepare private Kaggle steps for user; no cloud execution/upload or new downloads here. Missing CUDA evidence remains a G5 blocker, not an approval checkpoint for other work.",
+      "acceptance_criteria": [
+        "Current-best bundle and notebook/docs pin all model/data/source/config hashes; exclude dev-B/validation/labels/final_state/audio/weights as required.",
+        "Hard30s watchdog and actual-call preservation verified with tests, real-CUDA measurement fields/checklist documented; CPU/M3 not claimed as CUDA.",
+        "docs/kaggle-latency.md and HANDOFF user steps complete by12Nov; journal if new build, tested commit pushed; no redundant rebuild if unchanged."
+      ],
+      "depends_on": [
+        "Reconcile final working configuration, audio gates and G3 render",
+        "P5/G4: detached overnight train, evaluate and decide"
+      ],
+      "priority": "P1",
+      "goal_link": "criterion 5"
+    },
+    {
+      "title": "G5: eligible candidates and one validation audio each",
+      "detail": "Not before13Nov00:00VN. Select<=2 frozen eligible candidates from measured G2/G4(if adapter), measured CUDA P95<=25s/timeouts<=2%/hard30s/parity and real tensors. Validate each at mostonce audio, reserve before run; detached WAITING; never tune after viewing. If no candidate eligible or required CUDA not available, explicitly record G5 not-passed and skip validation rather than bypass gate; continue final documentation/bundle. No repeated validation config.",
+      "acceptance_criteria": [
+        "Report records eligibility,exact config/tensor counts and real CUDA/parity evidence or explicit missing-gate skip; scientific gate never falsely passed.",
+        "Validation uses <=2, timestamp >=2026-11-13T00:00:00+07:00; one audio run per candidate with prior reservation, full provenance, score/timing and journal; zero uses if skipped.",
+        "Frozen selection/remaining risk/next user actions recorded, tests/Ruff pass and commit pushed."
+      ],
+      "depends_on": [
+        "G2: score finished audio control, run E7 and E8, decide",
+        "P5/G4: detached overnight train, evaluate and decide",
+        "CUDA: reconcile final-best bundle and user Kaggle instructions"
+      ],
+      "priority": "P0",
+      "goal_link": "criterion 6",
+      "not_before": "2026-11-13T00:00:00+07:00"
+    },
+    {
+      "title": "Final bundle, checklist, report and current draft PR",
+      "detail": "After G5 decision (including explicit unmet-gate outcome), finish final artifact/checklist by15Nov23:59VN. Report measured versus hypotheses/unmeasured, all negative experiments, budgets, actual gates and manual submission steps. Update the single current draft PR into main; old PR is historical. No portal submission, merge, money or model/controller changes after freeze.",
+      "acceptance_criteria": [
+        "Final reproducible bundle/entrypoint/Docker as BTC instructions permit; docs/submission-checklist.md and hash manifest identify exact frozen configuration and watchdog.",
+        "research/lifemate/autopilot-report.md covers all experiments/negative outcomes,gates,real M3/CUDA timings,tensors,budgets,limitations and user actions with sources.",
+        "Current draft PR description updated, full unittest/Ruff green on pushed HEAD; HANDOFF<=150 lines and state accurate; no submission or merge."
+      ],
+      "depends_on": [
+        "G5: eligible candidates and one validation audio each"
+      ],
+      "priority": "P0",
+      "goal_link": "criterion 7"
+    }
+  ]
+}

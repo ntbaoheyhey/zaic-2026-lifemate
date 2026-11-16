@@ -1,0 +1,372 @@
+{
+  "time": "2026-11-05T03:53:36+00:00",
+  "elapsed_seconds": 1.9960060419980437,
+  "device": "cpu",
+  "model_loaded": false,
+  "threshold": 0.001,
+  "details": [
+    {
+      "case": "tiny-mild",
+      "dtype": "mlx.core.float16",
+      "shape": [
+        1,
+        64,
+        2,
+        4,
+        8,
+        6
+      ],
+      "scale": 0.2,
+      "differences": {
+        "loss": 0.0,
+        "q": 0.0,
+        "k": 0.0004288884885763191,
+        "v": 0.0,
+        "a": 0.0,
+        "b": 0.0,
+        "A_log": 0.0,
+        "dt_bias": 0.0,
+        "state": 2.7189318882076874e-07
+      },
+      "reference_norms": {
+        "q": 0.010235267050168655,
+        "k": 0.05549790293058008,
+        "v": 0.020002793376143937,
+        "a": 0.005757136830183168,
+        "b": 0.014010317544433434,
+        "A_log": 0.02048843041221134,
+        "dt_bias": 0.009973872337959325,
+        "state": 0.0002301125658259383
+      },
+      "gate_pass": true,
+      "widened_sequential_comparison": {
+        "original": {
+          "loss": 0.0,
+          "q": 0.00033255178983757316,
+          "k": 0.0004189986463654407,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 0.0
+        },
+        "candidate": {
+          "loss": 0.0,
+          "q": 0.00033255178983757316,
+          "k": 0.00040339555711127803,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 2.7189318882076874e-07
+        }
+      }
+    },
+    {
+      "case": "tiny-extreme",
+      "dtype": "mlx.core.float16",
+      "shape": [
+        1,
+        128,
+        2,
+        4,
+        8,
+        6
+      ],
+      "scale": 20,
+      "differences": {
+        "loss": 6.293789037226504e-08,
+        "q": 0.0,
+        "k": 5.8331259412997625e-06,
+        "v": 0.0,
+        "a": 0.0,
+        "b": 0.0,
+        "A_log": 0.0,
+        "dt_bias": 0.0,
+        "state": 4.633357437996627e-08
+      },
+      "reference_norms": {
+        "q": 0.006454583631237751,
+        "k": 0.01445086183121316,
+        "v": 0.006519065602868849,
+        "a": 1.1920928955078125e-07,
+        "b": 0.00557648357099823,
+        "A_log": 1.6858739404357614e-07,
+        "dt_bias": 1.1920928955078125e-07,
+        "state": 5.59944426365994e-10
+      },
+      "gate_pass": true,
+      "widened_sequential_comparison": {
+        "original": {
+          "loss": 0.0,
+          "q": 0.0004153257207602859,
+          "k": 0.00028279865133556405,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 0.0
+        },
+        "candidate": {
+          "loss": 6.293789037226504e-08,
+          "q": 0.0004153257207602859,
+          "k": 0.00028279865133556405,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 4.633357437996627e-08
+        }
+      }
+    },
+    {
+      "case": "actual-heads-short",
+      "dtype": "mlx.core.float16",
+      "shape": [
+        1,
+        32,
+        16,
+        32,
+        128,
+        128
+      ],
+      "scale": 0.2,
+      "differences": {
+        "loss": 7.715986273569059e-08,
+        "q": 0.0,
+        "k": 0.0035366611853535927,
+        "v": 0.0,
+        "a": 0.0,
+        "b": 0.0,
+        "A_log": 0.0,
+        "dt_bias": 0.0,
+        "state": 1.4037850468392721e-07
+      },
+      "reference_norms": {
+        "q": 0.00030522030686242136,
+        "k": 0.0017076876160782941,
+        "v": 0.0001159247670036461,
+        "a": 0.00021316550201381832,
+        "b": 0.00041508064790718024,
+        "A_log": 0.000743230875174342,
+        "dt_bias": 0.000421472999012244,
+        "state": 1.6130992319755502e-06
+      },
+      "gate_pass": false,
+      "widened_sequential_comparison": {
+        "original": {
+          "loss": 0.0,
+          "q": 0.025016267616978283,
+          "k": 0.004438535581400283,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 0.0
+        },
+        "candidate": {
+          "loss": 7.715986273569059e-08,
+          "q": 0.025016267616978283,
+          "k": 0.004048200201279358,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 1.4037850468392721e-07
+        }
+      }
+    },
+    {
+      "case": "actual-heads-ragged",
+      "dtype": "mlx.core.float16",
+      "shape": [
+        1,
+        96,
+        16,
+        32,
+        128,
+        128
+      ],
+      "scale": 0.2,
+      "differences": {
+        "loss": 0.0,
+        "q": 0.0009262588912585253,
+        "k": 0.0034007288236140654,
+        "v": 0.0,
+        "a": 0.0,
+        "b": 0.0,
+        "A_log": 0.0,
+        "dt_bias": 0.0,
+        "state": 1.370355431212013e-07
+      },
+      "reference_norms": {
+        "q": 0.00017025376873387987,
+        "k": 0.0017500710506220731,
+        "v": 0.0001226208215830128,
+        "a": 0.00020388417625013077,
+        "b": 0.00038115727025967117,
+        "A_log": 0.0007268194978658416,
+        "dt_bias": 0.0003781385888296451,
+        "state": 6.091404422298951e-07
+      },
+      "gate_pass": false,
+      "widened_sequential_comparison": {
+        "original": {
+          "loss": 0.0,
+          "q": 0.07499178196408295,
+          "k": 0.005407894407911553,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 0.0
+        },
+        "candidate": {
+          "loss": 0.0,
+          "q": 0.0749909638436537,
+          "k": 0.005123930702216683,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 1.370355431212013e-07
+        }
+      }
+    },
+    {
+      "case": "actual-heads-strong",
+      "dtype": "mlx.core.float16",
+      "shape": [
+        1,
+        96,
+        16,
+        32,
+        128,
+        128
+      ],
+      "scale": 4,
+      "differences": {
+        "loss": 8.518224229645873e-08,
+        "q": 0.0,
+        "k": 0.0006557401131807376,
+        "v": 0.0,
+        "a": 0.0,
+        "b": 0.0,
+        "A_log": 0.0,
+        "dt_bias": 0.0,
+        "state": 5.5651927598305925e-08
+      },
+      "reference_norms": {
+        "q": 0.00012616499826896205,
+        "k": 0.001488043920211554,
+        "v": 0.00010369632316216375,
+        "a": 7.272987966692964e-06,
+        "b": 0.0003106024633029109,
+        "A_log": 1.0512238533209261e-05,
+        "dt_bias": 8.7716087544864e-06,
+        "state": 6.061012137719142e-09
+      },
+      "gate_pass": true,
+      "widened_sequential_comparison": {
+        "original": {
+          "loss": 0.0,
+          "q": 0.06480007063992604,
+          "k": 0.004099211211905993,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 0.0
+        },
+        "candidate": {
+          "loss": 8.518224229645873e-08,
+          "q": 0.06480007063992604,
+          "k": 0.004085096238992869,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 5.5651927598305925e-08
+        }
+      }
+    },
+    {
+      "case": "actual-heads-underflow",
+      "dtype": "mlx.core.float16",
+      "shape": [
+        1,
+        128,
+        16,
+        32,
+        128,
+        128
+      ],
+      "scale": 100,
+      "differences": {
+        "loss": 1.011831855805866e-07,
+        "q": 0.0,
+        "k": 0.0,
+        "v": 0.0,
+        "a": 0.0,
+        "b": 0.0,
+        "A_log": 0.0,
+        "dt_bias": 0.0,
+        "state": 8.600594185002926e-32
+      },
+      "reference_norms": {
+        "q": 9.74902797033986e-05,
+        "k": 0.0013105777790492863,
+        "v": 8.820841014865715e-05,
+        "a": 0.0,
+        "b": 0.00031446139044755117,
+        "A_log": 0.0,
+        "dt_bias": 0.0,
+        "state": 3.656172847774299e-37
+      },
+      "gate_pass": true,
+      "widened_sequential_comparison": {
+        "original": {
+          "loss": 0.0,
+          "q": 0.08381845989380118,
+          "k": 0.004142648828095973,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 0.0
+        },
+        "candidate": {
+          "loss": 1.011831855805866e-07,
+          "q": 0.08381845989380118,
+          "k": 0.004142648828095973,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "A_log": 0.0,
+          "dt_bias": 0.0,
+          "state": 8.600594185002926e-32
+        }
+      }
+    }
+  ],
+  "passed": 4,
+  "cases": 6,
+  "input_sha256": {
+    "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r16-fp16-cast-diagnostic-01.py": "ff473f80e06404c9f47c8e4da3ae03999773f5601ac35fed13b79ee4573a0647",
+    "scripts/r11_chunked_gdn.py": "98b61c70990c2518e7fef8467704587ee29f91867b7212fc59953ca3af57d3c5",
+    "models/v10-d-main-4bit/config.json": "8ab327d76d33b62e65eb233f300d0fdd5fd40c5bfad803143ffc00aa84f4b657",
+    "../../.venv-full/lib/python3.11/site-packages/mlx_lm/models/gated_delta.py": "f69e837ea68641dbb06fdb5dcc024a9a7e1d9353f08ae58c05275253a0c39428"
+  },
+  "scope": "Diagnostic widens sequential q/k/v/beta toFP32 before recurrence and casts output back identically. Widened reference is an explanatory arm only, never a substituted passing control. Original failures remain binding;no tolerance/model/runtime change."
+}

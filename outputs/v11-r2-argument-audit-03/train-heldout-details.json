@@ -1,0 +1,975 @@
+[
+  {
+    "id": "train_0161",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 0,
+        "gold_index": 0,
+        "name": "reminders.create",
+        "argument_path": [
+          "time"
+        ],
+        "predicted": "2026-11-16T15:00:00+07:00",
+        "gold": "2026-11-16T17:00:00+07:00",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [
+          "initial_environment"
+        ],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "inference_or_unobserved_value": 1
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0092",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 3,
+        "gold_index": 3,
+        "name": "food_delivery.place_order",
+        "argument_path": [
+          "items",
+          0,
+          "quantity"
+        ],
+        "predicted": 2,
+        "gold": 3,
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "inference_or_unobserved_value": 1
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0203",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 4,
+        "gold_index": 4,
+        "name": "sms.send",
+        "argument_path": [
+          "content"
+        ],
+        "predicted": "đã đóng",
+        "gold": "đã đóng tiền mạng rồi nhé",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [
+          "input"
+        ],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "inference_or_unobserved_value": 1
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0226",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 3,
+        "gold_index": 3,
+        "name": "banking.transfer",
+        "argument_path": [
+          "from_account_id"
+        ],
+        "predicted": "acc_01",
+        "gold": "acc_02",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": true,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "predicted_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 1
+    },
+    "any_available_mismatch": true,
+    "available_only": true,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0001",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 1,
+        "gold_index": 3,
+        "name": "contacts.search",
+        "argument_path": [
+          "query"
+        ],
+        "predicted": "Dũng",
+        "gold": "Sếp Dũng",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "input"
+        ],
+        "predicted_sources_before_call": [
+          "input"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      },
+      {
+        "call_index": 3,
+        "gold_index": 2,
+        "name": "calendar.update_event",
+        "argument_path": [
+          "end"
+        ],
+        "predicted": null,
+        "gold": "2026-11-29T10:00:00+07:00",
+        "predicted_present": false,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      },
+      {
+        "call_index": 4,
+        "gold_index": 4,
+        "name": "sms.send",
+        "argument_path": [
+          "content"
+        ],
+        "predicted": "Giờ mới",
+        "gold": "mai chạy bộ dời sang 09:00 nhé",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [
+          "input"
+        ],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 1,
+      "inference_or_unobserved_value": 2
+    },
+    "any_available_mismatch": true,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0333",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 3,
+        "gold_index": 3,
+        "name": "contacts.search",
+        "argument_path": [
+          "query"
+        ],
+        "predicted": "mẹ",
+        "gold": "Mẹ",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "input"
+        ],
+        "predicted_sources_before_call": [
+          "initial_environment",
+          "input"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 1
+    },
+    "any_available_mismatch": true,
+    "available_only": true,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0290",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 0,
+        "gold_index": 0,
+        "name": "smart_home.get_status",
+        "argument_path": [
+          "floor"
+        ],
+        "predicted": 2,
+        "gold": null,
+        "predicted_present": true,
+        "gold_present": false,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [
+          "initial_environment"
+        ],
+        "kind": "extra_argument",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "extra_argument": 1
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0323",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 3,
+        "gold_index": 3,
+        "name": "banking.transfer",
+        "argument_path": [
+          "from_account_id"
+        ],
+        "predicted": "acc_01",
+        "gold": "acc_02",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": true,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "predicted_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      },
+      {
+        "call_index": 4,
+        "gold_index": 4,
+        "name": "banking.transfer",
+        "argument_path": [
+          "from_account_id"
+        ],
+        "predicted": "acc_01",
+        "gold": "acc_02",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": true,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "predicted_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 2
+    },
+    "any_available_mismatch": true,
+    "available_only": true,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0012",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 2,
+        "gold_index": 3,
+        "name": "contacts.search",
+        "argument_path": [
+          "query"
+        ],
+        "predicted": "Dũng",
+        "gold": "Sếp Dũng",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "input"
+        ],
+        "predicted_sources_before_call": [
+          "input"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 1
+    },
+    "any_available_mismatch": true,
+    "available_only": true,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0257",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 3,
+        "gold_index": 3,
+        "name": "food_delivery.place_order",
+        "argument_path": [
+          "items",
+          0,
+          "quantity"
+        ],
+        "predicted": 2,
+        "gold": 3,
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [
+          "input"
+        ],
+        "predicted_sources_before_call": [
+          "initial_environment"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 1
+    },
+    "any_available_mismatch": true,
+    "available_only": true,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0165",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 2,
+        "gold_index": 3,
+        "name": "contacts.search",
+        "argument_path": [
+          "query"
+        ],
+        "predicted": null,
+        "gold": "Bố",
+        "predicted_present": false,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "input"
+        ],
+        "predicted_sources_before_call": [],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      },
+      {
+        "call_index": 4,
+        "gold_index": 4,
+        "name": "sms.send",
+        "argument_path": [
+          "content"
+        ],
+        "predicted": "Mai không khám răng vì trời mưa",
+        "gold": "mai mưa nên huỷ khám răng nhé",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 1,
+      "inference_or_unobserved_value": 1
+    },
+    "any_available_mismatch": true,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_1317",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 0,
+        "gold_index": 0,
+        "name": "ride_hailing.book",
+        "argument_path": [
+          "pickup"
+        ],
+        "predicted": "nhà",
+        "gold": "Vựa trái cây Bảy Hồng, Cái Răng, Cần Thơ",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [
+          "input"
+        ],
+        "predicted_sources_before_call": [],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 1
+    },
+    "any_available_mismatch": true,
+    "available_only": true,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0325",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 4,
+        "gold_index": 4,
+        "name": "sms.send",
+        "argument_path": [
+          "content"
+        ],
+        "predicted": "đã đóng",
+        "gold": "đã đóng tiền mạng rồi nhé",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [
+          "input"
+        ],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "inference_or_unobserved_value": 1
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_1332",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 0,
+        "gold_index": 0,
+        "name": "email.read",
+        "argument_path": [
+          "email_id"
+        ],
+        "predicted": "mail_655",
+        "gold": "mail_4490",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": true,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "input"
+        ],
+        "predicted_sources_before_call": [
+          "initial_environment",
+          "input"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 1
+    },
+    "any_available_mismatch": true,
+    "available_only": true,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0186",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 2,
+        "gold_index": 1,
+        "name": "calendar.update_event",
+        "argument_path": [
+          "end"
+        ],
+        "predicted": "2026-11-12T15:45:00+07:00",
+        "gold": "2026-11-11T15:45:00+07:00",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      },
+      {
+        "call_index": 2,
+        "gold_index": 1,
+        "name": "calendar.update_event",
+        "argument_path": [
+          "start"
+        ],
+        "predicted": "2026-11-12T14:45:00+07:00",
+        "gold": "2026-11-11T14:45:00+07:00",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      },
+      {
+        "call_index": 3,
+        "gold_index": 2,
+        "name": "alarm.create",
+        "argument_path": [
+          "time"
+        ],
+        "predicted": "2026-11-12T13:45:00+07:00",
+        "gold": "2026-11-11T13:45:00+07:00",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "inference_or_unobserved_value": 3
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_1432",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 0,
+        "gold_index": 0,
+        "name": "calculator.calculate",
+        "argument_path": [
+          "expression"
+        ],
+        "predicted": "250*5",
+        "gold": "5*250",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "inference_or_unobserved_value": 1
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0188",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 0,
+        "gold_index": 0,
+        "name": "reminders.create",
+        "argument_path": [
+          "time"
+        ],
+        "predicted": "2026-11-05T14:05:00+07:00",
+        "gold": "2026-11-05T13:55:00+07:00",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "inference_or_unobserved_value": 1
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0211",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 3,
+        "gold_index": 3,
+        "name": "food_delivery.place_order",
+        "argument_path": [
+          "items",
+          0,
+          "quantity"
+        ],
+        "predicted": 2,
+        "gold": 3,
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [
+          "initial_environment"
+        ],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "inference_or_unobserved_value": 1
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_1402",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 0,
+        "gold_index": 0,
+        "name": "appliances.list",
+        "argument_path": [
+          "type"
+        ],
+        "predicted": "dryer",
+        "gold": null,
+        "predicted_present": true,
+        "gold_present": false,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [
+          "initial_environment"
+        ],
+        "kind": "extra_argument",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "extra_argument": 1
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0996",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 0,
+        "gold_index": 0,
+        "name": "home_security.get_camera",
+        "argument_path": [
+          "location"
+        ],
+        "predicted": null,
+        "gold": "cổng",
+        "predicted_present": false,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "input"
+        ],
+        "predicted_sources_before_call": [],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      },
+      {
+        "call_index": 1,
+        "gold_index": 1,
+        "name": "smart_home.get_status",
+        "argument_path": [
+          "type"
+        ],
+        "predicted": null,
+        "gold": "plug",
+        "predicted_present": false,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [
+          "initial_environment"
+        ],
+        "predicted_sources_before_call": [],
+        "kind": "enum_or_boolean_choice",
+        "unsupported_id_retry_candidate": false
+      },
+      {
+        "call_index": 4,
+        "gold_index": 4,
+        "name": "sms.send",
+        "argument_path": [
+          "content"
+        ],
+        "predicted": "Camera cổng nhà mất kết nối, đã bật lại ổ cắm cục wifi. Vui lòng xem lại camera nhé.",
+        "gold": "Về xem lại camera nhé",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [],
+        "kind": "inference_or_unobserved_value",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 1,
+      "enum_or_boolean_choice": 1,
+      "inference_or_unobserved_value": 1
+    },
+    "any_available_mismatch": true,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0379",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 3,
+        "gold_index": 3,
+        "name": "banking.transfer",
+        "argument_path": [
+          "amount"
+        ],
+        "predicted": 1244641,
+        "gold": 218000,
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "predicted_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 1
+    },
+    "any_available_mismatch": true,
+    "available_only": true,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0346",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 3,
+        "gold_index": 3,
+        "name": "banking.transfer",
+        "argument_path": [
+          "amount"
+        ],
+        "predicted": 244680,
+        "gold": 220000,
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": false,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "predicted_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      },
+      {
+        "call_index": 3,
+        "gold_index": 3,
+        "name": "banking.transfer",
+        "argument_path": [
+          "from_account_id"
+        ],
+        "predicted": "acc_01",
+        "gold": "acc_02",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": true,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "predicted_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "available_value_mismatch": 2
+    },
+    "any_available_mismatch": true,
+    "available_only": true,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0258",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 0,
+        "gold_index": 0,
+        "name": "smart_home.get_status",
+        "argument_path": [
+          "floor"
+        ],
+        "predicted": 2,
+        "gold": null,
+        "predicted_present": true,
+        "gold_present": false,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [
+          "initial_environment"
+        ],
+        "kind": "extra_argument",
+        "unsupported_id_retry_candidate": false
+      },
+      {
+        "call_index": 1,
+        "gold_index": 1,
+        "name": "smart_home.light_set",
+        "argument_path": [
+          "device_id"
+        ],
+        "predicted": "light_bedroom",
+        "gold": "light_office",
+        "predicted_present": true,
+        "gold_present": true,
+        "is_id": true,
+        "gold_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "predicted_sources_before_call": [
+          "initial_environment",
+          "prior_observation"
+        ],
+        "kind": "available_value_mismatch",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "extra_argument": 1,
+      "available_value_mismatch": 1
+    },
+    "any_available_mismatch": true,
+    "available_only": false,
+    "any_unsupported_id": false
+  },
+  {
+    "id": "train_0145",
+    "category": "wrong_argument",
+    "mismatches": [
+      {
+        "call_index": 1,
+        "gold_index": 0,
+        "name": "bill_payment.list_bills",
+        "argument_path": [
+          "type"
+        ],
+        "predicted": "water",
+        "gold": null,
+        "predicted_present": true,
+        "gold_present": false,
+        "is_id": false,
+        "gold_sources_before_call": [],
+        "predicted_sources_before_call": [
+          "initial_environment"
+        ],
+        "kind": "extra_argument",
+        "unsupported_id_retry_candidate": false
+      }
+    ],
+    "kinds": {
+      "extra_argument": 1
+    },
+    "any_available_mismatch": false,
+    "available_only": false,
+    "any_unsupported_id": false
+  }
+]

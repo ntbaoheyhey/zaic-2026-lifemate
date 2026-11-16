@@ -1,0 +1,56 @@
+{
+  "time": "2026-11-05T03:11:35+00:00",
+  "files_sha256": {
+    "outputs/v11-r5-render-main-e5-01/train-ready.jsonl": "68ecb316e6d7633b03de8014569c43722d9a420f87d9030c79807388bcb75ddb",
+    "outputs/v11-r5-render-r4-e5-01/train-ready.jsonl": "b2cd69648249752c15fe35833857c06be6840b259c97f84f93868ff49eaf4d95"
+  },
+  "sources": 723,
+  "trajectories": 1952,
+  "pairs": 5892,
+  "groups_by_original_source": {
+    "empty": {
+      "sources": 61,
+      "trajectories": 154,
+      "pairs": 154,
+      "completion_tokens": 308
+    },
+    "one_call": {
+      "sources": 222,
+      "trajectories": 548,
+      "pairs": 1096,
+      "completion_tokens": 25756
+    },
+    "multi_call": {
+      "sources": 440,
+      "trajectories": 1250,
+      "pairs": 4642,
+      "completion_tokens": 140352
+    }
+  },
+  "source_pair_multiplicity": {
+    "1": 27,
+    "2": 62,
+    "3": 42,
+    "4": 93,
+    "5": 11,
+    "6": 116,
+    "7": 2,
+    "8": 69,
+    "9": 77,
+    "10": 20,
+    "12": 100,
+    "15": 32,
+    "16": 35,
+    "18": 3,
+    "20": 23,
+    "21": 2,
+    "24": 1,
+    "25": 5,
+    "28": 1,
+    "30": 2
+  },
+  "effective_sources_uniform_pair_sampler": 516.2794681895244,
+  "no_call_trajectory_fraction": 0.07889344262295082,
+  "no_call_pair_fraction": 0.02613713509843856,
+  "scope": "Step/pair weighting differs from source/trajectory weighting by design. Kish effective sample size here is a weight-concentration descriptor,not independent samples or a confidence interval. Original-call-count groups do not prove errors or causation. No data/sampler changes."
+}

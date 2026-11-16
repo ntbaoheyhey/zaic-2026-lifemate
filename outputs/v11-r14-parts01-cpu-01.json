@@ -1,0 +1,126 @@
+{
+  "time": "2026-11-05T03:25:24+00:00",
+  "sources": [
+    "outputs/v11-r3-pilot64-part0-01",
+    "outputs/v11-r3-pilot64-part1-01"
+  ],
+  "accepted": 14,
+  "counts": {
+    "nonidentical_calls": 5,
+    "fuzzy_argument_only": 5,
+    "exact_gold_calls": 9
+  },
+  "changed_fields": {
+    "gold_token_omission": 3,
+    "same_token_multiset": 2,
+    "extra_predicted_tokens": 1
+  },
+  "details": [
+    {
+      "id": "train_0623:r3:1",
+      "source_id": "train_0623",
+      "bucket": "fuzzy_argument_only",
+      "differences": [
+        {
+          "tool": "shopping_list.add",
+          "field": "name",
+          "kind": "gold_token_omission",
+          "token_f1": 0.8333333333333334,
+          "omitted_gold_tokens": [
+            "không",
+            "đường"
+          ],
+          "added_tokens": []
+        }
+      ]
+    },
+    {
+      "id": "train_0623:r3:2",
+      "source_id": "train_0623",
+      "bucket": "fuzzy_argument_only",
+      "differences": [
+        {
+          "tool": "shopping_list.add",
+          "field": "name",
+          "kind": "gold_token_omission",
+          "token_f1": 0.8333333333333334,
+          "omitted_gold_tokens": [
+            "không",
+            "đường"
+          ],
+          "added_tokens": []
+        }
+      ]
+    },
+    {
+      "id": "train_0623:r3:3",
+      "source_id": "train_0623",
+      "bucket": "fuzzy_argument_only",
+      "differences": [
+        {
+          "tool": "shopping_list.add",
+          "field": "name",
+          "kind": "same_token_multiset",
+          "token_f1": 1.0,
+          "omitted_gold_tokens": [],
+          "added_tokens": []
+        }
+      ]
+    },
+    {
+      "id": "train_0514:r3:1",
+      "source_id": "train_0514",
+      "bucket": "fuzzy_argument_only",
+      "differences": [
+        {
+          "tool": "ride_hailing.book",
+          "field": "pickup",
+          "kind": "same_token_multiset",
+          "token_f1": 1.0,
+          "omitted_gold_tokens": [],
+          "added_tokens": []
+        },
+        {
+          "tool": "ride_hailing.book",
+          "field": "dropoff",
+          "kind": "gold_token_omission",
+          "token_f1": 0.7619047619047619,
+          "omitted_gold_tokens": [
+            "nhà",
+            "thủ",
+            "công",
+            "bờ",
+            "sông,"
+          ],
+          "added_tokens": []
+        }
+      ]
+    },
+    {
+      "id": "train_1023:r3:2",
+      "source_id": "train_1023",
+      "bucket": "fuzzy_argument_only",
+      "differences": [
+        {
+          "tool": "home_security.get_camera",
+          "field": "location",
+          "kind": "extra_predicted_tokens",
+          "token_f1": 0.6666666666666666,
+          "omitted_gold_tokens": [],
+          "added_tokens": [
+            "nhà"
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "TRAIN proxy accepted targets only. Fuzzy-match differences are not new tool structure or proven semantic equivalence. No change to frozen expansion gate or accepted dataset.",
+  "input_sha256": {
+    "outputs/v11-r3-pilot-plan-01.json": "99e9d8f8e41b0b75e3a7794eed3ffca5470e5fb5f774d3633d2f1c15cfc2770a",
+    "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "outputs/v11-r3-pilot64-part0-01/report.json": "99f152b1880ac2e355c609dfa06441aca3994b062d15e5a5234a9a7967123a0b",
+    "outputs/v11-r3-pilot64-part0-01/stripped-trajectories.jsonl": "b99fc20467601f025ba3ee59c4a7ceed9d0c8dfd3badc387c9c18de042c66f1f",
+    "outputs/v11-r3-pilot64-part1-01/report.json": "5e17667e10f0c0d3a9f37c1aaa955db0f0712b266efe5f70365d2387f00da2f0",
+    "outputs/v11-r3-pilot64-part1-01/stripped-trajectories.jsonl": "8a89b9e4f9c1db9a2ce00b79c4a9c479fb62eb367224f1af1756eaad9304d0f6"
+  }
+}

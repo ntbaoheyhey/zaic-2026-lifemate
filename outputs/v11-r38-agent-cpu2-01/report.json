@@ -1,0 +1,48 @@
+{
+  "time": "2026-11-05T12:41:13+00:00",
+  "status": "PASS",
+  "samples": 2,
+  "arms": 2,
+  "actual_calls": 4,
+  "results": [
+    {
+      "arm": "control",
+      "id": "train_0308",
+      "actual_calls": 1,
+      "hash_present": true,
+      "history_and_current_asr_segments": 7,
+      "watchdog_seconds": 30
+    },
+    {
+      "arm": "control",
+      "id": "train_1123",
+      "actual_calls": 1,
+      "hash_present": true,
+      "history_and_current_asr_segments": 5,
+      "watchdog_seconds": 30
+    },
+    {
+      "arm": "alternative",
+      "id": "train_0308",
+      "actual_calls": 1,
+      "hash_present": true,
+      "history_and_current_asr_segments": 7,
+      "watchdog_seconds": 30
+    },
+    {
+      "arm": "alternative",
+      "id": "train_1123",
+      "actual_calls": 1,
+      "hash_present": true,
+      "history_and_current_asr_segments": 5,
+      "watchdog_seconds": 30
+    }
+  ],
+  "models_loaded": false,
+  "synthetic_asr_llm": true,
+  "scope": "CPU integration only; realToolEnv/MMR/tokenizer/hardwatchdog,not agent or ASR quality",
+  "input_sha256": {
+    "outputs/v11-r6-agent-train16-plan-01.json": "a309e67021fcabfba7e93b1a3d6cb6d508c5f3084b16b0686cd789a3545c3a45",
+    "outputs/v11-r38-agent-cpu2-01.py": "e258be212aef83df8cf9e83b3d97834957ec754fe847184d36ee9fb758848a7b"
+  }
+}

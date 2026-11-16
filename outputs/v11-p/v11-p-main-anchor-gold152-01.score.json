@@ -1,0 +1,83 @@
+{
+  "arm": "main-anchor",
+  "mode": "gold",
+  "same_day": [
+    "2026-11-05"
+  ],
+  "control": "outputs/v10-d/main-gold152-01.jsonl",
+  "candidate": "outputs/v11-p/v11-p-main-anchor-gold152-01.jsonl",
+  "source_verified": true,
+  "scorer_sha256": "2c1cfe61a2e5198fe06b63e4a9582ad823ae06a085ae6b832788db649bdf18bf",
+  "run_sha256": {
+    "control": "be17f8feb7ebcd350d0206d4ab1648db1d8171e158c3f14b4d61b9777492d425",
+    "candidate": "dc997f052b52bc0097eed8daf7c0f933e75cd2a3f5ec339fc178a4e761b1a7ac"
+  },
+  "prediction_sha256": {
+    "control": "ae29ba2451bc55627dfb6813d2bc14e26d1a68b4170503bb967e5c66563f9a45",
+    "candidate": "e28c4fbb673b8b194641796b5215eecc6416acdb8f4fccd1028c3f6ed1d5d578"
+  },
+  "scores": {
+    "control": {
+      "samples": 152,
+      "score": 31.469298245614027,
+      "score_with_recorded_timeouts": 31.469298245614027,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "state_match_rate": 0.46710526315789475,
+      "false_empty": 7,
+      "true_empty_correct": 6,
+      "schema_rejections": 0,
+      "invalid_hashes": 0,
+      "elapsed_over30": 0
+    },
+    "candidate": {
+      "samples": 152,
+      "score": 37.332915622389294,
+      "score_with_recorded_timeouts": 37.332915622389294,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "state_match_rate": 0.506578947368421,
+      "false_empty": 9,
+      "true_empty_correct": 5,
+      "schema_rejections": 0,
+      "invalid_hashes": 0,
+      "elapsed_over30": 0
+    }
+  },
+  "paired": {
+    "samples": 152,
+    "delta_points": 5.863617376775272,
+    "ci95": [
+      0.24847274436090264,
+      11.71888053467001
+    ],
+    "bootstrap_repeats": 10000,
+    "seed": 2026,
+    "higher": 24,
+    "lower": 13,
+    "equal": 115,
+    "state_fixed": 15,
+    "state_regressed": 9
+  },
+  "gold_to_audio_pass": true,
+  "audio_to_kaggle_pass": null,
+  "qualification": {
+    "main-anchor": {
+      "platform": "mac-mlx",
+      "partition": "dev-A",
+      "input_mode": "gold",
+      "control_id": "main-e5",
+      "samples": 152,
+      "source_verified": true,
+      "delta_points": 5.863617376775272,
+      "ci95": [
+        0.24847274436090264,
+        11.71888053467001
+      ],
+      "false_empty_candidate": 9,
+      "false_empty_control": 7
+    }
+  },
+  "decision": "advance-audio",
+  "limitation": "MacMLX4bit/diagnostic60s only; no BEST promotion or CUDA latency inference."
+}

@@ -1,0 +1,14 @@
+{"downloaded": "README.md", "bytes": 497538, "sha256": "0038de97aee16258cecbad7ffda4b4febd6953e747a00e0ddbc8e6ed241e9c1c"}
+{"downloaded": "config.json", "bytes": 655, "sha256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959"}
+{"downloaded": "model.safetensors", "bytes": 470641600, "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"}
+{"downloaded": "sentencepiece.bpe.model", "bytes": 5069051, "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"}
+{"downloaded": "special_tokens_map.json", "bytes": 167, "sha256": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7"}
+{"downloaded": "tokenizer.json", "bytes": 17082730, "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"}
+{"downloaded": "tokenizer_config.json", "bytes": 443, "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"}
+{"time": "2026-11-05T20:24:00+07:00", "pid": 34415, "status": "error-review-required", "model_loaded": false, "plan": "research/lifemate/v11-p-research49-plan.json", "maximum_lock_seconds": 900, "error": "FileExistsError: [Errno 17] File exists: 'outputs/handoff/mac-model.lockdir'", "finished_at": "2026-11-05T20:29:19+07:00", "lock_released": false}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v11-p/research49-run-01.local.py", line 84, in <module>
+    mac.mkdir()
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: 'outputs/handoff/mac-model.lockdir'

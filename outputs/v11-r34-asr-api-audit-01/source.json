@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-05T18:40:33+07:00",
+  "query": "Inspect installed MLX-Audio Qwen3ASR generate/_generate_one sampling parameters and kwargs handling; primary source lookup next",
+  "question": "R34/R6: can the installed ASR API supply real ranked2-3 hypotheses, and what additional decoding would be needed within the live30second budget?",
+  "url": "https://github.com/Blaizzy/mlx-audio/blob/main/mlx_audio/stt/models/qwen3_asr/qwen3_asr.py",
+  "authors": "MLX-Audio maintainers",
+  "year": "installed2026",
+  "quote": "del kwargs",
+  "snapshot": "outputs/v11-r34-asr-api-audit-01/qwen3_asr.py",
+  "sha256": "2d9aaadea36945b0c7ada65fec12eaa5ff378628b6d3030aac54b5698a165da1",
+  "scope": "Installed source evidence; public URL identifies project, not an exact fetched commit. _generate_one discards unknown kwargs; num_beams/num_return_sequences cannot be assumed functional."
+}

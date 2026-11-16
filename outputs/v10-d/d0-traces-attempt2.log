@@ -1,0 +1,7 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/diagnostic_trace_v10.py", line 130, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/diagnostic_trace_v10.py", line 103, in main
+    raise ValueError(
+ValueError: Replay changed train_1730: backend_error; [{'step': 0, 'error': 'ValueError: Prompt changed: 2 != 7406', 'finish_reason': None, 'generated_tokens': None, 'prefill_seconds': None, 'generate_seconds': None, 'executed_call_count': 0}]

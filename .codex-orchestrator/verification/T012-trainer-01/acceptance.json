@@ -1,0 +1,88 @@
+{
+  "task": "T012",
+  "status": "DONE",
+  "at": "2026-11-02T18:57:50+07:00",
+  "commit": "979d2d76ed08af8554ec15369a0af46c546daf10",
+  "criteria": [
+    {
+      "criterion": "Trainer lint-clean and covered by unit tests incl. resume",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T012-trainer-01/completion-tests.log",
+        ".codex-orchestrator/verification/T012-trainer-01/ruff-check.log"
+      ],
+      "details": "15 synthetic CPU trainer tests, including LoRALinear frozen-base exact resume and early stopping; 25 completion tests total"
+    },
+    {
+      "criterion": "Full suite + Ruff green",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T012-trainer-01/unittest.log",
+        ".codex-orchestrator/verification/T012-trainer-01/ruff-check.log",
+        ".codex-orchestrator/verification/T012-trainer-01/ruff-format.log"
+      ],
+      "tests": 225,
+      "skips": 0,
+      "tested_source_matches_pushed_commit": true
+    },
+    {
+      "criterion": "Commit pushed",
+      "passed": true,
+      "evidence": [
+        ".codex-orchestrator/verification/T012-trainer-01/git-commit.log",
+        ".codex-orchestrator/verification/T012-trainer-01/git-push.log",
+        ".codex-orchestrator/verification/T012-trainer-01/remote-head.log"
+      ],
+      "remote_head_matches": true
+    }
+  ],
+  "checks": {
+    "completion-tests": {
+      "command": ".venv-full/bin/python -m unittest discover -s tests -p 'test_completion*.py' -v",
+      "exit_code": 0,
+      "tests": 25,
+      "seconds": 0.812,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/completion-tests.log",
+      "sha256": "a58ec844b6d8bd0f72c67f0df8d56653e7748a089a4c3e8dc92241e2cf1e09bf"
+    },
+    "unittest": {
+      "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests",
+      "exit_code": 0,
+      "tests": 225,
+      "seconds": 2.058,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/unittest.log",
+      "sha256": "370f9a73a5e3a3c7b7e82fd582da2adce63afdcfe47e8373e3b8207bb796489d"
+    },
+    "ruff-check": {
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/ruff-check.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "ruff-format": {
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/ruff-format.log",
+      "sha256": "567cf9662cb4d79c3e23b3904f6b02d25d7ae3d1f3da6155dd946d1e871cad4e"
+    }
+  },
+  "worktree_clean": true,
+  "queue_split_prompt_running_source_unchanged": true,
+  "dev_b_uses": 1,
+  "validation_uses": 0,
+  "model_job_launched": false,
+  "existing_job_identities": {
+    "29817": {
+      "alive": true,
+      "identity_matches_recorded_start_and_command": true
+    },
+    "29818": {
+      "alive": true,
+      "identity_matches_recorded_start_and_command": true
+    }
+  },
+  "report": "research/lifemate/p5-completion-trainer-02.json",
+  "handoff_lines": 149
+}

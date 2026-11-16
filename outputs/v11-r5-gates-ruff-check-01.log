@@ -1,0 +1,27 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_r11_pilot_gates.py:1:1
+   |
+ 1 | / import copy
+ 2 | | import json
+ 3 | | import math
+ 4 | | import tempfile
+ 5 | | import unittest
+ 6 | | from pathlib import Path
+ 7 | |
+ 8 | | import numpy as np
+ 9 | |
+10 | | from r11_mlx_backward_probe import lora_configuration
+11 | | from r11_pilot_gates import pilot_budget, verify_ladder, verify_recipe
+12 | | from r11_rationalize import digest
+13 | |
+14 | | from lifemate.run_io import atomic_json
+   | |_______________________________________^
+help: Organize imports
+  |
+8 | import numpy as np
+  -
+9 | from r11_mlx_backward_probe import lora_configuration
+  |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

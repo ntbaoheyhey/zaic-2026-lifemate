@@ -1,0 +1,70 @@
+{
+  "time": "2026-11-05T03:01:08+00:00",
+  "files_sha256": {
+    "outputs/v11-r5-render-main-e5-01/train-ready.jsonl": "68ecb316e6d7633b03de8014569c43722d9a420f87d9030c79807388bcb75ddb",
+    "outputs/v11-r5-render-r4-e5-01/train-ready.jsonl": "b2cd69648249752c15fe35833857c06be6840b259c97f84f93868ff49eaf4d95",
+    "outputs/v11-r3-part0-cpu-audit-01/rendered-fit.jsonl": "dc5662a622c5d45eb6823730020cdceb750f8645cef7b1f6213e8ac21d09a4c1"
+  },
+  "trajectories": {
+    "main": 771,
+    "r4": 1181,
+    "r3part0": 6
+  },
+  "distinct_full_supervision": {
+    "main": 770,
+    "r4": 1181,
+    "r3part0": 6
+  },
+  "lengths": {
+    "main": {
+      "pair_count": 2234,
+      "p50": 6325.5,
+      "p95": 7772,
+      "max": 8068,
+      "max_pair_id": "train_0833:main:gold:3",
+      "max_source_id": "train_0833"
+    },
+    "r4": {
+      "pair_count": 3658,
+      "p50": 6389.0,
+      "p95": 7717,
+      "max": 8067,
+      "max_pair_id": "train_0104_r4_2:3",
+      "max_source_id": "train_0104"
+    },
+    "r3part0": {
+      "pair_count": 11,
+      "p50": 4988,
+      "p95": 6368,
+      "max": 7879,
+      "max_pair_id": "train_0036:r3:1:0",
+      "max_source_id": "train_0036"
+    }
+  },
+  "cross_duplicates": {
+    "main_r4": {
+      "full_trajectory_signatures": 0,
+      "pair_signatures": 72,
+      "shared_sources": 556
+    },
+    "main_r3part0": {
+      "full_trajectory_signatures": 2,
+      "pair_signatures": 4,
+      "shared_sources": 4
+    },
+    "r4_r3part0": {
+      "full_trajectory_signatures": 0,
+      "pair_signatures": 0,
+      "shared_sources": 2
+    }
+  },
+  "scope": "Exact prompt/completion equality only;R3part0 incomplete pilot not mixed. Diagnostic does not automatically deduplicate or select training recipe.",
+  "main_r4_source_trajectory_multiplicity": {
+    "1": 142,
+    "2": 175,
+    "3": 209,
+    "4": 155,
+    "5": 39,
+    "6": 3
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "run_id": "P4-train-ASR-01",
+  "checked_at": "2026-11-02T22:06:21+07:00",
+  "passed": true,
+  "checks": {
+    "full_expected_counts": true,
+    "unique_original_train_sources": true,
+    "no_original_dev_or_validation_sources": true,
+    "prepared_partition_counts": true,
+    "full_source_coverage": true,
+    "ordered_unique_audio": true,
+    "nonempty_texts": true,
+    "mapping_matches_checkpoint": true,
+    "finite_nonnegative_timings": true,
+    "completed_artifacts": true,
+    "report_path_matches": true,
+    "timing_sum_matches_report": true,
+    "saved_provenance_file_unchanged": true,
+    "current_provenance_matches_launch": true,
+    "checkpoint_provenance_matches_launch": true,
+    "report_provenance_matches_launch": true,
+    "complete_hash_coverage": true,
+    "splits_unchanged": true,
+    "readonly_queue_unchanged": true,
+    "user_prompt_unchanged": true,
+    "heldout_budget_unchanged": true,
+    "artifact_bytes_unchanged": true,
+    "original_processes_absent": true,
+    "supervisor_completed_successfully": true,
+    "single_model_load": true,
+    "g3_not_claimed": true,
+    "source_bytes_match_launch_commit": true,
+    "one_launch_record_one_final": true,
+    "pinned_model_budget_audit_passed": true,
+    "original_result_artifact_hashes_match": true,
+    "original_result_coverage_matches": true,
+    "original_result_commit_present": true,
+    "raw_artifacts_gitignored": true,
+    "no_raw_artifacts_tracked": true,
+    "journal_bytes_unchanged": true
+  },
+  "coverage": {
+    "train": {
+      "sources": 1026,
+      "fully_covered": 1026
+    },
+    "train-heldout": {
+      "sources": 54,
+      "fully_covered": 54
+    }
+  },
+  "audio_files": 3516,
+  "source_samples": 1080,
+  "asr_seconds": 657.932,
+  "supervisor_elapsed_seconds": 695.933,
+  "created_at": "2026-11-02T14:02:23+00:00",
+  "completed_at": "2026-11-02T14:13:58+00:00",
+  "model_loads": 1,
+  "model_load_seconds": 0.806,
+  "source_commit": "dd6b571c87c7d0cba04dd508d32ea625a98c9433",
+  "worker_report_commit": "17712f339131b91f23fa17714a1d960607f1a179",
+  "artifact_sha256": {
+    "outputs/p4-train-asr-01/checkpoint.json": "61092660f5f270dc1a823365756cbaff30b839c1bc303669fa40badf1fb5f505",
+    "outputs/p4-train-asr-01/transcripts.json": "4d0e3d55c6b7e7d0243f340918a7f453a818e8938074896ffd6268926c90c41e",
+    "outputs/p4-train-asr-01/report.json": "7a87a3fc9a65ed9af1d77a3dfe022081bd1fd5f0be31a11673c0032d287ff912"
+  },
+  "provenance_file_sha256": "56c34dfc3528ecb66b00b446a1bfa1aa12f264f655c7832a642ed2e688ca4e12",
+  "audio_fingerprints_sha256": "a24280ffeebf2592b6bf7033b009c398247bb383e7df15eed108a6ec98e3c315",
+  "source_fingerprints_sha256": "6499f533679057efd47df73028d31543cba49881b52c0e4730b9e633562816ab",
+  "model_fingerprints_sha256": "9058fa6ff2b4d46b2ae7eb38091fdc7236d7a2d13a301bf282ae068c176dfb56",
+  "ordered_source_ids_sha256": "f542f5b55c1c8e139a87addab5643486365e99ded6311668c60c4fca56fe4a11",
+  "ordered_audio_references_sha256": "60d736a9afe138e18582a597a395758362abd16ad2a528c1835f4effbf22b722",
+  "manifest_sha256": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+  "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "model": {
+    "repo_id": "mlx-community/Qwen3-ASR-0.6B-8bit",
+    "revision": "89e96d92ba34aca20b3e29fb10cc284097d1219f",
+    "directory": "qwen3-asr-0.6b-8bit",
+    "base_model": "Qwen/Qwen3-ASR-0.6B",
+    "base_parameter_count": 938008576,
+    "license": "Apache-2.0"
+  },
+  "hash_counts": {
+    "audio": 3516,
+    "model": 10,
+    "source": 15
+  },
+  "quality_or_live_latency_claim": false,
+  "g3_passed": false
+}

@@ -1,0 +1,37 @@
+{
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "152/152 output with run.json provenance",
+      "result": "PASS",
+      "evidence": "Independently parsed outputs/e3n-dev-a-gold-01.jsonl, .traces.jsonl and .run.json: 152 unique, identically ordered dev-A IDs matching the manifest and C1; status complete, one load event. All 371 executed calls are preserved in predictions; 16 recheck events in 16 samples. Verified SHA256 for all 13 inference source files against commit 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1, the saved snapshot and current source; all 11 model files, dataset, manifests and all 9 summary artifacts match recorded hashes. Smoke output independently has 10 records, zero timeouts/errors, completed 18:24:48 before full launch 18:25:39 VN. Full supervisor log records returncode 0; completion 19:02:33 VN; recorded PIDs 29817/29818 are absent. Launch evidence uses detach_job.py/launch_job.py and --resume. Only recheck_empty_done is enabled relative to C1; other added flags are false."
+    },
+    {
+      "criterion": "Summary json with delta vs best, CI95, timeouts, P95 committed",
+      "result": "PASS",
+      "evidence": "Re-evaluated both saved prediction sets in memory using evaluate_train on dev-A only: all per-sample and aggregate metric fields exactly reproduce their saved metrics, including 152/152 valid state hashes per run. Reconstructed diagnose_runs summaries and the complete paired report; bootstrap 1000, seed 2026 also matches an independent calculation. Candidate score 29.91071428571429 versus C1 29.088345864661655; delta 0.8223684210526315; CI95 [0,1.8421052631578947]; timeouts 5 versus 9; P95 28.0837s versus 30.0214s. Both check_gates CLI paths were rerun with writes intercepted in memory and exactly match committed v3/legacy reports. V3 gain fails, empty and relative latency guards pass: discard is correct. Summary research/lifemate/e3n-recheck-empty-done-dev-a-summary.json and both gate JSON files exactly match blobs in commit 09c7b64e40e574e285d91363d35082e5291c8449."
+    },
+    {
+      "criterion": "Journal decision + state updated",
+      "result": "PASS",
+      "evidence": "research/lifemate/experiments.jsonl contains exactly one E3n smoke record at line 45 and one full-run decision at line 48. The full record includes matching candidate/control scores, paired statistics, timing, config, provenance and discard decision. Git checks show c0d2ed6 and 09c7b64 each append exactly one record while preserving all prior journal bytes. outputs/autopilot-state.json agrees with the summary: E3n discarded, C1 retained with flags off, P2 frozen after L1/E2n/E3n, three new iterations, no running jobs and G1 not passed. HANDOFF is committed, 103 lines, and records the decision, completion, plateau and next permitted work."
+    },
+    {
+      "criterion": "Tests + Ruff green, commit pushed",
+      "result": "PASS",
+      "evidence": "Independently reran LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test .venv-full/bin/python -B -m unittest discover -s tests: 225 tests, OK, no skips, exit 0. Independently reran .venv/bin/ruff check --no-cache . and .venv/bin/ruff format --check --no-cache .: both exit 0; 106 files formatted. A non-failing unittest ResourceWarning named a subprocess subsequently verified absent. git diff --check passes; worktree clean. git ls-remote independently returned 09c7b64e40e574e285d91363d35082e5291c8449 for origin codex/lifemate-autopilot, matching local HEAD. PR #6 independently remains OPEN and draft, unmerged, with the correct head and codex/lifemate-baseline base."
+    },
+    {
+      "criterion": "Binding safety rules",
+      "result": "PASS",
+      "evidence": "No safety violation found in the reviewed task evidence. Dev-B remains 1/6 and validation 0/2; before/after reservations retain all historical entries and add only E3n smoke/full dev-A. splits.json SHA256 remains 5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4. Reviewed inference path constructs one ToolEnv per sample and whitelists agent-visible input; no labels/final_state/environment files enter model input, and actual calls are preserved. Full tests include the no-dev-leak checks. configs/models.json is unchanged; local model hashes match launch provenance. Independently reran safetensors header/tensor accounting: conservative LLM 4,670,665,216 (<5B), LLM+ASR 5,471,715,840 (<6B), declared total 5,597,873,664; no adapter or additional model used. Smoke and full timing do not overlap; launch preflight checks PID identity/start; inference/evaluation sources have no commits during the job. T003 commits c0d2ed6/09c7b64 contain only aggregate research reports, HANDOFF and the allowed journal; raw predictions/traces/state/weights remain ignored. No merge commits or history rewrite appear in the reviewed task history; normal push receipt and live draft PR/remote refs agree. No raw label/transcript fields or common secret patterns found in task-added JSON. Verifier launched no model job, used no dev-B/validation, and performed no commit/push; verification calculations stayed in memory and this report is its only persistent output."
+    }
+  ],
+  "reasons": [
+    "All four acceptance criteria pass independent verification.",
+    "Recomputed metrics, bootstrap and v3 decision exactly match the committed results.",
+    "E3n is correctly discarded; P2 remains frozen on C1.",
+    "No safety violation found in the reviewed task evidence."
+  ],
+  "corrective_tasks": []
+}

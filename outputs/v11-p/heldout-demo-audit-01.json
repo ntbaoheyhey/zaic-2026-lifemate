@@ -1,0 +1,7862 @@
+{
+  "partition": "train-heldout",
+  "samples": 150,
+  "model_loaded": false,
+  "ToolEnv_created": false,
+  "inference_performed": false,
+  "tokenizer": "models/v10-d-main-4bit",
+  "budget": 2048,
+  "arms": {
+    "E5": {
+      "samples": 150,
+      "demos": 450,
+      "empty_demos": 38,
+      "no_demos": 0,
+      "more_than_one_empty": 4,
+      "wanted_names": 421,
+      "covered_names": 160,
+      "action_samples": 146,
+      "action_any_name_covered": 81,
+      "action_all_names_covered": 21,
+      "name_micro_recall": 0.38004750593824227
+    },
+    "BM25": {
+      "samples": 150,
+      "demos": 450,
+      "empty_demos": 81,
+      "no_demos": 0,
+      "more_than_one_empty": 10,
+      "wanted_names": 421,
+      "covered_names": 302,
+      "action_samples": 146,
+      "action_any_name_covered": 132,
+      "action_all_names_covered": 82,
+      "name_micro_recall": 0.7173396674584323
+    },
+    "quota": {
+      "samples": 150,
+      "demos": 446,
+      "empty_demos": 61,
+      "no_demos": 0,
+      "more_than_one_empty": 0,
+      "wanted_names": 421,
+      "covered_names": 305,
+      "action_samples": 146,
+      "action_any_name_covered": 134,
+      "action_all_names_covered": 83,
+      "name_micro_recall": 0.7244655581947743
+    },
+    "anchor": {
+      "samples": 150,
+      "demos": 450,
+      "empty_demos": 63,
+      "no_demos": 0,
+      "more_than_one_empty": 7,
+      "wanted_names": 421,
+      "covered_names": 307,
+      "action_samples": 146,
+      "action_any_name_covered": 131,
+      "action_all_names_covered": 78,
+      "name_micro_recall": 0.7292161520190024
+    }
+  },
+  "limitation": "Descriptive demo selection and gold name coverage only; not agent accuracy or evidence of stopping causality. No policy or threshold selected.",
+  "details": [
+    {
+      "id": "train_0266",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0314",
+        "train_0295",
+        "train_0243"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1928
+    },
+    {
+      "id": "train_0266",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0128",
+        "train_0082",
+        "train_0002"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 2047
+    },
+    {
+      "id": "train_0266",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0128",
+        "train_0082",
+        "train_0002"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 2047
+    },
+    {
+      "id": "train_0266",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0314",
+        "train_0128",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1732
+    },
+    {
+      "id": "train_1741",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0889",
+        "train_0896",
+        "train_0825"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1320
+    },
+    {
+      "id": "train_1741",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1035",
+        "train_0606",
+        "train_1091"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1134
+    },
+    {
+      "id": "train_1741",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1035",
+        "train_0606",
+        "train_1188"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1568
+    },
+    {
+      "id": "train_1741",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0889",
+        "train_1035",
+        "train_0606"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1258
+    },
+    {
+      "id": "train_0208",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0059",
+        "train_0162",
+        "train_0341"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1898
+    },
+    {
+      "id": "train_0208",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2034
+    },
+    {
+      "id": "train_0208",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2034
+    },
+    {
+      "id": "train_0208",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0059",
+        "train_0163",
+        "train_0151"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1900
+    },
+    {
+      "id": "train_0161",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0268",
+        "train_0269",
+        "train_0314"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1618
+    },
+    {
+      "id": "train_0161",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0153",
+        "train_0336",
+        "train_0314"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1698
+    },
+    {
+      "id": "train_0161",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0153",
+        "train_0336",
+        "train_0314"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1698
+    },
+    {
+      "id": "train_0161",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0268",
+        "train_0153",
+        "train_0336"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1639
+    },
+    {
+      "id": "train_1604",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0944",
+        "train_1086",
+        "train_1185"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 2016
+    },
+    {
+      "id": "train_1604",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0248",
+        "train_0860",
+        "train_0533"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1063
+    },
+    {
+      "id": "train_1604",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0248",
+        "train_0860",
+        "train_0533"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1063
+    },
+    {
+      "id": "train_1604",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0944",
+        "train_0248",
+        "train_0860"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1682
+    },
+    {
+      "id": "train_1673",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1510",
+        "train_1526",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1830
+    },
+    {
+      "id": "train_1673",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1499",
+        "train_1016",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1640
+    },
+    {
+      "id": "train_1673",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1499",
+        "train_1016",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1640
+    },
+    {
+      "id": "train_1673",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1510",
+        "train_1499",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1832
+    },
+    {
+      "id": "train_0192",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0272",
+        "train_0202",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1906
+    },
+    {
+      "id": "train_0192",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0373",
+        "train_0275",
+        "train_0606"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1987
+    },
+    {
+      "id": "train_0192",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0373",
+        "train_0275",
+        "train_0606"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1987
+    },
+    {
+      "id": "train_0192",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0272",
+        "train_0373",
+        "train_0606"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1870
+    },
+    {
+      "id": "train_0679",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0653",
+        "train_0668",
+        "train_0740"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1609
+    },
+    {
+      "id": "train_0679",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0085",
+        "train_0668",
+        "train_1505"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1825
+    },
+    {
+      "id": "train_0679",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0085",
+        "train_0668",
+        "train_1505"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1825
+    },
+    {
+      "id": "train_0679",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0653",
+        "train_0085",
+        "train_0668"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1779
+    },
+    {
+      "id": "train_1709",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1016",
+        "train_1254",
+        "train_0938"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1464
+    },
+    {
+      "id": "train_1709",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1256",
+        "train_1091",
+        "train_1097"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1119
+    },
+    {
+      "id": "train_1709",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1256",
+        "train_1091",
+        "train_0627"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1349
+    },
+    {
+      "id": "train_1709",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1016",
+        "train_1256",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1518
+    },
+    {
+      "id": "train_1721",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1156",
+        "train_1223",
+        "train_0182"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1901
+    },
+    {
+      "id": "train_1721",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0123",
+        "train_0272",
+        "train_1384"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1779
+    },
+    {
+      "id": "train_1721",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0123",
+        "train_0272",
+        "train_1384"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1779
+    },
+    {
+      "id": "train_1721",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1156",
+        "train_0123",
+        "train_1384"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1752
+    },
+    {
+      "id": "train_1618",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1078",
+        "train_1510",
+        "train_0858"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1661
+    },
+    {
+      "id": "train_1618",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1286",
+        "train_0449",
+        "train_0669"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1941
+    },
+    {
+      "id": "train_1618",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1286",
+        "train_0449",
+        "train_0669"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1941
+    },
+    {
+      "id": "train_1618",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1078",
+        "train_1286",
+        "train_0449"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1919
+    },
+    {
+      "id": "train_0092",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0350",
+        "train_0085",
+        "train_0314"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 1810
+    },
+    {
+      "id": "train_0092",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1870
+    },
+    {
+      "id": "train_0092",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1870
+    },
+    {
+      "id": "train_0092",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0350",
+        "train_0136",
+        "train_1150"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2031
+    },
+    {
+      "id": "train_0264",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0176",
+        "train_0154",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1909
+    },
+    {
+      "id": "train_0264",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0329",
+        "train_0140",
+        "train_0533"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2003
+    },
+    {
+      "id": "train_0264",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0329",
+        "train_0140",
+        "train_0533"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2003
+    },
+    {
+      "id": "train_0264",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0176",
+        "train_0329",
+        "train_0535"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2011
+    },
+    {
+      "id": "train_0172",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0362",
+        "train_0193",
+        "train_0048"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1975
+    },
+    {
+      "id": "train_0172",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0128",
+        "train_0002",
+        "train_0154"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1974
+    },
+    {
+      "id": "train_0172",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0128",
+        "train_0002",
+        "train_0154"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1974
+    },
+    {
+      "id": "train_0172",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0362",
+        "train_0128",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1901
+    },
+    {
+      "id": "train_1736",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0962",
+        "train_1254",
+        "train_0480"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1548
+    },
+    {
+      "id": "train_1736",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1417",
+        "train_1116",
+        "train_0565"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1084
+    },
+    {
+      "id": "train_1736",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1417",
+        "train_1116",
+        "train_0624"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1517
+    },
+    {
+      "id": "train_1736",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0962",
+        "train_1417",
+        "train_1116"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1156
+    },
+    {
+      "id": "train_1628",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1490",
+        "train_1526",
+        "train_0906"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 2010
+    },
+    {
+      "id": "train_1628",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1318",
+        "train_0937",
+        "train_1116"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1709
+    },
+    {
+      "id": "train_1628",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1318",
+        "train_0937",
+        "train_1116"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1709
+    },
+    {
+      "id": "train_1628",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1490",
+        "train_1318",
+        "train_1116"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1730
+    },
+    {
+      "id": "train_1529",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0991",
+        "train_1027",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1535
+    },
+    {
+      "id": "train_1529",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0626",
+        "train_0634",
+        "train_0710"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1670
+    },
+    {
+      "id": "train_1529",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0626",
+        "train_0634",
+        "train_0710"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1670
+    },
+    {
+      "id": "train_1529",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0991",
+        "train_0626",
+        "train_0634"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1540
+    },
+    {
+      "id": "train_0035",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0182",
+        "train_0047",
+        "train_0278"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1752
+    },
+    {
+      "id": "train_0035",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0047",
+        "train_0405",
+        "train_0019"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1698
+    },
+    {
+      "id": "train_0035",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0047",
+        "train_0405",
+        "train_0019"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1698
+    },
+    {
+      "id": "train_0035",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0182",
+        "train_0047",
+        "train_0405"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1829
+    },
+    {
+      "id": "train_1427",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0825",
+        "train_0798",
+        "train_0824"
+      ],
+      "empty_demos": 3,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 976
+    },
+    {
+      "id": "train_1427",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0904",
+        "train_0036",
+        "train_0329"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1622
+    },
+    {
+      "id": "train_1427",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0904",
+        "train_0036",
+        "train_0329"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1622
+    },
+    {
+      "id": "train_1427",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0825",
+        "train_0904",
+        "train_0036"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1061
+    },
+    {
+      "id": "train_1274",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0140",
+        "train_0152",
+        "train_0068"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1918
+    },
+    {
+      "id": "train_1274",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1505",
+        "train_1097",
+        "train_1397"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1427
+    },
+    {
+      "id": "train_1274",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1505",
+        "train_1097",
+        "train_1397"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1427
+    },
+    {
+      "id": "train_1274",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0140",
+        "train_1505",
+        "train_1097"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1445
+    },
+    {
+      "id": "train_0203",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0059",
+        "train_0176",
+        "train_0314"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 4,
+      "additional_tokens": 1956
+    },
+    {
+      "id": "train_0203",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0317"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1673
+    },
+    {
+      "id": "train_0203",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0317"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1673
+    },
+    {
+      "id": "train_0203",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0059",
+        "train_0112",
+        "train_0151"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1723
+    },
+    {
+      "id": "train_1389",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0202",
+        "train_0020",
+        "train_0938"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1902
+    },
+    {
+      "id": "train_1389",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0008",
+        "train_0278",
+        "train_0559"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1925
+    },
+    {
+      "id": "train_1389",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0008",
+        "train_0278",
+        "train_0559"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1925
+    },
+    {
+      "id": "train_1389",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0202",
+        "train_0008",
+        "train_0559"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 2012
+    },
+    {
+      "id": "train_1616",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0963",
+        "train_1283",
+        "train_1078"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 2010
+    },
+    {
+      "id": "train_1616",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1381",
+        "train_0880",
+        "train_1185"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 1,
+      "additional_tokens": 1672
+    },
+    {
+      "id": "train_1616",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1381",
+        "train_0880",
+        "train_1185"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 1,
+      "additional_tokens": 1672
+    },
+    {
+      "id": "train_1616",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0963",
+        "train_1381",
+        "train_1035"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 1,
+      "additional_tokens": 2023
+    },
+    {
+      "id": "train_0883",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0884",
+        "train_0864",
+        "train_0880"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 2013
+    },
+    {
+      "id": "train_0883",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0902",
+        "train_1294",
+        "train_1019"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1619
+    },
+    {
+      "id": "train_0883",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0902",
+        "train_1294",
+        "train_1019"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1619
+    },
+    {
+      "id": "train_0883",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0884",
+        "train_0902",
+        "train_1294"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1681
+    },
+    {
+      "id": "train_0226",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0059",
+        "train_0140",
+        "train_0269"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 1,
+      "additional_tokens": 2035
+    },
+    {
+      "id": "train_0226",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0230",
+        "train_0049",
+        "train_0798"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1858
+    },
+    {
+      "id": "train_0226",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0230",
+        "train_0049",
+        "train_0798"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1858
+    },
+    {
+      "id": "train_0226",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0059",
+        "train_0230",
+        "train_0151"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1890
+    },
+    {
+      "id": "train_0001",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0363",
+        "train_0243",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 1,
+      "additional_tokens": 1381
+    },
+    {
+      "id": "train_0001",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0082",
+        "train_0008",
+        "train_0002"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 5,
+      "covered_names": 1,
+      "additional_tokens": 1833
+    },
+    {
+      "id": "train_0001",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0082",
+        "train_0008",
+        "train_0002"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 5,
+      "covered_names": 1,
+      "additional_tokens": 1833
+    },
+    {
+      "id": "train_0001",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0363",
+        "train_0082",
+        "train_0008"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1995
+    },
+    {
+      "id": "train_1266",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0920",
+        "train_1208",
+        "train_1003"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1482
+    },
+    {
+      "id": "train_1266",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1025",
+        "train_0634",
+        "train_0534"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1709
+    },
+    {
+      "id": "train_1266",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1025",
+        "train_0634",
+        "train_0534"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1709
+    },
+    {
+      "id": "train_1266",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0920",
+        "train_1025",
+        "train_0634"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1717
+    },
+    {
+      "id": "train_1716",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0963",
+        "train_0486",
+        "train_1185"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1671
+    },
+    {
+      "id": "train_1716",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1188",
+        "train_0624",
+        "train_0828"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1826
+    },
+    {
+      "id": "train_1716",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1188",
+        "train_0624",
+        "train_0828"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1826
+    },
+    {
+      "id": "train_1716",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0963",
+        "train_1188",
+        "train_0828"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1931
+    },
+    {
+      "id": "train_1634",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1360",
+        "train_1003",
+        "train_1026"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1729
+    },
+    {
+      "id": "train_1634",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1360",
+        "train_0920",
+        "train_1310"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1590
+    },
+    {
+      "id": "train_1634",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1360",
+        "train_1310",
+        "train_1208"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1513
+    },
+    {
+      "id": "train_1634",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1360",
+        "train_0920",
+        "train_1310"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1590
+    },
+    {
+      "id": "train_0194",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0154",
+        "train_0363",
+        "train_0336"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1886
+    },
+    {
+      "id": "train_0194",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0026",
+        "train_0040",
+        "train_0326"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1957
+    },
+    {
+      "id": "train_0194",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0026",
+        "train_0040",
+        "train_0326"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1957
+    },
+    {
+      "id": "train_0194",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0154",
+        "train_0026",
+        "train_0028"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 2024
+    },
+    {
+      "id": "train_0971",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1510",
+        "train_0341",
+        "train_0268"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1745
+    },
+    {
+      "id": "train_0971",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1208",
+        "train_1310",
+        "train_0920"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1506
+    },
+    {
+      "id": "train_0971",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1208",
+        "train_1310",
+        "train_0920"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1506
+    },
+    {
+      "id": "train_0971",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1510",
+        "train_1208",
+        "train_1310"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1870
+    },
+    {
+      "id": "train_1670",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0879",
+        "train_0506",
+        "train_0513"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1787
+    },
+    {
+      "id": "train_1670",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0879",
+        "train_0506",
+        "train_0513"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1787
+    },
+    {
+      "id": "train_1670",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0879",
+        "train_0506",
+        "train_0513"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1787
+    },
+    {
+      "id": "train_1670",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0879",
+        "train_0506",
+        "train_0513"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1787
+    },
+    {
+      "id": "train_0307",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0076",
+        "train_0202",
+        "train_0219"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1968
+    },
+    {
+      "id": "train_0307",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0202",
+        "train_0159",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1895
+    },
+    {
+      "id": "train_0307",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0202",
+        "train_0159",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1895
+    },
+    {
+      "id": "train_0307",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0076",
+        "train_0202",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1907
+    },
+    {
+      "id": "train_0369",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0217",
+        "train_0336",
+        "train_0350"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1533
+    },
+    {
+      "id": "train_0369",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0269",
+        "train_0243",
+        "train_0068"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1622
+    },
+    {
+      "id": "train_0369",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0269",
+        "train_0243",
+        "train_0068"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1622
+    },
+    {
+      "id": "train_0369",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0217",
+        "train_0269",
+        "train_0243"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1644
+    },
+    {
+      "id": "train_1711",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0902",
+        "train_0858",
+        "train_1242"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1111
+    },
+    {
+      "id": "train_1711",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0554",
+        "train_1403",
+        "train_1156"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 2045
+    },
+    {
+      "id": "train_1711",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0554",
+        "train_1403",
+        "train_1156"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 2045
+    },
+    {
+      "id": "train_1711",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0902",
+        "train_0554",
+        "train_1403"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1977
+    },
+    {
+      "id": "train_1608",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0068",
+        "train_0993",
+        "train_0693"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1221
+    },
+    {
+      "id": "train_1608",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0008",
+        "train_0278",
+        "train_0248"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1846
+    },
+    {
+      "id": "train_1608",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0008",
+        "train_0278",
+        "train_0248"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1846
+    },
+    {
+      "id": "train_1608",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0068",
+        "train_0008",
+        "train_0278"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1891
+    },
+    {
+      "id": "train_1704",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0068",
+        "train_0115",
+        "train_0341"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1413
+    },
+    {
+      "id": "train_1704",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0919",
+        "train_0824",
+        "train_0760"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1321
+    },
+    {
+      "id": "train_1704",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0919",
+        "train_0824",
+        "train_0760"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1321
+    },
+    {
+      "id": "train_1704",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0068",
+        "train_0919",
+        "train_0824"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1379
+    },
+    {
+      "id": "train_0333",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0125",
+        "train_0350",
+        "train_0255"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 5,
+      "covered_names": 1,
+      "additional_tokens": 1714
+    },
+    {
+      "id": "train_0333",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1678
+    },
+    {
+      "id": "train_0333",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1678
+    },
+    {
+      "id": "train_0333",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0125",
+        "train_0112",
+        "train_0151"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1688
+    },
+    {
+      "id": "train_1748",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1256",
+        "train_1426",
+        "train_0878"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1991
+    },
+    {
+      "id": "train_1748",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0731",
+        "train_0771",
+        "train_0543"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1951
+    },
+    {
+      "id": "train_1748",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0731",
+        "train_0771",
+        "train_0543"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1951
+    },
+    {
+      "id": "train_1748",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1256",
+        "train_0731",
+        "train_0771"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1807
+    },
+    {
+      "id": "train_1712",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1208",
+        "train_1025",
+        "train_0341"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1507
+    },
+    {
+      "id": "train_1712",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1543",
+        "train_1403",
+        "train_0043"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1892
+    },
+    {
+      "id": "train_1712",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1543",
+        "train_1403",
+        "train_1405"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 2002
+    },
+    {
+      "id": "train_1712",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1208",
+        "train_1543",
+        "train_0743"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1725
+    },
+    {
+      "id": "train_0445",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0491",
+        "train_0558",
+        "train_0490"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1778
+    },
+    {
+      "id": "train_0445",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0531",
+        "train_0459",
+        "train_0532"
+      ],
+      "empty_demos": 3,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 778
+    },
+    {
+      "id": "train_0445",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0531",
+        "train_1206",
+        "train_0879"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1240
+    },
+    {
+      "id": "train_0445",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0491",
+        "train_0531",
+        "train_0459"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1001
+    },
+    {
+      "id": "train_0377",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0123",
+        "train_0391",
+        "train_0314"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 2028
+    },
+    {
+      "id": "train_0377",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0076",
+        "train_0193",
+        "train_1242"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1915
+    },
+    {
+      "id": "train_0377",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0076",
+        "train_0193"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1696
+    },
+    {
+      "id": "train_0377",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0123",
+        "train_0076",
+        "train_1004"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2019
+    },
+    {
+      "id": "train_0105",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0085",
+        "train_0152",
+        "train_0243"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1889
+    },
+    {
+      "id": "train_0105",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0193",
+        "train_0076",
+        "train_1505"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2019
+    },
+    {
+      "id": "train_0105",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0193",
+        "train_0076",
+        "train_1505"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2019
+    },
+    {
+      "id": "train_0105",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0085",
+        "train_0193",
+        "train_1505"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2017
+    },
+    {
+      "id": "train_0111",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0362",
+        "train_0068",
+        "train_0217"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1839
+    },
+    {
+      "id": "train_0111",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0193",
+        "train_0085",
+        "train_0606"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1947
+    },
+    {
+      "id": "train_0111",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0193",
+        "train_0085",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2014
+    },
+    {
+      "id": "train_0111",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0362",
+        "train_0193",
+        "train_1587"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2002
+    },
+    {
+      "id": "train_1475",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1557",
+        "train_0490",
+        "train_0431"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1474
+    },
+    {
+      "id": "train_1475",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0925",
+        "train_0625",
+        "train_1557"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 2002
+    },
+    {
+      "id": "train_1475",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0925",
+        "train_0625",
+        "train_1557"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 2002
+    },
+    {
+      "id": "train_1475",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1557",
+        "train_0925",
+        "train_0625"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 2002
+    },
+    {
+      "id": "train_0393",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0341",
+        "train_0140",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1784
+    },
+    {
+      "id": "train_0393",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0269",
+        "train_0152",
+        "train_0345"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1583
+    },
+    {
+      "id": "train_0393",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0269",
+        "train_0152",
+        "train_0345"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1583
+    },
+    {
+      "id": "train_0393",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0341",
+        "train_0269",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1460
+    },
+    {
+      "id": "train_0290",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0314",
+        "train_0162",
+        "train_0341"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1841
+    },
+    {
+      "id": "train_0290",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0014",
+        "train_0202",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1889
+    },
+    {
+      "id": "train_0290",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0014",
+        "train_0202",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1889
+    },
+    {
+      "id": "train_0290",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0314",
+        "train_0014",
+        "train_0632"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 2039
+    },
+    {
+      "id": "train_0209",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0154",
+        "train_0314",
+        "train_0059"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 4,
+      "additional_tokens": 1999
+    },
+    {
+      "id": "train_0209",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0151",
+        "train_0112",
+        "train_0317"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1673
+    },
+    {
+      "id": "train_0209",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0151",
+        "train_0112",
+        "train_0317"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1673
+    },
+    {
+      "id": "train_0209",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0154",
+        "train_0151",
+        "train_0112"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1908
+    },
+    {
+      "id": "train_0292",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0336",
+        "train_0362",
+        "train_0363"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1813
+    },
+    {
+      "id": "train_0292",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0800",
+        "train_0176",
+        "train_0363"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 2024
+    },
+    {
+      "id": "train_0292",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0800",
+        "train_0176",
+        "train_0363"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 2024
+    },
+    {
+      "id": "train_0292",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0336",
+        "train_0800",
+        "train_0008"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1923
+    },
+    {
+      "id": "train_1735",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1231",
+        "train_0219",
+        "train_0278"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1764
+    },
+    {
+      "id": "train_1735",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0490",
+        "train_0625",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1536
+    },
+    {
+      "id": "train_1735",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0490",
+        "train_0625",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1536
+    },
+    {
+      "id": "train_1735",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1231",
+        "train_0490",
+        "train_0625"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 2022
+    },
+    {
+      "id": "train_0323",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0391",
+        "train_0039",
+        "train_0163"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1965
+    },
+    {
+      "id": "train_0323",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0798"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1868
+    },
+    {
+      "id": "train_0323",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0798"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1868
+    },
+    {
+      "id": "train_0323",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0391",
+        "train_0163",
+        "train_0798"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1810
+    },
+    {
+      "id": "train_0084",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0154",
+        "train_0411",
+        "train_0123"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 2029
+    },
+    {
+      "id": "train_0084",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0193",
+        "train_0085",
+        "train_1242"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1913
+    },
+    {
+      "id": "train_0084",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0193",
+        "train_0085",
+        "train_0653"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1971
+    },
+    {
+      "id": "train_0084",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0154",
+        "train_0193",
+        "train_1242"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1880
+    },
+    {
+      "id": "train_0397",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0162",
+        "train_0006",
+        "train_0314"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1769
+    },
+    {
+      "id": "train_0397",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0217",
+        "train_1076",
+        "train_0047"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1634
+    },
+    {
+      "id": "train_0397",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0217",
+        "train_1076",
+        "train_0047"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1634
+    },
+    {
+      "id": "train_0397",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0162",
+        "train_0217",
+        "train_1076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 3,
+      "additional_tokens": 1833
+    },
+    {
+      "id": "train_1652",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0925",
+        "train_1188",
+        "train_0968"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1896
+    },
+    {
+      "id": "train_1652",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0925",
+        "train_0611",
+        "train_0278"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1741
+    },
+    {
+      "id": "train_1652",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0925",
+        "train_0611",
+        "train_0278"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1741
+    },
+    {
+      "id": "train_1652",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0925",
+        "train_0611",
+        "train_0278"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1741
+    },
+    {
+      "id": "train_1599",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1433",
+        "train_0326",
+        "train_1426"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1989
+    },
+    {
+      "id": "train_1599",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1502",
+        "train_1006",
+        "train_1386"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1787
+    },
+    {
+      "id": "train_1599",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1502",
+        "train_1006",
+        "train_1386"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1787
+    },
+    {
+      "id": "train_1599",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1433",
+        "train_1502",
+        "train_1386"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1737
+    },
+    {
+      "id": "train_1320",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0854",
+        "train_0841",
+        "train_0872"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1883
+    },
+    {
+      "id": "train_1320",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0533",
+        "train_0329",
+        "train_0275"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1991
+    },
+    {
+      "id": "train_1320",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0533",
+        "train_0329",
+        "train_0275"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1991
+    },
+    {
+      "id": "train_1320",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0854",
+        "train_0533",
+        "train_0329"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1846
+    },
+    {
+      "id": "train_1219",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0938",
+        "train_1088",
+        "train_1411"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1863
+    },
+    {
+      "id": "train_1219",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0442",
+        "train_1411",
+        "train_0626"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1792
+    },
+    {
+      "id": "train_1219",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0442",
+        "train_1411",
+        "train_0626"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1792
+    },
+    {
+      "id": "train_1219",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0938",
+        "train_0442",
+        "train_1411"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1539
+    },
+    {
+      "id": "train_0280",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0176",
+        "train_0295",
+        "train_0341"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1996
+    },
+    {
+      "id": "train_0280",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0047",
+        "train_0042",
+        "train_1154"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1949
+    },
+    {
+      "id": "train_0280",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0047",
+        "train_0042",
+        "train_1154"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1949
+    },
+    {
+      "id": "train_0280",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0176",
+        "train_0047",
+        "train_0042"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1967
+    },
+    {
+      "id": "train_1720",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1403",
+        "train_1294",
+        "train_1019"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1762
+    },
+    {
+      "id": "train_1720",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1256",
+        "train_0731",
+        "train_0803"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1698
+    },
+    {
+      "id": "train_1720",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1256",
+        "train_0731",
+        "train_0803"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1698
+    },
+    {
+      "id": "train_1720",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1403",
+        "train_1256",
+        "train_0731"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1935
+    },
+    {
+      "id": "train_0012",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0269",
+        "train_0314",
+        "train_0076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 1,
+      "additional_tokens": 1954
+    },
+    {
+      "id": "train_0012",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0030",
+        "train_1367",
+        "train_0891"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 5,
+      "covered_names": 5,
+      "additional_tokens": 1826
+    },
+    {
+      "id": "train_0012",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0030",
+        "train_1367",
+        "train_0891"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 5,
+      "covered_names": 5,
+      "additional_tokens": 1826
+    },
+    {
+      "id": "train_0012",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0269",
+        "train_0030",
+        "train_1367"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 5,
+      "covered_names": 5,
+      "additional_tokens": 1852
+    },
+    {
+      "id": "train_1214",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0556",
+        "train_0432",
+        "train_0629"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1549
+    },
+    {
+      "id": "train_1214",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1006",
+        "train_1097",
+        "train_1359"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1800
+    },
+    {
+      "id": "train_1214",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1006",
+        "train_1097",
+        "train_1359"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1800
+    },
+    {
+      "id": "train_1214",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0556",
+        "train_1006",
+        "train_1097"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1665
+    },
+    {
+      "id": "train_1362",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0642",
+        "train_1169",
+        "train_0686"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1579
+    },
+    {
+      "id": "train_1362",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0919",
+        "train_0532",
+        "train_0823"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1317
+    },
+    {
+      "id": "train_1362",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0919",
+        "train_0532",
+        "train_0823"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1317
+    },
+    {
+      "id": "train_1362",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0642",
+        "train_0919",
+        "train_0532"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1420
+    },
+    {
+      "id": "train_0365",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0269",
+        "train_0140",
+        "train_0268"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1919
+    },
+    {
+      "id": "train_0365",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0269",
+        "train_0243",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1591
+    },
+    {
+      "id": "train_0365",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0269",
+        "train_0243",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1591
+    },
+    {
+      "id": "train_0365",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0269",
+        "train_0243",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1591
+    },
+    {
+      "id": "train_1074",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1510",
+        "train_0895",
+        "train_0981"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1681
+    },
+    {
+      "id": "train_1074",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0686",
+        "train_1185",
+        "train_1522"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1084
+    },
+    {
+      "id": "train_1074",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0686",
+        "train_1522",
+        "train_1159"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1524
+    },
+    {
+      "id": "train_1074",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1510",
+        "train_0686",
+        "train_1185"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1299
+    },
+    {
+      "id": "train_1682",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0268",
+        "train_0363",
+        "train_0243"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1554
+    },
+    {
+      "id": "train_1682",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1012",
+        "train_0453",
+        "train_0668"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 2045
+    },
+    {
+      "id": "train_1682",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1012",
+        "train_0453",
+        "train_0668"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 2045
+    },
+    {
+      "id": "train_1682",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0268",
+        "train_1012",
+        "train_0453"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1907
+    },
+    {
+      "id": "train_0378",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0154",
+        "train_0176",
+        "train_0182"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1912
+    },
+    {
+      "id": "train_0378",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0154",
+        "train_0128",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1974
+    },
+    {
+      "id": "train_0378",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0154",
+        "train_0128",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1974
+    },
+    {
+      "id": "train_0378",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0154",
+        "train_0128",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1974
+    },
+    {
+      "id": "train_0972",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0151",
+        "train_0152",
+        "train_0059"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1660
+    },
+    {
+      "id": "train_0972",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1505",
+        "train_1097",
+        "train_0997"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 804
+    },
+    {
+      "id": "train_0972",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1505",
+        "train_1097",
+        "train_0632"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1224
+    },
+    {
+      "id": "train_0972",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0151",
+        "train_1505",
+        "train_1097"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1104
+    },
+    {
+      "id": "train_1733",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1360",
+        "train_0764",
+        "train_0444"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1691
+    },
+    {
+      "id": "train_1733",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0668",
+        "train_0453",
+        "train_0894"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1951
+    },
+    {
+      "id": "train_1733",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0668",
+        "train_0453",
+        "train_0894"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1951
+    },
+    {
+      "id": "train_1733",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1360",
+        "train_0668",
+        "train_0453"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1958
+    },
+    {
+      "id": "train_0257",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0269",
+        "train_0268",
+        "train_0076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 1895
+    },
+    {
+      "id": "train_0257",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_0019"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1836
+    },
+    {
+      "id": "train_0257",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_0019"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1836
+    },
+    {
+      "id": "train_0257",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0269",
+        "train_0136",
+        "train_1016"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2025
+    },
+    {
+      "id": "train_1661",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1367",
+        "train_1025",
+        "train_0314"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1975
+    },
+    {
+      "id": "train_1661",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1300",
+        "train_1080",
+        "train_1067"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1735
+    },
+    {
+      "id": "train_1661",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1300",
+        "train_1080",
+        "train_1067"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1735
+    },
+    {
+      "id": "train_1661",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1367",
+        "train_1300",
+        "train_1067"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 0,
+      "covered_names": 0,
+      "additional_tokens": 1679
+    },
+    {
+      "id": "train_1651",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0030",
+        "train_0287",
+        "train_0279"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1985
+    },
+    {
+      "id": "train_1651",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0196",
+        "train_0287",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1844
+    },
+    {
+      "id": "train_1651",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0196",
+        "train_0287",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1844
+    },
+    {
+      "id": "train_1651",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0030",
+        "train_0196",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1810
+    },
+    {
+      "id": "train_0390",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0314",
+        "train_0268",
+        "train_0269"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1618
+    },
+    {
+      "id": "train_0390",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0336",
+        "train_0153",
+        "train_0162"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1999
+    },
+    {
+      "id": "train_0390",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0336",
+        "train_0153",
+        "train_0162"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1999
+    },
+    {
+      "id": "train_0390",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0314",
+        "train_0336",
+        "train_0153"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1698
+    },
+    {
+      "id": "train_0165",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0193",
+        "train_0176",
+        "train_0182"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1941
+    },
+    {
+      "id": "train_0165",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0176",
+        "train_0128",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1931
+    },
+    {
+      "id": "train_0165",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0176",
+        "train_0128",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1931
+    },
+    {
+      "id": "train_0165",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0193",
+        "train_0176",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1950
+    },
+    {
+      "id": "train_0376",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0227",
+        "train_0341",
+        "train_0314"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1829
+    },
+    {
+      "id": "train_0376",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0190",
+        "train_1395",
+        "train_0892"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1967
+    },
+    {
+      "id": "train_0376",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0190",
+        "train_1395",
+        "train_0892"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1967
+    },
+    {
+      "id": "train_0376",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0227",
+        "train_0190",
+        "train_0686"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1952
+    },
+    {
+      "id": "train_0262",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0006",
+        "train_0391",
+        "train_0269"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1612
+    },
+    {
+      "id": "train_0262",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0345",
+        "train_0152",
+        "train_0042"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1572
+    },
+    {
+      "id": "train_0262",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0345",
+        "train_0152",
+        "train_0042"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1572
+    },
+    {
+      "id": "train_0262",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0006",
+        "train_0345",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1374
+    },
+    {
+      "id": "train_0119",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0006",
+        "train_0140",
+        "train_0391"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 3,
+      "additional_tokens": 1936
+    },
+    {
+      "id": "train_0119",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0416"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2032
+    },
+    {
+      "id": "train_0119",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0416"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2032
+    },
+    {
+      "id": "train_0119",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0006",
+        "train_0163",
+        "train_0049"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1876
+    },
+    {
+      "id": "train_0135",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0336",
+        "train_0085",
+        "train_0268"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1918
+    },
+    {
+      "id": "train_0135",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0269",
+        "train_0859",
+        "train_0068"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1545
+    },
+    {
+      "id": "train_0135",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0269",
+        "train_0859",
+        "train_0068"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1545
+    },
+    {
+      "id": "train_0135",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0336",
+        "train_0269",
+        "train_0859"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1573
+    },
+    {
+      "id": "train_1317",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0301",
+        "train_0153",
+        "train_0341"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1339
+    },
+    {
+      "id": "train_1317",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1546",
+        "train_0634",
+        "train_1242"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1185
+    },
+    {
+      "id": "train_1317",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1546",
+        "train_0634",
+        "train_1242"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1185
+    },
+    {
+      "id": "train_1317",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0301",
+        "train_1546",
+        "train_0634"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1321
+    },
+    {
+      "id": "train_1591",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0938",
+        "train_0062",
+        "train_0373"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1567
+    },
+    {
+      "id": "train_1591",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0486",
+        "train_1397",
+        "train_1076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1929
+    },
+    {
+      "id": "train_1591",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0486",
+        "train_1397",
+        "train_1076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1929
+    },
+    {
+      "id": "train_1591",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0938",
+        "train_0486",
+        "train_1397"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1762
+    },
+    {
+      "id": "train_1753",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1003",
+        "train_1490",
+        "train_0268"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1781
+    },
+    {
+      "id": "train_1753",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0125",
+        "train_1412",
+        "train_0006"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1736
+    },
+    {
+      "id": "train_1753",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0125",
+        "train_1412",
+        "train_0006"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1736
+    },
+    {
+      "id": "train_1753",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1003",
+        "train_0125",
+        "train_1412"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 2027
+    },
+    {
+      "id": "train_0071",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0314",
+        "train_0336",
+        "train_0362"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1871
+    },
+    {
+      "id": "train_0071",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0268",
+        "train_0363",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1526
+    },
+    {
+      "id": "train_0071",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0268",
+        "train_0363",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1526
+    },
+    {
+      "id": "train_0071",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0314",
+        "train_0268",
+        "train_0363"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1583
+    },
+    {
+      "id": "train_0325",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0314",
+        "train_0059",
+        "train_0163"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 4,
+      "additional_tokens": 1940
+    },
+    {
+      "id": "train_0325",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1678
+    },
+    {
+      "id": "train_0325",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1678
+    },
+    {
+      "id": "train_0325",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0314",
+        "train_0112",
+        "train_0151"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 4,
+      "additional_tokens": 1666
+    },
+    {
+      "id": "train_1749",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1417",
+        "train_1003",
+        "train_0854"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1975
+    },
+    {
+      "id": "train_1749",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1417",
+        "train_1329",
+        "train_0890"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1867
+    },
+    {
+      "id": "train_1749",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1417",
+        "train_1329",
+        "train_0890"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1867
+    },
+    {
+      "id": "train_1749",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1417",
+        "train_1329",
+        "train_0890"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1867
+    },
+    {
+      "id": "train_1617",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1286",
+        "train_0939",
+        "train_1078"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1874
+    },
+    {
+      "id": "train_1617",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1566",
+        "train_1381",
+        "train_0526"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2021
+    },
+    {
+      "id": "train_1617",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1566",
+        "train_1381",
+        "train_0526"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2021
+    },
+    {
+      "id": "train_1617",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1286",
+        "train_1566",
+        "train_1381"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2041
+    },
+    {
+      "id": "train_1332",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0907",
+        "train_0809",
+        "train_0886"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1968
+    },
+    {
+      "id": "train_1332",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0919",
+        "train_1135",
+        "train_0692"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1289
+    },
+    {
+      "id": "train_1332",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0919",
+        "train_1135",
+        "train_0692"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1289
+    },
+    {
+      "id": "train_1332",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0907",
+        "train_0919",
+        "train_1135"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1341
+    },
+    {
+      "id": "train_0240",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0182",
+        "train_0269",
+        "train_0336"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1450
+    },
+    {
+      "id": "train_0240",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0363",
+        "train_0268",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1526
+    },
+    {
+      "id": "train_0240",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0363",
+        "train_0268",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1526
+    },
+    {
+      "id": "train_0240",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0182",
+        "train_0363",
+        "train_0268"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1354
+    },
+    {
+      "id": "train_0265",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0314",
+        "train_0268",
+        "train_0269"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1618
+    },
+    {
+      "id": "train_0265",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0314",
+        "train_0336",
+        "train_0004"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1852
+    },
+    {
+      "id": "train_0265",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0314",
+        "train_0336",
+        "train_0004"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1852
+    },
+    {
+      "id": "train_0265",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0314",
+        "train_0336",
+        "train_0004"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1852
+    },
+    {
+      "id": "train_0309",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0006",
+        "train_0268",
+        "train_0269"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1386
+    },
+    {
+      "id": "train_0309",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0949",
+        "train_1438",
+        "train_1395"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1996
+    },
+    {
+      "id": "train_0309",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0949",
+        "train_1438",
+        "train_1395"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1996
+    },
+    {
+      "id": "train_0309",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0006",
+        "train_0949",
+        "train_1438"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1660
+    },
+    {
+      "id": "train_0412",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0268",
+        "train_0269",
+        "train_0059"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1675
+    },
+    {
+      "id": "train_0412",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1367",
+        "train_0059",
+        "train_0891"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1839
+    },
+    {
+      "id": "train_0412",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1367",
+        "train_0059",
+        "train_0891"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1839
+    },
+    {
+      "id": "train_0412",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0268",
+        "train_1367",
+        "train_0059"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 3,
+      "additional_tokens": 1829
+    },
+    {
+      "id": "train_0186",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0268",
+        "train_0152",
+        "train_0269"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1561
+    },
+    {
+      "id": "train_0186",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0326",
+        "train_0026",
+        "train_0040"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1957
+    },
+    {
+      "id": "train_0186",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0326",
+        "train_0026",
+        "train_0040"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1957
+    },
+    {
+      "id": "train_0186",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0268",
+        "train_0326",
+        "train_0026"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 4,
+      "additional_tokens": 1801
+    },
+    {
+      "id": "train_0360",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0002",
+        "train_0373",
+        "train_0202"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 2043
+    },
+    {
+      "id": "train_0360",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0314",
+        "train_0031",
+        "train_0066"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1309
+    },
+    {
+      "id": "train_0360",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0314",
+        "train_0031",
+        "train_0066"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1309
+    },
+    {
+      "id": "train_0360",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0002",
+        "train_0314",
+        "train_0031"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1288
+    },
+    {
+      "id": "train_1414",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1510",
+        "train_0268",
+        "train_0269"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1882
+    },
+    {
+      "id": "train_1414",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1287",
+        "train_1510",
+        "train_0938"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1883
+    },
+    {
+      "id": "train_1414",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1287",
+        "train_1510",
+        "train_0938"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1883
+    },
+    {
+      "id": "train_1414",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1510",
+        "train_1287",
+        "train_0938"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1883
+    },
+    {
+      "id": "train_0025",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0314",
+        "train_0295",
+        "train_0341"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 4,
+      "additional_tokens": 1797
+    },
+    {
+      "id": "train_0025",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0037"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1843
+    },
+    {
+      "id": "train_0025",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0037"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1843
+    },
+    {
+      "id": "train_0025",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0314",
+        "train_0002",
+        "train_0128"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 4,
+      "additional_tokens": 1732
+    },
+    {
+      "id": "train_0204",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0154",
+        "train_0176",
+        "train_0182"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 0,
+      "additional_tokens": 1912
+    },
+    {
+      "id": "train_0204",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1678
+    },
+    {
+      "id": "train_0204",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1678
+    },
+    {
+      "id": "train_0204",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0154",
+        "train_0112",
+        "train_0151"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1908
+    },
+    {
+      "id": "train_0399",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0269",
+        "train_0085",
+        "train_0268"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1893
+    },
+    {
+      "id": "train_0399",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0066",
+        "train_0061",
+        "train_0301"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1115
+    },
+    {
+      "id": "train_0399",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0066",
+        "train_0061",
+        "train_0301"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1115
+    },
+    {
+      "id": "train_0399",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0269",
+        "train_0066",
+        "train_0061"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1289
+    },
+    {
+      "id": "train_0392",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0020",
+        "train_0140",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 2036
+    },
+    {
+      "id": "train_0392",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0363",
+        "train_0268",
+        "train_0425"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1660
+    },
+    {
+      "id": "train_0392",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0363",
+        "train_0268",
+        "train_0425"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1660
+    },
+    {
+      "id": "train_0392",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0020",
+        "train_0363",
+        "train_0268"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1850
+    },
+    {
+      "id": "train_1641",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0350",
+        "train_0255",
+        "train_0123"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1853
+    },
+    {
+      "id": "train_1641",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0896",
+        "train_0823",
+        "train_0583"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1895
+    },
+    {
+      "id": "train_1641",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0896",
+        "train_0823",
+        "train_0583"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1895
+    },
+    {
+      "id": "train_1641",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0350",
+        "train_0896",
+        "train_0823"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1550
+    },
+    {
+      "id": "train_1184",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0182",
+        "train_0268",
+        "train_0269"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1389
+    },
+    {
+      "id": "train_1184",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1078",
+        "train_1381",
+        "train_1023"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1546
+    },
+    {
+      "id": "train_1184",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1078",
+        "train_1381",
+        "train_1023"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1546
+    },
+    {
+      "id": "train_1184",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0182",
+        "train_1078",
+        "train_1381"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1575
+    },
+    {
+      "id": "train_0716",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0687",
+        "train_0735",
+        "train_0602"
+      ],
+      "empty_demos": 3,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 655
+    },
+    {
+      "id": "train_0716",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0888",
+        "train_0486",
+        "train_1512"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1826
+    },
+    {
+      "id": "train_0716",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0888",
+        "train_0486",
+        "train_1512"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1826
+    },
+    {
+      "id": "train_0716",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0687",
+        "train_0888",
+        "train_0486"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1453
+    },
+    {
+      "id": "train_0288",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0362",
+        "train_0020",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 1904
+    },
+    {
+      "id": "train_0288",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0136",
+        "train_1016",
+        "train_0788"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1918
+    },
+    {
+      "id": "train_0288",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0136",
+        "train_1016",
+        "train_0634"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2021
+    },
+    {
+      "id": "train_0288",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0362",
+        "train_0136",
+        "train_0788"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2015
+    },
+    {
+      "id": "train_0244",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0176",
+        "train_0295",
+        "train_0350"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1991
+    },
+    {
+      "id": "train_0244",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0363",
+        "train_0425",
+        "train_0243"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1690
+    },
+    {
+      "id": "train_0244",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0363",
+        "train_0425",
+        "train_0243"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1690
+    },
+    {
+      "id": "train_0244",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0176",
+        "train_0363",
+        "train_0425"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1918
+    },
+    {
+      "id": "train_0310",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0279",
+        "train_0362",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 1812
+    },
+    {
+      "id": "train_0310",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1870
+    },
+    {
+      "id": "train_0310",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1870
+    },
+    {
+      "id": "train_0310",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0279",
+        "train_0136",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1813
+    },
+    {
+      "id": "train_0221",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0317",
+        "train_0336",
+        "train_0362"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1878
+    },
+    {
+      "id": "train_0221",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0190",
+        "train_0949",
+        "train_0317"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1973
+    },
+    {
+      "id": "train_0221",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0190",
+        "train_0949",
+        "train_0317"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1973
+    },
+    {
+      "id": "train_0221",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0317",
+        "train_0190",
+        "train_0949"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1973
+    },
+    {
+      "id": "train_0406",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0176",
+        "train_0154",
+        "train_0350"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1976
+    },
+    {
+      "id": "train_0406",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0176",
+        "train_0154",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1921
+    },
+    {
+      "id": "train_0406",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0176",
+        "train_0154",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1921
+    },
+    {
+      "id": "train_0406",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0176",
+        "train_0154",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1921
+    },
+    {
+      "id": "train_0199",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0411",
+        "train_0391",
+        "train_0362"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1962
+    },
+    {
+      "id": "train_0199",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0140",
+        "train_0275",
+        "train_0533"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2002
+    },
+    {
+      "id": "train_0199",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0140",
+        "train_0275",
+        "train_0533"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2002
+    },
+    {
+      "id": "train_0199",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0411",
+        "train_0140",
+        "train_0548"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1897
+    },
+    {
+      "id": "train_0212",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0154",
+        "train_0193",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 1993
+    },
+    {
+      "id": "train_0212",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1870
+    },
+    {
+      "id": "train_0212",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0136",
+        "train_1150"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1644
+    },
+    {
+      "id": "train_0212",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0154",
+        "train_0136",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1892
+    },
+    {
+      "id": "train_0293",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0193",
+        "train_0176",
+        "train_0350"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 2005
+    },
+    {
+      "id": "train_0293",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0008",
+        "train_0154",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 1,
+      "additional_tokens": 1760
+    },
+    {
+      "id": "train_0293",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0008",
+        "train_0154",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 1,
+      "additional_tokens": 1760
+    },
+    {
+      "id": "train_0293",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0193",
+        "train_0008",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 1,
+      "additional_tokens": 1789
+    },
+    {
+      "id": "train_1432",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1433",
+        "train_1428",
+        "train_0867"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1756
+    },
+    {
+      "id": "train_1432",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1502",
+        "train_1526",
+        "train_0825"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1943
+    },
+    {
+      "id": "train_1432",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1502",
+        "train_1526",
+        "train_0825"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1943
+    },
+    {
+      "id": "train_1432",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1433",
+        "train_1502",
+        "train_0886"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 2042
+    },
+    {
+      "id": "train_0188",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0068",
+        "train_0269",
+        "train_0048"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1486
+    },
+    {
+      "id": "train_0188",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0193",
+        "train_0534",
+        "train_0031"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1671
+    },
+    {
+      "id": "train_0188",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0193",
+        "train_0534",
+        "train_0031"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1671
+    },
+    {
+      "id": "train_0188",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0068",
+        "train_0193",
+        "train_0534"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1837
+    },
+    {
+      "id": "train_0211",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0269",
+        "train_0268",
+        "train_0076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 1895
+    },
+    {
+      "id": "train_0211",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1870
+    },
+    {
+      "id": "train_0211",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1870
+    },
+    {
+      "id": "train_0211",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0269",
+        "train_0136",
+        "train_1016"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2025
+    },
+    {
+      "id": "train_1631",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0925",
+        "train_1091",
+        "train_0749"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1693
+    },
+    {
+      "id": "train_1631",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1417",
+        "train_0890",
+        "train_0624"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1868
+    },
+    {
+      "id": "train_1631",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1417",
+        "train_0890",
+        "train_0624"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1868
+    },
+    {
+      "id": "train_1631",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0925",
+        "train_1417",
+        "train_0890"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1879
+    },
+    {
+      "id": "train_0424",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0243",
+        "train_0314",
+        "train_0295"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1928
+    },
+    {
+      "id": "train_0424",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0314",
+        "train_0082",
+        "train_0217"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 2011
+    },
+    {
+      "id": "train_0424",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0314",
+        "train_0082",
+        "train_0217"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 2011
+    },
+    {
+      "id": "train_0424",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0243",
+        "train_0314",
+        "train_0082"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1986
+    },
+    {
+      "id": "train_0282",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0314",
+        "train_0295",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 4,
+      "additional_tokens": 1900
+    },
+    {
+      "id": "train_0282",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0128",
+        "train_0002",
+        "train_0082"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 2047
+    },
+    {
+      "id": "train_0282",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0128",
+        "train_0002",
+        "train_0082"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 2047
+    },
+    {
+      "id": "train_0282",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0314",
+        "train_0128",
+        "train_0002"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 4,
+      "additional_tokens": 1732
+    },
+    {
+      "id": "train_0147",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0269",
+        "train_0336",
+        "train_0037"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1790
+    },
+    {
+      "id": "train_0147",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0648",
+        "train_0140",
+        "train_0039"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1963
+    },
+    {
+      "id": "train_0147",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0648",
+        "train_0140",
+        "train_0039"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1963
+    },
+    {
+      "id": "train_0147",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0269",
+        "train_0648",
+        "train_0140"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 2025
+    },
+    {
+      "id": "train_1402",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1397",
+        "train_0858",
+        "train_0904"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1618
+    },
+    {
+      "id": "train_1402",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1397",
+        "train_1499",
+        "train_1076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 2023
+    },
+    {
+      "id": "train_1402",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1397",
+        "train_1499",
+        "train_1076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 2023
+    },
+    {
+      "id": "train_1402",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1397",
+        "train_1499",
+        "train_1076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 2023
+    },
+    {
+      "id": "train_0238",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0154",
+        "train_0295",
+        "train_0182"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1970
+    },
+    {
+      "id": "train_0238",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0193",
+        "train_0076",
+        "train_0532"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2025
+    },
+    {
+      "id": "train_0238",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0193",
+        "train_0076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1696
+    },
+    {
+      "id": "train_0238",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0154",
+        "train_0193",
+        "train_0532"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1990
+    },
+    {
+      "id": "train_0189",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0193",
+        "train_0176",
+        "train_0182"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 0,
+      "additional_tokens": 1941
+    },
+    {
+      "id": "train_0189",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0317"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1673
+    },
+    {
+      "id": "train_0189",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0317"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1673
+    },
+    {
+      "id": "train_0189",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0193",
+        "train_0112",
+        "train_0151"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1937
+    },
+    {
+      "id": "train_0996",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0373",
+        "train_0363",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1882
+    },
+    {
+      "id": "train_0996",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1078",
+        "train_1023",
+        "train_1381"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 1,
+      "additional_tokens": 1546
+    },
+    {
+      "id": "train_0996",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1078",
+        "train_1023",
+        "train_1381"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 1,
+      "additional_tokens": 1546
+    },
+    {
+      "id": "train_0996",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0373",
+        "train_1078",
+        "train_1023"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1769
+    },
+    {
+      "id": "train_0408",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0362",
+        "train_0085",
+        "train_0301"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 3,
+      "additional_tokens": 1947
+    },
+    {
+      "id": "train_0408",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2034
+    },
+    {
+      "id": "train_0408",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2034
+    },
+    {
+      "id": "train_0408",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0362",
+        "train_0163",
+        "train_0411"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1978
+    },
+    {
+      "id": "train_1676",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1154",
+        "train_1433",
+        "train_1395"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 2046
+    },
+    {
+      "id": "train_1676",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0949",
+        "train_1438",
+        "train_1395"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1996
+    },
+    {
+      "id": "train_1676",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0949",
+        "train_1438",
+        "train_1395"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1996
+    },
+    {
+      "id": "train_1676",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1154",
+        "train_0949",
+        "train_1395"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1952
+    },
+    {
+      "id": "train_1653",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0048",
+        "train_0934",
+        "train_0227"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 2001
+    },
+    {
+      "id": "train_1653",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1417",
+        "train_1305",
+        "train_0859"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1984
+    },
+    {
+      "id": "train_1653",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1417",
+        "train_1305",
+        "train_0859"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1984
+    },
+    {
+      "id": "train_1653",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0048",
+        "train_1417",
+        "train_1305"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1925
+    },
+    {
+      "id": "train_1537",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1510",
+        "train_0085",
+        "train_1149"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1967
+    },
+    {
+      "id": "train_1537",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1249",
+        "train_0896",
+        "train_0653"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1744
+    },
+    {
+      "id": "train_1537",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1249",
+        "train_0896",
+        "train_0653"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1744
+    },
+    {
+      "id": "train_1537",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1510",
+        "train_1249",
+        "train_0653"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1915
+    },
+    {
+      "id": "train_0150",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0350",
+        "train_0085",
+        "train_0176"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 2009
+    },
+    {
+      "id": "train_0150",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1870
+    },
+    {
+      "id": "train_0150",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0136",
+        "train_1150"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1644
+    },
+    {
+      "id": "train_0150",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0350",
+        "train_0136",
+        "train_1150"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2031
+    },
+    {
+      "id": "train_1431",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1360",
+        "train_1490",
+        "train_1089"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1728
+    },
+    {
+      "id": "train_1431",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0606",
+        "train_0871",
+        "train_0683"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1378
+    },
+    {
+      "id": "train_1431",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0606",
+        "train_0871",
+        "train_0683"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1378
+    },
+    {
+      "id": "train_1431",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1360",
+        "train_0606",
+        "train_0871"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1555
+    },
+    {
+      "id": "train_0379",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0269",
+        "train_0006",
+        "train_0268"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 1386
+    },
+    {
+      "id": "train_0379",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0049",
+        "train_0230",
+        "train_0798"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1858
+    },
+    {
+      "id": "train_0379",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0049",
+        "train_0230",
+        "train_0798"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1858
+    },
+    {
+      "id": "train_0379",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0269",
+        "train_0049",
+        "train_0501"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1916
+    },
+    {
+      "id": "train_0256",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0314",
+        "train_0268",
+        "train_0269"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1618
+    },
+    {
+      "id": "train_0256",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0028",
+        "train_0033",
+        "train_0193"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1927
+    },
+    {
+      "id": "train_0256",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0028",
+        "train_0033",
+        "train_0193"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1927
+    },
+    {
+      "id": "train_0256",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0314",
+        "train_0028",
+        "train_0033"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1656
+    },
+    {
+      "id": "train_1668",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0202",
+        "train_0217",
+        "train_0336"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1964
+    },
+    {
+      "id": "train_1668",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0248",
+        "train_0611",
+        "train_0788"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1265
+    },
+    {
+      "id": "train_1668",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0248",
+        "train_0611",
+        "train_0002"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1175
+    },
+    {
+      "id": "train_1668",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0202",
+        "train_0248",
+        "train_0611"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1661
+    },
+    {
+      "id": "train_0436",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0879",
+        "train_0900",
+        "train_0513"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1807
+    },
+    {
+      "id": "train_0436",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0537",
+        "train_0468",
+        "train_0513"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 2003
+    },
+    {
+      "id": "train_0436",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0537",
+        "train_0468",
+        "train_0513"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 2003
+    },
+    {
+      "id": "train_0436",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0879",
+        "train_0537",
+        "train_0468"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1929
+    },
+    {
+      "id": "train_0070",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0154",
+        "train_0295",
+        "train_0182"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1970
+    },
+    {
+      "id": "train_0070",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0076",
+        "train_0085",
+        "train_1505"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2023
+    },
+    {
+      "id": "train_0070",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0076",
+        "train_0085",
+        "train_1505"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2023
+    },
+    {
+      "id": "train_0070",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0154",
+        "train_0076",
+        "train_1505"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1990
+    },
+    {
+      "id": "train_1598",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0140",
+        "train_0363",
+        "train_0243"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1914
+    },
+    {
+      "id": "train_1598",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1428",
+        "train_0459",
+        "train_0824"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1386
+    },
+    {
+      "id": "train_1598",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1428",
+        "train_0459",
+        "train_0268"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1540
+    },
+    {
+      "id": "train_1598",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0140",
+        "train_1428",
+        "train_0459"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1900
+    },
+    {
+      "id": "train_1728",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0720",
+        "train_0741",
+        "train_0640"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1516
+    },
+    {
+      "id": "train_1728",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1262",
+        "train_1127",
+        "train_1247"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1639
+    },
+    {
+      "id": "train_1728",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1262",
+        "train_1127",
+        "train_1247"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1639
+    },
+    {
+      "id": "train_1728",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0720",
+        "train_1262",
+        "train_1127"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 1,
+      "additional_tokens": 1702
+    },
+    {
+      "id": "train_0346",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0202",
+        "train_0154",
+        "train_0219"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 1933
+    },
+    {
+      "id": "train_0346",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0798"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1868
+    },
+    {
+      "id": "train_0346",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0798"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1868
+    },
+    {
+      "id": "train_0346",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0202",
+        "train_0163",
+        "train_0798"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1909
+    },
+    {
+      "id": "train_1632",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0123",
+        "train_0006",
+        "train_0391"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1796
+    },
+    {
+      "id": "train_1632",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1384",
+        "train_1412",
+        "train_1441"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1433
+    },
+    {
+      "id": "train_1632",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1384",
+        "train_1412",
+        "train_1441"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1433
+    },
+    {
+      "id": "train_1632",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0123",
+        "train_1384",
+        "train_1412"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1853
+    },
+    {
+      "id": "train_0258",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0154",
+        "train_0295",
+        "train_0182"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1970
+    },
+    {
+      "id": "train_0258",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0159",
+        "train_0202",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1895
+    },
+    {
+      "id": "train_0258",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0159",
+        "train_0202",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1895
+    },
+    {
+      "id": "train_0258",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0154",
+        "train_0159",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1871
+    },
+    {
+      "id": "train_0382",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0154",
+        "train_0037",
+        "train_0219"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1778
+    },
+    {
+      "id": "train_0382",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0159",
+        "train_0202",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1895
+    },
+    {
+      "id": "train_0382",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0159",
+        "train_0202",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1895
+    },
+    {
+      "id": "train_0382",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0154",
+        "train_0159",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1871
+    },
+    {
+      "id": "train_0065",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0176",
+        "train_0154",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1909
+    },
+    {
+      "id": "train_0065",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0037"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1843
+    },
+    {
+      "id": "train_0065",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0037"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1843
+    },
+    {
+      "id": "train_0065",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0176",
+        "train_0002",
+        "train_0128"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 2,
+      "additional_tokens": 1931
+    },
+    {
+      "id": "train_0179",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0176",
+        "train_0059",
+        "train_0112"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1962
+    },
+    {
+      "id": "train_0179",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0151",
+        "train_0112",
+        "train_0064"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1678
+    },
+    {
+      "id": "train_0179",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0151",
+        "train_0112",
+        "train_0064"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1678
+    },
+    {
+      "id": "train_0179",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0176",
+        "train_0151",
+        "train_0112"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 5,
+      "covered_names": 3,
+      "additional_tokens": 1865
+    },
+    {
+      "id": "train_0312",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0278",
+        "train_0345",
+        "train_0163"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 2025
+    },
+    {
+      "id": "train_0312",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1395",
+        "train_0949",
+        "train_1438"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1996
+    },
+    {
+      "id": "train_0312",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1395",
+        "train_0949",
+        "train_1438"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1996
+    },
+    {
+      "id": "train_0312",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0278",
+        "train_1395",
+        "train_0949"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1950
+    },
+    {
+      "id": "train_1500",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0048",
+        "train_1080",
+        "train_0020"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1989
+    },
+    {
+      "id": "train_1500",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1397",
+        "train_0486",
+        "train_0687"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1745
+    },
+    {
+      "id": "train_1500",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1397",
+        "train_0486",
+        "train_0497"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 2027
+    },
+    {
+      "id": "train_1500",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0048",
+        "train_1397",
+        "train_0486"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 2,
+      "additional_tokens": 1928
+    },
+    {
+      "id": "train_0145",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0314",
+        "train_0059",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1421
+    },
+    {
+      "id": "train_0145",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1367",
+        "train_0798",
+        "train_0152"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1534
+    },
+    {
+      "id": "train_0145",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1367",
+        "train_0152",
+        "train_0151"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 3,
+      "additional_tokens": 1734
+    },
+    {
+      "id": "train_0145",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0314",
+        "train_1367",
+        "train_0798"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1591
+    },
+    {
+      "id": "train_0414",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0373",
+        "train_0363",
+        "train_0152"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 1882
+    },
+    {
+      "id": "train_0414",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0047",
+        "train_0269",
+        "train_0159"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2044
+    },
+    {
+      "id": "train_0414",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0047",
+        "train_0269",
+        "train_0159"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2044
+    },
+    {
+      "id": "train_0414",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0373",
+        "train_0047",
+        "train_1076"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 2,
+      "additional_tokens": 1935
+    },
+    {
+      "id": "train_1271",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1428",
+        "train_0064",
+        "train_0112"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1962
+    },
+    {
+      "id": "train_1271",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0523",
+        "train_1075",
+        "train_0151"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 2037
+    },
+    {
+      "id": "train_1271",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0523",
+        "train_1075",
+        "train_0151"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 2037
+    },
+    {
+      "id": "train_1271",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1428",
+        "train_0523",
+        "train_0151"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1992
+    },
+    {
+      "id": "train_0684",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0629",
+        "train_0825",
+        "train_0798"
+      ],
+      "empty_demos": 2,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1165
+    },
+    {
+      "id": "train_0684",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0437",
+        "train_0913",
+        "train_0824"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1437
+    },
+    {
+      "id": "train_0684",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0437",
+        "train_0913",
+        "train_0824"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1437
+    },
+    {
+      "id": "train_0684",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0629",
+        "train_0437",
+        "train_0913"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 1,
+      "covered_names": 0,
+      "additional_tokens": 1626
+    },
+    {
+      "id": "train_1626",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0992",
+        "train_0993",
+        "train_1256"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1380
+    },
+    {
+      "id": "train_1626",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_1256",
+        "train_0606",
+        "train_0559"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1481
+    },
+    {
+      "id": "train_1626",
+      "arm": "quota",
+      "selected_ids": [
+        "train_1256",
+        "train_0606",
+        "train_0559"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1481
+    },
+    {
+      "id": "train_1626",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0992",
+        "train_1256",
+        "train_0606"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 1,
+      "additional_tokens": 1409
+    },
+    {
+      "id": "train_0407",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0411",
+        "train_0202",
+        "train_0006"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 1660
+    },
+    {
+      "id": "train_0407",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0049",
+        "train_0163",
+        "train_0416"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2032
+    },
+    {
+      "id": "train_0407",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0049",
+        "train_0163",
+        "train_0416"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2032
+    },
+    {
+      "id": "train_0407",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0411",
+        "train_0049",
+        "train_0163"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 4,
+      "additional_tokens": 2034
+    },
+    {
+      "id": "train_1746",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1543",
+        "train_0039",
+        "train_1023"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1689
+    },
+    {
+      "id": "train_1746",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0992",
+        "train_1286",
+        "train_0991"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1581
+    },
+    {
+      "id": "train_1746",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0992",
+        "train_1286",
+        "train_0991"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1581
+    },
+    {
+      "id": "train_1746",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1543",
+        "train_0992",
+        "train_1286"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 1,
+      "additional_tokens": 1968
+    },
+    {
+      "id": "train_1379",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1080",
+        "train_0140",
+        "train_0036"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 0,
+      "additional_tokens": 1852
+    },
+    {
+      "id": "train_1379",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0715",
+        "train_0694",
+        "train_0825"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1798
+    },
+    {
+      "id": "train_1379",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0715",
+        "train_0694",
+        "train_0825"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1798
+    },
+    {
+      "id": "train_1379",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1080",
+        "train_0715",
+        "train_0825"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 1860
+    },
+    {
+      "id": "train_0195",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0159",
+        "train_0314",
+        "train_0336"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 0,
+      "additional_tokens": 1967
+    },
+    {
+      "id": "train_0195",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0050",
+        "train_0039",
+        "train_0125"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1379
+    },
+    {
+      "id": "train_0195",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0050",
+        "train_0039",
+        "train_0125"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1379
+    },
+    {
+      "id": "train_0195",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0159",
+        "train_0050",
+        "train_0039"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 2,
+      "covered_names": 2,
+      "additional_tokens": 1622
+    },
+    {
+      "id": "train_1602",
+      "arm": "E5",
+      "selected_ids": [
+        "train_1329",
+        "train_1426",
+        "train_1417"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 4,
+      "covered_names": 0,
+      "additional_tokens": 2027
+    },
+    {
+      "id": "train_1602",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0798",
+        "train_1428",
+        "train_0651"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 1,
+      "additional_tokens": 1546
+    },
+    {
+      "id": "train_1602",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0798",
+        "train_1428",
+        "train_0651"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 1,
+      "additional_tokens": 1546
+    },
+    {
+      "id": "train_1602",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_1329",
+        "train_0798",
+        "train_1428"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 4,
+      "covered_names": 1,
+      "additional_tokens": 1788
+    },
+    {
+      "id": "train_0380",
+      "arm": "E5",
+      "selected_ids": [
+        "train_0193",
+        "train_0176",
+        "train_0341"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2010
+    },
+    {
+      "id": "train_0380",
+      "arm": "BM25",
+      "selected_ids": [
+        "train_0295",
+        "train_0176",
+        "train_1587"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2018
+    },
+    {
+      "id": "train_0380",
+      "arm": "quota",
+      "selected_ids": [
+        "train_0295",
+        "train_0176",
+        "train_1587"
+      ],
+      "empty_demos": 1,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2018
+    },
+    {
+      "id": "train_0380",
+      "arm": "anchor",
+      "selected_ids": [
+        "train_0193",
+        "train_0295",
+        "train_0007"
+      ],
+      "empty_demos": 0,
+      "wanted_names": 3,
+      "covered_names": 3,
+      "additional_tokens": 2004
+    }
+  ]
+}

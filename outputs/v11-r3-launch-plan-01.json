@@ -1,0 +1,81 @@
+{
+  "created_at": "2026-11-05T01:04:15+00:00",
+  "parts": [
+    {
+      "part": 0,
+      "job": "v11-r3-pilot64-part0-01",
+      "output": "outputs/v11-r3-pilot64-part0-01",
+      "supervisor": "outputs/v11-r3-pilot64-part0-01-supervisor",
+      "maximum_seconds": 2700,
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_rationalize.py",
+        "--job",
+        "v11-r3-pilot64-part0-01",
+        "--part",
+        "0",
+        "--output",
+        "outputs/v11-r3-pilot64-part0-01"
+      ]
+    },
+    {
+      "part": 1,
+      "job": "v11-r3-pilot64-part1-01",
+      "output": "outputs/v11-r3-pilot64-part1-01",
+      "supervisor": "outputs/v11-r3-pilot64-part1-01-supervisor",
+      "maximum_seconds": 2700,
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_rationalize.py",
+        "--job",
+        "v11-r3-pilot64-part1-01",
+        "--part",
+        "1",
+        "--output",
+        "outputs/v11-r3-pilot64-part1-01"
+      ]
+    },
+    {
+      "part": 2,
+      "job": "v11-r3-pilot64-part2-01",
+      "output": "outputs/v11-r3-pilot64-part2-01",
+      "supervisor": "outputs/v11-r3-pilot64-part2-01-supervisor",
+      "maximum_seconds": 2700,
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_rationalize.py",
+        "--job",
+        "v11-r3-pilot64-part2-01",
+        "--part",
+        "2",
+        "--output",
+        "outputs/v11-r3-pilot64-part2-01"
+      ]
+    },
+    {
+      "part": 3,
+      "job": "v11-r3-pilot64-part3-01",
+      "output": "outputs/v11-r3-pilot64-part3-01",
+      "supervisor": "outputs/v11-r3-pilot64-part3-01-supervisor",
+      "maximum_seconds": 2700,
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_rationalize.py",
+        "--job",
+        "v11-r3-pilot64-part3-01",
+        "--part",
+        "3",
+        "--output",
+        "outputs/v11-r3-pilot64-part3-01"
+      ]
+    }
+  ],
+  "plan": "outputs/v11-r3-pilot-plan-01.json",
+  "plan_sha256": "99e9d8f8e41b0b75e3a7794eed3ffca5470e5fb5f774d3633d2f1c15cfc2770a",
+  "source_sha256": "4475ccf0bb01dcbfb850199870c1c7c3867cc37a1c7727828ffea728afac1fc4",
+  "cpu2": "outputs/v11-r3-cpu2-roundtrip-03.json",
+  "first_slot": "After P BM25audio and any R1audio eligible under frozen gold>=1 gate",
+  "single_mac_model": true,
+  "collect_only_after_four_complete": "scripts/r11_collect_rationalization.py",
+  "no_automatic_expansion": true
+}

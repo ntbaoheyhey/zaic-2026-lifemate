@@ -1,0 +1,218 @@
+{
+  "time": "2026-11-05T11:18:49+00:00",
+  "job": "v11-r3-expand-part1-01",
+  "input_trajectories": 180,
+  "trajectories": 176,
+  "source_count": 165,
+  "no_call_trajectories": 26,
+  "non_gold_reviewed": 32,
+  "excluded": [
+    "train_0480:r3:4",
+    "train_1023:r3:3",
+    "train_0622:r3:1",
+    "train_0681:r3:4"
+  ],
+  "decisions": [
+    {
+      "id": "train_0734:r3:1",
+      "row_sha256": "8068d97bb60692d0d5a548fd2987457bb8dab028d379f4f57d67ce4d7b9b343a",
+      "keep": true,
+      "reason": "Same book-pickup task and exact due time; added đi/cuốn sách is a faithful paraphrase."
+    },
+    {
+      "id": "train_0734:r3:4",
+      "row_sha256": "ac9a9e28e12504b515331a02bc092c9542d93f8d40a3edf9627481e9fe2b329a",
+      "keep": true,
+      "reason": "Same book-pickup task and exact due time; added đi/cuốn sách is a faithful paraphrase."
+    },
+    {
+      "id": "train_1162:r3:2",
+      "row_sha256": "9af868162488c0ee96839e18a7b6eee6b92230f886579b7637cd1dcd02e277ac",
+      "keep": true,
+      "reason": "Same recipient and supported Hanoi3-0 match result at Hàng Đẫy; wording changes preserve score/result."
+    },
+    {
+      "id": "train_1162:r3:4",
+      "row_sha256": "88ef74bdba82801634250bb585612092b2d894b286d0f592533696ed2f1357b9",
+      "keep": true,
+      "reason": "Same recipient and supported Hanoi3-0 match result at Hàng Đẫy; wording changes preserve score/result."
+    },
+    {
+      "id": "train_0177:r3:1",
+      "row_sha256": "13a4fe8c37bada642b731b446ea161356437905f39969aeab5e70941c5a91730",
+      "keep": true,
+      "reason": "Message preserves đến rồi thì gọi tôi; nha is explicitly in the current request."
+    },
+    {
+      "id": "train_1663:r3:1",
+      "row_sha256": "42f16f531f6170c600fa23dab91c94989f2153e8a520ddd22d0f694118ef5055",
+      "keep": true,
+      "reason": "Task identifies Nexora Fiber from the current request and history; autopay arguments unchanged."
+    },
+    {
+      "id": "train_0130:r3:2",
+      "row_sha256": "bb9b78b273fdf996916d496f7eb316732f127d1fbd66449ffcf7e2c31eec4474",
+      "keep": true,
+      "reason": "Only independent forecast/calendar reads reordered; all mutations and conditional branch preserved."
+    },
+    {
+      "id": "train_1157:r3:1",
+      "row_sha256": "959ed5bb207ddfa52863d280725ca6d688dff04524ad498f1a9c60b403109187",
+      "keep": true,
+      "reason": "Only two independent upstairs light-off actions reordered; IDs and power states unchanged."
+    },
+    {
+      "id": "train_0745:r3:1",
+      "row_sha256": "ec5b7fd816adb2816320d39d4a6f818410a9003f78072196511e6d852d9cc208",
+      "keep": true,
+      "reason": "Only title/content capitalization and terminal punctuation differ from explicitly requested note."
+    },
+    {
+      "id": "train_0745:r3:3",
+      "row_sha256": "44bc26cb7bd56b69aa0c4c5a26454255c0ebbb2e53ac1241a89580b8bc8a560e",
+      "keep": true,
+      "reason": "Only title/content capitalization and terminal punctuation differ from explicitly requested note."
+    },
+    {
+      "id": "train_0304:r3:1",
+      "row_sha256": "098c17613f2164422ad0f11dc28f2ce9187758b783c277f5cb5500dd87f56d1b",
+      "keep": true,
+      "reason": "Added dạ dày refers to medication named in same current request; reminder time unchanged."
+    },
+    {
+      "id": "train_1057:r3:4",
+      "row_sha256": "e2e30c6ae199fcd112fdc4d9408672fe48b6855a3fd86bcd92d1a94dde7d1623",
+      "keep": true,
+      "reason": "Same podcast and latest episode title retained; descriptive prefix preserves requested note content."
+    },
+    {
+      "id": "train_0837:r3:1",
+      "row_sha256": "24759c289f6bf1b0f81fa69051d77691b0eb26491c50adf953b67e9c5c3d1ec2",
+      "keep": true,
+      "reason": "Same550000budget,600000actual and50000difference for Long Biên September electricity."
+    },
+    {
+      "id": "train_0771:r3:2",
+      "row_sha256": "ef1db932cfa7fcb5d22e5be7e57234896fef632562c69d1fdb3bf98412609ea2",
+      "keep": true,
+      "reason": "Same purifier ID,off action and23:15time; descriptive title uses supported42W/time."
+    },
+    {
+      "id": "train_0303:r3:1",
+      "row_sha256": "188316bff210d15e2be3ffce8e509e280385ca54e6c307b7c91b710c32d2b6f3",
+      "keep": true,
+      "reason": "Same paid-internet notification and recipient; month is explicitly requested."
+    },
+    {
+      "id": "train_0480:r3:4",
+      "row_sha256": "af359bd90d55390b6e245ae754c92b6de1a0491ce51900c793537602ab972f65",
+      "keep": false,
+      "reason": "REJECT: outgoing message includes Nhắn Zalo cho chị ấy là, leaking the command into the recipient message."
+    },
+    {
+      "id": "train_0344:r3:4",
+      "row_sha256": "d456dda9267e0268bc85a4babc7bb7e195f2ac5b27c22e91bf37373e43315915",
+      "keep": true,
+      "reason": "Independent chat membership read reordered around restaurant/menu reads; dependency and order quantity unchanged."
+    },
+    {
+      "id": "train_1023:r3:3",
+      "row_sha256": "8df545846bbb33abfdeabb4c263d7b4bfdc04aaf429f78cea35702d90b57e9c6",
+      "keep": false,
+      "reason": "REJECT: location cổng nhà returns cameras=[]; it fails to inspect the intended cổng camera despite full scorer/hash success."
+    },
+    {
+      "id": "train_0622:r3:1",
+      "row_sha256": "5c4914c5a7a056171b2138e18ba6ce39b701053e162049227fc95a23ec49c814",
+      "keep": false,
+      "reason": "REJECT: note title includes cho chị, an instruction recipient phrase rather than the requested Tổng kết họp title."
+    },
+    {
+      "id": "train_0681:r3:4",
+      "row_sha256": "b13c76d4d6d3041daa8c1203068a2c592852dca341b9e5c7e174c86c1101aa40",
+      "keep": false,
+      "reason": "REJECT: draft adds Chào anh/Anh đã hủy attribution to an unspecified recipient; cancellation fact is known but added agency/recipient role is not grounded. Signature name is grounded in profile."
+    },
+    {
+      "id": "train_1318:r3:2",
+      "row_sha256": "0c4128bfdfe997c31351831d3b451da4d90dbc391667b974289b3d36791dd28c",
+      "keep": true,
+      "reason": "Same alarm time and Thu Trang ticket-buying action; lottery context supported by adjacent result request."
+    },
+    {
+      "id": "train_0100:r3:2",
+      "row_sha256": "8bb238d73bbeb260470080979c49ce15b27820be7bdbbee764605c18d53cef94",
+      "keep": true,
+      "reason": "Same paid-internet notification; chị and current month grounded in current request."
+    },
+    {
+      "id": "train_0100:r3:3",
+      "row_sha256": "4e9b695c6a92643dabdd470cafac684862b0e745df86f5f82fd86a9174292b18",
+      "keep": true,
+      "reason": "Same paid-internet notification; chị and current month grounded in current request."
+    },
+    {
+      "id": "train_0042:r3:2",
+      "row_sha256": "109aa7ef609184308f60e360f5715bd54075fe2914c8da4cdd7aeba8f2db566c",
+      "keep": true,
+      "reason": "Independent contacts read and alarm creation reordered; ambiguous contact still triggers clarification."
+    },
+    {
+      "id": "train_0433:r3:1",
+      "row_sha256": "e53a5cf69194d5ec1cf5b7b58e864fb3259f90aea3133add1a19b0f6548dcd4e",
+      "keep": true,
+      "reason": "Same umbrella reminder/time; weather condition grounded in prior weather read and user conditional."
+    },
+    {
+      "id": "train_0162:r3:2",
+      "row_sha256": "e665169ed5490971acb1094a2fbe12e58faf3a6e093ae991c7c3a9bf23d5569d",
+      "keep": true,
+      "reason": "đi đổ xăng faithfully matches current request; time and later clarification unchanged."
+    },
+    {
+      "id": "train_0217:r3:3",
+      "row_sha256": "6191efdf23fef6f9bd438dab36d1af2a2e54bd163dea9903e98c3257ef259840",
+      "keep": true,
+      "reason": "đi đổ xăng faithfully matches current request; time and later clarification unchanged."
+    },
+    {
+      "id": "train_0782:r3:1",
+      "row_sha256": "04b4f619bcb4144e829a3639824053ec79d1cc870c5d8cfe3b65fae3dbb74dcf",
+      "keep": true,
+      "reason": "User only requests informing Mai if balcony door remains open; notification preserves this without adding gold-only close request."
+    },
+    {
+      "id": "train_0411:r3:1",
+      "row_sha256": "6f12198e8009f84bc229869310ef17abf711f5309f7be521b414ec3945a7a006",
+      "keep": true,
+      "reason": "bán vàng faithfully matches current request; exact conditional branch/time preserved."
+    },
+    {
+      "id": "train_0833:r3:2",
+      "row_sha256": "8a7856aef867e454c817cad04d8649c1da815d245c64b9305f1b1af323fa3d07",
+      "keep": true,
+      "reason": "Same locked-front-door notification to Hoa after successful lock action; stylistic particles only."
+    },
+    {
+      "id": "train_0647:r3:1",
+      "row_sha256": "be97d86230207cc911b71a34a43dde3188c95d454322d88ab73afe0a3bd1f461",
+      "keep": true,
+      "reason": "Same article title and summary; added Láng Hạ location is supported by history article observation."
+    },
+    {
+      "id": "train_0647:r3:4",
+      "row_sha256": "dcbadbb43476b632454e43b805baac1188039989d7286357f6ba9bff4d2974ed",
+      "keep": true,
+      "reason": "Same article title and summary; added Láng Hạ location is supported by history article observation."
+    }
+  ],
+  "input_sha256": {
+    "outputs/v11-r3-expand-part1-collection-01/stripped-trajectories.jsonl": "fbaddc5ad6a8462a6083ba17e9fbc83623a962bedd98adb17773d7ee57f63bc9",
+    "outputs/v11-r3-expand-part1-collection-01/report.json": "f8e40d9dacd97fb29b11c6200e5624e7e07758203af664c8baaa8c36fab3eb5b",
+    "outputs/v11-r3-expand-part1-semantic-review-01.json": "5762bc7c62b7cadf9cb80bbb692717a16e42da2a2c9390736453520788fa407e"
+  },
+  "files_sha256": {
+    "outputs/v11-r3-expand-part1-curated-01/trajectories.jsonl": "53ecc00a35bebaa97d552f59e1108992be9154f989e02ce73c8aa558601b5893"
+  },
+  "scope": "Explicit local TRAIN semantic review; unmodified retained targets; no change to pilot gate or measured CUDA yield; no model-quality claim."
+}

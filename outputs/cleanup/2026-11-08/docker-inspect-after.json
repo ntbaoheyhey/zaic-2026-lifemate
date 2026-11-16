@@ -1,0 +1,322 @@
+[
+  {
+    "Id": "sha256:a9dc02103d34c37eafa7cf7f392c295283bc6855da04ec67a59eee480a1df82e",
+    "RepoTags": [
+      "lifemate:pipeline-03-v16-cleanup"
+    ],
+    "RepoDigests": [
+      "lifemate@sha256:a9dc02103d34c37eafa7cf7f392c295283bc6855da04ec67a59eee480a1df82e"
+    ],
+    "Comment": "buildkit.dockerfile.v0",
+    "Created": "2026-11-07T16:37:26.492647135Z",
+    "Config": {
+      "Env": [
+        "PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NVARCH=x86_64",
+        "NVIDIA_REQUIRE_CUDA=cuda>=13.0 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566 brand=unknown,driver>=570,driver<571 brand=grid,driver>=570,driver<571 brand=tesla,driver>=570,driver<571 brand=nvidia,driver>=570,driver<571 brand=quadro,driver>=570,driver<571 brand=quadrortx,driver>=570,driver<571 brand=nvidiartx,driver>=570,driver<571 brand=vapps,driver>=570,driver<571 brand=vpc,driver>=570,driver<571 brand=vcs,driver>=570,driver<571 brand=vws,driver>=570,driver<571 brand=cloudgaming,driver>=570,driver<571 brand=unknown,driver>=575,driver<576 brand=grid,driver>=575,driver<576 brand=tesla,driver>=575,driver<576 brand=nvidia,driver>=575,driver<576 brand=quadro,driver>=575,driver<576 brand=quadrortx,driver>=575,driver<576 brand=nvidiartx,driver>=575,driver<576 brand=vapps,driver>=575,driver<576 brand=vpc,driver>=575,driver<576 brand=vcs,driver>=575,driver<576 brand=vws,driver>=575,driver<576 brand=cloudgaming,driver>=575,driver<576",
+        "NV_CUDA_CUDART_VERSION=13.0.96-1",
+        "CUDA_VERSION=13.0.2",
+        "LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
+        "NVIDIA_VISIBLE_DEVICES=all",
+        "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+        "NV_CUDA_LIB_VERSION=13.0.2-1",
+        "NV_NVTX_VERSION=13.0.85-1",
+        "NV_LIBNPP_VERSION=13.0.1.2-1",
+        "NV_LIBNPP_PACKAGE=libnpp-13-0=13.0.1.2-1",
+        "NV_LIBCUSPARSE_VERSION=12.6.3.3-1",
+        "NV_LIBCUBLAS_PACKAGE_NAME=libcublas-13-0",
+        "NV_LIBCUBLAS_VERSION=13.1.0.3-1",
+        "NV_LIBCUBLAS_PACKAGE=libcublas-13-0=13.1.0.3-1",
+        "NV_LIBNCCL_PACKAGE_NAME=libnccl2",
+        "NV_LIBNCCL_PACKAGE_VERSION=2.28.3-1",
+        "NCCL_VERSION=2.28.3-1",
+        "NV_LIBNCCL_PACKAGE=libnccl2=2.28.3-1+cuda13.0",
+        "NVIDIA_PRODUCT_NAME=CUDA",
+        "NV_CUDNN_VERSION=9.14.0.64-1",
+        "NV_CUDNN_PACKAGE_NAME=libcudnn9-cuda-13",
+        "NV_CUDNN_PACKAGE=libcudnn9-cuda-13=9.14.0.64-1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONUNBUFFERED=1",
+        "HF_HUB_OFFLINE=1",
+        "TRANSFORMERS_OFFLINE=1",
+        "TOKENIZERS_PARALLELISM=false",
+        "CUDA_VISIBLE_DEVICES=0",
+        "LIFEMATE_DATA_ROOT=/data"
+      ],
+      "Entrypoint": [
+        "python",
+        "/opt/lifemate/cuda_release_entrypoint.py",
+        "--release",
+        "/opt/lifemate/release.json",
+        "--output",
+        "/result/submission.jsonl"
+      ],
+      "WorkingDir": "/opt/lifemate",
+      "Labels": {
+        "com.nvidia.cudnn.version": "9.14.0.64-1",
+        "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>",
+        "org.opencontainers.image.ref.name": "ubuntu",
+        "org.opencontainers.image.title": "pipeline-03 main MMR ASR2",
+        "org.opencontainers.image.version": "24.04"
+      }
+    },
+    "Architecture": "amd64",
+    "Os": "linux",
+    "Size": 32702336114,
+    "RootFS": {
+      "Type": "layers",
+      "Layers": [
+        "sha256:073ec47a8c22dcaa4d6e5758799ccefe2f9bde943685830b1bf6fd2395f5eabc",
+        "sha256:18241330a2d180465d0b9868e4978456293d37da715de2f313ba08862da2aab1",
+        "sha256:b5c4de646bbad7dd50f917376023047d99ff9a1e806943dd86799e933b6a6294",
+        "sha256:dab2da33fe40a74d9faf939b829b701aa6cfc6b4502ff68fcf716fd2973697ac",
+        "sha256:b7ec8fd7c485bbedbe64cbc5a7a810ceabb9156e95c83ba60596ddb9b4955d48",
+        "sha256:22df1df9d58183ec065e0fa94fcd40cb766996112c4bab9cc71a31641b35e786",
+        "sha256:3c02fbcccafe1992dbe02745dc79732859f6a23ec5018ee0a25a3ca6b2bd7b74",
+        "sha256:48371d64208fb38d456b6b0ad8c40f72545e9bccacf0669bb84dbacb4f33951f",
+        "sha256:9bc297f160204a5b832f1ad00d94228b41ed65aeb7f12bab2ca35f0efdd0e05f",
+        "sha256:847478a678dcd635aadddf0e5219b5aa8d02ea99b1d681c44f6fc7064cc2f7fd",
+        "sha256:73a4b56b5f797bb887b06b4f97a5e0f4669a52ab1cd8c08f84b2550f2865fd4c",
+        "sha256:fce42899c05c12162f3c500afdd06f1fb1bfea5d4e4498af5f26bb6769a7413e",
+        "sha256:6739674e5755071f4becf6a117364d2a5bca93bb774ad947df645a21540740f1",
+        "sha256:24e92c96949b13cf51e4f037cea849d2943df711229b2ea2f06c078fc752f11e",
+        "sha256:01615e2316272f9b88b82f0acb3d7e6d39320edeaa055ef13c370884a32eecbf",
+        "sha256:01c6a03420b75caea73ebca1b6d58331230e4580c2c519c77d2b53a6a583b482",
+        "sha256:a7c1bfe843f13003d11473843cf32b5a0f41866ae6ece5bf861f65e2b79971d0",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:7eae62d736b2d6b84ed863f35924f70192b865ed005e21ae8fb6ce110a3f33cd",
+        "sha256:3eb3616d625ea0b85ac398ed5947e7492cea93a4641fc267b4b702e8082b6666",
+        "sha256:c60fc3a9f46a069582f55419ff023b234777ba21e8080b00f17947e96df6ba96",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ]
+    },
+    "Metadata": {
+      "LastTagTime": "2026-11-07T16:50:34.556979722Z"
+    },
+    "Descriptor": {
+      "mediaType": "application/vnd.oci.image.index.v1+json",
+      "digest": "sha256:a9dc02103d34c37eafa7cf7f392c295283bc6855da04ec67a59eee480a1df82e",
+      "size": 856
+    },
+    "Identity": {
+      "Build": [
+        {
+          "Ref": "ldmfw1pd3us4iwm54ym31wl6q",
+          "CreatedAt": "2026-11-07T16:50:34.559663055Z"
+        }
+      ]
+    }
+  },
+  {
+    "Id": "sha256:ee8f9579f2e2833acc0f3cdc527e6ff5f69903176a081df234630e0f5e630730",
+    "RepoTags": [
+      "lifemate:pipeline-03-main-mmr"
+    ],
+    "RepoDigests": [
+      "lifemate@sha256:ee8f9579f2e2833acc0f3cdc527e6ff5f69903176a081df234630e0f5e630730"
+    ],
+    "Comment": "buildkit.dockerfile.v0",
+    "Created": "2026-11-05T12:27:28.219597044Z",
+    "Config": {
+      "Env": [
+        "PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NVARCH=x86_64",
+        "NVIDIA_REQUIRE_CUDA=cuda>=13.0 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566 brand=unknown,driver>=570,driver<571 brand=grid,driver>=570,driver<571 brand=tesla,driver>=570,driver<571 brand=nvidia,driver>=570,driver<571 brand=quadro,driver>=570,driver<571 brand=quadrortx,driver>=570,driver<571 brand=nvidiartx,driver>=570,driver<571 brand=vapps,driver>=570,driver<571 brand=vpc,driver>=570,driver<571 brand=vcs,driver>=570,driver<571 brand=vws,driver>=570,driver<571 brand=cloudgaming,driver>=570,driver<571 brand=unknown,driver>=575,driver<576 brand=grid,driver>=575,driver<576 brand=tesla,driver>=575,driver<576 brand=nvidia,driver>=575,driver<576 brand=quadro,driver>=575,driver<576 brand=quadrortx,driver>=575,driver<576 brand=nvidiartx,driver>=575,driver<576 brand=vapps,driver>=575,driver<576 brand=vpc,driver>=575,driver<576 brand=vcs,driver>=575,driver<576 brand=vws,driver>=575,driver<576 brand=cloudgaming,driver>=575,driver<576",
+        "NV_CUDA_CUDART_VERSION=13.0.96-1",
+        "CUDA_VERSION=13.0.2",
+        "LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
+        "NVIDIA_VISIBLE_DEVICES=all",
+        "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+        "NV_CUDA_LIB_VERSION=13.0.2-1",
+        "NV_NVTX_VERSION=13.0.85-1",
+        "NV_LIBNPP_VERSION=13.0.1.2-1",
+        "NV_LIBNPP_PACKAGE=libnpp-13-0=13.0.1.2-1",
+        "NV_LIBCUSPARSE_VERSION=12.6.3.3-1",
+        "NV_LIBCUBLAS_PACKAGE_NAME=libcublas-13-0",
+        "NV_LIBCUBLAS_VERSION=13.1.0.3-1",
+        "NV_LIBCUBLAS_PACKAGE=libcublas-13-0=13.1.0.3-1",
+        "NV_LIBNCCL_PACKAGE_NAME=libnccl2",
+        "NV_LIBNCCL_PACKAGE_VERSION=2.28.3-1",
+        "NCCL_VERSION=2.28.3-1",
+        "NV_LIBNCCL_PACKAGE=libnccl2=2.28.3-1+cuda13.0",
+        "NVIDIA_PRODUCT_NAME=CUDA",
+        "NV_CUDNN_VERSION=9.14.0.64-1",
+        "NV_CUDNN_PACKAGE_NAME=libcudnn9-cuda-13",
+        "NV_CUDNN_PACKAGE=libcudnn9-cuda-13=9.14.0.64-1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONUNBUFFERED=1",
+        "HF_HUB_OFFLINE=1",
+        "TRANSFORMERS_OFFLINE=1",
+        "TOKENIZERS_PARALLELISM=false",
+        "CUDA_VISIBLE_DEVICES=0",
+        "LIFEMATE_DATA_ROOT=/input"
+      ],
+      "Entrypoint": [
+        "python",
+        "/opt/lifemate/cuda_release_entrypoint.py",
+        "--release",
+        "/opt/lifemate/release.json",
+        "--output",
+        "/result/submission.jsonl"
+      ],
+      "WorkingDir": "/opt/lifemate",
+      "Labels": {
+        "com.nvidia.cudnn.version": "9.14.0.64-1",
+        "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>",
+        "org.opencontainers.image.ref.name": "ubuntu",
+        "org.opencontainers.image.title": "pipeline-03 main MMR ASR2",
+        "org.opencontainers.image.version": "24.04"
+      }
+    },
+    "Architecture": "amd64",
+    "Os": "linux",
+    "Size": 32702318912,
+    "RootFS": {
+      "Type": "layers",
+      "Layers": [
+        "sha256:073ec47a8c22dcaa4d6e5758799ccefe2f9bde943685830b1bf6fd2395f5eabc",
+        "sha256:18241330a2d180465d0b9868e4978456293d37da715de2f313ba08862da2aab1",
+        "sha256:b5c4de646bbad7dd50f917376023047d99ff9a1e806943dd86799e933b6a6294",
+        "sha256:dab2da33fe40a74d9faf939b829b701aa6cfc6b4502ff68fcf716fd2973697ac",
+        "sha256:b7ec8fd7c485bbedbe64cbc5a7a810ceabb9156e95c83ba60596ddb9b4955d48",
+        "sha256:22df1df9d58183ec065e0fa94fcd40cb766996112c4bab9cc71a31641b35e786",
+        "sha256:3c02fbcccafe1992dbe02745dc79732859f6a23ec5018ee0a25a3ca6b2bd7b74",
+        "sha256:48371d64208fb38d456b6b0ad8c40f72545e9bccacf0669bb84dbacb4f33951f",
+        "sha256:9bc297f160204a5b832f1ad00d94228b41ed65aeb7f12bab2ca35f0efdd0e05f",
+        "sha256:847478a678dcd635aadddf0e5219b5aa8d02ea99b1d681c44f6fc7064cc2f7fd",
+        "sha256:73a4b56b5f797bb887b06b4f97a5e0f4669a52ab1cd8c08f84b2550f2865fd4c",
+        "sha256:fce42899c05c12162f3c500afdd06f1fb1bfea5d4e4498af5f26bb6769a7413e",
+        "sha256:6739674e5755071f4becf6a117364d2a5bca93bb774ad947df645a21540740f1",
+        "sha256:24e92c96949b13cf51e4f037cea849d2943df711229b2ea2f06c078fc752f11e",
+        "sha256:01615e2316272f9b88b82f0acb3d7e6d39320edeaa055ef13c370884a32eecbf",
+        "sha256:01c6a03420b75caea73ebca1b6d58331230e4580c2c519c77d2b53a6a583b482",
+        "sha256:a7c1bfe843f13003d11473843cf32b5a0f41866ae6ece5bf861f65e2b79971d0",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:41940bcc95f090a275db295dd70a4c8a5e7ba32060cf3590bc9d17f08bb14a6d",
+        "sha256:2c46bec96124eee7f32414ac6ad16ff7391190a3d92845e67f2deb8da3ee6718",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ]
+    },
+    "Metadata": {
+      "LastTagTime": "2026-11-05T12:30:38.61644884Z"
+    },
+    "Descriptor": {
+      "mediaType": "application/vnd.oci.image.index.v1+json",
+      "digest": "sha256:ee8f9579f2e2833acc0f3cdc527e6ff5f69903176a081df234630e0f5e630730",
+      "size": 856
+    },
+    "Identity": {
+      "Build": [
+        {
+          "Ref": "b5sfnuhr4l1zhp7n2u9zyssi4",
+          "CreatedAt": "2026-11-05T12:30:38.622606007Z"
+        }
+      ]
+    }
+  },
+  {
+    "Id": "sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171",
+    "RepoTags": [
+      "lifemate-runtime:v7-c-py313-02"
+    ],
+    "RepoDigests": [
+      "lifemate-runtime@sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171"
+    ],
+    "Comment": "buildkit.dockerfile.v0",
+    "Created": "2026-11-03T21:16:11.710765337Z",
+    "Config": {
+      "Env": [
+        "PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NVARCH=x86_64",
+        "NVIDIA_REQUIRE_CUDA=cuda>=13.0 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566 brand=unknown,driver>=570,driver<571 brand=grid,driver>=570,driver<571 brand=tesla,driver>=570,driver<571 brand=nvidia,driver>=570,driver<571 brand=quadro,driver>=570,driver<571 brand=quadrortx,driver>=570,driver<571 brand=nvidiartx,driver>=570,driver<571 brand=vapps,driver>=570,driver<571 brand=vpc,driver>=570,driver<571 brand=vcs,driver>=570,driver<571 brand=vws,driver>=570,driver<571 brand=cloudgaming,driver>=570,driver<571 brand=unknown,driver>=575,driver<576 brand=grid,driver>=575,driver<576 brand=tesla,driver>=575,driver<576 brand=nvidia,driver>=575,driver<576 brand=quadro,driver>=575,driver<576 brand=quadrortx,driver>=575,driver<576 brand=nvidiartx,driver>=575,driver<576 brand=vapps,driver>=575,driver<576 brand=vpc,driver>=575,driver<576 brand=vcs,driver>=575,driver<576 brand=vws,driver>=575,driver<576 brand=cloudgaming,driver>=575,driver<576",
+        "NV_CUDA_CUDART_VERSION=13.0.96-1",
+        "CUDA_VERSION=13.0.2",
+        "LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
+        "NVIDIA_VISIBLE_DEVICES=all",
+        "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+        "NV_CUDA_LIB_VERSION=13.0.2-1",
+        "NV_NVTX_VERSION=13.0.85-1",
+        "NV_LIBNPP_VERSION=13.0.1.2-1",
+        "NV_LIBNPP_PACKAGE=libnpp-13-0=13.0.1.2-1",
+        "NV_LIBCUSPARSE_VERSION=12.6.3.3-1",
+        "NV_LIBCUBLAS_PACKAGE_NAME=libcublas-13-0",
+        "NV_LIBCUBLAS_VERSION=13.1.0.3-1",
+        "NV_LIBCUBLAS_PACKAGE=libcublas-13-0=13.1.0.3-1",
+        "NV_LIBNCCL_PACKAGE_NAME=libnccl2",
+        "NV_LIBNCCL_PACKAGE_VERSION=2.28.3-1",
+        "NCCL_VERSION=2.28.3-1",
+        "NV_LIBNCCL_PACKAGE=libnccl2=2.28.3-1+cuda13.0",
+        "NVIDIA_PRODUCT_NAME=CUDA",
+        "NV_CUDNN_VERSION=9.14.0.64-1",
+        "NV_CUDNN_PACKAGE_NAME=libcudnn9-cuda-13",
+        "NV_CUDNN_PACKAGE=libcudnn9-cuda-13=9.14.0.64-1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONUNBUFFERED=1",
+        "HF_HUB_OFFLINE=1",
+        "TRANSFORMERS_OFFLINE=1",
+        "TOKENIZERS_PARALLELISM=false",
+        "CUDA_VISIBLE_DEVICES=0",
+        "LIFEMATE_DATA_ROOT=/input"
+      ],
+      "Entrypoint": [
+        "/opt/nvidia/nvidia_entrypoint.sh"
+      ],
+      "WorkingDir": "/opt/lifemate",
+      "Labels": {
+        "com.nvidia.cudnn.version": "9.14.0.64-1",
+        "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>",
+        "org.opencontainers.image.ref.name": "ubuntu",
+        "org.opencontainers.image.version": "24.04"
+      }
+    },
+    "Architecture": "amd64",
+    "Os": "linux",
+    "Size": 13147796418,
+    "RootFS": {
+      "Type": "layers",
+      "Layers": [
+        "sha256:073ec47a8c22dcaa4d6e5758799ccefe2f9bde943685830b1bf6fd2395f5eabc",
+        "sha256:18241330a2d180465d0b9868e4978456293d37da715de2f313ba08862da2aab1",
+        "sha256:b5c4de646bbad7dd50f917376023047d99ff9a1e806943dd86799e933b6a6294",
+        "sha256:dab2da33fe40a74d9faf939b829b701aa6cfc6b4502ff68fcf716fd2973697ac",
+        "sha256:b7ec8fd7c485bbedbe64cbc5a7a810ceabb9156e95c83ba60596ddb9b4955d48",
+        "sha256:22df1df9d58183ec065e0fa94fcd40cb766996112c4bab9cc71a31641b35e786",
+        "sha256:3c02fbcccafe1992dbe02745dc79732859f6a23ec5018ee0a25a3ca6b2bd7b74",
+        "sha256:48371d64208fb38d456b6b0ad8c40f72545e9bccacf0669bb84dbacb4f33951f",
+        "sha256:9bc297f160204a5b832f1ad00d94228b41ed65aeb7f12bab2ca35f0efdd0e05f",
+        "sha256:847478a678dcd635aadddf0e5219b5aa8d02ea99b1d681c44f6fc7064cc2f7fd",
+        "sha256:73a4b56b5f797bb887b06b4f97a5e0f4669a52ab1cd8c08f84b2550f2865fd4c",
+        "sha256:fce42899c05c12162f3c500afdd06f1fb1bfea5d4e4498af5f26bb6769a7413e",
+        "sha256:6739674e5755071f4becf6a117364d2a5bca93bb774ad947df645a21540740f1",
+        "sha256:24e92c96949b13cf51e4f037cea849d2943df711229b2ea2f06c078fc752f11e",
+        "sha256:01615e2316272f9b88b82f0acb3d7e6d39320edeaa055ef13c370884a32eecbf",
+        "sha256:01c6a03420b75caea73ebca1b6d58331230e4580c2c519c77d2b53a6a583b482",
+        "sha256:a7c1bfe843f13003d11473843cf32b5a0f41866ae6ece5bf861f65e2b79971d0",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ]
+    },
+    "Metadata": {
+      "LastTagTime": "2026-11-03T21:17:33.32042768Z"
+    },
+    "Descriptor": {
+      "mediaType": "application/vnd.oci.image.index.v1+json",
+      "digest": "sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171",
+      "size": 856
+    },
+    "Identity": {
+      "Pull": [
+        {
+          "Repository": "docker.io/library/lifemate-runtime"
+        }
+      ],
+      "Build": [
+        {
+          "Ref": "xeg5vz5bgykyk85t8zuxy58wq",
+          "CreatedAt": "2026-11-03T21:17:33.32268243Z"
+        }
+      ]
+    }
+  }
+]

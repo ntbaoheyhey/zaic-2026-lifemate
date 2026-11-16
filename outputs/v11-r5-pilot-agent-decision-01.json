@@ -1,0 +1,103 @@
+{
+  "time": "2026-11-05T13:23:48+00:00",
+  "status": "complete-both-predetermined-checkpoints",
+  "steps": [
+    {
+      "step": 4,
+      "control_score": 24.614141414141415,
+      "candidate_score": 24.614141414141415,
+      "paired": {
+        "samples": 150,
+        "delta_points": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "higher": 0,
+        "lower": 0,
+        "equal": 150,
+        "state_fixed": 0,
+        "state_regressed": 0
+      },
+      "passes_gate": false,
+      "unchanged_call_sequences": 148,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "exposure_groups_descriptive_only": {
+        "no_direct_tool_exposure": {
+          "samples": 65,
+          "delta_points": 0.0,
+          "contribution_points": 0.0
+        },
+        "some_direct_tool_exposure": {
+          "samples": 81,
+          "delta_points": 0.0,
+          "contribution_points": 0.0
+        },
+        "gold_empty": {
+          "samples": 4,
+          "delta_points": 0.0,
+          "contribution_points": 0.0
+        }
+      },
+      "comparison": "outputs/v11-r5-step4-h150-comparison-01.json"
+    },
+    {
+      "step": 8,
+      "control_score": 24.614141414141415,
+      "candidate_score": 24.614141414141415,
+      "paired": {
+        "samples": 150,
+        "delta_points": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "higher": 0,
+        "lower": 0,
+        "equal": 150,
+        "state_fixed": 0,
+        "state_regressed": 0
+      },
+      "passes_gate": false,
+      "unchanged_call_sequences": 148,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "exposure_groups_descriptive_only": {
+        "no_direct_tool_exposure": {
+          "samples": 65,
+          "delta_points": 0.0,
+          "contribution_points": 0.0
+        },
+        "some_direct_tool_exposure": {
+          "samples": 81,
+          "delta_points": 0.0,
+          "contribution_points": 0.0
+        },
+        "gold_empty": {
+          "samples": 4,
+          "delta_points": 0.0,
+          "contribution_points": 0.0
+        }
+      },
+      "comparison": "outputs/v11-r5-step8-h150-comparison-01.json"
+    }
+  ],
+  "selected_step": null,
+  "decision": "no-checkpoint-passes-paired-agent-gate",
+  "input_sha256": {
+    "outputs/v11-r35-control-exposure-01.json": "ac2eba874d4e74fd76f30c2a8b4d51b85b5c1f36985cf1b0ac81d8591a795c4a",
+    "outputs/v11-r5-main-h150-complete-01/predictions.jsonl": "4903cd74156eecb68bf69a244d5efa5c1bf54eb61fa84139dcca1e658df64f88",
+    "outputs/v11-r5-main-h150-complete-01/metrics.json": "6a7e6310d3bfed4e55fdd654ff99a8e8da15faafb29518a8e24926874beedec3",
+    "outputs/v11-r5-step4-h150-comparison-01.json": "be7018f8f5c5fd8c7255fa099e327a71852dea34498191d773cc9f5ee60aee82",
+    "outputs/v11-r5-step4-h150-e5-30s-01.jsonl": "e90a3c91d88d2ed053902175cbb1878f9f71d80e75614dd96ba49cc33330fea6",
+    "outputs/v11-r5-step8-h150-comparison-01.json": "f1be798ba12ac73e4df0d333e386b4ea3c415b5edbd782925600c19da0041235",
+    "outputs/v11-r5-step8-h150-e5-30s-01.jsonl": "c80653c16240a186acc9cd7e8f019fee365086ee8349e0930c3aefaf29c936c7",
+    "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r5-summarize-agent-01.py": "a4bd60319eef0ddeaa6f2a95bf1a310cb0b542131027ee62d616848e09144b8c"
+  },
+  "scope": "Mac gold TRAINheldout150 only; sameE5/main source/model; selection by score and CIlo>0, not loss. Sparsepilot cannot isolate STaR; no fulltrain/BEST/submission. Descriptive exposure subgroups do not establish causality."
+}

@@ -1,0 +1,380 @@
+{
+  "time": "2026-11-05T03:33:57+00:00",
+  "device": "cpu",
+  "runtime": "isolated process;installed packages unchanged",
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "elapsed_seconds": 5.428352042014012,
+  "criterion": "finite outputs/state/all6inputgradients and each relativeL2<=1e-3;synthetic fp32 only",
+  "summary": {
+    "1870": {
+      "cases": 9,
+      "passed": 7,
+      "failed": [
+        "extreme",
+        "zero_gate"
+      ]
+    },
+    "2021": {
+      "cases": 9,
+      "passed": 6,
+      "failed": [
+        "strong",
+        "extreme",
+        "zero_gate"
+      ]
+    }
+  },
+  "details": [
+    {
+      "case": "mild_short",
+      "pr": "1870",
+      "T": 7,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.1938235787159463e-07,
+        "state": 1.0762171660485384e-07,
+        "grad_q": 1.4854022924414122e-07,
+        "grad_k": 1.2991092637774848e-07,
+        "grad_v": 1.2502086106413108e-07,
+        "grad_g": 8.77758123295033e-08,
+        "grad_beta": 1.5650577568482078e-07,
+        "grad_state": 2.6079926890943053e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.011133666994282976
+    },
+    {
+      "case": "mild_short",
+      "pr": "2021",
+      "T": 7,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.1926841620128034e-07,
+        "state": 1.0231653779234594e-07,
+        "grad_q": 1.392665149780113e-07,
+        "grad_k": 1.4010283622588448e-07,
+        "grad_v": 1.2486701219504532e-07,
+        "grad_g": 1.3752593931160362e-07,
+        "grad_beta": 1.1185846736348489e-07,
+        "grad_state": 2.5458513845127983e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.0006700409867335111
+    },
+    {
+      "case": "mild_chunk",
+      "pr": "1870",
+      "T": 64,
+      "decay": 0.2,
+      "differences": {
+        "output": 2.0420750965272866e-07,
+        "state": 1.67314272660671e-07,
+        "grad_q": 2.875870091284413e-07,
+        "grad_k": 2.5894958020660085e-07,
+        "grad_v": 2.225953430162742e-07,
+        "grad_g": 5.013149395439014e-07,
+        "grad_beta": 2.169793194744673e-07,
+        "grad_state": 4.3466699699477913e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.005512957985047251
+    },
+    {
+      "case": "mild_chunk",
+      "pr": "2021",
+      "T": 64,
+      "decay": 0.2,
+      "differences": {
+        "output": 2.0835704934387776e-07,
+        "state": 1.7458822066435338e-07,
+        "grad_q": 2.922160139928635e-07,
+        "grad_k": 2.820615951213432e-07,
+        "grad_v": 2.537906849621118e-07,
+        "grad_g": 3.291512945883874e-07,
+        "grad_beta": 2.214186652991832e-07,
+        "grad_state": 4.381697188102094e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.001486916997237131
+    },
+    {
+      "case": "mild_tail",
+      "pr": "1870",
+      "T": 96,
+      "decay": 0.2,
+      "differences": {
+        "output": 2.0263778747051107e-07,
+        "state": 1.4609525457163504e-07,
+        "grad_q": 2.2528938236590625e-07,
+        "grad_k": 2.0403870835298303e-07,
+        "grad_v": 1.9765617104008927e-07,
+        "grad_g": 3.86215821145904e-07,
+        "grad_beta": 1.462885583235362e-07,
+        "grad_state": 4.65944289225178e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.011876207980094478
+    },
+    {
+      "case": "mild_tail",
+      "pr": "2021",
+      "T": 96,
+      "decay": 0.2,
+      "differences": {
+        "output": 2.0192015986885637e-07,
+        "state": 1.4695836984409912e-07,
+        "grad_q": 2.260500366745985e-07,
+        "grad_k": 1.9618809330195584e-07,
+        "grad_v": 2.1440531595508192e-07,
+        "grad_g": 3.8223038318039696e-07,
+        "grad_beta": 1.8488205950856044e-07,
+        "grad_state": 4.738449751334233e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.0020108329772483557
+    },
+    {
+      "case": "mild_multichunk",
+      "pr": "1870",
+      "T": 128,
+      "decay": 0.2,
+      "differences": {
+        "output": 2.0680970939679869e-07,
+        "state": 3.9330572383988543e-07,
+        "grad_q": 2.2286455451411769e-07,
+        "grad_k": 7.437055690288663e-07,
+        "grad_v": 6.602905335751017e-07,
+        "grad_g": 8.329400858983677e-07,
+        "grad_beta": 6.924068508249014e-07,
+        "grad_state": 3.8169145131186884e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.011478083994006738
+    },
+    {
+      "case": "mild_multichunk",
+      "pr": "2021",
+      "T": 128,
+      "decay": 0.2,
+      "differences": {
+        "output": 2.0811799379846102e-07,
+        "state": 3.85713369217509e-07,
+        "grad_q": 2.3194743186541383e-07,
+        "grad_k": 7.324344805015154e-07,
+        "grad_v": 6.457542960623407e-07,
+        "grad_g": 8.983894412106793e-07,
+        "grad_beta": 6.946007031681621e-07,
+        "grad_state": 3.870654969747452e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.0023181249853223562
+    },
+    {
+      "case": "strong",
+      "pr": "1870",
+      "T": 96,
+      "decay": 4,
+      "differences": {
+        "output": 3.9522052619304163e-07,
+        "state": 4.650848065140777e-07,
+        "grad_q": 3.4753279925271305e-07,
+        "grad_k": 2.3259101381080317e-07,
+        "grad_v": 2.902754677261136e-07,
+        "grad_g": 2.3870845070484385e-05,
+        "grad_beta": 3.5945670843192067e-07,
+        "grad_state": 1.6858452832685393e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.010469208005815744
+    },
+    {
+      "case": "strong",
+      "pr": "2021",
+      "T": 96,
+      "decay": 4,
+      "differences": {
+        "output": 3.940843854259184e-07,
+        "state": 4.650848065140777e-07,
+        "grad_q": null,
+        "grad_k": null,
+        "grad_v": 2.902489884937412e-07,
+        "grad_g": null,
+        "grad_beta": 3.5124514062724253e-07,
+        "grad_state": 1.6793296221579596e-07
+      },
+      "finite": false,
+      "gate_pass": false,
+      "seconds": 0.0017217920103576034
+    },
+    {
+      "case": "extreme",
+      "pr": "1870",
+      "T": 128,
+      "decay": 20,
+      "differences": {
+        "output": 7.931688281409132e-07,
+        "state": 2.1795870223798405e-07,
+        "grad_q": 4.6385746172834714e-07,
+        "grad_k": 1.908516612236286e-07,
+        "grad_v": 1.7569263769074914e-07,
+        "grad_g": 729.6322102864671,
+        "grad_beta": 1.1555731792023623e-07,
+        "grad_state": 6.19783444389126e-08
+      },
+      "finite": true,
+      "gate_pass": false,
+      "seconds": 0.010994583979481831
+    },
+    {
+      "case": "extreme",
+      "pr": "2021",
+      "T": 128,
+      "decay": 20,
+      "differences": {
+        "output": 7.93114623934483e-07,
+        "state": 2.1795870223798405e-07,
+        "grad_q": null,
+        "grad_k": null,
+        "grad_v": 1.7568145448691954e-07,
+        "grad_g": null,
+        "grad_beta": 1.1555775602384698e-07,
+        "grad_state": 6.19783444389126e-08
+      },
+      "finite": false,
+      "gate_pass": false,
+      "seconds": 0.0024773330078460276
+    },
+    {
+      "case": "beta_zero",
+      "pr": "1870",
+      "T": 64,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.0416765897963075e-07,
+        "state": 4.912094203776525e-07,
+        "grad_q": 1.0296898877647081e-07,
+        "grad_k": 0.0,
+        "grad_v": 0.0,
+        "grad_g": 9.94386291817017e-08,
+        "grad_beta": 2.651036985381708e-07,
+        "grad_state": 2.0187121771442085e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.005539042002055794
+    },
+    {
+      "case": "beta_zero",
+      "pr": "2021",
+      "T": 64,
+      "decay": 0.2,
+      "differences": {
+        "output": 1.0416765897963075e-07,
+        "state": 4.912094203776525e-07,
+        "grad_q": 1.0296898877647081e-07,
+        "grad_k": 0.0,
+        "grad_v": 0.0,
+        "grad_g": 9.94386291817017e-08,
+        "grad_beta": 2.651036985381708e-07,
+        "grad_state": 2.0187121771442085e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.0011860829836223274
+    },
+    {
+      "case": "beta_double",
+      "pr": "1870",
+      "T": 96,
+      "decay": 0.2,
+      "differences": {
+        "output": 2.3165685846173096e-07,
+        "state": 1.9649949619353717e-07,
+        "grad_q": 2.5747272409219686e-07,
+        "grad_k": 2.4524265560143425e-07,
+        "grad_v": 2.392697687362989e-07,
+        "grad_g": 3.1116314412934983e-07,
+        "grad_beta": 1.918596858825262e-07,
+        "grad_state": 7.857336324671865e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.011054457980208099
+    },
+    {
+      "case": "beta_double",
+      "pr": "2021",
+      "T": 96,
+      "decay": 0.2,
+      "differences": {
+        "output": 2.3206543124201807e-07,
+        "state": 1.9447441204002443e-07,
+        "grad_q": 2.5445331639211846e-07,
+        "grad_k": 1.9005724041154625e-07,
+        "grad_v": 2.6143232014955407e-07,
+        "grad_g": 4.408961552915812e-07,
+        "grad_beta": 2.1941837990058807e-07,
+        "grad_state": 7.438000708028848e-07
+      },
+      "finite": true,
+      "gate_pass": true,
+      "seconds": 0.002125041006365791
+    },
+    {
+      "case": "zero_gate",
+      "pr": "1870",
+      "T": 64,
+      "decay": 0.2,
+      "differences": {
+        "output": 8.64790101139206e-06,
+        "state": 6.85772264237695e-06,
+        "grad_q": 1.3186716395199992e-05,
+        "grad_k": 8.999251426403946e-06,
+        "grad_v": 7.433023412523697e-06,
+        "grad_g": 0.03201764852153316,
+        "grad_beta": 7.737682964412015e-06,
+        "grad_state": 3.809598224711784e-22
+      },
+      "finite": true,
+      "gate_pass": false,
+      "seconds": 0.0055687920248601586
+    },
+    {
+      "case": "zero_gate",
+      "pr": "2021",
+      "T": 64,
+      "decay": 0.2,
+      "differences": {
+        "output": null,
+        "state": null,
+        "grad_q": null,
+        "grad_k": null,
+        "grad_v": null,
+        "grad_g": null,
+        "grad_beta": null,
+        "grad_state": null
+      },
+      "finite": false,
+      "gate_pass": false,
+      "seconds": 0.00126245801220648
+    }
+  ],
+  "input_sha256": {
+    "outputs/v11-r15-mlx-sources-01/gated_delta-pr1870.py": "da6b385af63e06fd4f44b68ad4711d57b5dc70ac8886e4aebb95308c0b932209",
+    "outputs/v11-r15-mlx-sources-01/gated_delta-pr2021.py": "a5975495d66e829df39a378c44ab5716271a794d67f77257502153e729fa3ac6",
+    "../../.venv-full/lib/python3.11/site-packages/mlx_lm/models/gated_delta.py": "f69e837ea68641dbb06fdb5dcc024a9a7e1d9353f08ae58c05275253a0c39428"
+  },
+  "scope": "No model loading, no GPU/model quality or performance claim. Default unmerged PR chunk64 is screened as-is; no tuning to heldout."
+}

@@ -1,0 +1,14 @@
+{
+  "checkpoint200_action_target_source_ids": 614,
+  "checkpoint200_only_terminal_source_ids": 137,
+  "loss_heldout_completion_rows": 91,
+  "loss_heldout_unique_source_ids": 34,
+  "mac_gold_audio_llm_manifest_equal": true,
+  "mac_gold_audio_changed_modules": [
+    "asr.py",
+    "cli.py",
+    "pipeline.py"
+  ],
+  "mac_comparison_caveat": "Same LLM, native agent/backend hashes, dev-A IDs and agent config. Commits differ by ASR context-option plumbing (off for both); audio uses 8-bit MLX ASR2. Existing lock-audit caveat applies. Not a measurement of main FT FP16 Kaggle causality.",
+  "no_new_model_or_gpu_job": true
+}

@@ -1,0 +1,7 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"id": "train_0623", "metric": {"id": "train_0623", "score": 0.0, "state_match": false, "hash_valid": true, "schema_rejections": 0, "timed_out": false, "score_with_recorded_timeouts": 0.0, "execution_error": true, "matched_calls": 0, "call_f1_ignoring_state": 0.0, "has_history": true, "stop_reason": "backend_error", "predicted_calls": 0, "gold_calls": 1, "elapsed_seconds": 0.0149}, "trace_keys": ["elapsed_seconds", "stop_reason", "timed_out", "executed_call_count", "terminal_generation", "generation_turn_budget", "call_budget", "trace", "agent_elapsed_seconds", "asr_seconds", "asr_segments", "controller", "execution_error", "timing_scope", "fewshot", "tool_filter"]}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r3-expansion-protocol-cpu2-03.py", line 43, in <module>
+    assert metric['hash_valid'] and metric['score_with_recorded_timeouts']==1 and not metric['execution_error']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v11-p/demo-argument-overlap.local.py", line 17, in <module>
+    allcounts=collections.Counter(x for ex in examples.values() for c in ex['actual_calls'] for x in slots(c))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/collections/__init__.py", line 599, in __init__
+    self.update(iterable, **kwds)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/collections/__init__.py", line 690, in update
+    _count_elements(self, iterable)
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v11-p/demo-argument-overlap.local.py", line 17, in <genexpr>
+    allcounts=collections.Counter(x for ex in examples.values() for c in ex['actual_calls'] for x in slots(c))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not iterable

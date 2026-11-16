@@ -1,0 +1,11 @@
+$ git diff --cached --name-only
+$ git diff --name-only
+research/lifemate/HANDOFF.md
+$ git diff --check
+$ git add -- research/lifemate/HANDOFF.md
+$ git commit -m Record T009 waiting for the occupied model slot
+[codex/lifemate-autopilot eaf0d75] Record T009 waiting for the occupied model slot
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+$ git rev-parse HEAD
+eaf0d759fd46cb102c1f18b01316fb896bfea024
+commit eaf0d759fd46cb102c1f18b01316fb896bfea024

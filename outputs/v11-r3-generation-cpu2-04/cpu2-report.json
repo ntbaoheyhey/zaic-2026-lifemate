@@ -1,0 +1,30 @@
+{
+  "time": "2026-11-05T05:39:14+00:00",
+  "passed": true,
+  "samples": [
+    {
+      "id": "train_1050",
+      "calls": 6,
+      "hash_valid": true,
+      "score": 1.0
+    },
+    {
+      "id": "train_0321",
+      "calls": 5,
+      "hash_valid": true,
+      "score": 1.0
+    }
+  ],
+  "requirements": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.13.0",
+    "accelerate": "1.12.0",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.10.1",
+    "flash-linear-attention": "0.6.0",
+    "fla-core": "0.6.0"
+  },
+  "bundle_sha256": "7ed31cc8985fe99499cf26d00cb28013d89cfa0ece4aa487f303ad1263d4e0c3",
+  "model_loaded": false,
+  "scope": "Exact pinned Docker pip; fixture completions from local gold only, actual ToolEnv and production generation_task. No model or quality measurement."
+}

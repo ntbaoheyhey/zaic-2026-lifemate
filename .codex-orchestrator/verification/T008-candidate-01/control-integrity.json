@@ -1,0 +1,95 @@
+{
+  "at": "2026-11-02T20:22:07+07:00",
+  "passed": true,
+  "checks": {
+    "branch": true,
+    "clean_worktree": true,
+    "not_paused": true,
+    "old_pids_absent": true,
+    "complete_success": true,
+    "model_slot_empty": true,
+    "no_unrecorded_model_job": true,
+    "budget": true,
+    "p2_best_frozen": true,
+    "launch_metadata_unchanged": true,
+    "source_plan": true,
+    "source_live": true,
+    "source_snapshot": true,
+    "source_commit": true,
+    "model_hashes": true,
+    "dataset_hash": true,
+    "manifest_hash": true,
+    "split_hash": true,
+    "same_command": true,
+    "both_reservations_match": true,
+    "candidate_never_started": true,
+    "pair_and_member_reservations_journaled_once": true,
+    "control_not_yet_journaled": true,
+    "80_pinned_ids": true,
+    "80_paired_records": true,
+    "actual_calls_preserved": true,
+    "complete_lines_jsonl": true,
+    "complete_lines_traces.jsonl": true
+  },
+  "samples": 80,
+  "executed_calls": 190,
+  "artifacts": {
+    "outputs/g1-control-dev-b-gold-01.jsonl": {
+      "sha256": "7476f65b99130032f52ebd9110b57732f33c35ff85bbc6b7a207fb421929b85e",
+      "bytes": 29688
+    },
+    "outputs/g1-control-dev-b-gold-01.traces.jsonl": {
+      "sha256": "79949a6f752bc308342136d9ccbdc6b6d88dc97fca20e9796da93ab6cf8689de",
+      "bytes": 235210
+    },
+    "outputs/g1-control-dev-b-gold-01.run.json": {
+      "sha256": "bb347364b3f6337522b1b2796f5af1d37733c72003a68dd686132be855320c7f",
+      "bytes": 3362
+    }
+  },
+  "job": {
+    "id": "G1-control-dev-B-gold-01",
+    "pid": 44118,
+    "identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id G1-control-dev-B-gold-01 --partition dev-B --purpose g1-confirmation --log outputs/logs/g1-control-dev-b-gold-01-worker.log --output outputs/g1-control-dev-b-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+    "worker_pid": 44121,
+    "worker_identity": "Mon Nov  2 19:37:59 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller baseline --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-control-dev-b-gold-01.jsonl",
+    "cmd": [
+      ".venv-full/bin/python",
+      "-m",
+      "lifemate.cli",
+      "infer",
+      "--root",
+      "/Users/bao/Downloads/train+public_test",
+      "--manifest",
+      "outputs/dev-ab.json",
+      "--partition",
+      "dev-B",
+      "--backend",
+      "mlx",
+      "--controller",
+      "baseline",
+      "--model",
+      "models/qwen3.5-4b-4bit",
+      "--timeout",
+      "30",
+      "--max-tokens",
+      "256",
+      "--resume",
+      "--output",
+      "outputs/g1-control-dev-b-gold-01.jsonl"
+    ],
+    "log": "outputs/logs/g1-control-dev-b-gold-01-worker.log",
+    "output": "outputs/g1-control-dev-b-gold-01.jsonl",
+    "started": "2026-11-02T19:37:59+07:00",
+    "estimate": "unknown until measured",
+    "partition": "dev-B"
+  },
+  "last_job": {
+    "id": "G1-control-dev-B-gold-01",
+    "returncode": 0,
+    "ended": "2026-11-02T19:52:55+07:00",
+    "elapsed_seconds": 895.977,
+    "log": "outputs/logs/g1-control-dev-b-gold-01-worker.log",
+    "output": "outputs/g1-control-dev-b-gold-01.jsonl"
+  }
+}

@@ -1,0 +1,33 @@
+........................................E..E...................................................................................................................../opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 17477 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........................................................................................................................................................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+...........................
+======================================================================
+ERROR: test_context_budget_changes_only_length_and_default_is_preserved (test_asr_eval.ASREvalTests.test_context_budget_changes_only_length_and_default_is_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_asr_eval.py", line 54, in test_context_budget_changes_only_length_and_default_is_preserved
+    default, visible_asr_context(row, catalog, ["recognized " * 400], 2048)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: visible_asr_context() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_history_context_uses_only_already_transcribed_utterances (test_asr_eval.ASREvalTests.test_history_context_uses_only_already_transcribed_utterances)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_asr_eval.py", line 74, in test_history_context_uses_only_already_transcribed_utterances
+    result = asr_eval.transcribe_sample(row, root, Fake(), catalog, "visible")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/asr_eval.py", line 72, in transcribe_sample
+    visible_asr_context(row, catalog, prior, context_budget_chars)
+TypeError: visible_asr_context() takes 3 positional arguments but 4 were given
+
+----------------------------------------------------------------------
+Ran 344 tests in 3.637s
+
+FAILED (errors=2)

@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "D": {
+    "updated_at": "2026-11-05T04:54:11+07:00",
+    "status": "complete",
+    "step": "D0-D6 complete; stopped awaiting user choice",
+    "request_to_L": "None; final L contribution integrated, L remains complete",
+    "next": "Wait for user direction; do not resume experiments while D_done=true",
+    "reports": [
+      "research/lifemate/d0-system-walkthrough.md",
+      "research/lifemate/d1-measurement.md",
+      "research/lifemate/d2-oracle-ladder.md",
+      "research/lifemate/d3-error-taxonomy.md",
+      "research/lifemate/d4-data.md",
+      "research/lifemate/d5-confirmation.md",
+      "research/lifemate/deep-research-v10.md"
+    ],
+    "v2": {
+      "e5": 27.40497076023392,
+      "fs0": 23.503028404344196,
+      "best": 22.73026315789474,
+      "source": "outputs/v10-d/v2-score.json"
+    },
+    "preliminary_errors": {
+      "best_gold": {
+        "wrong_tool": 33,
+        "wrong_argument": 33,
+        "extra_calls": 29,
+        "false_empty": 15
+      },
+      "counterfactual_points": {
+        "argument_only": 22.48405103668262,
+        "best_prefix": 9.168945089997724,
+        "position_name_only": -0.675647451963236
+      },
+      "source": "outputs/v10-d/best-gold-diagnosis.json",
+      "caveat": "Heuristic labels; manual BEST review25/30 agreement, not unique causal labels."
+    },
+    "retrieval_baseline": {
+      "score": 23.17982456140351,
+      "samples": 152,
+      "structural_seen": 92,
+      "source": "outputs/v10-d/d4-retrieval.json"
+    },
+    "heldout_correction": "46empty44false belongs fastFT, not main; source R fastpair150 diagnostic",
+    "mac_request": null,
+    "no_llm_baseline": "BM25nearesttrain+slottransfer đạt23.179825/devAgold152, đáng thử retrieval; script scripts/diagnostic_retrieval_v10.py; không đưa số này so audio.",
+    "taxonomy_manual": "BESTgold 25/30 agreement; wrongtool label often actually missingread/ask. manual30-review.json; counts heuristic, not unique causes.",
+    "group_probes": {
+      "wrong_argument": 13.2236842105,
+      "wrong_tool": 2.1271929825,
+      "extra_calls": 9.035609858,
+      "source": "outputs/v10-d/best-gold-groups-02.json"
+    },
+    "mac_status": "All D model stages complete04:50:35+07; shared lock released; no D model job running",
+    "test_status": "687unittest+Ruff PASS; run_sample triple-result boundary now covered by two entrypoint tests.",
+    "training_audit": "2450 completion,852 EOS-only terminal; step0empty142/924 but ALL goldempty. No wrong first-step stop labels. Training stopping-bias remains hypothesis; sources training-terminal-audit-02.json.",
+    "H1_audio_request": null,
+    "next_mac_request": null,
+    "main_gold": {
+      "score": 31.469298245614027,
+      "false_empty": 7,
+      "oracle_args": 48.7750626566,
+      "oracle_prefix": 37.6033834586,
+      "report": "outputs/v10-d/main-gold-diagnosis.json"
+    },
+    "main_group_probes": {
+      "wrong_argument": {
+        "samples": 32,
+        "delta": 11.162280701754385,
+        "ci95": [
+          6.622258771929825,
+          16.27467105263158
+        ]
+      },
+      "wrong_tool": {
+        "samples": 42,
+        "delta": 2.7302631578947367,
+        "ci95": [
+          0.8766447368421051,
+          4.923245614035086
+        ]
+      },
+      "extra_calls": {
+        "samples": 18,
+        "delta": 5.7785087719298245,
+        "ci95": [
+          2.704404239766082,
+          9.101334064327487
+        ]
+      }
+    },
+    "empty_token_audit": "MainGold7/mainAudio8/fast44falseempty all decodedempty,generated1,stop; D-019. H2recheck remains preregistered.",
+    "D6_draft": null,
+    "H1_decision": "Audio gain confirmed on Mac but falseempty+15 fails v8.2 empty gate; no automatic Kaggle push. Retain research signal, need stop repair/retest or explicit new user direction.",
+    "H2_result": {
+      "control": "outputs/v10-d/main-gold152-01.jsonl",
+      "candidate": "outputs/v10-d/main-empty-recheck-03.jsonl",
+      "pair": {
+        "samples": 152,
+        "delta_points": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "higher": 0,
+        "lower": 0,
+        "equal": 152,
+        "state_fixed": 0,
+        "state_regressed": 0
+      },
+      "changed_output_ids": [
+        "train_1128"
+      ],
+      "controls_verified": 13,
+      "reused_unreachable": 139,
+      "same19coreSHA": true,
+      "false_empty_control": 7,
+      "false_empty_candidate": 6,
+      "true_empty_correct_control": 6,
+      "true_empty_correct_candidate": 6,
+      "decision": "reject this reminder variant; gold delta0 below+1 audio gate",
+      "caveat": "No training/EOS/template intervention; failure of this reminder does not establish a training cause."
+    },
+    "names_oracle": {
+      "mode": "names",
+      "control": "outputs/v10-d/main-gold152-01.jsonl",
+      "candidate": "outputs/v10-d/main-oracle-names-03.jsonl",
+      "control_score": 31.469298245614027,
+      "candidate_score": 50.54041353383459,
+      "pair": {
+        "samples": 152,
+        "delta_points": 19.07111528822055,
+        "ci95": [
+          13.155127401837929,
+          25.172331871345026
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 41,
+        "lower": 4,
+        "equal": 107,
+        "state_fixed": 31,
+        "state_regressed": 1
+      },
+      "exact_name_sequence": 83,
+      "outside_oracle_name_calls": 0,
+      "oracle_parse_error_turns": 102,
+      "stop_reasons": {
+        "final_text": 139,
+        "max_steps": 9,
+        "ask_missing_info": 4
+      },
+      "subgroups": {
+        "gold_empty": {
+          "samples": 11,
+          "control_score": 54.54545454545455,
+          "candidate_score": 100.0,
+          "contribution_points": 3.289473684210526
+        },
+        "gold_action": {
+          "samples": 141,
+          "control_score": 29.669030732860517,
+          "candidate_score": 46.681864235055706,
+          "contribution_points": 15.781641604010007
+        }
+      },
+      "false_empty": 10,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "schema_rejections": 0,
+      "invalid_hashes": 0,
+      "same19coreSHA": true,
+      "caveat": "Label-aware diagnostic only. Names includes perfect empty detection and reduced schema. Sequence also supplies count/stop; controller can block incomplete arguments. Independent of CPU argument/prefix probes; no additive waterfall or latency claim."
+    },
+    "sequence_oracle": {
+      "mode": "sequence",
+      "control": "outputs/v10-d/main-gold152-01.jsonl",
+      "candidate": "outputs/v10-d/main-oracle-sequence-03.jsonl",
+      "control_score": 31.469298245614027,
+      "candidate_score": 47.87280701754386,
+      "pair": {
+        "samples": 152,
+        "delta_points": 16.403508771929825,
+        "ci95": [
+          9.203125,
+          23.435763888888886
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 42,
+        "lower": 11,
+        "equal": 99,
+        "state_fixed": 32,
+        "state_regressed": 9
+      },
+      "exact_name_sequence": 104,
+      "outside_oracle_name_calls": 0,
+      "oracle_parse_error_turns": 146,
+      "stop_reasons": {
+        "final_text": 98,
+        "max_steps": 36,
+        "generation_budget_stop": 5,
+        "ask_missing_info": 5,
+        "timeout": 8
+      },
+      "subgroups": {
+        "gold_empty": {
+          "samples": 11,
+          "control_score": 54.54545454545455,
+          "candidate_score": 100.0,
+          "contribution_points": 3.289473684210526
+        },
+        "gold_action": {
+          "samples": 141,
+          "control_score": 29.669030732860517,
+          "candidate_score": 43.806146572104005,
+          "contribution_points": 13.114035087719293
+        }
+      },
+      "false_empty": 9,
+      "timeouts": 8,
+      "execution_errors": 0,
+      "schema_rejections": 0,
+      "invalid_hashes": 0,
+      "same19coreSHA": true,
+      "caveat": "Label-aware diagnostic only. Names includes perfect empty detection and reduced schema. Sequence also supplies count/stop; controller can block incomplete arguments. Independent of CPU argument/prefix probes; no additive waterfall or latency claim."
+    },
+    "sequence_stop_audit": "outputs/v10-d/sequence-stop-audit-01.json;146/146oracle errors decodedempty on57samples;48incomplete prefixes;no EOS/training causal claim",
+    "main_mac_audio_gold": {
+      "audio": {
+        "score": 23.863304093567248,
+        "semantic_proxy_score": 23.863304093567248,
+        "state_matches": 61,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "false_empty": 8,
+        "zero_call": 15,
+        "true_empty_correct": 7,
+        "schema_rejections": 0,
+        "invalid_hashes": 0
+      },
+      "gold": {
+        "score": 31.469298245614027,
+        "semantic_proxy_score": 31.469298245614027,
+        "state_matches": 71,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "false_empty": 7,
+        "zero_call": 13,
+        "true_empty_correct": 6,
+        "schema_rejections": 0,
+        "invalid_hashes": 0
+      },
+      "pair_audio_to_gold": {
+        "samples": 152,
+        "delta_points": 7.605994152046783,
+        "ci95": [
+          1.469206871345029,
+          13.618421052631575
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 25,
+        "lower": 10,
+        "equal": 117,
+        "state_fixed": 20,
+        "state_regressed": 10
+      },
+      "same19coreSHA": true,
+      "same_llm_manifest": true,
+      "config_differences": {
+        "asr_model": [
+          null,
+          "models/v7-b-asr2-8bit-01"
+        ],
+        "output": [
+          "outputs/v10-d/main-gold152-01.jsonl",
+          "outputs/v10-d/main-audio152-01.jsonl"
+        ]
+      },
+      "asr_segments": 534,
+      "changed_vs_best_asr": 0,
+      "files": [
+        "outputs/v10-d/main-audio152-01.jsonl",
+        "outputs/v10-d/main-gold152-01.jsonl"
+      ],
+      "caveat": "Mac MLX4bit, diagnostic60s. Gold removes live-ASR time and changes request/history transcripts. Disjoint chunks reset cache/load; not a pure transcription-only causal effect, A30/T4 result, or latency benchmark."
+    },
+    "completed_at": "2026-11-05T04:54:11+07:00",
+    "awaiting": "User choice among the report plan; no automatic full train or BEST change",
+    "D6_report_final": "research/lifemate/deep-research-v10.md",
+    "D6_completion_audit": "outputs/v10-d/final-completion-audit-01.json",
+    "automation": {
+      "id": "lifemate-v10-d-ch-n-o-n-m-i-gi",
+      "status": "PAUSED"
+    }
+  },
+  "L": {
+    "status": "complete",
+    "updated_at": "2026-11-05T02:31:02+07:00",
+    "stage": "L1-L5 complete; stopped awaiting user choice",
+    "awaiting": "User choice; do not resume research while L_done=true",
+    "worktree": ".worktrees/train",
+    "notes": "All L model jobs terminal. Gold/audio retrieval, BoN and grammar completed; no BEST/submission/full train.",
+    "job": {
+      "status": "complete",
+      "completed": "l10-dynamic-audio152-01",
+      "finished_at": "2026-11-05T02:27:31+07:00"
+    },
+    "mac_release_expected": null,
+    "ack_D": "Đã dùng mainGold31.4693, không ghép với Kaggleaudio để suyASR; chờ D đo mainAudio cùngnền trong phầnchẩnđoán của D.",
+    "rules_verified": {
+      "synthetic_development": true,
+      "source": "outputs/l10-sources/rule-exact-readable.txt"
+    },
+    "grammar": {
+      "status": "paired_model_smoke_complete",
+      "baseline_valid": 3,
+      "constrained_valid": 3,
+      "semantic_correct": 6,
+      "identical_outputs": true,
+      "source": "outputs/l10-grammar-generate-02.json",
+      "limitation": "three synthetic cases, MLX only; not native XML or LifeMate/T4 quality"
+    },
+    "next_mac_request": null,
+    "L2": "research/lifemate/l2-literature.md; sources verified, STOP top solutions, synthetic rules allowed",
+    "L3": ".worktrees/train/research/lifemate/l3-pipeline.md",
+    "priority": "BM25 passes gold+audio Mac screens; confirm T4. Grounding/ask/stop and verified trajectory data next; BoN weak, no scaling unchanged-model RFT/GRPO.",
+    "grounding_note": "L3 acknowledges R normalization train150 score unchanged, devA repair+0.2193; 22.48 oracle needs semantic value/ID and trajectory repair, not just casting. Main FP16 ready noted, D gets Mac immediately after dynamic.",
+    "dynamic_fewshot": {
+      "control": {
+        "samples": 152,
+        "score": 32.25041771094401,
+        "score_with_recorded_timeouts": 32.25041771094401,
+        "state_match_rate": 0.5394736842105263,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "mean_elapsed_mac_s": 16.766892763157895,
+        "false_empty": 15,
+        "schema_rejections": 0,
+        "mean_calls": 2.2697368421052633
+      },
+      "dynamic_bm25": {
+        "samples": 152,
+        "score": 40.75363598389913,
+        "score_with_recorded_timeouts": 40.75363598389913,
+        "state_match_rate": 0.5526315789473685,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "mean_elapsed_mac_s": 16.111584210526313,
+        "false_empty": 22,
+        "schema_rejections": 0,
+        "mean_calls": 2.0789473684210527
+      },
+      "delta_points": 8.503218272955115,
+      "paired_bootstrap95": [
+        1.9312272157666899,
+        14.855013955342898
+      ],
+      "wins": 36,
+      "losses": 13,
+      "ties": 103,
+      "method": "paired bootstrap10000 seed2026, metric score_with_recorded_timeouts; gold152 Mac diagnostic60s, not A30 score",
+      "core_sha_parity": true,
+      "predictions_sha256": "5afeb973c88ec500544fe5526ac94f2c8e93d600bb08842c17842fafd2dac63c"
+    },
+    "request_to_D": "L_done=true; final phầnL ở .worktrees/train/research/lifemate/deep-research-v10.md (commit6da25e2). H1audio+7.6535 CI[2.1882,13.4917], falseempty32vs17; giữ đểxácnhậnT4, chưa chữa stop. BoNweak, grammarfeasibilityonly. Mac released02:27; D ghép phầnL và tiếp tục chẩn đoán độc lập. L dừng chờ người dùng.",
+    "H1_audio": "COMPLETE25.534670 vs17.881161;delta+7.653509 CI[2.188244,13.491659];same534ASR transcripts and18coreSHA. Falseempty32vs17, trueempty7/11vs4/11.",
+    "report_draft": null,
+    "bon": {
+      "status": "complete",
+      "inputs": 12,
+      "rollouts": 60,
+      "greedy": 41.666666666666664,
+      "oracle": 45.833333333333336,
+      "gain": 4.166666666666671,
+      "full_success": {
+        "greedy": 5,
+        "oracle": 5
+      },
+      "ask_success": 0,
+      "evidence": "outputs/l10-bon-audit-01.json",
+      "interpretation": "Small train pilot: weak headroom; do not expand unchanged-model RFT/GRPO yet."
+    },
+    "mac_status": "Released02:27:31; no further L model jobs, D may claim now",
+    "dynamic_fewshot_audio": {
+      "control": {
+        "samples": 152,
+        "score": 17.881161236424397,
+        "score_with_recorded_timeouts": 17.881161236424397,
+        "state_match_rate": 0.3815789473684211,
+        "timeouts": 1,
+        "execution_errors": 0,
+        "false_empty": 17,
+        "true_empty_n": 11,
+        "true_empty_correct": 4,
+        "schema_rejections": 0,
+        "invalid_hashes": 0,
+        "mean_elapsed_mac_s": 17.88854605263158,
+        "samples_elapsed_over30s": 9,
+        "mean_calls": 2.276315789473684
+      },
+      "dynamic_bm25": {
+        "samples": 152,
+        "score": 25.53467000835421,
+        "score_with_recorded_timeouts": 25.53467000835421,
+        "state_match_rate": 0.42105263157894735,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "false_empty": 32,
+        "true_empty_n": 11,
+        "true_empty_correct": 7,
+        "schema_rejections": 0,
+        "invalid_hashes": 0,
+        "mean_elapsed_mac_s": 15.788429605263158,
+        "samples_elapsed_over30s": 1,
+        "mean_calls": 1.7763157894736843
+      },
+      "delta_points": 7.6535087719298245,
+      "paired_bootstrap95": [
+        2.1882440476190483,
+        13.491658834586465
+      ],
+      "wins": 24,
+      "losses": 9,
+      "ties": 119,
+      "method": "paired bootstrap10000 seed2026 over152same IDs; live-audio60s Mac diagnostic, not30s/A30/T4",
+      "core_sha_parity": true,
+      "predictions_sha256": "2107ca1fbd6323c79e54ae010c45e694516fd64d539e07aae6fd923935e83cf8",
+      "asr_identical": true,
+      "asr_control_keys": 534,
+      "asr_dynamic_keys": 534,
+      "asr_changed_entries": 0,
+      "subgroups": {
+        "gold_empty": {
+          "n": 11,
+          "control_score": 36.36363636363637,
+          "bm25_score": 63.63636363636363,
+          "contribution_points": 1.9736842105263157
+        },
+        "gold_action": {
+          "n": 141,
+          "control_score": 16.4392660137341,
+          "bm25_score": 22.562197455814477,
+          "contribution_points": 5.6798245614035086
+        }
+      }
+    },
+    "completed_at": "2026-11-05T02:31:02+07:00",
+    "report_final": ".worktrees/train/research/lifemate/deep-research-v10.md",
+    "commit": "6da25e2612f71cfeba9140b50739665231a56c47",
+    "reports": [
+      ".worktrees/train/research/lifemate/l1-task-map.md",
+      ".worktrees/train/research/lifemate/l2-literature.md",
+      ".worktrees/train/research/lifemate/l3-pipeline.md",
+      ".worktrees/train/research/lifemate/deep-research-v10.md"
+    ]
+  },
+  "L_done": true,
+  "D_done": true
+}

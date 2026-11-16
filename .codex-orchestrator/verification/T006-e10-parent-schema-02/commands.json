@@ -1,0 +1,48 @@
+[
+  {
+    "command": "LIFEMATE_DATA_ROOT=\"/Users/bao/Downloads/train+public_test\" .venv-full/bin/python -m unittest discover -s tests",
+    "cwd": "/Users/bao/Documents/ChatGPT/zaic",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/unittest-live.log",
+    "tests": 219
+  },
+  {
+    "command": "PYTHONPATH=/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/src LIFEMATE_DATA_ROOT=\"/Users/bao/Downloads/train+public_test\" /Users/bao/Documents/ChatGPT/zaic/.venv-full/bin/python -m unittest discover -s tests",
+    "cwd": "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/unittest-staged-03.log",
+    "tests": 222
+  },
+  {
+    "command": ".venv/bin/ruff check .",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-live-check.log"
+  },
+  {
+    "command": ".venv/bin/ruff format --check .",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-live-format.log"
+  },
+  {
+    "command": ".venv/bin/ruff check .codex-orchestrator/verification/T006-e10-parent-schema-02/staged/src .codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests .codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-staged-check-02.log"
+  },
+  {
+    "command": ".venv/bin/ruff format --check .codex-orchestrator/verification/T006-e10-parent-schema-02/staged/src .codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests .codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-staged-format-02.log"
+  },
+  {
+    "command": "LIFEMATE_DATA_ROOT=\"/Users/bao/Downloads/train+public_test\" .venv-full/bin/python -m unittest discover -s tests -p test_no_dev_leak.py -v",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/no-dev-leak-live.log",
+    "tests": 2
+  },
+  {
+    "command": "PYTHONPATH=.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/src LIFEMATE_DATA_ROOT=\"/Users/bao/Downloads/train+public_test\" .venv-full/bin/python -m unittest discover -s .codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests -p test_no_dev_leak.py -v",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/no-dev-leak-staged.log",
+    "tests": 2
+  }
+]

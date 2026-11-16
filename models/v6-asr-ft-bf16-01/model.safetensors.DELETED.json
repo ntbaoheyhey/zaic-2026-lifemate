@@ -1,0 +1,35 @@
+{
+  "path": "models/v6-asr-ft-bf16-01/model.safetensors",
+  "bytes": 1564921888,
+  "allocated_bytes": 1564925952,
+  "sha256": "6280f1b6fe3f1997d53cb12b89f160b94d46644aa167296ee971105063648016",
+  "deleted_at": "2026-11-07T09:29:43.485978+07:00",
+  "reason": "Superseded MLX conversion; manifest pins exact retained native source and original HF base; deterministic conversion recipe preserved",
+  "restore": ".venv-full/bin/python scripts/convert_finetuned_asr_mlx.py --source models/p2-asr-ft-396-fp16-v5-02 --original models/hf-qwen3-asr-original --control models/qwen3-asr-0.6b-8bit --output outputs/cleanup/restore-v6-asr-bf16 --run-dir outputs/cleanup/restore-v6-asr-bf16-run && cp -c outputs/cleanup/restore-v6-asr-bf16/model.safetensors models/v6-asr-ft-bf16-01/model.safetensors",
+  "evidence": {
+    "origin": "Model conversion manifest and run.json",
+    "usage": {
+      "active_matches": [],
+      "restore_dependency": false,
+      "mtime": 1793732889.5202906,
+      "atime": 1793732889.5228565,
+      "process_check": 1
+    },
+    "reproducible": ".venv-full/bin/python scripts/convert_finetuned_asr_mlx.py --source models/p2-asr-ft-396-fp16-v5-02 --original models/hf-qwen3-asr-original --control models/qwen3-asr-0.6b-8bit --output outputs/cleanup/restore-v6-asr-bf16 --run-dir outputs/cleanup/restore-v6-asr-bf16-run && cp -c outputs/cleanup/restore-v6-asr-bf16/model.safetensors models/v6-asr-ft-bf16-01/model.safetensors",
+    "copies": {
+      "local_identical": [
+        "models/v6-asr-ft-bf16-01/model.safetensors"
+      ],
+      "remote": null,
+      "archive_proof": null
+    },
+    "impact": "Only a retired copy/cache requires restoration before historical commands",
+    "commands": [
+      "du -sh models/v6-asr-ft-bf16-01",
+      "lsof +D models/v6-asr-ft-bf16-01",
+      "git check-ignore / git ls-files",
+      "SHA-256 inventory; active-sources.json; remote receipts; archive-proof*.json"
+    ]
+  },
+  "run": "deep-01"
+}

@@ -1,0 +1,14 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+loader 500
+loader 1000
+loader 1500
+loader 2000
+gold 100
+gold 200
+gold 300
+gold 400
+gold 500
+gold 600
+gold 700
+gold 800
+{"plan": "research/lifemate/v11-p-research16-plan.json", "plan_sha256": "54eace7e91b33c8d05e689063606c8061f30af866f8ce632a99d6073f97ec271", "script_sha256": "cae1d4b328f0af0d05138e92132ede04def713a38acd8cb1c54333b5ffb024a0", "data_sha256": "1c6ec8626d30c7a6b9116b1b6760fd5d440a70deea678e40d1e41331f361601c", "frozen_loader_sha256": "e526757e48d9caeee5a268a8a96fa045f82086c698160e58dd899aef11862109", "deploy_tokenizer_sha256": {"tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f", "tokenizer_config.json": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892", "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"}, "samples": 2450, "counts": {"completion_boundary_and_counts_pass": 2450, "gold_step0": 803, "gold_step0_text_equal": 803, "gold_step0_tokens_equal": 803}, "first_completion_token_counts": [{"kind": "tool_call", "token_id": 248058, "count": 1598}, {"kind": "terminal", "token_id": 248046, "count": 852}], "cpu_pass": true, "model_loaded": false, "ToolEnv_created": false, "limitation": "Exact frozen training loader/token boundary and goldfirst-turn template audit only. Does not test learned stopping bias, recurrent numerics, all later-turn prompt equivalence or ASR text quality."}

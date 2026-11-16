@@ -1,0 +1,40 @@
+{
+  "sha256": {
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    ".codex-orchestrator/queue.json": "252ec4b12e15d03240f8bbd3dfab25d80b5c46a0c21d1ed05de50fa3ecac0fcd",
+    "research/lifemate/codex-cli-resume-prompt.md": "a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f",
+    "research/lifemate/p4-train-asr-completion-01.json": "a976f77808e49635dddaf5ba07009065fe538b0dc17a0699b36da98d3de0ce9d",
+    "research/lifemate/experiments.jsonl": "f1c4865df3a151413a7cec86e7a4307a9d7803a37e91fbd9587140e6e2aa900f",
+    "outputs/p4-train-asr-01/checkpoint.json": "61092660f5f270dc1a823365756cbaff30b839c1bc303669fa40badf1fb5f505",
+    "outputs/p4-train-asr-01/transcripts.json": "4d0e3d55c6b7e7d0243f340918a7f453a818e8938074896ffd6268926c90c41e",
+    "outputs/p4-train-asr-01/report.json": "7a87a3fc9a65ed9af1d77a3dfe022081bd1fd5f0be31a11673c0032d287ff912"
+  },
+  "heldout_uses": {
+    "dev_b_uses": 2,
+    "validation_uses": 0
+  },
+  "head": "5b592f0ddfc8ecb179b3799d80e3a784d5c8321b",
+  "t009_verification": {
+    "status": "DONE",
+    "checked_at": "2026-11-02T21:43:36+07:00",
+    "evidence": ".codex-orchestrator/verification/T009-final-01/acceptance.json",
+    "completion_audit": ".codex-orchestrator/verification/T009-final-01/completion-audit.json",
+    "report": "research/lifemate/p4-train-asr-completion-01.json",
+    "audio_completed": 3516,
+    "sources_fully_covered": 1080,
+    "model_launched_this_task": false,
+    "model_job_returncode": 0,
+    "supervisor_pid": 62063,
+    "worker_pid": 62064,
+    "started": "2026-11-02T21:02:22+07:00",
+    "completed_at": "2026-11-02T21:13:58+07:00",
+    "completion_checks_passed": 29,
+    "tests": "228 unittest/no skips; Ruff lint/format106 PASS",
+    "completion_aggregate_pending": false,
+    "acceptance_complete": true,
+    "commit": "5b592f0ddfc8ecb179b3799d80e3a784d5c8321b",
+    "remote_head": "5b592f0ddfc8ecb179b3799d80e3a784d5c8321b",
+    "pushed_at": "2026-11-02T21:43:36+07:00",
+    "final_evidence": ".codex-orchestrator/verification/T009-final-01/acceptance.json"
+  }
+}

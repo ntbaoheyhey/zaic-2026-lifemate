@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/612 [00:00<?, ?it/s]Loading weights: 100%|██████████| 612/612 [00:00<00:00, 7724.83it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/export_completed_asr_lora.py", line 164, in <module>
+    export(parser.parse_args())
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/export_completed_asr_lora.py", line 107, in export
+    raise ValueError("Merged tensor differs from base plus LoRA delta")
+ValueError: Merged tensor differs from base plus LoRA delta

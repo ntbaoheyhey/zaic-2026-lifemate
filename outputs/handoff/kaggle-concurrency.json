@@ -1,0 +1,77 @@
+{
+  "gpu_batch_concurrent": 2,
+  "measured_at": "2026-11-14T20:39:43.917764+07:00",
+  "quota_before": {
+    "timeUsed": "35245s",
+    "timeReserved": "0s",
+    "totalTimeAllowed": "21600s",
+    "minimumTimeAllowed": "21600s",
+    "hasEverRun": true
+  },
+  "quota_before_remaining_hours": 20.209722222222222,
+  "quota_after": {
+    "time_used": 35762.832,
+    "time_reserved": 0.0,
+    "total_time_allowed": 108000.0,
+    "remaining_hours": 20.06588
+  },
+  "quota_note": "Use numeric total seconds and remaining hours. Historical SDK duration JSON omits whole days; admission already uses total_seconds().",
+  "gpu_overlap_seconds": 235.120258,
+  "evidence": {
+    "jobs": [
+      "v25d-concurrency-p1-01",
+      "v25d-concurrency-p2-01"
+    ],
+    "execution_receipts": [
+      {
+        "start": {
+          "job": "v25d-concurrency-p1-01",
+          "time": "2026-11-14T13:31:04.372354+00:00",
+          "devices": [
+            "GPU-5b1cdc55-c2c7-55eb-6984-66b23c7ec54e, Tesla T4",
+            "GPU-011f79e0-4f5f-c8c0-8e07-ab0608472959, Tesla T4"
+          ],
+          "gpu_count": 2,
+          "sleep_seconds": 240
+        },
+        "end": {
+          "job": "v25d-concurrency-p1-01",
+          "time": "2026-11-14T13:35:04.373182+00:00",
+          "elapsed_seconds": 240.038650626,
+          "gpu_count": 2
+        }
+      },
+      {
+        "start": {
+          "job": "v25d-concurrency-p2-01",
+          "time": "2026-11-14T13:31:09.252924+00:00",
+          "devices": [
+            "GPU-bfbf49d9-5b04-d1f9-d5e1-7998e222067e, Tesla T4",
+            "GPU-edcbb892-75b9-40c1-468e-0f63f72191de, Tesla T4"
+          ],
+          "gpu_count": 2,
+          "sleep_seconds": 240
+        },
+        "end": {
+          "job": "v25d-concurrency-p2-01",
+          "time": "2026-11-14T13:35:09.253479+00:00",
+          "elapsed_seconds": 240.03612750099998,
+          "gpu_count": 2
+        }
+      }
+    ],
+    "status_history": "outputs/handoff/v22/v25D-probe-status.jsonl",
+    "status_history_sha256": "ecb50a4cc75080d7f1ca3976ebcabafb54cdd0e9719575cea59bd9d640a302ba",
+    "pushes": [
+      {
+        "job": "v25d-concurrency-p1-01",
+        "sha256": "c89e4987307953a7211c3a6144d137d752f02773490c060a756ecc87b146eb62"
+      },
+      {
+        "job": "v25d-concurrency-p2-01",
+        "sha256": "ffb7648febc08c727ccab8432f6f5b8ba191ea039832b072d9ff7966957fa858"
+      }
+    ]
+  },
+  "scope": "Two private GPU batch notebooks on one released account; no training data."
+}

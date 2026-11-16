@@ -1,0 +1,3096 @@
+{
+  "started_at": 1793757227.771266,
+  "root": "/Users/bao/Documents/ChatGPT/zaic",
+  "git_status": {
+    "/Users/bao/Documents/ChatGPT/zaic": "",
+    "/Users/bao/Documents/ChatGPT/zaic/.worktrees/cuda": "",
+    "/Users/bao/Documents/ChatGPT/zaic/.worktrees/deploy": "",
+    "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train": ""
+  },
+  "disk_before": {
+    "size": 971350180,
+    "used": 500210480,
+    "available": 443337776
+  },
+  "protected": [
+    {
+      "path": ".git",
+      "reasons": [
+        "mandatory user protection"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": ".venv",
+      "reasons": [
+        "mandatory user protection"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": ".worktrees",
+      "reasons": [
+        "mandatory user protection"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "kaggle/accounts.local.json",
+      "reasons": [
+        "mandatory user protection"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "models/hf-qwen3-asr-native-v4-02",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "model parent from .worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "model parent from outputs/autopilot-state-archive-v4.json",
+        "model parent from outputs/train-state.json",
+        "model parent from research/lifemate/HANDOFF-train.md",
+        "outputs/autopilot-state-archive-v4.json",
+        "outputs/train-state.json",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/hf-qwen3-asr-original",
+      "reasons": [
+        "mandatory user protection",
+        "model parent from outputs/autopilot-state-archive-v4.json",
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/hf-qwen3.5-4b",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "mandatory user protection",
+        "model parent from .worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "model parent from outputs/autopilot-state-archive-v4.json",
+        "model parent from outputs/autopilot-state.json",
+        "model parent from outputs/train-state.json",
+        "model parent from research/lifemate/HANDOFF-train.md",
+        "outputs/autopilot-state-archive-v4.json",
+        "outputs/autopilot-state.json",
+        "outputs/train-state.json",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/p2-asr-ft-396-fp16-v5-02",
+      "reasons": [
+        ".worktrees/cuda/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/train/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/train/research/lifemate/HANDOFF.md",
+        "model parent from .worktrees/cuda/research/lifemate/HANDOFF-cuda.md",
+        "model parent from .worktrees/deploy/research/lifemate/HANDOFF-cuda.md",
+        "model parent from .worktrees/train/research/lifemate/HANDOFF-cuda.md",
+        "model parent from .worktrees/train/research/lifemate/HANDOFF.md",
+        "model parent from outputs/autopilot-state.json",
+        "model parent from research/lifemate/HANDOFF-cuda.md",
+        "outputs/autopilot-state.json",
+        "research/lifemate/HANDOFF-cuda.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/qwen3-4b-instruct-2507-mlx-4bit",
+      "reasons": [
+        "model parent from outputs/autopilot-state-archive-v4.json",
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/qwen3-asr-0.6b-8bit",
+      "reasons": [
+        "model parent from outputs/autopilot-state-archive-v4.json",
+        "model parent from outputs/autopilot-state.json",
+        "outputs/autopilot-state-archive-v4.json",
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/qwen3-asr-0.6b-bf16-v5-01",
+      "reasons": [
+        "model parent from outputs/autopilot-state.json",
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/qwen3.5-4b-4bit",
+      "reasons": [
+        "mandatory user protection",
+        "model parent from outputs/autopilot-state-archive-v4.json",
+        "model parent from outputs/autopilot-state.json",
+        "outputs/autopilot-state-archive-v4.json",
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/v6-asr-ft-8bit-01",
+      "reasons": [
+        ".worktrees/deploy/AGENTS.md",
+        ".worktrees/train/research/lifemate/HANDOFF.md",
+        "model parent from .worktrees/deploy/AGENTS.md",
+        "model parent from .worktrees/train/research/lifemate/HANDOFF.md",
+        "model parent from outputs/autopilot-state.json",
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/v6-asr-ft-bf16-01",
+      "reasons": [
+        ".worktrees/train/research/lifemate/HANDOFF.md",
+        "model parent from .worktrees/train/research/lifemate/HANDOFF.md",
+        "model parent from outputs/autopilot-state.json",
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/v7-b-asr2-8bit-01",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF.md",
+        ".worktrees/train/research/lifemate/HANDOFF-train.md",
+        "mandatory user protection",
+        "model parent from .worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "model parent from .worktrees/deploy/research/lifemate/HANDOFF.md",
+        "model parent from .worktrees/train/research/lifemate/HANDOFF-train.md",
+        "model parent from outputs/BEST.json",
+        "model parent from outputs/autopilot-state.json",
+        "model parent from outputs/handoff/models.json",
+        "model parent from outputs/train-state.json",
+        "model parent from research/lifemate/BEST.json",
+        "model parent from research/lifemate/HANDOFF-train.md",
+        "outputs/BEST.json",
+        "outputs/autopilot-state.json",
+        "outputs/handoff/models.json",
+        "outputs/train-state.json",
+        "research/lifemate/BEST.json",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/v7-b-asr2-fp16-01",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF.md",
+        ".worktrees/train/research/lifemate/HANDOFF-train.md",
+        "mandatory user protection",
+        "model parent from .worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "model parent from .worktrees/deploy/research/lifemate/HANDOFF.md",
+        "model parent from .worktrees/train/research/lifemate/HANDOFF-train.md",
+        "model parent from outputs/BEST.json",
+        "model parent from outputs/autopilot-state.json",
+        "model parent from outputs/deploy-state.json",
+        "model parent from outputs/handoff/models.json",
+        "model parent from outputs/handoff/public-requests.json",
+        "model parent from outputs/train-state.json",
+        "model parent from research/lifemate/BEST.json",
+        "model parent from research/lifemate/HANDOFF-train.md",
+        "outputs/BEST.json",
+        "outputs/autopilot-state.json",
+        "outputs/deploy-state.json",
+        "outputs/handoff/models.json",
+        "outputs/handoff/public-requests.json",
+        "outputs/train-state.json",
+        "research/lifemate/BEST.json",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/v7-b-llm-fast-4bit-01",
+      "reasons": [
+        ".worktrees/train/research/lifemate/HANDOFF-train.md",
+        "model parent from .worktrees/train/research/lifemate/HANDOFF-train.md",
+        "model parent from outputs/autopilot-state.json",
+        "model parent from outputs/handoff/models.json",
+        "model parent from outputs/train-state.json",
+        "outputs/autopilot-state.json",
+        "outputs/handoff/models.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "models/v7-b-llm-fast-fp16-01",
+      "reasons": [
+        ".worktrees/train/research/lifemate/HANDOFF-train.md",
+        "model parent from .worktrees/train/research/lifemate/HANDOFF-train.md",
+        "model parent from outputs/autopilot-state.json",
+        "model parent from outputs/handoff/models.json",
+        "model parent from outputs/train-state.json",
+        "outputs/autopilot-state.json",
+        "outputs/handoff/models.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/BEST.json",
+      "reasons": [
+        ".worktrees/deploy/AGENTS.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-deploy.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "AGENTS.md",
+        "outputs/deploy-state.json",
+        "outputs/handoff/public-requests.json",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/asr-hf-portability-v4",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/autopilot-state-archive-v4.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/autopilot-state.json",
+      "reasons": [
+        ".worktrees/deploy/AGENTS.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/cuda-latency-c1-02",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/cuda-latency-c1-06",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/cuda-latency-c1-06.run.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/cuda-state.json",
+      "reasons": [
+        ".worktrees/cuda/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/train/research/lifemate/HANDOFF-cuda.md",
+        "research/lifemate/HANDOFF-cuda.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/deploy-state.json",
+      "reasons": [
+        ".worktrees/deploy/AGENTS.md",
+        "AGENTS.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/deployment-c1l3-v4-01",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/deployment-c1l3e5-v4-01",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/dev-a-smoke10.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json",
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/dev-ab.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json",
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e1-native-dev-a-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e1-native-dev-a-gold-01.metrics.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e10-v4-dev-a-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e10-v4-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e2n-dev-a-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e2n-dev-a-gold-01.traces.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e2n-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e3n-dev-a-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e3n-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-fewshot-bank-v4-01",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/e5-fewshot-bank-v4-02",
+      "reasons": [
+        "mandatory user protection",
+        "outputs/BEST.json",
+        "outputs/autopilot-state-archive-v4.json",
+        "outputs/autopilot-state.json",
+        "outputs/handoff/public-requests.json",
+        "research/lifemate/BEST.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/e5-prepared",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/e5-prepared/e6-release-audit.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-prepared/e6-template-audit.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-prepared/integration.patch",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-prepared/xml-parser-parity.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-training-bundle-v4-01",
+      "reasons": [
+        ".worktrees/cuda/research/lifemate/HANDOFF.md",
+        "mandatory user protection",
+        "outputs/BEST.json",
+        "outputs/autopilot-state-archive-v4.json",
+        "research/lifemate/BEST.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/e5-training-bundle-v4-01/report.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-v4-audio-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-v4-dev-a-audio-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-v4-dev-a-audio-01.metrics.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-v4-dev-a-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-v4-dev-a-gold-01.metrics.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5-v4-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e5a-audio-fewshot-v5-01",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/e6-v4-dev-a-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e6-v4-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e7-c1-dev-a-audio-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e7-c1-dev-a-audio-smoke-v4-02.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e9-v4-dev-a-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/e9-v4-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/g1-c1-dev-b-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/g1-c1-dev-b-gold-01.run.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/g1-control-dev-b-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/g1-control-dev-b-gold-01.run.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/g1-source-01/lifemate",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/g2-audio-provenance-01.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/g2-control-dev-a-audio-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/g2-source-01",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/handoff",
+      "reasons": [
+        "mandatory user protection"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/handoff-backups",
+      "reasons": [
+        "mandatory user protection"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/handoff-backups/20261102T004049+0700-abb71fb4",
+      "reasons": [
+        "outputs/handoff-backups/latest.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/handoff-backups/20261102T123912+0700-91fc721b",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/handoff/cuda.json",
+      "reasons": [
+        ".worktrees/deploy/AGENTS.md",
+        "AGENTS.md",
+        "outputs/autopilot-state.json",
+        "outputs/handoff/public-requests.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/handoff/models.json",
+      "reasons": [
+        ".worktrees/deploy/AGENTS.md",
+        ".worktrees/train/research/lifemate/HANDOFF-train.md",
+        "AGENTS.md",
+        "outputs/autopilot-state.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/handoff/public-requests.json",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-deploy.md",
+        "AGENTS.md",
+        "outputs/autopilot-state.json",
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "outputs/autopilot-state.json",
+        "outputs/train-state.json",
+        "research/lifemate/HANDOFF-deploy.md",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/audio-c1l3-v4-01/dataset-04",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/deploy-c1l3e5-v4-01/dataset",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-audio-backends-v5-03/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-b1-smoke-v51-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-smoke-v51-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-smoke-v51-02/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k1-l5-fla-s5-v51-01/results",
+      "reasons": [
+        ".worktrees/cuda/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/train/research/lifemate/HANDOFF-cuda.md",
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "research/lifemate/HANDOFF-cuda.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k3-e5-lr1e4-v5-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k3-e5-lr1e4-v5-02/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k3-e5-lr1e4-v5-03/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k3-e5-lr5e5-v5-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k3-e5-lr5e5-v5-02/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k3-e5-lr5e5-v5-03/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k3-e5-nf4-s5-v51-01/results",
+      "reasons": [
+        ".worktrees/cuda/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/train/research/lifemate/HANDOFF-cuda.md",
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "outputs/train-state.json",
+        "research/lifemate/HANDOFF-cuda.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k3-e5-s5-v51-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k3-e5-s5-v51-02/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-eval-input-v51-01/dev-a",
+      "reasons": [
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-eval-input-v51-01/train-heldout",
+      "reasons": [
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-heldout-b0-s5-v51-01/results",
+      "reasons": [
+        ".worktrees/cuda/AGENTS.md",
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-heldout-b0-v51-01/results",
+      "reasons": [
+        ".worktrees/cuda/AGENTS.md",
+        ".worktrees/cuda/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/train/research/lifemate/HANDOFF-cuda.md",
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "research/lifemate/HANDOFF-cuda.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-lora-v5-01/training-data",
+      "reasons": [
+        "outputs/cuda-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-resume-v51-01/results",
+      "reasons": [
+        ".worktrees/cuda/AGENTS.md",
+        ".worktrees/cuda/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/train/research/lifemate/HANDOFF-cuda.md",
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "outputs/train-state.json",
+        "research/lifemate/HANDOFF-cuda.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-s5-v51-01/results",
+      "reasons": [
+        ".worktrees/cuda/AGENTS.md",
+        ".worktrees/cuda/research/lifemate/HANDOFF.md",
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-s5-v51-01/results/asr-lora-result/checkpoint-5",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-s5-v51-01/results/asr-lora-result/summary.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/p2-ft-llm-efficient-s5-v5-01/kernel",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/p2-ft-llm-efficient-s5-v5-01/results",
+      "reasons": [
+        ".worktrees/cuda/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/train/research/lifemate/HANDOFF-cuda.md",
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "outputs/train-state.json",
+        "research/lifemate/HANDOFF-cuda.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/p2-ft-llm-fla-s5-v5-01/kernel",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/p2-ft-llm-fla-s5-v5-01/results",
+      "reasons": [
+        ".worktrees/cuda/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-cuda.md",
+        ".worktrees/train/research/lifemate/HANDOFF-cuda.md",
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json",
+        "research/lifemate/HANDOFF-cuda.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/p2-ft-llm-fla-s5-v5-01/results/lora-smoke/run.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/t6k-lora-c1l3-lr5e5/dataset-02",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/t6k-lora-c1l3-lr5e5/results",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/t6k-lora-c1l3-main/dataset-02",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/t6k-lora-c1l3-main/results",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/t6k-lora-e5-lr5e5/dataset-02",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/t6k-lora-e5-main/dataset-02",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/t9-latency-c1/dataset",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/t9-latency-c1/results",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/t9-latency-c1l3/dataset-02",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-cuda-cache-s20-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-cuda-conv-s2-02/results",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-cuda-eos-s2-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-cuda-eos-s20-01/kernel",
+      "reasons": [
+        ".worktrees/train/research/lifemate/HANDOFF.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-cuda-eos-s20-01/results",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-ft-fast-epoch-01/dataset",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-ft-fast-epoch-01/results",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-ft-fast-epoch-01/results/lora-epoch",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-ft-fast-s5-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-ft-llm-fla-cap8072-s5-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v6-ft-main-s5-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-a-pub-asr2-trial-01/run.json",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "research/lifemate/HANDOFF.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/v7-b-asr2-epoch-01/payload",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-b-asr2-epoch-01/results",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-b-asr2-epoch-01/results/asr-lora-result",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-b-asr2-s5-01/results",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-c-asr2-a152-01",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-deploy.md",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-c-asr2-a152-01/dataset-create.log",
+      "reasons": [
+        "outputs/deploy-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/v7-c-asr2-s20-01/dataset-create.log",
+      "reasons": [
+        "outputs/deploy-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/v7-c-exactcache-a152-01",
+      "reasons": [
+        "research/lifemate/HANDOFF-deploy.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-c-exactcache-a152-01/results",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-c-exactcache-s20-01/results",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-c-exactcache-s20-01/results/b1-fla-requirements.txt",
+      "reasons": [
+        "outputs/deploy-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/v7-c-fixedfp16-s2-02",
+      "reasons": [
+        "research/lifemate/HANDOFF-deploy.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-c-fixedfp16-s2-02/results",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-c-fs1024-s20-01/results",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/kaggle/v7-c-prefill2048-s20-01/results",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/l1-compact-spec-dev-a-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/l1-compact-spec-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/l3-v4-audio-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/l3-v4-dev-a-audio-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/l3-v4-dev-a-audio-01.metrics.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/l3-v4-dev-a-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/l3-v4-dev-a-gold-01.metrics.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/l3-v4-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/l4-v4-dev-a-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/l4-v4-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/l5-prepared-v4-01",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/l5-prepared-v4-01/integration.patch",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs",
+      "reasons": [
+        "mandatory user protection",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/logs/asr-compat-full-tests-02.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/asr-compat-torch-tests-02.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/asr-original-download-v4-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/cuda-audio-full-tests-02.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/cuda-audio-full-tests-03.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/cuda-audio-torch-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/deployment-final-full-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/deployment-final-torch-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/docker-c1l3-build-v4-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/docker-c1l3e5-build-v4-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/e2n-dev-a-gold-01-worker.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/e3n-dev-a-gold-01-worker.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/e5-e6-integrated-full-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/e5-e6-integrated-torch-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/g1-c1-dev-b-gold-01-worker.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/g1-control-dev-b-gold-01-worker.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/kaggle-submission-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/kaggle-submission-torch-01.log",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/m7-r1-gold-v5-01-worker.log",
+      "reasons": [
+        ".worktrees/cuda/research/lifemate/HANDOFF.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/orchestrator-v2-fake-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/orchestrator-v2-format-final-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/orchestrator-v2-ruff-final-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/orchestrator-v2-unittest-final-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/p0-cache-parity-02-worker.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/pub-asr2-01.log",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF.md",
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/pub-baseline-01-worker.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/pub-l5-01-smoke-worker.log",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/public-fill-proof-full-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v4-c1l3-cuda-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v4-cuda-lora-full-tests-03.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v4-cuda-lora-torch-tests-03.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v4-e5-live-head-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v4-e5-live-torch-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v4-qwen35-bf16-download-01.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v4-t4-staged-full-02.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v4-t4-staged-tests-02.log",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v6-asr-eos20-tests-01.log",
+      "reasons": [
+        ".worktrees/train/research/lifemate/HANDOFF.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-a-dev-b-reservation-tests-02.log",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-a-merge-deploy-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-a-merge-train-tests-01.log",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-asr2-convert-8bit-01.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-asr2-cpu152-01.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-asr2-download-01.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-asr2-export-fp16-01.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-check-0644-01.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-cpu-merge-tests-01.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-llm-fast-convert-4bit-01.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-llm-fast-export-fp16-01.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-llm-fast-remaining-download-02.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-llm-fast-selected-download-01.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-tests-14.log",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "outputs/train-state.json",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-tests-15.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-tests-16.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-tests-17.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-tests-20.log",
+      "reasons": [
+        ".worktrees/train/research/lifemate/HANDOFF-train.md",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-v6-ft-fast-epoch-01-stream-061127.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-v6-ft-main-epoch-01-stream-061127.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-b-v7-b-asr2-epoch-01-stream-040148.log",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-c-docker-structural2-prep-01.log",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-c-fixedfp16-seal-01.log",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-c-merge-A-tests-01.log",
+      "reasons": [
+        "outputs/deploy-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-c-runtime313-build-01.log",
+      "reasons": [
+        "outputs/deploy-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/logs/v7-c-runtime313-build-02.log",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/lora-4bit-smoke-v4-01",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/lora-bf16-smoke-v4-01",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/m2-a1-asr-v5-01/summary.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/m2-control-asr-v5-01/summary.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/m4-l5-audio-v5-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/m4-l5-gold-v5-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/m4-l5-gold-v5-01.run.json",
+      "reasons": [
+        "outputs/BEST.json",
+        "research/lifemate/BEST.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/m7-r1-gold-smoke-v5-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/m7-r1-gold-smoke-v5-01.summary.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/m7-r1-gold-v5-01.jsonl",
+      "reasons": [
+        ".worktrees/cuda/research/lifemate/HANDOFF.md",
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/m7-read-batch-prepared-v5-01",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/m7-read-batch-prepared-v5-01/read-batch.patch",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/model-research",
+      "reasons": [
+        ".worktrees/train/AGENTS.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/model-research/PhoWhisper-medium",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/model-research/whisper-large-v3-turbo",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/orchestrator-v2-final-head-verification.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/p0-cache-parity-02.parity.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/p0-control-dev-a-gold-01.metrics.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/p4-gold-trajectories-01",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/p4-train-asr-01",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/p4-train-asr-01/checkpoint.json",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/p4-training-partition-01/manifest.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/release/v7-c-exactcache-smoke-package-01",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/release/v7-c-fixedfp16-smoke-package-01",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json",
+        "research/lifemate/HANDOFF-deploy.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/release/v7-c-runtime313-build-01",
+      "reasons": [
+        "outputs/deploy-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/release/v7-c-runtime313-build-02",
+      "reasons": [
+        "outputs/deploy-state.json",
+        "outputs/handoff/cuda.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/splits.json",
+      "reasons": [
+        ".worktrees/cuda/AGENTS.md",
+        ".worktrees/deploy/AGENTS.md",
+        ".worktrees/train/AGENTS.md",
+        "AGENTS.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions",
+      "reasons": [
+        ".worktrees/train/AGENTS.md",
+        "AGENTS.md",
+        "mandatory user protection",
+        "research/lifemate/HANDOFF-deploy.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/submissions/finalize.py",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-asr2-01",
+      "reasons": [
+        "outputs/handoff/public-requests.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/submissions/pub-asr2-01-smoke/predictions.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-asr2-01-smoke/summary.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-asr2-01/predictions.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-asr2-01/summary.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-baseline-01/predictions.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-baseline-01/summary.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-c1-01/summary.json",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-l5-01-smoke/predictions.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-l5-01-smoke/summary.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-l5-01/compact-handoff.md",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-l5-01/submission.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/pub-l5-01/summary.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/source-01",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/submissions/source-02",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/submissions/source-02/BEST.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/source-02/runner.py",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/submissions/source-03",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/submissions/source-03/fewshot",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/submissions/source-03/runner.py",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/train-state.json",
+      "reasons": [
+        ".worktrees/deploy/AGENTS.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "AGENTS.md",
+        "outputs/train-state.json",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v4-t4-prepared",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/v6-asr-ft-8bit-dev-a-01",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/v6-asr-ft-8bit-dev-a-01/summary.json",
+      "reasons": [
+        ".worktrees/train/research/lifemate/HANDOFF.md",
+        "outputs/autopilot-state.json",
+        "outputs/handoff/models.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v6-asr-ft-agent-smoke2-01-manifest.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v6-asr-ft-agent-smoke2-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v6-asr-ft-agent-smoke2-01.run.json",
+      "reasons": [
+        ".worktrees/train/research/lifemate/HANDOFF.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v6-asr-ft-convert-8bit-01",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/v6-asr-ft-convert-bf16-01",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/v6-asr-ft-cpu-152-01",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/v6-asr-ft-cpu-152-01/summary.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a1-asr-ft-audio-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a1-asr2-agent-audio-152-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a1-asr2-agent-audio-152-01.run.json",
+      "reasons": [
+        "outputs/BEST.json",
+        "outputs/handoff/models.json",
+        "outputs/train-state.json",
+        "research/lifemate/BEST.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a1-asr2-agent-audio-smoke2-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a1-asr2-mlx-152-01",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/v7-a1-asr2-mlx-152-01/summary.json",
+      "reasons": [
+        "outputs/BEST.json",
+        "outputs/autopilot-state.json",
+        "outputs/handoff/models.json",
+        "outputs/train-state.json",
+        "research/lifemate/BEST.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a1-asr2-mlx-smoke2-01",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/v7-a4-current-read-audio-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a4-current-read-gold-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a4-current-read-gold-smoke2-02.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a4-smoke2-manifest.json",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-b-asr-mix4-bundle-01",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "outputs/train-state.json",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/v7-b-asr2-convert-8bit-01",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/v7-b-asr2-cpu152-01",
+      "reasons": [
+        "outputs/handoff/models.json",
+        "outputs/train-state.json"
+      ],
+      "exists": true,
+      "directory": true
+    },
+    {
+      "path": "outputs/v7-b-asr2-cpu152-01/summary.json",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-b-llm-common-heldout-01",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+        ".worktrees/train/research/lifemate/HANDOFF-train.md",
+        "outputs/train-state.json",
+        "research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": true,
+      "directory": true
+    }
+  ],
+  "missing_references_at_start": [
+    {
+      "path": "models/accounts",
+      "reasons": [
+        "model parent from .worktrees/deploy/research/lifemate/HANDOFF-deploy.md"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "models/accounts/requests",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-deploy.md"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "models/cuda",
+      "reasons": [
+        "model parent from research/lifemate/HANDOFF.md",
+        "research/lifemate/HANDOFF.md"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/BEST",
+      "reasons": [
+        ".worktrees/deploy/AGENTS.md",
+        ".worktrees/deploy/research/lifemate/HANDOFF.md",
+        ".worktrees/train/research/lifemate/HANDOFF-train.md"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/e7-c1-dev-a-audio-smoke-v4-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/handoff/accounts.json",
+      "reasons": [
+        ".worktrees/deploy/research/lifemate/HANDOFF-deploy.md",
+        ".worktrees/train/research/lifemate/HANDOFF-train.md",
+        "AGENTS.md",
+        "outputs/autopilot-state.json",
+        "outputs/deploy-state.json",
+        "outputs/train-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/audio-c1l3-v4-01/results",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/deploy-c1l3e5-v4-01/results",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-audio-b0b1-v5-02/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/lifemate-preflight/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/lifemate-submission-v1/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "outputs/cuda-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/t6k-lora-e5-lr5e5/results",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/t6k-lora-e5-main/results",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/t9-latency-c1l3/results",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/v7-a-pub-asr2-trial-01/results",
+      "reasons": [
+        "outputs/autopilot-state.json",
+        "research/lifemate/HANDOFF.md"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/kaggle/v7-b-llm-common-s2-01/results",
+      "reasons": [
+        "outputs/train-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/l5-v4-smoke-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/m5-e13-audio-smoke-v5-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/m5-e13-audio-v5-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/m6-e5a-audio-smoke-v5-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/m6-e5a-audio-v5-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/m7-r1-audio-v5-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/model-research/v6-b2-phowhisper-asr-01",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/model-research/v6-b2-whisper-turbo-asr-01",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/p0-cache-parity-02",
+      "reasons": [
+        "outputs/autopilot-state-archive-v4.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/v6-asr-ft-convert-",
+      "reasons": [
+        ".worktrees/train/research/lifemate/HANDOFF.md"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a3-llm-fast-audio-152-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a3-llm-fast-audio-smoke2-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a3-llm-fast-gold-152-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a3-llm-fast-gold-smoke2-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a4-current-read-gold-smoke2-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a5-e13-audio-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a5-e13-audio-smoke2-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a5-e5a-audio-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    },
+    {
+      "path": "outputs/v7-a5-e5a-audio-smoke2-01.jsonl",
+      "reasons": [
+        "outputs/autopilot-state.json"
+      ],
+      "exists": false,
+      "directory": false
+    }
+  ],
+  "sources": [
+    {
+      "path": ".worktrees/cuda/AGENTS.md",
+      "sha256": "75db96be51679781143ae0e99cbe44b383bcf5756841283c6d040974c6fa88d5",
+      "bytes": 6806
+    },
+    {
+      "path": ".worktrees/cuda/research/lifemate/HANDOFF-cuda.md",
+      "sha256": "08d9f359614a95294d5d928ef542aaeb19bef8670ed23be88f5d49d25102b1df",
+      "bytes": 4632
+    },
+    {
+      "path": ".worktrees/cuda/research/lifemate/HANDOFF.md",
+      "sha256": "b48e7039373bc19721dd1d4c5da36d28c180f2f7c0fa3901175c441d7620f9b8",
+      "bytes": 4190
+    },
+    {
+      "path": ".worktrees/deploy/AGENTS.md",
+      "sha256": "bc1c10f3d4a225adae3b52a4fa09adc09818d205727cf7ddcf0ab6bd8f66d23b",
+      "bytes": 5793
+    },
+    {
+      "path": ".worktrees/deploy/research/lifemate/HANDOFF-cuda.md",
+      "sha256": "08d9f359614a95294d5d928ef542aaeb19bef8670ed23be88f5d49d25102b1df",
+      "bytes": 4632
+    },
+    {
+      "path": ".worktrees/deploy/research/lifemate/HANDOFF-deploy.md",
+      "sha256": "aebc934dd9ae2a75e04ed79d73a2332de3c19bb9fe64a4ba4470213e2e3f2023",
+      "bytes": 6045
+    },
+    {
+      "path": ".worktrees/deploy/research/lifemate/HANDOFF-train.md",
+      "sha256": "f603308618d6b691ea26e0ed443c3f16efde3bbb19f0eafc993ac6486f395b70",
+      "bytes": 6769
+    },
+    {
+      "path": ".worktrees/deploy/research/lifemate/HANDOFF.md",
+      "sha256": "e9774ed90103305ab12f824a8059ac82e4cbf7a22acfd2c729a1580c17699d0b",
+      "bytes": 4041
+    },
+    {
+      "path": ".worktrees/train/AGENTS.md",
+      "sha256": "c71db40685fa551c0cffde9df65f64d2b44ed52ed48b46a8aba82cc67695d2db",
+      "bytes": 6297
+    },
+    {
+      "path": ".worktrees/train/research/lifemate/HANDOFF-cuda.md",
+      "sha256": "08d9f359614a95294d5d928ef542aaeb19bef8670ed23be88f5d49d25102b1df",
+      "bytes": 4632
+    },
+    {
+      "path": ".worktrees/train/research/lifemate/HANDOFF-train.md",
+      "sha256": "2851a5eb15e56bb36612c281c4051192104150eb90971138d99fa16d6f619dfc",
+      "bytes": 7747
+    },
+    {
+      "path": ".worktrees/train/research/lifemate/HANDOFF.md",
+      "sha256": "edadb1ce96fa3c9d4cbf4a61e364f82e470a8f494e5d27a914bd25e78b0e2bf1",
+      "bytes": 7039
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "cdf589ef544171d36307c6fa09bb7a49079ccd4495214def28dff172378fd3c0",
+      "bytes": 7490
+    },
+    {
+      "path": "outputs/BEST.json",
+      "sha256": "7cbc97fc6deaacee3d482854da6637f30a8b4cae6bf27ec157842b28472ce8da",
+      "bytes": 2277
+    },
+    {
+      "path": "outputs/autopilot-state-archive-v4.json",
+      "sha256": "4371b7633e90214b95041fe6602e217fca2e40aeff00410073322834f4fc3c33",
+      "bytes": 170395
+    },
+    {
+      "path": "outputs/autopilot-state.json",
+      "sha256": "8b5940d2ee41fb455bfa41f23103ca8b53b9a45c908422a8ea83162f61cf7e7f",
+      "bytes": 140901
+    },
+    {
+      "path": "outputs/cuda-state.json",
+      "sha256": "ea539c6e6ef24cd9a0e6ffb44225bc2b21411a5b30791117e8b3003ab2f73717",
+      "bytes": 30189
+    },
+    {
+      "path": "outputs/deploy-state.json",
+      "sha256": "361058e3f425947845389c637f362842e12adf1acc472e0172ba84b1b521d043",
+      "bytes": 57932
+    },
+    {
+      "path": "outputs/handoff/cuda.json",
+      "sha256": "e0b463b5374735f12cf7f9a143b92905a37d5f3fcf40d4746f0df9ac11ab3cf3",
+      "bytes": 22994
+    },
+    {
+      "path": "outputs/handoff/models.json",
+      "sha256": "6e83c440bf5292fbc3b309e1a096f19b0c0e0aa5e47ddef3e724d96a119154b6",
+      "bytes": 10488
+    },
+    {
+      "path": "outputs/handoff/public-requests.json",
+      "sha256": "7dbd43016a96c0deb06d12999978de2515f08c15d633f2e1c9c2ad336934d760",
+      "bytes": 3779
+    },
+    {
+      "path": "outputs/handoff-backups/latest.json",
+      "sha256": "458eb86204f5823548d868973a3c060894f03120bf36a425f4f65d2d4c7171f6",
+      "bytes": 155
+    },
+    {
+      "path": "outputs/train-state.json",
+      "sha256": "60bc3fed22540c547de934454c1b615c550eabf7fa854f355afbbe12d5d0d79d",
+      "bytes": 95581
+    },
+    {
+      "path": "research/lifemate/BEST.json",
+      "sha256": "7cbc97fc6deaacee3d482854da6637f30a8b4cae6bf27ec157842b28472ce8da",
+      "bytes": 2277
+    },
+    {
+      "path": "research/lifemate/HANDOFF-cuda.md",
+      "sha256": "08d9f359614a95294d5d928ef542aaeb19bef8670ed23be88f5d49d25102b1df",
+      "bytes": 4632
+    },
+    {
+      "path": "research/lifemate/HANDOFF-deploy.md",
+      "sha256": "8fe3e5086d2793217bf25d6132a87181ef4f1c7e9fd6699990d7538226f7daaa",
+      "bytes": 5637
+    },
+    {
+      "path": "research/lifemate/HANDOFF-train.md",
+      "sha256": "f603308618d6b691ea26e0ed443c3f16efde3bbb19f0eafc993ac6486f395b70",
+      "bytes": 6769
+    },
+    {
+      "path": "research/lifemate/HANDOFF.md",
+      "sha256": "1f594a90fcce63f1191f50a30500c98145f5fc1e4fc3d9f910dc1ff316b87c73",
+      "bytes": 3941
+    }
+  ],
+  "state_summaries": [
+    {
+      "file": "outputs/autopilot-state.json",
+      "user_paused": true,
+      "status": "paused-after-authorized-public-trial-launch",
+      "running_jobs": [],
+      "cpu_jobs": []
+    },
+    {
+      "file": "outputs/cuda-state.json",
+      "user_paused": true,
+      "status": "stopped-by-user",
+      "running_jobs": [],
+      "cpu_jobs": []
+    },
+    {
+      "file": "outputs/deploy-state.json",
+      "user_paused": true,
+      "status": "paused-by-user",
+      "running_jobs": [],
+      "cpu_jobs": []
+    },
+    {
+      "file": "outputs/train-state.json",
+      "user_paused": true,
+      "status": "paused-await-user",
+      "running_jobs": [],
+      "cpu_jobs": []
+    }
+  ]
+}

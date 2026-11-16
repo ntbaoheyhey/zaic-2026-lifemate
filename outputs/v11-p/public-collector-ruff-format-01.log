@@ -1,0 +1,53 @@
+unformatted: File would be reformatted
+   --> scripts/collect_retrieval_public.py:36:42
+    |
+35  |     gate_run, report = load_retrieval_reference(gate_job, score, arm)
+    -     selected = select_retrieval_snapshot(read(gate_job / "run.json"), read(best), report)
+36  +     selected = select_retrieval_snapshot(
+37  +         read(gate_job / "run.json"), read(best), report
+38  +     )
+39  |     source = root / "public_test/public_test.jsonl"
+--------------------------------------------------------------------------------
+56  |         ):
+    -             raise ValueError("Terminal Kaggle receipt differs from this account or kernel")
+57  +             raise ValueError(
+58  +                 "Terminal Kaggle receipt differs from this account or kernel"
+59  +             )
+60  |         returned = job / "results"
+--------------------------------------------------------------------------------
+139 |             for row in rows:
+    -                 handle.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
+140 +                 handle.write(
+141 +                     json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n"
+142 +                 )
+143 |     submission = output / "submission.jsonl"
+--------------------------------------------------------------------------------
+183 |     )
+    -     print(json.dumps({key: result[key] for key in ("samples", "arm", "submission_sha256")}))
+184 +     print(
+185 +         json.dumps(
+186 +             {key: result[key] for key in ("samples", "arm", "submission_sha256")}
+187 +         )
+188 +     )
+189 |
+    |
+
+unformatted: File would be reformatted
+   --> tests/test_collect_retrieval_public.py:166:20
+    |
+165 |     def test_complete_merge_preserves_timeout_calls_without_toolenv_or_fills(self):
+    -         with patch("lifemate.data.load_runtime", side_effect=AssertionError("no replay")):
+166 +         with patch(
+167 +             "lifemate.data.load_runtime", side_effect=AssertionError("no replay")
+168 +         ):
+169 |             result = self.collect()
+--------------------------------------------------------------------------------
+180 |
+    -     def test_unfinished_kernel_and_wrong_kernel_receipt_are_rejected_before_writes(self):
+181 +     def test_unfinished_kernel_and_wrong_kernel_receipt_are_rejected_before_writes(
+182 +         self,
+183 +     ):
+184 |         path = self.jobs[0] / "terminal.json"
+    |
+
+2 files would be reformatted

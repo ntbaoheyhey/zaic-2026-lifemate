@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-05T09:43:51+07:00",
+  "question": "Does R3 rescue concentrate on sources missing from old main training or on sources whose restored full-schema prompt exceeds cap?",
+  "evidence_before_model": "outputs/v11-r3-prior-coverage-cpu-01.json",
+  "source": "https://arxiv.org/abs/2203.14465",
+  "method": "On each completed part and final64,group frozen IDs by prior main gold exposure and first-prompt-over8072;report greedy failures,new successful rollouts,unique rescued sources,duplicates and eventual full-schema fit. No tuning or gate change.",
+  "condition": "No subgroup inference until records completed;no gate until all64 and same source/model hashes",
+  "scopes": [
+    "source exposure descriptive,not novelty",
+    "exact prior duplicate descriptive,not semantic duplicate",
+    "Mac MLX only,not Kaggle latency"
+  ]
+}

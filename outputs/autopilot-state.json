@@ -1,0 +1,3460 @@
+{
+  "rule_version": "v11-P",
+  "instruction_source": "research/lifemate/codex-v11-P.md",
+  "status": "running",
+  "best": {
+    "id": "C1+L3+MMR+L5+ASR2+MAIN200",
+    "manifest": "research/lifemate/BEST.json",
+    "dev_a_audio_kaggle": 30.55764411027569
+  },
+  "running_jobs": [],
+  "queue": [
+    {
+      "id": "v8-p-fla-soft275-a152-01",
+      "command": "Prepare fresh frozen FLA conv + predictive soft27.5 notebook, preflight four layouts, claim eligible GPU, push private once.",
+      "reason": "Latest explicit user priority; preserve soft24 full152 until terminal.",
+      "conditions": [
+        "No duplicate job",
+        "same152 IDs/runtime/models as control",
+        "mean delta>=0 plus paired latency gate",
+        "at most3 P accounts"
+      ],
+      "status": "evaluated",
+      "summary": "research/lifemate/v8-p-fla-soft275-a152-01-summary.json",
+      "decision": "discard-soft-deadline-regression-or-no-gain"
+    },
+    {
+      "id": "v8-p-soft24-s20-01",
+      "command": "Kaggle frozen control plus soft-deadline-seconds24 smoke20",
+      "reason": "P1: preserve actual calls with soft generation deadline including ASR",
+      "conditions": [
+        "tests and Ruff PASS",
+        "preflight4 PASS",
+        "atomic P claim before private push"
+      ],
+      "status": "evaluated",
+      "summary": "research/lifemate/v8-p-soft24-s20-01-summary.json",
+      "completed_at": "2026-11-04T16:15:45+07:00"
+    },
+    {
+      "id": "v8-p-flaconv-a152-01",
+      "command": "Kaggle full152 frozen flaconv-smoke03 source",
+      "reason": "P2: smoke03 PASS, timeout2 to1 on same20",
+      "conditions": [
+        "same T4 FP16 runtime",
+        "preflight4 PASS",
+        "atomic P claim and source access"
+      ],
+      "status": "evaluated",
+      "summary": "research/lifemate/v8-p-flaconv-a152-01-summary.json",
+      "completed_at": "2026-11-04T16:57:14+07:00"
+    },
+    {
+      "id": "v8-p-soft24-a152-01",
+      "command": "outputs/kaggle/v8-p-push.local.py v8-p-soft24-a152-01",
+      "reason": "Full152 follow-up for the precommitted soft24 candidate; prepared only.",
+      "conditions": [
+        "Verified smoke20 operational PASS, matching runtime/source/model hashes and completed calls.",
+        "Claim highest-quota idle account with private source access, estimate plus3h reserve.",
+        "Reconcile remote inventory and rerun metadata preflight before exactly one private push."
+      ],
+      "status": "evaluated",
+      "run_record": "outputs/kaggle/v8-p-soft24-a152-01/run.json",
+      "smoke_summary": "research/lifemate/v8-p-soft24-s20-01-summary.json",
+      "submitted_at": "2026-11-04T16:17:23+07:00",
+      "account": "acc3",
+      "summary": "research/lifemate/v8-p-soft24-a152-01-summary.json",
+      "decision": "discard-soft-deadline-regression-or-no-gain"
+    },
+    {
+      "id": "v8-p-main-ft-evaluation",
+      "command": "Read user-main-ft-submission-01 and verified R candidate; run scripts/prepare_merged_llm_audio.py for smoke20 then identical main full152 on Kaggle.",
+      "reason": "Explicit user request to use selected main FT plus ASR2 for submission634; validate quality and report timeout gate separately.",
+      "conditions": [
+        "R main FP16 export ready with hash-bound kernel source and inference needs",
+        "Export run.json and download-manifest conversion agree",
+        "Four-layout preflight, tests and Ruff pass",
+        "Private source access and current quota checked; atomic free-account claim; no duplicate"
+      ],
+      "status": "waiting-verified-main-export"
+    }
+  ],
+  "dev_b_uses": 2,
+  "validation_uses": 0,
+  "p2_v5": {
+    "user_paused": false,
+    "archive": "outputs/autopilot-state-archive-v4.json",
+    "resumed_at": "2026-11-05T18:13:30+07:00",
+    "public_runs": {
+      "pub-baseline-01": "abandoned-by-user"
+    },
+    "reserved_runs": {
+      "M2-control-asr-smoke-v5-01": {
+        "partition": "dev-A",
+        "purpose": "asr-only-smoke",
+        "fingerprint": "ed0e827ecf78e3276a2b2d93b498d169d8d5883a2340808999335a3a0ae4b577",
+        "reserved_at": "2026-11-03T15:44:21+07:00"
+      },
+      "M2-control-asr-v5-01": {
+        "partition": "dev-A",
+        "purpose": "asr-only",
+        "fingerprint": "24fd6373f16d6bcf48ba07496fa8ceaed1ed17bddc01e60a71814c9802b9686a",
+        "reserved_at": "2026-11-03T15:45:37+07:00"
+      },
+      "M2-A1-convert-v5-01": {
+        "partition": "none",
+        "purpose": "model-conversion",
+        "fingerprint": "d32952fa7d9f4188e53ff5168d1d5fb1c1b55807ed1eeac3a4ef4348a44495c5",
+        "reserved_at": "2026-11-03T15:47:58+07:00"
+      },
+      "M2-A1-asr-smoke-v5-01": {
+        "partition": "dev-A",
+        "purpose": "asr-only-smoke",
+        "fingerprint": "81b3f08dfb86c1d7b66887893551512320cb32f923e1ae147539b363f4bdcd91",
+        "reserved_at": "2026-11-03T15:48:48+07:00"
+      },
+      "M2-A1-asr-v5-01": {
+        "partition": "dev-A",
+        "purpose": "asr-only",
+        "fingerprint": "e1f13ebf42ce9d79649e4e03091101fec9645a83cf2f51a4d33bda1ac7cfd41d",
+        "reserved_at": "2026-11-03T15:49:33+07:00"
+      },
+      "M2-A2-asr-smoke-v5-01": {
+        "partition": "dev-A",
+        "purpose": "asr-only-smoke",
+        "fingerprint": "d868e71cfe33e4cd34295f4f298a695caf848f87a03e21ca5566a65749f01d4a",
+        "reserved_at": "2026-11-03T15:53:06+07:00"
+      },
+      "M2-A2-asr-v5-01": {
+        "partition": "dev-A",
+        "purpose": "asr-only",
+        "fingerprint": "60597179aed3a413015efd8b57c3b70b8eb8e62d0bdb440eac788d70650b203d",
+        "reserved_at": "2026-11-03T15:54:40+07:00"
+      },
+      "M2-A2-short-asr-smoke-v5-01": {
+        "partition": "dev-A",
+        "purpose": "asr-only-smoke",
+        "fingerprint": "a96c649d344cecc9499286efdbf35876293c3ec1a2920540a9b3ebdc122708d0",
+        "reserved_at": "2026-11-03T16:00:49+07:00"
+      },
+      "M2-A2-short-asr-v5-01": {
+        "partition": "dev-A",
+        "purpose": "asr-only",
+        "fingerprint": "268a114f964ce5ed2d3c7943b34a7f78b40c51d9c84bba32da2c3e7b3e7edac3",
+        "reserved_at": "2026-11-03T16:01:44+07:00"
+      },
+      "M3-A1-agent-audio-smoke-v5-01": {
+        "partition": "dev-A",
+        "purpose": "audio-smoke",
+        "fingerprint": "06a2b9eae53c4cc470533719a6216c04bf5691976249f473d9d4d6ee792507a4",
+        "reserved_at": "2026-11-03T16:05:12+07:00"
+      },
+      "M3-A1-agent-audio-smoke-v5-02": {
+        "partition": "dev-A",
+        "purpose": "audio-smoke",
+        "fingerprint": "9aaed20892886573568eca87910678581a270441c1975b11ce56119357860480",
+        "reserved_at": "2026-11-03T16:06:05+07:00"
+      },
+      "M3-A1-agent-audio-v5-01": {
+        "partition": "dev-A",
+        "purpose": "candidate-audio",
+        "fingerprint": "cb48401cde8d1409e128a751c3dd2542876b8e8dfe1b8af38504ab880e807e26",
+        "reserved_at": "2026-11-03T16:10:03+07:00"
+      },
+      "M4-L5-gold-smoke-v5-01": {
+        "partition": "dev-A",
+        "purpose": "gold-smoke",
+        "fingerprint": "09e1605bcfa425f018b147ace50950ea7342906382eafa8f78a01c79d0532ecb",
+        "reserved_at": "2026-11-03T16:57:40+07:00"
+      },
+      "M4-L5-gold-v5-01": {
+        "partition": "dev-A",
+        "purpose": "latency-gold",
+        "fingerprint": "24d31ae31d80e2729dab76e2aa15d5804edc80073ed24794698a393b0530c926",
+        "reserved_at": "2026-11-03T17:02:50+07:00"
+      },
+      "M4-L5-audio-v5-01": {
+        "partition": "dev-A",
+        "purpose": "latency-audio",
+        "fingerprint": "61e3d9c8433128d7757abb51a0a6ebd861970b037ae437f3ec3773f337e7442a",
+        "reserved_at": "2026-11-03T19:43:18+07:00"
+      },
+      "M7-R1-gold-smoke-v5-01": {
+        "partition": "dev-A",
+        "purpose": "gold-smoke",
+        "fingerprint": "da891b9b36eea342122654abb878bd132110a02c520a5996cf9734081625f94e",
+        "reserved_at": "2026-11-03T20:30:15+07:00"
+      },
+      "M7-R1-gold-v5-01": {
+        "partition": "dev-A",
+        "purpose": "controller-gold",
+        "fingerprint": "4fdff5a5a70143b08f1abf4479db2289e873b0b747ec0f7dff5d9e02c950b85b",
+        "reserved_at": "2026-11-03T20:36:12+07:00"
+      },
+      "P2-ASR-export-v5-01": {
+        "partition": "none",
+        "purpose": "completed-asr-export",
+        "fingerprint": "6dbd7527de3c6b3f702bfa6b5991cde34dff9849ed2f99b2da9a3c3b67af4ced",
+        "reserved_at": "2026-11-03T21:27:47+07:00"
+      },
+      "P2-ASR-export-v5-02": {
+        "partition": "none",
+        "purpose": "completed-asr-export",
+        "fingerprint": "8535aa67faa801af9b05017b2672fac35334e8c71cf84edd0b055acec51d7e28",
+        "reserved_at": "2026-11-03T21:29:38+07:00"
+      },
+      "pub-l5-01-smoke": {
+        "partition": "public_test",
+        "purpose": "public-submission-smoke",
+        "fingerprint": "5d5f07b72e518ecb2692fe32a6e558a9dee2c1fc1ff92b67cf423efd767957f5",
+        "reserved_at": "2026-11-03T23:03:12+07:00"
+      },
+      "pub-l5-01": {
+        "partition": "public_test",
+        "purpose": "public-submission",
+        "fingerprint": "5a45c5ab9a22a4a110a7467db8d393814715c8c7023a64376cd618a86dc3bfb3",
+        "reserved_at": "2026-11-03T23:06:27+07:00"
+      }
+    },
+    "phase": "v11-P5-submission-validated",
+    "completed_tasks": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ],
+    "audio_gap": "research/lifemate/audio-gap-v5.json",
+    "checks": {
+      "unittest": 361,
+      "ruff": "pass"
+    },
+    "last_job": {
+      "time": "2026-11-05T14:33:47+07:00",
+      "job": "v11-p-main-mmrquota-audio152-01",
+      "plan_sha256": "39366ea824bfa12e1d1abecefc75975fbb3f0fea708c91c3c5b35eb966a8c4a9",
+      "status": "supervisor-started",
+      "gold_delta": 9.24812030075188,
+      "free_gib": 450.98,
+      "source_files_verified": 19,
+      "same_day_control": true,
+      "model_asr_bank_data_policy_verified": true,
+      "previous_Mac_job": "v11-p-main-mmrquota-gold152-01",
+      "R_scheduling_status": "P",
+      "scheduling_exception": "verified inactive R; shared lock required; R retains next runnable turn",
+      "supervisor_pid": 18109,
+      "worker_pid": 18110,
+      "deadline": "2026-11-05T09:28:47.514799+00:00"
+    },
+    "last_completed": "M7-R1-gold-smoke-v5-01",
+    "asr_control": "outputs/m2-control-asr-v5-01/summary.json",
+    "m6_prepared": {
+      "bank": "outputs/e5a-audio-fewshot-v5-01",
+      "examples": 530,
+      "max_tokens": 892,
+      "source": "accepted T009 original train",
+      "model_evaluation": false
+    },
+    "m2_skips": {
+      "A3": "Control đã Vietnamese+greedy; API không beam; 534 transcript reencoded tối đa60 token, không gần cap256. Không có bằng chứng đổi cap.",
+      "A4": "Mất tên/chuỗi15 so với số4, tiền0; chưa đủ điều kiện.",
+      "A5": "534 audio unique, zero duplicate calls within sample; đã có dedup."
+    },
+    "asr_candidate": {
+      "model": "models/qwen3-asr-0.6b-bf16-v5-01",
+      "context": "none",
+      "summary": "outputs/m2-a1-asr-v5-01/summary.json",
+      "requires_M3": true,
+      "agent_decision": "discard-under-v5"
+    },
+    "m4_code": {
+      "flag": "--min-generation-seconds",
+      "value": 3,
+      "base_hashes_matched": true,
+      "model_evaluation": true
+    },
+    "m5_code": {
+      "flag": "--asr-aware-prompt",
+      "E14": "No not-found results in E5; revisit only with new evidence.",
+      "model_evaluation": false
+    },
+    "candidate_tensor_audit": {
+      "llm_conservative": 4670665216,
+      "asr_bf16": 782426112,
+      "total": 5453091328,
+      "strict_limits": true
+    },
+    "blockers": {
+      "inline_shell_newline": {
+        "status": "resolved",
+        "reason": "Repeated inline Python escaping errors; use literal multiline commands and separate mutations from commit."
+      }
+    },
+    "m2_decision": "Only A1 retained; context variants discarded. A single retained configuration needs no duplicate combination rerun.",
+    "schedules": {
+      "hourly_handoff": "PAUSED",
+      "old_30_minute": "PAUSED",
+      "reason": "Explicit user resume; restore the previously requested15-minute continuation. Older schedules remain paused.",
+      "fifteen_minute": {
+        "id": "lifemate-ti-p-t-c-m-i-15-ph-t",
+        "status": "ACTIVE",
+        "prompt": "script này để kiểm tra còn chạy hay không, hãy tiếp tục hoàn thành công việc nhé",
+        "authorized_at": "2026-11-03T16:18:03+07:00",
+        "scope": "current chat; user requested; supersedes no-schedule rule only for this heartbeat"
+      }
+    },
+    "scoring_script": "scripts/summarize_v5_run.py",
+    "foreground_monitoring": {
+      "requested_at": "2026-11-03T16:21:09+07:00",
+      "scope": "Stay active, update M3 roughly every minute, score immediately after completion.",
+      "not_a_new_schedule": true
+    },
+    "m3": {
+      "summary": "research/lifemate/m3-a1-audio-v5-summary.json",
+      "decision": "discard",
+      "audio_score": 15.911654135338345,
+      "best_changed": false
+    },
+    "cuda_observation": {
+      "read_at": "2026-11-03T20:36:58+07:00",
+      "journal_rows": 13,
+      "k3_failed_runs": 8,
+      "k1_failed_runs": 4,
+      "k5_smoke_complete_runs": 1,
+      "gpu_training_smoke_available": true,
+      "inference_quality_available": false,
+      "full_inference_latency_available": false,
+      "k5_results_available": true,
+      "latest_runs": [
+        {
+          "id": "k5-asr-s5-v51-01",
+          "status": "smoke-complete"
+        },
+        {
+          "id": "k1-e5-smoke-v51-02",
+          "status": "failed-smoke-watchdog-no-memory-observation"
+        },
+        {
+          "id": "k3-e5-s5-v51-02",
+          "status": "failed-smoke-oom-rung2"
+        }
+      ]
+    },
+    "pr_updated_at": "2026-11-03T20:31:00+07:00",
+    "pause": {
+      "at": "2026-11-03T22:58:57+07:00",
+      "scope": "Current submission preparation",
+      "instruction": "Tạm dừng theo người dùng; không khởi chạy job mới.",
+      "resume_requires_new_user_request": true
+    },
+    "resume_verification": {
+      "run": "M4-L5-gold-v5-01",
+      "paired_completed": 14,
+      "launch_fingerprint_match": true,
+      "data_model_fewshot_match": true,
+      "at": "2026-11-03T19:04:14+07:00"
+    },
+    "m7_evidence": {
+      "source": "completed E5 dev-A runs and M1 classification",
+      "gold_truncated_turns": 0,
+      "gold_generation_turns": 471,
+      "audio_truncated_turns": 0,
+      "audio_generation_turns": 441,
+      "other_loss_samples": 24,
+      "other_loss_missing_write_samples": 18,
+      "other_loss_nonfuzzy_mismatch_samples": 12,
+      "other_loss_extra_optional_samples": 1,
+      "decision": "Evaluate E13 and E5a before selecting a new controller hypothesis; no repeated rejected ideas without new evidence."
+    },
+    "m4_gold": {
+      "summary": "research/lifemate/m4-l5-gold-v5-summary.json",
+      "decision": "gold-filter-pass",
+      "score": 32.42585630743525,
+      "audio_required": true,
+      "best_changed": false,
+      "journal_row_preserved": true
+    },
+    "m5_m6_queue_prepared": {
+      "control_best_id": "C1+L3+E5",
+      "control_best_sha256": "86d434ee8cc491f59925e140ba01273a9516ad744b2cf928cbce384f07de0b48",
+      "smoke_samples": 10,
+      "full_samples": 152,
+      "audio_fewshot_examples": 530,
+      "rebase_on_best_change": true
+    },
+    "m7_read_batch": {
+      "stage": "outputs/m7-read-batch-prepared-v5-01",
+      "status": "full-gold-running",
+      "base_sha256": {
+        "src/lifemate/native_agent.py": "39e0f5bd2432ff75b54f2dc04e933c8becdde34726977e1a10df39859bef1fed",
+        "src/lifemate/pipeline.py": "118b7f924eeb802ee878c49efbb537f5aa307639c2e75906618f39edb7c4c61e",
+        "src/lifemate/cli.py": "b1bce15a68751ccef5a3707bb9fa3d09a9e0131410bd2a5867aa36de2408ab90",
+        "scripts/submission_entrypoint.py": "d345069cd96df22afcf9a5d3f11c1efe7295e4af268a01a7616bc9a9890f918d"
+      },
+      "live_source_unchanged": true,
+      "trigger": "User requested inspection of the repeated timeout; one dev-A sample showed six grounded read proposals regenerated after unconditional observation barriers.",
+      "quality_claim": false,
+      "patch": "outputs/m7-read-batch-prepared-v5-01/read-batch.patch",
+      "patch_sha256": "7fa49ab2dfa15a3ef62489816ab9004c440d653fa4e319fa38562c1f7bdb4527",
+      "staged_tests": 361,
+      "new_tests": 11,
+      "ruff": "pass",
+      "git_apply_check": "pass",
+      "static_opportunities": {
+        "audio": {
+          "samples": 12,
+          "turns": 13,
+          "following_read_proposals": 30
+        },
+        "gold": {
+          "samples": 14,
+          "turns": 16,
+          "following_read_proposals": 23
+        }
+      },
+      "limitations": "Synthetic tests and static opportunities only; no model quality or speed claim. ASR temporal loss remains unresolved.",
+      "gold_gate": "v4 iteration",
+      "audio_gate": "v5 controller with matching gold summary",
+      "priority_reason": "Latest user requested inspection and attempted repair of the repeated timeout; evaluate the general R1 hypothesis immediately after current M4.",
+      "integrated_at": "2026-11-03T20:29:35+07:00",
+      "integrated_tests": 361,
+      "integrated_sha256": {
+        "src/lifemate/native_agent.py": "86fa4349f53b012f373f35f1e4c8fc6912bc7f9f595e8de0cf5a4cf2e0efde8d",
+        "src/lifemate/pipeline.py": "bf6a110fabe5ef74b84d51ffcf4528cd002985d2979b8af591977133b26489ec",
+        "src/lifemate/cli.py": "422518a66dc61e137194f79ac840fd77cd642cb9c74c82bd45e8d8c2d6019cda",
+        "scripts/submission_entrypoint.py": "376f2581011811e72dc0d72a1a44ef7ea33651c36e14f4b2c4bcbb0be98a2ced",
+        "tests/test_read_batch.py": "6099aa8c4d2fee5f87d5bb21d81590137466452682b25c94d2b6618ecaf06392"
+      },
+      "integration_commit": "635a088f07df42bc3f42ae66993c21a6d9c605f4",
+      "smoke_summary": "outputs/m7-r1-gold-smoke-v5-01.summary.json"
+    },
+    "public_runtime_observation": {
+      "observed_at": "2026-11-03T20:08:37+07:00",
+      "source": "user-supplied Kaggle notebook, rendered completed output; no prediction inspection",
+      "url": "https://www.kaggle.com/code/nguynlthanhhuy/notebook-zaic26-lifemate-submission-v1",
+      "version": 11,
+      "kernel_run_id": 365182314,
+      "runner_sha256": "b593a448ff56cb7461c5ed5791bec1b86b2a5913a7037b57b0d5f50da0a481e3",
+      "llm": "Qwen3-4B-Instruct-2507",
+      "controller": "baseline",
+      "completed": 634,
+      "timeouts": 132,
+      "timeout_percent": 20.820189274447948,
+      "execution_errors": 0,
+      "unknown_states": 0,
+      "latency_passed": false,
+      "visible_gpu_count": 1,
+      "not_current_mac_best": true,
+      "use": "Operational readiness evidence only; not public quality tuning."
+    },
+    "k5_mac_readiness": {
+      "checkpoint": "outputs/kaggle/k5-asr-s5-v51-01/results/asr-lora-result/checkpoint-5",
+      "summary": "outputs/kaggle/k5-asr-s5-v51-01/results/asr-lora-result/summary.json",
+      "steps": 5,
+      "gpu": "Tesla T4",
+      "adapter_parameters_measured": 5046272,
+      "adapter_sha256": "622604492fb6baa744fc0162fd4c8f551d1aa09b85e10e023659f167364a839f",
+      "quality_gate_passed": false,
+      "ready": false,
+      "reason": "PEFT Torch LoRA checkpoint only. Current Mac asr_eval loads pinned MLX full checkpoints with no adapter path; TransformersASR explicitly requires CUDA and has no verified CPU/MPS path. No directly runnable Mac checkpoint; session 1 owns CUDA evaluation and continued training."
+    },
+    "m4_audio": {
+      "summary": "research/lifemate/m4-l5-audio-v5-summary.json",
+      "decision": "keep-v5-latency",
+      "score": 14.818295739348374,
+      "timeouts": 1,
+      "p95_seconds": 28.0554,
+      "best_changed": true
+    },
+    "m8_eligible": false,
+    "fine_tune_priority": {
+      "requested_at": "2026-11-03T21:14:48+07:00",
+      "request": "Trước tiên fine-tune Qwen3.5-4B và Qwen3-ASR; các tối ưu khác chờ sau.",
+      "status": "asr-complete; FLA-smoke-complete; cap8072-ready-after-code-checks",
+      "models": [
+        "qwen3.5-4b",
+        "qwen3-asr"
+      ],
+      "train_scope": "original train only; no change to held-out splits",
+      "remote_jobs": {
+        "llm": "k3-e5-nf4-s5-v51-01: CANCEL_ACKNOWLEDGED",
+        "asr": "k5-asr-resume-v51-01: ERROR"
+      },
+      "source_ownership": "Không sửa worktree hoặc journal Phiên 1; dùng output mới của Phiên 2.",
+      "asr_training_steps": 396,
+      "asr_epoch_complete": true,
+      "asr_best_loss": 0.5162326693534851,
+      "asr_export": "complete",
+      "llm_retry": "p2-ft-llm-efficient-s5-v5-01",
+      "llm_preflight_layouts_passed": 4,
+      "asr_artifact": "models/p2-asr-ft-396-fp16-v5-02",
+      "asr_summary": "research/lifemate/p2-asr-finetune-v5-summary.json",
+      "asr_quality_measured": false,
+      "llm_remote_job": "p2-ft-llm-efficient-s5-v5-01",
+      "llm_submitted_at": "2026-11-03T21:32:09+07:00",
+      "llm_last_remote_status": "COMPLETE",
+      "llm_last_checked_at": "2026-11-03T23:00:15+07:00",
+      "llm_fla_job": "p2-ft-llm-fla-s5-v5-01",
+      "llm_fla_account": "acc3",
+      "llm_fla_status": "COMPLETE",
+      "llm_control_status": "smoke-complete",
+      "llm_control_optimizer_updates": 5,
+      "llm_control_seconds": 1229.836903501,
+      "llm_control_peak_gib": [
+        6.601612567901611,
+        5.770345687866211
+      ],
+      "data_coverage": {
+        "cap6144": {
+          "train_examples": 1044,
+          "sources": 386,
+          "heldout_examples": 48
+        },
+        "cap8072": {
+          "train_examples": 2450,
+          "sources": 803,
+          "heldout_examples": 91
+        }
+      },
+      "llm_fla_last_checked_at": "2026-11-03T23:00:15+07:00",
+      "checks": {
+        "unittest": 367,
+        "torch_gradient_parity": "pass",
+        "ruff": "pass"
+      },
+      "session_paused": true,
+      "pause_at": "2026-11-03T23:03:23+07:00",
+      "keep_acc3_running": true,
+      "uncommitted_own_changes": [
+        "scripts/prepare_p2_llm_recovery.py",
+        "scripts/prepare_p2_llm_continuation.py",
+        "tests/test_p2_training_observer.py",
+        "kaggle/jobs/p2-ft-llm-fla-cap8072-s5-v5-01/notebook.ipynb",
+        "research/lifemate/p2-llm-fla-smoke-v5-summary.json",
+        "research/lifemate/experiments.jsonl"
+      ],
+      "cap8072_notebook_note": "Dataset uploaded privately; kernel never pushed. Latest user stop forbids launch. Observer changes remain uncommitted; full live-tree unittest 372 pass, global Ruff blocked by unrelated changes. Isolated candidate unittest needs git metadata for one test.",
+      "resumed_at": "2026-11-03T22:57:56+07:00",
+      "next_step": "Check acc3 FLA result, validate notebook observer, then cap8072 smoke if viable.",
+      "llm_fla_summary": "research/lifemate/p2-llm-fla-smoke-v5-summary.json",
+      "llm_fla_optimizer_updates": 5,
+      "llm_fla_steady_seconds": 149.51406018850003,
+      "latest_user_stop": "Dừng Phiên 1; không gửi job mới, không huỷ job đang chạy; bàn giao CUDA rồi dừng hẳn."
+    },
+    "submission": {
+      "id": "p2-sub-c1l3e5l5-v5-01",
+      "status": "paused-before-upload",
+      "execution": "Kaggle only",
+      "policy": "BEST C1+L3+E5+L5, pretrained base, no unvalidated adapters",
+      "public_samples": 634,
+      "paused_at": "2026-11-03T22:58:57+07:00",
+      "remote_job_launched": false,
+      "uncommitted_files": [
+        "scripts/kaggle_submission_entrypoint.py",
+        "scripts/kaggle_submission_job.py",
+        "scripts/prepare_kaggle_submission.py",
+        "tests/test_kaggle_submission.py"
+      ],
+      "checks": {
+        "unittest_log": "outputs/logs/kaggle-submission-tests-01.log",
+        "unittest_exit": 0,
+        "torch_log": "outputs/logs/kaggle-submission-torch-01.log",
+        "torch_exit": 1,
+        "ruff": "not run: executable not found in PATH or .venv-full/bin"
+      }
+    },
+    "last_user_resume": {
+      "at": "2026-11-03T22:57:56+07:00",
+      "instruction": "tiếp tục",
+      "scope": "fine-tune priority; latest explicit instruction supersedes pause"
+    },
+    "latest_user_stop": {
+      "at": "2026-11-03T23:03:23+07:00",
+      "instruction": "Dừng Phiên 1; không gửi job mới, không huỷ job đang chạy; bàn giao CUDA rồi dừng hẳn.",
+      "resume_requires_new_user_request": true
+    },
+    "public_submission": {
+      "time": "2026-11-05T20:20:50+07:00",
+      "status": "validated-local-submission-ready",
+      "summary": "outputs/submissions/pipeline-03-mmr-01/summary.json",
+      "samples": 634,
+      "timeouts": 4,
+      "empty_calls": 83,
+      "submission_sha256": "3e0196b655efa45d90429da359eba252761b72ea3af37d46e85a040932527646",
+      "output_integrity_verified": true,
+      "portal_submitted": false,
+      "public_score": null,
+      "gpu_container_tested": false,
+      "a30_tested": false
+    },
+    "mmr_main_gold_report": "outputs/v11-p/v11-p-main-mmrquota-gold152-01.score.json",
+    "mmr_audio_report": "outputs/v11-p/v11-p-main-mmrquota-audio152-01.score.json",
+    "P3_job": "v11-p-retrieval-a152-01",
+    "mmr_kaggle_review": {
+      "id": "v11-p-retrieval-a152-01",
+      "time": "2026-11-05T17:01:45+07:00",
+      "remote_status": "COMPLETE",
+      "best_updated": false,
+      "decision": "qualified-for-promotion-review",
+      "control": {
+        "samples": 152,
+        "score": 27.404970760233912,
+        "timeouts": 3,
+        "execution_errors": 0,
+        "zero_call_samples": 14,
+        "p50_seconds": 14.960562815499998,
+        "p95_seconds": 28.344154349999826,
+        "empty_full_score": 6,
+        "false_empty": 8,
+        "artifacts_sha256": {
+          "audio152-main-e5.jsonl": "fe417536b88603dcf7f290cc234502fb0d816970e33d1c31c50ce81f1620ef9c",
+          "audio152-main-e5.traces.jsonl": "b235bdade69c23c87274558e59430a04a5a40c0346fbbf79c5aea33fe8436a13",
+          "audio152-main-e5.run.json": "6ba027fb6a5b6b416e32d3ac09f99ad22a1a3797ad1b5f765df2aa72baa2e2e5",
+          "audio152-main-e5.summary.json": "3e09c9dc7611356562b0807c88fa3139f2aef85a7ad0d2524d3e43db693642e1"
+        },
+        "provenance_verified": true
+      },
+      "candidate": {
+        "samples": 152,
+        "score": 30.55764411027569,
+        "timeouts": 2,
+        "execution_errors": 0,
+        "zero_call_samples": 16,
+        "p50_seconds": 14.760109624000052,
+        "p95_seconds": 27.748319917000117,
+        "empty_full_score": 8,
+        "false_empty": 8,
+        "artifacts_sha256": {
+          "audio152-main-mmr-quota.jsonl": "971c618238bf60a39eb9168c89657a8b8229ac2bf4b957fd23478a8f5a523288",
+          "audio152-main-mmr-quota.traces.jsonl": "6026dc1fe1ff9724785dd4d2e7448c1c78092eb85c388bd5f2c636ed84cd5ab0",
+          "audio152-main-mmr-quota.run.json": "be4c3b9000968c67a1ca75c5e022a125fdcf22bb97edc4bee394d42115a4c8fd",
+          "audio152-main-mmr-quota.summary.json": "a03d21a97de7f92c13174162a3ee119bac0d03bade06c4c319085dd503a5fe65"
+        },
+        "provenance_verified": true
+      },
+      "paired": {
+        "samples": 152,
+        "delta_points": 3.152673350041771,
+        "ci95": [
+          -1.205252715121136,
+          7.747598162071844
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 14,
+        "lower": 8,
+        "equal": 130,
+        "state_fixed": 12,
+        "state_regressed": 7
+      },
+      "retention": {
+        "policy": "codex-v11-P.md:P1/P3",
+        "checks": {
+          "gain_at_least_two": true,
+          "empty_regression_at_most_two": true,
+          "timeouts_do_not_increase": true,
+          "no_execution_errors": true
+        },
+        "passed": true,
+        "best_updated": false
+      },
+      "score": "outputs/kaggle/v11-p-retrieval-a152-01/score-01.json",
+      "score_sha256": "3f566bce489647f63f749eef9084ad98eb9ef8c4fa4bbf1750523faf2934582b"
+    },
+    "paused_at": "2026-11-05T17:14:17+07:00",
+    "mmr_promotion": "outputs/kaggle/v11-p-retrieval-a152-01/promotion-applied-01.json"
+  },
+  "next_step": "P backup complete; wait for Q/W v12 handoff. No automatic v11 restart, new model/build/export/submission.",
+  "last_update": "2026-11-05T23:00:45+07:00",
+  "reservations": [
+    {
+      "id": "pub-l5-01",
+      "kind": "public-submission",
+      "status": "released",
+      "created": "2026-11-03T23:02:13+07:00",
+      "best_id": "C1+L3+E5+L5",
+      "platform": "Mac MLX",
+      "activated": "2026-11-03T23:03:12+07:00",
+      "snapshot": "outputs/submissions/source-02",
+      "smoke_summary": "outputs/submissions/pub-l5-01-smoke/summary.json",
+      "estimated_completion": "2026-11-04T02:45:46+07:00",
+      "released": "2026-11-04T02:03:32+07:00",
+      "result": "validated",
+      "summary": "outputs/submissions/pub-l5-01/summary.json"
+    },
+    {
+      "id": "model-research-asr",
+      "kind": "model-research",
+      "status": "released",
+      "created": "2026-11-03T23:02:46+07:00",
+      "released": "2026-11-03T23:20:35+07:00",
+      "report": "research/lifemate/model-research-v6.md",
+      "model_runs": 0,
+      "reason": "Research report complete; optional inference not run because another chat retains the active Mac model slot. No automatic queued job."
+    },
+    {
+      "id": "llm-backup-sea-lion-v4-4b",
+      "kind": "model-research",
+      "status": "waiting",
+      "created": "2026-11-03T23:36:26+07:00",
+      "reason": "Waiting for every foreign active reservation and live Mac model job to clear. Research report written; checkpoint download/conversion and smoke/full gold remain pending.",
+      "report": "research/lifemate/llm-backup-research-v6.md",
+      "updated_at": "2026-11-03T23:46:47+07:00",
+      "model_runs": 0,
+      "automatic_launch": false,
+      "conditions": [
+        "Verify current PID, command and start time.",
+        "Verify full weight hash, native tensor budget and MLX 4-bit provenance before inference.",
+        "One run per claim; release between smoke and full.",
+        "Do not alter BEST, allowlist or submission pipeline."
+      ]
+    },
+    {
+      "id": "llm-backup-granite-4-micro",
+      "kind": "model-research",
+      "status": "waiting",
+      "created": "2026-11-03T23:36:26+07:00",
+      "reason": "Waiting for every foreign active reservation and live Mac model job to clear. Research report written; checkpoint download/conversion and smoke/full gold remain pending.",
+      "report": "research/lifemate/llm-backup-research-v6.md",
+      "updated_at": "2026-11-03T23:46:47+07:00",
+      "model_runs": 0,
+      "automatic_launch": false,
+      "conditions": [
+        "Verify current PID, command and start time.",
+        "Verify full weight hash, native tensor budget and MLX 4-bit provenance before inference.",
+        "One run per claim; release between smoke and full.",
+        "Do not alter BEST, allowlist or submission pipeline."
+      ]
+    },
+    {
+      "id": "pub-asr2-01",
+      "owner": "v7-A",
+      "kind": "public-submission",
+      "status": "released",
+      "created": "2026-11-04T05:54:20+07:00",
+      "activated": "2026-11-04T05:54:20+07:00",
+      "best_id": "C1+L3+E5+L5+ASR2",
+      "platform": "Mac MLX",
+      "snapshot": "outputs/submissions/source-03",
+      "reason": "A2 retained BEST changed; exact measured source and model hashes verified; no ready B LLM or duplicate C public.",
+      "smoke_summary": "outputs/submissions/pub-asr2-01-smoke/summary.json",
+      "estimated_completion": "2026-11-04T08:57:12+07:00",
+      "estimate_basis": "Previous public duration; approximate, not a deadline.",
+      "released": "2026-11-04T06:41:40+07:00",
+      "result": "interrupted-by-user",
+      "summary": "outputs/submissions/pub-asr2-01/summary.json"
+    }
+  ],
+  "reserved_runs": {
+    "M2-control-asr-smoke-v5-01": {
+      "partition": "dev-A",
+      "purpose": "asr-only-smoke",
+      "fingerprint": "ed0e827ecf78e3276a2b2d93b498d169d8d5883a2340808999335a3a0ae4b577",
+      "reserved_at": "2026-11-03T15:44:21+07:00"
+    },
+    "M2-control-asr-v5-01": {
+      "partition": "dev-A",
+      "purpose": "asr-only",
+      "fingerprint": "24fd6373f16d6bcf48ba07496fa8ceaed1ed17bddc01e60a71814c9802b9686a",
+      "reserved_at": "2026-11-03T15:45:37+07:00"
+    },
+    "M2-A1-convert-v5-01": {
+      "partition": "none",
+      "purpose": "model-conversion",
+      "fingerprint": "d32952fa7d9f4188e53ff5168d1d5fb1c1b55807ed1eeac3a4ef4348a44495c5",
+      "reserved_at": "2026-11-03T15:47:58+07:00"
+    },
+    "M2-A1-asr-smoke-v5-01": {
+      "partition": "dev-A",
+      "purpose": "asr-only-smoke",
+      "fingerprint": "81b3f08dfb86c1d7b66887893551512320cb32f923e1ae147539b363f4bdcd91",
+      "reserved_at": "2026-11-03T15:48:48+07:00"
+    },
+    "M2-A1-asr-v5-01": {
+      "partition": "dev-A",
+      "purpose": "asr-only",
+      "fingerprint": "e1f13ebf42ce9d79649e4e03091101fec9645a83cf2f51a4d33bda1ac7cfd41d",
+      "reserved_at": "2026-11-03T15:49:33+07:00"
+    },
+    "M2-A2-asr-smoke-v5-01": {
+      "partition": "dev-A",
+      "purpose": "asr-only-smoke",
+      "fingerprint": "d868e71cfe33e4cd34295f4f298a695caf848f87a03e21ca5566a65749f01d4a",
+      "reserved_at": "2026-11-03T15:53:06+07:00"
+    },
+    "M2-A2-asr-v5-01": {
+      "partition": "dev-A",
+      "purpose": "asr-only",
+      "fingerprint": "60597179aed3a413015efd8b57c3b70b8eb8e62d0bdb440eac788d70650b203d",
+      "reserved_at": "2026-11-03T15:54:40+07:00"
+    },
+    "M2-A2-short-asr-smoke-v5-01": {
+      "partition": "dev-A",
+      "purpose": "asr-only-smoke",
+      "fingerprint": "a96c649d344cecc9499286efdbf35876293c3ec1a2920540a9b3ebdc122708d0",
+      "reserved_at": "2026-11-03T16:00:49+07:00"
+    },
+    "M2-A2-short-asr-v5-01": {
+      "partition": "dev-A",
+      "purpose": "asr-only",
+      "fingerprint": "268a114f964ce5ed2d3c7943b34a7f78b40c51d9c84bba32da2c3e7b3e7edac3",
+      "reserved_at": "2026-11-03T16:01:44+07:00"
+    },
+    "M3-A1-agent-audio-smoke-v5-01": {
+      "partition": "dev-A",
+      "purpose": "audio-smoke",
+      "fingerprint": "06a2b9eae53c4cc470533719a6216c04bf5691976249f473d9d4d6ee792507a4",
+      "reserved_at": "2026-11-03T16:05:12+07:00"
+    },
+    "M3-A1-agent-audio-smoke-v5-02": {
+      "partition": "dev-A",
+      "purpose": "audio-smoke",
+      "fingerprint": "9aaed20892886573568eca87910678581a270441c1975b11ce56119357860480",
+      "reserved_at": "2026-11-03T16:06:05+07:00"
+    },
+    "M3-A1-agent-audio-v5-01": {
+      "partition": "dev-A",
+      "purpose": "candidate-audio",
+      "fingerprint": "cb48401cde8d1409e128a751c3dd2542876b8e8dfe1b8af38504ab880e807e26",
+      "reserved_at": "2026-11-03T16:10:03+07:00"
+    },
+    "M4-L5-gold-smoke-v5-01": {
+      "partition": "dev-A",
+      "purpose": "gold-smoke",
+      "fingerprint": "09e1605bcfa425f018b147ace50950ea7342906382eafa8f78a01c79d0532ecb",
+      "reserved_at": "2026-11-03T16:57:40+07:00"
+    },
+    "M4-L5-gold-v5-01": {
+      "partition": "dev-A",
+      "purpose": "latency-gold",
+      "fingerprint": "24d31ae31d80e2729dab76e2aa15d5804edc80073ed24794698a393b0530c926",
+      "reserved_at": "2026-11-03T17:02:50+07:00"
+    },
+    "M4-L5-audio-v5-01": {
+      "partition": "dev-A",
+      "purpose": "latency-audio",
+      "fingerprint": "61e3d9c8433128d7757abb51a0a6ebd861970b037ae437f3ec3773f337e7442a",
+      "reserved_at": "2026-11-03T19:43:18+07:00"
+    },
+    "M7-R1-gold-smoke-v5-01": {
+      "partition": "dev-A",
+      "purpose": "gold-smoke",
+      "fingerprint": "da891b9b36eea342122654abb878bd132110a02c520a5996cf9734081625f94e",
+      "reserved_at": "2026-11-03T20:30:15+07:00"
+    },
+    "M7-R1-gold-v5-01": {
+      "partition": "dev-A",
+      "purpose": "controller-gold",
+      "fingerprint": "4fdff5a5a70143b08f1abf4479db2289e873b0b747ec0f7dff5d9e02c950b85b",
+      "reserved_at": "2026-11-03T20:36:12+07:00"
+    },
+    "P2-ASR-export-v5-01": {
+      "partition": "none",
+      "purpose": "completed-asr-export",
+      "fingerprint": "6dbd7527de3c6b3f702bfa6b5991cde34dff9849ed2f99b2da9a3c3b67af4ced",
+      "reserved_at": "2026-11-03T21:27:47+07:00"
+    },
+    "P2-ASR-export-v5-02": {
+      "partition": "none",
+      "purpose": "completed-asr-export",
+      "fingerprint": "8535aa67faa801af9b05017b2672fac35334e8c71cf84edd0b055acec51d7e28",
+      "reserved_at": "2026-11-03T21:29:38+07:00"
+    },
+    "pub-l5-01-smoke": {
+      "partition": "public_test",
+      "purpose": "public-submission-smoke",
+      "fingerprint": "5d5f07b72e518ecb2692fe32a6e558a9dee2c1fc1ff92b67cf423efd767957f5",
+      "reserved_at": "2026-11-03T23:03:12+07:00"
+    },
+    "pub-l5-01": {
+      "partition": "public_test",
+      "purpose": "public-submission",
+      "fingerprint": "5a45c5ab9a22a4a110a7467db8d393814715c8c7023a64376cd618a86dc3bfb3",
+      "reserved_at": "2026-11-03T23:06:27+07:00"
+    },
+    "v6-asr-ft-convert-bf16-01": {
+      "partition": "train",
+      "purpose": "fine-tuned-asr-conversion",
+      "fingerprint": "27cdbcf7f58f572be4dfb7d4867b5c01b2a066f41c7555322e762bce695dac78",
+      "reserved_at": "2026-11-04T02:08:04+07:00"
+    },
+    "v6-asr-ft-convert-8bit-01": {
+      "partition": "train",
+      "purpose": "fine-tuned-asr-conversion",
+      "fingerprint": "2f6c4930a1347e199d15b4df22a7bc659137ef3743bcfd092785faa67a70584f",
+      "reserved_at": "2026-11-04T02:08:36+07:00"
+    },
+    "v6-asr-ft-8bit-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "asr-fine-tune-mlx-operational-smoke",
+      "fingerprint": "069aac2ecff8241324c3c0511a8c166c82d3f674982e0c07e74373c686ff8c04",
+      "reserved_at": "2026-11-04T02:11:59+07:00"
+    },
+    "v6-asr-ft-8bit-dev-a-01": {
+      "partition": "dev-A",
+      "purpose": "asr-fine-tune-mlx-full152-filter",
+      "fingerprint": "7538a4f109f13806a6dad0fa7127f347974d13f6cdc29d2e2812784ad13662d8",
+      "reserved_at": "2026-11-04T02:12:22+07:00"
+    },
+    "v6-asr-ft-agent-smoke2-01": {
+      "partition": "dev-A",
+      "purpose": "asr-fine-tune-agent-audio-operational-smoke",
+      "fingerprint": "ff4420bed038b5ec72846746bae6b1b714840d01b717b3437838a6fc68760147",
+      "reserved_at": "2026-11-04T02:14:46+07:00"
+    },
+    "v7-a1-asr-ft-audio-01": {
+      "partition": "dev-A",
+      "purpose": "v7-A1-asr-fine-tune-audio-full152",
+      "fingerprint": "36fb9be39eab9a844976dd2f163609ad7d90ec4d788e2bf78a79474f71f131d7",
+      "reserved_at": "2026-11-04T02:27:03+07:00"
+    },
+    "v7-a4-current-read-gold-smoke2-01": {
+      "partition": "dev-A",
+      "purpose": "A4 current-read prompt operational gold smoke2",
+      "fingerprint": "c9278f4da5df4864a82e57df0b7dd5d5ec7a52bc2083106d6b127a0f10260cb5",
+      "reserved_at": "2026-11-04T03:17:57+07:00"
+    },
+    "v7-a4-current-read-gold-smoke2-02": {
+      "partition": "dev-A",
+      "purpose": "A4 current-read prompt operational gold smoke2",
+      "fingerprint": "de25f6a837a9254e0162ec8857512dea6963e2b9b600959e5f2cee8d6847b3de",
+      "reserved_at": "2026-11-04T03:18:28+07:00"
+    },
+    "v7-a4-current-read-gold-01": {
+      "partition": "dev-A",
+      "purpose": "A4 current-read prompt full gold152 filter against BEST",
+      "fingerprint": "b960d9180dd38db7b8740bf8232b7091720520a1257a9e200abc5a33e6c67f35",
+      "reserved_at": "2026-11-04T03:19:56+07:00"
+    },
+    "v7-a4-current-read-audio-01": {
+      "partition": "dev-A",
+      "purpose": "A4 current-read prompt full audio152 paired v7 retention gate",
+      "fingerprint": "9088a3ebf19622c8e194f66a60e4f3219b1dd8f2a03d2271f87be1d39e5ec7e5",
+      "reserved_at": "2026-11-04T04:04:16+07:00"
+    },
+    "v7-a1-asr2-mlx-smoke2-01": {
+      "partition": "dev-A",
+      "purpose": "ASR2 MLX smoke2 operational check before full152 ASR filter",
+      "fingerprint": "0d692b175472f5292b7d3a237b23e090538b88be82e605bbd717128499308e8a",
+      "reserved_at": "2026-11-04T04:49:27+07:00"
+    },
+    "v7-a1-asr2-mlx-152-01": {
+      "partition": "dev-A",
+      "purpose": "ASR2 MLX full152 CER name recall and measured Mac P95 filter before agent",
+      "fingerprint": "f06d54c41ac5eae0a93bb7b94b2cec8ba28ed1199bb3f8a07cd24ae352e03d55",
+      "reserved_at": "2026-11-04T04:50:24+07:00"
+    },
+    "v7-a1-asr2-agent-audio-smoke2-01": {
+      "partition": "dev-A",
+      "purpose": "ASR2 agent audio smoke2 before full152 one-factor BEST comparison",
+      "fingerprint": "ba23717c77aeeecdd449f300bc0133ef265419e130ff39053212bfe3249259d0",
+      "reserved_at": "2026-11-04T04:53:42+07:00"
+    },
+    "v7-a1-asr2-agent-audio-152-01": {
+      "partition": "dev-A",
+      "purpose": "ASR2 agent full audio152 one-factor BEST comparison strict v7 retention gate",
+      "fingerprint": "4a53edfe2dfca7e37c2719b84bdf614b14fede67c5339f8cc0ce7c8c14d06b98",
+      "reserved_at": "2026-11-04T05:03:17+07:00"
+    },
+    "pub-asr2-01-smoke": {
+      "partition": "public_test",
+      "purpose": "A2 ASR2 public operational smoke5 exact frozen measured source",
+      "fingerprint": "d7cbb1aa7f30131cb8f8829b71860740b105ad42d43346e1d60313c2c8df4ca8",
+      "reserved_at": "2026-11-04T05:54:20+07:00"
+    },
+    "pub-asr2-01": {
+      "partition": "public_test",
+      "purpose": "A2 retained ASR2 public full634 after frozen smoke5 pass",
+      "fingerprint": "e2e680a9ade66ff3ed8f9224ed04701fac8265e7c3a4cb6078451c04f30fb000",
+      "reserved_at": "2026-11-04T05:57:12+07:00"
+    }
+  },
+  "public_runs": {
+    "pub-baseline-01": "abandoned-by-user",
+    "pub-asr2-01": "interrupted-by-user-no-resume",
+    "v7-a-pub-asr2-trial-01": "running-kaggle-user-authorized-ungated-trial"
+  },
+  "archive": "outputs/autopilot-state-archive-v4.json",
+  "user_paused": false,
+  "resumed_at": "2026-11-05T18:13:30+07:00",
+  "kaggle_jobs": [
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-l5-fla-s5-v51-01",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T13:44:31.427000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k1-l5-fla-s5-v51-01",
+      "submitted_at": "2026-11-03T20:44:30.945296+07:00",
+      "gpu_budget_seconds": 900,
+      "expected_results": "outputs/kaggle/k1-l5-fla-s5-v51-01/results",
+      "last_status_at": "2026-11-04T00:42:50+07:00",
+      "next_status_after": "2026-11-04T00:52:50+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-e5-b1-smoke-v51-01",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "api_last_run_time_utc": "2026-11-03T13:16:26.280000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k1-e5-b1-smoke-v51-01",
+      "submitted_at": "2026-11-03T20:16:25.176872+07:00",
+      "gpu_budget_seconds": 900,
+      "expected_results": "outputs/kaggle/k1-e5-b1-smoke-v51-01/results",
+      "last_status_at": "2026-11-04T00:42:51+07:00",
+      "next_status_after": "2026-11-04T00:52:51+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-e5-smoke-v51-02",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T13:01:19.357000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k1-e5-smoke-v51-02",
+      "submitted_at": "2026-11-03T20:01:18+07:00",
+      "gpu_budget_seconds": 900,
+      "expected_results": "outputs/kaggle/k1-e5-smoke-v51-02/results",
+      "last_status_at": "2026-11-04T00:42:53+07:00",
+      "next_status_after": "2026-11-04T00:52:53+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-e5-smoke-v51-01",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T12:33:47.147000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k1-e5-smoke-v51-01",
+      "submitted_at": "2026-11-03T19:33:46+07:00",
+      "gpu_budget_seconds": 900,
+      "expected_results": "outputs/kaggle/k1-e5-smoke-v51-01/results",
+      "last_status_at": "2026-11-04T00:42:54+07:00",
+      "next_status_after": "2026-11-04T00:52:54+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-e5-audio-backends-v5-03",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T12:07:26.300000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k1-e5-audio-backends-v5-03",
+      "submitted_at": null,
+      "gpu_budget_seconds": null,
+      "expected_results": "outputs/kaggle/k1-e5-audio-backends-v5-03/results",
+      "last_status_at": "2026-11-04T00:42:56+07:00",
+      "next_status_after": "2026-11-04T00:52:56+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-e5-audio-b0b1-v5-02",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T09:52:26.190000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k1-e5-audio-b0b1-v5-02",
+      "submitted_at": null,
+      "gpu_budget_seconds": null,
+      "expected_results": "outputs/kaggle/k1-e5-audio-b0b1-v5-02/results",
+      "last_status_at": "2026-11-04T00:42:57+07:00",
+      "next_status_after": "2026-11-04T00:52:57+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-lifemate-submission-v1",
+      "status": "COMPLETE",
+      "api_last_run_time_utc": "2026-11-03T07:52:55.157000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "lifemate-submission-v1",
+      "submitted_at": null,
+      "gpu_budget_seconds": null,
+      "expected_results": "outputs/kaggle/lifemate-submission-v1/results",
+      "last_status_at": "2026-11-04T00:42:59+07:00",
+      "next_status_after": "2026-11-04T00:52:59+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-lifemate-preflight",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "api_last_run_time_utc": "2026-11-02T18:13:03.880000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "lifemate-preflight",
+      "submitted_at": null,
+      "gpu_budget_seconds": null,
+      "expected_results": "outputs/kaggle/lifemate-preflight/results",
+      "last_status_at": "2026-11-04T00:43:02+07:00",
+      "next_status_after": "2026-11-04T00:53:02+07:00"
+    },
+    {
+      "account": "acc2",
+      "slug": "notebook-zaic26-p2-ft-llm-efficient-s5-v5-01",
+      "status": "COMPLETE",
+      "api_last_run_time_utc": "2026-11-03T14:32:09.747000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "p2-ft-llm-efficient-s5-v5-01",
+      "submitted_at": "2026-11-03T21:32:09+07:00",
+      "gpu_budget_seconds": 3600,
+      "expected_results": "outputs/kaggle/p2-ft-llm-efficient-s5-v5-01/results"
+    },
+    {
+      "account": "acc2",
+      "slug": "notebook-zaic26-k3-e5-nf4-s5-v51-01",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "api_last_run_time_utc": "2026-11-03T13:34:40.417000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k3-e5-nf4-s5-v51-01",
+      "submitted_at": "2026-11-03T20:34:40.056158+07:00",
+      "gpu_budget_seconds": 900,
+      "expected_results": "outputs/kaggle/k3-e5-nf4-s5-v51-01/results"
+    },
+    {
+      "account": "acc2",
+      "slug": "notebook-zaic26-k3-e5-s5-v51-02",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T13:17:43.947000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k3-e5-s5-v51-02",
+      "submitted_at": "2026-11-03T20:17:43.576777+07:00",
+      "gpu_budget_seconds": 900,
+      "expected_results": "outputs/kaggle/k3-e5-s5-v51-02/results"
+    },
+    {
+      "account": "acc2",
+      "slug": "notebook-zaic26-k3-e5-s5-v51-01",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T12:40:16.983000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k3-e5-s5-v51-01",
+      "submitted_at": "2026-11-03T19:40:16+07:00",
+      "gpu_budget_seconds": 900,
+      "expected_results": "outputs/kaggle/k3-e5-s5-v51-01/results"
+    },
+    {
+      "account": "acc2",
+      "slug": "notebook-zaic26-k3-e5-lr1e4-v5-03",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T12:04:04.647000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k3-e5-lr1e4-v5-03",
+      "submitted_at": null,
+      "gpu_budget_seconds": null,
+      "expected_results": "outputs/kaggle/k3-e5-lr1e4-v5-03/results"
+    },
+    {
+      "account": "acc2",
+      "slug": "notebook-zaic26-k3-e5-lr1e4-v5-02",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T09:51:55.570000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k3-e5-lr1e4-v5-02",
+      "submitted_at": null,
+      "gpu_budget_seconds": null,
+      "expected_results": "outputs/kaggle/k3-e5-lr1e4-v5-02/results"
+    },
+    {
+      "account": "acc2",
+      "slug": "notebook-zaic26-k3-e5-lr1e4-v5-01",
+      "status": "COMPLETE",
+      "api_last_run_time_utc": "2026-11-03T09:44:33.263000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k3-e5-lr1e4-v5-01",
+      "submitted_at": null,
+      "gpu_budget_seconds": null,
+      "expected_results": "outputs/kaggle/k3-e5-lr1e4-v5-01/results"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-p2-ft-llm-fla-s5-v5-01",
+      "status": "COMPLETE",
+      "api_last_run_time_utc": "2026-11-03T15:01:36.827000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "p2-ft-llm-fla-s5-v5-01",
+      "submitted_at": "2026-11-03T22:01:36+07:00",
+      "gpu_budget_seconds": 3600,
+      "expected_results": "outputs/kaggle/p2-ft-llm-fla-s5-v5-01/results",
+      "last_status_at": "2026-11-04T00:42:51+07:00",
+      "next_status_after": "2026-11-04T00:52:51+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-k5-asr-heldout-b0-v51-01",
+      "status": "COMPLETE",
+      "api_last_run_time_utc": "2026-11-03T13:50:18.440000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k5-asr-heldout-b0-v51-01",
+      "submitted_at": "2026-11-03T20:50:18.263283+07:00",
+      "gpu_budget_seconds": 3600,
+      "expected_results": "outputs/kaggle/k5-asr-heldout-b0-v51-01/results",
+      "last_status_at": "2026-11-04T00:42:52+07:00",
+      "next_status_after": "2026-11-04T00:52:52+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-k5-asr-heldout-b0-s5-v51-01",
+      "status": "COMPLETE",
+      "api_last_run_time_utc": "2026-11-03T13:37:51.573000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k5-asr-heldout-b0-s5-v51-01",
+      "submitted_at": "2026-11-03T20:37:50.977222+07:00",
+      "gpu_budget_seconds": 900,
+      "expected_results": "outputs/kaggle/k5-asr-heldout-b0-s5-v51-01/results",
+      "last_status_at": "2026-11-04T00:42:54+07:00",
+      "next_status_after": "2026-11-04T00:52:54+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-k3-e5-lr5e5-v5-03",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T12:07:22.190000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k3-e5-lr5e5-v5-03",
+      "submitted_at": null,
+      "gpu_budget_seconds": null,
+      "expected_results": "outputs/kaggle/k3-e5-lr5e5-v5-03/results",
+      "last_status_at": "2026-11-04T00:42:56+07:00",
+      "next_status_after": "2026-11-04T00:52:56+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-k3-e5-lr5e5-v5-02",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T09:52:09.347000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k3-e5-lr5e5-v5-02",
+      "submitted_at": null,
+      "gpu_budget_seconds": null,
+      "expected_results": "outputs/kaggle/k3-e5-lr5e5-v5-02/results",
+      "last_status_at": "2026-11-04T00:42:58+07:00",
+      "next_status_after": "2026-11-04T00:52:58+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-k3-e5-lr5e5-v5-01",
+      "status": "COMPLETE",
+      "api_last_run_time_utc": "2026-11-03T09:44:35.790000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k3-e5-lr5e5-v5-01",
+      "submitted_at": null,
+      "gpu_budget_seconds": null,
+      "expected_results": "outputs/kaggle/k3-e5-lr5e5-v5-01/results",
+      "last_status_at": "2026-11-04T00:42:59+07:00",
+      "next_status_after": "2026-11-04T00:52:59+07:00"
+    },
+    {
+      "account": "acc5",
+      "slug": "notebook-zaic26-k5-asr-resume-v51-01",
+      "status": "ERROR",
+      "api_last_run_time_utc": "2026-11-03T13:21:14.840000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k5-asr-resume-v51-01",
+      "submitted_at": "2026-11-03T20:21:14.451723+07:00",
+      "gpu_budget_seconds": 10800,
+      "expected_results": "outputs/kaggle/k5-asr-resume-v51-01/results"
+    },
+    {
+      "account": "acc5",
+      "slug": "notebook-zaic26-k5-asr-s5-v51-01",
+      "status": "COMPLETE",
+      "api_last_run_time_utc": "2026-11-03T12:43:44.827000",
+      "checked_at": "2026-11-03T23:14:29+07:00",
+      "query_exit": 0,
+      "id": "k5-asr-s5-v51-01",
+      "submitted_at": "2026-11-03T19:43:44+07:00",
+      "gpu_budget_seconds": 900,
+      "expected_results": "outputs/kaggle/k5-asr-s5-v51-01/results"
+    },
+    {
+      "id": "v6-ft-llm-fla-cap8072-s5-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-ft-llm-fla-cap8072-s5-01",
+      "status": "ERROR",
+      "gpu_hours_used": 0,
+      "reason": "Measure full 2450-example cap before one epoch; eval every 50 successful updates.",
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "ce6f87268c12c2d090ef6d099085ef1d89805bbc3534d4dc23671a15bf9140a5",
+      "source_commit": "d2b2142deba989c91a0b0710001df83902375adc",
+      "submitted_at": "2026-11-03T23:16:33+07:00",
+      "next_status_after": "2026-11-04T00:52:50+07:00",
+      "gpu_budget_seconds": 3600,
+      "checked_at": "2026-11-03T23:26:54+07:00",
+      "results": "outputs/kaggle/v6-ft-llm-fla-cap8072-s5-01/results",
+      "failure": "NF4 validation allowed only cap6144; cap8072 rejected before loading weights",
+      "journaled": true,
+      "last_status_at": "2026-11-04T00:42:50+07:00"
+    },
+    {
+      "id": "v6-cuda-warm-s2-01",
+      "account": "acc1",
+      "slug": "notebook-zaic26-v6-cuda-warm-s2-01",
+      "status": "COMPLETE",
+      "gpu_hours_used": 0,
+      "reason": "Change only initialization: synthetic LLM tokens and silence warm kernels before real dev-A input; retain same controller and watchdog.",
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "e28903f746b3bf01b3a649fbb43e81d18ded0fcb917497664207349063ec56d3",
+      "source_commit": "4a3c95af88fd44d7d86782b7df7f606359bb6622",
+      "submitted_at": "2026-11-03T23:21:43+07:00",
+      "next_status_after": "2026-11-04T00:52:48+07:00",
+      "gpu_budget_seconds": 900,
+      "last_status_at": "2026-11-04T00:42:48+07:00",
+      "journaled": true
+    },
+    {
+      "id": "v6-ft-llm-fla-cap8072-s5-02",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-ft-llm-fla-cap8072-s5-02",
+      "status": "ERROR",
+      "gpu_hours_used": 0,
+      "gpu_budget_seconds": 4200,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "d9fb94801e2fd29695eb3260487647ef641fc1ab4d90d0c2eb8da0f6227343d3",
+      "reason": "Same cap8072 FLA smoke; only fix rejects-cap guard before model load. Data examples unchanged.",
+      "submitted_at": "2026-11-03T23:30:55+07:00",
+      "next_status_after": "2026-11-04T00:52:48+07:00",
+      "source_commit": "7fd30bdbd776ed5910d72fd032aba7a339b1ed2f",
+      "last_status_at": "2026-11-04T00:42:48+07:00",
+      "journaled": true
+    },
+    {
+      "id": "v6-ft-fast-s5-01",
+      "account": "acc2",
+      "slug": "notebook-zaic26-v6-ft-fast-s5-01",
+      "status": "COMPLETE",
+      "gpu_hours_used": 0,
+      "dataset_created_at": "2026-11-03T23:56:22+07:00",
+      "gpu_budget_seconds": 4200,
+      "reason": "Short smoke before immutable one-epoch continuation; requested two cap pipelines",
+      "share_required": true,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "70c9adf806753c1838c01dd4e3d78fa43337f389e9f6ecd579d227561a47d4a4",
+      "source_commit": "e8e3661541d59be2e627413d50313d816e975a47",
+      "submitted_at": "2026-11-03T23:59:03+07:00",
+      "next_status_after": "2026-11-04T00:39:56+07:00",
+      "last_status_at": "2026-11-04T00:29:56+07:00",
+      "journaled": true,
+      "results_verified": true,
+      "results": "outputs/kaggle/v6-ft-fast-s5-01/results"
+    },
+    {
+      "id": "v6-ft-main-s5-01",
+      "account": "acc4",
+      "slug": "notebook-zaic26-v6-ft-main-s5-01",
+      "status": "COMPLETE",
+      "gpu_hours_used": 0,
+      "dataset_created_at": "2026-11-03T23:57:22+07:00",
+      "gpu_budget_seconds": 5400,
+      "reason": "Short smoke before immutable one-epoch continuation; requested two cap pipelines",
+      "share_required": true,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "98411dc32332166a809d9cc5867cdb07f123f5ae42f2d2d4503ff24033d0cafe",
+      "source_commit": "e8e3661541d59be2e627413d50313d816e975a47",
+      "submitted_at": "2026-11-03T23:59:09+07:00",
+      "next_status_after": "2026-11-04T00:39:56+07:00",
+      "last_status_at": "2026-11-04T00:29:56+07:00",
+      "journaled": true,
+      "results_verified": true,
+      "results": "outputs/kaggle/v6-ft-main-s5-01/results"
+    },
+    {
+      "id": "v6-cuda-conv-s2-01",
+      "account": "acc1",
+      "slug": "notebook-zaic26-v6-cuda-conv-s2-01",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "gpu_budget_seconds": 900,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "e1e911c059719470f4360686d4cec66c8582d56a133fdf4d671f0202f44500a6",
+      "source_commit": "123954f3984f31e26c643b9dc38a73270b04d743",
+      "reason": "Change only causal convolution versus completed synthetic-warm FLA smoke; preserve BEST flags and watchdog30.",
+      "share_required": true,
+      "submitted_at": "2026-11-04T00:09:37+07:00",
+      "next_status_after": "2026-11-04T00:52:46+07:00",
+      "last_status_at": "2026-11-04T00:42:46+07:00",
+      "journaled": true,
+      "failure": "causal-conv1d wheel compilation exceeded 900-second setup/session budget; no inference output"
+    },
+    {
+      "id": "v6-cuda-cache-s2-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-cuda-cache-s2-01",
+      "status": "COMPLETE",
+      "gpu_budget_seconds": 900,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "a97c9c6424873641e759d583c2ae1ac8578451b6487d60a3bd3bb1022994d2b0",
+      "source_commit": "44707f6220a7aed131d3b26636a72ce9999e5a8e",
+      "reason": "Only enable sample-local hybrid KV/recurrent prefix caching versus the warmed FLA/Torch-convolution control. Keep BEST flags and watchdog30.",
+      "share_required": true,
+      "submitted_at": "2026-11-04T00:16:17+07:00",
+      "next_status_after": "2026-11-04T00:52:47+07:00",
+      "last_status_at": "2026-11-04T00:42:47+07:00",
+      "journaled": true
+    },
+    {
+      "id": "v6-ft-fast-epoch-01",
+      "account": "acc2",
+      "slug": "notebook-zaic26-v6-ft-fast-epoch-01",
+      "status": "RUNNING",
+      "prior_id": "v6-ft-fast-s5-01",
+      "pipeline": "fast",
+      "gpu_budget_seconds": 39600,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "7d4040ea45411e6a7ad24b7ec3270af264c1ad64548b6455f40415d7d56b9e35",
+      "share_required": true,
+      "created_at": "2026-11-04T00:28:51+07:00",
+      "source_commit": "3ef7d8cb78757a9c74db239e2a2b9b3cc4b7764e",
+      "dataset_created_at": "2026-11-04T00:31:00+07:00",
+      "submit_started_at": "2026-11-04T00:32:44+07:00",
+      "submitted_at": "2026-11-04T00:32:48+07:00",
+      "next_status_after": "2026-11-04T02:17:54+07:00",
+      "submit_exit": 0,
+      "last_status_at": "2026-11-04T02:07:54+07:00",
+      "query_exit": 0
+    },
+    {
+      "id": "v6-ft-main-epoch-01",
+      "account": "acc4",
+      "slug": "notebook-zaic26-v6-ft-main-epoch-01",
+      "status": "RUNNING",
+      "prior_id": "v6-ft-main-s5-01",
+      "pipeline": "main",
+      "gpu_budget_seconds": 39600,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "5620713036b3035deff21d045969f0439b9ba0dc62317431d0c343318b86f4fe",
+      "share_required": true,
+      "created_at": "2026-11-04T00:29:01+07:00",
+      "source_commit": "3ef7d8cb78757a9c74db239e2a2b9b3cc4b7764e",
+      "dataset_created_at": "2026-11-04T00:32:13+07:00",
+      "submit_started_at": "2026-11-04T00:32:52+07:00",
+      "submitted_at": "2026-11-04T00:32:56+07:00",
+      "next_status_after": "2026-11-04T02:17:53+07:00",
+      "submit_exit": 0,
+      "last_status_at": "2026-11-04T02:07:53+07:00",
+      "query_exit": 0
+    },
+    {
+      "id": "v6-cuda-conv-s2-02",
+      "account": "acc1",
+      "slug": "notebook-zaic26-v6-cuda-conv-s2-02",
+      "status": "ERROR",
+      "prior_id": "v6-cuda-conv-s2-01",
+      "dataset_reused_from": "v6-cuda-conv-s2-01",
+      "gpu_budget_seconds": 3600,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "aa5cf1c2bc4348618a26f1e366ae734a2b90f1de06286f5fdea5f64d68cba142",
+      "share_required": true,
+      "created_at": "2026-11-04T00:34:33+07:00",
+      "reason": "Only increase setup compilation budget; same frozen source and inputs.",
+      "submit_started_at": "2026-11-04T00:45:05+07:00",
+      "source_commit": "66bc9d8db9dff346f6f728fe06fecf1d3a061b92",
+      "submit_exit": 0,
+      "submitted_at": "2026-11-04T00:45:07+07:00",
+      "next_status_after": "2026-11-04T01:53:24+07:00",
+      "last_status_at": "2026-11-04T01:43:24+07:00",
+      "query_exit": 0,
+      "journaled": true,
+      "results_verified": true,
+      "results": "outputs/kaggle/v6-cuda-conv-s2-02/results",
+      "decision": "discard-latency-gate-fail"
+    },
+    {
+      "id": "v6-cuda-cache-s20-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-cuda-cache-s20-01",
+      "status": "COMPLETE",
+      "prior_id": "v6-cuda-cache-s2-01",
+      "dataset_reused_from": "v6-cuda-cache-s2-01",
+      "gpu_budget_seconds": 7200,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "e69cfbfd5fcfed5c2869b2456bc195e0900f7f26d934c0f5429d96902a8ff82d",
+      "share_required": true,
+      "created_at": "2026-11-04T00:34:46+07:00",
+      "reason": "Extend same frozen prefix-cache configuration to first20 dev-A; no inference config change or quality gate claim.",
+      "submit_started_at": "2026-11-04T00:45:07+07:00",
+      "source_commit": "66bc9d8db9dff346f6f728fe06fecf1d3a061b92",
+      "submit_exit": 0,
+      "submitted_at": "2026-11-04T00:45:11+07:00",
+      "next_status_after": "2026-11-04T01:53:25+07:00",
+      "last_status_at": "2026-11-04T01:43:25+07:00",
+      "query_exit": 0,
+      "journaled": true,
+      "results_verified": true,
+      "results": "outputs/kaggle/v6-cuda-cache-s20-01/results",
+      "decision": "discard-latency-gate-fail"
+    },
+    {
+      "id": "v6-cuda-eos-s2-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-cuda-eos-s2-01",
+      "status": "COMPLETE",
+      "gpu_budget_seconds": 900,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "d4af2b97dd225804b3c9c8bb0327a2f5067e470f16106dce387d579366566a68",
+      "source_commit": "e738a1dfb6b2c8034a6699dda00cda81ab59ef4a",
+      "created_at": "2026-11-04T01:53:14+07:00",
+      "reason": "Only honor model and chat tokenizer EOS versus cached FLA control; fixed30 watchdog and strict parser unchanged.",
+      "share_required": true,
+      "dataset_create_exit": 0,
+      "dataset_created_at": "2026-11-04T01:53:56+07:00",
+      "submit_started_at": "2026-11-04T01:54:50+07:00",
+      "submit_exit": 0,
+      "submitted_at": "2026-11-04T01:54:53+07:00",
+      "next_status_after": "2026-11-04T02:17:54+07:00",
+      "tracked_notebook_sha256": "d36dacff0472d4bdb6348b017c27a90d519ab7261be4af96701abcaf5974713d",
+      "tracked_notebook_note": "Ruff formatting only; AST equality verified against unchanged uploaded snapshot under outputs/kaggle.",
+      "last_status_at": "2026-11-04T02:07:54+07:00",
+      "query_exit": 0,
+      "results": "outputs/kaggle/v6-cuda-eos-s2-01/results",
+      "downloaded_at": "2026-11-04T02:08:30+07:00",
+      "journaled": true,
+      "results_verified": true,
+      "decision": "operational-smoke-pass",
+      "metrics": {
+        "samples": 2,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "p50_seconds": 13.24751014650002,
+        "p95_seconds": 16.80458382200004,
+        "peak_observed_gib": 10.45743703842163,
+        "cuda_proxy_score": 50.0,
+        "cuda_proxy_score_with_recorded_timeouts": 50.0,
+        "paired_mac_proxy_score": 50.0,
+        "zero_call_samples": 0,
+        "provenance_verified": true,
+        "quality_gate_passed": false
+      }
+    },
+    {
+      "id": "v6-cuda-eos-s20-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-cuda-eos-s20-01",
+      "status": "PREPARED",
+      "prior_id": "v6-cuda-eos-s2-01",
+      "dataset_reused_from": "v6-cuda-eos-s2-01",
+      "gpu_budget_seconds": 3600,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "9d576f9c7c72be9cd35a768120e2e00523ac0ace984d2c19a305fcb3be315fac",
+      "created_at": "2026-11-04T02:14:26+07:00",
+      "reason": "Expand successful EOS smoke to20 with identical frozen source, model pins, T4/FP16 and watchdog30. Only sample count changes.",
+      "share_required": true
+    },
+    {
+      "id": "v7-a-pub-asr2-trial-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v7-a-pub-asr2-trial-01",
+      "status": "COMPLETE",
+      "platform": "kaggle",
+      "gpu": "Tesla T4 x2",
+      "dtype": "float16",
+      "private": true,
+      "samples": 634,
+      "smoke_samples": 5,
+      "quality_gate_passed": false,
+      "quality_gate_waived_by_user": true,
+      "source_commit": "2ccc11dbcace81e5df63694d77a4bc711f8dff53",
+      "notebook_sha256": "d04dc016bf33bb88fe137aeb6bc4317268525e100a2578134530ac911baa4d1a",
+      "archive_sha256": "da2e3aa9788da81b76075b42553ec911b0db74418ce318e41bf0101c9b296154",
+      "preflight_layouts_passed": 4,
+      "gpu_budget_seconds": 25200,
+      "expected_results": "outputs/kaggle/v7-a-pub-asr2-trial-01/results",
+      "requested_at": "2026-11-04T08:51:23+07:00",
+      "share_required": true,
+      "submitted_at": "2026-11-04T08:51:27+07:00",
+      "last_status_at": "2026-11-04T14:01:56+07:00",
+      "next_status_after": "2026-11-04T14:11:56+07:00",
+      "status_exit": 0,
+      "journaled": true,
+      "finalized_at": "2026-11-04T14:06:52+07:00",
+      "gpu_hours_actual": 4.67
+    },
+    {
+      "id": "v7-c-asr2-a152-01",
+      "slug": "notebook-zaic26-v7-c-asr2-a152-01",
+      "account": "acc1",
+      "status": "COMPLETE",
+      "submitted_at": "2026-11-04T09:49:10+07:00",
+      "platform": "kaggle",
+      "gpu": "Tesla T4 x2",
+      "dtype": "float16",
+      "gpu_budget_seconds": 10800,
+      "private": true,
+      "samples": 152,
+      "expected_results": "outputs/kaggle/v7-c-asr2-a152-01/results",
+      "run_manifest": "outputs/kaggle/v7-c-asr2-a152-01/run.json",
+      "next_status_after": "2026-11-04T11:56:22+07:00",
+      "role": "v7.1-A1-control",
+      "last_status_at": "2026-11-04T11:46:22+07:00",
+      "status_exit": 0,
+      "journaled": true,
+      "summary": "research/lifemate/v71-a1-kaggle-control-summary.json",
+      "decision": "control-established-public-gate-fail"
+    },
+    {
+      "id": "v71-a-llm-fast-a152-01",
+      "account": "acc2",
+      "status": "ERROR",
+      "role": "v7.1-A2-fast-llm-audio",
+      "samples": 152,
+      "notebook_sha256": "094178cbfb846f6ce1411a09662274ae9129d5738d0f20894a394ab60da82df5",
+      "preflight_layouts_passed": 4,
+      "run_manifest": "outputs/kaggle/v71-a-llm-fast-a152-01/run.json",
+      "prepared_account": "acc1",
+      "account_not_reserved": false,
+      "conditions": [
+        "A1 control completed and scored",
+        "v7.2 locked inventory/quota selection",
+        "private inputs accessible to selected owner",
+        "frozen-source preflight4 after account metadata changes"
+      ],
+      "private": true,
+      "platform": "kaggle",
+      "gpu": "Tesla T4 x2",
+      "dtype": "float16",
+      "submitted_at": "2026-11-04T11:49:23+07:00",
+      "last_status_at": "2026-11-04T12:00:03+07:00",
+      "next_status_after": null,
+      "share_required": true,
+      "gpu_budget_seconds": 10800,
+      "slug": "notebook-zaic26-v71-a-llm-fast-a152-01",
+      "expected_results": "outputs/kaggle/v71-a-llm-fast-a152-01/results",
+      "status_exit": 0,
+      "journaled": true,
+      "failure_summary": "research/lifemate/v71-a2-fast-startup-failure-summary.json"
+    },
+    {
+      "id": "v71-a-llm-fast-a152-02",
+      "status": "ERROR",
+      "account": "acc2",
+      "platform": "kaggle",
+      "gpu": "Tesla T4 x2",
+      "dtype": "float16",
+      "samples": 152,
+      "control": "v7-c-asr2-a152-01",
+      "control_notebook_sha256": "b9242b716b8a50fcd05c2270924e469c6c1169c8b592cc0f8ea1653dcf10e566",
+      "notebook_sha256": "e2790d5b7f4f1f925a1a75265cf19276082bbe1f20ed89a448d5c825866e3d5b",
+      "adapter_spec": {
+        "model_id": "llm-ft-fast-01",
+        "base_model": "Qwen/Qwen3.5-4B",
+        "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "checkpoint": "checkpoint-000131",
+        "peft_version": "0.21.2",
+        "path": "lora-epoch/checkpoint-000131",
+        "files_sha256": {
+          "adapter_model.safetensors": "a57464e4d87591abf5d75474b0de95dda45599f1da4a9ecf66b9f0fac590b921",
+          "adapter_config.json": "095615fcdb1c3cc892f1d467d9c5415024d62d60c0b9ac579d7b528793a1eec8",
+          "progress.json": "81a067ffa4f44767c67fd4e28367b6607960b0227ccad7890cba92bd34a44e94"
+        },
+        "training_run_path": "lora-epoch/run.json",
+        "training_run_sha256": "d3fcc60eba0cce4f0f72082cc847376a1366dda0c59669c55c6e68e406c6d193"
+      },
+      "adapter_audit": {
+        "adapter_parameters": 16232448,
+        "adapter_layers": 124
+      },
+      "adapter_entrypoint_sha256": "c0de6141c02c7f76bd7abfc0e3fbdbb069b96d18d3f9c7d1eef7e1abb668c7b7",
+      "preflight_layouts": 4,
+      "source_transfer": "Only four hash-bound adapter/provenance files via authorized owner CLI; original base is downloaded on Kaggle.",
+      "change": "Only LLM: pinned original Qwen3.5-4B plus PEFT adapter; identical ASR2, original control inference sources, input IDs, controller, warmup and watchdog.",
+      "model_loaded_on_mac": false,
+      "private": true,
+      "retry_of": "v71-a-llm-fast-a152-01",
+      "claimed_at": "2026-11-04T12:10:11+07:00",
+      "failure_diagnostics_only": true,
+      "last_update": "2026-11-04T12:11:10+07:00",
+      "source_commit": "7e1ac15aeb0dfa3b8110fc2e0e714087e14435ee",
+      "submitted_at": "2026-11-04T12:12:13+07:00",
+      "last_status_at": "2026-11-04T12:22:31+07:00",
+      "next_status_after": "2026-11-04T12:32:31+07:00",
+      "share_required": true,
+      "gpu_budget_seconds": 10800,
+      "preflight_layouts_passed": 4,
+      "slug": "notebook-zaic26-v71-a-llm-fast-a152-02",
+      "expected_results": "outputs/kaggle/v71-a-llm-fast-a152-02/results",
+      "status_exit": 0,
+      "failure_stage": "load-peft",
+      "failure_type": "ImportError",
+      "gpu_hours_actual": 0.12,
+      "samples_completed": 0,
+      "journaled": true
+    },
+    {
+      "id": "v71-a-llm-fast-a152-03",
+      "status": "COMPLETE",
+      "account": "acc2",
+      "platform": "kaggle",
+      "gpu": "Tesla T4 x2",
+      "dtype": "float16",
+      "samples": 152,
+      "control": "v7-c-asr2-a152-01",
+      "control_notebook_sha256": "b9242b716b8a50fcd05c2270924e469c6c1169c8b592cc0f8ea1653dcf10e566",
+      "notebook_sha256": "0e9f1dac4f60d518618c09c6d13b7dbac2fd3f9dea67ab1bb5689694f473e65a",
+      "adapter_spec": {
+        "model_id": "llm-ft-fast-01",
+        "base_model": "Qwen/Qwen3.5-4B",
+        "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "checkpoint": "checkpoint-000131",
+        "peft_version": "0.21.2",
+        "path": "lora-epoch/checkpoint-000131",
+        "files_sha256": {
+          "adapter_model.safetensors": "a57464e4d87591abf5d75474b0de95dda45599f1da4a9ecf66b9f0fac590b921",
+          "adapter_config.json": "095615fcdb1c3cc892f1d467d9c5415024d62d60c0b9ac579d7b528793a1eec8",
+          "progress.json": "81a067ffa4f44767c67fd4e28367b6607960b0227ccad7890cba92bd34a44e94"
+        },
+        "training_run_path": "lora-epoch/run.json",
+        "training_run_sha256": "d3fcc60eba0cce4f0f72082cc847376a1366dda0c59669c55c6e68e406c6d193"
+      },
+      "adapter_audit": {
+        "adapter_parameters": 16232448,
+        "adapter_layers": 124
+      },
+      "adapter_entrypoint_sha256": "2f3833b4b5c233f229d45aa147e5ff9c74e261ff875964513f986fc2f5324daf",
+      "preflight_layouts": 4,
+      "source_transfer": "Only four hash-bound adapter/provenance files via authorized owner CLI; original base is downloaded on Kaggle.",
+      "change": "Only LLM: pinned original Qwen3.5-4B plus PEFT adapter; identical ASR2, original control inference sources, input IDs, controller, warmup and watchdog.",
+      "model_loaded_on_mac": false,
+      "private": true,
+      "source_commit": "4c32fc52d14b1811e2e8c8f066ce3b4a85fa025e",
+      "claimed_at": "2026-11-04T12:27:40+07:00",
+      "retry_of": "v71-a-llm-fast-a152-02",
+      "reuse_private_adapter_dataset": true,
+      "tests": {
+        "unittest": 555,
+        "ruff_files": 370,
+        "passed": true
+      },
+      "expected_gpu_count_used": 1,
+      "fix": "Explicit standard PEFT Linear dispatch after exact-type CUDA FP16 target validation; all package versions unchanged.",
+      "last_update": "2026-11-04T12:28:47+07:00",
+      "submitted_at": "2026-11-04T12:29:12+07:00",
+      "last_status_at": "2026-11-04T14:01:57+07:00",
+      "next_status_after": "2026-11-04T14:11:57+07:00",
+      "share_required": true,
+      "gpu_budget_seconds": 10800,
+      "preflight_layouts_passed": 4,
+      "slug": "notebook-zaic26-v71-a-llm-fast-a152-03",
+      "expected_results": "outputs/kaggle/v71-a-llm-fast-a152-03/results",
+      "status_exit": 0,
+      "journaled": true,
+      "finalized_at": "2026-11-04T14:06:52+07:00",
+      "gpu_hours_actual": 0.85
+    },
+    {
+      "id": "v73-a-pipeline01-s5-01",
+      "status": "COMPLETE",
+      "platform": "kaggle",
+      "samples": 5,
+      "account": "acc5",
+      "source_trial": "v7-a-pub-asr2-trial-01",
+      "gate_passed": false,
+      "gate_status": "chưa qua cổng timeout",
+      "canonical_notebook": "notebooks/pipeline-01/lifemate-pipeline-01.ipynb",
+      "canonical_sha256": "1ff12a1c59be764df398200f83a993ebf73ff8bf8e4f058e277ef588abd35cbb",
+      "notebook_sha256": "dd5af36546d5f1cb0a230ba615d4c2d3c5a20db6f5bc7fa87068a234748af20f",
+      "pins": {
+        "template_sha256": "346e247fd6b2e4e5b512b437aa7271697565cc46706865f8c15e61840bd8ed40",
+        "package_sha256": "260c70bdeaa8a81db04c759aa3431f12357a4c949c4adcc0ccd8b66a76fa2520",
+        "source_sha256": "a3c3d944b3dd7f94afd0c279bfd32345536bc64e6f0c41c85c1987cabd2c9db4",
+        "asr_checkpoint_sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+        "llm_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "model_sha256": {
+          "models/asr/model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+          "models/llm/model.safetensors-00001-of-00002.safetensors": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+          "models/llm/model.safetensors-00002-of-00002.safetensors": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+        },
+        "runtime": {
+          "gpu_name": "Tesla T4",
+          "torch_version": "2.11.0+cu130",
+          "cuda_version": "13.0",
+          "dtype": "float16",
+          "python_version": "3.13.16",
+          "packages": {
+            "transformers": "5.13.0",
+            "tokenizers": "0.22.2",
+            "accelerate": "1.12.0",
+            "numpy": "2.1.3"
+          },
+          "seed": 2026,
+          "attention_backend": "memory-efficient"
+        }
+      },
+      "preflight_layouts_passed": 4,
+      "preflight_notebook_sha256": "dd5af36546d5f1cb0a230ba615d4c2d3c5a20db6f5bc7fa87068a234748af20f",
+      "claimed_at": "2026-11-04T14:10:24+07:00",
+      "gpu_budget_seconds": 1800,
+      "source_commit": "2ccc11dbcace81e5df63694d77a4bc711f8dff53",
+      "gpu": "Tesla T4 x2",
+      "dtype": "float16",
+      "private": true,
+      "tests": {
+        "unittest": 555,
+        "passed": true
+      },
+      "canonical_preflight_sha256": "1ff12a1c59be764df398200f83a993ebf73ff8bf8e4f058e277ef588abd35cbb",
+      "last_update": "2026-11-04T14:10:43+07:00",
+      "submitted_at": "2026-11-04T14:13:39+07:00",
+      "last_status_at": "2026-11-04T15:04:59+07:00",
+      "next_status_after": null,
+      "share_required": true,
+      "slug": "lifemate-pipeline-01",
+      "expected_results": "outputs/kaggle/v73-a-pipeline01-s5-01/results",
+      "journaled": true,
+      "summary": "research/lifemate/v73-a-pipeline01-s5-01-summary.json",
+      "results_verified": true
+    },
+    {
+      "id": "v8-p-flaconv-a152-01",
+      "session": "P",
+      "account": "acc5",
+      "status": "COMPLETE",
+      "slug": "notebook-zaic26-v8-p-flaconv-a152-01",
+      "run_record": "outputs/kaggle/v8-p-flaconv-a152-01/run.json",
+      "source_commit": "851537a06e897da60bd034ac4d2597a330ae7d22",
+      "notebook_sha256": "889a37f15c9820b1b64579eeec880b1cb1c827f216f6e0d999741243ef70b523",
+      "samples": 152,
+      "platform": "kaggle",
+      "gpu": "T4x2",
+      "dtype": "float16",
+      "gpu_hours_estimate": 3,
+      "gpu_hours_before": 26.6,
+      "claim_status": "done",
+      "created_at": "2026-11-04T15:43:02+07:00",
+      "submitted_at": "2026-11-04T15:44:03+07:00",
+      "expected_end": "2026-11-04T18:54:03+07:00",
+      "next_status_after": null,
+      "notebook_version": 1,
+      "last_status_at": "2026-11-04T16:54:12+07:00",
+      "finalized_at": "2026-11-04T16:57:14+07:00",
+      "journaled": true,
+      "results_verified": true,
+      "summary": "research/lifemate/v8-p-flaconv-a152-01-summary.json",
+      "gpu_hours_remaining_after": 25.48,
+      "gpu_hours_consumed_quota_delta": 1.12
+    },
+    {
+      "id": "v8-p-soft24-s20-01",
+      "session": "P",
+      "account": "acc3",
+      "status": "COMPLETE",
+      "slug": "notebook-zaic26-v8-p-soft24-s20-01",
+      "run_record": "outputs/kaggle/v8-p-soft24-s20-01/run.json",
+      "source_commit": "d29b052044090142291382361931e12fa410906a",
+      "notebook_sha256": "fae14d98b52498fe8fa791eecb51a03a48697802e04c3b9484d6172b224770b2",
+      "samples": 20,
+      "platform": "kaggle",
+      "gpu": "T4x2",
+      "dtype": "float16",
+      "gpu_hours_estimate": 1,
+      "gpu_hours_before": 22.03,
+      "claim_status": "done",
+      "created_at": "2026-11-04T15:45:24+07:00",
+      "submitted_at": "2026-11-04T15:53:03+07:00",
+      "expected_end": "2026-11-04T17:03:03+07:00",
+      "next_status_after": null,
+      "notebook_version": 1,
+      "last_status_at": "2026-11-04T16:13:44+07:00",
+      "journaled": true,
+      "finalized_at": "2026-11-04T16:15:45+07:00",
+      "summary": "research/lifemate/v8-p-soft24-s20-01-summary.json",
+      "results_verified": true
+    },
+    {
+      "id": "v8-p-soft24-a152-01",
+      "session": "P",
+      "account": "acc3",
+      "status": "COMPLETE",
+      "slug": "notebook-zaic26-v8-p-soft24-a152-01",
+      "run_record": "outputs/kaggle/v8-p-soft24-a152-01/run.json",
+      "source_commit": "d29b052044090142291382361931e12fa410906a",
+      "notebook_sha256": "ccb26edf9555b12d811f72dc00c03b6230e8396c9c2f7a0e2f9cbacfa015150b",
+      "samples": 152,
+      "platform": "kaggle",
+      "gpu": "T4x2",
+      "dtype": "float16",
+      "gpu_hours_estimate": 3.0,
+      "gpu_hours_before": 21.76,
+      "claim_status": "done",
+      "created_at": "2026-11-04T16:17:02+07:00",
+      "submitted_at": "2026-11-04T16:17:23+07:00",
+      "expected_end": "2026-11-04T19:27:23+07:00",
+      "next_status_after": null,
+      "notebook_version": 1,
+      "last_status_at": "2026-11-04T17:25:26+07:00",
+      "journaled": true,
+      "finalized_at": "2026-11-04T17:25:59+07:00",
+      "summary": "research/lifemate/v8-p-soft24-a152-01-summary.json",
+      "results_verified": true,
+      "gpu_hours_remaining_after": 20.77,
+      "gpu_hours_consumed_quota_delta": 0.99
+    },
+    {
+      "id": "v8-p-vllm-probe-01",
+      "session": "P",
+      "account": "acc2",
+      "status": "ERROR",
+      "slug": "notebook-zaic26-v8-p-vllm-probe-01",
+      "run_record": "outputs/kaggle/v8-p-vllm-probe-01/run.json",
+      "source_commit": "e3a6cb50f875dc572562b0f3bf17dbff05124f6b",
+      "notebook_sha256": "b7829013e834ea1b165dc7a3e09a7f4ea754f176fce7e51fa066c330c4a512c6",
+      "samples": 0,
+      "quality_evaluation": false,
+      "platform": "kaggle",
+      "gpu": "T4x2",
+      "dtype": "float16",
+      "gpu_hours_estimate": 0.25,
+      "gpu_hours_before": 21.75,
+      "claim_status": "failed",
+      "created_at": "2026-11-04T16:27:33+07:00",
+      "submitted_at": "2026-11-04T16:28:36+07:00",
+      "expected_end": "2026-11-04T16:53:36+07:00",
+      "next_status_after": "2026-11-04T16:53:43+07:00",
+      "notebook_version": 1,
+      "last_status_at": "2026-11-04T16:43:43+07:00",
+      "journaled": true,
+      "summary": "research/lifemate/v8-p-vllm-probe-01-summary.json",
+      "finalized_at": "2026-11-04T16:48:14+07:00"
+    },
+    {
+      "id": "v8-p-fla-soft275-a152-01",
+      "session": "P",
+      "account": "acc2",
+      "status": "COMPLETE",
+      "slug": "notebook-zaic26-v8-p-fla-soft275-a152-01",
+      "run_record": "outputs/kaggle/v8-p-fla-soft275-a152-01/run.json",
+      "source_commit": "49e89c38bc45cdddd64709845c250494f35653e5",
+      "notebook_sha256": "c901d9c8d019377851793453735c0bd86ee17ad12395b711e3f97bb2c420695f",
+      "samples": 152,
+      "platform": "kaggle",
+      "gpu": "T4x2",
+      "dtype": "float16",
+      "gpu_hours_estimate": 3.0,
+      "gpu_hours_before": 21.74,
+      "claim_status": "done",
+      "created_at": "2026-11-04T16:53:16+07:00",
+      "expected_end": "2026-11-04T20:03:50+07:00",
+      "submitted_at": "2026-11-04T16:55:58+07:00",
+      "notebook_version": 1,
+      "next_status_after": null,
+      "last_status_at": "2026-11-04T18:08:25+07:00",
+      "local_reporter": {
+        "commit": "58807ce",
+        "snapshot": "outputs/kaggle/v8-p-reporter-58807ce",
+        "purpose": "Use tested scorer for paired original control while unrelated packaging edits are present."
+      },
+      "log_checked_at": "2026-11-04T18:05:31+07:00",
+      "journaled": true,
+      "finalized_at": "2026-11-04T18:09:18+07:00",
+      "summary": "research/lifemate/v8-p-fla-soft275-a152-01-summary.json",
+      "results_verified": true,
+      "gpu_hours_remaining_after": 20.7,
+      "gpu_hours_consumed_quota_delta": 1.04
+    },
+    {
+      "id": "v8-p-vllm-probe-02",
+      "session": "P",
+      "account": "acc8",
+      "status": "COMPLETE",
+      "slug": "notebook-zaic26-v8-p-vllm-probe-02",
+      "run_record": "outputs/kaggle/v8-p-vllm-probe-02/run.json",
+      "source_commit": "880b579680001e1438cf5a1e3e0f5976dcd0814e",
+      "notebook_sha256": "adfe48a364cda9902eaf8ad24fe20d9ad7663c9788b381c3c1fec1724c315fdd",
+      "samples": 0,
+      "quality_evaluation": false,
+      "platform": "kaggle",
+      "gpu": "T4x2",
+      "dtype": "float16",
+      "gpu_hours_estimate": 0.25,
+      "gpu_hours_before": 29.72,
+      "claim_status": "done",
+      "created_at": "2026-11-04T17:06:14+07:00",
+      "submitted_at": "2026-11-04T17:06:53+07:00",
+      "expected_end": "2026-11-04T17:31:53+07:00",
+      "next_status_after": null,
+      "notebook_version": 1,
+      "last_status_at": "2026-11-04T17:17:23+07:00",
+      "journaled": true,
+      "results_verified": true,
+      "finalized_at": "2026-11-04T17:18:34+07:00",
+      "summary": "research/lifemate/v8-p-vllm-probe-02-summary.json",
+      "gpu_hours_remaining_after": 29.6,
+      "gpu_hours_consumed_quota_delta": 0.12
+    },
+    {
+      "id": "v9-p-main-pair-a152-02",
+      "session": "P",
+      "account": "acc6",
+      "status": "ERROR",
+      "slug": "notebook-zaic26-v9-p-main-pair-a152-02",
+      "claimed_at": "2026-11-04T20:41:47+07:00",
+      "gpu_budget_seconds": 10800,
+      "run_record": "outputs/kaggle/v9-p-main-pair-a152-02/run.json",
+      "submitted_at": "2026-11-04T20:43:33+07:00",
+      "next_status_after": "2026-11-04T21:13:53+07:00",
+      "notebook_version": 1,
+      "claim_status": "failed",
+      "last_status_at": "2026-11-04T21:03:53+07:00",
+      "completed_at": "2026-11-04T21:06:23+07:00",
+      "gpu_hours_actual": 0.18,
+      "journaled": true
+    },
+    {
+      "id": "v9-p-main-pair-a152-03",
+      "session": "P",
+      "account": "acc2",
+      "status": "COMPLETE",
+      "slug": "notebook-zaic26-v9-p-main-pair-a152-03",
+      "claimed_at": "2026-11-04T21:18:04+07:00",
+      "gpu_budget_seconds": 10800,
+      "run_record": "outputs/kaggle/v9-p-main-pair-a152-03/run.json",
+      "submitted_at": "2026-11-04T21:20:02+07:00",
+      "next_status_after": "2026-11-04T23:12:28+07:00",
+      "notebook_version": 1,
+      "claim_status": "running",
+      "last_status_at": "2026-11-04T23:02:28+07:00",
+      "terminal_status_at": "2026-11-04T23:22:19+07:00",
+      "reconciled_at": "2026-11-05T16:52:50+07:00",
+      "terminal_receipt": "outputs/v10-d/acc2-status-20261104T232219.json",
+      "results": "outputs/v10-d/v2-results",
+      "score": "outputs/v10-d/v2-score.json",
+      "note": "D completed and scored this job. Historical run.json retained byte-identical for score provenance."
+    },
+    {
+      "id": "v11-p-retrieval-a152-01",
+      "session": "P",
+      "account": "acc5",
+      "status": "COMPLETE",
+      "slug": "notebook-zaic26-v11-p-retrieval-a152-01",
+      "claimed_at": "2026-11-05T15:16:48+07:00",
+      "gpu_budget_seconds": 14400,
+      "run_record": "outputs/kaggle/v11-p-retrieval-a152-01/run.json",
+      "submitted_at": "2026-11-05T15:19:37+07:00",
+      "next_status_after": "2026-11-05T17:10:11+07:00",
+      "last_status_at": "2026-11-05T17:00:11+07:00"
+    },
+    {
+      "id": "v11-p-mmr-public-p0-01",
+      "account": "acc6",
+      "session": "P",
+      "status": "COMPLETE",
+      "run_record": "outputs/kaggle/v11-p-mmr-public-p0-01/run.json",
+      "claimed_at": "2026-11-05T18:18:52+07:00",
+      "submitted_at": "2026-11-05T18:20:46+07:00",
+      "next_status_after": "2026-11-05T20:21:57+07:00",
+      "last_status_at": "2026-11-05T20:11:57+07:00"
+    },
+    {
+      "id": "v11-p-mmr-public-p1-01",
+      "account": "acc8",
+      "session": "P",
+      "status": "COMPLETE",
+      "run_record": "outputs/kaggle/v11-p-mmr-public-p1-01/run.json",
+      "claimed_at": "2026-11-05T18:18:52+07:00",
+      "submitted_at": "2026-11-05T18:22:08+07:00",
+      "next_status_after": "2026-11-05T20:13:06+07:00",
+      "last_status_at": "2026-11-05T20:03:06+07:00"
+    }
+  ],
+  "accounts": {
+    "acc1": {
+      "gpu_hours_used": 5.96,
+      "gpu_hours_remaining": 24.04,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T01:49:45+07:00",
+      "inventory_checked_at": "2026-11-04T00:43:04+07:00",
+      "inventory_recent_count": 10,
+      "inventory_all_terminal": false,
+      "refresh_at": "2026-11-07T00:00:00+00:00"
+    },
+    "acc2": {
+      "gpu_hours_used": 2.88,
+      "gpu_hours_remaining": 27.12,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T02:07:54+07:00",
+      "refresh_at": "2026-11-07T00:00:00+00:00"
+    },
+    "acc3": {
+      "gpu_hours_used": 3.14,
+      "gpu_hours_remaining": 26.86,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T08:50:55+07:00",
+      "inventory_checked_at": "2026-11-04T07:00:52+07:00",
+      "inventory_recent_count": 9,
+      "inventory_all_terminal": false,
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "inventory_latest_id": "v7-c-asr2-s20-01",
+      "inventory_latest_status": "COMPLETE"
+    },
+    "acc4": {
+      "gpu_hours_used": 1.99,
+      "gpu_hours_remaining": 28.01,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T02:07:53+07:00",
+      "refresh_at": "2026-11-07T00:00:00+00:00"
+    },
+    "acc5": {
+      "gpu_hours_used": 0.98,
+      "gpu_hours_remaining": 29.02,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T01:49:45+07:00",
+      "refresh_at": "2026-11-07T00:00:00+00:00"
+    },
+    "acc6": {
+      "success": true,
+      "gpu_hours_used": 0.0,
+      "gpu_hours_remaining": 30.0,
+      "gpu_hours_total": 30.0,
+      "tpu_hours_remaining": 20.0,
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "authenticated": true,
+      "private_kernel_access": true,
+      "listed_kernel_count": 0,
+      "checked_at": "2026-11-04T09:06:55+07:00",
+      "assigned_to": null,
+      "job_started": false
+    },
+    "acc7": {
+      "success": true,
+      "gpu_hours_used": 0.0,
+      "gpu_hours_remaining": 30.0,
+      "gpu_hours_total": 30.0,
+      "tpu_hours_remaining": 20.0,
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "authenticated": true,
+      "private_kernel_access": true,
+      "listed_kernel_count": 0,
+      "checked_at": "2026-11-04T09:06:55+07:00",
+      "assigned_to": null,
+      "job_started": false
+    }
+  },
+  "continuation_preparation": {
+    "status": "tested",
+    "unittest": 431,
+    "ruff": "pass",
+    "at": "2026-11-03T23:22:04+07:00",
+    "checkpoint_policy": "last saved successful boundary; carry selected best; immutable bundle and runtime provenance"
+  },
+  "llm_export_preparation": {
+    "status": "tested-not-run",
+    "exporter": "scripts/export_selected_llm_lora.py",
+    "converter": "scripts/convert_finetuned_llm_mlx.py",
+    "unittest": 436,
+    "torch_checks": 17,
+    "ruff": "pass",
+    "at": "2026-11-03T23:25:33+07:00",
+    "waiting_for": [
+      "heldout-selected checkpoint",
+      "Mac slot without active reservations"
+    ]
+  },
+  "llm_backup_research": {
+    "status": "report-written-evaluation-waiting-for-mac",
+    "started": "2026-11-03T23:34:02+07:00",
+    "report": "research/lifemate/llm-backup-research-v6.md",
+    "model_runs": 0,
+    "blockers": [
+      "pub-l5-01 remains active; model slot not available. No new inference started."
+    ],
+    "metadata_fetch": "resolved; pinned public source and header audits recorded",
+    "updated_at": "2026-11-03T23:46:47+07:00",
+    "source_repositories": 25,
+    "header_count_records": 19,
+    "primary": "Qwen/Qwen3-4B-Instruct-2507",
+    "secondary_unverified": "ibm-granite/granite-4.0-micro",
+    "journal_id": "llm-backup-research-v6-sources-01",
+    "automatic_launch": false,
+    "next_step": "When the shared model slot becomes free: verify full checkpoint hashes, prepare MLX 4-bit, then smoke10 and 152 dev-A gold for Granite followed by SEA-LION at most; each run claims/releases separately. Research is authorized but has not run.",
+    "process_check": {
+      "at": "2026-11-03T23:46:47+07:00",
+      "supervisor_pid": 20543,
+      "worker_pid": 20544,
+      "started": "2026-11-03T23:06:27+07:00",
+      "command_snapshot": "outputs/submissions/source-02/runner.py"
+    },
+    "report_commit": "b709ef3d581287f96e5ba7857329a43fdd4664d1",
+    "report_pushed": true,
+    "pr_number": 7,
+    "pr_updated_at": "2026-11-03T23:47:52+07:00",
+    "evaluation_complete": false
+  },
+  "cpu_jobs": [],
+  "last_cpu_job": {
+    "id": "v6-asr-ft-cpu-152-01",
+    "returncode": 0,
+    "ended": "2026-11-04T00:12:15+07:00",
+    "output": "outputs/v6-asr-ft-cpu-152-01"
+  },
+  "fine_tune_pipelines": {
+    "fast": {
+      "account": "acc2",
+      "cap": 6144,
+      "train_examples": 1044,
+      "lr": 0.0001,
+      "runtime": "fla-0.6.0",
+      "smoke": "v6-ft-fast-s5-01",
+      "epoch_updates": 131,
+      "estimated_training_hours": 5.435416915889306,
+      "estimate_basis": "Measured five-update smoke, median updates2-5; excludes setup/eval/I/O",
+      "job_id": "v6-ft-fast-s5-01",
+      "steady_update_seconds": 149.37023585650002,
+      "checkpoint": "checkpoint-000005",
+      "status": "RUNNING",
+      "continuation": "v6-ft-fast-epoch-01",
+      "submitted_at": "2026-11-04T00:32:48+07:00"
+    },
+    "main": {
+      "account": "acc4",
+      "resume_account": "acc5",
+      "cap": 8072,
+      "train_examples": 2450,
+      "lr": 0.0001,
+      "runtime": "fla-0.6.0",
+      "smoke": "v6-ft-main-s5-01",
+      "epoch_updates": 307,
+      "estimated_training_hours": 15.237892395805835,
+      "estimate_basis": "Measured five-update smoke, median updates2-5; excludes setup/eval/I/O",
+      "job_id": "v6-ft-main-s5-01",
+      "steady_update_seconds": 178.68538314300002,
+      "checkpoint": "checkpoint-000005",
+      "status": "RUNNING",
+      "continuation": "v6-ft-main-epoch-01",
+      "submitted_at": "2026-11-04T00:32:56+07:00"
+    }
+  },
+  "ft1": {
+    "id": "FT1",
+    "status": "waiting-for-fast-pipeline-selected-adapter",
+    "best_manifest": "research/lifemate/BEST.json",
+    "asr": "models/p2-asr-ft-396-fp16-v5-02",
+    "llm": null,
+    "promoted": false,
+    "eval_order": [
+      "BEST + ASR FT audio",
+      "BEST + LLM FT gold then audio",
+      "FT1 audio"
+    ],
+    "gate": "v6 section 2; identical 152 dev-A IDs"
+  },
+  "public_generation_policy": {
+    "enabled": true,
+    "trigger": "new retained BEST differs from latest public",
+    "max_new_files_per_day": 2,
+    "preferred_platform": "kaggle",
+    "cuda_timeouts_max": 3,
+    "cuda_score_delta_min": -1.0,
+    "fallback": "none-while-paused; future exception only as defined in latest user follow-up",
+    "watchdog_seconds": 30,
+    "portal_upload": "user-only",
+    "preserve_other_session": true,
+    "mac_paused_by_user": true,
+    "requested_platform": "kaggle",
+    "updated_at": "2026-11-04T06:47:08+07:00",
+    "owner": "A-user-authorized-trial",
+    "mac_generation_allowed": false,
+    "a_execution_paused": false,
+    "request_file": "outputs/handoff/public-requests.json",
+    "comparison_policy": "same Kaggle T4x2, FP16 and pip versions; historical Mac scores excluded from new retention decisions",
+    "trial_authorization": {
+      "user_approved": true,
+      "scope": "single-ungated-public-trial",
+      "approved_at": "2026-11-04T06:54:47+07:00",
+      "job_id": "v7-a-pub-asr2-trial-01",
+      "reference_id": "v7-c-asr2-s20-01",
+      "reference_fingerprint": "b7d096f01075e5d9b532eaab9a597a6b1ab41617463a8d267e0b4192dce8e138",
+      "reference_report": "research/lifemate/v7-c-asr2-s20-01-summary.json",
+      "user_instruction": "Tạo bản submission thử trên Kaggle, cho phép bỏ gate hiện tại",
+      "quality_gate_waived": true,
+      "scope_note": "Only this private634 trial on acc3; retain exact ASR2/model/runtime/source and hard30s watchdog. No BEST or held-out changes."
+    }
+  },
+  "llm_base_preflight": {
+    "status": "verified-against-completed-FLA-smoke",
+    "at": "2026-11-04T00:03:16+07:00",
+    "base": "models/hf-qwen3.5-4b",
+    "source_run": "outputs/kaggle/p2-ft-llm-fla-s5-v5-01/results/lora-smoke/run.json",
+    "new_adapter_merge_pending": true
+  },
+  "current_parameter_audit": {
+    "at": "2026-11-04T00:03:16+07:00",
+    "llm_logical": 4539265536,
+    "asr_logical": 782426112,
+    "logical_total": 5321691648,
+    "including_quantization_auxiliary": 5471715840,
+    "declared_bound": 5597873664,
+    "ft1_recount_required": true
+  },
+  "asr_cpu_evaluation": {
+    "id": "v6-asr-ft-cpu-152-01",
+    "status": "completed",
+    "summary": "outputs/v6-asr-ft-cpu-152-01/summary.json",
+    "metrics": {
+      "cer": 0.1409717868338558,
+      "wer": 0.23240267400707826,
+      "cer_delta_pp": -6.5736677115987465,
+      "wer_delta_pp": -13.291388124262681,
+      "name_recall": 0.5769230769230769,
+      "number_recall": 0.8235294117647058,
+      "currency_recall": 0.6666666666666666,
+      "cpu_p95_seconds": 13.90204070595082
+    },
+    "mlx_gate_pending": true,
+    "agent_audio_pending": true,
+    "journaled": true
+  },
+  "cuda_cache_preparation": {
+    "status": "tested",
+    "unittest": 453,
+    "tiny_hybrid_model_cpu_generation": "pass",
+    "default_enabled": false
+  },
+  "package_preparation": {
+    "status": "tested",
+    "tests": 457,
+    "ruff": "pass",
+    "at": "2026-11-04T00:44:30+07:00",
+    "change": "Preserve explicit BEST inference limits and enforce hard watchdog30.",
+    "asr_fp16_integrity": "pass",
+    "asr_native_tensor_elements": 782426112
+  },
+  "cuda_eos_fix": {
+    "status": "smoke-submitted",
+    "at": "2026-11-04T01:51:56+07:00",
+    "source": "src/lifemate/backends.py",
+    "control": "v6-cuda-cache-s20-01",
+    "evidence": {
+      "invalid_trailing_suffix_generations": 26,
+      "observed_generations": 33,
+      "zero_call_samples": 20,
+      "samples": 20,
+      "model_eos_is_text_end": true,
+      "tokenizer_eos_is_chat_turn_end": true
+    },
+    "tests": {
+      "unittest": 457,
+      "torch_request": 2,
+      "ruff": "pass"
+    },
+    "change": "Use union of model and tokenizer EOS during generation and native terminal decoding; no prompt/parser/watchdog change.",
+    "job": "v6-cuda-eos-s2-01",
+    "preflight_layouts_passed": 4,
+    "code_commit": "e738a1d"
+  },
+  "manual_quota_checks": [
+    {
+      "checked_at": "2026-11-04T01:52:41+07:00",
+      "source": "user-provided-token-quota-query",
+      "account_alias": null,
+      "gpu_hours_used": 0.0,
+      "gpu_hours_remaining": 30.0,
+      "gpu_hours_total": 30.0,
+      "tpu_hours_remaining": 20.0,
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "credential_persisted": false,
+      "model_job_started": false
+    }
+  ],
+  "last_job": {
+    "id": "pub-asr2-01",
+    "returncode": 130,
+    "ended": "2026-11-04T06:39:03+07:00",
+    "elapsed_seconds": 2510.912,
+    "log": "outputs/logs/pub-asr2-01.log",
+    "output": "outputs/submissions/pub-asr2-01/predictions.jsonl"
+  },
+  "asr_mlx_evaluation": {
+    "id": "v6-asr-ft-8bit-dev-a-01",
+    "status": "completed",
+    "summary": "outputs/v6-asr-ft-8bit-dev-a-01/summary.json",
+    "metrics": {
+      "cer": 0.14075235109717868,
+      "wer": 0.23318914667715296,
+      "cer_delta_pp": -6.595611285266459,
+      "name_recall": 0.5769230769230769,
+      "number_recall": 0.8235294117647058,
+      "p95_asr_seconds": 1.9093355750006593,
+      "asr_filter_passed": true,
+      "agent_quality_gate_passed": false
+    },
+    "agent_audio_pending": false,
+    "journaled": true
+  },
+  "paused_at": "2026-11-05T17:14:17+07:00",
+  "pause_reason": "User needs to take Mac outside; pause task and save handoff",
+  "pause_automation": {
+    "id": "lifemate-v6-ki-m-tra-v-ti-p-t-c-m-i-gi",
+    "status": "not-present",
+    "verified_at": "2026-11-05T08:37:04+07:00",
+    "no_replacement_created": true
+  },
+  "v7_A": {
+    "started": "2026-11-04T02:25:46+07:00",
+    "tasks": {
+      "A0": "complete: 457 tests and Ruff pass; WIP 0afc5fc; v7 docs 3cb6e9a pushed",
+      "A1": "complete-discard: audio17.521075 delta+2.702780; timeouts5 vs1 fail +3 guard",
+      "A4": "complete-discard: gold31.644215; audio13.870614 delta-0.947682 CI95[-3.189223,1.268797], timeout1/152",
+      "A2": "Mac public stopped117/634; Kaggle public request handed to C/acc3, pending exact ASR2 CUDA152 gate; no remote submission job pushed.",
+      "A5": "Paused by user; E5a then E13 only on Kaggle after A3 and new control.",
+      "A1-ASR2": "complete-kept: audio18.283873 delta+3.465577; timeout2 vs1, empty4 vs5; strict v7 gate passed",
+      "A6": "Dev-B pair eligible; tested journal-first helper ready but uncharged. Select after A3/A5; validation waits for B and all A3 evaluations.",
+      "A3": "Paused by user; verified LLM-fast is unevaluated. Future evaluations on acc1 using B kaggle_source; no Mac model job."
+    },
+    "model_handoff": "outputs/handoff/models.json",
+    "cuda_handoff": "outputs/handoff/cuda.json",
+    "mac_owner": "no model execution",
+    "kaggle_owner": "A:acc1; B:acc2,acc4,acc5; C:acc3",
+    "read_call_gap": "research/lifemate/read-call-gap-v7.json",
+    "last_model_handoff_check": {
+      "at": "2026-11-04T06:47:08+07:00",
+      "models": [
+        "asr-ft-epoch2-01",
+        "llm-ft-fast-01"
+      ],
+      "kaggle_sources_ready": false
+    },
+    "E5a": {
+      "bank": "outputs/e5a-audio-fewshot-v5-01",
+      "examples": 530,
+      "train_only": true,
+      "speech_hashes_verified_at": "2026-11-04T02:30:24+07:00",
+      "status": "ready-after-fine-tune-and-A4"
+    },
+    "parameter_audit": {
+      "at": "2026-11-04T02:32:11+07:00",
+      "llm_logical": 4539265536,
+      "asr_logical": 782426112,
+      "conservative_total": 5471715840,
+      "method": "local safetensors headers, unpacked affine dimensions including auxiliary elements; ASR full file hashes separately verified"
+    },
+    "A4_hypothesis": {
+      "status": "completed-discard",
+      "factor": "generic prompt requiring suitable current read evidence for an information request or dependent write; no app/tool/ID conditions",
+      "basis": "Gold 70 unmatched reads before writes; 46 of 68 missing-read samples have history. Audio-only zero-call read questions may improve with A1; recheck after full A1.",
+      "constraints": [
+        "default-off flag and tests before run",
+        "no source mutation during A1",
+        "gold diagnostic before audio; v7 section3.A4 requests both, section2.2 gold pass prerequisite applies to LLM adapters",
+        "do not repeat E3n empty-stop reminder or R1 batching"
+      ],
+      "audio_prerequisite_clarification": {
+        "at": "2026-11-04T03:43:06+07:00",
+        "gold_metrics_not_yet_computed": true,
+        "reason": "v7 A4 explicitly requests gold then audio; the gold-pass prerequisite in section2.2 is for LLM adapters. Keep strict audio section2.1 retention gate, no relaxed controller gate."
+      }
+    },
+    "last_cuda_handoff": {
+      "status": "fewshot1024-smoke-running",
+      "quality_gate_passed": false,
+      "public_submission": null,
+      "at": "2026-11-04T05:48:29+07:00"
+    },
+    "last_monitor": {
+      "at": "2026-11-04T06:47:08+07:00",
+      "jobs": [],
+      "method": "ps PID/PPID/lstart/elapsed/command; no matching Mac model process",
+      "public_samples": 117,
+      "dev_b_charged": false
+    },
+    "A4_gold": {
+      "id": "v7-a4-current-read-gold-01",
+      "summary": "research/lifemate/v7-a4-current-read-gold-summary.json",
+      "score": 31.64421470342522,
+      "delta_points": -0.781641604010025,
+      "ci95": [
+        -4.057017543859649,
+        2.4730576441102747
+      ],
+      "timeouts": 2,
+      "gold_gate_passed": false,
+      "audio_required_by_v7_A4": true,
+      "journaled": true
+    },
+    "A4_argument_diagnostic": {
+      "at": "2026-11-04T04:06:24+07:00",
+      "population": "fixed dev-A BEST gold only; one gold and one actual read per same name; unmatched by scorer",
+      "unique_pairs": 38,
+      "pair_flags_nonexclusive": {
+        "strict_value_str": 12,
+        "extra_optional": 23,
+        "fuzzy_value": 4,
+        "missing_optional": 1
+      },
+      "limitations": "Excludes absent/extra same-name calls and ambiguous repeated names; schema shape is not a proven semantic cause. No sample text, field names, tool names, dev-B, validation or public predictions.",
+      "extra_optional_field_values": {
+        "extra_optional_fields": 25,
+        "type_bool": 1,
+        "equal_declared_default": 0,
+        "empty_string_or_null": 0,
+        "nonempty_value": 25,
+        "type_int": 6,
+        "type_str": 18
+      }
+    },
+    "automation_verified_at": "2026-11-04T04:35:12+07:00",
+    "received_models": {
+      "asr-ft-epoch2-01": {
+        "kind": "asr",
+        "status": "complete-kept",
+        "mlx": "models/v7-b-asr2-8bit-01",
+        "fp16": "models/v7-b-asr2-fp16-01",
+        "verified_at": "2026-11-04T04:37:07+07:00",
+        "handoff_sha256": "b07bb5734cd467bc1c3802819ef543d8af64683984de878e9c40475e49cb81c7",
+        "asr_parameters": 782426112,
+        "conservative_total": 5471715840,
+        "best_sha256_at_receipt": "cf26cd48fd0dee046900a473b4c5137916de58dbcb5f21e156fb6b2f95b1ab84",
+        "next": "ASR2 is retained BEST; no repeat run.",
+        "asr_summary": "outputs/v7-a1-asr2-mlx-152-01/summary.json",
+        "asr_gate_passed": true,
+        "agent_run": "v7-a1-asr2-agent-audio-152-01",
+        "agent_summary": "research/lifemate/v7-a1-asr2-agent-audio-summary.json",
+        "agent_gate_passed": true,
+        "evaluated_at": "2026-11-04T05:48:29+07:00"
+      },
+      "llm-ft-fast-01": {
+        "id": "llm-ft-fast-01",
+        "status": "hash-tensor-provenance-verified-waiting-slot",
+        "verified_at": "2026-11-04T06:32:58+07:00",
+        "base_model": "Qwen/Qwen3.5-4B",
+        "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "mlx_4bit": "models/v7-b-llm-fast-4bit-01",
+        "fp16_merged": "models/v7-b-llm-fast-fp16-01",
+        "selected_checkpoint": "checkpoint-000131",
+        "sha256": {
+          "mlx_4bit": {
+            "model.safetensors": "07df457ccb3c222c1bf5997598b113bd99fa2de9c659f025cbdc8485eee73c5c",
+            "tokenizer_config.json": "86f01837a638275f2d3479804e79802aaff0e3ccef15e5f29dd6afbe6551daed",
+            "config.json": "8ab327d76d33b62e65eb233f300d0fdd5fd40c5bfad803143ffc00aa84f4b657",
+            "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+            "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+            "README.md": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6",
+            "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+            "model.safetensors.index.json": "5a3779ecc1a94f395f26612fdc9a491c1884250eda9353d214322717564a69c7"
+          },
+          "fp16_merged": {
+            "model.safetensors": "bb245ccd16614a1a36774911ed197603e4e59857af4e941f2a2aeb6633d862c4",
+            "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+            "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+            "config.json": "c94cd026137f58191c3d2248ab3c862f4079e299c88f65f429710d9ae794274d",
+            "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+            "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+            "README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+            "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+            "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+            "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+            "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+            "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+          },
+          "mlx_run": "c7c7eef24f742307e4ca048e548219a0b2c84fd643340f9f5ad73520eda003a8",
+          "fp16_run": "fb02b49829db2858fcd817b283933a41837edf411ff8374f72e56aedbdf705b0"
+        },
+        "text_inventory": {
+          "tensor_count": 426,
+          "text_parameters": 4205751296,
+          "source_parameters": 4539265536,
+          "source_excluded_parameters": 333514240,
+          "control_excluded_parameters": 333514240,
+          "inventory_sha256": "c7f4ef9867abe146409383af515c14c63f92d5361b9b5cec39815c38aff015c6",
+          "policy": "Standard Qwen3.5 text runtime excludes vision and unused MTP tensors; compare every remaining name and logical shape with FP16 source and control."
+        },
+        "llm_parameters": 4205751296,
+        "fp16_llm_parameters": 4539265536,
+        "combined_parameters_including_quantization_auxiliary": 5138201600,
+        "licence": "Apache-2.0",
+        "model_loaded": false,
+        "quality_measured": false,
+        "tokenizer_parity": {
+          "at": "2026-11-04T06:36:44+07:00",
+          "examples": 2541,
+          "strings": 5082,
+          "token_id_mismatches": 0,
+          "decode_mismatches": 0,
+          "chat_template_mismatches": 0,
+          "source": "original-train only; no model loaded",
+          "serialization_differences": [
+            "pre_tokenizer.ByteLevel.trim_offsets",
+            "decoder.ByteLevel flags"
+          ],
+          "tokenizer_bytes_equal": false,
+          "chat_template_bytes_equal": true
+        },
+        "training_data_audit": {
+          "original_train_samples": 1081,
+          "partitions": {
+            "train": {
+              "examples": 2450,
+              "source_ids": 803
+            },
+            "train-heldout": {
+              "examples": 91,
+              "source_ids": 34
+            }
+          },
+          "all_bundle_hashes_verified": true,
+          "original_split_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+          "tokenizer_train_parity": {
+            "at": "2026-11-04T06:36:44+07:00",
+            "examples": 2541,
+            "strings": 5082,
+            "token_id_mismatches": 0,
+            "decode_mismatches": 0,
+            "chat_template_mismatches": 0,
+            "source": "original-train only; no model loaded",
+            "serialization_differences": [
+              "pre_tokenizer.ByteLevel.trim_offsets",
+              "decoder.ByteLevel flags"
+            ],
+            "tokenizer_bytes_equal": false,
+            "chat_template_bytes_equal": true
+          },
+          "quality_measured": false,
+          "model_loaded": false
+        },
+        "queue_ids": [
+          "v7-a3-llm-fast-gold-smoke2-01",
+          "v7-a3-llm-fast-gold-152-01",
+          "v7-a3-llm-fast-audio-smoke2-01",
+          "v7-a3-llm-fast-audio-152-01"
+        ]
+      }
+    },
+    "A4_audio": {
+      "id": "v7-a4-current-read-audio-01",
+      "summary": "research/lifemate/v7-a4-current-read-audio-summary.json",
+      "score": 13.870614035087721,
+      "delta_points": -0.9476817042606517,
+      "ci95": [
+        -3.18922305764411,
+        1.2687969924812028
+      ],
+      "timeouts": 1,
+      "decision": "discard",
+      "journaled": true
+    },
+    "public_preparation": {
+      "id": "pub-asr2-01",
+      "snapshot": "outputs/submissions/source-03",
+      "source_commit": "3a107c8a5bc1b45767d2c45edb9483a9917d6fa5",
+      "best_sha256": "7cbc97fc6deaacee3d482854da6637f30a8b4cae6bf27ec157842b28472ce8da",
+      "parameter_total": 5471715840,
+      "created_at": "2026-11-04T05:50:52+07:00",
+      "status": "full634-running",
+      "completed_public_today": 1
+    },
+    "blockers": {
+      "ruff-executable-path": {
+        "failure_count": 3,
+        "status": "resolved-on-single-return",
+        "reason": "Ruff is not installed in .venv-full/bin; locate the existing repo lint environment before the single retry. Unittest passed492.",
+        "at": "2026-11-04T05:52:03+07:00",
+        "resolution": "Existing .venv/bin/ruff passes lint and format; no code defect.",
+        "resolved_at": "2026-11-04T05:52:22+07:00"
+      }
+    },
+    "merge_checks": {
+      "train": {
+        "unittest": 492,
+        "log": "outputs/logs/v7-a-merge-train-tests-01.log",
+        "ruff_lint": "pass",
+        "ruff_format": "pass",
+        "at": "2026-11-04T05:52:22+07:00",
+        "commit": "65f365e"
+      },
+      "deploy": {
+        "unittest": 531,
+        "log": "outputs/logs/v7-a-merge-deploy-tests-01.log",
+        "ruff_lint": "pass",
+        "ruff_format": "pass",
+        "at": "2026-11-04T05:53:21+07:00",
+        "commit": "a0b8f7a"
+      }
+    },
+    "dev_b_pair_preparation": {
+      "status": "tested-waiting-Mac-slot",
+      "script": "scripts/reserve_v7_audio_pair.py",
+      "tests": "tests/test_v7_audio_pair.py",
+      "full_tests": 539,
+      "ruff": "pass",
+      "test_log": "outputs/logs/v7-a-dev-b-reservation-tests-02.log",
+      "control_best": "outputs/submissions/source-02/BEST.json",
+      "charged": false,
+      "at": "2026-11-04T06:05:40+07:00",
+      "conditions": [
+        "Public job and every active reservation finished",
+        "Evaluate ready B LLM and A5 before final pair selection",
+        "Regenerate pair commands from current BEST and preserved L5",
+        "Register exact full dev-B audio pair before either launch"
+      ]
+    },
+    "public_stop_request": {
+      "at": "2026-11-04T06:39:03+07:00",
+      "id": "pub-asr2-01",
+      "reason": "User requests pausing Mac public generation and moving it to Kaggle; continue other Mac evaluation work.",
+      "pid": 94873,
+      "worker_pid": 94874
+    },
+    "user_overrides": [
+      {
+        "at": "2026-11-04T06:41:40+07:00",
+        "scope": "public generation",
+        "instruction": "Tạm dừng tạo bản public trên Mac; chuyển sang Kaggle. CPU đã xong; tiếp tục đánh giá LLM trên Mac.",
+        "mac_public_paused": true,
+        "A_kaggle_public_authorized": true,
+        "preserve_C_pause": true
+      }
+    ],
+    "kaggle_public_transfer": {
+      "status": "authorized-trial-running",
+      "source_job": "v7-c-asr2-s20-01",
+      "source_account": "acc3",
+      "next_status_after": "2026-11-04T06:44:32+07:00",
+      "prepared_full_gate": "v7-c-asr2-a152-01",
+      "target_account": "acc3",
+      "requires": "User waived quality gate for this trial only; preserve source/model/runtime and actual-call validation.",
+      "do_not_modify_C_state": true,
+      "trial_id": "v7-a-pub-asr2-trial-01"
+    },
+    "latest_user_followup": "research/lifemate/codex-v7.1-A.md",
+    "stop_requested_at": "2026-11-04T06:47:08+07:00",
+    "user_paused": false
+  },
+  "asr_agent_evaluation": {
+    "id": "v7-a1-asr-ft-audio-01",
+    "status": "completed",
+    "decision": "discard-timeout-guard",
+    "summary": "research/lifemate/v7-a1-asr-ft-audio-summary.json",
+    "score": 17.52107541581226,
+    "timeouts": 5,
+    "journaled": true,
+    "promoted": false
+  },
+  "instruction_sources": [
+    "research/lifemate/codex-v7-A.md",
+    "research/lifemate/codex-v7-kaggle-follow-up.md",
+    "research/lifemate/codex-v7.1-A.md",
+    "research/lifemate/codex-v7.2-accounts.md",
+    "research/lifemate/codex-v7.3-A.md",
+    "research/lifemate/codex-v8-P.md",
+    "research/lifemate/codex-v8.1-P.md"
+  ],
+  "execution_policy": {
+    "platform": "kaggle",
+    "mac_model_jobs_allowed": false,
+    "mac_cpu_asr_allowed": false,
+    "mac_merge_conversion_allowed": false,
+    "accounts": {
+      "A": [
+        "acc1"
+      ],
+      "B": [
+        "acc2",
+        "acc4",
+        "acc5"
+      ],
+      "C": [
+        "acc3"
+      ]
+    },
+    "account_lending_handoff": "outputs/handoff/accounts.json",
+    "control_required": "v7.1 A1: C1+L3+E5+L5+ASR2 FP16, original LLM, audio152 on acc1, T4x2, hard30s.",
+    "new_retention_platform": "kaggle",
+    "gpu": "Tesla T4 x2",
+    "dtype": "float16",
+    "same_pip_versions_required": true,
+    "mac_exception": "Only A after documenting all owned/lent GPU quotas exhausted or Kaggle system failure over2h; never overrides user pause.",
+    "account_policy": "v7.2 shared acc1-acc7 via atomic mkdir claims lock",
+    "claims": "outputs/handoff/kaggle-claims.json",
+    "max_concurrent_accounts_per_session": 3,
+    "shared_accounts": [
+      "acc1",
+      "acc2",
+      "acc3",
+      "acc4",
+      "acc5",
+      "acc6",
+      "acc7"
+    ]
+  },
+  "pause_saved_commit": "308a53cfd73fcc7932e4ec3251e5748abced3ef1",
+  "pause_saved_at": "2026-11-04T12:45:26+07:00",
+  "submission_trial": {
+    "id": "v7-a-pub-asr2-trial-01",
+    "account": "acc3",
+    "status": "RUNNING",
+    "platform": "kaggle",
+    "gpu": "Tesla T4 x2",
+    "dtype": "float16",
+    "quality_gate_passed": false,
+    "trial_authorization": {
+      "user_approved": true,
+      "scope": "single-ungated-public-trial",
+      "approved_at": "2026-11-04T06:54:47+07:00",
+      "job_id": "v7-a-pub-asr2-trial-01",
+      "reference_id": "v7-c-asr2-s20-01",
+      "reference_fingerprint": "b7d096f01075e5d9b532eaab9a597a6b1ab41617463a8d267e0b4192dce8e138",
+      "reference_report": "research/lifemate/v7-c-asr2-s20-01-summary.json",
+      "user_instruction": "Tạo bản submission thử trên Kaggle, cho phép bỏ gate hiện tại",
+      "quality_gate_waived": true,
+      "scope_note": "Only this private634 trial on acc3; retain exact ASR2/model/runtime/source and hard30s watchdog. No BEST or held-out changes."
+    },
+    "source_commit": "2ccc11dbcace81e5df63694d77a4bc711f8dff53",
+    "preflight_layouts": 4,
+    "prepared_run": "outputs/kaggle/v7-a-pub-asr2-trial-01/run.json",
+    "submitted_at": "2026-11-04T08:51:27+07:00",
+    "last_status_at": "2026-11-04T10:01:08+07:00",
+    "next_status_after": "2026-11-04T10:11:08+07:00",
+    "private": true,
+    "remote_private_verified": true,
+    "run_manifest": "outputs/kaggle/v7-a-pub-asr2-trial-01/run.json",
+    "expected_results": "outputs/kaggle/v7-a-pub-asr2-trial-01/results",
+    "user_paused_after_launch": false,
+    "resumed_at": "2026-11-04T09:01:23+07:00",
+    "resume_scope": "v7.1-A0-A6"
+  },
+  "additional_accounts_registered": {
+    "aliases": [
+      "acc6",
+      "acc7"
+    ],
+    "at": "2026-11-04T09:06:55+07:00",
+    "allocation": "unassigned; existing A/B/C reservations unchanged",
+    "requested_by": "user"
+  },
+  "v7_1_A": {
+    "instruction_source": "research/lifemate/codex-v7.1-A.md",
+    "resumed_at": "2026-11-04T11:24:50+07:00",
+    "control": "v7-c-asr2-a152-01",
+    "mac_model_runs": 0,
+    "control_status": "complete-scored",
+    "account_policy": "research/lifemate/codex-v7.2-accounts.md",
+    "v7_2_inventory": {
+      "checked_at": "2026-11-04T10:13:52+07:00",
+      "accounts": {
+        "acc1": {
+          "checked_at": "2026-11-04T10:10:52.551537+07:00",
+          "token_ok": true,
+          "kernels_cli_ok": true,
+          "datasets_cli_ok": true,
+          "gpu_hours_remaining": 22.5,
+          "gpu_verification": "previous measured T4x2"
+        },
+        "acc2": {
+          "checked_at": "2026-11-04T10:10:52.551706+07:00",
+          "token_ok": true,
+          "kernels_cli_ok": true,
+          "datasets_cli_ok": true,
+          "gpu_hours_remaining": 22.85,
+          "gpu_verification": "previous measured T4x2"
+        },
+        "acc3": {
+          "checked_at": "2026-11-04T10:10:52.551827+07:00",
+          "token_ok": true,
+          "kernels_cli_ok": true,
+          "datasets_cli_ok": true,
+          "gpu_hours_remaining": 25.53,
+          "gpu_verification": "previous measured T4x2"
+        },
+        "acc4": {
+          "checked_at": "2026-11-04T10:10:52.551687+07:00",
+          "token_ok": true,
+          "kernels_cli_ok": true,
+          "datasets_cli_ok": true,
+          "gpu_hours_remaining": 19.96,
+          "gpu_verification": "previous measured T4x2"
+        },
+        "acc5": {
+          "checked_at": "2026-11-04T10:10:52.551718+07:00",
+          "token_ok": true,
+          "kernels_cli_ok": true,
+          "datasets_cli_ok": true,
+          "gpu_hours_remaining": 27.55,
+          "gpu_verification": "previous measured T4x2"
+        },
+        "acc6": {
+          "checked_at": "2026-11-04T10:10:52.551385+07:00",
+          "token_ok": true,
+          "kernels_cli_ok": true,
+          "datasets_cli_ok": true,
+          "gpu_hours_remaining": 30.0,
+          "gpu_verification": "pending one-time B smoke"
+        },
+        "acc7": {
+          "checked_at": "2026-11-04T10:10:52.551521+07:00",
+          "token_ok": true,
+          "kernels_cli_ok": true,
+          "datasets_cli_ok": true,
+          "gpu_hours_remaining": 30.0,
+          "gpu_verification": "pending one-time B smoke"
+        }
+      },
+      "unclaimed_active_candidates": 0,
+      "new_account_smoke_owner": "B",
+      "max_active_accounts": 3,
+      "note": "CLI list omits status; reconcile recent inventory against terminal states and active claims; no duplicate onboarding."
+    },
+    "adapter_access": {
+      "at": "2026-11-04T10:13:52+07:00",
+      "method": "user-authorized owner acc2 key",
+      "status": "hash-verified-small-adapter-transferred",
+      "base_weight_transfer": false,
+      "adapter_parameters": 16232448,
+      "preflight_layouts": 4
+    },
+    "fast_scoring_preparation": {
+      "script": "outputs/kaggle/v71-a-llm-fast-a152-03/score_returned.py",
+      "runtime_snapshot": "outputs/kaggle/v71-a-llm-fast-a152-01/scoring-runtime/snapshot.json",
+      "status": "compiled-awaiting-results"
+    },
+    "control_log_reader": {
+      "pid": 63141,
+      "started_at": "2026-11-04T10:28:39+07:00",
+      "log": "outputs/kaggle/v7-c-asr2-a152-01/live-log-102839.local.log",
+      "purpose": "read-only Kaggle logs; no local inference"
+    },
+    "local_log_followers_stopped": {
+      "at": "2026-11-04T10:42:03+07:00",
+      "pids": [
+        63141,
+        12513
+      ],
+      "remote_jobs_cancelled": false
+    },
+    "control_summary": "research/lifemate/v71-a1-kaggle-control-summary.json",
+    "control_score": 22.73026315789474,
+    "trial_finalization": {
+      "script": "outputs/kaggle/v7-a-pub-asr2-trial-01/finalize_returned.py",
+      "status": "compiled-awaiting-complete634",
+      "checks": [
+        "exact634orderedIDs",
+        "frozen-source-model-runtime",
+        "hard30s watchdog",
+        "no unresolved actual calls/state",
+        "make_submission and validate PASS",
+        "zero missing fills"
+      ],
+      "prepared_at": "2026-11-04T11:57:51+07:00"
+    },
+    "light_output_download_script": "outputs/kaggle/v72-a-inventory-01/download_outputs.py",
+    "read_gap_analysis": "research/lifemate/read-call-gap-v72-kaggle.json",
+    "e5a_preparation": {
+      "at": "2026-11-04T12:17:56+07:00",
+      "examples": 530,
+      "source_pin": {
+        "manifest_sha256": "9feb54d293d5a110bcac072fa08351ddf3b9193cb0a315c1126fc6d01774e6cf",
+        "examples_sha256": "34aff0f203d56ed0d4391fe3c2d12e6a5e4890740c8d4348ebe296a7d7c98f05",
+        "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+      },
+      "gold_pin": {
+        "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+        "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+      },
+      "only_user_speech_changed": true,
+      "changed_user_turns": 895,
+      "prior_ASR_hash_verified": true,
+      "original_train_only": true,
+      "model_loaded": false,
+      "status": "preflight4-passed-waiting-for-A2",
+      "package": "outputs/kaggle/v72-a-e5a-s2-01",
+      "run": "outputs/kaggle/v72-a-e5a-s2-01/run.json",
+      "notebook_sha256": "64f8edd1a0e35c4c9524c4f53a7f7df1a09307b6c2f1f13f587a49432c94717b",
+      "prepared_at": "2026-11-04T12:38:00+07:00"
+    }
+  },
+  "blockers": [
+    {
+      "id": "A-local-diagnostic-newline-1224",
+      "kind": "local-diagnostic-only",
+      "failure_count": 3,
+      "status": "resolved",
+      "resolution": "Switched to unzip source inspection, then one final retry from a real Python file. No model run or prediction affected.",
+      "at": "2026-11-04T12:24:47+07:00"
+    }
+  ],
+  "v7_3_A": {
+    "instruction_source": "research/lifemate/codex-v7.3-A.md",
+    "started_at": "2026-11-04T12:39:05+07:00",
+    "pipeline": "pipeline-01",
+    "priority": "submission634, end-to-end notebook smoke5, Docker via C, summary",
+    "gate_waiver": "PIPELINE-01 only; describe as not passed timeout gate",
+    "a2_does_not_block_pipeline": true,
+    "submission": {
+      "status": "validated",
+      "path": "outputs/kaggle/v7-a-pub-asr2-trial-01/validated-submission/submission.jsonl",
+      "gate_passed": false,
+      "user_reported_public_result": {
+        "score": 22.59,
+        "previous_pub_l5_01": 18.87,
+        "delta_points": 3.72,
+        "model_category": "SLM",
+        "submitted_at": "2026-11-04T14:05:49+07:00",
+        "source": "User-provided leaderboard screenshot 2026-11-04 14.05.58; associated with the just-delivered trial by user report",
+        "recorded_at": "2026-11-04T14:07:33+07:00",
+        "used_for_tuning": false
+      }
+    },
+    "a2": {
+      "status": "discarded",
+      "summary": "research/lifemate/v73-a2-fast-summary.json"
+    },
+    "docker_request": {
+      "status": "in_progress",
+      "path": "outputs/handoff/pipeline-requests.json",
+      "blocked_by": null,
+      "started_at": "2026-11-04T14:04:03+07:00"
+    },
+    "notebook": {
+      "status": "claimed-preflight-passed",
+      "job": "v73-a-pipeline01-s5-01",
+      "account": "acc5",
+      "canonical": "notebooks/pipeline-01/lifemate-pipeline-01.ipynb",
+      "smoke_preflight": {
+        "notebook_sha256": "7c5d560c1b74e2797b03afb987c7a1a2745a866046ac9e9c157e91b31b475601",
+        "layouts": [
+          {
+            "archive": true,
+            "nested": false,
+            "passed": true
+          },
+          {
+            "archive": true,
+            "nested": true,
+            "passed": true
+          },
+          {
+            "archive": false,
+            "nested": false,
+            "passed": true
+          },
+          {
+            "archive": false,
+            "nested": true,
+            "passed": true
+          }
+        ],
+        "model_loaded": false
+      },
+      "full_preflight": {
+        "notebook_sha256": "70eac0a816ad0d87c0f34832ccf666413f7a1174e1386555818ee0210e7ca320",
+        "layouts": [
+          {
+            "archive": true,
+            "nested": false,
+            "passed": true
+          },
+          {
+            "archive": true,
+            "nested": true,
+            "passed": true
+          },
+          {
+            "archive": false,
+            "nested": false,
+            "passed": true
+          },
+          {
+            "archive": false,
+            "nested": true,
+            "passed": true
+          }
+        ],
+        "model_loaded": false
+      }
+    }
+  },
+  "session": "P",
+  "v8_P": {
+    "started_at": "2026-11-04T15:04:57+07:00",
+    "absorbed_sessions": [
+      "A",
+      "C"
+    ],
+    "account_pool": [
+      "acc1",
+      "acc2",
+      "acc3",
+      "acc4",
+      "acc5",
+      "acc6",
+      "acc7",
+      "acc8"
+    ],
+    "max_active_accounts": 3,
+    "initial_jobs_reconciled": true,
+    "pipeline_01_complete": true,
+    "soft_deadline": "discard-soft-deadline-regression-or-no-gain-v8-p-soft24-a152-01",
+    "flaconv": "discarded-full152",
+    "collaboration": {
+      "updated_at": "2026-11-04T15:30:52+07:00",
+      "scope": "shared code development; no session transfer, state snapshot, or handover tag",
+      "guide": "docs/COLLABORATION.md",
+      "published_inputs": {
+        "train": "581a5b6",
+        "deploy": "7d61049"
+      },
+      "validation": {
+        "unittest": 605,
+        "ruff_files": 418,
+        "all_passed": true
+      },
+      "kaggle_jobs_unchanged": true,
+      "status": "pushed-and-verified",
+      "commit": "4547f718f38580156e4068ec89168dc84184adf1",
+      "pull_request": 7
+    },
+    "engine_compatibility": {
+      "checked_at": "2026-11-04T17:18:34+07:00",
+      "report": "research/lifemate/v8-p-engine-compatibility.md",
+      "vllm_version": "0.25.0",
+      "status": "discard-engine-startup-over90s",
+      "model_run": true,
+      "claim_created": true,
+      "probe_id": "v8-p-vllm-probe-02",
+      "summary": "research/lifemate/v8-p-vllm-probe-02-summary.json",
+      "generation_completed": false
+    },
+    "local_reporter": {
+      "verified_at": "2026-11-04T16:00:39+07:00",
+      "frozen_soft_deadline_supported": true,
+      "unittest": 608,
+      "ruff_files": 419,
+      "all_passed": true,
+      "running_snapshots_unchanged": true
+    },
+    "soft152_preparation": {
+      "id": "v8-p-soft24-a152-01",
+      "preflight_layouts": 4,
+      "submitted": true,
+      "claim_created": true,
+      "account": "acc3",
+      "submitted_at": "2026-11-04T16:17:23+07:00"
+    },
+    "engine_probe_preparation": {
+      "id": "v8-p-vllm-probe-02",
+      "account": "acc8",
+      "preflight_layouts": 4,
+      "submitted": true,
+      "claim_created": true,
+      "submitted_at": "2026-11-04T17:06:53+07:00"
+    },
+    "engine_probe": "discard-engine-startup-over90s",
+    "automation_verified": {
+      "at": "2026-11-04T18:40:27+07:00",
+      "existing_hourly_active": false,
+      "status": "PAUSED",
+      "instruction_source": "research/lifemate/codex-v8.1-P.md",
+      "C_schedule_absent": true
+    },
+    "soft_deadline_priority": {
+      "seconds": 27.5,
+      "backend": "FLA convolution",
+      "samples": 152,
+      "policy": "predict next step from current GPU timings; preserve full token budget for admitted steps; 2s completion reserve; hard30 unchanged",
+      "acceptance": "mean delta >= 0 and existing paired latency gate; soft24 must not be retained if score drops",
+      "grader": "A30, faster than T4 per user; safety net, no quality sacrifice; no A30 timings measured",
+      "validation": {
+        "unittest": 615,
+        "torch_synthetic": 3,
+        "ruff_files": 422,
+        "passed": true
+      },
+      "implementation_commit": "49e89c3",
+      "score_guard_commit": "05fa9ea"
+    },
+    "priority_combination": {
+      "id": "v8-p-fla-soft275-a152-01",
+      "seconds": 27.5,
+      "samples": 152,
+      "account": "acc2",
+      "status": "evaluated",
+      "preflight_layouts": 4,
+      "source_commit": "49e89c38bc45cdddd64709845c250494f35653e5",
+      "retention_policy": {
+        "require_nonnegative_score": true,
+        "paired_control": "v7-c-asr2-a152-01",
+        "latency_ci95_lower_gt": -1,
+        "timeout_reduction_ge": 3,
+        "or_p95_reduction_seconds_ge": 2
+      },
+      "submitted_at": "2026-11-04T16:55:58+07:00",
+      "notebook_version": 1,
+      "summary": "research/lifemate/v8-p-fla-soft275-a152-01-summary.json",
+      "decision": "discard-soft-deadline-regression-or-no-gain"
+    },
+    "main_submission_preparation": {
+      "updated_at": "2026-11-04T17:59:51+07:00",
+      "status": "tools-ready-awaiting-verified-main-export",
+      "evaluation_source": "scripts/prepare_merged_llm_audio.py",
+      "public_source": "scripts/prepare_kaggle_submission.py",
+      "full_unittests": 624,
+      "ruff_files": 429,
+      "synthetic_public_preflight_layouts": 4,
+      "model_run_started": false,
+      "keeps_asr2": true,
+      "candidate_not_automatically_best": true,
+      "requires_verified_export": true
+    }
+  },
+  "share_actions": [
+    {
+      "account": "acc5",
+      "job": "v8-p-flaconv-a152-01",
+      "kernel_url": "https://www.kaggle.com/code/thanhthanh0217/notebook-zaic26-v8-p-flaconv-a152-01",
+      "dataset_sources": [
+        "nguynlthanhhuy/lifemate-v7-c-asr2-flaconv-s20-03"
+      ],
+      "action": "Share notebook/dataset with Zalo AI Challenge 2026, view only; keep private.",
+      "created_at": "2026-11-04T15:44:03+07:00"
+    },
+    {
+      "account": "acc3",
+      "job": "v8-p-soft24-s20-01",
+      "kernel_url": "https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v8-p-soft24-s20-01",
+      "dataset_sources": [
+        "hangnguyen12345/lifemate-v8-p-soft24-s20-01"
+      ],
+      "action": "Share notebook/dataset with Zalo AI Challenge 2026, view only; keep private.",
+      "created_at": "2026-11-04T15:53:03+07:00"
+    },
+    {
+      "account": "acc3",
+      "job": "v8-p-soft24-a152-01",
+      "kernel_url": "https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v8-p-soft24-a152-01",
+      "dataset_sources": [
+        "hangnguyen12345/lifemate-v8-p-soft24-s20-01"
+      ],
+      "action": "Share notebook/dataset with Zalo AI Challenge 2026, view only; keep private.",
+      "created_at": "2026-11-04T16:17:23+07:00"
+    },
+    {
+      "account": "acc2",
+      "job": "v8-p-vllm-probe-01",
+      "kernel_url": "https://www.kaggle.com/code/heyu96/notebook-zaic26-v8-p-vllm-probe-01",
+      "dataset_sources": [
+        "heyu96/lifemate-v8-p-vllm-probe-01"
+      ],
+      "action": "Share notebook/dataset with Zalo AI Challenge 2026, view only; keep private.",
+      "created_at": "2026-11-04T16:28:36+07:00"
+    },
+    {
+      "account": "acc8",
+      "job": "v8-p-vllm-probe-02",
+      "kernel_url": "https://www.kaggle.com/code/gianghuongtruong/notebook-zaic26-v8-p-vllm-probe-02",
+      "dataset_sources": [
+        "gianghuongtruong/lifemate-v8-p-vllm-probe-02"
+      ],
+      "action": "Share notebook/dataset with Zalo AI Challenge 2026, view only; keep private.",
+      "created_at": "2026-11-04T17:06:53+07:00"
+    }
+  ],
+  "v8_1_P": {
+    "instruction_source": "research/lifemate/codex-v8.1-P.md",
+    "working_memory": "research/lifemate/P-NOW.md",
+    "inbox": "research/lifemate/INBOX-P.md",
+    "received_at": "2026-11-04T18:12:50+07:00",
+    "current_task": 2,
+    "task1": "completed-discarded",
+    "automation": "existing-hourly-paused-v8.1",
+    "automation_verified_at": "2026-11-04T18:40:27+07:00",
+    "ci": {
+      "commit": "650a45704eb464c7174dbe5cfe938f72ad775b6f",
+      "workflow_run": 41819891880,
+      "status": "success",
+      "verified_at": "2026-11-04T18:21:35+07:00",
+      "unittest_local": 624,
+      "ruff_files": 433,
+      "clean_cwd_tests": 8
+    },
+    "paused_at": "2026-11-04T18:40:27+07:00",
+    "resume_step": "Read submission_requests[].verified_export and R inference needs; prepare fresh main smoke20, no existing P main job to resume."
+  },
+  "v9_P": {
+    "resumed_at": "2026-11-04T20:17:12+07:00",
+    "stage": "paused-by-user",
+    "source": "research/lifemate/codex-v9-P.md",
+    "disk_free_gib": 518.92,
+    "main_evaluation_does_not_wait_for_R1": true,
+    "V1_completed_at": "2026-11-04T19:28:54+07:00",
+    "tests": 672,
+    "ruff": "PASS",
+    "cpu2": "PASS structural exact Kaggle requirements",
+    "preflight_layouts": 4,
+    "prepared_job": "v9-p-main-pair-a152-03",
+    "model_started": true,
+    "automation": "existing-hourly-paused",
+    "automation_verified_at": "2026-11-04T23:14:31+07:00",
+    "implementation_commit": "34b1ce721e203327bb93e41b709024ed4c34ef51",
+    "asr_context_flag": "ready-default-off; Mac screen after V4 control",
+    "mac_gold_score": 32.25041771094401,
+    "mac_gold_run": "v9-p-best-mac-gold152-02",
+    "argument_repair_flag": "ready-default-off; frozen R rules; after ASR-context screen",
+    "last_mac_result": {
+      "id": "v9-p-asrctx-mac-audio152-01",
+      "samples": 152,
+      "score_with_recorded_timeouts": 16.107123870281768,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "zero_call": 20,
+      "empty_full_score": 5
+    },
+    "asr_context_result": {
+      "updated_at": "2026-11-04T22:42:32+07:00",
+      "status": "not-advanced-mac-screen",
+      "platform": "mac-mlx",
+      "samples": 152,
+      "control_score": 17.881161236424397,
+      "candidate_score": 16.107123870281768,
+      "paired": {
+        "samples": 152,
+        "delta_points": -1.7740373661426292,
+        "ci95": [
+          -6.629385964912281,
+          3.066836124401913
+        ],
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "higher": 10,
+        "lower": 13,
+        "equal": 129,
+        "state_fixed": 11,
+        "state_regressed": 11
+      },
+      "timeouts": 0,
+      "zero_call": 20,
+      "eligible_for_kaggle_confirmation": false,
+      "best_updated": false,
+      "report": "research/lifemate/v9-p-asrctx-mac-audio152-01-summary.json",
+      "report_sha256": "6b365afc285964f096cff5260ace84c3d619414f40c15b21e6e18c3a18a316a5",
+      "limitations": [
+        "Mac train proxy only; Kaggle confirmation required.",
+        "Audio control had a missing lock at completion; no replacement owner was observed; do not use as deployment latency evidence."
+      ]
+    },
+    "paused_at": "2026-11-04T23:14:31+07:00",
+    "paused_mac_job": {
+      "session": "P",
+      "job": "v9-p-repair-mac-gold152-01",
+      "status": "paused-by-user",
+      "started_at": "2026-11-04T22:42:33+07:00",
+      "deadline": "2026-11-05T00:42:33+07:00",
+      "command": [
+        ".venv-full/bin/lifemate",
+        "infer",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--manifest",
+        "outputs/dev-ab.json",
+        "--partition",
+        "dev-A",
+        "--split",
+        "train",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--block-repeated-calls",
+        "--fewshot-bank",
+        "outputs/e5-fewshot-bank-v4-02",
+        "--fewshot-token-budget",
+        "2048",
+        "--min-generation-seconds",
+        "3",
+        "--timeout",
+        "60",
+        "--max-steps",
+        "10",
+        "--max-tokens",
+        "256",
+        "--context-limit",
+        "16384",
+        "--output",
+        "outputs/v9-p-repair-mac-gold152-01.jsonl",
+        "--repair-env-arguments",
+        "research/lifemate/v8-r34-rules.json"
+      ],
+      "diagnostic_timeout": 60,
+      "platform": "mac-mlx",
+      "best_id": "C1+L3+E5+L5+ASR2",
+      "purpose": "V5 r-postproc-args-01 frozen rules; matched control; no BEST promotion",
+      "candidate": "r-postproc-args-01",
+      "control": "v9-p-best-mac-gold152-02",
+      "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+      "pid": 84243,
+      "paused_at": "2026-11-04T23:14:31+07:00",
+      "completed_samples": 112,
+      "process_alive": false
+    }
+  },
+  "v11": {
+    "resumed_at": "2026-11-05T09:44:01+07:00",
+    "automation_A": "PAUSED",
+    "automation_D": "PAUSED",
+    "current_step": "Existing tar02 backup complete137parts+manifest; originalretired; P idle under v12",
+    "mac_job": null,
+    "supervisor": "outputs/v11-p/v11-p-main-anchor-audio152-01-supervisor/run.json",
+    "next_mac_owner": "R",
+    "next_step": "P backup complete; wait for Q/W v12 handoff. No automatic v11 restart, new model/build/export/submission.",
+    "user_paused": false,
+    "paused_at": "2026-11-05T08:37:04+07:00",
+    "pause_report": "outputs/v11-p/pause-20261105-0834.json",
+    "automation_A_id": "lifemate-l-u-handoff-v-ti-p-t-c-m-i-gi",
+    "queue": "outputs/v11-p/quota-audio-queue-01.json",
+    "bm25_main_audio_report": "outputs/v11-p/v11-p-main-bm25-audio152-02.score.json",
+    "current_chat": "01a1a9c5-93fe-7410-b3b6-33dc3ed86139",
+    "continuation_report": "outputs/v11-p/continuation-20261105-1038.json",
+    "research_question": null,
+    "quota_main_gold_report": "outputs/v11-p/v11-p-main-quota-gold152-01.score.json",
+    "research20_report": "outputs/v11-p/research20-watchdog-evidence-01.json",
+    "anchor_gold_queue": {
+      "time": "2026-11-05T11:38:50+07:00",
+      "pid": 80113,
+      "job": "v11-p-main-anchor-gold152-01",
+      "status": "waiter-started-no-model",
+      "queue": "outputs/v11-p/anchor-gold-queue-01.json",
+      "requires": "complete152 quota audio score plus successful Rpart3 release",
+      "wait_budget_seconds": 3600,
+      "model_budget_seconds": 6900
+    },
+    "quota_main_audio_report": "outputs/v11-p/v11-p-main-quota-audio152-01.score.json",
+    "anchor_main_gold_report": "outputs/v11-p/v11-p-main-anchor-gold152-01.score.json",
+    "anchor_audio_queue": "outputs/v11-p/anchor-audio-queue-01.json",
+    "public_submission": {
+      "time": "2026-11-05T20:20:50+07:00",
+      "status": "validated-local-submission-ready",
+      "summary": "outputs/submissions/pipeline-03-mmr-01/summary.json",
+      "samples": 634,
+      "timeouts": 4,
+      "empty_calls": 83,
+      "submission_sha256": "3e0196b655efa45d90429da359eba252761b72ea3af37d46e85a040932527646",
+      "output_integrity_verified": true,
+      "portal_submitted": false,
+      "public_score": null,
+      "gpu_container_tested": false,
+      "a30_tested": false
+    },
+    "backup_complete": "outputs/v11-p/backup02-completion-01.json"
+  },
+  "v12_research_takeover": {
+    "acknowledged_at": "2026-11-05T21:44:59+07:00",
+    "source": "research/lifemate/INBOX-P.md",
+    "model_work_paused": true,
+    "existing_backup_allowed": false,
+    "new_export_allowed": false,
+    "existing_backup_completed_at": "2026-11-05T23:00:45+07:00"
+  }
+}

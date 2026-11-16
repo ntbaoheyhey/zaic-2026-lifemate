@@ -1,0 +1,26 @@
+Preflight and software checks (no new model/held-out inference):
+LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+.venv-full/bin/python .codex-orchestrator/verification/T008-launch-01/prepare.py
+
+Reservation (already done; do not charge or change provenance):
+.venv-full/bin/python scripts/reserve_g1_pair.py --plan research/lifemate/g1-confirmation-plan-01.json
+
+Control launch (already done; do not duplicate):
+.venv-full/bin/python .codex-orchestrator/verification/T008-launch-01/start_control.py
+Exact detached launcher argv: control-command.json in this directory.
+
+Completed-step receipt scripts (mutate journal/state; DO NOT rerun):
+save_reservation.py and save_launch.py in this directory.
+
+Acceptance at launch (WAITING, not final G1 acceptance):
+.venv-full/bin/python .codex-orchestrator/verification/T008-launch-01/acceptance.py
+
+Git commits and remote checks:
+git commit -m 'Reserve the frozen C1 G1 confirmation pair as dev-B use two'
+git commit -m 'Launch the reserved G1 baseline and record T008 waiting state'
+git push origin codex/lifemate-autopilot
+git ls-remote origin refs/heads/codex/lifemate-autopilot
+
+NEXT WORKER: read T008 handoff and plan; check PID+command+start first; do not repeat reservation or completed inference. Candidate remains reserved/unstarted. Full evaluation and G1 decision pending.

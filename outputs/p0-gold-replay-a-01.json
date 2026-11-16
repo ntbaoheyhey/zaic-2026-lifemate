@@ -1,0 +1,100 @@
+{
+  "kind": "TRAIN PROXY development diagnosis; taxonomy is heuristic, not causal truth",
+  "partition": "dev-A",
+  "rare_subset": {
+    "method": "lowest 20 percent of train app sample-frequencies; deterministic tie-break",
+    "apps": [
+      "calculator",
+      "exchange_rate",
+      "fuel_price",
+      "home_energy",
+      "library",
+      "lottery",
+      "package_tracking",
+      "shopping_list",
+      "tv"
+    ],
+    "samples": 25
+  },
+  "runs": [
+    {
+      "run": "gold-replay",
+      "samples": 152,
+      "score": 100.0,
+      "semantic_proxy_score": 100.0,
+      "state_match_rate": 1.0,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "groups": {
+        "has_write": {
+          "samples": 111,
+          "score": 100.0,
+          "state_matches": 111,
+          "full_score_samples": 111
+        },
+        "contains_write_including_ask": {
+          "samples": 116,
+          "score": 100.0,
+          "state_matches": 116,
+          "full_score_samples": 116
+        },
+        "dev-A-rare": {
+          "samples": 25,
+          "score": 100.0,
+          "state_matches": 25,
+          "full_score_samples": 25
+        },
+        "ask_plus_action": {
+          "samples": 14,
+          "score": 100.0,
+          "state_matches": 14,
+          "full_score_samples": 14
+        },
+        "read_only": {
+          "samples": 9,
+          "score": 100.0,
+          "state_matches": 9,
+          "full_score_samples": 9
+        },
+        "empty": {
+          "samples": 11,
+          "score": 100.0,
+          "state_matches": 11,
+          "full_score_samples": 11
+        },
+        "ask_only": {
+          "samples": 7,
+          "score": 100.0,
+          "state_matches": 7,
+          "full_score_samples": 7
+        }
+      },
+      "step0_empty_stop": {},
+      "call_recall": {
+        "read": {
+          "matched": 143,
+          "gold": 143,
+          "recall": 1.0
+        },
+        "write": {
+          "matched": 175,
+          "gold": 175,
+          "recall": 1.0
+        },
+        "meta": {
+          "matched": 21,
+          "gold": 21,
+          "recall": 1.0
+        }
+      },
+      "validation_errors": {},
+      "heuristic_taxonomy": {},
+      "recorded_model_steps": 0,
+      "finish_reason_known_steps": 0,
+      "truncated_steps": 0,
+      "truncation_rate_known_steps": null,
+      "median_seconds": null,
+      "p95_seconds": null
+    }
+  ]
+}

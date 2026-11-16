@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/r11_argument_audit.py", line 242, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/r11_argument_audit.py", line 229, in main
+    "arms": [
+            ^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/r11_argument_audit.py", line 230, in <listcomp>
+    run(args.root, p, args.output)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/r11_argument_audit.py", line 175, in run
+    details = [
+              ^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/r11_argument_audit.py", line 176, in <listcomp>
+    audit_sample(
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/r11_argument_audit.py", line 79, in audit_sample
+    raise ValueError("Trace executed calls differ from actual prediction log")
+ValueError: Trace executed calls differ from actual prediction log

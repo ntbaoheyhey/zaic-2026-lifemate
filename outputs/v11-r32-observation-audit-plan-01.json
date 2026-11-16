@@ -1,0 +1,20 @@
+{
+  "time": "2026-11-05T18:30:16+07:00",
+  "id": "R32",
+  "question": "R32: can intermediate observation checks find read-only false successes before synthetic SFT?",
+  "source": {
+    "time": "2026-11-05T18:30:16+07:00",
+    "question": "R32: can intermediate observation checks find read-only false successes before synthetic SFT?",
+    "query": "ToolSandbox stateful tool evaluation intermediate milestones insufficient final state 2024 Apple; opened Apple primary research page",
+    "url": "https://machinelearning.apple.com/research/toolsandbox-stateful-conversational-llm-benchmark",
+    "authors": "Jiarui Lu et al., Apple",
+    "year": "2024 preprint / NAACL2025",
+    "quote": "a dynamic evaluation strategy for intermediate and final milestones over an arbitrary trajectory",
+    "scope": "Source motivates observation audit; it does not validate a LifeMate rejection rule."
+  },
+  "control": "Exact gold calls replayed per TRAIN source in independent ToolEnv; exclude heldout/dev.",
+  "candidate": "Review flag if a read observation has empty collections absent from gold counterpart; exploratory diagnostic only.",
+  "data": "All562 unique fullsuccess trajectories before existing semantic curation.",
+  "gate": "Detect measured empty-camera false success; report false flags on442exactgold/107reviewedaccept and misses on13reviewedreject; keep only as triage, never autonomous rejection.",
+  "budget": "CPU only,45minutes, no inference or training changes."
+}

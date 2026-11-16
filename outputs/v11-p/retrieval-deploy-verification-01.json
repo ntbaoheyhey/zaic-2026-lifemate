@@ -1,0 +1,20 @@
+{
+  "time": "2026-11-05T12:54:39+07:00",
+  "status": "CPU-VERIFIED-NOT-DEPLOYED",
+  "full_unittests": 751,
+  "LIFEMATE_DATA_ROOT_set": true,
+  "full_ruff_check": "PASS",
+  "changed_files_format": "PASS",
+  "full_format_preexisting_unmodified_failures": [
+    "scripts/p11_mmr_quota.py",
+    "tests/test_p11_mmr_quota.py"
+  ],
+  "mac_inference_core_hashes_unchanged": 19,
+  "source_sha256": {
+    "scripts/retrieval_submission_entrypoint.py": "9e5d723d1afdc20daad495d6c6206b0d9a163de6eda51114418195202ac26579",
+    "scripts/prepare_retrieval_audio.py": "44cb2620b78fed2ff8c0bfdf9c5edad1d427dac4eebfc00d74897d1a105fa9a9",
+    "scripts/cuda_release_entrypoint.py": "297c7754c1eaf1cd559b186c8cdc50a1ea86e5ccd063688db4db67ed7171ca0d",
+    "tests/test_retrieval_submission_entrypoint.py": "094b4b8500d3543484e59b9affcf33ab398b2642764918057fc7658da33ec03d"
+  },
+  "scope": "Single selected retrieval dispatch reuses P3 SharedFactory/RetrievalSample and parent watchdog; future P3 staging includes dispatcher and declared arms. No BEST, existing package or prediction change. Final payload CPU2/preflight4 and Kaggle retention still required."
+}

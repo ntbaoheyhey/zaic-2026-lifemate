@@ -1,0 +1,19 @@
+{
+  "status": "DONE",
+  "summary": "Integrated the E10 parent-schema decoding correction after the G1 job exited. Default-OFF numeric/bool and enum normalization retained; three parent-level regression tests added. Full228 tests, Ruff lint/format and no-dev-leak pass. Commit dd6b571c87c7d0cba04dd508d32ea625a98c9433 pushed and remote verified.",
+  "evidence": [
+    ".codex-orchestrator/verification/T006-e10-parent-schema-03/acceptance.json",
+    ".codex-orchestrator/verification/T006-e10-parent-schema-03/commands.json",
+    ".codex-orchestrator/verification/T006-e10-parent-schema-03/unittest.log",
+    ".codex-orchestrator/verification/T006-e10-parent-schema-03/regression-after.log",
+    ".codex-orchestrator/verification/T006-e10-parent-schema-03/no-dev-leak.log",
+    ".codex-orchestrator/verification/T006-e10-parent-schema-03/ruff-check.log",
+    ".codex-orchestrator/verification/T006-e10-parent-schema-03/ruff-format.log",
+    ".codex-orchestrator/verification/T006-e10-parent-schema-03/git-push.log",
+    ".codex-orchestrator/verification/T006-e10-parent-schema-03/remote-head.log",
+    "research/lifemate/e10-parent-schema-fix-integration-03.json",
+    "dd6b571c87c7d0cba04dd508d32ea625a98c9433"
+  ],
+  "recheck_after_s": 1800,
+  "followups": []
+}

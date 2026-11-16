@@ -1,0 +1,5 @@
+.venv-full/bin/python .codex-orchestrator/verification/T009-recheck-02/audit_completion.py > .codex-orchestrator/verification/T009-recheck-02/completion-audit.log 2>&1
+LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests > .codex-orchestrator/verification/T009-recheck-02/unittest.log 2>&1
+.venv/bin/ruff check . > .codex-orchestrator/verification/T009-recheck-02/ruff-check.log 2>&1
+.venv/bin/ruff format --check . > .codex-orchestrator/verification/T009-recheck-02/ruff-format.log 2>&1
+git ls-remote origin refs/heads/codex/lifemate-autopilot > .codex-orchestrator/verification/T009-recheck-02/remote-before.log 2>&1

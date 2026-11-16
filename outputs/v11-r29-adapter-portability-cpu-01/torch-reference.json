@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "tag": "case0_fp32",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp32"
+    },
+    {
+      "tag": "case0_fp16",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp16"
+    },
+    {
+      "tag": "case1_fp32",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp32"
+    },
+    {
+      "tag": "case1_fp16",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp16"
+    },
+    {
+      "tag": "case2_fp32",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp32"
+    },
+    {
+      "tag": "case2_fp16",
+      "rank": 4,
+      "alpha": 4,
+      "scale": 1.0,
+      "dtype": "fp16"
+    },
+    {
+      "tag": "case3_fp32",
+      "rank": 4,
+      "alpha": 8,
+      "scale": 2.0,
+      "dtype": "fp32"
+    },
+    {
+      "tag": "case3_fp16",
+      "rank": 4,
+      "alpha": 8,
+      "scale": 2.0,
+      "dtype": "fp16"
+    }
+  ],
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "peft": "0.18.1",
+    "transformers": "5.13.0",
+    "numpy": "2.1.3"
+  },
+  "scope": "CPU synthetic actual PEFT Linear; random nonzero adapters, no main model or training"
+}

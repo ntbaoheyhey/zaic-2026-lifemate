@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-05T10:16:20+07:00",
+  "policy": "research/lifemate/codex-v11-P.md:P1/P3",
+  "reason": "v11P1 explicitly requiresgain>=2 andnonincreasingtimeouts; legacyv7 allowedpositiveCI/smaller gain and+3timeouts",
+  "full_unittests": 730,
+  "LIFEMATE_DATA_ROOT_set": true,
+  "ruff": "PASS",
+  "evidence": [
+    "outputs/v11-p/p3-v11-retention-full-unittest-01.log",
+    "outputs/v11-p/p3-v11-retention-ruff-02.log"
+  ],
+  "source_sha256": {
+    "scripts/score_retrieval_audio.py": "de7ca9709d43f68edd4a65bb3ded7cd0c567f98b2827f910a2311520e246117f",
+    "tests/test_score_retrieval_audio.py": "453ef3da0730360058edd5231ea1bc88e835189a075f0ff22f8f95c842e08abf"
+  },
+  "prior_outputs_modified": false,
+  "inference_changed": false,
+  "BEST_changed": false
+}

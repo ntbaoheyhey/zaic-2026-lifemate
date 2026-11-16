@@ -1,0 +1,60 @@
+{
+  "task": "T006",
+  "status": "DONE",
+  "at": "2026-11-02T20:53:57+07:00",
+  "commit": "dd6b571c87c7d0cba04dd508d32ea625a98c9433",
+  "remote_head": "dd6b571c87c7d0cba04dd508d32ea625a98c9433",
+  "criteria": {
+    "flag_implemented_default_off_with_coercion_and_enum_tests": {
+      "passed": true,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-03/regression-after.log",
+      "tests": 19,
+      "parent_schema_new_tests": 3,
+      "parent_keywords": 8
+    },
+    "full_suite_ruff_no_dev_leak_pass": {
+      "passed": true,
+      "full_tests": 228,
+      "skips": 0,
+      "no_dev_leak_tests": 2,
+      "formatted_files": 106,
+      "commands": ".codex-orchestrator/verification/T006-e10-parent-schema-03/commands.json"
+    },
+    "commit_pushed": {
+      "passed": true,
+      "commit_log": ".codex-orchestrator/verification/T006-e10-parent-schema-03/git-commit.log",
+      "push_log": ".codex-orchestrator/verification/T006-e10-parent-schema-03/git-push.log",
+      "remote_log": ".codex-orchestrator/verification/T006-e10-parent-schema-03/remote-head.log"
+    }
+  },
+  "checks": {
+    "commit_pushed_remote_hash_matches": true,
+    "commit_parent_is_preflight_head": true,
+    "worktree_clean": true,
+    "branch": true,
+    "split_unchanged": true,
+    "orchestrator_queue_unchanged": true,
+    "handoff_within150_lines": true,
+    "frozen_g1_source_snapshot_unchanged": true,
+    "tested_patch_committed_unchanged": true,
+    "preserved:dev_b_uses": true,
+    "preserved:validation_uses": true,
+    "preserved:reserved_runs": true,
+    "preserved:g1_pairs": true,
+    "preserved:iteration": true,
+    "preserved:p2_v3": true,
+    "preserved:p2_stop": true,
+    "preserved:best": true,
+    "preserved:gate_passed": true,
+    "preserved:last_job": true
+  },
+  "report": "research/lifemate/e10-parent-schema-fix-integration-03.json",
+  "model_jobs_started": 0,
+  "heldout_uses_added": 0,
+  "followups": [],
+  "limitations": [
+    "Synthetic CPU tests establish software contracts, not model quality, latency or CUDA evidence.",
+    "P2 remains frozen after three discards; this fix does not authorize E10 inference or change winner defaults.",
+    "T008 must verify/score existing G1 outputs against their pinned source snapshot; live source now includes this default-OFF correction."
+  ]
+}

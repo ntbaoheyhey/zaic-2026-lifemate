@@ -1,0 +1,259 @@
+{
+  "id": "v11-r1-clf-gold152-02",
+  "time": "2026-11-05T01:04:49+00:00",
+  "session": "R",
+  "decision": "gold-fail-stop-filter",
+  "scope": "Same-day Mac MLX mainE5 screening only; no BEST or CUDA/A30 claim",
+  "report": {
+    "partition": "dev-A",
+    "runs": [
+      {
+        "run": "main-gold152-01",
+        "mode": "gold-transcript-train-diagnostic",
+        "samples": 152,
+        "score": 31.469298245614027,
+        "semantic_proxy_score": 31.469298245614027,
+        "state_match_rate": 0.46710526315789475,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "groups": {
+          "has_write": {
+            "samples": 111,
+            "score": 30.630630630630627,
+            "state_matches": 42,
+            "full_score_samples": 26
+          },
+          "contains_write_including_ask": {
+            "samples": 116,
+            "score": 31.321839080459768,
+            "state_matches": 45,
+            "full_score_samples": 28
+          },
+          "dev-A-rare": {
+            "samples": 25,
+            "score": 35.77777777777777,
+            "state_matches": 13,
+            "full_score_samples": 8
+          },
+          "ask_plus_action": {
+            "samples": 14,
+            "score": 26.190476190476193,
+            "state_matches": 6,
+            "full_score_samples": 2
+          },
+          "read_only": {
+            "samples": 9,
+            "score": 46.2962962962963,
+            "state_matches": 9,
+            "full_score_samples": 3
+          },
+          "empty": {
+            "samples": 11,
+            "score": 54.54545454545454,
+            "state_matches": 11,
+            "full_score_samples": 6
+          },
+          "ask_only": {
+            "samples": 7,
+            "score": 0.0,
+            "state_matches": 3,
+            "full_score_samples": 0
+          }
+        },
+        "step0_empty_stop": {
+          "empty|history=False": 4,
+          "has_write|history=True": 4,
+          "empty|history=True": 2,
+          "read_only|history=True": 1,
+          "ask_only|history=True": 1,
+          "ask_plus_action|history=False": 1
+        },
+        "call_recall": {
+          "read": {
+            "matched": 81,
+            "gold": 143,
+            "recall": 0.5664335664335665
+          },
+          "write": {
+            "matched": 86,
+            "gold": 175,
+            "recall": 0.49142857142857144
+          },
+          "meta": {
+            "matched": 2,
+            "gold": 21,
+            "recall": 0.09523809523809523
+          }
+        },
+        "validation_errors": {
+          "argument_schema": 1,
+          "ungrounded_reference": 2
+        },
+        "heuristic_taxonomy": {
+          "extra_or_mismatched_read": 63,
+          "extra_or_mismatched_write": 52,
+          "missing_write": 74,
+          "possible_fuzzy_argument_mismatch": 17,
+          "possible_nonfuzzy_argument_mismatch": 45,
+          "tool_name_not_in_gold": 56,
+          "missing_read": 51,
+          "possible_history_replay": 5,
+          "extra_optional_argument": 12,
+          "missing_meta": 19,
+          "extra_or_mismatched_meta": 1,
+          "unmatched_missing_info": 1,
+          "possible_premature_stop": 7
+        },
+        "recorded_model_steps": 456,
+        "finish_reason_known_steps": 456,
+        "truncated_steps": 0,
+        "truncation_rate_known_steps": 0.0,
+        "median_seconds": 13.37645,
+        "p95_seconds": 20.893
+      },
+      {
+        "run": "v11-r1-clf-gold152-02",
+        "mode": "gold-transcript-train-diagnostic",
+        "samples": 152,
+        "score": 31.761695906432738,
+        "semantic_proxy_score": 31.761695906432738,
+        "state_match_rate": 0.48026315789473684,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "groups": {
+          "has_write": {
+            "samples": 111,
+            "score": 31.21121121121121,
+            "state_matches": 42,
+            "full_score_samples": 26
+          },
+          "contains_write_including_ask": {
+            "samples": 116,
+            "score": 31.877394636015328,
+            "state_matches": 45,
+            "full_score_samples": 28
+          },
+          "dev-A-rare": {
+            "samples": 25,
+            "score": 45.2,
+            "state_matches": 15,
+            "full_score_samples": 9
+          },
+          "ask_plus_action": {
+            "samples": 14,
+            "score": 26.190476190476193,
+            "state_matches": 7,
+            "full_score_samples": 2
+          },
+          "read_only": {
+            "samples": 9,
+            "score": 55.18518518518518,
+            "state_matches": 9,
+            "full_score_samples": 3
+          },
+          "empty": {
+            "samples": 11,
+            "score": 45.45454545454545,
+            "state_matches": 11,
+            "full_score_samples": 5
+          },
+          "ask_only": {
+            "samples": 7,
+            "score": 0.0,
+            "state_matches": 4,
+            "full_score_samples": 0
+          }
+        },
+        "step0_empty_stop": {
+          "empty|history=False": 4,
+          "has_write|history=True": 4,
+          "empty|history=True": 1,
+          "read_only|history=True": 1,
+          "ask_only|history=True": 1,
+          "ask_plus_action|history=False": 1
+        },
+        "call_recall": {
+          "read": {
+            "matched": 82,
+            "gold": 143,
+            "recall": 0.5734265734265734
+          },
+          "write": {
+            "matched": 83,
+            "gold": 175,
+            "recall": 0.4742857142857143
+          },
+          "meta": {
+            "matched": 2,
+            "gold": 21,
+            "recall": 0.09523809523809523
+          }
+        },
+        "validation_errors": {
+          "ungrounded_reference": 3,
+          "argument_schema": 1
+        },
+        "heuristic_taxonomy": {
+          "extra_or_mismatched_write": 52,
+          "missing_write": 72,
+          "possible_fuzzy_argument_mismatch": 16,
+          "possible_nonfuzzy_argument_mismatch": 45,
+          "extra_or_mismatched_read": 65,
+          "tool_name_not_in_gold": 59,
+          "missing_read": 52,
+          "possible_history_replay": 5,
+          "missing_meta": 19,
+          "extra_optional_argument": 10,
+          "extra_or_mismatched_meta": 1,
+          "unmatched_missing_info": 1,
+          "possible_premature_stop": 7
+        },
+        "recorded_model_steps": 463,
+        "finish_reason_known_steps": 463,
+        "truncated_steps": 0,
+        "truncation_rate_known_steps": 0.0,
+        "median_seconds": 12.201350000000001,
+        "p95_seconds": 18.0826
+      }
+    ],
+    "paired": {
+      "samples": 152,
+      "delta_points": 0.29239766081871343,
+      "ci95": [
+        -2.6973684210526314,
+        3.318896198830407
+      ],
+      "bootstrap_repeats": 10000,
+      "seed": 2026,
+      "higher": 5,
+      "lower": 4,
+      "equal": 143,
+      "state_fixed": 4,
+      "state_regressed": 2
+    }
+  },
+  "empty": {
+    "control": {
+      "empty": 13,
+      "false_empty": 7
+    },
+    "candidate": {
+      "empty": 12,
+      "false_empty": 7
+    }
+  },
+  "gold_gate": "delta>=1 before audio",
+  "artifacts_sha256": {
+    "outputs/v10-d/main-gold152-01.run.json": "be17f8feb7ebcd350d0206d4ab1648db1d8171e158c3f14b4d61b9777492d425",
+    "outputs/v10-d/main-gold152-01.jsonl": "ae29ba2451bc55627dfb6813d2bc14e26d1a68b4170503bb967e5c66563f9a45",
+    "outputs/v10-d/main-gold152-01.traces.jsonl": "9aa4d7bf9c029f94ae5251513e27bb93825d0f436f2e9243b1b258faa18cc554",
+    "outputs/v10-d/main-gold152-01.metrics.json": "2eeaeaca8a8e351dad83e70db3f0c0a5d39298a00b617cbc5dd179abfe4f6556",
+    "outputs/v11-r1-clf-gold152-02.run.json": "6fe734023557f14aa4c8d7d95e44836f7969be547d3134a9fdb23e8a416e40f1",
+    "outputs/v11-r1-clf-gold152-02.jsonl": "7e654f20a9de0778921d3df976ef052f26c3b49dc962b13fce18b474b47f617f",
+    "outputs/v11-r1-clf-gold152-02.traces.jsonl": "ee5f5711bfe181b8ff08bb4c413aefd848b6a997dc76add166a6163286b1b3f7",
+    "outputs/v11-r1-clf-gold152-02.metrics.json": "fa471753e3d6d3c8292f0b7774bb50dd2fa11e7005ec33de3ad138c61484a4bf"
+  },
+  "parity_evidence": "outputs/v11-r1-default-parity-01.json",
+  "model_evidence": "outputs/v11-r1-model-parity-01.json",
+  "selection": "Frozen clf top24 from train-heldout150,fit911; no dev tuning"
+}

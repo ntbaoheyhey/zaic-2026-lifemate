@@ -1,0 +1,33 @@
+{
+  "time": "2026-11-05T19:22:21+07:00",
+  "plan": "research/lifemate/v11-p-research53-plan.json",
+  "plan_sha256": "81acebae3ec0f2584e8b9fd854035786410a19c61d4a26dbd180453793b7a21f",
+  "script_sha256": "2498785f8e50288ab1aa42470eb6eb1bcc9f918fa773d5afa40b2b8a5d0cb046",
+  "source": {
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d45e0bfb5a39477d56b55c0824200008-Paper-Conference.pdf",
+    "authors": "Qiqiang Lin, Muning Wen and colleagues / OPPO, Shanghai Jiao Tong University, Iowa State University",
+    "year": 2025,
+    "title": "Robust Function-Calling for On-Device Language Model via Function Masking",
+    "quote": "where there is little description available",
+    "verified_sections": "4.1 method; AppendixD pp14 limitations, lines638-650; official ICLR proceedings opened2026-11-05",
+    "finding": "Training-time name masking encourages description use. AppendixD explicitly warns of weaker learning on the same distribution and missing descriptions. Test-time obfuscation is a diagnostic, not a promised improvement.",
+    "limits": "No Vietnamese LifeMate/Qwen3.5 gain established; paper masking ratio not transferred."
+  },
+  "tool_count": 147,
+  "tool_missing_description": 0,
+  "top_level_parameters": 246,
+  "parameter_missing_description": 79,
+  "tools_with_missing_parameter_description": 56,
+  "missing_types": {
+    "string": 72,
+    "boolean": 5,
+    "array": 2
+  },
+  "missing_with_reference": 0,
+  "missing_with_enum": 25,
+  "catalog_sha256": "d63ffdfe76581565b62c2502c3c1bbbf8a513c7faa0977459543bf6afb6df8b1",
+  "decision": "do-not-queue-unqualified-full-masking",
+  "no_model_or_ToolEnv": true,
+  "no_recipe_or_runtime_change": true,
+  "limitation": "Rejects this incomplete all-name-masking proposal, not Hammer, function-only masking or future supervised approaches. No modelname sensitivity or score gain measured."
+}

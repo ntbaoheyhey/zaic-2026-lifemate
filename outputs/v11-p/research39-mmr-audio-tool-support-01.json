@@ -1,0 +1,101 @@
+{
+  "time": "2026-11-05T16:06:34+07:00",
+  "plan_sha256": "c313a44c7098b1101daebc85acede580656abb2fcfcba2e940d43b13b0349e54",
+  "score_sha256": "b45e9a673e94aa53d84f87ef712ab40cace69e90ec2724124f629600bc4f61f2",
+  "prior_taxonomy_sha256": "67f0a0e37214488c789af58e7ca98d10ba2e0fb94611fe14f75d7acc81f8c364",
+  "bank_pin": {
+    "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+    "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+  },
+  "summaries": {
+    "control": {
+      "all152": {
+        "samples": 152,
+        "required": 318,
+        "required_covered": 128,
+        "missing_required": 127,
+        "missing_required_in_demos": 43,
+        "wrong_predicted": 91,
+        "wrong_predicted_in_demos": 27,
+        "all_required_covered": 48,
+        "some_missing_absent_from_demos": 61,
+        "some_wrong_exposed": 20,
+        "demo_selection_shrank_later": 0
+      },
+      "own_wrong_tool_group": {
+        "samples": 53,
+        "required": 125,
+        "required_covered": 53,
+        "missing_required": 81,
+        "missing_required_in_demos": 31,
+        "wrong_predicted": 76,
+        "wrong_predicted_in_demos": 22,
+        "all_required_covered": 13,
+        "some_missing_absent_from_demos": 34,
+        "some_wrong_exposed": 16,
+        "demo_selection_shrank_later": 0
+      },
+      "same40_mmr_wrong_tool_cases": {
+        "samples": 40,
+        "required": 86,
+        "required_covered": 35,
+        "missing_required": 53,
+        "missing_required_in_demos": 21,
+        "wrong_predicted": 51,
+        "wrong_predicted_in_demos": 14,
+        "all_required_covered": 11,
+        "some_missing_absent_from_demos": 24,
+        "some_wrong_exposed": 11,
+        "demo_selection_shrank_later": 0
+      }
+    },
+    "candidate": {
+      "all152": {
+        "samples": 152,
+        "required": 318,
+        "required_covered": 211,
+        "missing_required": 114,
+        "missing_required_in_demos": 52,
+        "wrong_predicted": 57,
+        "wrong_predicted_in_demos": 23,
+        "all_required_covered": 81,
+        "some_missing_absent_from_demos": 45,
+        "some_wrong_exposed": 19,
+        "demo_selection_shrank_later": 0
+      },
+      "own_wrong_tool_group": {
+        "samples": 40,
+        "required": 86,
+        "required_covered": 48,
+        "missing_required": 60,
+        "missing_required_in_demos": 26,
+        "wrong_predicted": 48,
+        "wrong_predicted_in_demos": 18,
+        "all_required_covered": 15,
+        "some_missing_absent_from_demos": 25,
+        "some_wrong_exposed": 16,
+        "demo_selection_shrank_later": 0
+      },
+      "same40_mmr_wrong_tool_cases": {
+        "samples": 40,
+        "required": 86,
+        "required_covered": 48,
+        "missing_required": 60,
+        "missing_required_in_demos": 26,
+        "wrong_predicted": 48,
+        "wrong_predicted_in_demos": 18,
+        "all_required_covered": 15,
+        "some_missing_absent_from_demos": 25,
+        "some_wrong_exposed": 16,
+        "demo_selection_shrank_later": 0
+      }
+    }
+  },
+  "limitations": [
+    "Tool-name set coverage does not measure arguments/order/multiplicity.",
+    "First-turn demos; later context truncation separately counted.",
+    "Descriptive associations only. Wrong tool in demos is not evidence of copying; absent correct tool is not proof of cause.",
+    "No partial audio scoring, model run, ToolEnv or parameter changes."
+  ]
+}

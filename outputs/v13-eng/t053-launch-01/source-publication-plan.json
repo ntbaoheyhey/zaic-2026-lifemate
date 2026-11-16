@@ -1,0 +1,66 @@
+{
+  "ticket": "T-053",
+  "time": "2026-11-07T09:59:47+07:00",
+  "base_commit": "982a38ba35ff9282d708bff21623c353308efe30",
+  "branch": "codex/lifemate-autopilot",
+  "changed_sources": [
+    {
+      "path": "scripts/v13_combined_observer.py",
+      "sha256": "cee577c44090531a942873918b1ab7ca7daa431bd9a43845c5ee5747e6082598",
+      "tracked": false,
+      "bytes": 12011
+    },
+    {
+      "path": "scripts/v13_combined_runtime.py",
+      "sha256": "9406b969fb41642130371621d86068fa897a897748541d3095690521d7bcea85",
+      "tracked": false,
+      "bytes": 12820
+    },
+    {
+      "path": "scripts/v13_fullmodel.py",
+      "sha256": "bac2bdd390f9871ddd4dc5f9e1ddb77edd49cb7818004c23cfbf951c0540136d",
+      "tracked": true,
+      "bytes": 27825
+    },
+    {
+      "path": "scripts/v13_generated_runtime.py",
+      "sha256": "b2c1d2905c9d8996fab6a7adf4d28baf2643619f72c37067ee1e0147eb2c1458",
+      "tracked": true,
+      "bytes": 10599
+    },
+    {
+      "path": "scripts/v13_isolated_install.py",
+      "sha256": "360d317484f4554b3fe58def431ba5092cf6935fb9fe188cb19247236ed0e0c2",
+      "tracked": true,
+      "bytes": 11297
+    },
+    {
+      "path": "scripts/v13_lazy_lifecycle.py",
+      "sha256": "32594446c7e8c04c3e6fe638ab9c1921ae765aff9e42fd5aefa42395a9c07f84",
+      "tracked": true,
+      "bytes": 26383
+    },
+    {
+      "path": "scripts/v13_linux_mappings.py",
+      "sha256": "4f0e4156d2dd58794e1b27b31cfdf6d90e33415fc37273e244225b6e12614cb1",
+      "tracked": false,
+      "bytes": 6333
+    },
+    {
+      "path": "tests/test_v13_combined_observer.py",
+      "sha256": "8988783d2596fcd0c7b41930b1322a6a8b23bd5d2156153d2925337b7a8a84d8",
+      "tracked": false,
+      "bytes": 3048
+    },
+    {
+      "path": "tests/test_v13_linux_mappings.py",
+      "sha256": "598f78a3d87f86b339a230c83a016d62aef59348c9db96648542907a4547170d",
+      "tracked": false,
+      "bytes": 3643
+    }
+  ],
+  "total_frozen_source_pins_verified": 19,
+  "source_publication_approved": false,
+  "git_staging_or_commit": false,
+  "note": "Run current full data-backed unittest and Ruff before any authorized code commit. Exclude unrelated existing worktree changes."
+}

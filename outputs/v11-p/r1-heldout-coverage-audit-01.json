@@ -1,0 +1,123 @@
+{
+  "samples": 150,
+  "partition": "train-heldout150",
+  "frozen_policy": {
+    "method": "clf",
+    "m": 24
+  },
+  "gold_tool_instances": 421,
+  "covered_tool_instances": 410,
+  "recall": 0.9738717339667459,
+  "affected_samples": 9,
+  "omitted_by_tool": {
+    "email.send": 1,
+    "ride_hailing.get_ride": 1,
+    "home_security.acknowledge_alert": 1,
+    "notes.append": 1,
+    "alarm.update": 1,
+    "alarm.list": 1,
+    "alarm.delete": 1,
+    "exchange_rate.get_rate": 1,
+    "calendar.create_event": 2,
+    "appliances.start_cycle": 1
+  },
+  "omitted_by_kind": {
+    "write": 8,
+    "read": 3
+  },
+  "details": [
+    {
+      "id": "train_1628",
+      "missing": [
+        "email.send"
+      ],
+      "gold_tool_count": 3,
+      "selected_tool_count": 27,
+      "unavailable_gold": []
+    },
+    {
+      "id": "train_1274",
+      "missing": [
+        "ride_hailing.get_ride"
+      ],
+      "gold_tool_count": 3,
+      "selected_tool_count": 24,
+      "unavailable_gold": []
+    },
+    {
+      "id": "train_1616",
+      "missing": [
+        "home_security.acknowledge_alert"
+      ],
+      "gold_tool_count": 4,
+      "selected_tool_count": 24,
+      "unavailable_gold": []
+    },
+    {
+      "id": "train_0883",
+      "missing": [
+        "notes.append"
+      ],
+      "gold_tool_count": 2,
+      "selected_tool_count": 25,
+      "unavailable_gold": []
+    },
+    {
+      "id": "train_1608",
+      "missing": [
+        "alarm.list",
+        "alarm.update"
+      ],
+      "gold_tool_count": 3,
+      "selected_tool_count": 25,
+      "unavailable_gold": []
+    },
+    {
+      "id": "train_1652",
+      "missing": [
+        "alarm.delete"
+      ],
+      "gold_tool_count": 2,
+      "selected_tool_count": 24,
+      "unavailable_gold": []
+    },
+    {
+      "id": "train_0972",
+      "missing": [
+        "exchange_rate.get_rate"
+      ],
+      "gold_tool_count": 2,
+      "selected_tool_count": 24,
+      "unavailable_gold": []
+    },
+    {
+      "id": "train_1641",
+      "missing": [
+        "calendar.create_event"
+      ],
+      "gold_tool_count": 2,
+      "selected_tool_count": 25,
+      "unavailable_gold": []
+    },
+    {
+      "id": "train_1500",
+      "missing": [
+        "appliances.start_cycle",
+        "calendar.create_event"
+      ],
+      "gold_tool_count": 3,
+      "selected_tool_count": 25,
+      "unavailable_gold": []
+    }
+  ],
+  "source_sha256": {
+    "tool_filter.py": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+    "frozen.json": "97efad6a246dead0b5925ece191d9a03ac58eeda4c90099e23356e775233a108",
+    "bank.json": "46292062d7493c1d592937ff9ee827b7ef337c46b81d0ec32fe10f540c441311",
+    "classifier.npz": "207a6ecf4e647e789bd1bb6ce5e00a72d168bcc5e54ebab580a5100ffa634abf"
+  },
+  "LLM_loaded": false,
+  "ToolEnv_created": false,
+  "thresholds_changed": false,
+  "limitation": "Frozen CPU classifier coverage only; no live-agent score, latency or retraining. All writes belong to P."
+}

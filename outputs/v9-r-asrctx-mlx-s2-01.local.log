@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/research_asr_context_mlx.py", line 148, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/research_asr_context_mlx.py", line 97, in main
+    worker(args)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/research_asr_context_mlx.py", line 25, in worker
+    verify_files(args.bundle, "research-manifest.json")
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/kaggle_inputs.py", line 27, in verify_files
+    raise ValueError("Input has missing or unlisted files")
+ValueError: Input has missing or unlisted files
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/research_asr_context_mlx.py", line 148, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/scripts/research_asr_context_mlx.py", line 126, in main
+    raise RuntimeError(f"MLX worker failed: {result.returncode}")
+RuntimeError: MLX worker failed: 1

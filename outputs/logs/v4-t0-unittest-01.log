@@ -1,0 +1,46 @@
+..........F..................F...........................................................F................................/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 6991 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...............................................................................................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+......................
+======================================================================
+FAIL: test_cli_pipeline_provenance_default_and_strict_resume (test_argument_normalization.NormalizationCliTests.test_cli_pipeline_provenance_default_and_strict_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 501, in test_cli_pipeline_provenance_default_and_strict_resume
+    self.assertEqual(
+AssertionError: 'native' != 'baseline'
+- native
++ baseline
+
+
+======================================================================
+FAIL: test_cli_pipeline_native_provenance_default_and_no_labels (test_ask_policy_fix.AskPolicyFixTests.test_cli_pipeline_native_provenance_default_and_no_labels) (flags=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_ask_policy_fix.py", line 279, in test_cli_pipeline_native_provenance_default_and_no_labels
+    self.assertEqual(
+AssertionError: 'native' != 'baseline'
+- native
++ baseline
+
+
+======================================================================
+FAIL: test_cli_to_real_pipeline_native_and_strict_resume (test_compact_tool_spec.CompactCliTests.test_cli_to_real_pipeline_native_and_strict_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_compact_tool_spec.py", line 99, in test_cli_to_real_pipeline_native_and_strict_resume
+    self.assertEqual(
+AssertionError: 'native' != 'baseline'
+- native
++ baseline
+
+
+----------------------------------------------------------------------
+Ran 243 tests in 3.665s
+
+FAILED (failures=3)

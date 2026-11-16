@@ -1,0 +1,133 @@
+{
+  "time": "2026-11-05T13:39:54+00:00",
+  "status": "cpu-complete",
+  "sources": 13,
+  "positionwise_counts": {
+    "same_action": 17,
+    "same_tool_changed_argument": 9,
+    "different_tool_at_same_step": 9
+  },
+  "changed_sequences": 12,
+  "reorder_only_sequences": 4,
+  "details": [
+    {
+      "source_id": "train_0543",
+      "counts": {
+        "same_action": 2,
+        "same_tool_changed_argument": 1
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": false
+    },
+    {
+      "source_id": "train_0882",
+      "counts": {
+        "same_tool_changed_argument": 1
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": false
+    },
+    {
+      "source_id": "train_0042",
+      "counts": {
+        "different_tool_at_same_step": 2,
+        "same_action": 1
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": true
+    },
+    {
+      "source_id": "train_0103",
+      "counts": {
+        "different_tool_at_same_step": 2,
+        "same_action": 1
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": true
+    },
+    {
+      "source_id": "train_0571",
+      "counts": {
+        "same_action": 4,
+        "same_tool_changed_argument": 1
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": false
+    },
+    {
+      "source_id": "train_1157",
+      "counts": {
+        "same_action": 3,
+        "same_tool_changed_argument": 2
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": true
+    },
+    {
+      "source_id": "train_0484",
+      "counts": {
+        "same_action": 1,
+        "same_tool_changed_argument": 1
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": false
+    },
+    {
+      "source_id": "train_0707",
+      "counts": {
+        "different_tool_at_same_step": 3
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": false
+    },
+    {
+      "source_id": "train_0876",
+      "counts": {
+        "same_action": 2,
+        "different_tool_at_same_step": 2
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": true
+    },
+    {
+      "source_id": "train_1318",
+      "counts": {
+        "same_tool_changed_argument": 1,
+        "same_action": 1
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": false
+    },
+    {
+      "source_id": "train_0623",
+      "counts": {
+        "same_tool_changed_argument": 1
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": false
+    },
+    {
+      "source_id": "train_1695",
+      "counts": {
+        "same_action": 1,
+        "same_tool_changed_argument": 1
+      },
+      "same_action_sequence": false,
+      "same_action_multiset": false
+    },
+    {
+      "source_id": "train_0624",
+      "counts": {
+        "same_action": 1
+      },
+      "same_action_sequence": true,
+      "same_action_multiset": true
+    }
+  ],
+  "input_sha256": {
+    "outputs/v11-r41-mmr-render-cpu-01.json": "e08e20a5e238566b887213601373294a1d519656cf9668072884d33c435b3a1b",
+    "outputs/v11-r5-main-trajectories-01/trajectories.jsonl": "c8991c4294277f15ed1341012434cb9e90a9edccfcb89cbe96cb3ba59478ded0",
+    "outputs/v11-r3-expanded-curated-01/trajectories.jsonl": "2753a40ec65e80b1e883080035ca552f4a17c472caf8a8b3f630c767fd22ab36"
+  },
+  "scope": "Structured action equality only; different steps can reflect reordering, not different required tools or better semantics. Both trajectories previously replay/hash curated. Not a model-gain test."
+}

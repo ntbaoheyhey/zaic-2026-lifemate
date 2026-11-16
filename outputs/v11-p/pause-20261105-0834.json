@@ -1,0 +1,30 @@
+{
+  "id": "v11-p-pause-20261105-0834",
+  "time": "2026-11-05T08:37:04+07:00",
+  "user_paused": true,
+  "reason": "User needs to take Mac outside; pause task and save handoff",
+  "job": "v11-p-main-bm25-audio152-01",
+  "status": "interrupted-by-user",
+  "completed_predictions": 118,
+  "expected_predictions": 152,
+  "remaining": 34,
+  "P_processes_stopped": [
+    39883,
+    43159,
+    43160
+  ],
+  "shared_mac_lock_released": true,
+  "automation_A": "not-present-update-returned-does-not-exist; no replacement created",
+  "automation_local_inventory": "all existing LifeMate schedules PAUSED",
+  "kaggle_open_claims": [],
+  "kaggle_cancelled": false,
+  "preserved_files_sha256": {
+    "outputs/v11-p/v11-p-main-bm25-audio152-01.jsonl": "15a357d0bf2e8e1287c7dce28c8176dcc3efde0b6ca7bceb9c923acec034a28c",
+    "outputs/v11-p/v11-p-main-bm25-audio152-01.traces.jsonl": "8d201a72a3672c253c28acd3d90cd768ee3d9eae3010090b6db6c1522a266b94",
+    "outputs/v11-p/v11-p-main-bm25-audio152-01.asr.json": "7724ab1b4005b229d1180f31dd598895ede339aae7367113b1b773e9192f9864",
+    "outputs/v11-p/v11-p-main-bm25-audio152-01.run.json": "0e4145969140ce70958edd3a95888b3c2b956381b5142f9e4667bc094273be51"
+  },
+  "original_run_metadata": "Still says running because SIGTERM interrupted worker; treat this stop sidecar and supervisor as authoritative. Do not rewrite immutable old output.",
+  "quality_gate": "NOT_EVALUATED incomplete118/152; BEST unchanged",
+  "resume": "Wait explicit user resume. If same day, verify hashes/source/model/control before new output segment for34remaining and fresh aggregate. If different day, renew same-day paired control/screen; do not qualify mixed-day partial."
+}

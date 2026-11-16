@@ -1,0 +1,90 @@
+{
+  "time": "2026-11-05T18:20:31+07:00",
+  "plan": "research/lifemate/v11-p-research44-plan.json",
+  "score_sha256": "3f566bce489647f63f749eef9084ad98eb9ef8c4fa4bbf1750523faf2934582b",
+  "samples": 152,
+  "groups": {
+    "correct": {
+      "samples": 31,
+      "contribution_points": -1.118421052631579,
+      "improved": 0,
+      "regressed": 3
+    },
+    "wrong_tool": {
+      "samples": 52,
+      "contribution_points": 1.206140350877193,
+      "improved": 3,
+      "regressed": 1
+    },
+    "wrong_argument": {
+      "samples": 29,
+      "contribution_points": 1.112155388471178,
+      "improved": 3,
+      "regressed": 1
+    },
+    "extra_calls": {
+      "samples": 12,
+      "contribution_points": 0.9878863826232248,
+      "improved": 4,
+      "regressed": 2
+    },
+    "missing_read": {
+      "samples": 6,
+      "contribution_points": 0.4824561403508772,
+      "improved": 2,
+      "regressed": 0
+    },
+    "intent_or_incomplete": {
+      "samples": 12,
+      "contribution_points": 0.9210526315789473,
+      "improved": 2,
+      "regressed": 0
+    },
+    "false_empty": {
+      "samples": 8,
+      "contribution_points": 0.0,
+      "improved": 0,
+      "regressed": 0
+    },
+    "needs_clarification": {
+      "samples": 2,
+      "contribution_points": -0.4385964912280701,
+      "improved": 0,
+      "regressed": 1
+    }
+  },
+  "categories_after": {
+    "wrong_argument": 36,
+    "wrong_tool": 38,
+    "intent_or_incomplete": 13,
+    "correct": 37,
+    "extra_calls": 13,
+    "false_empty": 8,
+    "missing_read": 6,
+    "needs_clarification": 1
+  },
+  "false_empty": {
+    "new": [
+      "train_0966",
+      "train_1374",
+      "train_1449"
+    ],
+    "rescued": [
+      "train_1128",
+      "train_0482",
+      "train_1645"
+    ],
+    "persistent": [
+      "train_0940",
+      "train_1330",
+      "train_1478",
+      "train_1551",
+      "train_1168"
+    ]
+  },
+  "delta": 3.152673350041771,
+  "limitations": [
+    "Terminal Kaggle descriptive association, heuristic labels; no causal claim, no new threshold/recipe or public analysis.",
+    "Recomputed metrics for decomposition only; existing run decision and single experiment journal unchanged."
+  ]
+}

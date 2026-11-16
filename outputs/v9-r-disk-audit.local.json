@@ -1,0 +1,19 @@
+{
+  "mode": "dry-run",
+  "free_gib": 518.57,
+  "disk_policy": "NORMAL",
+  "violations": [],
+  "files": [],
+  "docker_commands": [
+    "docker system df",
+    "docker image ls --filter reference=*lifemate*",
+    "docker builder prune -f --keep-storage 15GB",
+    "docker image prune -f"
+  ],
+  "docker_note": "P only; inspect BEST and candidate before pruning; maximum two LifeMate images.",
+  "recovery_note": "Apply requires a retained identical copy; unique/remote-only artifacts require verified backup first.",
+  "docker": {
+    "status": "owned-by-P"
+  },
+  "df": "Filesystem   1G-blocks Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s1       926  382       518    43% 6556477 5437595240    0%   /System/Volumes/Data"
+}

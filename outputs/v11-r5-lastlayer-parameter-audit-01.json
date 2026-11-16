@@ -1,0 +1,257 @@
+{
+  "time": "2026-11-05T07:47:21+00:00",
+  "model_loaded": false,
+  "model_path": "models/v10-d-main-4bit",
+  "asr_path": "models/v7-b-asr2-8bit-01",
+  "base_parameter_count": 4337150976,
+  "asr_parameter_count": 801050624,
+  "planned_adapter_parameters": 239616,
+  "module_count": 7,
+  "budget": {
+    "llm_plus_adapter": 4337390592,
+    "total": 5138441216
+  },
+  "lora_plan": {
+    "fine_tune_type": "lora",
+    "num_layers": 1,
+    "lora_parameters": {
+      "rank": 4,
+      "scale": 1.0,
+      "dropout": 0.0,
+      "keys": [
+        "self_attn.q_proj",
+        "self_attn.k_proj",
+        "self_attn.v_proj",
+        "self_attn.o_proj",
+        "linear_attn.in_proj_qkv",
+        "linear_attn.in_proj_z",
+        "linear_attn.in_proj_a",
+        "linear_attn.in_proj_b",
+        "linear_attn.out_proj",
+        "mlp.gate_proj",
+        "mlp.up_proj",
+        "mlp.down_proj"
+      ]
+    },
+    "alpha": 4,
+    "scale_semantics": "MLX LoRALinear multiplies the update directly by scale; PEFT alpha/rank=32/16=2, not scale=32.",
+    "module_count": 7,
+    "modules_by_key": {
+      "mlp.down_proj": 1,
+      "mlp.gate_proj": 1,
+      "mlp.up_proj": 1,
+      "self_attn.k_proj": 1,
+      "self_attn.o_proj": 1,
+      "self_attn.q_proj": 1,
+      "self_attn.v_proj": 1
+    },
+    "planned_adapter_parameters": 239616,
+    "modules": [
+      {
+        "module": "language_model.model.layers.31.mlp.down_proj",
+        "layer": 31,
+        "key": "mlp.down_proj",
+        "logical_shape": [
+          2560,
+          9216
+        ],
+        "lora_a_shape": [
+          9216,
+          4
+        ],
+        "lora_b_shape": [
+          4,
+          2560
+        ],
+        "planned_parameters": 47104
+      },
+      {
+        "module": "language_model.model.layers.31.mlp.gate_proj",
+        "layer": 31,
+        "key": "mlp.gate_proj",
+        "logical_shape": [
+          9216,
+          2560
+        ],
+        "lora_a_shape": [
+          2560,
+          4
+        ],
+        "lora_b_shape": [
+          4,
+          9216
+        ],
+        "planned_parameters": 47104
+      },
+      {
+        "module": "language_model.model.layers.31.mlp.up_proj",
+        "layer": 31,
+        "key": "mlp.up_proj",
+        "logical_shape": [
+          9216,
+          2560
+        ],
+        "lora_a_shape": [
+          2560,
+          4
+        ],
+        "lora_b_shape": [
+          4,
+          9216
+        ],
+        "planned_parameters": 47104
+      },
+      {
+        "module": "language_model.model.layers.31.self_attn.k_proj",
+        "layer": 31,
+        "key": "self_attn.k_proj",
+        "logical_shape": [
+          1024,
+          2560
+        ],
+        "lora_a_shape": [
+          2560,
+          4
+        ],
+        "lora_b_shape": [
+          4,
+          1024
+        ],
+        "planned_parameters": 14336
+      },
+      {
+        "module": "language_model.model.layers.31.self_attn.o_proj",
+        "layer": 31,
+        "key": "self_attn.o_proj",
+        "logical_shape": [
+          2560,
+          4096
+        ],
+        "lora_a_shape": [
+          4096,
+          4
+        ],
+        "lora_b_shape": [
+          4,
+          2560
+        ],
+        "planned_parameters": 26624
+      },
+      {
+        "module": "language_model.model.layers.31.self_attn.q_proj",
+        "layer": 31,
+        "key": "self_attn.q_proj",
+        "logical_shape": [
+          8192,
+          2560
+        ],
+        "lora_a_shape": [
+          2560,
+          4
+        ],
+        "lora_b_shape": [
+          4,
+          8192
+        ],
+        "planned_parameters": 43008
+      },
+      {
+        "module": "language_model.model.layers.31.self_attn.v_proj",
+        "layer": 31,
+        "key": "self_attn.v_proj",
+        "logical_shape": [
+          1024,
+          2560
+        ],
+        "lora_a_shape": [
+          2560,
+          4
+        ],
+        "lora_b_shape": [
+          4,
+          1024
+        ],
+        "planned_parameters": 14336
+      }
+    ],
+    "excluded": [
+      "embedding",
+      "output head",
+      "norm",
+      "conv1d",
+      "vision"
+    ]
+  },
+  "base_tensor_headers": [
+    {
+      "file": "model.safetensors",
+      "bytes": 2367236474,
+      "header_sha256": "e1528ddbd07b36537991cd2c0c130d516fa2fe7112881b167b2a7e3ca188d599"
+    }
+  ],
+  "llm_audit": {
+    "directory": "v10-d-main-4bit",
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "quantization": {
+      "group_size": 64,
+      "bits": 4,
+      "mode": "affine"
+    },
+    "tensors": 924,
+    "dtype_counts": {
+      "F16": 675,
+      "U32": 249
+    },
+    "quantized_weight_tensors": 249,
+    "stored_tensor_elements": 657959936,
+    "unpacked_weight_and_other_elements": 4205751296,
+    "quantization_auxiliary_elements": 131399680,
+    "conservative_elements_including_auxiliary": 4337150976,
+    "declared_base_parameters": null,
+    "files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 2367236474,
+        "header_sha256": "e1528ddbd07b36537991cd2c0c130d516fa2fe7112881b167b2a7e3ca188d599"
+      }
+    ],
+    "interpretation": "Counts every stored float/integer element conservatively and reconstructs U32 affine packed weight dimensions; buffers/tied duplicates are not subtracted. Header hash is not a full weight-file checksum."
+  },
+  "asr_audit": {
+    "directory": "v7-b-asr2-8bit-01",
+    "repo_id": "Qwen/Qwen3-ASR-0.6B",
+    "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+    "quantization": {
+      "group_size": 64,
+      "bits": 8,
+      "mode": "affine"
+    },
+    "tensors": 1005,
+    "dtype_counts": {
+      "BF16": 808,
+      "U32": 197
+    },
+    "quantized_weight_tensors": 197,
+    "stored_tensor_elements": 354062336,
+    "unpacked_weight_and_other_elements": 782426112,
+    "quantization_auxiliary_elements": 18624512,
+    "conservative_elements_including_auxiliary": 801050624,
+    "declared_base_parameters": 938008576,
+    "files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 1006229426,
+        "header_sha256": "34d7815a56828ea585d8257fdebde83327bba30d18ca6c5ffb8dea856fb24dc9"
+      }
+    ],
+    "interpretation": "Counts every stored float/integer element conservatively and reconstructs U32 affine packed weight dimensions; buffers/tied duplicates are not subtracted. Header hash is not a full weight-file checksum."
+  },
+  "input_sha256": {
+    "models/v10-d-main-4bit/config.json": "8ab327d76d33b62e65eb233f300d0fdd5fd40c5bfad803143ffc00aa84f4b657",
+    "models/v7-b-asr2-8bit-01/config.json": "5d104a945fed08728ab010f12bf3ce5ab4d0794bba276d81bff5bd83ae9d2be0",
+    "scripts/prepare_lora_plan.py": "45aa484c2b14917e510691be5cf524b34569a2bc4df94fe219bb876e82c09a48",
+    "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f"
+  },
+  "scope": "Header-only conservative Mac parameters;not FP16deployment inventory,actual attached tensor audit still required."
+}

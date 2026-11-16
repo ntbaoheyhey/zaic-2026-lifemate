@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-05T08:17:01+00:00",
+  "query": "Inspect official MLX cross_entropy forward/autodiff precision after R7oneblock32initialloss parity failed0.001041688>0.001",
+  "question": "Is loss mismatch caused by materialized model logits or loss evaluation under autodiff? Compare same32tokens/fullmodel,raw and FP32loss;do not relax gate or advance lengths.",
+  "url": "https://raw.githubusercontent.com/ml-explore/mlx/v0.32.4/python/mlx/nn/losses.py",
+  "authors": "Apple / MLX maintainers",
+  "year": 2026,
+  "version": "0.32.4",
+  "quote": "loss = mx.fast.cross_entropy(logits, targets).astype(logits.dtype)",
+  "sha256": "221ce6a2395cddb065049bf66212620945e50a8f592bb131fa1c21b8341d8f31",
+  "matches_installed": true,
+  "scope": "Source precision branch motivates diagnostic;not proof of cause or fix."
+}

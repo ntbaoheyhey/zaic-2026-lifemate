@@ -1,0 +1,273 @@
+{
+  "time": "2026-11-05T12:42:26+07:00",
+  "plan": "research/lifemate/v11-p-research26-plan.json",
+  "plan_sha256": "47af780bdb833c50e750a8df74cea4788f1d1e47da53c4c5cf9562fb4a18dc93",
+  "score_sha256": "1cbdde562a4e820539aa2f9ec99d4d53c939b6484ee5d3dcdd8a888d44cd3a7a",
+  "samples": 152,
+  "score_delta_points": 5.863617376775272,
+  "control_category_groups": {
+    "correct": {
+      "samples": 37,
+      "improved": 0,
+      "regressed": 7,
+      "equal": 30,
+      "contribution_points": -3.5526315789473686,
+      "candidate_fully_correct": 30
+    },
+    "extra_calls": {
+      "samples": 18,
+      "improved": 4,
+      "regressed": 2,
+      "equal": 12,
+      "contribution_points": 0.9904970760233918,
+      "candidate_fully_correct": 3
+    },
+    "wrong_tool": {
+      "samples": 42,
+      "improved": 7,
+      "regressed": 0,
+      "equal": 35,
+      "contribution_points": 3.272243107769424,
+      "candidate_fully_correct": 3
+    },
+    "wrong_argument": {
+      "samples": 32,
+      "improved": 9,
+      "regressed": 3,
+      "equal": 20,
+      "contribution_points": 2.9605263157894735,
+      "candidate_fully_correct": 3
+    },
+    "missing_read": {
+      "samples": 5,
+      "improved": 1,
+      "regressed": 0,
+      "equal": 4,
+      "contribution_points": 0.6578947368421053,
+      "candidate_fully_correct": 1
+    },
+    "intent_or_incomplete": {
+      "samples": 10,
+      "improved": 3,
+      "regressed": 0,
+      "equal": 7,
+      "contribution_points": 1.973684210526316,
+      "candidate_fully_correct": 3
+    },
+    "false_empty": {
+      "samples": 7,
+      "improved": 0,
+      "regressed": 0,
+      "equal": 7,
+      "contribution_points": 0.0,
+      "candidate_fully_correct": 0
+    },
+    "needs_clarification": {
+      "samples": 1,
+      "improved": 0,
+      "regressed": 1,
+      "equal": 0,
+      "contribution_points": -0.4385964912280701,
+      "candidate_fully_correct": 0
+    }
+  },
+  "categories_after": {
+    "correct": 43,
+    "wrong_tool": 31,
+    "intent_or_incomplete": 15,
+    "wrong_argument": 28,
+    "extra_calls": 18,
+    "missing_read": 5,
+    "false_empty": 9,
+    "needs_clarification": 3
+  },
+  "false_empty": {
+    "new": [
+      "train_0966",
+      "train_1125",
+      "train_1084"
+    ],
+    "rescued": [
+      "train_1128"
+    ],
+    "persistent": [
+      "train_0294",
+      "train_1066",
+      "train_1270",
+      "train_1212",
+      "train_1551",
+      "train_1168"
+    ]
+  },
+  "transitions": [
+    {
+      "before": "correct",
+      "after": "correct",
+      "samples": 30
+    },
+    {
+      "before": "correct",
+      "after": "extra_calls",
+      "samples": 3
+    },
+    {
+      "before": "correct",
+      "after": "intent_or_incomplete",
+      "samples": 1
+    },
+    {
+      "before": "correct",
+      "after": "needs_clarification",
+      "samples": 1
+    },
+    {
+      "before": "correct",
+      "after": "wrong_argument",
+      "samples": 2
+    },
+    {
+      "before": "extra_calls",
+      "after": "correct",
+      "samples": 3
+    },
+    {
+      "before": "extra_calls",
+      "after": "extra_calls",
+      "samples": 12
+    },
+    {
+      "before": "extra_calls",
+      "after": "wrong_argument",
+      "samples": 1
+    },
+    {
+      "before": "extra_calls",
+      "after": "wrong_tool",
+      "samples": 2
+    },
+    {
+      "before": "false_empty",
+      "after": "false_empty",
+      "samples": 6
+    },
+    {
+      "before": "false_empty",
+      "after": "wrong_argument",
+      "samples": 1
+    },
+    {
+      "before": "intent_or_incomplete",
+      "after": "correct",
+      "samples": 3
+    },
+    {
+      "before": "intent_or_incomplete",
+      "after": "extra_calls",
+      "samples": 1
+    },
+    {
+      "before": "intent_or_incomplete",
+      "after": "intent_or_incomplete",
+      "samples": 6
+    },
+    {
+      "before": "missing_read",
+      "after": "correct",
+      "samples": 1
+    },
+    {
+      "before": "missing_read",
+      "after": "intent_or_incomplete",
+      "samples": 1
+    },
+    {
+      "before": "missing_read",
+      "after": "missing_read",
+      "samples": 3
+    },
+    {
+      "before": "needs_clarification",
+      "after": "wrong_tool",
+      "samples": 1
+    },
+    {
+      "before": "wrong_argument",
+      "after": "correct",
+      "samples": 3
+    },
+    {
+      "before": "wrong_argument",
+      "after": "extra_calls",
+      "samples": 1
+    },
+    {
+      "before": "wrong_argument",
+      "after": "false_empty",
+      "samples": 1
+    },
+    {
+      "before": "wrong_argument",
+      "after": "intent_or_incomplete",
+      "samples": 3
+    },
+    {
+      "before": "wrong_argument",
+      "after": "missing_read",
+      "samples": 1
+    },
+    {
+      "before": "wrong_argument",
+      "after": "wrong_argument",
+      "samples": 22
+    },
+    {
+      "before": "wrong_argument",
+      "after": "wrong_tool",
+      "samples": 1
+    },
+    {
+      "before": "wrong_tool",
+      "after": "correct",
+      "samples": 3
+    },
+    {
+      "before": "wrong_tool",
+      "after": "extra_calls",
+      "samples": 1
+    },
+    {
+      "before": "wrong_tool",
+      "after": "false_empty",
+      "samples": 2
+    },
+    {
+      "before": "wrong_tool",
+      "after": "intent_or_incomplete",
+      "samples": 4
+    },
+    {
+      "before": "wrong_tool",
+      "after": "missing_read",
+      "samples": 1
+    },
+    {
+      "before": "wrong_tool",
+      "after": "needs_clarification",
+      "samples": 2
+    },
+    {
+      "before": "wrong_tool",
+      "after": "wrong_argument",
+      "samples": 2
+    },
+    {
+      "before": "wrong_tool",
+      "after": "wrong_tool",
+      "samples": 27
+    }
+  ],
+  "limitations": [
+    "Fixed heuristic primary labels, not causal attribution. Groups may mask secondary errors.",
+    "Gold-only descriptive analysis; does not predict audio/Kaggle gains. No new inference or ToolEnv replay."
+  ]
+}

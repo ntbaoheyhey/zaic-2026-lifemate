@@ -1,0 +1,43 @@
+[
+  {
+    "command": "git apply --check .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch",
+    "exit_code": 0,
+    "log": "patch-check.log"
+  },
+  {
+    "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_argument_normalization.py",
+    "exit_code": 1,
+    "expected": "Regression reproduction before source correction: 32 failed subtests",
+    "log": "regression-before.log"
+  },
+  {
+    "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests",
+    "exit_code": 0,
+    "log": "unittest.log"
+  },
+  {
+    "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_argument_normalization.py",
+    "exit_code": 0,
+    "log": "regression-after.log"
+  },
+  {
+    "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_no_dev_leak.py",
+    "exit_code": 0,
+    "log": "no-dev-leak.log"
+  },
+  {
+    "command": ".venv/bin/ruff check .",
+    "exit_code": 0,
+    "log": "ruff-check.log"
+  },
+  {
+    "command": ".venv/bin/ruff format --check .",
+    "exit_code": 0,
+    "log": "ruff-format.log"
+  },
+  {
+    "command": "git diff --check",
+    "exit_code": 0,
+    "log": "diff-check.log"
+  }
+]

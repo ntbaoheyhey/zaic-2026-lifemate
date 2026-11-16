@@ -1,0 +1,96 @@
+{
+  "kind": "Filtered train-only ASR trajectories; no inference or replay",
+  "controller": "native",
+  "compact_tool_spec": false,
+  "counts": {
+    "train_dropped": 897,
+    "asr_lost_slots": 172,
+    "gold_absent_slots": 2268,
+    "train_kept": 129,
+    "train-heldout_dropped": 50,
+    "train-heldout_kept": 4
+  },
+  "groups": {
+    "train:has_write": {
+      "dropped": 708,
+      "kept": 20
+    },
+    "train:read_only": {
+      "kept": 35,
+      "dropped": 48
+    },
+    "train:ask_plus_action": {
+      "dropped": 104
+    },
+    "train:empty": {
+      "kept": 74
+    },
+    "train:ask_only": {
+      "dropped": 37
+    },
+    "train-heldout:ask_only": {
+      "dropped": 5
+    },
+    "train-heldout:has_write": {
+      "dropped": 40,
+      "kept": 1
+    },
+    "train-heldout:empty": {
+      "kept": 3
+    },
+    "train-heldout:ask_plus_action": {
+      "dropped": 4
+    },
+    "train-heldout:read_only": {
+      "dropped": 1
+    }
+  },
+  "tokens": {
+    "train": {
+      "count": 197,
+      "p50": 4178,
+      "p95": 6943,
+      "max": 9602,
+      "above_8192": 4
+    },
+    "train-heldout": {
+      "count": 5,
+      "p50": 3947,
+      "p95": 7715,
+      "max": 7715,
+      "above_8192": 0
+    }
+  },
+  "provenance": {
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-gold-trajectories-01/replay.jsonl": "8b5dbff9f69501bfdb95395aa6bbc9a9bbfea1601f117b608c15df442c0077ff",
+    "research/lifemate/p4-gold-export-audit-01.json": "9c4a850562e309d1cbda61dba93614731aa4ea12685d0f17185a47e2a997a512",
+    "outputs/p4-train-asr-01/checkpoint.json": "61092660f5f270dc1a823365756cbaff30b839c1bc303669fa40badf1fb5f505",
+    "/Users/bao/Documents/ChatGPT/zaic/scripts/build_asr_trajectories.py": "ba0623c0453ca688d8ff85c6912cbcc04f0c88335d0023d531a9bc30b03b8962",
+    "scripts/build_trajectories.py": "f9dc59291aadef14c1a44101c0af2803e8fc4a8d82ee14811229b0755ae84050",
+    "scripts/asr_slot_audit.py": "982c1b34555b03c1e7f9aeee34dc31a169512b30f9f032c16211b72d7bafa922",
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+    "src/lifemate/asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "src/lifemate/backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "src/lifemate/cli.py": "cf4d01dc375d55ef6c278fd98ebfe610606f8757e39942e1ae3edbd36f6bb071",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "src/lifemate/native_agent.py": "34b110e7e381a5ec77e211ddfb6f2ffaa0d0242123b437133e78ee9e1adbb5e3",
+    "src/lifemate/pipeline.py": "7c4655c52512f30956935d382c181eb7d1af6333bdadb718f376d0f655d7108d",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+    "models/qwen3.5-4b-4bit/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "models/qwen3.5-4b-4bit/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+    "models/qwen3.5-4b-4bit/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "models/qwen3.5-4b-4bit/download-manifest.json": "6176a12cf16e7992f116d163c2ef5802cb33d9be92bb0e34aff432ced7086651"
+  },
+  "g3_passed": false,
+  "remaining": [
+    "Final G1 renderer for gold and ASR",
+    "Combined causal export/leakage audit"
+  ]
+}

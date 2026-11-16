@@ -1,0 +1,58 @@
+unformatted: File would be reformatted
+  --> scripts/p11_mmr_quota.py:53:1
+   |
+52 |         while remaining:
+53 +
+54 |             def key(row):
+   |
+
+unformatted: File would be reformatted
+  --> tests/test_p11_mmr_quota.py:33:30
+   |
+32 |     def test_promotes_novel_demo_over_near_duplicate(self):
+   -         bank, rows = fixture([
+   -             ("nearest", "alarm morning", 10, 1),
+   -             ("duplicate", "alarm morning", 9, 1),
+   -             ("novel", "contact search", 8, 1),
+   -         ])
+33 +         bank, rows = fixture(
+34 +             [
+35 +                 ("nearest", "alarm morning", 10, 1),
+36 +                 ("duplicate", "alarm morning", 9, 1),
+37 +                 ("novel", "contact search", 8, 1),
+38 +             ]
+39 +         )
+40 |         with patch.object(DynamicBank, "candidates", return_value=rows) as parent:
+--------------------------------------------------------------------------------
+46 |     def test_empty_filter_runs_after_full_mmr_ranking(self):
+   -         bank, rows = fixture([
+   -             ("empty-nearest", "alarm", 10, 0),
+   -             ("empty-novel", "contacts", 9, 0),
+   -             ("call-contacts", "contacts", 8, 1),
+   -             ("call-calendar", "calendar", 7, 1),
+   -         ])
+47 +         bank, rows = fixture(
+48 +             [
+49 +                 ("empty-nearest", "alarm", 10, 0),
+50 +                 ("empty-novel", "contacts", 9, 0),
+51 +                 ("call-contacts", "contacts", 8, 1),
+52 +                 ("call-calendar", "calendar", 7, 1),
+53 +             ]
+54 +         )
+55 |         with patch.object(DynamicBank, "candidates", return_value=rows):
+--------------------------------------------------------------------------------
+64 |     def test_zero_scores_empty_vectors_and_ties_preserve_original_order(self):
+   -         bank, rows = fixture([
+   -             ("z", "", 0, 1), ("y", "", 0, 1), ("x", "", 0, 1),
+   -         ])
+65 +         bank, rows = fixture(
+66 +             [
+67 +                 ("z", "", 0, 1),
+68 +                 ("y", "", 0, 1),
+69 +                 ("x", "", 0, 1),
+70 +             ]
+71 +         )
+72 |         with patch.object(DynamicBank, "candidates", return_value=rows):
+   |
+
+2 files would be reformatted, 553 files already formatted

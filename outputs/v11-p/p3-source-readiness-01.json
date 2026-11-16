@@ -1,0 +1,71 @@
+{
+  "time": "2026-11-05T07:57:50.670033+07:00",
+  "status": "PASS",
+  "control": "outputs/kaggle/v9-p-main-control-source-01",
+  "export_metadata": "outputs/kaggle/v8-r-main-merge-fp16-02/results/merged-llm-fp16",
+  "best": "outputs/v11-p/p3-best-fp16-01.json",
+  "original_best": "outputs/BEST.json",
+  "asr_source": "outputs/kaggle/v9-p-main-control-source-01/asr-source.json",
+  "runtime_reference": "outputs/kaggle/v9-p-main-control-source-01/runtime-reference.json",
+  "inference_core_files_verified": 17,
+  "sanitized_inputs": 152,
+  "control_notebook_sha256": "b9242b716b8a50fcd05c2270924e469c6c1169c8b592cc0f8ea1653dcf10e566",
+  "export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+  "export_binding": {
+    "best_llm": {
+      "model_key": "qwen3.5-4b",
+      "precision": "float16",
+      "adapter": null,
+      "fine_tuned": true,
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "training_run": "v7-b-main-resume-01",
+      "training_run_sha256": "835f6d09084e8f769a20299c0829f98d631f2bff6b2dc9b541c9b8b33cffaec5",
+      "selected_checkpoint": "checkpoint-000200",
+      "handoff_id": "llm-ft-main-01",
+      "export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c"
+    },
+    "directory": "models/llm",
+    "export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+    "download_manifest_sha256": "60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b",
+    "files_sha256": {
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "model.safetensors": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+      "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "config.json": "c94cd026137f58191c3d2248ab3c862f4079e299c88f65f429710d9ae794274d",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    "parameters": 4539265536,
+    "license": "Apache-2.0"
+  },
+  "best_sha256": "cd236a3d80bc28ec4ebfe934bc0f2d5a44fcafe0685beb79083da9d4061c4248",
+  "original_best_sha256": "70efefccdd5db516f062e55b7a2f6037090f6e110b9cd3ba0e19770fdfdd21d0",
+  "measured_package_sha256": "0c3453ed10adad87e6cda453180802d2bffc88088728afe8158ee80b003adafc",
+  "cuda_llm_identity_keys_verified": [
+    "model_key",
+    "adapter",
+    "fine_tuned",
+    "base_model",
+    "base_revision",
+    "training_run",
+    "training_run_sha256",
+    "selected_checkpoint",
+    "export_run_sha256"
+  ],
+  "normalization": "Use exact measured V2 FP16 best_llm binding; checkpoint/export identity equals current Mac BEST. Legacy handoff_id alias follows sealed V2 binding; no live BEST mutation.",
+  "remaining": [
+    "Mac audio gates",
+    "final selected arms and fresh staging",
+    "CPU2 and preflight4 on final package",
+    "live account quota and source access",
+    "atomic Kaggle claim before private push"
+  ],
+  "gpu_job_started": false
+}

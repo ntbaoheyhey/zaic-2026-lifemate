@@ -1,0 +1,318 @@
+{
+  "id": "research8-repair-reach-01",
+  "time": "2026-11-05T08:14:24.367161+07:00",
+  "kind": "fixed-rule CPU replay and reach audit",
+  "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+  "source_sha256": "98a27ad6f495a0af34701082f5918df757137bc8141c2d6ab6b02f31e472f09c",
+  "arms": {
+    "main-e5-gold": {
+      "source": "outputs/v10-d/main-gold152-01.jsonl",
+      "prediction_sha256": "ae29ba2451bc55627dfb6813d2bc14e26d1a68b4170503bb967e5c66563f9a45",
+      "run_sha256": "be17f8feb7ebcd350d0206d4ab1648db1d8171e158c3f14b4d61b9777492d425",
+      "samples": 152,
+      "changed_call_samples": 1,
+      "changed_calls_by_tool": {
+        "contacts.search": 1
+      },
+      "wrong_argument_samples": 32,
+      "wrong_argument_samples_touched": 1,
+      "schema_rejections": 0,
+      "control_score": 31.469298245614027,
+      "replay_score": 31.469298245614027,
+      "paired": {
+        "samples": 152,
+        "delta_points": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 0,
+        "lower": 0,
+        "equal": 152,
+        "state_fixed": 0,
+        "state_regressed": 0
+      },
+      "valid_hashes": true,
+      "changes": [
+        {
+          "id": "train_0156",
+          "category": "wrong_argument",
+          "before": [
+            {
+              "name": "calendar.list_events",
+              "arguments": {}
+            },
+            {
+              "name": "calendar.update_event",
+              "arguments": {
+                "event_id": "evt_01",
+                "start": "2026-11-20T14:45:00+07:00",
+                "end": "2026-11-20T15:45:00+07:00"
+              }
+            },
+            {
+              "name": "contacts.search",
+              "arguments": {
+                "query": "bố"
+              }
+            },
+            {
+              "name": "sms.send",
+              "arguments": {
+                "contact_id": "c_02",
+                "content": "Con xin lỗi bố, họp phụ huynh mai giờ 14:45 thay vì 14:00."
+              }
+            }
+          ],
+          "after": [
+            {
+              "name": "calendar.list_events",
+              "arguments": {}
+            },
+            {
+              "name": "calendar.update_event",
+              "arguments": {
+                "event_id": "evt_01",
+                "start": "2026-11-20T14:45:00+07:00",
+                "end": "2026-11-20T15:45:00+07:00"
+              }
+            },
+            {
+              "name": "contacts.search",
+              "arguments": {
+                "query": "Bố"
+              }
+            },
+            {
+              "name": "sms.send",
+              "arguments": {
+                "contact_id": "c_02",
+                "content": "Con xin lỗi bố, họp phụ huynh mai giờ 14:45 thay vì 14:00."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "main-bm25-gold": {
+      "source": "outputs/v11-p/v11-p-main-bm25-gold152-01.jsonl",
+      "prediction_sha256": "036c1946e8e0f3df89fd35e00f370a45480cea9ea1be1658083c81b4ab7a1f6f",
+      "run_sha256": "ec49775f05c2bc241ac4c8161398c20ca7d3de364c1bba096baa4ab3f071aa55",
+      "samples": 152,
+      "changed_call_samples": 0,
+      "changed_calls_by_tool": {},
+      "wrong_argument_samples": 35,
+      "wrong_argument_samples_touched": 0,
+      "schema_rejections": 0,
+      "control_score": 37.44987468671678,
+      "replay_score": 37.44987468671678,
+      "paired": {
+        "samples": 152,
+        "delta_points": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 0,
+        "lower": 0,
+        "equal": 152,
+        "state_fixed": 0,
+        "state_regressed": 0
+      },
+      "valid_hashes": true,
+      "changes": []
+    },
+    "main-e5-audio": {
+      "source": "outputs/v10-d/main-audio152-01.jsonl",
+      "prediction_sha256": "eae67ebf613414ad87e0c6a20831df2c1074f008d235883ef0c11d242f4b9103",
+      "run_sha256": "a396cc2feb2c0f57a9d7eadc713a23113349e115bc4235b0000855c100a3d5a2",
+      "samples": 152,
+      "changed_call_samples": 2,
+      "changed_calls_by_tool": {
+        "contacts.search": 2
+      },
+      "wrong_argument_samples": 31,
+      "wrong_argument_samples_touched": 1,
+      "schema_rejections": 0,
+      "control_score": 23.863304093567248,
+      "replay_score": 24.082602339181282,
+      "paired": {
+        "samples": 152,
+        "delta_points": 0.2192982456140351,
+        "ci95": [
+          0.0,
+          0.6578947368421053
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 1,
+        "lower": 0,
+        "equal": 151,
+        "state_fixed": 0,
+        "state_regressed": 0
+      },
+      "valid_hashes": true,
+      "changes": [
+        {
+          "id": "train_0250",
+          "category": "wrong_argument",
+          "before": [
+            {
+              "name": "alarm.create",
+              "arguments": {
+                "time": "2026-11-22T07:30:00+07:00"
+              }
+            },
+            {
+              "name": "contacts.search",
+              "arguments": {
+                "query": "mẹ"
+              }
+            },
+            {
+              "name": "sys.ask_missing_info",
+              "arguments": {
+                "tool_name": "ewallet.transfer",
+                "params": [
+                  "amount"
+                ]
+              }
+            }
+          ],
+          "after": [
+            {
+              "name": "alarm.create",
+              "arguments": {
+                "time": "2026-11-22T07:30:00+07:00"
+              }
+            },
+            {
+              "name": "contacts.search",
+              "arguments": {
+                "query": "Mẹ"
+              }
+            },
+            {
+              "name": "sys.ask_missing_info",
+              "arguments": {
+                "tool_name": "ewallet.transfer",
+                "params": [
+                  "amount"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "train_0011",
+          "category": "extra_calls",
+          "before": [
+            {
+              "name": "ewallet.get_balance",
+              "arguments": {}
+            },
+            {
+              "name": "bill_payment.list_bills",
+              "arguments": {}
+            },
+            {
+              "name": "bill_payment.pay",
+              "arguments": {
+                "bill_id": "bill_03",
+                "source": "ewallet"
+              }
+            },
+            {
+              "name": "banking.get_balance",
+              "arguments": {}
+            },
+            {
+              "name": "bill_payment.pay",
+              "arguments": {
+                "bill_id": "bill_03",
+                "source": "bank"
+              }
+            },
+            {
+              "name": "contacts.search",
+              "arguments": {
+                "query": "bố"
+              }
+            },
+            {
+              "name": "sms.send",
+              "arguments": {
+                "contact_id": "c_01",
+                "content": "đã đóng tiền điện"
+              }
+            },
+            {
+              "name": "reminders.create",
+              "arguments": {
+                "content": "nộp tiền vào ví",
+                "time": "2026-11-10T20:00:00+07:00"
+              }
+            }
+          ],
+          "after": [
+            {
+              "name": "ewallet.get_balance",
+              "arguments": {}
+            },
+            {
+              "name": "bill_payment.list_bills",
+              "arguments": {}
+            },
+            {
+              "name": "bill_payment.pay",
+              "arguments": {
+                "bill_id": "bill_03",
+                "source": "ewallet"
+              }
+            },
+            {
+              "name": "banking.get_balance",
+              "arguments": {}
+            },
+            {
+              "name": "bill_payment.pay",
+              "arguments": {
+                "bill_id": "bill_03",
+                "source": "bank"
+              }
+            },
+            {
+              "name": "contacts.search",
+              "arguments": {
+                "query": "Bố"
+              }
+            },
+            {
+              "name": "sms.send",
+              "arguments": {
+                "contact_id": "c_01",
+                "content": "đã đóng tiền điện"
+              }
+            },
+            {
+              "name": "reminders.create",
+              "arguments": {
+                "content": "nộp tiền vào ví",
+                "time": "2026-11-10T20:00:00+07:00"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Replay freezes later LLM decisions; not live quality, latency or a rejection gate",
+    "No thresholds/rules chosen on dev-A; prior P4 live screen remains after P2",
+    "Audit of executed calls excludes unexecuted proposals rejected before repair"
+  ]
+}

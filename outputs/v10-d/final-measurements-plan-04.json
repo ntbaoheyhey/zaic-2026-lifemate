@@ -1,0 +1,283 @@
+{
+  "job": "d10-final-measurements-04",
+  "max_seconds": 6900,
+  "stages": [
+    {
+      "id": "main-oracle-sequence-part4-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "sequence",
+        "--offset",
+        "114",
+        "--limit",
+        "38",
+        "--output",
+        "outputs/v10-d/main-oracle-sequence-part4-03.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-part4-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-sequence-part4-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "main-oracle-sequence-merge-03",
+      "command": [
+        ".venv-full/bin/python",
+        "outputs/v10-d/merge_oracle_chunks.local.py",
+        "sequence",
+        "03"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-merge-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-sequence-03.jsonl"
+      ],
+      "minimum_remaining_seconds": 30
+    },
+    {
+      "id": "main-oracle-sequence-score-03",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnose_v10.py",
+        "arm",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--predictions",
+        "outputs/v10-d/main-oracle-sequence-03.jsonl",
+        "--output",
+        "outputs/v10-d/main-oracle-sequence-diagnosis-03.json"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-score-03.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-sequence-diagnosis-03.json"
+      ],
+      "minimum_remaining_seconds": 30
+    },
+    {
+      "id": "main-audio-part1-01",
+      "command": [
+        ".venv-full/bin/lifemate",
+        "infer",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--manifest",
+        "outputs/v10-d/dev-a-part1-01.json",
+        "--partition",
+        "dev-A",
+        "--split",
+        "train",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--block-repeated-calls",
+        "--fewshot-bank",
+        "outputs/e5-fewshot-bank-v4-02",
+        "--fewshot-token-budget",
+        "2048",
+        "--min-generation-seconds",
+        "3",
+        "--timeout",
+        "60",
+        "--max-steps",
+        "10",
+        "--max-tokens",
+        "256",
+        "--context-limit",
+        "16384",
+        "--output",
+        "outputs/v10-d/main-audio-part1-01.jsonl",
+        "--asr-model",
+        "models/v7-b-asr2-8bit-01",
+        "--asr-language",
+        "Vietnamese"
+      ],
+      "log": "outputs/v10-d/main-audio-part1-01.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-audio-part1-01.jsonl"
+      ],
+      "minimum_remaining_seconds": 2500
+    },
+    {
+      "id": "main-audio-part2-01",
+      "command": [
+        ".venv-full/bin/lifemate",
+        "infer",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--manifest",
+        "outputs/v10-d/dev-a-part2-01.json",
+        "--partition",
+        "dev-A",
+        "--split",
+        "train",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--block-repeated-calls",
+        "--fewshot-bank",
+        "outputs/e5-fewshot-bank-v4-02",
+        "--fewshot-token-budget",
+        "2048",
+        "--min-generation-seconds",
+        "3",
+        "--timeout",
+        "60",
+        "--max-steps",
+        "10",
+        "--max-tokens",
+        "256",
+        "--context-limit",
+        "16384",
+        "--output",
+        "outputs/v10-d/main-audio-part2-01.jsonl",
+        "--asr-model",
+        "models/v7-b-asr2-8bit-01",
+        "--asr-language",
+        "Vietnamese"
+      ],
+      "log": "outputs/v10-d/main-audio-part2-01.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-audio-part2-01.jsonl"
+      ],
+      "minimum_remaining_seconds": 2500
+    },
+    {
+      "id": "main-audio-part3-01",
+      "command": [
+        ".venv-full/bin/lifemate",
+        "infer",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--manifest",
+        "outputs/v10-d/dev-a-part3-01.json",
+        "--partition",
+        "dev-A",
+        "--split",
+        "train",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--block-repeated-calls",
+        "--fewshot-bank",
+        "outputs/e5-fewshot-bank-v4-02",
+        "--fewshot-token-budget",
+        "2048",
+        "--min-generation-seconds",
+        "3",
+        "--timeout",
+        "60",
+        "--max-steps",
+        "10",
+        "--max-tokens",
+        "256",
+        "--context-limit",
+        "16384",
+        "--output",
+        "outputs/v10-d/main-audio-part3-01.jsonl",
+        "--asr-model",
+        "models/v7-b-asr2-8bit-01",
+        "--asr-language",
+        "Vietnamese"
+      ],
+      "log": "outputs/v10-d/main-audio-part3-01.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-audio-part3-01.jsonl"
+      ],
+      "minimum_remaining_seconds": 2500
+    },
+    {
+      "id": "main-audio-part4-01",
+      "command": [
+        ".venv-full/bin/lifemate",
+        "infer",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--manifest",
+        "outputs/v10-d/dev-a-part4-01.json",
+        "--partition",
+        "dev-A",
+        "--split",
+        "train",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--block-repeated-calls",
+        "--fewshot-bank",
+        "outputs/e5-fewshot-bank-v4-02",
+        "--fewshot-token-budget",
+        "2048",
+        "--min-generation-seconds",
+        "3",
+        "--timeout",
+        "60",
+        "--max-steps",
+        "10",
+        "--max-tokens",
+        "256",
+        "--context-limit",
+        "16384",
+        "--output",
+        "outputs/v10-d/main-audio-part4-01.jsonl",
+        "--asr-model",
+        "models/v7-b-asr2-8bit-01",
+        "--asr-language",
+        "Vietnamese"
+      ],
+      "log": "outputs/v10-d/main-audio-part4-01.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-audio-part4-01.jsonl"
+      ],
+      "minimum_remaining_seconds": 2500
+    },
+    {
+      "id": "main-audio-merge-01",
+      "command": [
+        ".venv-full/bin/python",
+        "outputs/v10-d/merge_audio_chunks.local.py"
+      ],
+      "log": "outputs/v10-d/main-audio-merge-01.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-audio152-01.jsonl"
+      ],
+      "minimum_remaining_seconds": 30
+    },
+    {
+      "id": "main-audio-score-01",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnose_v10.py",
+        "arm",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--predictions",
+        "outputs/v10-d/main-audio152-01.jsonl",
+        "--output",
+        "outputs/v10-d/main-mac-audio-diagnosis-01.json"
+      ],
+      "log": "outputs/v10-d/main-audio-score-01.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-mac-audio-diagnosis-01.json"
+      ],
+      "minimum_remaining_seconds": 30
+    }
+  ],
+  "resume_from": "d10-main-oracle-chunks-03 budget_finished; 114/152 sequence complete; preserve all previous outputs"
+}

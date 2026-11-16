@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-05T18:53:13+07:00",
+  "question": "R35: how much baseline150 tool/argument demand has direct target exposure in the fixed32microbatch pilot?",
+  "control": "completed mainE5 heldout150, unchanged sampler2026",
+  "method": "heuristic taxonomy counts and exact gold tool/argument key overlap versus prior full/prefix32 exposure report; aggregate only; no causal label or tuning",
+  "inputs": [
+    "outputs/v11-r5-main-h150-complete-01/metrics.json",
+    "outputs/v11-r31-supervision-coverage-01.json"
+  ],
+  "next": "complete both fixed checkpoints; use exposure only to interpret final result, not to modify training"
+}

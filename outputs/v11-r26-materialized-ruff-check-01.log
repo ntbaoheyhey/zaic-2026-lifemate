@@ -1,0 +1,58 @@
+PLC0206 Extracting value from dictionary without calling `.items()`
+  --> tests/test_r11_materialized_prefix.py:92:21
+   |
+90 |                 self.assertEqual(a.keys(), b.keys())
+91 |                 self.assertTrue(any(mx.any(value != 0).item() for value in b.values()))
+92 |                 for key in a:
+   |                     ^^^^^^^^
+93 |                     np.testing.assert_allclose(
+94 |                         np.array(a[key]), np.array(b[key]), rtol=1e-5, atol=1e-6
+   |                                  ------
+95 |                     )
+96 |                 before = {k: np.array(v) for k, v in tree_flatten(model.parameters())}
+   |
+help: Use `for key, value in a.items()` instead
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> tests/test_r11_materialized_prefix.py:135:19
+    |
+133 |           for row in data.rows:
+134 |               row["source_id"] = row["id"]
+135 |           options = dict(
+    |  ___________________^
+136 | |             provenance={"scope": "CPU"},
+137 | |             updates=2,
+138 | |             checkpoint_steps=[1, 2],
+139 | |             accumulation=1,
+140 | |             peak_lr=1e-4,
+141 | |             forward_strategy="materialized-prefix",
+142 | |         )
+    | |_________^
+143 |           with tempfile.TemporaryDirectory() as directory:
+144 |               root = Path(directory)
+    |
+help: Rewrite as a literal
+    |
+134 |             row["source_id"] = row["id"]
+    -         options = dict(
+    -             provenance={"scope": "CPU"},
+    -             updates=2,
+    -             checkpoint_steps=[1, 2],
+    -             accumulation=1,
+    -             peak_lr=1e-4,
+    -             forward_strategy="materialized-prefix",
+    -         )
+135 +         options = {
+136 +             "provenance": {"scope": "CPU"},
+137 +             "updates": 2,
+138 +             "checkpoint_steps": [1, 2],
+139 +             "accumulation": 1,
+140 +             "peak_lr": 1e-4,
+141 +             "forward_strategy": "materialized-prefix",
+142 +         }
+143 |         with tempfile.TemporaryDirectory() as directory:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 2 errors.
+1 unsafe fix available with `--fix --unsafe-fixes`.

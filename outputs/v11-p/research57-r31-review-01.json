@@ -1,0 +1,292 @@
+{
+  "time": "2026-11-05T20:47:44+07:00",
+  "plan": "research/lifemate/v11-p-research57-plan.json",
+  "plan_sha256": "8af982a30423f566b9c32329978fe69a4cc036ffca16648897c625f4e88c8c4e",
+  "verified_input_sha256": {
+    "outputs/v11-r41-mmr-render-cpu-01.json": "e08e20a5e238566b887213601373294a1d519656cf9668072884d33c435b3a1b",
+    "outputs/v11-r5-main-trajectories-01/trajectories.jsonl": "c8991c4294277f15ed1341012434cb9e90a9edccfcb89cbe96cb3ba59478ded0",
+    "outputs/v11-r3-expanded-curated-01/trajectories.jsonl": "2753a40ec65e80b1e883080035ca552f4a17c472caf8a8b3f630c767fd22ab36"
+  },
+  "script_sha256": "a4ef96862aedd02f49a40529af34268d5422992e878a33c93e441eb822586750",
+  "sources": 13,
+  "counts": {
+    "changed_action_multiset": 8,
+    "changed_tool_multiset": 0,
+    "reorder_only": 4,
+    "identical": 1
+  },
+  "tool_frequency": {
+    "control": {
+      "smart_home.get_status": 3,
+      "home_automation.create_rule": 2,
+      "smart_home.light_set": 3,
+      "email.create_draft": 1,
+      "alarm.create": 3,
+      "contacts.search": 2,
+      "sys.ask_missing_info": 2,
+      "home_security.list_alerts": 1,
+      "door_lock.list_locks": 1,
+      "door_lock.set_lock": 1,
+      "chat_ott.list_chats": 1,
+      "chat_ott.send_message": 1,
+      "household_chores.list_chores": 1,
+      "household_chores.assign": 2,
+      "video_meeting.create": 1,
+      "calendar.list_events": 1,
+      "calendar.update_event": 1,
+      "music.list_tracks": 1,
+      "music.play": 1,
+      "podcast_radio.search": 1,
+      "podcast_radio.queue": 1,
+      "lottery.get_results": 1,
+      "shopping_list.add": 1,
+      "medication.list": 1,
+      "reminders.create": 1
+    },
+    "r3": {
+      "smart_home.get_status": 3,
+      "home_automation.create_rule": 2,
+      "smart_home.light_set": 3,
+      "email.create_draft": 1,
+      "contacts.search": 2,
+      "alarm.create": 3,
+      "sys.ask_missing_info": 2,
+      "home_security.list_alerts": 1,
+      "door_lock.list_locks": 1,
+      "door_lock.set_lock": 1,
+      "chat_ott.list_chats": 1,
+      "chat_ott.send_message": 1,
+      "household_chores.list_chores": 1,
+      "household_chores.assign": 2,
+      "calendar.list_events": 1,
+      "calendar.update_event": 1,
+      "video_meeting.create": 1,
+      "music.list_tracks": 1,
+      "podcast_radio.search": 1,
+      "music.play": 1,
+      "podcast_radio.queue": 1,
+      "lottery.get_results": 1,
+      "shopping_list.add": 1,
+      "medication.list": 1,
+      "reminders.create": 1
+    }
+  },
+  "details": [
+    {
+      "source_id": "train_0543",
+      "category": "changed_action_multiset",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 1,
+      "added_calls": 1,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": [
+        {
+          "tool": "home_automation.create_rule",
+          "field": "title",
+          "old_type": "str",
+          "new_type": "str"
+        }
+      ]
+    },
+    {
+      "source_id": "train_0882",
+      "category": "changed_action_multiset",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 1,
+      "added_calls": 1,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "subject",
+          "old_type": "str",
+          "new_type": "str"
+        }
+      ]
+    },
+    {
+      "source_id": "train_0042",
+      "category": "reorder_only",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 0,
+      "added_calls": 0,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": []
+    },
+    {
+      "source_id": "train_0103",
+      "category": "reorder_only",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 0,
+      "added_calls": 0,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": []
+    },
+    {
+      "source_id": "train_0571",
+      "category": "changed_action_multiset",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 1,
+      "added_calls": 1,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "old_type": "str",
+          "new_type": "str"
+        }
+      ]
+    },
+    {
+      "source_id": "train_1157",
+      "category": "reorder_only",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 0,
+      "added_calls": 0,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": []
+    },
+    {
+      "source_id": "train_0484",
+      "category": "changed_action_multiset",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 1,
+      "added_calls": 1,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": [
+        {
+          "tool": "home_automation.create_rule",
+          "field": "title",
+          "old_type": "str",
+          "new_type": "str"
+        }
+      ]
+    },
+    {
+      "source_id": "train_0707",
+      "category": "changed_action_multiset",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 1,
+      "added_calls": 1,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": [
+        {
+          "tool": "video_meeting.create",
+          "field": "title",
+          "old_type": "str",
+          "new_type": "str"
+        }
+      ]
+    },
+    {
+      "source_id": "train_0876",
+      "category": "reorder_only",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 0,
+      "added_calls": 0,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": []
+    },
+    {
+      "source_id": "train_1318",
+      "category": "changed_action_multiset",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 1,
+      "added_calls": 1,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": [
+        {
+          "tool": "alarm.create",
+          "field": "label",
+          "old_type": "str",
+          "new_type": "str"
+        }
+      ]
+    },
+    {
+      "source_id": "train_0623",
+      "category": "changed_action_multiset",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 1,
+      "added_calls": 1,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": [
+        {
+          "tool": "shopping_list.add",
+          "field": "name",
+          "old_type": "str",
+          "new_type": "str"
+        }
+      ]
+    },
+    {
+      "source_id": "train_1695",
+      "category": "changed_action_multiset",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 1,
+      "added_calls": 1,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "old_type": "str",
+          "new_type": "str"
+        }
+      ]
+    },
+    {
+      "source_id": "train_0624",
+      "category": "identical",
+      "same_item": true,
+      "same_recorded_replay_hash": true,
+      "removed_calls": 0,
+      "added_calls": 0,
+      "changed_tool_multiset": false,
+      "single_call_argument_changes": []
+    }
+  ],
+  "frozen_renderer_summary": {
+    "sources_tested": 15,
+    "both_fit_sources": 13,
+    "excluded_sources": [
+      "train_0833",
+      "train_1200"
+    ],
+    "pairs_per_arm": 48,
+    "target_tokens_per_arm": 1502,
+    "changed_target_steps": 20,
+    "historical_novel_call_pairs": 26,
+    "prompt_tokens_per_arm": {
+      "control": 319630,
+      "r3": 319973
+    }
+  },
+  "model_loaded": false,
+  "actual_calls_executed": 0,
+  "decision": "not-ready-for-P-model-confirmation",
+  "remaining": [
+    "R-owned full common/no-call MMR dataset not prepared",
+    "R-owned fixed full-block exposure sampler not prepared",
+    "No treatment-vs-control-vs-main heldout agent gain"
+  ],
+  "limitations": [
+    "Recorded replay hashes matched; no fresh replay performed",
+    "Exact action equality is not a semantic correctness score",
+    "13 fixed train sources do not establish generalization",
+    "No R files, state, job or model modified"
+  ]
+}

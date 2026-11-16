@@ -1,0 +1,84 @@
+{
+  "id": "r-main-ft-01",
+  "created": "2026-11-04T18:38:58+07:00",
+  "kind": "llm",
+  "description": "Main LLM FP16 from completed train epoch307, checkpoint200 selected by train-heldout loss; verified124 merged layers; keep ASR2.",
+  "flags": [
+    "--block-repeated-calls",
+    "--fewshot-token-budget",
+    "2048",
+    "--min-generation-seconds",
+    "3"
+  ],
+  "kaggle_source": {
+    "account": "acc8",
+    "ref": "gianghuongtruong/notebook-zaic26-v8-r-main-merge-fp16-02",
+    "version": 1,
+    "path": "merged-llm-fp16",
+    "private": true
+  },
+  "hash": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+  "needs": "DRAFT: training matched C1+L3+E5; R1 full150 result must be recorded before ready handoff. No fewshot0 promotion from loss/smoke.",
+  "evidence": {
+    "id": "v8-r-main-common48-01",
+    "at": "2026-11-04T18:37:44+07:00",
+    "session": "R",
+    "platform": "kaggle",
+    "gpu": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "dtype": "torch.float16",
+    "status": "COMPLETE",
+    "quality_measured": false,
+    "partition": "original-train-common-heldout",
+    "examples": 48,
+    "completion_tokens": 1262,
+    "processed_tokens_sha256": "391164502c13c5994077fe2d40f328ecc23799becd322c0fab8aa988c039df48",
+    "main_loss": 0.0697934305391377,
+    "fast_loss": 0.0884407937422741,
+    "comparable": true,
+    "run_sha256": "308e77a7080c7b569215506cda7cdc44f0eb7f214f86a8682fc7835aa848dafb",
+    "gpu_hours_actual": 0.16,
+    "quota_hours_remaining": 25.24,
+    "results_verified": true
+  },
+  "status": "draft-awaiting-R1",
+  "model_id": "llm-ft-main-01",
+  "metadata_directory": "outputs/kaggle/v8-r-main-merge-fp16-02/results/merged-llm-fp16",
+  "download_manifest_sha256": "60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b",
+  "files_sha256": {
+    "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "model.safetensors": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+    "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+    "config.json": "c94cd026137f58191c3d2248ab3c862f4079e299c88f65f429710d9ae794274d",
+    "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+    "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+  },
+  "selected_checkpoint": "checkpoint-000200",
+  "training_run": "v7-b-main-resume-01",
+  "training_run_sha256": "835f6d09084e8f769a20299c0829f98d631f2bff6b2dc9b541c9b8b33cffaec5",
+  "checkpoint_sha256": {
+    "adapter_model.safetensors": "287d7c4ef0b21855ff12873f4f037c206e199f39203858e03afe774327242007",
+    "adapter_config.json": "2d03b6aac2dae8f5c1df1727c36e58ef97e129a56b307a8a3413aaa807ac1894",
+    "training.pt": "e769559391cdff8cf2696cdddc2f1c099eeaa1cac41128569db084a48f1702a9",
+    "progress.json": "3b90976f84cc77ac0dca3f940a989c82801c8da8004a4da05507efa8d2331427"
+  },
+  "base_model": "Qwen/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "tensor_elements": 4539265536,
+  "combined_with_declared_asr": 5477274112,
+  "quality_gate_passed": false,
+  "requested_submission": "user-main-ft-submission-01",
+  "integration_check": {
+    "P_export_binding": "PASS with real export metadata",
+    "model_loaded": false,
+    "P_files_changed": false
+  }
+}

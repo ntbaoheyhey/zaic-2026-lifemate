@@ -1,0 +1,74 @@
+{
+  "created_at": "2026-11-05T11:27:17+07:00",
+  "samples": 152,
+  "timeouts": [
+    {
+      "id": "train_0311",
+      "stop_reason": "hard_timeout",
+      "elapsed_seconds": 30.281456472000173,
+      "watchdog_seconds": 30.0,
+      "deadline_overrun_seconds": 0.28145647200017265,
+      "actual_calls_complete": true,
+      "tool_completion_known": true,
+      "state_hash_known": true,
+      "actual_call_count": 4,
+      "event_count": 0,
+      "asr_seconds_available": false,
+      "agent_seconds_available": false
+    },
+    {
+      "id": "train_0011",
+      "stop_reason": "hard_timeout",
+      "elapsed_seconds": 30.285604915000476,
+      "watchdog_seconds": 30.0,
+      "deadline_overrun_seconds": 0.28560491500047647,
+      "actual_calls_complete": true,
+      "tool_completion_known": true,
+      "state_hash_known": true,
+      "actual_call_count": 6,
+      "event_count": 0,
+      "asr_seconds_available": false,
+      "agent_seconds_available": false
+    },
+    {
+      "id": "train_0201",
+      "stop_reason": "hard_timeout",
+      "elapsed_seconds": 30.255227773000115,
+      "watchdog_seconds": 30.0,
+      "deadline_overrun_seconds": 0.2552277730001151,
+      "actual_calls_complete": true,
+      "tool_completion_known": true,
+      "state_hash_known": true,
+      "actual_call_count": 4,
+      "event_count": 0,
+      "asr_seconds_available": false,
+      "agent_seconds_available": false
+    }
+  ],
+  "all_timeout_calls_complete": true,
+  "all_timeout_state_known": true,
+  "retained_artifact_count": 26,
+  "retained_watchdog_journals": [],
+  "frozen_source_sha256": {
+    "outputs/v11-p/research20-frozen-submission_runtime.py": "ff64619b10055635cce9a5db977ee269471c76cc4ba6a91e0f6e123588769312",
+    "outputs/v11-p/research20-frozen-submission_entrypoint.py": "5cf9e5bb18e3453516e8f5c3dc1f22743a77943a395be1f26e7901d27dfce52c"
+  },
+  "source_retrieval_commits": {
+    "submission_runtime.py": "44707f6220a7aed131d3b26636a72ce9999e5a8e",
+    "submission_entrypoint.py": "e8cc5faddf8be3e33f321c1bc28cdac037af37cc"
+  },
+  "input_sha256": {
+    "outputs/v10-d/v2-results/paired-main/audio152-main-e5.jsonl": "fe417536b88603dcf7f290cc234502fb0d816970e33d1c31c50ce81f1620ef9c",
+    "outputs/v10-d/v2-results/paired-main/audio152-main-e5.traces.jsonl": "b22c5206bbbc7a5e0e0d46ea64fbe810c0c3731bd2b90fe1da88a82a06b69385",
+    "outputs/v10-d/v2-results/paired-main/audio152-main-e5.run.json": "d0aac0f5890fb045255571935c22f12a6a94fae7c9bd5d8c91ec23ee4cec80ea",
+    "outputs/v10-d/v2-results/paired-main/audio152-main-e5.summary.json": "bf3b031af58f0a0c12c93d7bd51aa575d6d22e595fba3b630445b4f413509319"
+  },
+  "upper_bound_timeout_only_score_gain_points": 1.9736842105263157,
+  "finding": "Exact frozen watchdog serializes calls/state but emits empty event trace after timeout. Retained local outputs do not contain per-attempt journals. Completed actual calls and known state are trustworthy; ASR/LLM/kernel breakdown or timeout cause cannot be reconstructed.",
+  "decision": "No new latency arm: fixing only these3timeouts yields at most1.973684points on this set, before collateral changes; continue P2/P3 and dedicated CUDA/A30 verification later.",
+  "limitations": [
+    "Bound assumes only timed-out rows change and each reaches perfect score; no achievable gain claim",
+    "No Mac-to-T4/A30 latency inference",
+    "No model rerun, source edit, gate/BEST change"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-06T06:43:12+07:00",
+  "report": "outputs/v13-eng/t033-launch-01/terminal-summary.json",
+  "report_sha256": "793b13e9158196a93c738763eaede875e8069a95bf88ef1f68729ebd585e7713",
+  "status": "KernelWorkerStatus.COMPLETE",
+  "files": 13,
+  "bytes": 26993482,
+  "gpu_h": 0.3735925000000009,
+  "all_available_checks_pass": false,
+  "passed_finite_protocol": true,
+  "diagnosis": {
+    "classification": "repeated_computation_or_untracked_state",
+    "contributors": [
+      "repeated_computation_or_untracked_state"
+    ],
+    "failed_comparisons": [
+      "A1-B1",
+      "A1-C1",
+      "A2-B2",
+      "A2-C2",
+      "gradients-A1-B1",
+      "gradients-A1-C1",
+      "gradients-A2-B2",
+      "gradients-A2-C2"
+    ],
+    "quality_claim": false,
+    "readiness_pass_granted": false
+  },
+  "first_observed_mismatch": "gradients-A1-B1",
+  "error": null,
+  "interpretation": "Diagnostic measurements only; independent ARCH review required. No readiness, tolerance, kernel attribution or training approval."
+}

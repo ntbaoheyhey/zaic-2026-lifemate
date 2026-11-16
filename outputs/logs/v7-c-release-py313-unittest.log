@@ -1,0 +1,51 @@
+.............................................................................................................................................................................EE..............................EE..........usage: python -m unittest [-h]
+                          {split,infer,evaluate,transcribe,asr-evaluate} ...
+python -m unittest: error: --current-read-prompt supports --controller native only
+......./opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 81867 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.............................................................................................................................................................................................................................................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+................................
+======================================================================
+ERROR: test_explicit_fp16_stays_fixed_on_ampere_and_unsupported_bf16_fails (test_cuda_dtype.CudaDtypeTests.test_explicit_fp16_stays_fixed_on_ampere_and_unsupported_bf16_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/deploy/tests/test_cuda_dtype.py", line 29, in test_explicit_fp16_stays_fixed_on_ampere_and_unsupported_bf16_fails
+    self.assertEqual(cuda_dtype(torch, precision="float16"), "fp16")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cuda_dtype() got an unexpected keyword argument 'precision'
+
+======================================================================
+ERROR: test_llm_and_asr_load_with_requested_fp16_on_ampere (test_cuda_dtype.CudaDtypeTests.test_llm_and_asr_load_with_requested_fp16_on_ampere)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/deploy/tests/test_cuda_dtype.py", line 63, in test_llm_and_asr_load_with_requested_fp16_on_ampere
+    TransformersBackend("synthetic-llm", precision="float16")
+TypeError: TransformersBackend.__init__() got an unexpected keyword argument 'precision'
+
+======================================================================
+ERROR: test_exact_boundary_keeps_tail_and_reuses_it_without_crossing_header (test_cuda_prefix_cache.CudaPrefixCacheTests.test_exact_boundary_keeps_tail_and_reuses_it_without_crossing_header)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/deploy/tests/test_cuda_prefix_cache.py", line 37, in test_exact_boundary_keeps_tail_and_reuses_it_without_crossing_header
+    CudaPrefixCache(4, exact_boundary=True),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CudaPrefixCache.__init__() got an unexpected keyword argument 'exact_boundary'
+
+======================================================================
+ERROR: test_exact_boundary_leaves_one_generation_token_and_resets_on_changed_prefix (test_cuda_prefix_cache.CudaPrefixCacheTests.test_exact_boundary_leaves_one_generation_token_and_resets_on_changed_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/deploy/tests/test_cuda_prefix_cache.py", line 61, in test_exact_boundary_leaves_one_generation_token_and_resets_on_changed_prefix
+    CudaPrefixCache(4, exact_boundary=True),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CudaPrefixCache.__init__() got an unexpected keyword argument 'exact_boundary'
+
+----------------------------------------------------------------------
+Ran 497 tests in 6.076s
+
+FAILED (errors=4)

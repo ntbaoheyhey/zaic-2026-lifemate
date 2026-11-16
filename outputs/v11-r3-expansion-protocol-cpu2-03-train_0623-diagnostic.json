@@ -1,0 +1,71 @@
+{
+  "metric": {
+    "id": "train_0623",
+    "score": 0.0,
+    "state_match": false,
+    "hash_valid": true,
+    "schema_rejections": 0,
+    "timed_out": false,
+    "score_with_recorded_timeouts": 0.0,
+    "execution_error": true,
+    "matched_calls": 0,
+    "call_f1_ignoring_state": 0.0,
+    "has_history": true,
+    "stop_reason": "backend_error",
+    "predicted_calls": 0,
+    "gold_calls": 1,
+    "elapsed_seconds": 0.0149
+  },
+  "trace": {
+    "elapsed_seconds": 0.0149,
+    "stop_reason": "backend_error",
+    "timed_out": false,
+    "executed_call_count": 0,
+    "terminal_generation": {
+      "finish_reason": "stop",
+      "generated_tokens": null,
+      "prefill_seconds": null,
+      "generate_seconds": null
+    },
+    "generation_turn_budget": 10,
+    "call_budget": 10,
+    "trace": [
+      {
+        "step": 0,
+        "error": "AttributeError: 'NativeBackend' object has no attribute 'context_limit'",
+        "finish_reason": "stop",
+        "generated_tokens": null,
+        "prefill_seconds": null,
+        "generate_seconds": null,
+        "executed_call_count": 0
+      }
+    ],
+    "agent_elapsed_seconds": 0.0147,
+    "asr_seconds": 0.0,
+    "asr_segments": [],
+    "controller": "native",
+    "execution_error": true,
+    "timing_scope": "agent-only",
+    "fewshot": {
+      "bank": {
+        "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+        "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+      },
+      "token_budget": 2048,
+      "turns": []
+    },
+    "tool_filter": {
+      "mode": "oracle-training-only",
+      "selected_tools": [
+        "shopping_list.add",
+        "sys.ask_missing_info"
+      ],
+      "seconds": 6.26669789198786e-05
+    }
+  },
+  "prediction": {
+    "tool_calls": [],
+    "state_hash": "a4f93af35197295fdb401beb439dad7456801302d8d25a170c0455b0a773ab7e"
+  }
+}

@@ -1,0 +1,485 @@
+[
+  {
+    "id": "train_0973",
+    "cue": "altered",
+    "gold_cue": "tám giờ đem trả",
+    "asr_cue": "tám giờ đêm trả",
+    "requirement": "local-clock-and-daypart",
+    "note": "ASR introduces a night-time marker where gold has the verb bring; predicted 20:00 is consistent with that changed cue, without proving causality.",
+    "field_count": 1,
+    "clock_preserved": true,
+    "current_time": "2026-11-14T06:45:00+07:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "gold_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nChiếc điện cho tôi, tôi chạy giao mấy mối cho kịp. Giữ thêm chiếc thường cho Tí đạp theo, rồi nhắc tôi tám giờ đem trả xe nha.",
+    "asr_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nChích điện cho tôi, tôi chạy giao mấy mối cho kịp, giữ thêm chiếc thường cho tý đạp theo, rồi nhắc tôi tám giờ đêm trả xe nha.",
+    "fields": [
+      {
+        "id": "train_0973",
+        "call_index": 2,
+        "key": "time",
+        "tool": "reminders.create",
+        "value": "2026-11-14T20:00:00+07:00",
+        "gold": "2026-11-14T08:00:00+07:00",
+        "former_correct": false,
+        "generation_step": 2,
+        "selected_sources": [
+          "train_0554",
+          "train_0743",
+          "train_1403"
+        ],
+        "exact_demo_matches": [],
+        "exact_new_demo_matches": [],
+        "in_real_context": false,
+        "in_prior_tool_results": false,
+        "hhmm": "20:00",
+        "hhmm_demo_matches": [],
+        "hhmm_new_demo_matches": [],
+        "hhmm_in_real_context": false
+      }
+    ],
+    "prior_results": [
+      {
+        "step": 0,
+        "tool": "bike_rental.reserve",
+        "result": {
+          "ok": true,
+          "reservation": {
+            "id": "brs_01",
+            "bike_id": "bike_7299",
+            "station": "Trạm Chợ nổi Cái Răng",
+            "status": "reserved"
+          }
+        }
+      },
+      {
+        "step": 1,
+        "tool": "bike_rental.reserve",
+        "result": {
+          "ok": true,
+          "reservation": {
+            "id": "brs_02",
+            "bike_id": "bike_764",
+            "station": "Trạm Chợ nổi Cái Răng",
+            "status": "reserved"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0482",
+    "cue": "altered",
+    "gold_cue": "đúng giờ trên lịch",
+    "asr_cue": "đúng giờ chín rưỡi",
+    "requirement": "copy-event-time-from-history",
+    "note": "ASR changes referential schedule cue to a clock expression; predicted19:30 also differs from literal9:30, so not a pure demonstrated ASR cause.",
+    "field_count": 1,
+    "clock_preserved": true,
+    "current_time": "2026-09-25T09:00:00+07:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "gold_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nỪ, em xem lại lịch hôm đó cho chắc rồi mở phòng họp online đúng giờ trên lịch luôn nhé.",
+    "asr_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nỪ, em xem nào, để hôm đó cho chắc là mở phòng họp online đúng giờ chín rưỡi luôn nhé.",
+    "fields": [
+      {
+        "id": "train_0482",
+        "call_index": 0,
+        "key": "start",
+        "tool": "video_meeting.create",
+        "value": "2026-10-01T19:30:00+07:00",
+        "gold": "2026-10-01T16:00:00+07:00",
+        "former_correct": false,
+        "generation_step": 0,
+        "selected_sources": [
+          "train_0612",
+          "train_0606",
+          "train_0903"
+        ],
+        "exact_demo_matches": [],
+        "exact_new_demo_matches": [],
+        "in_real_context": false,
+        "in_prior_tool_results": false,
+        "hhmm": "19:30",
+        "hhmm_demo_matches": [
+          "train_0903"
+        ],
+        "hhmm_new_demo_matches": [
+          "train_0903"
+        ],
+        "hhmm_in_real_context": false
+      }
+    ],
+    "prior_results": []
+  },
+  {
+    "id": "train_0311",
+    "cue": "altered",
+    "gold_cue": "trước lúc xe tới 15 phút",
+    "asr_cue": "trước 6 giờ sáng tới, với 5 phút",
+    "requirement": "chained-duration-subtraction",
+    "note": "Final reminder offset corrupted; earlier45-minute ride cue survives and ride schedule13:45 was correct.",
+    "field_count": 1,
+    "clock_preserved": true,
+    "current_time": "2026-11-14T09:00:00+07:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "gold_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nGọi ô tô 4 chỗ từ công ty đến chỗ hẹn cà phê với Minh chiều nay, đón trước giờ hẹn 45 phút, nhắc tôi mang laptop trước lúc xe tới 15 phút.",
+    "asr_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nGọi ô tô 4 chỗ từ công ty đến chỗ hẹn cà phê với Minh chiều nay, đón trước giờ hẹn 45 phút, nhắc tôi mang laptop trước 6 giờ sáng tới, với 5 phút.",
+    "fields": [
+      {
+        "id": "train_0311",
+        "call_index": 2,
+        "key": "time",
+        "tool": "reminders.create",
+        "value": "2026-11-14T06:05:00+07:00",
+        "gold": "2026-11-14T13:30:00+07:00",
+        "former_correct": false,
+        "generation_step": 2,
+        "selected_sources": [
+          "train_0193",
+          "train_0076",
+          "train_0860"
+        ],
+        "exact_demo_matches": [],
+        "exact_new_demo_matches": [],
+        "in_real_context": false,
+        "in_prior_tool_results": false,
+        "hhmm": "06:05",
+        "hhmm_demo_matches": [],
+        "hhmm_new_demo_matches": [],
+        "hhmm_in_real_context": false
+      }
+    ],
+    "prior_results": [
+      {
+        "step": 0,
+        "tool": "calendar.list_events",
+        "result": {
+          "ok": true,
+          "events": [
+            {
+              "id": "evt_01",
+              "title": "hẹn cà phê với Minh",
+              "start": "2026-11-14T14:30:00+07:00",
+              "end": "2026-11-14T15:30:00+07:00",
+              "location": "Cà phê Mộc, 15 Trần Phú, Hải Châu, Đà Nẵng",
+              "status": "confirmed"
+            },
+            {
+              "id": "evt_02",
+              "title": "ăn tối với gia đình",
+              "start": "2026-11-16T09:00:00+07:00",
+              "end": "2026-11-16T10:00:00+07:00",
+              "location": "Nhà hàng Ngon",
+              "status": "confirmed"
+            }
+          ]
+        }
+      },
+      {
+        "step": 1,
+        "tool": "ride_hailing.book",
+        "result": {
+          "ok": true,
+          "id": "ride_01",
+          "item": {
+            "id": "ride_01",
+            "status": "booked",
+            "pickup": "Công viên phần mềm, Hải Châu, Đà Nẵng",
+            "dropoff": "Cà phê Mộc, 15 Trần Phú, Hải Châu, Đà Nẵng",
+            "vehicle": "car4",
+            "schedule_time": "2026-11-14T13:45:00+07:00"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_1521",
+    "cue": "preserved",
+    "gold_cue": "trước buổi tọa đàm của ổng ba mươi phút",
+    "asr_cue": "trước buổi tọa đàm của ông ba mươi phút",
+    "requirement": "history-event-date-minus-duration",
+    "note": "Temporal relation survives; entity transcription changes. History contains event31/10 20:00; incorrect alarm uses30/10 20:30 despite selecting correct article.",
+    "field_count": 1,
+    "clock_preserved": true,
+    "current_time": "2026-10-30T18:35:00+07:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "gold_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nLưu giùm tôi bài nhà nhập khẩu Daniel Lee, rồi đặt báo thức trước buổi tọa đàm của ổng ba mươi phút nha.",
+    "asr_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nLưu giùm tôi bài Nhà nhập khẩu đang nhò đi, rồi đặt báo thức trước buổi tọa đàm của ông ba mươi phút giờ.",
+    "fields": [
+      {
+        "id": "train_1521",
+        "call_index": 1,
+        "key": "time",
+        "tool": "alarm.create",
+        "value": "2026-10-30T20:30:00+07:00",
+        "gold": "2026-10-31T19:30:00+07:00",
+        "former_correct": false,
+        "generation_step": 1,
+        "selected_sources": [
+          "train_0641",
+          "train_1177",
+          "train_1035"
+        ],
+        "exact_demo_matches": [],
+        "exact_new_demo_matches": [],
+        "in_real_context": false,
+        "in_prior_tool_results": false,
+        "hhmm": "20:30",
+        "hhmm_demo_matches": [],
+        "hhmm_new_demo_matches": [],
+        "hhmm_in_real_context": false
+      }
+    ],
+    "prior_results": [
+      {
+        "step": 0,
+        "tool": "news.save",
+        "result": {
+          "ok": true,
+          "id": "saved_01",
+          "item": {
+            "id": "saved_01",
+            "article_id": "art_7713"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0843",
+    "cue": "preserved",
+    "gold_cue": "chín giờ sáng thứ sáu tuần sau",
+    "asr_cue": "9 giờ sáng thứ sáu tuần sau",
+    "requirement": "relative-weekday",
+    "note": "Clock and next-Friday cue survive; prediction usesSaturday17/10 versus goldFriday16/10.",
+    "field_count": 2,
+    "clock_preserved": true,
+    "current_time": "2026-10-05T09:00:00+07:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "gold_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nVậy anh chuyển luôn khoản đó cho Minh Quân giúp em nha, rồi tạo cái lịch chín giờ sáng thứ sáu tuần sau để em đối chiếu lại khoản này với bạn ấy.",
+    "asr_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nBởi anh chuyển khoản đó cho Minh Quân giúp em nha, rồi tạo lịch 9 giờ sáng thứ sáu tuần sau để em đối chiếu lại khoản này với bản ấy.",
+    "fields": [
+      {
+        "id": "train_0843",
+        "call_index": 2,
+        "key": "start",
+        "tool": "calendar.create_event",
+        "value": "2026-10-17T09:00:00+07:00",
+        "gold": "2026-10-16T09:00:00+07:00",
+        "former_correct": false,
+        "generation_step": 2,
+        "selected_sources": [
+          "train_0708",
+          "train_0432",
+          "train_0654"
+        ],
+        "exact_demo_matches": [],
+        "exact_new_demo_matches": [],
+        "in_real_context": false,
+        "in_prior_tool_results": false,
+        "hhmm": "09:00",
+        "hhmm_demo_matches": [
+          "train_0708",
+          "train_0432",
+          "train_0654"
+        ],
+        "hhmm_new_demo_matches": [
+          "train_0708",
+          "train_0432",
+          "train_0654"
+        ],
+        "hhmm_in_real_context": true
+      },
+      {
+        "id": "train_0843",
+        "call_index": 2,
+        "key": "end",
+        "tool": "calendar.create_event",
+        "value": "2026-10-17T10:00:00+07:00",
+        "gold": "2026-10-16T10:00:00+07:00",
+        "former_correct": false,
+        "generation_step": 2,
+        "selected_sources": [
+          "train_0708",
+          "train_0432",
+          "train_0654"
+        ],
+        "exact_demo_matches": [],
+        "exact_new_demo_matches": [],
+        "in_real_context": false,
+        "in_prior_tool_results": false,
+        "hhmm": "10:00",
+        "hhmm_demo_matches": [
+          "train_0708"
+        ],
+        "hhmm_new_demo_matches": [
+          "train_0708"
+        ],
+        "hhmm_in_real_context": false
+      }
+    ],
+    "prior_results": [
+      {
+        "step": 0,
+        "tool": "contacts.search",
+        "result": {
+          "ok": true,
+          "contacts": [
+            {
+              "id": "c_05",
+              "name": "Minh Quân",
+              "relation": "bạn",
+              "phone": "09668153143"
+            }
+          ]
+        }
+      },
+      {
+        "step": 1,
+        "tool": "ewallet.transfer",
+        "result": {
+          "ok": true,
+          "transaction": {
+            "id": "tx_01",
+            "type": "transfer",
+            "to": "c_05",
+            "amount": -1200000,
+            "note": null
+          },
+          "balance": 650000
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0187",
+    "cue": "preserved",
+    "gold_cue": "mai dời muộn thêm 45 phút",
+    "asr_cue": "mai dời muộn thêm 45 phút",
+    "requirement": "event-shift-and-dependent-alarm",
+    "note": "Event title transcription changes but correctevent selected.45minute delay and onehour alarm offset survive. Event shifted60minutes; alarm follows wrong newstart minus1hour, propagating earlier error.",
+    "field_count": 3,
+    "clock_preserved": true,
+    "current_time": "2026-11-04T21:15:00+07:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "gold_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nLịch khám răng mai dời muộn thêm 45 phút giúp em nhé, đặt báo thức trước đó một tiếng, với nhắn SMS cho Sếp Dũng giờ mới ạ.",
+    "asr_final": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\nLịch hành giặt mai dời muộn thêm 45 phút giúp em nhé, đặt báo thức trước đó một tiếng, với nhắn SMS cho Sếp Dũng giờ mới nha.",
+    "fields": [
+      {
+        "id": "train_0187",
+        "call_index": 2,
+        "key": "start",
+        "tool": "calendar.update_event",
+        "value": "2026-11-05T15:00:00+07:00",
+        "gold": "2026-11-05T14:45:00+07:00",
+        "former_correct": false,
+        "generation_step": 2,
+        "selected_sources": [
+          "train_0278",
+          "train_0028",
+          "train_0026"
+        ],
+        "exact_demo_matches": [],
+        "exact_new_demo_matches": [],
+        "in_real_context": false,
+        "in_prior_tool_results": true,
+        "hhmm": "15:00",
+        "hhmm_demo_matches": [
+          "train_0026"
+        ],
+        "hhmm_new_demo_matches": [
+          "train_0026"
+        ],
+        "hhmm_in_real_context": true
+      },
+      {
+        "id": "train_0187",
+        "call_index": 2,
+        "key": "end",
+        "tool": "calendar.update_event",
+        "value": "2026-11-05T16:00:00+07:00",
+        "gold": "2026-11-05T15:45:00+07:00",
+        "former_correct": false,
+        "generation_step": 2,
+        "selected_sources": [
+          "train_0278",
+          "train_0028",
+          "train_0026"
+        ],
+        "exact_demo_matches": [],
+        "exact_new_demo_matches": [],
+        "in_real_context": false,
+        "in_prior_tool_results": false,
+        "hhmm": "16:00",
+        "hhmm_demo_matches": [],
+        "hhmm_new_demo_matches": [],
+        "hhmm_in_real_context": false
+      },
+      {
+        "id": "train_0187",
+        "call_index": 3,
+        "key": "time",
+        "tool": "alarm.create",
+        "value": "2026-11-05T14:00:00+07:00",
+        "gold": "2026-11-05T13:45:00+07:00",
+        "former_correct": false,
+        "generation_step": 3,
+        "selected_sources": [
+          "train_0278",
+          "train_0028",
+          "train_0026"
+        ],
+        "exact_demo_matches": [],
+        "exact_new_demo_matches": [],
+        "in_real_context": false,
+        "in_prior_tool_results": true,
+        "hhmm": "14:00",
+        "hhmm_demo_matches": [],
+        "hhmm_new_demo_matches": [],
+        "hhmm_in_real_context": false
+      }
+    ],
+    "prior_results": [
+      {
+        "step": 0,
+        "tool": "calendar.list_events",
+        "result": {
+          "ok": true,
+          "events": [
+            {
+              "id": "evt_01",
+              "title": "khám răng",
+              "start": "2026-11-05T14:00:00+07:00",
+              "end": "2026-11-05T15:00:00+07:00",
+              "location": "Nhà hàng Ngon",
+              "status": "confirmed"
+            },
+            {
+              "id": "evt_02",
+              "title": "họp team",
+              "start": "2026-11-07T19:00:00+07:00",
+              "end": "2026-11-07T20:00:00+07:00",
+              "location": "Nhà hàng Ngon",
+              "status": "confirmed"
+            }
+          ]
+        }
+      },
+      {
+        "step": 1,
+        "tool": "contacts.search",
+        "result": {
+          "ok": true,
+          "contacts": [
+            {
+              "id": "c_02",
+              "name": "Sếp Dũng",
+              "relation": "sếp",
+              "phone": "09968691682"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

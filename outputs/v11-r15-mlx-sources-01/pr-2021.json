@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/ml-explore/mlx-lm/pull/2021",
+  "title": "perf(gated_delta): chunk-parallel differentiable training path for Ga…",
+  "author": "kru2710shna",
+  "head": "a06ca01eb1f33aa6a93a151369684bc7927008c0",
+  "base": "736ab0d8c1d0edc79c3d798044fe6904e2fa23be",
+  "draft": true,
+  "state": "open",
+  "body": "…tedDeltaNet\n\nDuring fine-tuning, GatedDeltaNet runs gated_delta_update with use_kernel=not self.training, so training fell back to gated_delta_ops -- a per-token recurrence whose backward scales with sequence length T. The Metal kernel has no VJP, so that loop was the only differentiable path, and step time grew with the number of trained GatedDeltaNet layers (#1956).\n\nAdds gated_delta_chunked: a chunkwise UT (WY) transform mathematically equivalent to gated_delta_ops that cuts the sequential dependency from T to T/chunk_size. The per-chunk inverse uses a Newton-Schulz iteration (exact in ceil(log2(C)) steps for the unipotent I + strictly-lower matrix), which stays on the GPU and is differentiable by plain autograd -- no custom VJP, no CPU round-trip. gated_delta_update routes training to this path for a scalar gate with no padding mask; decode, masks, vector gates and inference are unchanged.\n\nCorrectness vs gated_delta_ops (forward and gradients) matches to ~1e-6 across GQA, ragged tails, decay/beta/value extremes and a full-sequence single chunk. Requires normalized keys (the normalize_qk contract).\n\nMeasured on M-series: ~20x faster at the Qwen3-Next recurrence shape; a full-model Qwen3.5 training step (6/8 GatedDeltaNet layers) is 7.5x faster at T=64 and 9.3x at T=128, growing with T, and trains at T=1024 where the per-token path runs out of memory.\n\nAdds six tests to tests/test_gated_delta.py.\n\nFixes #1956\n\n- ☑️ I understand it is strictly prohibited to use AI to write PR description\n- AI usage disclosure: \n"
+}

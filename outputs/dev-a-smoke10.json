@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "source_split": "train",
+  "seed": 2026,
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "method": "protect first 75 previously inspected dev IDs; proportional largest-remainder empty/ask/action allocation, sha256 devB:seed:id ranking",
+  "protected_prefix_count": 75,
+  "dev_b_strata": {
+    "action": 62,
+    "ask": 12,
+    "empty": 6
+  },
+  "counts": {
+    "dev-A": 10
+  },
+  "partitions": {
+    "dev-A": [
+      "train_0572",
+      "train_1030",
+      "train_0242",
+      "train_0677",
+      "train_1346",
+      "train_1730",
+      "train_0948",
+      "train_1093",
+      "train_1520",
+      "train_0087"
+    ]
+  },
+  "source_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "subset_purpose": "cache parity and crash smoke only; not gate scores",
+  "parent_manifest_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86"
+}

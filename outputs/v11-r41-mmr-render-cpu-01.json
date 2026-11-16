@@ -1,0 +1,972 @@
+{
+  "time": "2026-11-05T13:38:19+00:00",
+  "status": "cpu-MMR-witness-feasibility-complete",
+  "wall_seconds": 8.216215833001115,
+  "bank": {
+    "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+    "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "retrieval": "bm25_request_history_v1",
+    "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "request_weight": 2,
+    "history_user_turns": 2,
+    "v11_policy": "mmr_quota",
+    "mmr_lambda": 0.7,
+    "quota_max_empty": 1,
+    "policy_source_sha256": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb"
+  },
+  "max_seq_length": 8072,
+  "summary": {
+    "sources_tested": 15,
+    "both_fit_sources": 13,
+    "excluded_sources": [
+      "train_0833",
+      "train_1200"
+    ],
+    "pairs_per_arm": 48,
+    "target_tokens_per_arm": 1502,
+    "changed_target_steps": 20,
+    "historical_novel_call_pairs": 26,
+    "prompt_tokens_per_arm": {
+      "control": 319630,
+      "r3": 319973
+    }
+  },
+  "details": [
+    {
+      "source_id": "train_0833",
+      "control_trajectory": "train_0833:main:gold",
+      "r3_trajectory": "train_0833:r3:2",
+      "pairs_each": 4,
+      "target_tokens_each": 126,
+      "control_prompt_tokens": 31538,
+      "r3_prompt_tokens": 31538,
+      "same_perstep_targettokens": true,
+      "novel_call_ids": [
+        "train_0833:r3:2:2"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 4,
+          "target_tokens": 126,
+          "prompt_tokens": 33914,
+          "max_total_tokens": 8662,
+          "whole_trajectory_fits": false,
+          "perstep_target_tokens": [
+            46,
+            20,
+            58,
+            2
+          ],
+          "pair_sha256": [
+            "4bdb607ada97659329e735e166866ccffab9aa10db8647793453d17c9834e821",
+            "f76177a18cfcf982fcb810aa9e5a3fff0f6cf60fe586d2031e2da82a2851458f",
+            "1f804e8870bb654f82dd41c520a043c2bfe04a42802f61af845a0183b1d019b4",
+            "5cb7a7ad9c03de5f1f7a1595df83ebb296e7e61da2dd003bdf8ebb48e2c16064"
+          ]
+        },
+        "r3": {
+          "pairs": 4,
+          "target_tokens": 126,
+          "prompt_tokens": 33914,
+          "max_total_tokens": 8662,
+          "whole_trajectory_fits": false,
+          "perstep_target_tokens": [
+            46,
+            20,
+            58,
+            2
+          ],
+          "pair_sha256": [
+            "4bdb607ada97659329e735e166866ccffab9aa10db8647793453d17c9834e821",
+            "f76177a18cfcf982fcb810aa9e5a3fff0f6cf60fe586d2031e2da82a2851458f",
+            "c08aa07860364e3599a807d346930abe4ba1be8564d1b4bd0ca8ab237746733c",
+            "32382c9dbe89c3bb27c8c73346d9fe5bbd565d4169dc68c37d1f98144df71861"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        2
+      ],
+      "same_initial_prompt": true,
+      "both_fit": false
+    },
+    {
+      "source_id": "train_0543",
+      "control_trajectory": "train_0543:main:gold",
+      "r3_trajectory": "train_0543:r3:3",
+      "pairs_each": 4,
+      "target_tokens_each": 143,
+      "control_prompt_tokens": 22147,
+      "r3_prompt_tokens": 22147,
+      "same_perstep_targettokens": true,
+      "novel_call_ids": [
+        "train_0543:r3:3:1",
+        "train_0543:r3:3:2"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 4,
+          "target_tokens": 143,
+          "prompt_tokens": 22575,
+          "max_total_tokens": 5874,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            18,
+            78,
+            45,
+            2
+          ],
+          "pair_sha256": [
+            "398c6b0d4cf1c16abae99e12fbcc367114cbcb8f926c54ed7783a346e1447b90",
+            "528e8c8b86425840091d739d27bad440a1e4acaa132d7d75bf3884556dc2aa60",
+            "d46dcc6c97a5c8b6d14292c0331797523e127a3cf3618f8d1d7e59bbf3c734e8",
+            "1f9df7a2342b8eada4150e5a88422276d97779ec09aebd727e74809f6d6edfa3"
+          ]
+        },
+        "r3": {
+          "pairs": 4,
+          "target_tokens": 143,
+          "prompt_tokens": 22575,
+          "max_total_tokens": 5874,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            18,
+            78,
+            45,
+            2
+          ],
+          "pair_sha256": [
+            "398c6b0d4cf1c16abae99e12fbcc367114cbcb8f926c54ed7783a346e1447b90",
+            "885eecb418c8f151494313ed9f0f80f04180b050bf9d18ae7f7c043cc676fe92",
+            "cd4b188e47dfb4aef66d204fbb2e88ee6f5b627708bbbf1e2a63c81d2b313804",
+            "963841111accad9fd1d0177d7aeca6f5fb245443e53e1adb5ec6fc74058a23bf"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        1
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_0882",
+      "control_trajectory": "train_0882:main:gold",
+      "r3_trajectory": "train_0882:r3:3",
+      "pairs_each": 2,
+      "target_tokens_each": 72,
+      "control_prompt_tokens": 13784,
+      "r3_prompt_tokens": 13784,
+      "same_perstep_targettokens": true,
+      "novel_call_ids": [
+        "train_0882:r3:3:0"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 2,
+          "target_tokens": 72,
+          "prompt_tokens": 14078,
+          "max_total_tokens": 7110,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            70,
+            2
+          ],
+          "pair_sha256": [
+            "6b89d210c0755e3c6e6789b72da0c3892f17a81bf0d5e591d6921dbd20174d9a",
+            "ca11c9c9bbbba2a2f3c645c4cd7475c573f9cbbeda0b96b0c1d9d102e0e8224b"
+          ]
+        },
+        "r3": {
+          "pairs": 2,
+          "target_tokens": 72,
+          "prompt_tokens": 14078,
+          "max_total_tokens": 7110,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            70,
+            2
+          ],
+          "pair_sha256": [
+            "927b796f772ca4593210fc6056cdc6c016c994af4c68a8e34cbd043a26277fd0",
+            "4a02bb5915cfcd3aa1760cbf9849524d6d5832b0e4e0c17f455232c434490ae6"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        0
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_0042",
+      "control_trajectory": "train_0042:main:gold",
+      "r3_trajectory": "train_0042:r3:2",
+      "pairs_each": 4,
+      "target_tokens_each": 126,
+      "control_prompt_tokens": 27336,
+      "r3_prompt_tokens": 27328,
+      "same_perstep_targettokens": false,
+      "novel_call_ids": [
+        "train_0042:r3:2:0",
+        "train_0042:r3:2:1",
+        "train_0042:r3:2:2"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 4,
+          "target_tokens": 126,
+          "prompt_tokens": 27996,
+          "max_total_tokens": 7144,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            51,
+            28,
+            45,
+            2
+          ],
+          "pair_sha256": [
+            "cc09d8228aa4f84ad278ebc1559f404fee7fe795fdf7511743e9c32e6ec83563",
+            "c6935c2b68b18065a6fefcf22ce99904bedc618b9da8dbc0899e5246bf3ef1f0",
+            "4903dcab9aace13ce48935f97179bfffbcfc4e36143fcffb273e8851e69b2fb6",
+            "985e32b3026e1595e1dffe753797e0639e37c0c91ccde9a38bc00be1541e083a"
+          ]
+        },
+        "r3": {
+          "pairs": 4,
+          "target_tokens": 126,
+          "prompt_tokens": 27988,
+          "max_total_tokens": 7144,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            28,
+            51,
+            45,
+            2
+          ],
+          "pair_sha256": [
+            "181886c74f00f82f6a7e8a48db25f1a4364e36d48ab6e1a7c0ccc2c1dda3d296",
+            "ab072c8d1121187923a9f7cdb9582d8490634ff71e7057a9bd16159ee86a6a47",
+            "47a33d9b171d5d28967340e15585dd27689b66828ad3e9712829999afc69fea1",
+            "2623db8bea3c39a9accc43ca2fdb5fedad6a44f3f3d44201182609f0961d5abf"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        0,
+        1
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_0103",
+      "control_trajectory": "train_0103:main:gold",
+      "r3_trajectory": "train_0103:r3:1",
+      "pairs_each": 4,
+      "target_tokens_each": 126,
+      "control_prompt_tokens": 30856,
+      "r3_prompt_tokens": 30848,
+      "same_perstep_targettokens": false,
+      "novel_call_ids": [
+        "train_0103:r3:1:0",
+        "train_0103:r3:1:1",
+        "train_0103:r3:1:2"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 4,
+          "target_tokens": 126,
+          "prompt_tokens": 30864,
+          "max_total_tokens": 7861,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            51,
+            28,
+            45,
+            2
+          ],
+          "pair_sha256": [
+            "564faa07d92f147715b4ee1ee2f41b4c1deb10ed31ac2603e8c3af70e5842afa",
+            "752e675d9764b92ff03fff2dc3e371f2a96038b82d9c093fc80d9d9631b5fe04",
+            "2675e386a10c8d5735d2659c466e3ea199a6ca5d79ca5814fc4a57ec78dc6a00",
+            "61151d9f27e5b1369d8d8e931bf960da9c1800325d15e287e9fca8686b38a86d"
+          ]
+        },
+        "r3": {
+          "pairs": 4,
+          "target_tokens": 126,
+          "prompt_tokens": 30856,
+          "max_total_tokens": 7861,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            28,
+            51,
+            45,
+            2
+          ],
+          "pair_sha256": [
+            "1292f27f4abb7553719b799faa1b3f51913bf238fe8edfd1fa760f0c846f60c6",
+            "e8ee680c3a16674789ffc0ad791b5561fbcf142722a764bd787b64b1a9596b14",
+            "8777bc93cc96ae03dd7a21fca3c44c7749eb7af7d70dbef763935b775823216f",
+            "8736839ad0de47b40815f0cd331b5d4c683ffa8faea0732a6f4e45c8373fc507"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        0,
+        1
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_0571",
+      "control_trajectory": "train_0571:main:gold",
+      "r3_trajectory": "train_0571:r3:2",
+      "pairs_each": 6,
+      "target_tokens_each": 161,
+      "control_prompt_tokens": 41272,
+      "r3_prompt_tokens": 41272,
+      "same_perstep_targettokens": true,
+      "novel_call_ids": [
+        "train_0571:r3:2:4"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 6,
+          "target_tokens": 161,
+          "prompt_tokens": 41182,
+          "max_total_tokens": 7219,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            19,
+            19,
+            46,
+            20,
+            55,
+            2
+          ],
+          "pair_sha256": [
+            "fa846f1b995a3090dcb9eba4a22d1cee538bf2e35a383d6d9a4e724507e63da9",
+            "92e2f793afb3e407d95f416e952ac09b94a8e7a0508bcc5dc5f20d7b64c3312b",
+            "81d8e74c6ca2fe99549e8681ac7cce5cc4627d9ad8250a165d5cd6fe72ea9749",
+            "b0a6263f13026680fa0edf646a075329e33414ed83b0d161479cb0bad32d0dab",
+            "c626edeec31d17381ee208027f2ed2e52a1a2a37cf7a85f121ac3641ef9f027f",
+            "a843f5d01c5b33ac29f219fcd79c69a12e2b18ed34faa963d91bdb7901e4994a"
+          ]
+        },
+        "r3": {
+          "pairs": 6,
+          "target_tokens": 161,
+          "prompt_tokens": 41182,
+          "max_total_tokens": 7219,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            19,
+            19,
+            46,
+            20,
+            55,
+            2
+          ],
+          "pair_sha256": [
+            "fa846f1b995a3090dcb9eba4a22d1cee538bf2e35a383d6d9a4e724507e63da9",
+            "92e2f793afb3e407d95f416e952ac09b94a8e7a0508bcc5dc5f20d7b64c3312b",
+            "81d8e74c6ca2fe99549e8681ac7cce5cc4627d9ad8250a165d5cd6fe72ea9749",
+            "b0a6263f13026680fa0edf646a075329e33414ed83b0d161479cb0bad32d0dab",
+            "919fca25d62c096ddeb8717ecea1d2ef0c05bbc3cdcf17573d949348d278bd73",
+            "855ee5ef08ba3b49394f2ebb387838853ae61e4622c667c3a3673115729c97f6"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        4
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_1157",
+      "control_trajectory": "train_1157:main:gold",
+      "r3_trajectory": "train_1157:r3:1",
+      "pairs_each": 6,
+      "target_tokens_each": 183,
+      "control_prompt_tokens": 45275,
+      "r3_prompt_tokens": 45275,
+      "same_perstep_targettokens": false,
+      "novel_call_ids": [
+        "train_1157:r3:1:1",
+        "train_1157:r3:1:2",
+        "train_1157:r3:1:3",
+        "train_1157:r3:1:4"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 6,
+          "target_tokens": 183,
+          "prompt_tokens": 45617,
+          "max_total_tokens": 8021,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            23,
+            53,
+            18,
+            44,
+            43,
+            2
+          ],
+          "pair_sha256": [
+            "acac620f5193cbea24a238b2e59a78d9f6e851958a9d4cf8ad2b50d61d51861c",
+            "12cecf307501ae0a6d7a8eb123095b48ab0b285c20feacbe32f14b9e7d77fa86",
+            "197e178b97a69eeaa9b2223a1bd405e083ad5d4ed85d5478573a63a6c8c4b205",
+            "7223427e73300b4aad85e17bb1dbac53e32fcfc46cbc3997f54f3de103b7fd92",
+            "396f22536317ff86f1c2a412ef76f39430c3c09623df492f92994ddf8db99a86",
+            "e94fe61cfb4c508441f71da047112a44106cbe0defffb18f6efe1971033b15b7"
+          ]
+        },
+        "r3": {
+          "pairs": 6,
+          "target_tokens": 183,
+          "prompt_tokens": 45617,
+          "max_total_tokens": 8021,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            23,
+            53,
+            18,
+            43,
+            44,
+            2
+          ],
+          "pair_sha256": [
+            "acac620f5193cbea24a238b2e59a78d9f6e851958a9d4cf8ad2b50d61d51861c",
+            "3fee0b90bc87e3f36de55f7222f72a93311b5e9f442ce23f98f5cad9302e70c6",
+            "3c73ee9824f6455d58dc781bcb23954cccd975f4fd7cfe3336f03f83972b7e17",
+            "f2e81e77fc89eca36762878566fe30245597fec07d4c36d08d78ded7d510124e",
+            "05d49d63e956f2df515112106b6fac8f0566181d819a1b4fd366e652d419fbc9",
+            "3b6febb7c465b1893ad8e4ecf16ba8d29077f0c3fdeaa7885950dad29995341a"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        1,
+        3,
+        4
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_0484",
+      "control_trajectory": "train_0484:main:gold",
+      "r3_trajectory": "train_0484:r3:1",
+      "pairs_each": 3,
+      "target_tokens_each": 97,
+      "control_prompt_tokens": 16621,
+      "r3_prompt_tokens": 16621,
+      "same_perstep_targettokens": true,
+      "novel_call_ids": [
+        "train_0484:r3:1:1"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 3,
+          "target_tokens": 97,
+          "prompt_tokens": 16042,
+          "max_total_tokens": 5570,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            18,
+            77,
+            2
+          ],
+          "pair_sha256": [
+            "3f3e0bf4b11e4b846bde87e63b98a129c70450f048e87aa7ef73cd27676ed66b",
+            "1fe9f3b5195873f51a3d9b587e26da29acb29f679c43d62a4edf3c8d2d46316a",
+            "f447d8a6e021267c89da4bfbcc04e1a4870755483e5db166cbb1a35145f53270"
+          ]
+        },
+        "r3": {
+          "pairs": 3,
+          "target_tokens": 97,
+          "prompt_tokens": 16042,
+          "max_total_tokens": 5570,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            18,
+            77,
+            2
+          ],
+          "pair_sha256": [
+            "3f3e0bf4b11e4b846bde87e63b98a129c70450f048e87aa7ef73cd27676ed66b",
+            "6dfa23a16c96cf9a1c1a748637c9ac96f96e8212cd2b88a4e91350109229acbc",
+            "e3f11c10f149ff957d32f30e265c1912d965915a6fc601c030a2ce364c6c2545"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        1
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_1200",
+      "control_trajectory": "train_1200:main:gold",
+      "r3_trajectory": "train_1200:r3:1",
+      "pairs_each": 5,
+      "target_tokens_each": 166,
+      "control_prompt_tokens": 36633,
+      "r3_prompt_tokens": 36715,
+      "same_perstep_targettokens": false,
+      "novel_call_ids": [
+        "train_1200:r3:1:0",
+        "train_1200:r3:1:1",
+        "train_1200:r3:1:2",
+        "train_1200:r3:1:3"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 5,
+          "target_tokens": 166,
+          "prompt_tokens": 39788,
+          "max_total_tokens": 8216,
+          "whole_trajectory_fits": false,
+          "perstep_target_tokens": [
+            66,
+            17,
+            34,
+            47,
+            2
+          ],
+          "pair_sha256": [
+            "6cbccfcbdbc6345e03dfb914f96dcf99503bf65110fbdeacef64fecc7e0b44c8",
+            "03965118725241bd9444e8bca3cb2363f9b116eb62a4291c9ef2699eb4ac4875",
+            "88af892470edeaaac3b4b2169103314d6f55632c905beb5c6213ceb4fe2ce312",
+            "f04274359c11ab694f6aae0b4438bfbbf4eb2a64067d397485de34dc99163108",
+            "0ca47107687abe5074cc321d42ea2a7b49e7fcfca756c691c2ec8a3512e65097"
+          ]
+        },
+        "r3": {
+          "pairs": 5,
+          "target_tokens": 166,
+          "prompt_tokens": 39870,
+          "max_total_tokens": 8216,
+          "whole_trajectory_fits": false,
+          "perstep_target_tokens": [
+            17,
+            34,
+            66,
+            47,
+            2
+          ],
+          "pair_sha256": [
+            "ba3641f8d66d1512a3e23a61840157a303dd98e41d259dfd41bfb4bc458f9139",
+            "c7655fbe9a6955374243d62c9ce8ee07e9a0d2140d0d890a09a436a028ee71a6",
+            "3653d03801f10c57eb51ac889158c97df90d5bc8ac051efe0b4f01759df86b2f",
+            "9d345edc3c3abee371abbe23d256999df37172b0b5d49a400c0f1b3742b1fd5e",
+            "67acfd8fb6d6a45a329faac25d9af118cf1f76f4129098bed387d19275c436f6"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        0,
+        1,
+        2
+      ],
+      "same_initial_prompt": true,
+      "both_fit": false
+    },
+    {
+      "source_id": "train_0707",
+      "control_trajectory": "train_0707:main:gold",
+      "r3_trajectory": "train_0707:r3:3",
+      "pairs_each": 4,
+      "target_tokens_each": 190,
+      "control_prompt_tokens": 22922,
+      "r3_prompt_tokens": 23166,
+      "same_perstep_targettokens": false,
+      "novel_call_ids": [
+        "train_0707:r3:3:0",
+        "train_0707:r3:3:1",
+        "train_0707:r3:3:2"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 4,
+          "target_tokens": 190,
+          "prompt_tokens": 25170,
+          "max_total_tokens": 6676,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            69,
+            17,
+            102,
+            2
+          ],
+          "pair_sha256": [
+            "a68c632ddfcecac53a3a2e1ae12f8c3936f682898f43ce20c5a7998e0e257ab5",
+            "f6ccb253498180ee1cc213ff0cfb8362eb8b0bd5364e04378f7a2f8659079a14",
+            "69a3b0cc244059f2fa3e10381cd815022f24bb847a6e997c6f17e08bbc0ba2f8",
+            "a35874b52bb65da68205c33e324973611b1d686897dbc5ab8950d5d9e43e5797"
+          ]
+        },
+        "r3": {
+          "pairs": 4,
+          "target_tokens": 190,
+          "prompt_tokens": 25414,
+          "max_total_tokens": 6676,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            17,
+            102,
+            69,
+            2
+          ],
+          "pair_sha256": [
+            "3392eac42c80c094bd1fd79d51e26714a47d6dba259d2888a54658d88e38af2a",
+            "5e2a836d36585eaaaaae6c05ec23261e43cb4dd2a3d8a8bc9c31f1e8f85713d2",
+            "7f99caedd2e43e20c8d40db00b67a48a830f759f7850488691e66e0b44952268",
+            "b45974e305d98267557dea74f8baa8f73c0a370e3de840e2aa190d859ef1d5ce"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        0,
+        1,
+        2
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_0876",
+      "control_trajectory": "train_0876:main:gold",
+      "r3_trajectory": "train_0876:r3:1",
+      "pairs_each": 5,
+      "target_tokens_each": 116,
+      "control_prompt_tokens": 30964,
+      "r3_prompt_tokens": 31079,
+      "same_perstep_targettokens": false,
+      "novel_call_ids": [
+        "train_0876:r3:1:1",
+        "train_0876:r3:1:2",
+        "train_0876:r3:1:3"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 5,
+          "target_tokens": 116,
+          "prompt_tokens": 33184,
+          "max_total_tokens": 6880,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            17,
+            33,
+            31,
+            33,
+            2
+          ],
+          "pair_sha256": [
+            "9a354d581135ec62c6399740f432580f4d0882c4ca01a6f973de7c85a2261ffb",
+            "70018327481ba0d38e1081d01b4840561a580646872bb2818e5b7bcdaa7fa4b1",
+            "f972dba4fbe785b372cab08c9cddfa24741dc174b63f3c02e9c624a072858f0c",
+            "0b1016d9921d1a46280b5b6f3c3c06e078348ca3dbb66ab0180c85d8e8897c79",
+            "8484654901ca20d351a469cf4b2185ad79da5b35724bf5105a2aa4a4f66277cd"
+          ]
+        },
+        "r3": {
+          "pairs": 5,
+          "target_tokens": 116,
+          "prompt_tokens": 33299,
+          "max_total_tokens": 6880,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            17,
+            31,
+            33,
+            33,
+            2
+          ],
+          "pair_sha256": [
+            "9a354d581135ec62c6399740f432580f4d0882c4ca01a6f973de7c85a2261ffb",
+            "fd2779238b731a3263fcb34ed65aafae32e5c48d2dd4d2db2d77975bdc3a8be4",
+            "4e9a681170b8e4ca495dcdbea73d15e37ec3df87d30eaa169b7646ef53782111",
+            "aef151f87b16769e830f6548c0f038da6719f68dd316cb6915ed0297c3df4fbc",
+            "7a354d5ffb2b8311df979558d039ed620ed630055fb585fa8eba2e8a39c76b2b"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        1,
+        2
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_1318",
+      "control_trajectory": "train_1318:main:gold",
+      "r3_trajectory": "train_1318:r3:2",
+      "pairs_each": 3,
+      "target_tokens_each": 99,
+      "control_prompt_tokens": 19401,
+      "r3_prompt_tokens": 19401,
+      "same_perstep_targettokens": true,
+      "novel_call_ids": [
+        "train_1318:r3:2:0",
+        "train_1318:r3:2:1"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 3,
+          "target_tokens": 99,
+          "prompt_tokens": 16833,
+          "max_total_tokens": 5728,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            66,
+            31,
+            2
+          ],
+          "pair_sha256": [
+            "cf2bf955007e9f1f45abf0a783096c1f68ee152221494d27799499913bf872a8",
+            "4e8be7356065c6d4a5d60356515fa3b26f6552d654c36ed16d5d2ebbd0dd3530",
+            "0632e0e238ece121274291e02d4e83204d9393df468810841489efa79a9570c7"
+          ]
+        },
+        "r3": {
+          "pairs": 3,
+          "target_tokens": 99,
+          "prompt_tokens": 16833,
+          "max_total_tokens": 5728,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            66,
+            31,
+            2
+          ],
+          "pair_sha256": [
+            "64a246ca18fcddb2d99b54b89fcd1a078210f96401fb25358ccbf2a6b97101f7",
+            "c6875b69141c62b7bcc672e860319825b176d0575c02cd00bee4865306341149",
+            "44e4dfb9ad4d749773f8bbc58ec8f91b98120f4e5d099dbe0096e2969f2990d5"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        0
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_0623",
+      "control_trajectory": "train_0623:main:gold",
+      "r3_trajectory": "train_0623:r3:1",
+      "pairs_each": 2,
+      "target_tokens_each": 50,
+      "control_prompt_tokens": 9874,
+      "r3_prompt_tokens": 9874,
+      "same_perstep_targettokens": true,
+      "novel_call_ids": [
+        "train_0623:r3:1:0"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 2,
+          "target_tokens": 50,
+          "prompt_tokens": 11302,
+          "max_total_tokens": 5702,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            48,
+            2
+          ],
+          "pair_sha256": [
+            "db4963ed568815b2ee75afd0b7aa302c82cc0ea12b871effbe86b9f365e2634e",
+            "8d86acf77458d6dccec54578e96109355d536317e268b76c9870bd828450717f"
+          ]
+        },
+        "r3": {
+          "pairs": 2,
+          "target_tokens": 50,
+          "prompt_tokens": 11302,
+          "max_total_tokens": 5702,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            48,
+            2
+          ],
+          "pair_sha256": [
+            "426a98d766085018d7209438feb2fdc2c19b36879eff67e63b26ff995e779110",
+            "aced67992f460124ab18600c0662d28f7177dc435ec97191ccd064a7518cc034"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        0
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_1695",
+      "control_trajectory": "train_1695:main:gold",
+      "r3_trajectory": "train_1695:r3:1",
+      "pairs_each": 3,
+      "target_tokens_each": 86,
+      "control_prompt_tokens": 23732,
+      "r3_prompt_tokens": 23732,
+      "same_perstep_targettokens": true,
+      "novel_call_ids": [
+        "train_1695:r3:1:1"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 3,
+          "target_tokens": 86,
+          "prompt_tokens": 22865,
+          "max_total_tokens": 7777,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            17,
+            67,
+            2
+          ],
+          "pair_sha256": [
+            "235f6b45ed740d6a845a5be61b4287626c536fc157012892a9942e1fecfee047",
+            "b7212421cc06e6ff128d39752a8358e467e855f54240b55bf3c9015d2f596eb3",
+            "3d031db483a5189c2d7ba75e10068a14224cecb46a900fde708909ae860917a8"
+          ]
+        },
+        "r3": {
+          "pairs": 3,
+          "target_tokens": 86,
+          "prompt_tokens": 22865,
+          "max_total_tokens": 7777,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            17,
+            67,
+            2
+          ],
+          "pair_sha256": [
+            "235f6b45ed740d6a845a5be61b4287626c536fc157012892a9942e1fecfee047",
+            "e264d6ae1d1f9c52294c9b343ef87c3b2cc1ca8d994c2abc1acee194ccb12885",
+            "604a801821ca2866c830896f1691b121c242c7977792f971768a354f704f321c"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        1
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    },
+    {
+      "source_id": "train_0624",
+      "control_trajectory": "train_0624:main:gold",
+      "r3_trajectory": "train_0624:r3:1",
+      "pairs_each": 2,
+      "target_tokens_each": 53,
+      "control_prompt_tokens": 10666,
+      "r3_prompt_tokens": 10666,
+      "same_perstep_targettokens": true,
+      "novel_call_ids": [
+        "train_0624:r3:1:0"
+      ],
+      "arms": {
+        "control": {
+          "pairs": 2,
+          "target_tokens": 53,
+          "prompt_tokens": 11922,
+          "max_total_tokens": 6013,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            51,
+            2
+          ],
+          "pair_sha256": [
+            "4a3decbe4759385791d639ad2912e7f9024e8689c371d053afceced737ddb9f5",
+            "6189a879090837a98ab18fd6014658fc38b75c091ac722c228be9bbffcc448ef"
+          ]
+        },
+        "r3": {
+          "pairs": 2,
+          "target_tokens": 53,
+          "prompt_tokens": 11922,
+          "max_total_tokens": 6013,
+          "whole_trajectory_fits": true,
+          "perstep_target_tokens": [
+            51,
+            2
+          ],
+          "pair_sha256": [
+            "0134eeca0d7de02ff0f82f8540ebeab75fa50c85b1d1cb3af0bd050ffd3f328c",
+            "41f854bcb693a85030ac9060956462bc5fa91a4a216b546626585001446d377b"
+          ]
+        }
+      },
+      "changed_target_steps": [
+        0
+      ],
+      "same_initial_prompt": true,
+      "both_fit": true
+    }
+  ],
+  "source_sha256": {
+    "outputs/v11-r6-agent-runtime-01/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "outputs/v11-r6-agent-runtime-01/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "outputs/v11-r6-agent-runtime-01/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+    "outputs/v11-r6-agent-runtime-01/lifemate/asr.py": "6ed96dccb56402854b2c6cd52a644415f739a65f167818a17c83025c588dfc4a",
+    "outputs/v11-r6-agent-runtime-01/lifemate/backends.py": "6457b08d04d1cefc258c23bf8bc4a41332cd591fee5a9dd2ee0174b096ddd235",
+    "outputs/v11-r6-agent-runtime-01/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "outputs/v11-r6-agent-runtime-01/lifemate/cli.py": "422518a66dc61e137194f79ac840fd77cd642cb9c74c82bd45e8d8c2d6019cda",
+    "outputs/v11-r6-agent-runtime-01/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+    "outputs/v11-r6-agent-runtime-01/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+    "outputs/v11-r6-agent-runtime-01/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "outputs/v11-r6-agent-runtime-01/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "outputs/v11-r6-agent-runtime-01/lifemate/fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+    "outputs/v11-r6-agent-runtime-01/lifemate/native_agent.py": "86fa4349f53b012f373f35f1e4c8fc6912bc7f9f595e8de0cf5a4cf2e0efde8d",
+    "outputs/v11-r6-agent-runtime-01/lifemate/numerics.py": "20db51d89b65ac97e22d9d9b1324c6c450e1b03e14354e082bf2b1aeea7a1a1d",
+    "outputs/v11-r6-agent-runtime-01/lifemate/pipeline.py": "bf6a110fabe5ef74b84d51ffcf4528cd002985d2979b8af591977133b26489ec",
+    "outputs/v11-r6-agent-runtime-01/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "outputs/v11-r6-agent-runtime-01/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+    "outputs/v11-r6-agent-runtime-01/scripts/l10_dynamic_fewshot.py": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+    "outputs/v11-r6-agent-runtime-01/scripts/p11_mmr_quota.py": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb",
+    "outputs/v11-r6-agent-runtime-01/scripts/submission_runtime.py": "ff64619b10055635cce9a5db977ee269471c76cc4ba6a91e0f6e123588769312"
+  },
+  "input_sha256": {
+    "outputs/v11-r41-source-match-cpu-01.json": "bb2507eb47278b6d7fc294e4cb88bbcdd2e4dae73cb39728f7749ffbfeed4a62",
+    "outputs/v11-r6-agent-train16-plan-01.json": "a309e67021fcabfba7e93b1a3d6cb6d508c5f3084b16b0686cd789a3545c3a45",
+    "scripts/r11_render_training.py": "b159ce2d478a9ac8e9edbc2ba886814c8c1580f4f2a7a267ba52860df2262b8e",
+    "scripts/render_fewshot_training.py": "66cca9acdad62d57f7143de3a6eff0c0a1370142982fac6f1469f0a17c0726bb",
+    "scripts/build_trajectories.py": "f9dc59291aadef14c1a44101c0af2803e8fc4a8d82ee14811229b0755ae84050",
+    "scripts/completion_dataset.py": "e526757e48d9caeee5a268a8a96fa045f82086c698160e58dd899aef11862109",
+    "outputs/v11-r41-mmr-render-cpu-01.py": "0b3e476890f26e05ad9a8202da85ffa8b7b20f5e6d4b3531944fd1eb67906d05",
+    "outputs/v11-r5-main-trajectories-01/report.json": "5343f4711657eee91a35725f2551503ee8adf749139ceb5f0510feb216c4334c",
+    "outputs/v11-r5-main-trajectories-01/trajectories.jsonl": "c8991c4294277f15ed1341012434cb9e90a9edccfcb89cbe96cb3ba59478ded0",
+    "outputs/v11-r3-expanded-curated-01/report.json": "74685c27ce7fb7202a1982323a4bc9c986b82514475fc769785e0fd32667ac82",
+    "outputs/v11-r3-expanded-curated-01/trajectories.jsonl": "2753a40ec65e80b1e883080035ca552f4a17c472caf8a8b3f630c767fd22ab36",
+    "models/v10-d-main-4bit/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "models/v10-d-main-4bit/config.json": "8ab327d76d33b62e65eb233f300d0fdd5fd40c5bfad803143ffc00aa84f4b657",
+    "models/v10-d-main-4bit/download-manifest.json": "0c6176b9aa99f69215dba62e2965ca09c563d08a10cc72f12a9ffffe6bd17f00",
+    "models/v10-d-main-4bit/generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+    "models/v10-d-main-4bit/run.json": "519491598b20833e820cd1496050f425514d28b8179623d4633d0735fcf17d91",
+    "models/v10-d-main-4bit/tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+    "models/v10-d-main-4bit/tokenizer_config.json": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892"
+  },
+  "scope": "Fixed15-source historicalE5 witness only, retainedMMR inference renderer/source exclusion, no model load or training. Entire trajectories excluded if either arm overcap. Not a final training dataset or model-gain test. Historical novelty is relative to fullE5 corpus, not a claim against an unrendered fullMMR corpus.",
+  "next_requirements": [
+    "Common main+groundedR4 exposure identical between arms.",
+    "Add identical no-call exposures using frozen train prevalence; do not train this action-only witness directly.",
+    "CompleteMMR render/cap audit of commonpool before any sampler; match supervised tokens/updates/seed and record different prompttoken compute.",
+    "Compare both trained arms against untouchedmain on fullheldout150 agent score, CIlo>0; no loss-based selection, no dev/public tuning.",
+    "No new training launched; explicit train full required for full training."
+  ]
+}

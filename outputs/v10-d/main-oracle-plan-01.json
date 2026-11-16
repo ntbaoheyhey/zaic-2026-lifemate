@@ -1,0 +1,112 @@
+{
+  "job": "d10-main-oracle-bundle-01",
+  "max_seconds": 6900,
+  "stages": [
+    {
+      "id": "oracle-names",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "names",
+        "--output",
+        "outputs/v10-d/main-oracle-names-01.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-names-01.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-names-01.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "score-names",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnose_v10.py",
+        "arm",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--predictions",
+        "outputs/v10-d/main-oracle-names-01.jsonl",
+        "--output",
+        "outputs/v10-d/main-oracle-names-diagnosis.json"
+      ],
+      "log": "outputs/v10-d/main-oracle-names-score.log",
+      "minimum_remaining_seconds": 30
+    },
+    {
+      "id": "oracle-sequence",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_oracles_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--model",
+        "models/v10-d-main-4bit",
+        "--mode",
+        "sequence",
+        "--output",
+        "outputs/v10-d/main-oracle-sequence-01.jsonl"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-01.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-oracle-sequence-01.jsonl"
+      ],
+      "minimum_remaining_seconds": 2400
+    },
+    {
+      "id": "score-sequence",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnose_v10.py",
+        "arm",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--predictions",
+        "outputs/v10-d/main-oracle-sequence-01.jsonl",
+        "--output",
+        "outputs/v10-d/main-oracle-sequence-diagnosis.json"
+      ],
+      "log": "outputs/v10-d/main-oracle-sequence-score.log",
+      "minimum_remaining_seconds": 30
+    },
+    {
+      "id": "empty-recheck",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnostic_empty_recheck_v10.py",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--control",
+        "outputs/v10-d/main-gold152-01.jsonl",
+        "--output",
+        "outputs/v10-d/main-empty-recheck-01.jsonl"
+      ],
+      "log": "outputs/v10-d/main-empty-recheck-01.log",
+      "fresh_outputs": [
+        "outputs/v10-d/main-empty-recheck-01.jsonl"
+      ],
+      "minimum_remaining_seconds": 900
+    },
+    {
+      "id": "score-empty",
+      "command": [
+        ".venv-full/bin/python",
+        "scripts/diagnose_v10.py",
+        "arm",
+        "--root",
+        "../../../Downloads/train+public_test",
+        "--predictions",
+        "outputs/v10-d/main-empty-recheck-01.jsonl",
+        "--output",
+        "outputs/v10-d/main-empty-diagnosis.json"
+      ],
+      "log": "outputs/v10-d/main-empty-score.log",
+      "minimum_remaining_seconds": 30
+    }
+  ]
+}

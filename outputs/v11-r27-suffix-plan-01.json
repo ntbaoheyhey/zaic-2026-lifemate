@@ -1,0 +1,24 @@
+{
+  "time": "2026-11-05T08:44:34+00:00",
+  "job": "v11-r27-suffix-diagnostic-01",
+  "input_sha256": {
+    "outputs/v11-r27-suffix-diagnostic-01.py": "a1fa2b5c119bb4a7166c506e34af5c220ceeb15d53082fef6e4d9d04b1c28f6c"
+  },
+  "variants": [
+    "original",
+    "fp32",
+    "force_fused"
+  ],
+  "tokens": 128,
+  "threshold": 0.001,
+  "no_optimizer": true,
+  "source": {
+    "time": "2026-11-05T08:44:34+00:00",
+    "query": "R27 inspected installed MLX0.32.4 scaled_dot_product_attention docstring force_fused parameter and cached fast.cpp native VJP fallback",
+    "url": "https://raw.githubusercontent.com/ml-explore/mlx/v0.32.4/mlx/fast.cpp",
+    "authors": "Apple / MLX maintainers",
+    "year": 2026,
+    "quote": "If True, use a fused kernel regardless of the builtin heuristics and raise error when no fused kernel is available.",
+    "scope": "Also test documented force_fused on same128 suffix;native derivative remains MLX-owned. No optimizer/no length advance."
+  }
+}

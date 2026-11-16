@@ -1,0 +1,104 @@
+{
+  "at": "2026-11-02T20:31:20+07:00",
+  "task": "T008",
+  "status": "WAITING",
+  "checks": {
+    "branch": true,
+    "commit_pushed_remote_matches": true,
+    "worktree_clean": true,
+    "dev_b_exactly2_validation0": true,
+    "one_pair_charge": true,
+    "reservations_preserved": true,
+    "journal_unique_ids": true,
+    "pair_and_both_members_reserved_once": true,
+    "control_complete_once": true,
+    "candidate_launch_once": true,
+    "candidate_aggregate_pending": true,
+    "old_journal_preserved": true,
+    "split_queue_prompt_unchanged": true,
+    "source_still_frozen": true,
+    "candidate_reservation_fingerprint": true,
+    "control_artifacts_unchanged": true,
+    "control_integrity28_pass": true,
+    "old_pids_absent": true,
+    "one_recorded_job": true,
+    "candidate_is_active": true,
+    "supervisor_start_command_matches": true,
+    "worker_start_command_matches": true,
+    "run_matches_launch": true,
+    "candidate_incomplete": true,
+    "g1_still_pending": true,
+    "all_five_dev_a_checks_pass": true,
+    "cli_default_baseline_until_g1": true,
+    "full225_tests_no_skips": true,
+    "ruff_lint_pass": true,
+    "ruff_format_pass": true,
+    "handoff_bounded": true
+  },
+  "passed_integrity_checks": 31,
+  "acceptance_criteria": {
+    "reservation_and_both_runs_journaled_dev_b2": {
+      "status": "PARTIAL",
+      "evidence": "Pair and both member reservations recorded before inference; baseline completed aggregate and candidate launch recorded exactly once; dev-B exactly2. Candidate completed aggregate pending."
+    },
+    "g1_all_v3_checks_and_decision": {
+      "status": "PENDING",
+      "evidence": "Five dev-A preflight checks pass; candidate running. Pair comparison/bootstrap and v3/legacy decision await completion."
+    },
+    "conditional_default_switch_and_tests": {
+      "status": "PENDING",
+      "evidence": "CLI baseline preserved until G1 decision.225 full tests/no skips and Ruff lint/format pass on unchanged source."
+    },
+    "commit_pushed": {
+      "status": "PASS",
+      "commit": "c98e3f2c1c44f41bbfe50029d999598c29da5bf2",
+      "remote_head": "c98e3f2c1c44f41bbfe50029d999598c29da5bf2"
+    }
+  },
+  "job": {
+    "id": "G1-C1-dev-B-gold-01",
+    "pid": 52551,
+    "identity": "Mon Nov  2 20:24:52 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id G1-C1-dev-B-gold-01 --partition dev-B --purpose g1-confirmation --log outputs/logs/g1-c1-dev-b-gold-01-worker.log --output outputs/g1-c1-dev-b-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-c1-dev-b-gold-01.jsonl",
+    "worker_pid": 52552,
+    "worker_identity": "Mon Nov  2 20:24:52 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-B --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/g1-c1-dev-b-gold-01.jsonl",
+    "cmd": [
+      ".venv-full/bin/python",
+      "-m",
+      "lifemate.cli",
+      "infer",
+      "--root",
+      "/Users/bao/Downloads/train+public_test",
+      "--manifest",
+      "outputs/dev-ab.json",
+      "--partition",
+      "dev-B",
+      "--backend",
+      "mlx",
+      "--controller",
+      "native",
+      "--model",
+      "models/qwen3.5-4b-4bit",
+      "--timeout",
+      "30",
+      "--max-tokens",
+      "256",
+      "--resume",
+      "--output",
+      "outputs/g1-c1-dev-b-gold-01.jsonl"
+    ],
+    "log": "outputs/logs/g1-c1-dev-b-gold-01-worker.log",
+    "output": "outputs/g1-c1-dev-b-gold-01.jsonl",
+    "started": "2026-11-02T20:24:52+07:00",
+    "estimate": "unknown until measured",
+    "partition": "dev-B"
+  },
+  "counts": {
+    "jsonl": 26,
+    "traces.jsonl": 26
+  },
+  "control_samples": 80,
+  "dev_b_uses": 2,
+  "validation_uses": 0,
+  "recheck_after_s": 1800,
+  "source_unchanged_since_test_run": true
+}

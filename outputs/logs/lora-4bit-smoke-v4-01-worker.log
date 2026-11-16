@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/train_lora.py", line 445, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/train_lora.py", line 441, in main
+    run(p.parse_args())
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/train_lora.py", line 243, in run
+    execute_training(args, provenance, plan, counts, record, run_path)
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/train_lora.py", line 328, in execute_training
+    progress = train_epoch(
+               ^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/completion_trainer.py", line 202, in train_epoch
+    mx.eval(gradients, loss, count, mx.random.state)
+RuntimeError: [metal::malloc] Resource limit (499000) exceeded.

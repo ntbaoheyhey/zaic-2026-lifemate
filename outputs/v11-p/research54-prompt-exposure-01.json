@@ -1,0 +1,318 @@
+{
+  "time": "2026-11-05T19:56:08+07:00",
+  "plan": "research/lifemate/v11-p-research54-plan.json",
+  "plan_sha256": "1a1767cbdf2d0b8f0f6a384b9c9e892df539d15f9c740298e86b1b0bc9264a84",
+  "script_sha256": "56408dbc761f038ebb9e75a5a46d370bcd8b18ef50839fea81a03ad2db62422a",
+  "input_sha256": {
+    "outputs/v11-p/research50-argument-grounding-01.details.json": "498e8561a1182f187a9e7eb1f37382f111ad0602bad416685d6a256a60dbeffe",
+    "outputs/kaggle/v11-p-retrieval-a152-01/results/paired-retrieval/audio152-main-mmr-quota.traces.jsonl": "6026dc1fe1ff9724785dd4d2e7448c1c78092eb85c388bd5f2c636ed84cd5ab0",
+    "outputs/kaggle/v11-p-retrieval-a152-01/results/paired-retrieval/audio152-main-mmr-quota.jsonl": "971c618238bf60a39eb9168c89657a8b8229ac2bf4b957fd23478a8f5a523288"
+  },
+  "verified_frozen_files": {
+    "src/lifemate/native_agent.py": "86fa4349f53b012f373f35f1e4c8fc6912bc7f9f595e8de0cf5a4cf2e0efde8d",
+    "src/lifemate/fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+    "src/lifemate/backends.py": "6457b08d04d1cefc258c23bf8bc4a41332cd591fee5a9dd2ee0174b096ddd235",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "models/llm/tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "models/llm/tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+    "models/llm/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "data/fewshot/examples.jsonl": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+    "data/fewshot/manifest.json": "fed372ff81ab388a609c2c9bafec639a0486f36a76ab64a2b4be49dac7acea38"
+  },
+  "cases": 4,
+  "prompt_token_count_matches": 19,
+  "gold_exposure_confirmed": 4,
+  "candidate_model_loaded": false,
+  "ToolEnv_created": false,
+  "actual_calls_executed": 0,
+  "minimum_target_context_headroom": 7598,
+  "results": [
+    {
+      "id": "train_0274",
+      "step": 3,
+      "call_index": 3,
+      "tool": "banking.transfer",
+      "field": "amount",
+      "gold_value_in_prior_role_tool": true,
+      "gold_literal_in_rendered_prompt": true,
+      "predicted_value_in_prior_role_tool": true,
+      "prompt_tokens": 8396,
+      "context_headroom_after_generation_reserve": 7732,
+      "prompt_sha256": "ad78a057fcbbcc2a0b5f80b1b38727f6f64c78ef0e23a23476529484c13455ed",
+      "request_is_recorded_asr": true
+    },
+    {
+      "id": "train_1590",
+      "step": 1,
+      "call_index": 1,
+      "tool": "household_chores.assign",
+      "field": "assignee",
+      "gold_value_in_prior_role_tool": true,
+      "gold_literal_in_rendered_prompt": true,
+      "predicted_value_in_prior_role_tool": false,
+      "prompt_tokens": 6302,
+      "context_headroom_after_generation_reserve": 9826,
+      "prompt_sha256": "15013d037eebf97d100fd84bf693b11aeb460edda4cb5ca9a724d5d34a49cefd",
+      "request_is_recorded_asr": true
+    },
+    {
+      "id": "train_0259",
+      "step": 4,
+      "call_index": 4,
+      "tool": "banking.transfer",
+      "field": "amount",
+      "gold_value_in_prior_role_tool": true,
+      "gold_literal_in_rendered_prompt": true,
+      "predicted_value_in_prior_role_tool": true,
+      "prompt_tokens": 8530,
+      "context_headroom_after_generation_reserve": 7598,
+      "prompt_sha256": "972df5db03e1c6230d4391815d7472974f1a910863a9a988161c84f7f8c26149",
+      "request_is_recorded_asr": true
+    },
+    {
+      "id": "train_0229",
+      "step": 3,
+      "call_index": 3,
+      "tool": "banking.transfer",
+      "field": "amount",
+      "gold_value_in_prior_role_tool": true,
+      "gold_literal_in_rendered_prompt": true,
+      "predicted_value_in_prior_role_tool": true,
+      "prompt_tokens": 8515,
+      "context_headroom_after_generation_reserve": 7613,
+      "prompt_sha256": "227e8f67ddaffc6801d51875c4950d9f5d1ba6196909c110bb9ca7bf6945689c",
+      "request_is_recorded_asr": true
+    }
+  ],
+  "prompt_checks": [
+    {
+      "id": "train_0274",
+      "step": 0,
+      "tokens": 7974,
+      "recorded_tokens": 7974,
+      "prompt_sha256": "3edbeaf17c17d34efa94e9f4cda2ff305fc5cc3fc9a2d093ae75d2ac04ca49fa",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0274",
+      "step": 1,
+      "tokens": 8148,
+      "recorded_tokens": 8148,
+      "prompt_sha256": "53b2d244dffbfa508aaaaa022c9b487a926e092cf260ca4db9e1cf6c32d4b70e",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0274",
+      "step": 2,
+      "tokens": 8240,
+      "recorded_tokens": 8240,
+      "prompt_sha256": "91edb085cf0ab3dc3ad911bb283f632d732d04d1d0181cea2cc76c0daf852f9b",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0274",
+      "step": 3,
+      "tokens": 8396,
+      "recorded_tokens": 8396,
+      "prompt_sha256": "ad78a057fcbbcc2a0b5f80b1b38727f6f64c78ef0e23a23476529484c13455ed",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0274",
+      "step": 4,
+      "tokens": 8533,
+      "recorded_tokens": 8533,
+      "prompt_sha256": "fcc7022c89059758cb747cbe914979dc0567719e30b8611fc880bffb8781f522",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0274",
+      "step": 5,
+      "tokens": 8670,
+      "recorded_tokens": 8670,
+      "prompt_sha256": "3d654d5ab65ce1888524eb4a174a5adf1cd967725b1d29ab1564f6b97afa243a",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_1590",
+      "step": 0,
+      "tokens": 6111,
+      "recorded_tokens": 6111,
+      "prompt_sha256": "67259a2c152e76e4477b45883ed6431195610ab6ec9fd0fb104ced22babe832f",
+      "fewshot_ids": [
+        "train_1499",
+        "train_1329",
+        "train_0823"
+      ]
+    },
+    {
+      "id": "train_1590",
+      "step": 1,
+      "tokens": 6302,
+      "recorded_tokens": 6302,
+      "prompt_sha256": "15013d037eebf97d100fd84bf693b11aeb460edda4cb5ca9a724d5d34a49cefd",
+      "fewshot_ids": [
+        "train_1499",
+        "train_1329",
+        "train_0823"
+      ]
+    },
+    {
+      "id": "train_1590",
+      "step": 2,
+      "tokens": 6405,
+      "recorded_tokens": 6405,
+      "prompt_sha256": "1ba0cc7ca129dfd1a15f5e13e26da254560293be37a558cc1aea4ccc3c1eb2b9",
+      "fewshot_ids": [
+        "train_1499",
+        "train_1329",
+        "train_0823"
+      ]
+    },
+    {
+      "id": "train_0259",
+      "step": 0,
+      "tokens": 7966,
+      "recorded_tokens": 7966,
+      "prompt_sha256": "f5eefeafeea0b01f6fa042d8e6276a3e3c1e8b8a4b6ebd638e071bed604b4709",
+      "fewshot_ids": [
+        "train_0049",
+        "train_0230",
+        "train_0416"
+      ]
+    },
+    {
+      "id": "train_0259",
+      "step": 1,
+      "tokens": 8140,
+      "recorded_tokens": 8140,
+      "prompt_sha256": "e5493f981a38451d7dce56050e89c6a50879f50acc9eeec8ce63675f7c74942e",
+      "fewshot_ids": [
+        "train_0049",
+        "train_0230",
+        "train_0416"
+      ]
+    },
+    {
+      "id": "train_0259",
+      "step": 2,
+      "tokens": 8232,
+      "recorded_tokens": 8232,
+      "prompt_sha256": "010009ba66857e8a39238bc4f775b66d18488258bce01396a4848023bed07ce9",
+      "fewshot_ids": [
+        "train_0049",
+        "train_0230",
+        "train_0416"
+      ]
+    },
+    {
+      "id": "train_0259",
+      "step": 3,
+      "tokens": 8393,
+      "recorded_tokens": 8393,
+      "prompt_sha256": "716eb50eee3c115fb520dd1e2dd9741db3ffb7fa5eed6488d4b72db5b3ce9174",
+      "fewshot_ids": [
+        "train_0049",
+        "train_0230",
+        "train_0416"
+      ]
+    },
+    {
+      "id": "train_0259",
+      "step": 4,
+      "tokens": 8530,
+      "recorded_tokens": 8530,
+      "prompt_sha256": "972df5db03e1c6230d4391815d7472974f1a910863a9a988161c84f7f8c26149",
+      "fewshot_ids": [
+        "train_0049",
+        "train_0230",
+        "train_0416"
+      ]
+    },
+    {
+      "id": "train_0229",
+      "step": 0,
+      "tokens": 8045,
+      "recorded_tokens": 8045,
+      "prompt_sha256": "666b2fb85efb2b5b7528ed0b53c9fa85d0826b998a7a3ac25f7b73d3dbe0ebe7",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0229",
+      "step": 1,
+      "tokens": 8264,
+      "recorded_tokens": 8264,
+      "prompt_sha256": "67d36405f6673f2f1d7d24d100ef0d32a679813e621d5d7aa446e669a14a8053",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0229",
+      "step": 2,
+      "tokens": 8356,
+      "recorded_tokens": 8356,
+      "prompt_sha256": "4ce4bec43b63fdcb98a4f35b8614e8af1374d3e2b6d3c5f4bc180e10b9c9482c",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0229",
+      "step": 3,
+      "tokens": 8515,
+      "recorded_tokens": 8515,
+      "prompt_sha256": "227e8f67ddaffc6801d51875c4950d9f5d1ba6196909c110bb9ca7bf6945689c",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0229",
+      "step": 4,
+      "tokens": 8652,
+      "recorded_tokens": 8652,
+      "prompt_sha256": "129d4ea0f3e90bc7d24912545d0db00f558c4676a6c65a541b4e9f809813efcd",
+      "fewshot_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    }
+  ],
+  "interpretation": "For these four simple observed prefixes, gold evidence survives exact-source serialization with matched recorded token counts; no length truncation in the verified backend path. This does not establish attention, binding/ASR causality, score recovery or a fix."
+}

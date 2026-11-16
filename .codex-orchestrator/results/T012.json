@@ -1,0 +1,18 @@
+{
+  "status": "DONE",
+  "summary": "Completed trainer review and partition/resume safeguards; 15 synthetic CPU trainer tests, 225 full-suite tests (no skips), Ruff lint/format green. Commit 979d2d7 pushed and remote verified. No model job or held-out use.",
+  "evidence": [
+    ".codex-orchestrator/verification/T012-trainer-01/acceptance.json",
+    ".codex-orchestrator/verification/T012-trainer-01/acceptance.log",
+    ".codex-orchestrator/verification/T012-trainer-01/unittest.log",
+    ".codex-orchestrator/verification/T012-trainer-01/completion-tests.log",
+    ".codex-orchestrator/verification/T012-trainer-01/ruff-check.log",
+    ".codex-orchestrator/verification/T012-trainer-01/ruff-format.log",
+    ".codex-orchestrator/verification/T012-trainer-01/git-push.log",
+    ".codex-orchestrator/verification/T012-trainer-01/remote-head.log",
+    "research/lifemate/p5-completion-trainer-02.json",
+    "commit 979d2d76ed08af8554ec15369a0af46c546daf10"
+  ],
+  "recheck_after_s": 1800,
+  "followups": []
+}

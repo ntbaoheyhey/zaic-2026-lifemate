@@ -1,0 +1,177 @@
+ID:           zd03mpolhw8t635h8p22019xj
+Created at:   2026-11-08 17:02:15.550836794 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         4.096kB
+Description:  local source for context
+Usage count:  1
+Last used:    22 hours ago
+Type:         source.local
+
+ID:           9hf6nofaog21peeubwlc2tntv
+Created at:   2026-11-08 17:02:06.147469638 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         8.192kB
+Description:  local source for dockerfile
+Usage count:  1
+Last used:    22 hours ago
+Type:         source.local
+
+ID:           cl4x9o80pqexyvy4vdp35exri
+Parents:
+ - p3zk3h1ofzmbpw6qtmpuoek8z
+Created at:   2026-11-08 17:07:48.657156171 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         8.286kB
+Description:  [4/4] WORKDIR /work
+Usage count:  1
+Last used:    22 hours ago
+Type:         regular
+
+ID:           dhp6c4vf9r5le657nb8jjc1ji
+Parents:
+ - 0hiyoef7pfw59ozuq4z4n1t0l
+Created at:   2026-10-29 09:59:32.932762292 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         12.41kB
+Description:  [3/3] WORKDIR /lab/datalab-handout
+Usage count:  1
+Last used:    11 days ago
+Type:         regular
+
+ID:           j263bfrkr58drchsyctrz4sct
+Parents:
+ - uxcpzwrjjc4vri7an1zdlg03p
+Created at:   2026-10-29 09:08:54.151257375 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         12.41kB
+Description:  [3/3] WORKDIR /lab/datalab-handout
+Usage count:  3
+Last used:    11 days ago
+Type:         regular
+
+ID:           dyofmpjj4s6gl3a835557js7d
+Parents:
+ - v7jrgup233finv0vrehcf1k8l
+Created at:   2026-11-08 17:02:15.572727586 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         16.63kB
+Description:  pulled from docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+Usage count:  1
+Last used:    22 hours ago
+Type:         regular
+
+ID:           lksvqfdvu6hxk8707u5hts058
+Parents:
+ - mfi0zhhaf4egpp0cxx450zm3x
+Created at:   2026-11-08 17:02:15.567032253 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         6.213MB
+Description:  pulled from docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+Usage count:  1
+Last used:    22 hours ago
+Type:         regular
+
+ID:           v7jrgup233finv0vrehcf1k8l
+Parents:
+ - lksvqfdvu6hxk8707u5hts058
+Created at:   2026-11-08 17:02:15.570477211 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         52.4MB
+Description:  pulled from docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+Usage count:  1
+Last used:    22 hours ago
+Type:         regular
+
+ID:           j49gmevs1mbfka2whpurgojsm
+Created at:   2026-10-29 09:06:06.859416256 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         117.5MB
+Usage count:  1
+Last used:    11 days ago
+Type:         regular
+
+ID:           mfi0zhhaf4egpp0cxx450zm3x
+Created at:   2026-11-08 17:02:15.564654753 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         117.6MB
+Description:  pulled from docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+Usage count:  1
+Last used:    22 hours ago
+Type:         regular
+
+ID:           p3zk3h1ofzmbpw6qtmpuoek8z
+Parents:
+ - vznf8x88ii5d5ekfi12ee0y0v
+Created at:   2026-11-08 17:07:48.634572463 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         141.2MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    22 hours ago
+Type:         regular
+
+ID:           0hiyoef7pfw59ozuq4z4n1t0l
+Parents:
+ - j49gmevs1mbfka2whpurgojsm
+Created at:   2026-10-29 09:59:32.903777333 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         482.7MB
+Description:  mount / from exec /bin/sh -c test "$(dpkg --print-architecture)" = "amd64"     && apt-get update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         build-essential         gcc-multilib         libc6-i386         libc6-dev-i386         make         perl         file     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    11 days ago
+Type:         regular
+
+ID:           uxcpzwrjjc4vri7an1zdlg03p
+Parents:
+ - j49gmevs1mbfka2whpurgojsm
+Created at:   2026-10-29 09:08:54.125816334 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         487.8MB
+Description:  mount / from exec /bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         build-essential gcc-multilib libc6-dev-i386 perl         file binutils ca-certificates nano less     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    11 days ago
+Type:         regular
+
+ID:           vznf8x88ii5d5ekfi12ee0y0v
+Parents:
+ - dyofmpjj4s6gl3a835557js7d
+Created at:   2026-11-08 17:06:00.85293251 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         905.6MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy==2.1.3 scipy==1.16.3 librosa==0.11.0 soundfile==0.14.0 scikit-image==0.25.2 pandas==2.3.3 threadpoolctl
+Usage count:  1
+Last used:    22 hours ago
+Type:         regular
+
+Shared:		2.311GB
+Private:	12.29kB
+Reclaimable:	2.311GB
+Total:		2.311GB

@@ -1,0 +1,23 @@
+{
+  "time": "2026-11-05T15:43:05+07:00",
+  "monitor": {
+    "time": "2026-11-05T15:39:54+07:00",
+    "pid": 37624,
+    "status": "running",
+    "model_loaded": false,
+    "remote_job": "v11-p-retrieval-a152-01"
+  },
+  "terminal_downloader": "outputs/v11-p/p3-terminal-download-01.local.py",
+  "gap": {
+    "prepare": "prepare_kaggle_submission hardcodes results/b1-fla.run.json and expects pre-promotion snapshot",
+    "gate": "require_passed_gate supports kaggle-only-v7 only; frozen_backend_plan derives cuda_exact entrypoint from paired notebook",
+    "already_supported": "kaggle_submission_job inference_command and cuda_release_entrypoint support explicitretrievalarm"
+  },
+  "source_sha256": {
+    "scripts/prepare_kaggle_submission.py": "8e864b18cd4ddab0f348163ea051cda6e40c5fcab9e0d7932332ab5066a71203",
+    "scripts/kaggle_public_gate.py": "c71490d70f34d9ba7e27d34251d55f98cddb5662d1049b1e939b8e2b57ae6078",
+    "scripts/kaggle_public_shards.py": "1bf707d3b792aaf4611219fb369fed3e52c28359239b3f753b9b03acc0c4cc5e",
+    "scripts/score_retrieval_audio.py": "a874c4033da1fd73ce648b7cccec5ca1986d5b95e77b33dda791da5284179d8f"
+  },
+  "next": "Add conditional complete152Kaggle v11 retrievalreference with exactsource/policy/retentionchecks; noBESTchange or publicpush beforepass"
+}

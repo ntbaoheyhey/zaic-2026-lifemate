@@ -1,0 +1,85 @@
+{
+  "at": "2026-11-02T20:47:30+07:00",
+  "head": "8214c9a50e27e9ff51d5e682604928af10774665",
+  "checks": {
+    "branch": true,
+    "worktree_clean": true,
+    "no_running_jobs": true,
+    "pid_29817_absent": true,
+    "pid_29818_absent": true,
+    "pid_44118_absent": true,
+    "pid_44121_absent": true,
+    "pid_52551_absent": true,
+    "pid_52552_absent": true,
+    "no_model_processes": true,
+    "candidate_.jsonl_complete": true,
+    "candidate_.traces.jsonl_complete": true,
+    "candidate_success": true,
+    "original_hash:src/lifemate/argument_normalization.py": true,
+    "original_hash:src/lifemate/native_agent.py": true,
+    "original_hash:tests/test_argument_normalization.py": true,
+    "patch_hash": true,
+    "patch_applies": true,
+    "g1_source_snapshot_matches": true
+  },
+  "pid_checks": {
+    "29817": {
+      "returncode": 1,
+      "identity": ""
+    },
+    "29818": {
+      "returncode": 1,
+      "identity": ""
+    },
+    "44118": {
+      "returncode": 1,
+      "identity": ""
+    },
+    "44121": {
+      "returncode": 1,
+      "identity": ""
+    },
+    "52551": {
+      "returncode": 1,
+      "identity": ""
+    },
+    "52552": {
+      "returncode": 1,
+      "identity": ""
+    }
+  },
+  "active_model_processes": [],
+  "candidate_counts": {
+    ".jsonl": 80,
+    ".traces.jsonl": 80
+  },
+  "candidate_completion": {
+    "finished": "G1-C1-dev-B-gold-01",
+    "returncode": 0
+  },
+  "src_hashes": {
+    "src/lifemate/argument_normalization.py": "8c41879351ceb39a050628f1538559b8d10eebaec794be78a59d19f36ac49059",
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+    "src/lifemate/asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "src/lifemate/native_agent.py": "8d791501a972e852e3985128a520848256158c51a6ca9e3cb356085968d1c17c",
+    "src/lifemate/backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "src/lifemate/cli.py": "cf4d01dc375d55ef6c278fd98ebfe610606f8757e39942e1ae3edbd36f6bb071",
+    "src/lifemate/pipeline.py": "7c4655c52512f30956935d382c181eb7d1af6333bdadb718f376d0f655d7108d",
+    "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c"
+  },
+  "splits_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "queue_sha256": "0baca6828438ed9836f4a9f6c6ff34f44fd74f2ddab03722dfc5569836a1a6e3",
+  "budgets": {
+    "dev_b_uses": 2,
+    "validation_uses": 0,
+    "iteration": {
+      "P2": 3
+    }
+  },
+  "note": "First preflight stopped before checks because orchestrator had removed prior results/T006.json. Existing handoff/state backups preserved; no code or experiment changed."
+}

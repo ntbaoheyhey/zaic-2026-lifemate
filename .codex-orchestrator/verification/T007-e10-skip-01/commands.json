@@ -1,0 +1,25 @@
+{
+  "full_unittest": {
+    "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T007-e10-skip-01/unittest.log"
+  },
+  "ruff_lint": {
+    "command": ".venv/bin/ruff check .",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T007-e10-skip-01/ruff-check.log"
+  },
+  "ruff_format": {
+    "command": ".venv/bin/ruff format --check .",
+    "exit_code": 0,
+    "log": ".codex-orchestrator/verification/T007-e10-skip-01/ruff-format.log"
+  },
+  "job_audit": {
+    "commands": [
+      "ps -p PID -o pid=,lstart=,command=",
+      "ps -axo pid=,ppid=,lstart=,args=",
+      "tail -n 5 outputs/logs/p4-train-asr-01-worker.log"
+    ],
+    "evidence": ".codex-orchestrator/verification/T007-e10-skip-01/job-audit.json"
+  }
+}

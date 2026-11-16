@@ -1,0 +1,84 @@
+{
+  "at": "2026-11-02T22:43:50+07:00",
+  "task": "T011",
+  "status": "WAITING",
+  "checks": {
+    "branch": true,
+    "splits_unchanged": true,
+    "queue_read_only": true,
+    "user_prompt_unchanged": true,
+    "budgets_unchanged": true,
+    "handoff_length": true,
+    "live_source_unchanged": true,
+    "snapshot_source_unchanged": true,
+    "scripts_unchanged": true,
+    "snapshot_scripts_unchanged": true,
+    "local_provenance_unchanged": true,
+    "no_pause": true,
+    "single_recorded_job": true,
+    "supervisor_identity": true,
+    "worker_identity": true,
+    "job_active": true,
+    "mode_samples_ids": true,
+    "run_source": true,
+    "live_asr_enabled": true,
+    "control_config": true,
+    "flags_off": true,
+    "resume_enabled": true,
+    "reservation_matches": true,
+    "candidate_not_launched": true,
+    "journal_history_preserved": true,
+    "journal_unique": true,
+    "launch_journal_once": true,
+    "reservation_journal_once": true,
+    "full_tests": true,
+    "ruff_lint": true,
+    "ruff_format": true,
+    "model_counts": true,
+    "model_releases": true,
+    "local_artifacts_ignored": true,
+    "commit_pushed": true,
+    "tracked_tree_clean": true,
+    "aggregate_files_only": true
+  },
+  "checks_passed": 37,
+  "checks_total": 37,
+  "progress": {
+    ".jsonl": 23,
+    ".traces.jsonl": 23
+  },
+  "acceptance_criteria": [
+    {
+      "criterion": "E7 and control-audio runs with summaries and bootstrap",
+      "status": "PENDING",
+      "evidence": "Control running; candidate not started. No scores or bootstrap claimed."
+    },
+    {
+      "criterion": "E8 report with gold-absent vs asr-lost",
+      "status": "PENDING",
+      "evidence": "Candidate live ASR not available yet; planned offline audit only."
+    },
+    {
+      "criterion": "G2 decision recorded in journal + research/lifemate/",
+      "status": "PENDING",
+      "evidence": "Gate not decided. Preparation, reservation and launch only journaled."
+    },
+    {
+      "criterion": "Commit pushed",
+      "status": "PASS",
+      "evidence": {
+        "head": "22dc2bbac2080fc5d95f5beb72124ccca2294178",
+        "remote": "22dc2bbac2080fc5d95f5beb72124ccca2294178",
+        "preparation_commit": "29dafad4df76bf9b824ed55c109b470a9429e54b"
+      }
+    }
+  ],
+  "job": {
+    "id": "G2-control-dev-A-audio-01",
+    "pid": 70042,
+    "worker_pid": 70043,
+    "started": "2026-11-02T22:39:21+07:00",
+    "worker_log": "outputs/logs/g2-control-dev-a-audio-01-worker.log"
+  },
+  "recheck_after_s": 2400
+}

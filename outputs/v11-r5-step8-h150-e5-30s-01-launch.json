@@ -1,0 +1,29 @@
+{
+  "time": "2026-11-05T12:32:39+00:00",
+  "job": "v11-r5-step8-h150-e5-30s-01",
+  "pid": 23247,
+  "plan_sha256": "0e5c4074712ad2e17728c0d9776404d177700d946c93b62f43da7ce09864f5e6",
+  "command": [
+    "../../.venv-full/bin/python",
+    "scripts/r11_mac_job.py",
+    "--job",
+    "v11-r5-step8-h150-e5-30s-01",
+    "--output",
+    "outputs/v11-r5-step8-h150-e5-30s-01-supervisor",
+    "--seconds",
+    "3500",
+    "--",
+    "../../.venv-full/bin/python",
+    "scripts/r11_evaluate_adapter.py",
+    "--job",
+    "v11-r5-step8-h150-e5-30s-01",
+    "--adapter",
+    "outputs/v11-r5-cuda-pilot01-step8-mlx-01",
+    "--control-plan",
+    "outputs/v11-r5-main-h150-launch-plan-04.json",
+    "--output",
+    "outputs/v11-r5-step8-h150-e5-30s-01.jsonl"
+  ],
+  "runtime_pythonpath": "outputs/v11-r5-runtime-pinned-01:scripts",
+  "status": "launched"
+}

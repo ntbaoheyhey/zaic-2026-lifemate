@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-05T13:43:13+07:00",
+  "status": "PASS",
+  "matched_cases": 598,
+  "policies": [
+    "mmr_quota",
+    "bm25_reverse"
+  ],
+  "exact_fields": [
+    "token_ids_sha256",
+    "message_sha256",
+    "source_ids",
+    "rendered_source_ids",
+    "prompt_tokens"
+  ],
+  "runtime_host": {
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3"
+  },
+  "runtime_pinned": {
+    "transformers": "5.13.0",
+    "tokenizers": "0.22.2"
+  },
+  "inputs_sha256": {
+    "outputs/v11-p/extra-arms-token-parity-host-01.json": "70decc33d48860538837df162981cc6d8eab181cbe72411be958897ea74aa541",
+    "outputs/v11-p/extra-arms-token-parity-pinned-01.json": "08144c0a10a09a56a70b2f5f665d26c3f775eb732776d146e0bb65f84c543f21"
+  },
+  "model_loaded": false,
+  "new_quality_claim": false,
+  "limitation": "Portability only; Mac gold/audio qualification and final Kaggle payload CPU2/preflight4 remain required."
+}

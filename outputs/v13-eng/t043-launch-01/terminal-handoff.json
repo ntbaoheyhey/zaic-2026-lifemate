@@ -1,0 +1,148 @@
+{
+  "time": "2026-11-06T14:27:53+07:00",
+  "ticket": "T-043",
+  "summary": "outputs/v13-eng/t043-launch-01/terminal-summary.json",
+  "summary_sha256": "a49bb1325f93bcc812714b4994513f921960b34e1f4e8bf46a4eda70a470f26b",
+  "receipt_sha256": "240b8d862965901e2d23606bb1822b93a217f3b210842d48f76cdcba68366e04",
+  "collector_freeze_sha256": "c4b0f3334d42ef398bdaf9f31b221a1b79c8920116c9a93e4d22cf0dbf3bf843",
+  "metrics": {
+    "status": "KernelWorkerStatus.COMPLETE",
+    "classification": "isolated_default_variation_strict_exact",
+    "component_classification": "isolated_default_variation_strict_exact",
+    "complete": true,
+    "files": 25,
+    "bytes": 22300778,
+    "gpu_h": 0.5088319444444416,
+    "installer_error": null,
+    "wrapper_error": null,
+    "final_provenance_error": null,
+    "final_source_error": null,
+    "component_error": null,
+    "routes": 6,
+    "comparisons": [
+      {
+        "name": "D1-S1",
+        "exact": false,
+        "changed_tensor_count": 1,
+        "changed_element_count": 15537,
+        "max_abs": 2.384185791015625e-07,
+        "all_tensor_bytes_equal": false,
+        "exact_values_different_bytes": [],
+        "max_normalized_l2": 2.145871993846783e-05
+      },
+      {
+        "name": "D1-D2",
+        "exact": false,
+        "changed_tensor_count": 1,
+        "changed_element_count": 7795,
+        "max_abs": 2.384185791015625e-07,
+        "all_tensor_bytes_equal": false,
+        "exact_values_different_bytes": [],
+        "max_normalized_l2": 1.5336462915950754e-05
+      },
+      {
+        "name": "S1-S2",
+        "exact": true,
+        "changed_tensor_count": 0,
+        "changed_element_count": 0,
+        "max_abs": 0,
+        "all_tensor_bytes_equal": true,
+        "exact_values_different_bytes": [],
+        "max_normalized_l2": 0.0
+      },
+      {
+        "name": "D1-D3",
+        "exact": false,
+        "changed_tensor_count": 1,
+        "changed_element_count": 7111,
+        "max_abs": 2.384185791015625e-07,
+        "all_tensor_bytes_equal": false,
+        "exact_values_different_bytes": [],
+        "max_normalized_l2": 1.46577405673461e-05
+      },
+      {
+        "name": "S1-S3",
+        "exact": true,
+        "changed_tensor_count": 0,
+        "changed_element_count": 0,
+        "max_abs": 0,
+        "all_tensor_bytes_equal": true,
+        "exact_values_different_bytes": [],
+        "max_normalized_l2": 0.0
+      }
+    ],
+    "failed_checks": [],
+    "boundaries": {
+      "preimport": {
+        "accepted": true,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 0,
+        "mappings": 0,
+        "refusals": {
+          "metadata": [],
+          "modules": [],
+          "mappings": []
+        }
+      },
+      "before": {
+        "accepted": true,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 855,
+        "mappings": 35,
+        "refusals": {
+          "metadata": [],
+          "modules": [],
+          "mappings": []
+        }
+      },
+      "after": {
+        "accepted": true,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 1713,
+        "mappings": 47,
+        "refusals": {
+          "metadata": [],
+          "modules": [],
+          "mappings": []
+        }
+      }
+    },
+    "startup": {
+      "preimport": {
+        "accepted": true,
+        "kind": "reviewed_early_failure",
+        "errors": [],
+        "complete_observation": true
+      },
+      "before": {
+        "accepted": true,
+        "kind": "reviewed_early_failure",
+        "errors": [],
+        "complete_observation": true
+      },
+      "after": {
+        "accepted": true,
+        "kind": "reviewed_early_failure",
+        "errors": [],
+        "complete_observation": true
+      }
+    },
+    "actual_child_startup_accepted": true
+  },
+  "claim_closed": true,
+  "source_commit": "703004d338d819cb2d4976552a85a328cbd3b207",
+  "readiness_granted": false,
+  "model_or_targets": false,
+  "limitations": [
+    "Synthetic component only; no full-model cause or readiness",
+    "No training or BEST decision",
+    "Timings include observer/hash/profiler overhead"
+  ],
+  "next": "ARCH independent terminal review and separate prospective ticket decision"
+}

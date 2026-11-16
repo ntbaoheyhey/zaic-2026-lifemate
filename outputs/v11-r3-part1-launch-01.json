@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-05T03:06:41+00:00",
+  "job": "v11-r3-pilot64-part1-01",
+  "pid": 61575,
+  "status": "launched",
+  "disk_gib": 453,
+  "prior_slot": {
+    "job": "v11-p-main-bm25-audio-part2-02",
+    "session": "P",
+    "returncode": 0,
+    "finished_at": "2026-11-05T03:05:33+00:00"
+  },
+  "command": [
+    "../../.venv-full/bin/python",
+    "scripts/r11_mac_job.py",
+    "--job",
+    "v11-r3-pilot64-part1-01",
+    "--output",
+    "outputs/v11-r3-pilot64-part1-01-supervisor",
+    "--seconds",
+    "2700",
+    "--",
+    "../../.venv-full/bin/python",
+    "scripts/r11_rationalize.py",
+    "--job",
+    "v11-r3-pilot64-part1-01",
+    "--part",
+    "1",
+    "--output",
+    "outputs/v11-r3-pilot64-part1-01"
+  ]
+}

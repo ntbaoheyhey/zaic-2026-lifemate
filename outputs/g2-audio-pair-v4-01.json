@@ -1,0 +1,249 @@
+{
+  "kind": "TRAIN PROXY development diagnosis; taxonomy is heuristic, not causal truth",
+  "partition": "dev-A",
+  "rare_subset": {
+    "method": "lowest 20 percent of train app sample-frequencies; deterministic tie-break",
+    "apps": [
+      "calculator",
+      "exchange_rate",
+      "fuel_price",
+      "home_energy",
+      "library",
+      "lottery",
+      "package_tracking",
+      "shopping_list",
+      "tv"
+    ],
+    "samples": 25
+  },
+  "runs": [
+    {
+      "run": "g2-control-dev-a-audio-01",
+      "mode": "live-audio",
+      "samples": 152,
+      "score": 7.719298245614034,
+      "semantic_proxy_score": 7.719298245614034,
+      "state_match_rate": 0.23026315789473684,
+      "timeouts": 4,
+      "execution_errors": 0,
+      "groups": {
+        "has_write": {
+          "samples": 111,
+          "score": 6.066066066066067,
+          "state_matches": 16,
+          "full_score_samples": 5
+        },
+        "contains_write_including_ask": {
+          "samples": 116,
+          "score": 5.804597701149426,
+          "state_matches": 16,
+          "full_score_samples": 5
+        },
+        "dev-A-rare": {
+          "samples": 25,
+          "score": 18.933333333333334,
+          "state_matches": 10,
+          "full_score_samples": 3
+        },
+        "ask_plus_action": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 4,
+          "full_score_samples": 0
+        },
+        "read_only": {
+          "samples": 9,
+          "score": 11.11111111111111,
+          "state_matches": 6,
+          "full_score_samples": 1
+        },
+        "empty": {
+          "samples": 11,
+          "score": 36.36363636363637,
+          "state_matches": 7,
+          "full_score_samples": 4
+        },
+        "ask_only": {
+          "samples": 7,
+          "score": 0.0,
+          "state_matches": 2,
+          "full_score_samples": 0
+        }
+      },
+      "step0_empty_stop": {
+        "has_write|history=True": 9,
+        "empty|history=True": 3,
+        "ask_plus_action|history=True": 2,
+        "empty|history=False": 1,
+        "read_only|history=True": 1,
+        "ask_only|history=True": 1
+      },
+      "call_recall": {
+        "read": {
+          "matched": 23,
+          "gold": 143,
+          "recall": 0.16083916083916083
+        },
+        "write": {
+          "matched": 26,
+          "gold": 175,
+          "recall": 0.14857142857142858
+        },
+        "meta": {
+          "matched": 0,
+          "gold": 21,
+          "recall": 0.0
+        }
+      },
+      "validation_errors": {
+        "argument_schema": 4,
+        "ungrounded_reference": 21,
+        "json_or_output_shape": 66
+      },
+      "heuristic_taxonomy": {
+        "extra_or_mismatched_write": 89,
+        "missing_write": 104,
+        "possible_fuzzy_argument_mismatch": 29,
+        "possible_nonfuzzy_argument_mismatch": 50,
+        "extra_or_mismatched_read": 41,
+        "missing_read": 91,
+        "tool_name_not_in_gold": 77,
+        "extra_or_mismatched_meta": 21,
+        "unmatched_missing_info": 21,
+        "extra_optional_argument": 10,
+        "missing_meta": 21,
+        "timeout": 4,
+        "possible_premature_stop": 16,
+        "possible_history_replay": 1
+      },
+      "recorded_model_steps": 473,
+      "finish_reason_known_steps": 473,
+      "truncated_steps": 4,
+      "truncation_rate_known_steps": 0.008456659619450317,
+      "median_seconds": 8.8829,
+      "p95_seconds": 24.5846
+    },
+    {
+      "run": "e7-c1-dev-a-audio-01",
+      "mode": "live-audio",
+      "samples": 152,
+      "score": 14.098883572567782,
+      "semantic_proxy_score": 14.098883572567782,
+      "state_match_rate": 0.34210526315789475,
+      "timeouts": 8,
+      "execution_errors": 0,
+      "groups": {
+        "has_write": {
+          "samples": 111,
+          "score": 14.802074802074802,
+          "state_matches": 28,
+          "full_score_samples": 13
+        },
+        "contains_write_including_ask": {
+          "samples": 116,
+          "score": 14.16405433646813,
+          "state_matches": 29,
+          "full_score_samples": 13
+        },
+        "dev-A-rare": {
+          "samples": 25,
+          "score": 16.0,
+          "state_matches": 11,
+          "full_score_samples": 3
+        },
+        "ask_plus_action": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 5,
+          "full_score_samples": 0
+        },
+        "read_only": {
+          "samples": 9,
+          "score": 11.11111111111111,
+          "state_matches": 9,
+          "full_score_samples": 1
+        },
+        "empty": {
+          "samples": 11,
+          "score": 36.36363636363637,
+          "state_matches": 8,
+          "full_score_samples": 4
+        },
+        "ask_only": {
+          "samples": 7,
+          "score": 0.0,
+          "state_matches": 2,
+          "full_score_samples": 0
+        }
+      },
+      "step0_empty_stop": {
+        "has_write|history=True": 8,
+        "has_write|history=False": 5,
+        "read_only|history=True": 3,
+        "ask_plus_action|history=True": 1,
+        "read_only|history=False": 2,
+        "empty|history=True": 2,
+        "empty|history=False": 2
+      },
+      "call_recall": {
+        "read": {
+          "matched": 33,
+          "gold": 143,
+          "recall": 0.23076923076923078
+        },
+        "write": {
+          "matched": 48,
+          "gold": 175,
+          "recall": 0.2742857142857143
+        },
+        "meta": {
+          "matched": 0,
+          "gold": 21,
+          "recall": 0.0
+        }
+      },
+      "validation_errors": {
+        "argument_schema": 9,
+        "json_or_output_shape": 3,
+        "ungrounded_reference": 4
+      },
+      "heuristic_taxonomy": {
+        "extra_or_mismatched_read": 65,
+        "extra_or_mismatched_write": 71,
+        "missing_read": 86,
+        "missing_write": 91,
+        "possible_fuzzy_argument_mismatch": 32,
+        "tool_name_not_in_gold": 63,
+        "extra_optional_argument": 23,
+        "possible_nonfuzzy_argument_mismatch": 55,
+        "timeout": 8,
+        "missing_meta": 21,
+        "possible_premature_stop": 21,
+        "possible_history_replay": 2,
+        "extra_or_mismatched_meta": 1,
+        "unmatched_missing_info": 1
+      },
+      "recorded_model_steps": 452,
+      "finish_reason_known_steps": 452,
+      "truncated_steps": 10,
+      "truncation_rate_known_steps": 0.022123893805309734,
+      "median_seconds": 14.523299999999999,
+      "p95_seconds": 30.0188
+    }
+  ],
+  "paired": {
+    "samples": 152,
+    "delta_points": 6.379585326953748,
+    "ci95": [
+      2.25518341307815,
+      10.980960925039872
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 16,
+    "lower": 3,
+    "equal": 133,
+    "state_fixed": 23,
+    "state_regressed": 6
+  }
+}

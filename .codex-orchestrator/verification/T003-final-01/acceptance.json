@@ -1,0 +1,77 @@
+{
+  "task": "T003",
+  "status": "DONE",
+  "at": "2026-11-02T19:24:06+07:00",
+  "goal_link": "criterion 2",
+  "commit": "09c7b64e40e574e285d91363d35082e5291c8449",
+  "remote_head": "09c7b64e40e574e285d91363d35082e5291c8449",
+  "criteria": [
+    {
+      "criterion": "152/152 output with run.json provenance",
+      "status": "PASS",
+      "evidence": {
+        "predictions": 152,
+        "traces": 152,
+        "run_json": "outputs/e3n-dev-a-gold-01.run.json",
+        "completion_checks": 31,
+        "report": ".codex-orchestrator/verification/T003-final-01/completion-verification.json",
+        "log": ".codex-orchestrator/verification/T003-final-01/completion-verification-02.log"
+      }
+    },
+    {
+      "criterion": "Summary json with delta vs best, CI95, timeouts, P95 committed",
+      "status": "PASS",
+      "evidence": {
+        "summary": "research/lifemate/e3n-recheck-empty-done-dev-a-summary.json",
+        "commit": "09c7b64e40e574e285d91363d35082e5291c8449",
+        "delta_points": 0.8223684210526315,
+        "ci95": [
+          0.0,
+          1.8421052631578947
+        ],
+        "candidate_timeouts": 5,
+        "candidate_p95_seconds": 28.0837,
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "gate": "research/lifemate/e3n-dev-a-gate-01.json"
+      }
+    },
+    {
+      "criterion": "Journal decision + state updated",
+      "status": "PASS",
+      "evidence": {
+        "journal": "research/lifemate/experiments.jsonl",
+        "run_id": "E3n-dev-A-gold-01",
+        "decision": "discard",
+        "new_records": 1,
+        "state": "outputs/autopilot-state.json",
+        "p2_frozen": true,
+        "best": "C1",
+        "consecutive_discards": 3,
+        "heldout_unchanged": true
+      }
+    },
+    {
+      "criterion": "Tests + Ruff green, commit pushed",
+      "status": "PASS",
+      "evidence": {
+        "tests": 225,
+        "skips": 0,
+        "ruff_lint": "PASS",
+        "ruff_format": "PASS",
+        "commit": "09c7b64e40e574e285d91363d35082e5291c8449",
+        "remote_head": "09c7b64e40e574e285d91363d35082e5291c8449",
+        "tests_log": ".codex-orchestrator/verification/T003-final-01/unittest.log",
+        "push_log": ".codex-orchestrator/verification/T003-final-01/git-push.log",
+        "clean_worktree": true
+      }
+    }
+  ],
+  "precommit_checks": 26,
+  "completion_checks": 31,
+  "protected_files_unchanged": true,
+  "source_unchanged": true,
+  "clean_worktree": true,
+  "heldout_uses_unchanged": true,
+  "no_new_job_launched": true
+}

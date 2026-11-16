@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-05T13:03:22+07:00",
+  "status": "CPU-VERIFIED-NOT-DEPLOYED",
+  "full_unittests": 752,
+  "LIFEMATE_DATA_ROOT_set": true,
+  "full_ruff_check": "PASS",
+  "changed_files_format": "PASS",
+  "source_sha256": {
+    "scripts/retrieval_submission_entrypoint.py": "9e5d723d1afdc20daad495d6c6206b0d9a163de6eda51114418195202ac26579",
+    "scripts/prepare_retrieval_audio.py": "44cb2620b78fed2ff8c0bfdf9c5edad1d427dac4eebfc00d74897d1a105fa9a9",
+    "scripts/cuda_release_entrypoint.py": "297c7754c1eaf1cd559b186c8cdc50a1ea86e5ccd063688db4db67ed7171ca0d",
+    "scripts/kaggle_submission_job.py": "5afd419e6399cf910899cbe80153d6babe91fd27ab05036a1d72ffdf021f7539",
+    "tests/test_retrieval_submission_entrypoint.py": "31fa4b0e79b3341d70b20fb732627d46265d6713d00e7f73e07e4642732b1be3"
+  },
+  "scope": "Public runner now forwards only a packaged explicit retrieval arm and rejects wrong entrypoints. Singlearm watchdog and FP16 preservation tests pass. No inference-core change, gate bypass, BEST change, public launch or Docker rebuild. Real Kaggle retained report and new release staging remain required."
+}

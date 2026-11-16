@@ -1,0 +1,51 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts/completion_trainer.py:84:5
+   |
+82 |       checkpointed. Caller pins source/model/tokenizer/data/runtime in provenance.
+83 |       """
+84 | /     import mlx.core as mx
+85 | |     from mlx import nn, optimizers
+86 | |     from mlx.utils import tree_map
+87 | |
+88 | |     from pathlib import Path
+   | |____________________________^
+89 |
+90 |       for value in (accumulation, checkpoint_every, patience):
+   |
+help: Organize imports
+   |
+83 |     """
+84 +     from pathlib import Path
+85 +
+86 |     import mlx.core as mx
+87 |     from mlx import nn, optimizers
+88 |     from mlx.utils import tree_map
+   -
+   -     from pathlib import Path
+89 |
+   |
+
+B023 Function definition does not bind loop variable `end`
+   --> scripts/completion_trainer.py:175:45
+    |
+173 |             losses += loss.item()
+174 |             tokens += count.item()
+175 |         gradients = tree_map(lambda g: g / (end - cursor), gradients)
+    |                                             ^^^
+176 |         lr = learning_rate(progress["optimizer_steps"], total_steps, peak_lr)
+177 |         optimizer.learning_rate = lr
+    |
+
+B023 Function definition does not bind loop variable `cursor`
+   --> scripts/completion_trainer.py:175:51
+    |
+173 |             losses += loss.item()
+174 |             tokens += count.item()
+175 |         gradients = tree_map(lambda g: g / (end - cursor), gradients)
+    |                                                   ^^^^^^
+176 |         lr = learning_rate(progress["optimizer_steps"], total_steps, peak_lr)
+177 |         optimizer.learning_rate = lr
+    |
+
+Found 3 errors.
+[*] 1 fixable with `--fix`.

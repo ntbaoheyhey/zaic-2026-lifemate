@@ -1,0 +1,34 @@
+{
+  "frozen_at": "2026-11-04T16:48:03.065187+00:00",
+  "manifest": "outputs/splits.json",
+  "manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "ids": [
+    "train_0428",
+    "train_0920",
+    "train_0738",
+    "train_1712",
+    "train_0161",
+    "train_1223",
+    "train_1389",
+    "train_1318",
+    "train_0771",
+    "train_1482",
+    "train_0147",
+    "train_0594"
+  ],
+  "strata": {
+    "empty": 3,
+    "ask": 3,
+    "action": 6
+  },
+  "n_stochastic": 4,
+  "greedy_control": true,
+  "sampling": "temperature0.7 top_p0.9; perID/trial SHA seed",
+  "timeout_seconds": 30,
+  "max_rollouts": 60,
+  "max_job_minutes": 45,
+  "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+  "model": "models/qwen3.5-4b-4bit",
+  "no_new_weights": true,
+  "criterion": "oracle gain is selection ceiling on train, not SFT gain; preserve all trials including errors"
+}

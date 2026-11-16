@@ -1,0 +1,110 @@
+{
+  "kind": "asr-only",
+  "samples": 152,
+  "selection_sha256": "fdd893e4f1ad988dd910ab46d8a1d79ff898959b0a8a4a7f4754bad2c72545ec",
+  "asr": {
+    "surface": {
+      "current": {
+        "turns": 152,
+        "words": 3530,
+        "chars": 14886,
+        "word_errors": 1159,
+        "char_errors": 2759,
+        "wer": 0.328328611898017,
+        "cer": 0.18534193201665994
+      },
+      "all_occurrences": {
+        "turns": 534,
+        "words": 7629,
+        "chars": 31900,
+        "word_errors": 2750,
+        "char_errors": 6562,
+        "wer": 0.360466640450911,
+        "cer": 0.205705329153605
+      },
+      "unique_audio": {
+        "turns": 534,
+        "words": 7629,
+        "chars": 31900,
+        "word_errors": 2750,
+        "char_errors": 6562,
+        "wer": 0.360466640450911,
+        "cer": 0.205705329153605
+      },
+      "history": {
+        "turns": 382,
+        "words": 4099,
+        "chars": 17014,
+        "word_errors": 1591,
+        "char_errors": 3803,
+        "wer": 0.388143449621859,
+        "cer": 0.22352180557188198
+      }
+    },
+    "normalization": "NFC, lowercase, word characters; punctuation removed; written numbers remain different from digits.",
+    "slots": {
+      "number": {
+        "total": 28,
+        "gold_present": 17,
+        "gold_absent": 11,
+        "asr_lost": 4,
+        "recall_gold_present": 0.7647058823529411
+      },
+      "name-or-other-text": {
+        "total": 261,
+        "gold_present": 26,
+        "gold_absent": 235,
+        "asr_lost": 13,
+        "recall_gold_present": 0.5
+      },
+      "currency": {
+        "total": 20,
+        "gold_present": 3,
+        "gold_absent": 17,
+        "asr_lost": 0,
+        "recall_gold_present": 1.0
+      },
+      "date-time": {
+        "total": 68,
+        "gold_present": 0,
+        "gold_absent": 68,
+        "asr_lost": 0,
+        "recall_gold_present": null
+      }
+    },
+    "missing_turns": {},
+    "timing": {
+      "samples": 152,
+      "transcribed_segments": 534,
+      "expected_unique_per_sample": 534,
+      "unique_files": 534,
+      "duplicate_calls_within_sample": 0,
+      "segments_per_sample_p50": 3.0,
+      "segments_per_sample_p95": 11.0,
+      "per_segment_p50_seconds": 0.2865257085001076,
+      "per_segment_p95_seconds": 0.5029543624999746,
+      "per_sample_p50_seconds": 0.9070225000000391,
+      "per_sample_p95_seconds": 3.1547510251499706
+    },
+    "limitations": "Surface error and exact scalar presence are heuristics. Gold-absent slots are not ASR losses; name-or-other-text includes non-name strings. Missing turns are excluded and counted explicitly."
+  },
+  "config": {
+    "language": "Vietnamese",
+    "max_tokens": 256,
+    "context": "visible",
+    "decoding": "greedy-temperature-0"
+  },
+  "model": "models/qwen3-asr-0.6b-8bit",
+  "run_json": "outputs/m2-a2-asr-v5-01/run.json",
+  "filter": {
+    "passed": false,
+    "checks": {
+      "cer_reduced": true,
+      "name_recall_not_lower": true,
+      "p95_guard": false,
+      "all_turns_observed": true
+    },
+    "precision_timing_exception": false,
+    "note": "ASR filter only; promotion still needs full live agent audio."
+  }
+}

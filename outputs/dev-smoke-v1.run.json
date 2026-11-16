@@ -1,0 +1,24 @@
+{
+  "mode": "gold-transcript-train-diagnostic",
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/splits.json",
+    "partition": "dev",
+    "limit": 10,
+    "output": "outputs/dev-smoke-v1.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "model": "models/qwen3-4b-instruct-2507-mlx-4bit",
+    "transcripts": null,
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "commit": "788b4f44287b49414fa9d1a37db76fde6b4370fe",
+  "model_load_seconds": 2.5,
+  "samples": 10,
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "deadline_note": "cooperative token deadline; prefill/kernel can overrun; not a submission Docker"
+}

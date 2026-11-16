@@ -1,0 +1,73 @@
+{
+  "time": "2026-11-05T04:48:13+00:00",
+  "scope": "Manual train-only semantic review of completed48sources; separate from immutable proxy expansion gate. Full64 review pending. No target repair or training.",
+  "decisions": [
+    {
+      "id": "train_0623:r3:1",
+      "row_sha256": "33b48430815fb66c482e7d7f3c3abac0a27fda3b88ea5adc1a8c9830f8da60b1",
+      "keep": false,
+      "reason": "History explicitly requires không đường; target omits that product qualifier."
+    },
+    {
+      "id": "train_0623:r3:2",
+      "row_sha256": "a306f35e594e583df4fa71fb622d9ccee2449949901cf8567bd6bc9b5aa8c44e",
+      "keep": false,
+      "reason": "History explicitly requires không đường; target omits that product qualifier."
+    },
+    {
+      "id": "train_0623:r3:3",
+      "row_sha256": "9f6989a26c564c6c4c75865e8ff9d61c9869c9cb11905c0b3fa881202f731681",
+      "keep": true,
+      "reason": "Preserves oat milk, Oat Farm, unsweetened and quantity2; only word order differs."
+    },
+    {
+      "id": "train_0514:r3:1",
+      "row_sha256": "1a9f06640e7a70d3bfd9b60cbbc1cabb82c74cc51a113df999eb2aa720ea46f4",
+      "keep": true,
+      "reason": "Full street/district/city destination matches history place05; omitted shop name does not change the address. Pickup differs only in capitalization; car4 unchanged."
+    },
+    {
+      "id": "train_1023:r3:2",
+      "row_sha256": "80d0da86811e0af914fc8529481ce4df6fbf1d03ecacab3f78731b8d340516d4",
+      "keep": true,
+      "reason": "Request itself says camera cổng nhà; the read selects the same gate camera. Conditional Zalo action is correctly absent for the online camera."
+    },
+    {
+      "id": "train_0874:r3:2",
+      "row_sha256": "abf3b4a6fc9c5beea4aee5ca7339616e41f3b9851d2904c5527058850d1c64df",
+      "keep": true,
+      "reason": "Transfer contact and150000 unchanged; note differs only by initial capital."
+    },
+    {
+      "id": "train_0680:r3:1",
+      "row_sha256": "39ebdc7546072689eade4229325d566d2d0843d3260625125b3d684cb3131675",
+      "keep": true,
+      "reason": "Requested receipt note preserves completed payment context,850000,cô Mai,venue-rental purpose and exact title; paraphrase does not invent a field."
+    },
+    {
+      "id": "train_0680:r3:4",
+      "row_sha256": "328e3298077b9e7092acc04ba045165dfb5e9562bf0fafcab98a8e6c2d70a819",
+      "keep": true,
+      "reason": "Receipt paraphrase explicitly preserves completed transfer,850000,cô Mai,venue-rental purpose and exact title."
+    },
+    {
+      "id": "train_0115:r3:1",
+      "row_sha256": "ebcc0b7b450a66d8179a791e316240e4ca57a380200eb731da152f223dc8849a",
+      "keep": false,
+      "reason": "Conservative SFT exclusion: requested message explicitly ends nhé; model omitted this quoted wording. Not counted as a failed proxy rollout."
+    },
+    {
+      "id": "train_0469:r3:3",
+      "row_sha256": "dc25817e15a3f2538c68c0945c8db2a7e60112be5e37ec105463290c4b50fd37",
+      "keep": true,
+      "reason": "Note retains latest alert time2026-09-25T08:52+07:00,office-window open state and exact title; alternate date presentation only."
+    }
+  ],
+  "input_sha256": {
+    "outputs/v11-r20-free-text-state-audit-01.json": "55f221152847a35e1873a9928b42c554c0065748c5a3cfc1066b35686565b1b9",
+    "data/train/train.jsonl": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+    "outputs/v11-r3-pilot64-part0-01/stripped-trajectories.jsonl": "b99fc20467601f025ba3ee59c4a7ceed9d0c8dfd3badc387c9c18de042c66f1f",
+    "outputs/v11-r3-pilot64-part1-01/stripped-trajectories.jsonl": "8a89b9e4f9c1db9a2ce00b79c4a9c479fb62eb367224f1af1756eaad9304d0f6",
+    "outputs/v11-r3-pilot64-part2-01/stripped-trajectories.jsonl": "e743038e7c090bc4e691f8e0fc437a0bd543309536183a26375ee16b13ed5bd1"
+  }
+}

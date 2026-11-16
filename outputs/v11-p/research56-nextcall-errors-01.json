@@ -1,0 +1,144 @@
+{
+  "time": "2026-11-05T20:45:06+07:00",
+  "plan": "research/lifemate/v11-p-research56-plan.json",
+  "plan_sha256": "ba3ea4d5fb2a98c658d2eda79863600676c64c6e4cde9abd24de08f251af0bc4",
+  "events_sha256": "519e00f9644f2838c52897d8cc6ee5808a99cb8e7a43eefc3b220fba6164d2fa",
+  "prompt_file_sha256": "f91a8ff26cc35aea5dc70b08c62410cf1a9acdc976e8a10194bf68a1321663cb",
+  "pairs": 7,
+  "sources": 5,
+  "counts": {
+    "control": {
+      "wrong_arguments": 2,
+      "missing_call": 1,
+      "exact": 4
+    },
+    "candidate": {
+      "wrong_arguments": 1,
+      "missing_call": 1,
+      "exact": 4,
+      "wrong_tool": 1
+    }
+  },
+  "identical_raw_pairs": 6,
+  "details": [
+    {
+      "id": "train_0343:main:gold:3",
+      "source_id": "train_0343",
+      "arms": {
+        "control": {
+          "category": "wrong_arguments",
+          "differing_fields": [
+            "amount",
+            "beneficiary_id",
+            "from_account_id"
+          ]
+        },
+        "candidate": {
+          "category": "wrong_arguments",
+          "differing_fields": [
+            "amount",
+            "beneficiary_id",
+            "from_account_id"
+          ]
+        }
+      },
+      "raw_output_identical": true
+    },
+    {
+      "id": "train_0343:main:gold:4",
+      "source_id": "train_0343",
+      "arms": {
+        "control": {
+          "category": "missing_call",
+          "differing_fields": []
+        },
+        "candidate": {
+          "category": "missing_call",
+          "differing_fields": []
+        }
+      },
+      "raw_output_identical": true
+    },
+    {
+      "id": "train_0045:main:gold:3",
+      "source_id": "train_0045",
+      "arms": {
+        "control": {
+          "category": "exact",
+          "differing_fields": []
+        },
+        "candidate": {
+          "category": "exact",
+          "differing_fields": []
+        }
+      },
+      "raw_output_identical": true
+    },
+    {
+      "id": "train_0284:main:gold:3",
+      "source_id": "train_0284",
+      "arms": {
+        "control": {
+          "category": "exact",
+          "differing_fields": []
+        },
+        "candidate": {
+          "category": "exact",
+          "differing_fields": []
+        }
+      },
+      "raw_output_identical": true
+    },
+    {
+      "id": "train_0284:main:gold:4",
+      "source_id": "train_0284",
+      "arms": {
+        "control": {
+          "category": "exact",
+          "differing_fields": []
+        },
+        "candidate": {
+          "category": "exact",
+          "differing_fields": []
+        }
+      },
+      "raw_output_identical": true
+    },
+    {
+      "id": "train_0163:main:gold:3",
+      "source_id": "train_0163",
+      "arms": {
+        "control": {
+          "category": "wrong_arguments",
+          "differing_fields": [
+            "amount",
+            "from_account_id"
+          ]
+        },
+        "candidate": {
+          "category": "wrong_tool",
+          "differing_fields": []
+        }
+      },
+      "raw_output_identical": false
+    },
+    {
+      "id": "train_0230:main:gold:3",
+      "source_id": "train_0230",
+      "arms": {
+        "control": {
+          "category": "exact",
+          "differing_fields": []
+        },
+        "candidate": {
+          "category": "exact",
+          "differing_fields": []
+        }
+      },
+      "raw_output_identical": true
+    }
+  ],
+  "actual_calls_executed": 0,
+  "limitation": "Selected E5 train-prefix nextcall, not MMR/full trajectories; categories do not establish causality or recoverable score.",
+  "decision": "Research55-rejection-unchanged-no-new-model"
+}

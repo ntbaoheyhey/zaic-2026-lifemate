@@ -1,0 +1,26 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts/prepare_submission_package.py:3:1
+   |
+ 1 |   """Create a fresh model-pinned offline deployment candidate without test data."""
+ 2 |
+ 3 | / import argparse
+ 4 | | import copy
+ 5 | | import json
+ 6 | | import re
+ 7 | | import shutil
+ 8 | | from pathlib import Path
+ 9 | |
+10 | | from artifact_copy import copy_artifact
+11 | |
+12 | | from cuda_audio import verify_checkpoint
+13 | | from submission_entrypoint import BOOLEAN_FLAGS, digest, runtime_config, verify_package
+   | |_______________________________________________________________________________________^
+help: Organize imports
+   |
+10 | from artifact_copy import copy_artifact
+   -
+11 | from cuda_audio import verify_checkpoint
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

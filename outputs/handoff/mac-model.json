@@ -1,0 +1,53 @@
+{
+  "job": "lifemate-v27-c720-cpu3",
+  "session": "V27",
+  "pid": 82670,
+  "started_at": "2026-11-16T12:15:40.704070+07:00",
+  "status": "released",
+  "image_id": "sha256:232f78b32cbbe364b2dd2dd85988780508d54bdc23c264af80f602209b528b1e",
+  "worker_pid": 82672,
+  "command": [
+    "docker",
+    "run",
+    "--name",
+    "lifemate-v27-c720-cpu3",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--mount",
+    "type=bind,src=/Users/bao/Downloads/train+public_test,dst=/data,readonly",
+    "--mount",
+    "type=bind,src=/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-g1d-c720/final-build-v279/cpu3,dst=/result",
+    "sha256:232f78b32cbbe364b2dd2dd85988780508d54bdc23c264af80f602209b528b1e",
+    "bash",
+    "/code/predict.sh",
+    "--split",
+    "public_test",
+    "--limit",
+    "3",
+    "--cpu-smoke",
+    "--cpu-watchdog",
+    "7200"
+  ],
+  "finished_at": "2026-11-16T13:35:19.999674+07:00",
+  "samples": 3,
+  "network": "none",
+  "cpu_watchdog": 7200,
+  "gpu_timing_claim": false,
+  "model_load_and_samples_real": true,
+  "validation": {
+    "status": "PASS",
+    "lines": 3,
+    "empty_calls": 0
+  },
+  "prediction_sha256": "074ef0c8f4d63011acd2e0e6d620cb4f197d510303b58487af7e90e60a943595",
+  "trace_sha256": "d03a23b3bf79c39cf5f2475ac929acef3fe2f5f5f4d627957413f98973a5be19",
+  "release_sha256": "f7cae88c038108b4d7fc8dccb78aace882f8f90743eede9852dd9b836536f46c",
+  "elapsed_seconds": [
+    1562.137233168,
+    1779.328025641,
+    1328.7556426459996
+  ],
+  "log_sha256": "e09bd5d5d998856de5df6945862104a195742820d933686a3a7a4e08841ba14e"
+}

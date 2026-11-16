@@ -1,0 +1,74 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{
+  "id": "l10-grammar-contract-02",
+  "kind": "CPU tokenizer mask contract, no model generation or T4 latency",
+  "package": "lm-format-enforcer==0.11.3",
+  "tokenizer": "Qwen3.5-4B local pinned",
+  "vocab_size": 248077,
+  "setup_seconds": 2.165762042001006,
+  "mask_calls": 85,
+  "mask_ms_median": 0.18429198826197535,
+  "mask_ms_p95": 3.1052909907884896,
+  "cases": [
+    {
+      "case": "valid_call",
+      "expected_accept": true,
+      "accepted": true,
+      "first_blocked_token": null
+    },
+    {
+      "case": "missing_call_args",
+      "expected_accept": false,
+      "accepted": false,
+      "first_blocked_token": 4
+    },
+    {
+      "case": "finish_with_name",
+      "expected_accept": false,
+      "accepted": false,
+      "first_blocked_token": 4
+    },
+    {
+      "case": "valid_empty",
+      "expected_accept": true,
+      "accepted": true,
+      "first_blocked_token": null
+    },
+    {
+      "case": "unknown_tool",
+      "expected_accept": false,
+      "accepted": false,
+      "first_blocked_token": 8
+    },
+    {
+      "case": "wrong_type",
+      "expected_accept": false,
+      "accepted": false,
+      "first_blocked_token": 14
+    },
+    {
+      "case": "extra_key",
+      "expected_accept": false,
+      "accepted": false,
+      "first_blocked_token": 4
+    },
+    {
+      "case": "text_answer",
+      "expected_accept": false,
+      "accepted": false,
+      "first_blocked_token": 0
+    },
+    {
+      "case": "semantic_bad_time",
+      "expected_accept": true,
+      "accepted": true,
+      "first_blocked_token": null
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "Not XML tool parser integration",
+    "Schema does not validate time semantics; env.validate still required",
+    "No transformers.generate/T4 measurement; cannot predict end-to-end overhead"
+  ]
+}

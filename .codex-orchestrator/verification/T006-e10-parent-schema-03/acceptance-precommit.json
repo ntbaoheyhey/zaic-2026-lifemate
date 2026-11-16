@@ -1,0 +1,86 @@
+{
+  "status": "VERIFIED_PENDING_PUSH",
+  "at": "2026-11-02T20:51:42+07:00",
+  "checks": {
+    "patched:src/lifemate/argument_normalization.py": true,
+    "patched:src/lifemate/native_agent.py": true,
+    "patched:tests/test_argument_normalization.py": true,
+    "unchanged:src/lifemate/__init__.py": true,
+    "unchanged:src/lifemate/telemetry.py": true,
+    "unchanged:src/lifemate/asr.py": true,
+    "unchanged:src/lifemate/backends.py": true,
+    "unchanged:src/lifemate/cli.py": true,
+    "unchanged:src/lifemate/pipeline.py": true,
+    "unchanged:src/lifemate/agent.py": true,
+    "unchanged:src/lifemate/run_io.py": true,
+    "unchanged:src/lifemate/evaluate.py": true,
+    "unchanged:src/lifemate/baseline_agent.py": true,
+    "unchanged:src/lifemate/data.py": true,
+    "splits_unchanged": true,
+    "queue_read_only": true,
+    "regression_reproduced": true,
+    "full_suite": true,
+    "normalization": true,
+    "no_dev_leak": true,
+    "ruff_lint": true,
+    "ruff_format": true,
+    "diff_check": true,
+    "preserved:dev_b_uses": true,
+    "preserved:validation_uses": true,
+    "preserved:reserved_runs": true,
+    "preserved:g1_pairs": true,
+    "preserved:iteration": true,
+    "preserved:p2_v3": true,
+    "preserved:p2_stop": true,
+    "preserved:best": true,
+    "preserved:gate_passed": true,
+    "preserved:last_job": true,
+    "no_running_jobs": true,
+    "g1_exit_zero": true
+  },
+  "commands": [
+    {
+      "command": "git apply --check .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch",
+      "exit_code": 0,
+      "log": "patch-check.log"
+    },
+    {
+      "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_argument_normalization.py",
+      "exit_code": 1,
+      "expected": "Regression reproduction before source correction: 32 failed subtests",
+      "log": "regression-before.log"
+    },
+    {
+      "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests",
+      "exit_code": 0,
+      "log": "unittest.log"
+    },
+    {
+      "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_argument_normalization.py",
+      "exit_code": 0,
+      "log": "regression-after.log"
+    },
+    {
+      "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_no_dev_leak.py",
+      "exit_code": 0,
+      "log": "no-dev-leak.log"
+    },
+    {
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0,
+      "log": "ruff-check.log"
+    },
+    {
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "log": "ruff-format.log"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "log": "diff-check.log"
+    }
+  ],
+  "report": "research/lifemate/e10-parent-schema-fix-integration-03.json",
+  "note": "Final acceptance requires commit and remote hash verification."
+}

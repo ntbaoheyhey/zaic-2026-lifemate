@@ -1,0 +1,59 @@
+{
+  "time": "2026-11-05T18:57:02+07:00",
+  "plan": "research/lifemate/v11-p-research50-plan.json",
+  "plan_sha256": "2d4c089380b7a20976675caafec58cfcf94e571e990aedf05ee432aea7297b77",
+  "prediction_sha256": "971c618238bf60a39eb9168c89657a8b8229ac2bf4b957fd23478a8f5a523288",
+  "trace_sha256": "6026dc1fe1ff9724785dd4d2e7448c1c78092eb85c388bd5f2c636ed84cd5ab0",
+  "taxonomy_sha256": "b58a7c55efefad8df035a6bb16492c60835da983a77771686900c9f7bb3987e3",
+  "wrong_argument_sources": 36,
+  "audited_calls": 41,
+  "field_mismatches": 52,
+  "field_mismatch_sources": 34,
+  "fields_by_kind": {
+    "text_or_other": 30,
+    "temporal_iso": 16,
+    "boolean": 1,
+    "number": 3,
+    "container": 1,
+    "reference_id": 1
+  },
+  "sources_by_kind": {
+    "boolean": 1,
+    "container": 1,
+    "number": 3,
+    "reference_id": 1,
+    "temporal_iso": 13,
+    "text_or_other": 24
+  },
+  "prior_result_exposure_by_kind": {
+    "boolean": 0,
+    "container": 0,
+    "number": 3,
+    "reference_id": 0,
+    "temporal_iso": 0,
+    "text_or_other": 1
+  },
+  "context_exposure_by_kind": {
+    "boolean": 0,
+    "container": 0,
+    "number": 0,
+    "reference_id": 0,
+    "temporal_iso": 3,
+    "text_or_other": 0
+  },
+  "temporal_comparison": {
+    "missing_or_unparseable": 7,
+    "different_instant": 8,
+    "naive_not_comparable": 1
+  },
+  "excluded": {
+    "ambiguous_same_tool_gold_alignment": 3
+  },
+  "agent_model_loaded": false,
+  "ToolEnv_created": false,
+  "limits": [
+    "Field overlaps are descriptive, not proof of model access/causality; fuzzy text and default fields may be scoring-equivalent.",
+    "Ambiguous call alignments are excluded and enumerated; no devA-informed repair or data recipe change.",
+    "No model, ToolEnv, new run journal, public/devB/validation input."
+  ]
+}

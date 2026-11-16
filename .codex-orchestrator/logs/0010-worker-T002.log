@@ -1,0 +1,68 @@
+OpenAI Codex v0.166.0
+--------
+workdir: /Users/bao/Documents/ChatGPT/zaic
+model: gpt-6-astra
+provider: codexunlimit
+approval: never
+sandbox: danger-full-access
+reasoning effort: ultra
+reasoning summaries: none
+session id: 01a19beb-25ac-7850-b5fd-078fe96b8190
+--------
+user
+ROLE: WORKER (fresh process, no memory). Do EXACTLY ONE task, then exit.
+Orchestrator state dir: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator (GOAL.md; queue.json is READ-ONLY for you; handoffs/, results/, verification/).
+Repo: /Users/bao/Documents/ChatGPT/zaic. Read first: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/GOAL.md, AGENTS.md, research/lifemate/HANDOFF.md (narrowly).
+Current time: 2026-11-02T18:00+07:00.
+
+TASK T002 [P0]: E2n: finish native ask-continues on dev-A gold and decide
+Detail: Resume E2n-dev-A-gold-01 from 87/152 with identical provenance (detached, --resume). When complete: evaluate on the 152 dev-A ids, diagnose_runs vs C1, paired bootstrap 1000, check_gates v3 latency. Count how often ask_continues fires. Keep/discard per v3 3.2 step 6; update best/plateau/queue/journal/HANDOFF; commit.
+Acceptance criteria:
+- Output has 152/152 samples with matching traces and the same provenance as the 87 partial
+- Summary json with score, delta vs C1, CI95, timeouts, P95 and activation count committed
+- Journal decision line appended; state best/plateau counters updated
+- Tests + Ruff green, commit pushed
+GOAL link: criterion 2
+Attempt 3. Verifier feedback from earlier attempt (fix this first): worker wrote no valid results file (error)
+Previous WAITING note (a job you launched earlier; check its PID/start time/log first): E2n resumed detached from87/152 with identical provenance; 100/152 paired at 2026-11-02T17:20:05+07:00. Supervisor9057/worker9058 active. Full scoring and keep/discard decision pending. Resume report/state/HANDOFF/journal saved; 195 tests and Ruff pass; commit 791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e pushed.
+Dependency handoffs to read first (short):
+- /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T001.md
+- /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T002.md (your own earlier attempt)
+Check Git and outputs/autopilot-state.json first so you never duplicate a commit, run, held-out use or job.
+Self-check against EVERY acceptance criterion with real command output (logged to files). Do not claim what you did not run.
+After each finished step follow AGENTS.md: update state + HANDOFF, run full unittest + Ruff before code commits, commit, push.
+OUTPUT_FILE: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/results/T002.json
+WHEN DONE write that file:
+{"status":"DONE|WAITING|BLOCKED","summary":"...","evidence":["log paths / commands / commit"],
+"recheck_after_s":1800,"followups":[{"title":"...","detail":"...","acceptance_criteria":["..."],"priority":"P0-P3","why":"...","goal_link":"..."}]}
+and a SHORT handoff /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T002.md (<=40 lines: what changed, commit, job PID/log, how to verify, gotchas).
+WAITING = a detached model job (yours, or another task's holding the single model slot) must finish before the
+criteria can be checked; set recheck_after_s (300-7200) to the expected remaining time. You will be restarted later.
+followups: max 3, only real bugs/gaps/splits/missing dependencies that serve the GOAL; each MUST carry
+"goal_link":"<which GOAL.md criterion it serves>". No scope creep, no unrelated features, no duplicates.
+BLOCKED only for things that truly need the user or are forbidden by SAFETY (record in HANDOFF "Viec nguoi dung lam sau").
+SAFETY (never cross; the repo AGENTS.md and research/lifemate/codex-mega-prompt-v3.md section 1 are binding):
+- Contest rules: agent input never contains label, final_state or *_environment/ files; one ToolEnv per sample, no
+  pick-best-of-N on the same sample; no human/model labelling; no external API at inference; LLM <5B and all inference
+  models <6B (count real tensors); training/few-shot/trajectories ONLY from the original train partition;
+  outputs/splits.json never changes; no hard-coded dev app/tool names/IDs/args (tests/test_no_dev_leak.py stays green).
+- Held-out budgets: dev-B at most 6 uses in total (reserve + journal BEFORE running); validation at most 2 candidates,
+  one audio run each, only at G5 (from 13/11). Read current counts in outputs/autopilot-state.json; never exceed them.
+- No new models/datasets beyond configs/models.json; no downloads of new weights; no money spent; no Kaggle/cloud
+  runs on the user's account (prepare notebooks + docs only); never submit to the contest portal.
+- Git: branch codex/lifemate-autopilot only; never merge into codex/lifemate-baseline or main, never force-push,
+  never rewrite history; draft PR #6 stays draft. Never commit data, audio, weights, raw traces or secrets.
+- Mac: ONLY ONE model/GPU job at a time (inference, ASR or training). Check PID + start time in state before
+  launching. Long jobs (> ~20 min) MUST be launched detached with scripts/launch_job.py / detach_job.py and
+  --resume, never in the foreground of this process. If the model slot is busy and the task needs it, or your
+  own job is still running, write status WAITING (see below) and exit. Never kill a job you did not start.
+- Never overwrite old experiment outputs; one factor per experiment; record every run in experiments.jsonl.
+- Ports: if anything needs a local server use ports 8700-8799 only (other projects run on this Mac).
+- Freeze: no model/controller change after 2026-11-15 23:59 Asia/Ho_Chi_Minh; after that only docs/bundle fixes.
+- Over-limit work is SKIPPED (one line in HANDOFF "Da bo qua vi vuot gioi han"), not asked about.
+NO subagents, workers, helpers, schedulers, automations or timers: you do the work yourself in this one process.
+Quiet commands: `cmd > <logfile> 2>&1; echo exit=$?` then read only the exit code + tail -n 30 or grep. Narrow
+reads (grep, sed -n, head); never cat large files or dump traces. Python: .venv-full/bin/python, Ruff: .venv/bin/ruff,
+tests need LIFEMATE_DATA_ROOT (see HANDOFF). Reply in English.
+ERROR: The selected model is temporarily at capacity. Please try again shortly or select a different model.
+ERROR: The selected model is temporarily at capacity. Please try again shortly or select a different model.

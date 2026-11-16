@@ -1,0 +1,1196 @@
+{
+  "source": "outputs/v10-d/heldout-e5-diagnosis.json",
+  "groups": {
+    "wrong_argument": {
+      "group_samples": 24,
+      "pair": {
+        "samples": 150,
+        "delta_points": 8.28888888888889,
+        "ci95": [
+          4.355,
+          12.689444444444444
+        ],
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "higher": 17,
+        "lower": 0,
+        "equal": 133,
+        "state_fixed": 8,
+        "state_regressed": 0
+      }
+    },
+    "wrong_tool": {
+      "group_samples": 32,
+      "pair": {
+        "samples": 150,
+        "delta_points": 3.722222222222222,
+        "ci95": [
+          1.4666666666666666,
+          6.166944444444444
+        ],
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "higher": 9,
+        "lower": 0,
+        "equal": 141,
+        "state_fixed": 9,
+        "state_regressed": 0
+      }
+    },
+    "extra_calls": {
+      "group_samples": 5,
+      "pair": {
+        "samples": 150,
+        "delta_points": 1.5555555555555556,
+        "ci95": [
+          0.0,
+          3.7777777777777777
+        ],
+        "bootstrap_repeats": 1000,
+        "seed": 2026,
+        "higher": 3,
+        "lower": 0,
+        "equal": 147,
+        "state_fixed": 1,
+        "state_regressed": 0
+      }
+    }
+  },
+  "interventions": [
+    {
+      "id": "train_0266",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0208",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0161",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0092",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0172",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.8,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1274",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0203",
+      "category": "wrong_argument",
+      "control": 0.8,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0226",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0001",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0194",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0307",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0333",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1712",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.5,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0377",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0393",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0290",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0292",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0323",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0084",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.4,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1599",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.5,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0280",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0012",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0365",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.6666666666666666,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1682",
+      "category": "extra_calls",
+      "control": 0.6666666666666666,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0378",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0257",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0165",
+      "category": "wrong_argument",
+      "control": 0.6,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0376",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0262",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.6666666666666666,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0119",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1317",
+      "category": "wrong_argument",
+      "control": 0.5,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0071",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0325",
+      "category": "wrong_argument",
+      "control": 0.8,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1332",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0240",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0265",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.75,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0309",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0186",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0360",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0025",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0204",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0399",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0244",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0221",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0212",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0293",
+      "category": "extra_calls",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_1432",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0188",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0211",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1402",
+      "category": "wrong_argument",
+      "control": 0.6666666666666666,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0189",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0996",
+      "category": "wrong_argument",
+      "control": 0.4,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1676",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.5,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0379",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0346",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0258",
+      "category": "wrong_argument",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0382",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0065",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.8,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_1500",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    },
+    {
+      "id": "train_0145",
+      "category": "wrong_argument",
+      "control": 0.8,
+      "oracle": 1.0,
+      "candidates": 1,
+      "state_match": true
+    },
+    {
+      "id": "train_0407",
+      "category": "wrong_tool",
+      "control": 0.0,
+      "oracle": 0.0,
+      "candidates": 1,
+      "state_match": false
+    }
+  ],
+  "zero_calls": [
+    {
+      "id": "train_1741",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1604",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1673",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0679",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1709",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1721",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1618",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1736",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1628",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1529",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1427",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1389",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1716",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1634",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0971",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1670",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1608",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1704",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1748",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0445",
+      "false_empty": false,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0111",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1475",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1735",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1652",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1320",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1720",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1214",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1362",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0972",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1733",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1661",
+      "false_empty": false,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0135",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1617",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0716",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1631",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0424",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0147",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1537",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1668",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1598",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1728",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1632",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1271",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_0684",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1626",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    },
+    {
+      "id": "train_1746",
+      "false_empty": true,
+      "stop_reason": "final_text",
+      "timed_out": false,
+      "turns": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "outputs": [
+        ""
+      ],
+      "validation_errors": []
+    }
+  ],
+  "caveat": "Group-specific, independent oracle fixes. Extra-call oracle only deletes surplus name occurrences; position-name oracle keeps args/count. Latency excluded."
+}

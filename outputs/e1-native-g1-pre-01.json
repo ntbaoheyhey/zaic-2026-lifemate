@@ -1,0 +1,18 @@
+{
+  "gate": "G1-pre",
+  "passed": false,
+  "checks": {
+    "gain_at_least_ten": true,
+    "paired_ci_lower_positive": true,
+    "has_write_improved": true,
+    "at_least_twice_noop": true,
+    "dev_a_latency": false
+  },
+  "delta_points": 12.871240601503759,
+  "ci95": [
+    7.192551691729324,
+    18.834743107769423
+  ],
+  "candidate_score": 29.088345864661655,
+  "note": "Numeric evidence only; does not mutate state or spend held-out budget. G1-pre is eligibility to request a dev-B confirmation, not a G1 pass."
+}

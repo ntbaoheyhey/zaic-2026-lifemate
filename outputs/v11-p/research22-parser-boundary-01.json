@@ -1,0 +1,52 @@
+{
+  "time": "2026-11-05T12:09:43+07:00",
+  "scope": "Research22 parser-boundary completion; recorded mainE5 gold/audio only, no model or ToolEnv execution",
+  "source_sha256": "76127d600179f8be51ac80a13f0ff55d4f3fffc8af1bea03ad12441ca00060d4",
+  "results": {
+    "gold": {
+      "counts": {
+        "generation_outputs": 456,
+        "parsed_proposals": 307,
+        "call_generations": 307,
+        "empty_text": 149
+      },
+      "parser_failures": [],
+      "suspect_no_opening_tag": [],
+      "input_sha256": "9aa4d7bf9c029f94ae5251513e27bb93825d0f436f2e9243b1b258faa18cc554"
+    },
+    "audio": {
+      "counts": {
+        "generation_outputs": 456,
+        "parsed_proposals": 308,
+        "call_generations": 307,
+        "empty_text": 148,
+        "parser_errors": 1
+      },
+      "parser_failures": [
+        {
+          "id": "train_0793",
+          "step": 2,
+          "error": "Unclosed native parameter",
+          "output_sha256": "585da393865771ce39dc3ec69dbaac3be4249d7820ab96c01ddc34ede3ad1b58",
+          "generation_metadata": {
+            "prompt_tokens": 8468,
+            "cached_prompt_tokens": 8192,
+            "finish_reason": "stop",
+            "generated_tokens": 94
+          },
+          "later_executed_tools": [
+            "email.create_draft"
+          ],
+          "terminal_stop": "final_text"
+        }
+      ],
+      "suspect_no_opening_tag": [],
+      "input_sha256": "e1f8698e7f3409e115edd73c5b7169bfe0fb1e6a2ee9628e90403a0b4b4f9854"
+    }
+  },
+  "limitations": [
+    "Descriptive record audit; no rule, parser, prompt or gate changed.",
+    "Parser retry succeeds structurally; this is not evidence that recovered arguments or final state are correct."
+  ],
+  "script_sha256": "73631ac4876283242d630cc341b932b34b405fe4465077d07a70b7341deb4fff"
+}

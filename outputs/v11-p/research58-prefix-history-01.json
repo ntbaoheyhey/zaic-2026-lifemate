@@ -1,0 +1,240 @@
+{
+  "time": "2026-11-05T20:59:04+07:00",
+  "plan": "research/lifemate/v11-p-research58-plan.json",
+  "plan_sha256": "42cc32874827349d7681c43a17141df59efe3cc485148f81e8076a395c51dcd0",
+  "input_sha256": {
+    "outputs/v11-r5-main-trajectories-01/trajectories.jsonl": "c8991c4294277f15ed1341012434cb9e90a9edccfcb89cbe96cb3ba59478ded0",
+    "outputs/v11-r5-render-main-e5-01/train-ready.jsonl": "68ecb316e6d7633b03de8014569c43722d9a420f87d9030c79807388bcb75ddb",
+    "outputs/v11-p/research55-nextcall-01.events.jsonl": "519e00f9644f2838c52897d8cc6ee5808a99cb8e7a43eefc3b220fba6164d2fa"
+  },
+  "script_sha256": "c6b6e640e420b135e21b820141ad6203ea1eaaddba4b967794bf03d74db61d5e",
+  "counts": {
+    "control": {
+      "repeated_prior_calls": 0,
+      "only_missing_next_call": 1,
+      "matches_later_gold_action": 0
+    },
+    "candidate": {
+      "repeated_prior_calls": 0,
+      "only_missing_next_call": 1,
+      "matches_later_gold_action": 0
+    }
+  },
+  "details": [
+    {
+      "id": "train_0343:main:gold:3",
+      "arm": "control",
+      "prior_action_count": 3,
+      "exact": false,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": [
+        {
+          "field": "amount",
+          "predicted_value_type": "int",
+          "predicted_in_prior_result": true,
+          "predicted_in_system_text": false,
+          "gold_in_prior_result": true,
+          "gold_in_prompt": true
+        },
+        {
+          "field": "beneficiary_id",
+          "predicted_value_type": "str",
+          "predicted_in_prior_result": true,
+          "predicted_in_system_text": false,
+          "gold_in_prior_result": true,
+          "gold_in_prompt": true
+        },
+        {
+          "field": "from_account_id",
+          "predicted_value_type": "str",
+          "predicted_in_prior_result": true,
+          "predicted_in_system_text": false,
+          "gold_in_prior_result": true,
+          "gold_in_prompt": true
+        }
+      ]
+    },
+    {
+      "id": "train_0343:main:gold:3",
+      "arm": "candidate",
+      "prior_action_count": 3,
+      "exact": false,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": [
+        {
+          "field": "amount",
+          "predicted_value_type": "int",
+          "predicted_in_prior_result": true,
+          "predicted_in_system_text": false,
+          "gold_in_prior_result": true,
+          "gold_in_prompt": true
+        },
+        {
+          "field": "beneficiary_id",
+          "predicted_value_type": "str",
+          "predicted_in_prior_result": true,
+          "predicted_in_system_text": false,
+          "gold_in_prior_result": true,
+          "gold_in_prompt": true
+        },
+        {
+          "field": "from_account_id",
+          "predicted_value_type": "str",
+          "predicted_in_prior_result": true,
+          "predicted_in_system_text": false,
+          "gold_in_prior_result": true,
+          "gold_in_prompt": true
+        }
+      ]
+    },
+    {
+      "id": "train_0343:main:gold:4",
+      "arm": "candidate",
+      "prior_action_count": 4,
+      "exact": false,
+      "missing": true,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    },
+    {
+      "id": "train_0343:main:gold:4",
+      "arm": "control",
+      "prior_action_count": 4,
+      "exact": false,
+      "missing": true,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    },
+    {
+      "id": "train_0045:main:gold:3",
+      "arm": "control",
+      "prior_action_count": 3,
+      "exact": true,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    },
+    {
+      "id": "train_0045:main:gold:3",
+      "arm": "candidate",
+      "prior_action_count": 3,
+      "exact": true,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    },
+    {
+      "id": "train_0284:main:gold:3",
+      "arm": "candidate",
+      "prior_action_count": 3,
+      "exact": true,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    },
+    {
+      "id": "train_0284:main:gold:3",
+      "arm": "control",
+      "prior_action_count": 3,
+      "exact": true,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    },
+    {
+      "id": "train_0284:main:gold:4",
+      "arm": "control",
+      "prior_action_count": 4,
+      "exact": true,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    },
+    {
+      "id": "train_0284:main:gold:4",
+      "arm": "candidate",
+      "prior_action_count": 4,
+      "exact": true,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    },
+    {
+      "id": "train_0163:main:gold:3",
+      "arm": "candidate",
+      "prior_action_count": 3,
+      "exact": false,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    },
+    {
+      "id": "train_0163:main:gold:3",
+      "arm": "control",
+      "prior_action_count": 3,
+      "exact": false,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": [
+        {
+          "field": "amount",
+          "predicted_value_type": "int",
+          "predicted_in_prior_result": true,
+          "predicted_in_system_text": false,
+          "gold_in_prior_result": true,
+          "gold_in_prompt": true
+        },
+        {
+          "field": "from_account_id",
+          "predicted_value_type": "str",
+          "predicted_in_prior_result": true,
+          "predicted_in_system_text": false,
+          "gold_in_prior_result": true,
+          "gold_in_prompt": true
+        }
+      ]
+    },
+    {
+      "id": "train_0230:main:gold:3",
+      "arm": "control",
+      "prior_action_count": 3,
+      "exact": true,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    },
+    {
+      "id": "train_0230:main:gold:3",
+      "arm": "candidate",
+      "prior_action_count": 3,
+      "exact": true,
+      "missing": false,
+      "repeated_prior_call_count": 0,
+      "matches_later_gold_action": false,
+      "changed_fields": []
+    }
+  ],
+  "model_loaded": false,
+  "actual_calls_executed": 0,
+  "decision": "No-repeat-or-later-gold-action-explanation-in-selected-failures",
+  "limitations": [
+    "Original-train E5 teacher-forced prefixes; no currentMMR heldout score",
+    "Scalar/string exposure is not evidence of copying, attention or causality",
+    "No instruction retry, policy change, R mutation or new training"
+  ]
+}

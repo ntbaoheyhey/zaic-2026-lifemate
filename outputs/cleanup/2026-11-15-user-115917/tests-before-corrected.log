@@ -1,0 +1,124 @@
+{"role": "model", "verified_files": 0}
+{"package_sealed": true, "template_sha256": "c4d2935400c5c3d77f17af96207009bafff887d7511a12dfa2d3f3a51474a2f6"}
+{"package_sealed": true, "template_sha256": "3f684c0a0771fd6ad0d69e07d8a3a278c1a865c293a89bc4d091169316c2a1dc"}
+usage: python -m unittest [-h]
+                          {split,infer,evaluate,transcribe,asr-evaluate} ...
+python -m unittest: error: --current-read-prompt supports --controller native only
+/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 2585 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+{"id": "one", "calls": 1, "reason": "final_text"}
+{"index": 1, "id": "one", "seconds": 0.0}
+{"phase": "smoke20", "arm": "main-e5", "fewshot_token_budget": 2048, "samples": 20, "timeouts": 0, "execution_errors": 0}
+{"phase": "smoke20", "arm": "main-fs0", "fewshot_token_budget": 0, "samples": 20, "timeouts": 0, "execution_errors": 0}
+{"phase": "audio152", "arm": "main-e5", "fewshot_token_budget": 2048, "samples": 152, "timeouts": 0, "execution_errors": 0}
+{"phase": "audio152", "arm": "main-fs0", "fewshot_token_budget": 0, "samples": 152, "timeouts": 0, "execution_errors": 0}
+/Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/bao/Downloads/train+public_test/train/train_tools_catalog.json' mode='r' encoding='utf-8'>
+  catalog = json.load(open(cp, encoding="utf-8")) if cp.is_file() else None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/bao/Downloads/train+public_test/train/train_environment/train_1050/state.json' mode='r' encoding='utf-8'>
+  return Session(question_id, json.load(open(state_path, encoding="utf-8")), catalog)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+{"step": 1, "loss": 1.4212820529937744, "tokens": 2, "lr": 0.0001}
+{"step": 2, "loss": 1.4209465980529785, "tokens": 2, "lr": 0.0001}
+ASR 2/2 audio files
+ASR 2/2 audio files
+ASR 2/2 audio files
+ASR 2/2 audio files
+ASR 2/2 audio files
+/Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmp7iygaw9g/train/train_environment/source/state.json' mode='r' encoding='utf-8'>
+  return Session(question_id, json.load(open(state_path, encoding="utf-8")), catalog)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+{"event": "model_download_retry", "attempt": 1, "wait_seconds": 277.0}
+{"event": "model_download_retry", "attempt": 2, "wait_seconds": 277.0}
+{"event": "model_download_retry", "attempt": 3, "wait_seconds": 277.0}
+{"event": "model_download_retry", "attempt": 4, "wait_seconds": 277.0}
+{"event": "model_download_retry", "attempt": 5, "wait_seconds": 277.0}
+{"event": "model_download_retry", "attempt": 1, "wait_seconds": 277.0}
+{"event": "model_download_retry", "attempt": 1, "wait_seconds": 3}
+{"complete":true,"id":"example"}
+{"batch_seconds":0.00017995799998971052,"completed_sources":1}
+{"batch_seconds":0.00011804200005371968,"completed_sources":2}
+{"metric": "pilot_verdict", "status": "INCOMPLETE", "value": null, "reason": "pilot-evaluation-time-cap", "checkpoint": "c00003727", "measurements": {}, "parent_measurements": {}}
+======================================================================
+ERROR: test_preference_coefficient_moves_both_sides_in_correct_direction (test_v2010_preference.PreferenceGradientTests.test_preference_coefficient_moves_both_sides_in_correct_direction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_v2010_preference.py", line 159, in test_preference_coefficient_moves_both_sides_in_correct_direction
+    parameter = torch.tensor([-0.6, -0.2], requires_grad=True)
+                ^^^^^^^^^^^^
+AttributeError: module 'torch' has no attribute 'tensor'
+
+======================================================================
+ERROR: test_sequential_gradients_equal_joint_autograd_with_shared_parameters (test_v2010_preference.PreferenceGradientTests.test_sequential_gradients_equal_joint_autograd_with_shared_parameters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_v2010_preference.py", line 102, in test_sequential_gradients_equal_joint_autograd_with_shared_parameters
+    torch.manual_seed(2026)
+    ^^^^^^^^^^^^^^^^^
+AttributeError: module 'torch' has no attribute 'manual_seed'
+
+======================================================================
+ERROR: test_sft_control_never_scores_rejected_and_retains_history_gradient (test_v2010_preference.PreferenceGradientTests.test_sft_control_never_scores_rejected_and_retains_history_gradient)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_v2010_preference.py", line 140, in test_sft_control_never_scores_rejected_and_retains_history_gradient
+    parameter = torch.tensor([0.2, 0.3], dtype=torch.float64, requires_grad=True)
+                ^^^^^^^^^^^^
+AttributeError: module 'torch' has no attribute 'tensor'
+
+======================================================================
+ERROR: test_split_training_matches_independent_two_rate_adam (test_v2010_rates.FactorRateTests.test_split_training_matches_independent_two_rate_adam)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_v2010_rates.py", line 88, in test_split_training_matches_independent_two_rate_adam
+    class Model(torch.nn.Module):
+                ^^^^^^^^
+AttributeError: module 'torch' has no attribute 'nn'
+
+======================================================================
+ERROR: test_accumulated_resume_matches_uninterrupted_adam (test_v2010_stable.StableTests.test_accumulated_resume_matches_uninterrupted_adam)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_v2010_stable.py", line 174, in test_accumulated_resume_matches_uninterrupted_adam
+    class Model(torch.nn.Linear):
+                ^^^^^^^^
+AttributeError: module 'torch' has no attribute 'nn'
+
+======================================================================
+ERROR: test_real_lora_head_gradients_and_rollback_survive_method_patch (test_v208_liger_probe.LigerProbeTests.test_real_lora_head_gradients_and_rollback_survive_method_patch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_v208_liger_probe.py", line 106, in test_real_lora_head_gradients_and_rollback_survive_method_patch
+    from peft import LoraConfig, get_peft_model
+ModuleNotFoundError: No module named 'peft'
+
+======================================================================
+ERROR: test_averaged_replica_gradients_match_serial_variable_length_mean (test_v20_ddp.ReplicaTests.test_averaged_replica_gradients_match_serial_variable_length_mean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_v20_ddp.py", line 34, in test_averaged_replica_gradients_match_serial_variable_length_mean
+    class Tiny(torch.nn.Module):
+               ^^^^^^^^
+AttributeError: module 'torch' has no attribute 'nn'
+
+======================================================================
+ERROR: test_sparse_assistant_logits_and_gradients_match_dense_causal_loss (test_v20_train_core.V20Tests.test_sparse_assistant_logits_and_gradients_match_dense_causal_loss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_v20_train_core.py", line 147, in test_sparse_assistant_logits_and_gradients_match_dense_causal_loss
+    from accelerate.utils import send_to_device
+ModuleNotFoundError: No module named 'accelerate'
+
+======================================================================
+ERROR: test_actual_trainer_checkpoint_lora_gradients_and_adam_are_identical (test_v26a_cpu_offload.OffloadArithmeticTests.test_actual_trainer_checkpoint_lora_gradients_and_adam_are_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_v26a_cpu_offload.py", line 89, in test_actual_trainer_checkpoint_lora_gradients_and_adam_are_identical
+    from peft import LoraConfig, get_peft_model
+ModuleNotFoundError: No module named 'peft'
+
+----------------------------------------------------------------------
+Ran 2131 tests in 126.876s
+
+FAILED (errors=9, skipped=41)

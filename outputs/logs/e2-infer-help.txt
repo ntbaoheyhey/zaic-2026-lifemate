@@ -1,0 +1,43 @@
+usage: cli.py infer [-h] --root ROOT [--manifest MANIFEST]
+                    [--partition {train,dev,dev-A,dev-B,validation}]
+                    [--limit LIMIT] --output OUTPUT
+                    [--split {train,public_test,private_test}]
+                    [--backend {mlx,transformers}] [--no-prefix-cache]
+                    [--controller {baseline,batch-reference,batch-turns,native}]
+                    --model MODEL [--transcripts TRANSCRIPTS]
+                    [--asr-model ASR_MODEL] [--asr-language ASR_LANGUAGE]
+                    [--asr-backend {mlx,transformers}] [--resume]
+                    [--ask-continues] [--timeout TIMEOUT]
+                    [--max-steps MAX_STEPS] [--max-tokens MAX_TOKENS]
+                    [--context-limit CONTEXT_LIMIT]
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT
+  --manifest MANIFEST
+  --partition {train,dev,dev-A,dev-B,validation}
+  --limit LIMIT
+  --output OUTPUT
+  --split {train,public_test,private_test}
+  --backend {mlx,transformers}
+  --no-prefix-cache
+  --controller {baseline,batch-reference,batch-turns,native}
+                        baseline is the best measured audio control; batch
+                        variants are experimental
+  --model MODEL         Pinned local model directory recommended
+  --transcripts TRANSCRIPTS
+                        JSON mapping relative audio path to local ASR text;
+                        otherwise train gold mode
+  --asr-model ASR_MODEL
+                        Transcribe all user audio live, including history;
+                        mutually exclusive with --transcripts
+  --asr-language ASR_LANGUAGE
+  --asr-backend {mlx,transformers}
+  --resume              Resume a train development run with identical
+                        provenance
+  --ask-continues       Experimental: continue after a missing-info question;
+                        block repeated asks for the same tool_name
+  --timeout TIMEOUT
+  --max-steps MAX_STEPS
+  --max-tokens MAX_TOKENS
+  --context-limit CONTEXT_LIMIT

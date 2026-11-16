@@ -1,0 +1,219 @@
+{
+  "time": "2026-11-06T17:39:59+07:00",
+  "ticket": "T-044",
+  "classification": "incomplete_or_failed",
+  "complete": false,
+  "claim_closed": true,
+  "summary": "outputs/v13-eng/t044-launch-01/terminal-summary.json",
+  "summary_sha256": "2f49f4d273f208019fc1c68b88a2a38d8bf487e4272fc6374db9e250864a357f",
+  "receipt_sha256": "9dce72bd588d93058fa04e22c3bde78704fa3b2332f8bd8011d4ca6adc49a399",
+  "collector_freeze_sha256": "877d1c72c1b000ee2215c5aaebbea71694598144204333385432d5fd07a4364d",
+  "source_commit": "c0e83b8c2acc3b661dec112177a9af3a533bd49e",
+  "readiness_granted": false,
+  "files": 62,
+  "bytes": 107984045,
+  "gpu_h": 1.6337161111111094,
+  "modes": {
+    "default": {
+      "complete": false,
+      "numerical": null,
+      "failed_checks": [
+        "wrapper",
+        "before_runtime",
+        "before_selectors",
+        "after_runtime",
+        "after_selectors",
+        "numerical",
+        "numerical_independent",
+        "numerical_bindings",
+        "child_returncode"
+      ],
+      "errors": [
+        {
+          "check": "wrapper",
+          "type": "ValueError",
+          "message": "Evidence contract refused wrapper"
+        },
+        {
+          "check": "before_runtime",
+          "type": "AssertionError",
+          "message": ""
+        },
+        {
+          "check": "before_selectors",
+          "type": "AssertionError",
+          "message": ""
+        },
+        {
+          "check": "after_runtime",
+          "type": "AssertionError",
+          "message": ""
+        },
+        {
+          "check": "after_selectors",
+          "type": "AssertionError",
+          "message": ""
+        },
+        {
+          "check": "numerical",
+          "type": "TypeError",
+          "message": "'NoneType' object is not subscriptable"
+        },
+        {
+          "check": "numerical_independent",
+          "type": "TypeError",
+          "message": "'NoneType' object is not subscriptable"
+        },
+        {
+          "check": "numerical_bindings",
+          "type": "TypeError",
+          "message": "'NoneType' object is not iterable"
+        },
+        {
+          "check": "child_returncode",
+          "type": "ValueError",
+          "message": "Evidence contract refused child_returncode"
+        }
+      ],
+      "raw_summary": {
+        "ticket": "T-044",
+        "mode": "default",
+        "complete": false,
+        "readiness_granted": false,
+        "quality_claim": false,
+        "loaded": true,
+        "startup_kind": "reviewed_early_failure",
+        "error": {
+          "type": "ValueError",
+          "message": "Full-model active provenance gate failed"
+        },
+        "final_provenance_accepted": false,
+        "final_provenance_error": {
+          "type": "ValueError",
+          "message": "Final full-model provenance gate failed"
+        },
+        "final_sources_accepted": true,
+        "classification": "incomplete_or_failed",
+        "seconds": 2865.511736696
+      }
+    },
+    "strict": {
+      "complete": false,
+      "numerical": null,
+      "failed_checks": [
+        "wrapper",
+        "before_runtime",
+        "before_selectors",
+        "after_runtime",
+        "after_selectors",
+        "numerical",
+        "numerical_independent",
+        "numerical_bindings",
+        "child_returncode"
+      ],
+      "errors": [
+        {
+          "check": "wrapper",
+          "type": "ValueError",
+          "message": "Evidence contract refused wrapper"
+        },
+        {
+          "check": "before_runtime",
+          "type": "AssertionError",
+          "message": ""
+        },
+        {
+          "check": "before_selectors",
+          "type": "AssertionError",
+          "message": ""
+        },
+        {
+          "check": "after_runtime",
+          "type": "AssertionError",
+          "message": ""
+        },
+        {
+          "check": "after_selectors",
+          "type": "AssertionError",
+          "message": ""
+        },
+        {
+          "check": "numerical",
+          "type": "TypeError",
+          "message": "'NoneType' object is not subscriptable"
+        },
+        {
+          "check": "numerical_independent",
+          "type": "TypeError",
+          "message": "'NoneType' object is not subscriptable"
+        },
+        {
+          "check": "numerical_bindings",
+          "type": "TypeError",
+          "message": "'NoneType' object is not iterable"
+        },
+        {
+          "check": "child_returncode",
+          "type": "ValueError",
+          "message": "Evidence contract refused child_returncode"
+        }
+      ],
+      "raw_summary": {
+        "ticket": "T-044",
+        "mode": "strict",
+        "complete": false,
+        "readiness_granted": false,
+        "quality_claim": false,
+        "loaded": true,
+        "startup_kind": "reviewed_early_failure",
+        "error": {
+          "type": "ValueError",
+          "message": "Full-model active provenance gate failed"
+        },
+        "final_provenance_accepted": false,
+        "final_provenance_error": {
+          "type": "ValueError",
+          "message": "Final full-model provenance gate failed"
+        },
+        "final_sources_accepted": true,
+        "classification": "incomplete_or_failed",
+        "seconds": 2832.5751332620002
+      }
+    }
+  },
+  "failed_checks": [
+    "installer",
+    "pair_complete",
+    "exit_success",
+    "actual_initial",
+    "outer_policy"
+  ],
+  "errors": [
+    {
+      "check": "installer",
+      "type": "ValueError",
+      "message": "Evidence contract refused installer"
+    },
+    {
+      "check": "pair_complete",
+      "type": "ValueError",
+      "message": "Evidence contract refused pair_complete"
+    },
+    {
+      "check": "exit_success",
+      "type": "ValueError",
+      "message": "Evidence contract refused exit_success"
+    },
+    {
+      "check": "actual_initial",
+      "type": "TypeError",
+      "message": "'NoneType' object is not subscriptable"
+    },
+    {
+      "check": "outer_policy",
+      "type": "ValueError",
+      "message": "Outer policies differ outside registered mode and derived fill"
+    }
+  ],
+  "next": "ARCH independent terminal review and separate readiness decision"
+}

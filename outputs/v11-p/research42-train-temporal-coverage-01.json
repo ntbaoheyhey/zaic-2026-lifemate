@@ -1,0 +1,133 @@
+{
+  "time": "2026-11-05T16:28:23+07:00",
+  "plan_sha256": "7806f3281cc58b20755819328420fbead1ffdad013c2e36ed07ee53ed8325b3e",
+  "input_sha256": {
+    "research/lifemate/v11-p-research42-plan.json": "7806f3281cc58b20755819328420fbead1ffdad013c2e36ed07ee53ed8325b3e",
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/v8-r-agent-heldout-150-01/manifest.json": "ca2993b8de320c014c00501c1304e52319579894b970c28dcfedc60ac3e3fa3e",
+    "outputs/v11-r5-mixed-e5-cpu-01/report.json": "5a39d12a6ba72c790960d158130f7cd69762da413c5f7d8ba080261369445bff",
+    "outputs/v11-r5-render-main-e5-01/report.json": "b0601b39102d3c2393a13537c781e66932ca588de7dfe6679c24a464c3527fd1",
+    "outputs/v11-r5-render-main-e5-01/train-ready.jsonl": "68ecb316e6d7633b03de8014569c43722d9a420f87d9030c79807388bcb75ddb",
+    "outputs/v11-r5-render-r4-grounded-e5-02/report.json": "bc8850b539fec680aacd96f6e13cda4d4a2a1a35bb8d85d794f9a187b9f7f203",
+    "outputs/v11-r5-render-r4-grounded-e5-02/train-ready.jsonl": "7e030327270e773f7776f87eed6e29284bbe8ebd619718fd40071d75532863ed",
+    "outputs/v11-r5-render-r3-reviewed-e5-01/report.json": "b79c1585758d19f75e4275c9b5c9210207874b5e1b97f10b445cc95b8bdbec34",
+    "outputs/v11-r5-render-r3-reviewed-e5-01/train-ready.jsonl": "d67406d5a3f69d47aee9cca380330f89b3fcea898f187550f5e850afd0069273"
+  },
+  "fit_sources": 911,
+  "fit_temporal_sources": 221,
+  "mix_sources": 724,
+  "mix_temporal_sources": 173,
+  "fit_temporal_sources_covered": 173,
+  "fit_temporal_sources_missing": 48,
+  "arms": {
+    "main": {
+      "pairs": 2234,
+      "trajectories": 771,
+      "sources": 714,
+      "temporal_pairs": 205,
+      "temporal_fields": 236,
+      "temporal_trajectories": 173,
+      "temporal_sources": 173,
+      "by_tool_argument": {
+        "alarm.create.time": 20,
+        "alarm.update.time": 3,
+        "calendar.create_event.end": 15,
+        "calendar.create_event.start": 20,
+        "calendar.list_events.date_from": 9,
+        "calendar.list_events.date_to": 9,
+        "calendar.update_event.end": 7,
+        "calendar.update_event.start": 7,
+        "door_lock.grant_guest_code.valid_until": 5,
+        "fitness.get_activity.date": 9,
+        "fitness.log_workout.time": 3,
+        "flights.search.date": 4,
+        "home_security.list_alerts.since": 1,
+        "learning.schedule_lesson.time": 6,
+        "lottery.check_ticket.date": 10,
+        "medication.log_taken.time": 5,
+        "package_tracking.reschedule_delivery.time": 4,
+        "package_tracking.schedule_pickup.date": 5,
+        "reminders.create.time": 47,
+        "reminders.list.date": 2,
+        "ride_hailing.book.schedule_time": 2,
+        "tasks.add.due": 19,
+        "video_meeting.create.start": 9,
+        "weather.get_forecast.date": 15
+      }
+    },
+    "R4": {
+      "pairs": 3648,
+      "trajectories": 1177,
+      "sources": 558,
+      "temporal_pairs": 309,
+      "temporal_fields": 370,
+      "temporal_trajectories": 262,
+      "temporal_sources": 128,
+      "by_tool_argument": {
+        "alarm.create.time": 36,
+        "alarm.update.time": 5,
+        "calendar.create_event.end": 28,
+        "calendar.create_event.start": 40,
+        "calendar.list_events.date_from": 18,
+        "calendar.list_events.date_to": 18,
+        "calendar.update_event.end": 15,
+        "calendar.update_event.start": 15,
+        "door_lock.grant_guest_code.valid_until": 11,
+        "fitness.get_activity.date": 8,
+        "fitness.log_workout.time": 5,
+        "flights.search.date": 1,
+        "home_security.list_alerts.since": 1,
+        "learning.schedule_lesson.time": 12,
+        "lottery.check_ticket.date": 19,
+        "medication.log_taken.time": 7,
+        "package_tracking.reschedule_delivery.time": 7,
+        "package_tracking.schedule_pickup.date": 5,
+        "reminders.create.time": 61,
+        "reminders.list.date": 5,
+        "ride_hailing.book.schedule_time": 2,
+        "tasks.add.due": 25,
+        "video_meeting.create.start": 10,
+        "weather.get_forecast.date": 16
+      }
+    },
+    "R3": {
+      "pairs": 53,
+      "trajectories": 23,
+      "sources": 21,
+      "temporal_pairs": 1,
+      "temporal_fields": 1,
+      "temporal_trajectories": 1,
+      "temporal_sources": 1,
+      "by_tool_argument": {
+        "reminders.create.time": 1
+      }
+    }
+  },
+  "lexical_lower_bound_coverage": {
+    "weekday": {
+      "fit_temporal_sources": 23,
+      "in_mix_temporal_sources": 23
+    },
+    "relative_week": {
+      "fit_temporal_sources": 10,
+      "in_mix_temporal_sources": 9
+    },
+    "duration_minutes": {
+      "fit_temporal_sources": 18,
+      "in_mix_temporal_sources": 8
+    },
+    "relative_day": {
+      "fit_temporal_sources": 68,
+      "in_mix_temporal_sources": 41
+    }
+  },
+  "model_loaded": false,
+  "training_changed": false,
+  "limitations": [
+    "Counts measure presence of ISO-valued direct target arguments, not diversity or temporal reasoning quality.",
+    "Lexical indicators are overlapping lower bounds on original fit requests; no semantic label or inference score.",
+    "Gold/ASR trajectories and entity variants may repeat the same target. Counts are not independent examples.",
+    "All data remains local; no heldout/dev/validation target inspected in this audit."
+  ]
+}

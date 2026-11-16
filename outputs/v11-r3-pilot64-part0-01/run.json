@@ -1,0 +1,69 @@
+{
+  "job": "v11-r3-pilot64-part0-01",
+  "started_at": "2026-11-05T02:42:11+00:00",
+  "status": "complete",
+  "part": 0,
+  "plan_sha256": "99e9d8f8e41b0b75e3a7794eed3ffca5470e5fb5f774d3633d2f1c15cfc2770a",
+  "model": "models/v10-d-main-4bit",
+  "model_identity": {
+    "manifest_sha256": "0c6176b9aa99f69215dba62e2965ca09c563d08a10cc72f12a9ffffe6bd17f00",
+    "files_sha256": {
+      "model.safetensors": "b544eb7dc74a263cbe09f86301eff3060a251a184360bf38fe8270a8812c0ede",
+      "tokenizer_config.json": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892",
+      "config.json": "8ab327d76d33b62e65eb233f300d0fdd5fd40c5bfad803143ffc00aa84f4b657",
+      "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+      "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+      "README.md": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6",
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "model.safetensors.index.json": "5a3779ecc1a94f395f26612fdc9a491c1884250eda9353d214322717564a69c7"
+    }
+  },
+  "fewshot": {
+    "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+    "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+  },
+  "ids": [
+    "train_0623",
+    "train_0036",
+    "train_0252",
+    "train_0886",
+    "train_1204",
+    "train_0483",
+    "train_0807",
+    "train_1144",
+    "train_0048",
+    "train_0962",
+    "train_0579",
+    "train_1705",
+    "train_0418",
+    "train_0136",
+    "train_0999",
+    "train_0427"
+  ],
+  "timeout": 60,
+  "limits": "Mac diagnostic60s; one ToolEnv per rollout; <=45min part; no A30/T4 latency claim",
+  "source_sha256": {
+    "scripts/r11_rationalize.py": "4475ccf0bb01dcbfb850199870c1c7c3867cc37a1c7727828ffea728afac1fc4",
+    "src/lifemate/tool_filter.py": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+    "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+    "src/lifemate/environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+    "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+    "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+    "src/lifemate/asr.py": "c6a4cf8720aaaf4adcc49b112e8f87701a67f4490ed10b8d9af271919bb36e7a",
+    "src/lifemate/native_agent.py": "bb0bc5f073e9e0b6d200b921905c96a95f56d0706d68f2f51bb438b417cd0e90",
+    "src/lifemate/backends.py": "8e62204b17eba0af404fb766184e961183d4967aead4ca09a283650cff747438",
+    "src/lifemate/cli.py": "c6f3ec63b62b42744885e9795e7495f60a5a35838ca6824c3fb8df343c21dc6c",
+    "src/lifemate/pipeline.py": "93ddd4a84ade2d8627fdde04f18fdb14bb14aa9cd682997c8911e95e24022957",
+    "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "src/lifemate/fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+    "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164"
+  },
+  "completed_at": "2026-11-05T02:56:49+00:00"
+}

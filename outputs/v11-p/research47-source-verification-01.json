@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-05T18:42:45+07:00",
+  "source": {
+    "url": "https://aclanthology.org/2023.findings-emnlp.930/",
+    "pdf": "https://aclanthology.org/2023.findings-emnlp.930.pdf",
+    "authors": "Shivanshu Gupta, Matt Gardner, Sameer Singh",
+    "year": 2023,
+    "quote": "We further extend BSR and many standard metrics to easily optimizable set-level metrics",
+    "location": "Section5 equation6 and algorithm1",
+    "scope": "Supports greedy marginal coverage over sets; reported gains are other NLP tasks, not Vietnamese tool-agent or latency evidence."
+  },
+  "verified": [
+    "Publisher metadata title/authors/year",
+    "PDF section5:sum over query aspects of maximum candidate contribution",
+    "Algorithm1 greedy marginal increase and reset current cover when saturated"
+  ],
+  "proposal": "CPU-only unigram Set-BM25 over existing MMRquota pool, exact token-fitting and same caps; one frozen candidate, no dense encoder."
+}

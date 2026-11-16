@@ -1,0 +1,51 @@
+{
+  "time": "2026-11-06T07:45:28+07:00",
+  "ticket": "T-035",
+  "summary": "outputs/v13-eng/t035-launch-01/terminal-summary.json",
+  "summary_sha256": "60213876e166393f4c713debdc450d399beb15e73f2ec008015a96906f63a912",
+  "receipt_sha256": "e69a03728dd49691fc053e76cd81e48556d5782c90037cac234ce20275e69fca",
+  "metrics": {
+    "terminal_status": "KernelWorkerStatus.COMPLETE",
+    "classification": "mismatch_observed_before_install",
+    "observations_finished": true,
+    "stages": {
+      "before-install": {
+        "root_record_state": "record_mismatch",
+        "modules": 0,
+        "libraries": 0,
+        "distributions": 74,
+        "selected_versions": 73
+      },
+      "post-install-pre-import": {
+        "root_record_state": "record_mismatch",
+        "modules": 0,
+        "libraries": 0,
+        "distributions": 77,
+        "selected_versions": 73
+      },
+      "post-import": {
+        "root_record_state": "record_mismatch",
+        "modules": 10,
+        "libraries": 11,
+        "distributions": 77,
+        "selected_versions": 73
+      }
+    },
+    "files": 11,
+    "bytes": 513781,
+    "gpu_h": 0.02039194444444803,
+    "process_layout_verified": true
+  },
+  "claim_closed": true,
+  "source_commit": "c646f7b",
+  "readiness_granted": false,
+  "runtime_repair_authorized": false,
+  "model_or_targets": false,
+  "collection": "outputs/v13-eng/t035-launch-01/collector-freeze.json",
+  "classification_limits": [
+    "Aggregate integrity includes inactive duplicate candidates; primary uses the selected metadata root and its own RECORD only.",
+    "Boundaries localize observed intervals, not actors; no numerical/model readiness.",
+    "Public source differences are for ARCH review, not repair or retroactive T030/T033 validity."
+  ],
+  "next": "ARCH independently verifies expected/actual source and RECORD evidence, compares pinned public sources if useful, and decides any separate next scope"
+}

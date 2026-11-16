@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/launch_job.py", line 160, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/launch_job.py", line 75, in main
+    reserve_run(args.state, args.id, args.partition, args.purpose, fingerprint)
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/autopilot_state.py", line 205, in reserve_run
+    return update_state(path, reserve)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/autopilot_state.py", line 112, in update_state
+    updated = transform(copy.deepcopy(state))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/autopilot_state.py", line 171, in reserve
+    raise ValueError("User paused; a new explicit continuation is required")
+ValueError: User paused; a new explicit continuation is required
+{"started": "pub-l5-01", "pid": 20543, "worker_pid": 20544}
+{"finished": "pub-l5-01", "returncode": 0}

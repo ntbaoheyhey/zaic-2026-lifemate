@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-11-07T09:00:58.413418+07:00",
+  "purpose": "Clarify storage scope after user asked whether Docker was included",
+  "measurements": [
+    {
+      "scope": "ZAIC repository",
+      "path": "/Users/bao/Documents/ChatGPT/zaic",
+      "allocated_bytes": 70112616448,
+      "attribution": "repository"
+    },
+    {
+      "scope": "Entire Docker Desktop virtual disk",
+      "path": "/Users/bao/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw",
+      "allocated_bytes": 99576004608,
+      "logical_capacity_bytes": 994662416384,
+      "attribution": "shared Docker storage; LifeMate-only share unresolved"
+    },
+    {
+      "scope": "Competition data",
+      "path": "/Users/bao/Downloads/train+public_test",
+      "allocated_bytes": 1149931520,
+      "attribution": "competition data"
+    },
+    {
+      "scope": "Kaggle CLI environment",
+      "path": "/Users/bao/.kaggle-venv",
+      "allocated_bytes": 43773952,
+      "attribution": "shared Kaggle tooling"
+    },
+    {
+      "scope": "Related Whisper HF cache metadata",
+      "path": "/Users/bao/.cache/huggingface/hub/models--mlx-community--whisper-large-v3-turbo",
+      "allocated_bytes": 20480,
+      "attribution": "related cache metadata"
+    }
+  ],
+  "sum_of_measured_scopes_bytes": 170882347008,
+  "sum_semantics": "Sum includes the entire shared Docker virtual disk. It is not an exact LifeMate-only attribution; APFS clones/hardlinks can also affect du additivity.",
+  "free_volume_bytes": 289203720192,
+  "df_k": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s1   971350180 664267356 282425508    71% 7502502 2824255080    0%   /System/Volumes/Data\n",
+  "docker_daemon_available": false,
+  "docker_error": "Unix socket /Users/bao/.docker/run/docker.sock is absent",
+  "earlier_65G_scope": "Repository only",
+  "free_space_scope": "Volume-wide free space already reflects Docker allocation",
+  "external_filesystem_actions": "Read-only size inspection",
+  "engine_started": false,
+  "deletions": 0
+}

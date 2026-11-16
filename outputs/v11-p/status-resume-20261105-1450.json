@@ -1,0 +1,33 @@
+{
+  "time": "2026-11-05T14:54:43+07:00",
+  "role": "P",
+  "instructions": "research/lifemate/codex-v11-P.md",
+  "user_paused": false,
+  "disk_gib": 450,
+  "MMR_audio": {
+    "job": "v11-p-main-mmrquota-audio152-01",
+    "status": "running",
+    "pid": 18110,
+    "rows_at_1450": 60,
+    "supervisor": 18109,
+    "deadline": "2026-11-05T16:28:47+07:00",
+    "score_partial": false
+  },
+  "BEST": {
+    "kaggle": 27.404970760233912,
+    "previous": 22.73026315789474,
+    "public": 26.44,
+    "validated_submission_samples": 634
+  },
+  "R": {
+    "thread": "01a1aaa0-d11b-7543-afe6-4e8c8b4ba01b",
+    "active_verified": true,
+    "next_mac": true,
+    "train_pairs": 5935,
+    "pilot_started": false,
+    "generation_shards": 3
+  },
+  "automation": "one P hourly ACTIVE, D/L and prior P automations PAUSED; unchanged",
+  "conditional_eta": "25-40min audio from14:50; if qualified Kaggle2-4h then ifretainedpublic1-3h; no guaranteed score gain",
+  "next": "Terminal MMRaudio score, then P3 only if fixed gates pass. R next Mac. Live account/source preflight in progress."
+}

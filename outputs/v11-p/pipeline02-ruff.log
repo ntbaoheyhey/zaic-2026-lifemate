@@ -1,0 +1,582 @@
+I001 [*] Import block is un-sorted or un-formatted
+   --> notebooks/pipeline-02/part1/notebook.ipynb:cell 2:237:1
+    |
+235 |     print({"input_tree_depth3": names}, flush=True)
+236 |
+237 | import types
+    | ^^^^^^^^^^^^
+238 | _input_module = types.ModuleType('kaggle_inputs')
+239 | _input_module.__dict__.update(globals())
+    |
+help: Organize imports
+   ::: cell 2
+    |
+237 | import types
+238 +
+239 | _input_module = types.ModuleType('kaggle_inputs')
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> notebooks/pipeline-02/part1/notebook.ipynb:cell 2:333:1
+    |
+331 |         "predictions_written": False,
+332 |     }
+333 | import time
+    | ^^^^^^^^^^^
+334 | STARTED = time.monotonic()
+335 | WORK = Path.cwd()
+    |
+help: Organize imports
+   ::: cell 2
+    |
+333 | import time
+334 +
+335 | STARTED = time.monotonic()
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> notebooks/pipeline-02/part1/notebook.ipynb:cell 3:22:1
+   |
+20 |       raise ValueError("GPU/Python/Torch differs from the frozen Kaggle control")
+21 |   sys.path.insert(0, str(prepared["setup"]))
+22 | / from kaggle_submission_job import inference_command
+23 | |
+24 | | import signal
+25 | | import subprocess
+   | |_________________^
+26 |
+27 |   def stage(command, log, env):
+   |
+help: Organize imports
+  ::: cell 3
+   |
+21 | sys.path.insert(0, str(prepared["setup"]))
+   - from kaggle_submission_job import inference_command
+   -
+22 | import signal
+23 | import subprocess
+24 |
+25 + from kaggle_submission_job import inference_command
+26 +
+27 +
+28 | def stage(command, log, env):
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> notebooks/pipeline-02/part2/notebook.ipynb:cell 2:237:1
+    |
+235 |     print({"input_tree_depth3": names}, flush=True)
+236 |
+237 | import types
+    | ^^^^^^^^^^^^
+238 | _input_module = types.ModuleType('kaggle_inputs')
+239 | _input_module.__dict__.update(globals())
+    |
+help: Organize imports
+   ::: cell 2
+    |
+237 | import types
+238 +
+239 | _input_module = types.ModuleType('kaggle_inputs')
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> notebooks/pipeline-02/part2/notebook.ipynb:cell 2:333:1
+    |
+331 |         "predictions_written": False,
+332 |     }
+333 | import time
+    | ^^^^^^^^^^^
+334 | STARTED = time.monotonic()
+335 | WORK = Path.cwd()
+    |
+help: Organize imports
+   ::: cell 2
+    |
+333 | import time
+334 +
+335 | STARTED = time.monotonic()
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> notebooks/pipeline-02/part2/notebook.ipynb:cell 3:22:1
+   |
+20 |       raise ValueError("GPU/Python/Torch differs from the frozen Kaggle control")
+21 |   sys.path.insert(0, str(prepared["setup"]))
+22 | / from kaggle_submission_job import inference_command
+23 | |
+24 | | import signal
+25 | | import subprocess
+   | |_________________^
+26 |
+27 |   def stage(command, log, env):
+   |
+help: Organize imports
+  ::: cell 3
+   |
+21 | sys.path.insert(0, str(prepared["setup"]))
+   - from kaggle_submission_job import inference_command
+   -
+22 | import signal
+23 | import subprocess
+24 |
+25 + from kaggle_submission_job import inference_command
+26 +
+27 +
+28 | def stage(command, log, env):
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> notebooks/pipeline-02/part3/notebook.ipynb:cell 2:237:1
+    |
+235 |     print({"input_tree_depth3": names}, flush=True)
+236 |
+237 | import types
+    | ^^^^^^^^^^^^
+238 | _input_module = types.ModuleType('kaggle_inputs')
+239 | _input_module.__dict__.update(globals())
+    |
+help: Organize imports
+   ::: cell 2
+    |
+237 | import types
+238 +
+239 | _input_module = types.ModuleType('kaggle_inputs')
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> notebooks/pipeline-02/part3/notebook.ipynb:cell 2:333:1
+    |
+331 |         "predictions_written": False,
+332 |     }
+333 | import time
+    | ^^^^^^^^^^^
+334 | STARTED = time.monotonic()
+335 | WORK = Path.cwd()
+    |
+help: Organize imports
+   ::: cell 2
+    |
+333 | import time
+334 +
+335 | STARTED = time.monotonic()
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> notebooks/pipeline-02/part3/notebook.ipynb:cell 3:22:1
+   |
+20 |       raise ValueError("GPU/Python/Torch differs from the frozen Kaggle control")
+21 |   sys.path.insert(0, str(prepared["setup"]))
+22 | / from kaggle_submission_job import inference_command
+23 | |
+24 | | import signal
+25 | | import subprocess
+   | |_________________^
+26 |
+27 |   def stage(command, log, env):
+   |
+help: Organize imports
+  ::: cell 3
+   |
+21 | sys.path.insert(0, str(prepared["setup"]))
+   - from kaggle_submission_job import inference_command
+   -
+22 | import signal
+23 | import subprocess
+24 |
+25 + from kaggle_submission_job import inference_command
+26 +
+27 +
+28 | def stage(command, log, env):
+   |
+
+Found 9 errors.
+[*] 9 fixable with `--fix`.
+unformatted: File would be reformatted
+   --> notebooks/pipeline-02/part1/notebook.ipynb:cell 2:237:1
+   ::: cell 2
+    |
+236 |
+237 +
+238 | import types
+    - _input_module = types.ModuleType('kaggle_inputs')
+239 +
+240 + _input_module = types.ModuleType("kaggle_inputs")
+241 | _input_module.__dict__.update(globals())
+    - sys.modules['kaggle_inputs'] = _input_module
+242 + sys.modules["kaggle_inputs"] = _input_module
+243 +
+244 +
+245 | def prepare_public_input(input_root, temporary, external):
+--------------------------------------------------------------------------------
+284 |
+285 +
+286 | def structural_check(package, root):
+--------------------------------------------------------------------------------
+337 |     }
+338 +
+339 +
+340 | import time
+341 +
+342 | STARTED = time.monotonic()
+343 | WORK = Path.cwd()
+344 | INPUT = WORK.parent / "input"
+    - TEMP = WORK.parent / "temp" / 'lifemate-sub-main-e5-part1-04'
+    - prepared = prepare_public_input(INPUT, TEMP, {'package/models/asr/model.safetensors': {'source_suffix': 'asr-lora-result/merged-asr/model.safetensors', 'sha256': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf'}})
+345 + TEMP = WORK.parent / "temp" / "lifemate-sub-main-e5-part1-04"
+346 + prepared = prepare_public_input(
+347 +     INPUT,
+348 +     TEMP,
+349 +     {
+350 +         "package/models/asr/model.safetensors": {
+351 +             "source_suffix": "asr-lora-result/merged-asr/model.safetensors",
+352 +             "sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+353 +         }
+354 +     },
+355 + )
+356 | BUNDLE = prepared["bundle"]
+357 | config = prepared["config"]
+358 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+359 | assert plan["trial_authorization"]["user_approved"] is True
+    - PINS = {'asr_checkpoint_sha256': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf', 'llm_revision': '851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a', 'model_sha256': {'models/asr/model.safetensors': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf', 'models/llm/model.safetensors': '904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc'}, 'package_sha256': '235a7c2e2c2a1b1e1f4b148b526ad10e4f785bf82197bb8738af82b1d0345ea5', 'runtime': {'attention_backend': 'memory-efficient', 'cuda_version': '13.0', 'dtype': 'float16', 'gpu_name': 'Tesla T4', 'packages': {'accelerate': '1.12.0', 'numpy': '2.1.3', 'tokenizers': '0.22.2', 'transformers': '5.13.0'}, 'python_version': '3.13.16', 'seed': 2026, 'torch_version': '2.11.0+cu130'}, 'source_sha256': 'a3c3d944b3dd7f94afd0c279bfd32345536bc64e6f0c41c85c1987cabd2c9db4', 'template_sha256': '2e8f625b17f4281bef3ff2d8e8572e4b97af406ba81be9f73b74ba5ba89df356', 'llm_export_run_sha256': '2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c', 'llm_checkpoint': 'checkpoint-000200'}
+360 + PINS = {
+361 +     "asr_checkpoint_sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+362 +     "llm_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+363 +     "model_sha256": {
+364 +         "models/asr/model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+365 +         "models/llm/model.safetensors": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+366 +     },
+367 +     "package_sha256": "235a7c2e2c2a1b1e1f4b148b526ad10e4f785bf82197bb8738af82b1d0345ea5",
+368 +     "runtime": {
+369 +         "attention_backend": "memory-efficient",
+370 +         "cuda_version": "13.0",
+371 +         "dtype": "float16",
+372 +         "gpu_name": "Tesla T4",
+373 +         "packages": {
+374 +             "accelerate": "1.12.0",
+375 +             "numpy": "2.1.3",
+376 +             "tokenizers": "0.22.2",
+377 +             "transformers": "5.13.0",
+378 +         },
+379 +         "python_version": "3.13.16",
+380 +         "seed": 2026,
+381 +         "torch_version": "2.11.0+cu130",
+382 +     },
+383 +     "source_sha256": "a3c3d944b3dd7f94afd0c279bfd32345536bc64e6f0c41c85c1987cabd2c9db4",
+384 +     "template_sha256": "2e8f625b17f4281bef3ff2d8e8572e4b97af406ba81be9f73b74ba5ba89df356",
+385 +     "llm_export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+386 +     "llm_checkpoint": "checkpoint-000200",
+387 + }
+388 |
+--------------------------------------------------------------------------------
+393 | SMOKE_LIMIT = None
+    - GATE_STATUS = 'Main checkpoint000200 + ASR2 + E5: chưa được đánh giá trên dev-A Kaggle; submission theo yêu cầu trực tiếp người dùng, không phải BEST.'
+394 + GATE_STATUS = "Main checkpoint000200 + ASR2 + E5: chưa được đánh giá trên dev-A Kaggle; submission theo yêu cầu trực tiếp người dùng, không phải BEST."
+395 | PACKAGE = prepared["package"]
+    |
+   ::: cell 3
+    |
+26  |
+27  +
+28  | def stage(command, log, env):
+--------------------------------------------------------------------------------
+32  |     with log.open("x") as handle:
+    -         process = subprocess.Popen(command, env=env, stdout=handle,
+    -                                    stderr=subprocess.STDOUT, start_new_session=True)
+33  +         process = subprocess.Popen(
+34  +             command,
+35  +             env=env,
+36  +             stdout=handle,
+37  +             stderr=subprocess.STDOUT,
+38  +             start_new_session=True,
+39  +         )
+40  |         try:
+--------------------------------------------------------------------------------
+48  |
+49  +
+50  | requirements = [f"{name}=={version}" for name, version in device["packages"].items()]
+--------------------------------------------------------------------------------
+62  | stage(
+    -     [sys.executable, str(PACKAGE / "scripts/stage_kaggle_llm.py"),
+    -      "--package", str(PACKAGE), "--input-root", str(INPUT)],
+    -     WORK / "main-staging.log", env,
+63  +     [
+64  +         sys.executable,
+65  +         str(PACKAGE / "scripts/stage_kaggle_llm.py"),
+66  +         "--package",
+67  +         str(PACKAGE),
+68  +         "--input-root",
+69  +         str(INPUT),
+70  +     ],
+71  +     WORK / "main-staging.log",
+72  +     env,
+73  | )
+--------------------------------------------------------------------------------
+104 | stage([sys.executable, "-m", "pip", "freeze"], WORK / "requirements-measured.txt", env)
+    -
+    |
+  ::: cell 4
+   |
+40 | print(json.dumps({"elapsed_seconds": time.monotonic() - STARTED}))
+   -
+   |
+
+unformatted: File would be reformatted
+   --> notebooks/pipeline-02/part2/notebook.ipynb:cell 2:237:1
+   ::: cell 2
+    |
+236 |
+237 +
+238 | import types
+    - _input_module = types.ModuleType('kaggle_inputs')
+239 +
+240 + _input_module = types.ModuleType("kaggle_inputs")
+241 | _input_module.__dict__.update(globals())
+    - sys.modules['kaggle_inputs'] = _input_module
+242 + sys.modules["kaggle_inputs"] = _input_module
+243 +
+244 +
+245 | def prepare_public_input(input_root, temporary, external):
+--------------------------------------------------------------------------------
+284 |
+285 +
+286 | def structural_check(package, root):
+--------------------------------------------------------------------------------
+337 |     }
+338 +
+339 +
+340 | import time
+341 +
+342 | STARTED = time.monotonic()
+343 | WORK = Path.cwd()
+344 | INPUT = WORK.parent / "input"
+    - TEMP = WORK.parent / "temp" / 'lifemate-sub-main-e5-part2-04'
+    - prepared = prepare_public_input(INPUT, TEMP, {'package/models/asr/model.safetensors': {'source_suffix': 'asr-lora-result/merged-asr/model.safetensors', 'sha256': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf'}})
+345 + TEMP = WORK.parent / "temp" / "lifemate-sub-main-e5-part2-04"
+346 + prepared = prepare_public_input(
+347 +     INPUT,
+348 +     TEMP,
+349 +     {
+350 +         "package/models/asr/model.safetensors": {
+351 +             "source_suffix": "asr-lora-result/merged-asr/model.safetensors",
+352 +             "sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+353 +         }
+354 +     },
+355 + )
+356 | BUNDLE = prepared["bundle"]
+357 | config = prepared["config"]
+358 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+359 | assert plan["trial_authorization"]["user_approved"] is True
+    - PINS = {'asr_checkpoint_sha256': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf', 'llm_revision': '851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a', 'model_sha256': {'models/asr/model.safetensors': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf', 'models/llm/model.safetensors': '904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc'}, 'package_sha256': '235a7c2e2c2a1b1e1f4b148b526ad10e4f785bf82197bb8738af82b1d0345ea5', 'runtime': {'attention_backend': 'memory-efficient', 'cuda_version': '13.0', 'dtype': 'float16', 'gpu_name': 'Tesla T4', 'packages': {'accelerate': '1.12.0', 'numpy': '2.1.3', 'tokenizers': '0.22.2', 'transformers': '5.13.0'}, 'python_version': '3.13.16', 'seed': 2026, 'torch_version': '2.11.0+cu130'}, 'source_sha256': 'a3c3d944b3dd7f94afd0c279bfd32345536bc64e6f0c41c85c1987cabd2c9db4', 'template_sha256': '2e8f625b17f4281bef3ff2d8e8572e4b97af406ba81be9f73b74ba5ba89df356', 'llm_export_run_sha256': '2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c', 'llm_checkpoint': 'checkpoint-000200'}
+360 + PINS = {
+361 +     "asr_checkpoint_sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+362 +     "llm_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+363 +     "model_sha256": {
+364 +         "models/asr/model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+365 +         "models/llm/model.safetensors": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+366 +     },
+367 +     "package_sha256": "235a7c2e2c2a1b1e1f4b148b526ad10e4f785bf82197bb8738af82b1d0345ea5",
+368 +     "runtime": {
+369 +         "attention_backend": "memory-efficient",
+370 +         "cuda_version": "13.0",
+371 +         "dtype": "float16",
+372 +         "gpu_name": "Tesla T4",
+373 +         "packages": {
+374 +             "accelerate": "1.12.0",
+375 +             "numpy": "2.1.3",
+376 +             "tokenizers": "0.22.2",
+377 +             "transformers": "5.13.0",
+378 +         },
+379 +         "python_version": "3.13.16",
+380 +         "seed": 2026,
+381 +         "torch_version": "2.11.0+cu130",
+382 +     },
+383 +     "source_sha256": "a3c3d944b3dd7f94afd0c279bfd32345536bc64e6f0c41c85c1987cabd2c9db4",
+384 +     "template_sha256": "2e8f625b17f4281bef3ff2d8e8572e4b97af406ba81be9f73b74ba5ba89df356",
+385 +     "llm_export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+386 +     "llm_checkpoint": "checkpoint-000200",
+387 + }
+388 |
+--------------------------------------------------------------------------------
+393 | SMOKE_LIMIT = None
+    - GATE_STATUS = 'Main checkpoint000200 + ASR2 + E5: chưa được đánh giá trên dev-A Kaggle; submission theo yêu cầu trực tiếp người dùng, không phải BEST.'
+394 + GATE_STATUS = "Main checkpoint000200 + ASR2 + E5: chưa được đánh giá trên dev-A Kaggle; submission theo yêu cầu trực tiếp người dùng, không phải BEST."
+395 | PACKAGE = prepared["package"]
+    |
+   ::: cell 3
+    |
+26  |
+27  +
+28  | def stage(command, log, env):
+--------------------------------------------------------------------------------
+32  |     with log.open("x") as handle:
+    -         process = subprocess.Popen(command, env=env, stdout=handle,
+    -                                    stderr=subprocess.STDOUT, start_new_session=True)
+33  +         process = subprocess.Popen(
+34  +             command,
+35  +             env=env,
+36  +             stdout=handle,
+37  +             stderr=subprocess.STDOUT,
+38  +             start_new_session=True,
+39  +         )
+40  |         try:
+--------------------------------------------------------------------------------
+48  |
+49  +
+50  | requirements = [f"{name}=={version}" for name, version in device["packages"].items()]
+--------------------------------------------------------------------------------
+62  | stage(
+    -     [sys.executable, str(PACKAGE / "scripts/stage_kaggle_llm.py"),
+    -      "--package", str(PACKAGE), "--input-root", str(INPUT)],
+    -     WORK / "main-staging.log", env,
+63  +     [
+64  +         sys.executable,
+65  +         str(PACKAGE / "scripts/stage_kaggle_llm.py"),
+66  +         "--package",
+67  +         str(PACKAGE),
+68  +         "--input-root",
+69  +         str(INPUT),
+70  +     ],
+71  +     WORK / "main-staging.log",
+72  +     env,
+73  | )
+--------------------------------------------------------------------------------
+104 | stage([sys.executable, "-m", "pip", "freeze"], WORK / "requirements-measured.txt", env)
+    -
+    |
+  ::: cell 4
+   |
+40 | print(json.dumps({"elapsed_seconds": time.monotonic() - STARTED}))
+   -
+   |
+
+unformatted: File would be reformatted
+   --> notebooks/pipeline-02/part3/notebook.ipynb:cell 2:237:1
+   ::: cell 2
+    |
+236 |
+237 +
+238 | import types
+    - _input_module = types.ModuleType('kaggle_inputs')
+239 +
+240 + _input_module = types.ModuleType("kaggle_inputs")
+241 | _input_module.__dict__.update(globals())
+    - sys.modules['kaggle_inputs'] = _input_module
+242 + sys.modules["kaggle_inputs"] = _input_module
+243 +
+244 +
+245 | def prepare_public_input(input_root, temporary, external):
+--------------------------------------------------------------------------------
+284 |
+285 +
+286 | def structural_check(package, root):
+--------------------------------------------------------------------------------
+337 |     }
+338 +
+339 +
+340 | import time
+341 +
+342 | STARTED = time.monotonic()
+343 | WORK = Path.cwd()
+344 | INPUT = WORK.parent / "input"
+    - TEMP = WORK.parent / "temp" / 'lifemate-sub-main-e5-part3-04'
+    - prepared = prepare_public_input(INPUT, TEMP, {'package/models/asr/model.safetensors': {'source_suffix': 'asr-lora-result/merged-asr/model.safetensors', 'sha256': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf'}})
+345 + TEMP = WORK.parent / "temp" / "lifemate-sub-main-e5-part3-04"
+346 + prepared = prepare_public_input(
+347 +     INPUT,
+348 +     TEMP,
+349 +     {
+350 +         "package/models/asr/model.safetensors": {
+351 +             "source_suffix": "asr-lora-result/merged-asr/model.safetensors",
+352 +             "sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+353 +         }
+354 +     },
+355 + )
+356 | BUNDLE = prepared["bundle"]
+357 | config = prepared["config"]
+358 | plan = json.loads((BUNDLE / "public-plan.json").read_text())
+359 | assert plan["trial_authorization"]["user_approved"] is True
+    - PINS = {'asr_checkpoint_sha256': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf', 'llm_revision': '851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a', 'model_sha256': {'models/asr/model.safetensors': '301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf', 'models/llm/model.safetensors': '904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc'}, 'package_sha256': '235a7c2e2c2a1b1e1f4b148b526ad10e4f785bf82197bb8738af82b1d0345ea5', 'runtime': {'attention_backend': 'memory-efficient', 'cuda_version': '13.0', 'dtype': 'float16', 'gpu_name': 'Tesla T4', 'packages': {'accelerate': '1.12.0', 'numpy': '2.1.3', 'tokenizers': '0.22.2', 'transformers': '5.13.0'}, 'python_version': '3.13.16', 'seed': 2026, 'torch_version': '2.11.0+cu130'}, 'source_sha256': 'a3c3d944b3dd7f94afd0c279bfd32345536bc64e6f0c41c85c1987cabd2c9db4', 'template_sha256': '2e8f625b17f4281bef3ff2d8e8572e4b97af406ba81be9f73b74ba5ba89df356', 'llm_export_run_sha256': '2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c', 'llm_checkpoint': 'checkpoint-000200'}
+360 + PINS = {
+361 +     "asr_checkpoint_sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+362 +     "llm_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+363 +     "model_sha256": {
+364 +         "models/asr/model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+365 +         "models/llm/model.safetensors": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+366 +     },
+367 +     "package_sha256": "235a7c2e2c2a1b1e1f4b148b526ad10e4f785bf82197bb8738af82b1d0345ea5",
+368 +     "runtime": {
+369 +         "attention_backend": "memory-efficient",
+370 +         "cuda_version": "13.0",
+371 +         "dtype": "float16",
+372 +         "gpu_name": "Tesla T4",
+373 +         "packages": {
+374 +             "accelerate": "1.12.0",
+375 +             "numpy": "2.1.3",
+376 +             "tokenizers": "0.22.2",
+377 +             "transformers": "5.13.0",
+378 +         },
+379 +         "python_version": "3.13.16",
+380 +         "seed": 2026,
+381 +         "torch_version": "2.11.0+cu130",
+382 +     },
+383 +     "source_sha256": "a3c3d944b3dd7f94afd0c279bfd32345536bc64e6f0c41c85c1987cabd2c9db4",
+384 +     "template_sha256": "2e8f625b17f4281bef3ff2d8e8572e4b97af406ba81be9f73b74ba5ba89df356",
+385 +     "llm_export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+386 +     "llm_checkpoint": "checkpoint-000200",
+387 + }
+388 |
+--------------------------------------------------------------------------------
+393 | SMOKE_LIMIT = None
+    - GATE_STATUS = 'Main checkpoint000200 + ASR2 + E5: chưa được đánh giá trên dev-A Kaggle; submission theo yêu cầu trực tiếp người dùng, không phải BEST.'
+394 + GATE_STATUS = "Main checkpoint000200 + ASR2 + E5: chưa được đánh giá trên dev-A Kaggle; submission theo yêu cầu trực tiếp người dùng, không phải BEST."
+395 | PACKAGE = prepared["package"]
+    |
+   ::: cell 3
+    |
+26  |
+27  +
+28  | def stage(command, log, env):
+--------------------------------------------------------------------------------
+32  |     with log.open("x") as handle:
+    -         process = subprocess.Popen(command, env=env, stdout=handle,
+    -                                    stderr=subprocess.STDOUT, start_new_session=True)
+33  +         process = subprocess.Popen(
+34  +             command,
+35  +             env=env,
+36  +             stdout=handle,
+37  +             stderr=subprocess.STDOUT,
+38  +             start_new_session=True,
+39  +         )
+40  |         try:
+--------------------------------------------------------------------------------
+48  |
+49  +
+50  | requirements = [f"{name}=={version}" for name, version in device["packages"].items()]
+--------------------------------------------------------------------------------
+62  | stage(
+    -     [sys.executable, str(PACKAGE / "scripts/stage_kaggle_llm.py"),
+    -      "--package", str(PACKAGE), "--input-root", str(INPUT)],
+    -     WORK / "main-staging.log", env,
+63  +     [
+64  +         sys.executable,
+65  +         str(PACKAGE / "scripts/stage_kaggle_llm.py"),
+66  +         "--package",
+67  +         str(PACKAGE),
+68  +         "--input-root",
+69  +         str(INPUT),
+70  +     ],
+71  +     WORK / "main-staging.log",
+72  +     env,
+73  | )
+--------------------------------------------------------------------------------
+104 | stage([sys.executable, "-m", "pip", "freeze"], WORK / "requirements-measured.txt", env)
+    -
+    |
+  ::: cell 4
+   |
+40 | print(json.dumps({"elapsed_seconds": time.monotonic() - STARTED}))
+   -
+   |
+
+3 files would be reformatted, 302 files already formatted

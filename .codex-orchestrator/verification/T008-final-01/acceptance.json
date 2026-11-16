@@ -1,0 +1,75 @@
+{
+  "task": "T008",
+  "at": "2026-11-02T21:23:16+07:00",
+  "status": "DONE",
+  "passed": true,
+  "checks": {
+    "correct_branch": true,
+    "budgets_exactly_two_zero": true,
+    "single_pair_charge": true,
+    "reservations_unchanged": true,
+    "control_reservation_journaled_once": true,
+    "control_launch_journaled_once": true,
+    "control_completed_aggregate_once": true,
+    "control_reserved_before_start": true,
+    "control_80_complete": true,
+    "candidate_reservation_journaled_once": true,
+    "candidate_launch_journaled_once": true,
+    "candidate_completed_aggregate_once": true,
+    "candidate_reserved_before_start": true,
+    "candidate_80_complete": true,
+    "pair_reservation_journaled_once": true,
+    "pair_decision_journaled_once": true,
+    "historical_journal_preserved": true,
+    "protected_files_unchanged": true,
+    "live_source_unchanged": true,
+    "asr_pinned_source_unchanged": true,
+    "g1_snapshot_unchanged": true,
+    "both_run_artifacts_unchanged": true,
+    "all_raw_artifacts_ignored": true,
+    "candidate_integrity35_pass": true,
+    "paired80_bootstrap1000_seed2026": true,
+    "v3_gate_reproducible": true,
+    "legacy_gate_retained": true,
+    "all_v3_criteria_documented": true,
+    "failure_consistent_in_state": true,
+    "p2_frozen_c1_with_risk": true,
+    "failed_g1_default_preserved": true,
+    "full228_tests_no_skips": true,
+    "ruff_lint_pass": true,
+    "ruff_format_pass": true,
+    "handoff_bounded": true,
+    "candidate_and_control_pids_absent": true,
+    "no_untracked_source_changes": true,
+    "commit_pushed_remote_matches": true,
+    "clean_worktree": true,
+    "commit_only_expected_aggregate_files": true
+  },
+  "passed_checks": 40,
+  "acceptance_criteria": {
+    "reservation_and_both_runs_journaled_dev_b_exactly2": {
+      "status": "PASS",
+      "evidence": "Pair/member reservations precede both runs; each member has one launch and one completed aggregate; historical1+pair1=2, no new reservation."
+    },
+    "g1_decision_all_v3_checks_recorded": {
+      "status": "PASS",
+      "evidence": "research/lifemate/g1-decision-01.json records all8 checks; FAIL on both dev-B relative latency guards. Legacy report preserved."
+    },
+    "conditional_default_switch_tests_and_ruff": {
+      "status": "PASS",
+      "evidence": "Switch condition not met: G1 failed. Baseline default and source remain unchanged;228 full unittest/no skips and Ruff lint/format pass."
+    },
+    "commit_pushed": {
+      "status": "PASS",
+      "commit": "6727efa2d87b488fc5b89270f392c4b8e9735ef7",
+      "remote_head": "6727efa2d87b488fc5b89270f392c4b8e9735ef7"
+    }
+  },
+  "g1_passed": false,
+  "dev_b_uses": 2,
+  "validation_uses": 0,
+  "code_changed": false,
+  "model_jobs_launched": 0,
+  "new_heldout_uses": 0,
+  "commit": "6727efa2d87b488fc5b89270f392c4b8e9735ef7"
+}

@@ -1,0 +1,80 @@
+{
+  "time": "2026-11-05T12:48:04+07:00",
+  "plan": "research/lifemate/v11-p-research27-plan.json",
+  "plan_sha256": "8dc673f6acfc91e4fdfe4053cad83c5959153f33e3be55ce8fd034249fd1deca",
+  "score_sha256": "1cbdde562a4e820539aa2f9ec99d4d53c939b6484ee5d3dcdd8a888d44cd3a7a",
+  "wrong_argument_sources": 28,
+  "string_mismatches": 31,
+  "string_mismatch_sources": 22,
+  "exact_demo_match_fields": 1,
+  "exact_new_demo_match_fields": 1,
+  "in_real_context_fields": 4,
+  "in_prior_tool_result_fields": 2,
+  "iso_time_fields": 5,
+  "time_hhmm_demo_matches": 3,
+  "time_hhmm_new_demo_matches": 3,
+  "excluded_counts": {
+    "non-string scalar or empty; not matched": 3,
+    "ambiguous gold pairing": 3
+  },
+  "former_correct_mismatches": [
+    {
+      "id": "train_0973",
+      "call_index": 2,
+      "key": "time",
+      "tool": "reminders.create",
+      "value": "2026-11-14T08:45:00+07:00",
+      "gold": "2026-11-14T08:00:00+07:00",
+      "former_correct": true,
+      "generation_step": 2,
+      "selected_sources": [
+        "train_0899",
+        "train_0554",
+        "train_1403"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": "08:45",
+      "hhmm_demo_matches": [],
+      "hhmm_new_demo_matches": [],
+      "hhmm_in_real_context": false
+    },
+    {
+      "id": "train_0237",
+      "call_index": 0,
+      "key": "time",
+      "tool": "reminders.create",
+      "value": "2026-11-23T20:45:00+07:00",
+      "gold": "2026-11-23T19:45:00+07:00",
+      "former_correct": true,
+      "generation_step": 0,
+      "selected_sources": [
+        "train_0301",
+        "train_0061",
+        "train_0066"
+      ],
+      "exact_demo_matches": [],
+      "exact_new_demo_matches": [],
+      "in_real_context": false,
+      "in_prior_tool_results": false,
+      "hhmm": "20:45",
+      "hhmm_demo_matches": [
+        "train_0061",
+        "train_0066"
+      ],
+      "hhmm_new_demo_matches": [
+        "train_0061",
+        "train_0066"
+      ],
+      "hhmm_in_real_context": false
+    }
+  ],
+  "existing_prompt_boundary": "Already says not to use demonstration data as references in a final user boundary message.",
+  "limitations": [
+    "Exact substring overlap is not causal copying evidence. HH:MM overlaps are weaker and nonunique.",
+    "Only primary wrong_argument cases; string scalars with unique gold-call pairing. Other types and ties explicitly excluded.",
+    "No candidate repair, prompt mutation, model call or replay; no inference about audio outcomes."
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "time": "2026-11-06T11:13:11+07:00",
+  "ticket": "T-040",
+  "summary": "outputs/v13-eng/t040-launch-01/terminal-summary.json",
+  "summary_sha256": "a50da6fc143a0e82446378155252b3b052f59d3da3f1d7ebc6b246187ea877b2",
+  "receipt_sha256": "87e486024b4a5e12e165289e3f81cb5957540830a356ad0e9ab42f6c44e41eb1",
+  "collector_freeze_sha256": "b950c7889b77f51bd2feff1b5b0c64e4df22324aed546667c78d7600122fd185",
+  "metrics": {
+    "status": "KernelWorkerStatus.ERROR",
+    "classification": "incomplete_or_failed",
+    "component_classification": "incomplete_or_failed",
+    "complete": false,
+    "files": 20,
+    "bytes": 4380954,
+    "gpu_h": 0.03587083333333041,
+    "installer_error": {
+      "type": "ValueError",
+      "message": "Isolated subprocess failed: component-child"
+    },
+    "wrapper_error": {
+      "type": "ValueError",
+      "message": "Inherited startup evidence gate failed"
+    },
+    "final_provenance_error": {
+      "type": "ValueError",
+      "message": "Final isolated provenance gate failed"
+    },
+    "final_source_error": {
+      "type": "ValueError",
+      "message": "Inherited startup state/source changed"
+    },
+    "component_error": null,
+    "routes": 0,
+    "comparisons": [],
+    "failed_checks": [
+      "installer_complete",
+      "wrapper_complete",
+      "final_sources_accepted",
+      "exit_success",
+      "complete_report",
+      "actual_T4x2",
+      "preimport_accepted",
+      "preimport_metadata",
+      "preimport_rehash",
+      "before_accepted",
+      "before_metadata",
+      "before_rehash",
+      "before_active_origins",
+      "after_accepted",
+      "after_active_origins",
+      "startup_preimport",
+      "startup_source_preimport",
+      "startup_before",
+      "startup_source_before",
+      "startup_after",
+      "startup_source_after",
+      "startup_kind_stable",
+      "before_finite_dynamic_inventory",
+      "after_finite_dynamic_inventory"
+    ],
+    "boundaries": {
+      "after": {
+        "accepted": false,
+        "complete": true,
+        "errors": [
+          {
+            "message": "Fixed public module scope missing"
+          },
+          {
+            "message": "Fixed dynamic module scope missing",
+            "missing": [
+              "torch._C._autograd",
+              "torch._C._distributed_autograd",
+              "torch._C._distributed_c10d",
+              "torch._C._distributed_rpc",
+              "torch.backends",
+              "torch.backends.cudnn",
+              "torch.backends.cudnn.rnn",
+              "torch.backends.miopen",
+              "torch.backends.mkldnn",
+              "torch.backends.opt_einsum",
+              "torch.backends.quantized",
+              "torch.classes",
+              "torch.ops"
+            ]
+          },
+          {
+            "message": "Incomplete accepted fixed public module bindings"
+          }
+        ],
+        "metadata": 65,
+        "modules": 14,
+        "mappings": 0,
+        "refusals": {
+          "metadata": [],
+          "modules": [],
+          "mappings": []
+        }
+      }
+    },
+    "startup": {
+      "preimport": {
+        "accepted": false,
+        "kind": "reviewed_early_failure",
+        "errors": [
+          {
+            "boundary": "source",
+            "type": "ValueError",
+            "message": "Customization selected path/loader differs"
+          }
+        ],
+        "complete_observation": true
+      },
+      "before": {
+        "accepted": null,
+        "kind": null,
+        "errors": null,
+        "complete_observation": null
+      },
+      "after": {
+        "accepted": false,
+        "kind": "reviewed_early_failure",
+        "errors": [
+          {
+            "boundary": "source",
+            "type": "ValueError",
+            "message": "Customization selected path/loader differs"
+          }
+        ],
+        "complete_observation": true
+      }
+    },
+    "actual_child_startup_accepted": true
+  },
+  "claim_closed": true,
+  "source_commit": "7cdb2fe",
+  "readiness_granted": false,
+  "model_or_targets": false,
+  "limitations": [
+    "Synthetic component only; no full-model cause or readiness",
+    "No training or BEST decision",
+    "Timings include observer/hash/profiler overhead"
+  ],
+  "next": "ARCH independent terminal review and separate prospective ticket decision"
+}

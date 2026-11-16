@@ -1,0 +1,12 @@
+BLE001 Do not catch blind exception: `Exception`
+  --> research/lifemate/profile_dataset.py:61:16
+   |
+59 |                 durations[name] = f.getnframes()/f.getframerate()
+60 |                 formats[f'{f.getframerate()}Hz/{f.getnchannels()}ch/{8*f.getsampwidth()}bit'] += 1
+61 |         except Exception as e:
+   |                ^^^^^^^^^
+62 |             audio_errors.append({'audio': name, 'error': str(e)})
+63 |     sample_audio_seconds = []
+   |
+
+Found 3 errors (2 fixed, 1 remaining).

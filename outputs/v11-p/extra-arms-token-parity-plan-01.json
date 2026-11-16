@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-05T13:39:08+07:00",
+  "question": "Do exact token IDs, messages, selected and rendered demo order match for frozen MMR/reverse across local and packaged tokenizers in host and pinned runtime?",
+  "queries": 299,
+  "policies": [
+    "mmr_quota",
+    "bm25_reverse"
+  ],
+  "model_loaded": false,
+  "script": "outputs/v11-p/extra-arms-token-parity-01.local.py",
+  "outputs": [
+    "outputs/v11-p/extra-arms-token-parity-host-01.json",
+    "outputs/v11-p/extra-arms-token-parity-pinned-01.json"
+  ],
+  "scope": "Portability verification of planned arms only; no gate change,newpolicy or score claim."
+}

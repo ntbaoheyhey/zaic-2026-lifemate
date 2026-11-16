@@ -1,0 +1,23 @@
+# T009 — WAITING
+- P4-train-ASR-01 launched detached with --resume at 2026-11-02T21:02:22+07:00; old G1 PIDs absent, exit0.
+- Launch report/journal/HANDOFF commit 17712f339131b91f23fa17714a1d960607f1a179; pushed and remote verified 2026-11-02T21:08:46+07:00.
+- Single Mac model slot: supervisor 62063, worker 62064; PID + start + full command match.
+- Latest check 2026-11-02T21:08:46+07:00: 1965/3516 audio checkpointed; 596/1080 sources fully covered.
+- Full preflight:1080 original-train sources,3516 audio hashes,10 model files,15 source files; checkpoint provenance matches.
+- Command: existing state.queue P4-train-ASR-01 scripts/transcribe_training.py --resume.
+- Worker log outputs/logs/p4-train-asr-01-worker.log; supervisor outputs/logs/p4-train-asr-01-supervisor.log; tail -n5 only.
+- Artifacts outputs/p4-train-asr-01/checkpoint.json,transcripts.json; report.json appears on completion.
+- SOURCE LOCK: preserve ALL src/lifemate/*.py plus scripts/transcribe_training.py and scripts/build_trajectories.py; model/audio/manifests pinned.
+- T008 may score existing G1 against its snapshot; defer live source/CLI-default edits until ASR ends; stage future edits outside live source.
+- Recheck after900s. Read state, compare PID/start/command, then tail5/counts. Never duplicate/restart an active job.
+- Verify full3516 unique ordered records/nonempty texts and1080 source coverage; compare all provenance to saved file.
+- On completion verify transcripts/checkpoint/report consistent, create final aggregate report + journal id P4-train-ASR-01, update state/HANDOFF, commit/push.
+- Launch journal id P4-train-ASR-01-launch-01 already appended once; no completed-run record yet.
+- Acceptance: full transcripts PENDING; final aggregate+journal PENDING; final ASR-result commit/push PENDING.
+- Launch commit/push is verified; it does not satisfy final completion acceptance.
+- Evidence .codex-orchestrator/verification/T009-launch-01/acceptance.json and acceptance.log; provenance.json local only.
+- Commands in commands.txt; preflight.log,unittest.log,ruff-check.log,ruff-format.log,tensor-audit.log,launch.log,commit.log,push.log,remote.log.
+- 228 full unittest PASS/no skips; Ruff lint+format106 PASS. No source/config/test changes.
+- State/HANDOFF saved atomically. Previous wait receipts preserved; queue.json READ-ONLY unchanged.
+- Dev-B2/6,validation0/2,splits SHA256 unchanged. No quality/live-latency/G3 claim; T010 owns remaining G3.
+- No followups; no scheduler/timer/automation/subagent created.

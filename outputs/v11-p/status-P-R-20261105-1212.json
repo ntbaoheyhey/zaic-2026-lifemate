@@ -1,0 +1,34 @@
+{
+  "time": "2026-11-05T12:09:43+07:00",
+  "P": {
+    "job": "v11-p-main-anchor-gold152-01",
+    "status": "running",
+    "completed_rows": 59,
+    "next": "terminal152 score then yield R7; audio only if gold delta>=1"
+  },
+  "R": {
+    "state_source": ".worktrees/train/research/lifemate/R-NOW.md",
+    "state_sha256": "074acf8b501eea711fb2d4e360718635b35d46c71dc0ad9beea10bfac5315551",
+    "full64_new_correct": [
+      41,
+      256
+    ],
+    "current": "Preparing private Kaggle expansion for911train sources; R7 requested after anchor",
+    "R5_started": false
+  },
+  "gates": {
+    "R5_prerequisites": [
+      "curated replay-verified training data",
+      "R7 backward feasibility and compute budget",
+      "frozen inference prompt"
+    ],
+    "R5_keep": "heldout150 agent paired CI95 lower bound>0",
+    "full_train": "Exact train full user instruction required by codex-v11-R.md",
+    "P3_mac": "gold delta>=1 then audio delta>0, CIlo>-0.5, falseempty increase<=2",
+    "BEST": "Kaggle delta>=2, no timeout increase, correctempty decrease<=2"
+  },
+  "submission": {
+    "existing": "mainE5 public634 validatePASS, observed public26.44",
+    "next": "Only after new candidate passes Kaggle keep gates; no reliable completion ETA"
+  }
+}

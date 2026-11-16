@@ -1,0 +1,22 @@
+{
+  "time": "2026-11-05T19:10:26+07:00",
+  "status": "conditional-not-launched-not-selected",
+  "requires": "outputs/v11-r5-pilot-agent-decision-01.json selected_step is4or8 with full paired150 CI95lower>0",
+  "selection": "agent score only; old export_selected_llm_lora selected_checkpoint uses heldoutloss and is incompatible with R5 provenance",
+  "base": "Exact merged MAIN200 FP16 source used by CUDApilot,not original foundation model; verify every model hash against cuda-pilot manifest",
+  "adapter": "Selected CUDA checkpoint adapters.safetensors,7finalblockmodules rank4 alpha4/dropout0.0,exactsource/nativePEFT names",
+  "merge": "Reconstruct audited samePEFT model, load all14 selectedadapter tensors exactly, verify base+scaledLoRAdelta for7weights and frozen remainingweights, merge and export FP16 onKaggle; tensorLLM<5B,total<6B",
+  "required_checks": [
+    "No inference/training until fullselected checkpoint gate",
+    "Use fresh private Kaggle output; accountclaim andsourceaccess/quota guards,CPU2/preflight4",
+    "Do not mutate oldgeneric loss-selecting exporter or label recipe as trainedfull",
+    "Record run/bundle/checkpoint/base SHA,selectionreportSHA,7matrix merge checks,finalFP16fileSHA",
+    "Only Kaggle source metadata to P; no9GiB local download unless required",
+    "P confirms paired CUDAFP16 agent quality with current retained pipeline; R neverchangesBEST/submission"
+  ],
+  "inspected_sources": {
+    "scripts/export_selected_llm_lora.py": "eae9cf479ff778f123133139dfb9f3c54626b090f1748bdc914f729df907b3bd",
+    "scripts/r11_cuda_adapter_export.py": "500f6cc5ac3fec3dab1bd97ee08b0ef0cadf5769ad5b9cc57e07a11d6558004d"
+  },
+  "scope": "Contingency checklist from actualsource/provenance only,not an exported or quality-approved candidate."
+}

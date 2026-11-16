@@ -1,0 +1,42 @@
+{
+  "time": "2026-11-06T07:17:21+07:00",
+  "ticket": "T-034",
+  "summary": "outputs/v13-eng/t034-launch-02/terminal-summary.json",
+  "summary_sha256": "601c9e9bed78341eb409745bb0aa5a7cfda837fc4c71eb63815f95f2017e76e2",
+  "receipt_sha256": "9fa8c276c45d45e99eb753ef947c5219b8154b97e3edced2f2a331c2254fabaf",
+  "runtime_sha256": "8c3a4986becca721f7a03f19f01d1313657e33742cd80083f248b43e5987e5be",
+  "claim_closed": true,
+  "source_commit": "f51301e",
+  "classification": "active_torch_RECORD_mismatch_before_component",
+  "component_routes": 0,
+  "model_loaded": false,
+  "required_versions_selected": 73,
+  "distribution_instances": 76,
+  "torch_distributions": [
+    {
+      "name": "torch",
+      "normalized": "torch",
+      "version": "2.11.0+cu130",
+      "metadata_origin": "/usr/local/lib/python3.13/dist-packages/torch-2.11.0+cu130.dist-info",
+      "record_origins": [
+        "/usr/local/lib/python3.13/dist-packages/torch-2.11.0+cu130.dist-info/RECORD"
+      ],
+      "record_present": true,
+      "record_sha256": "a21f1e60b372cf3d7b148aa87f6bb2b8a224f4de2585c4bf82720618c76bc896",
+      "record_entries": 11847
+    }
+  ],
+  "torch_module": {
+    "file": "/usr/local/lib/python3.13/dist-packages/torch/__init__.py",
+    "spec_origin": "/usr/local/lib/python3.13/dist-packages/torch/__init__.py",
+    "module_version": "2.11.0+cu130",
+    "module_version_contract": true
+  },
+  "gpu_h": 0.013863888888884901,
+  "limits": [
+    "The error combines RECORD hash or size mismatch; per-file expected/actual values were not persisted by this frozen audit",
+    "No later module origins were audited after first torch binding failed",
+    "No kernel cause, isolated SDPA arithmetic result, readiness pass, repair or retry authority"
+  ],
+  "proposed_next_scope": "Separately reviewed provenance-only diagnostic retaining exact active hash/size, expected RECORD row, metadata source and bounded public-source diff; no runtime repair or numeric work"
+}

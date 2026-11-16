@@ -1,0 +1,385 @@
+....................................EEE.............E.................E..EEEEEEEEEFEEE...................................................EEEEEE
+======================================================================
+ERROR: test_asr_slot_audit (unittest.loader._FailedTest.test_asr_slot_audit)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_asr_slot_audit
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_asr_slot_audit.py", line 7, in <module>
+    from asr_slot_audit import (
+ModuleNotFoundError: No module named 'asr_slot_audit'
+
+
+======================================================================
+ERROR: test_asr_training_audit (unittest.loader._FailedTest.test_asr_training_audit)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_asr_training_audit
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_asr_training_audit.py", line 9, in <module>
+    import test_asr_trajectories
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_asr_trajectories.py", line 8, in <module>
+    from build_asr_trajectories import augment
+ModuleNotFoundError: No module named 'build_asr_trajectories'
+
+
+======================================================================
+ERROR: test_asr_trajectories (unittest.loader._FailedTest.test_asr_trajectories)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_asr_trajectories
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_asr_trajectories.py", line 8, in <module>
+    from build_asr_trajectories import augment
+ModuleNotFoundError: No module named 'build_asr_trajectories'
+
+
+======================================================================
+ERROR: test_autopilot_state (unittest.loader._FailedTest.test_autopilot_state)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_autopilot_state
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_autopilot_state.py", line 13, in <module>
+    spec.loader.exec_module(state)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/autopilot_state.py'
+
+
+======================================================================
+ERROR: test_cache_parity (unittest.loader._FailedTest.test_cache_parity)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cache_parity
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_cache_parity.py", line 11, in <module>
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/cache_parity.py'
+
+
+======================================================================
+ERROR: test_completion_dataset (unittest.loader._FailedTest.test_completion_dataset)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_completion_dataset
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_completion_dataset.py", line 9, in <module>
+    from completion_dataset import (
+ModuleNotFoundError: No module named 'completion_dataset'
+
+
+======================================================================
+ERROR: test_completion_loss (unittest.loader._FailedTest.test_completion_loss)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_completion_loss
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_completion_loss.py", line 7, in <module>
+    from completion_loss import exclusive_end_loss, train_completions
+ModuleNotFoundError: No module named 'completion_loss'
+
+
+======================================================================
+ERROR: test_completion_trainer (unittest.loader._FailedTest.test_completion_trainer)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_completion_trainer
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_completion_trainer.py", line 12, in <module>
+    from completion_loss import exclusive_end_loss
+ModuleNotFoundError: No module named 'completion_loss'
+
+
+======================================================================
+ERROR: test_cuda_latency (unittest.loader._FailedTest.test_cuda_latency)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cuda_latency
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_cuda_latency.py", line 10, in <module>
+    from cuda_latency import digest, summarize, verify_bundle
+ModuleNotFoundError: No module named 'cuda_latency'
+
+
+======================================================================
+ERROR: test_detach_job (unittest.loader._FailedTest.test_detach_job)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_detach_job
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_detach_job.py", line 14, in <module>
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/detach_job.py'
+
+
+======================================================================
+ERROR: test_dev_ab (unittest.loader._FailedTest.test_dev_ab)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dev_ab
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_dev_ab.py", line 9, in <module>
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/make_dev_ab.py'
+
+
+======================================================================
+ERROR: test_diagnose_runs (unittest.loader._FailedTest.test_diagnose_runs)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_diagnose_runs
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_diagnose_runs.py", line 15, in <module>
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/diagnose_runs.py'
+
+
+======================================================================
+ERROR: test_g1_reservation (unittest.loader._FailedTest.test_g1_reservation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_g1_reservation
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_g1_reservation.py", line 10, in <module>
+    from autopilot_state import reserve_run
+ModuleNotFoundError: No module named 'autopilot_state'
+
+
+======================================================================
+ERROR: test_gates (unittest.loader._FailedTest.test_gates)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_gates
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_gates.py", line 10, in <module>
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/check_gates.py'
+
+
+======================================================================
+ERROR: test_job_status (unittest.loader._FailedTest.test_job_status)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_job_status
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_job_status.py", line 13, in <module>
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/job_status.py'
+
+
+======================================================================
+ERROR: test_latency_breakdown (unittest.loader._FailedTest.test_latency_breakdown)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_latency_breakdown
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_latency_breakdown.py", line 6, in <module>
+    from latency_breakdown import pearson, sample_details, summarize
+ModuleNotFoundError: No module named 'latency_breakdown'
+
+
+======================================================================
+ERROR: test_lora_plan (unittest.loader._FailedTest.test_lora_plan)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_lora_plan
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_lora_plan.py", line 7, in <module>
+    from prepare_lora_plan import ATTENTION, LINEAR_ATTENTION, MLP, plan_modules
+ModuleNotFoundError: No module named 'prepare_lora_plan'
+
+
+======================================================================
+ERROR: test_tensor_count (unittest.loader._FailedTest.test_tensor_count)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tensor_count
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_tensor_count.py", line 13, in <module>
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/count_model_tensors.py'
+
+
+======================================================================
+ERROR: test_training_asr (unittest.loader._FailedTest.test_training_asr)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_training_asr
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_training_asr.py", line 9, in <module>
+    from transcribe_training import model_fingerprints, transcribe_resumable
+ModuleNotFoundError: No module named 'transcribe_training'
+
+
+======================================================================
+ERROR: test_training_audit (unittest.loader._FailedTest.test_training_audit)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_training_audit
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_training_audit.py", line 9, in <module>
+    from audit_training import audit_exports, overlap_audit, verify_example
+ModuleNotFoundError: No module named 'audit_training'
+
+
+======================================================================
+ERROR: test_training_checkpoint (unittest.loader._FailedTest.test_training_checkpoint)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_training_checkpoint
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_training_checkpoint.py", line 9, in <module>
+    from training_checkpoint import load_checkpoint, save_checkpoint
+ModuleNotFoundError: No module named 'training_checkpoint'
+
+
+======================================================================
+ERROR: test_training_partition (unittest.loader._FailedTest.test_training_partition)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_training_partition
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_training_partition.py", line 7, in <module>
+    from prepare_training_partition import normalize, prepare
+ModuleNotFoundError: No module named 'prepare_training_partition'
+
+
+======================================================================
+ERROR: test_trajectories (unittest.loader._FailedTest.test_trajectories)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectories
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_trajectories.py", line 8, in <module>
+    from build_trajectories import (
+ModuleNotFoundError: No module named 'build_trajectories'
+
+
+======================================================================
+FAIL: test_cpu_worker_records_identity_exit_and_clears_active_job (test_job_launcher.JobLauncherTests.test_cpu_worker_records_identity_exit_and_clears_active_job)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_job_launcher.py", line 44, in test_cpu_worker_records_identity_exit_and_clears_active_job
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/launch_job.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 143 tests in 0.523s
+
+FAILED (failures=1, errors=23)

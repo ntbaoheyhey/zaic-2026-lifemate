@@ -1,0 +1,511 @@
+{
+  "complete152": 55,
+  "strict_repeat_groups": [
+    [
+      "outputs/kaggle/v11-p-retrieval-a152-01/results/paired-retrieval/audio152-main-mmr-quota.run.json",
+      "outputs/kaggle/v11-p-retrieval-a152-01/results/paired-retrieval/audio152-main-e5.run.json"
+    ],
+    [
+      "outputs/v10-d/main-oracle-names-03.run.json",
+      "outputs/v10-d/main-oracle-sequence-03.run.json"
+    ]
+  ],
+  "records": [
+    {
+      "path": "outputs/m3-a1-agent-audio-v5-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/qwen3-asr-0.6b-bf16-v5-01",
+      "timeout": 30.0,
+      "sources": 14
+    },
+    {
+      "path": "outputs/m7-r1-gold-v5-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 14
+    },
+    {
+      "path": "outputs/p0-control-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 11
+    },
+    {
+      "path": "outputs/v9-p-best-mac-audio152-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/v7-b-asr2-8bit-01",
+      "timeout": 60.0,
+      "sources": 18
+    },
+    {
+      "path": "outputs/l10-dynamic-gold152-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "../../models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 60.0,
+      "sources": 18
+    },
+    {
+      "path": "outputs/e1-native-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 12
+    },
+    {
+      "path": "outputs/m4-l5-gold-v5-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 14
+    },
+    {
+      "path": "outputs/v7-a1-asr2-agent-audio-152-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/v7-b-asr2-8bit-01",
+      "timeout": 30.0,
+      "sources": 17
+    },
+    {
+      "path": "outputs/v7-a1-asr-ft-audio-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/v6-asr-ft-8bit-01",
+      "timeout": 30.0,
+      "sources": 17
+    },
+    {
+      "path": "outputs/l3-v4-dev-a-audio-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/qwen3-asr-0.6b-8bit",
+      "timeout": 30.0,
+      "sources": 13
+    },
+    {
+      "path": "outputs/e5-v4-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 14
+    },
+    {
+      "path": "outputs/l4-v4-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 13
+    },
+    {
+      "path": "outputs/e3n-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 13
+    },
+    {
+      "path": "outputs/l10-dynamic-audio152-01.run.json",
+      "mode": "live-audio",
+      "model": "../../models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/v7-b-asr2-8bit-01",
+      "timeout": 60.0,
+      "sources": 18
+    },
+    {
+      "path": "outputs/l3-v4-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 13
+    },
+    {
+      "path": "outputs/v7-a4-current-read-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 17
+    },
+    {
+      "path": "outputs/m4-l5-audio-v5-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/qwen3-asr-0.6b-8bit",
+      "timeout": 30.0,
+      "sources": 14
+    },
+    {
+      "path": "outputs/e3-recheck-empty-done-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 12
+    },
+    {
+      "path": "outputs/v11-r1-clf-gold152-02.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "../../models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v7-a4-current-read-audio-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/qwen3-asr-0.6b-8bit",
+      "timeout": 30.0,
+      "sources": 17
+    },
+    {
+      "path": "outputs/v9-p-best-mac-gold152-02.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 60.0,
+      "sources": 18
+    },
+    {
+      "path": "outputs/v9-p-asrctx-mac-audio152-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/v7-b-asr2-8bit-01",
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/e7-c1-dev-a-audio-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/qwen3-asr-0.6b-8bit",
+      "timeout": 30.0,
+      "sources": 13
+    },
+    {
+      "path": "outputs/e10-v4-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 13
+    },
+    {
+      "path": "outputs/e5-v4-dev-a-audio-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/qwen3-asr-0.6b-8bit",
+      "timeout": 30.0,
+      "sources": 14
+    },
+    {
+      "path": "outputs/e9-v4-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 13
+    },
+    {
+      "path": "outputs/e2n-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 12
+    },
+    {
+      "path": "outputs/g2-control-dev-a-audio-01.run.json",
+      "mode": "live-audio",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": "models/qwen3-asr-0.6b-8bit",
+      "timeout": 30.0,
+      "sources": 13
+    },
+    {
+      "path": "outputs/e6-v4-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3-4b-instruct-2507-mlx-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 14
+    },
+    {
+      "path": "outputs/e2-ask-continues-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 12
+    },
+    {
+      "path": "outputs/l1-compact-spec-dev-a-gold-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/qwen3.5-4b-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 30.0,
+      "sources": 12
+    },
+    {
+      "path": "outputs/kaggle/v7-c-asr2-a152-01/results/b1-fla.run.json",
+      "mode": "live-audio",
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 57
+    },
+    {
+      "path": "outputs/kaggle/v8-p-flaconv-a152-01/results/b1-fla.run.json",
+      "mode": "live-audio",
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 59
+    },
+    {
+      "path": "outputs/kaggle/v8-p-fla-soft275-a152-01/results/b1-fla.run.json",
+      "mode": "live-audio",
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 59
+    },
+    {
+      "path": "outputs/kaggle/v11-p-retrieval-a152-01/results/paired-retrieval/audio152-main-mmr-quota.run.json",
+      "mode": "live-audio",
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 68
+    },
+    {
+      "path": "outputs/kaggle/v11-p-retrieval-a152-01/results/paired-retrieval/audio152-main-e5.run.json",
+      "mode": "live-audio",
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 68
+    },
+    {
+      "path": "outputs/kaggle/v71-a-llm-fast-a152-03/results/b1-fla.run.json",
+      "mode": "live-audio",
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 59
+    },
+    {
+      "path": "outputs/kaggle/v7-c-exactcache-a152-01/results/b1-fla.run.json",
+      "mode": "live-audio",
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 59
+    },
+    {
+      "path": "outputs/kaggle/v8-p-soft24-a152-01/results/b1-fla.run.json",
+      "mode": "live-audio",
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 57
+    },
+    {
+      "path": "outputs/v10-d/main-empty-recheck-03.run.json",
+      "mode": null,
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 60.0,
+      "sources": 0
+    },
+    {
+      "path": "outputs/v10-d/main-oracle-names-03.run.json",
+      "mode": null,
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 0
+    },
+    {
+      "path": "outputs/v10-d/main-oracle-sequence-03.run.json",
+      "mode": null,
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 0
+    },
+    {
+      "path": "outputs/v10-d/main-gold152-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v10-d/main-audio152-01.run.json",
+      "mode": "aggregate_of_disjoint_chunks",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": "models/v7-b-asr2-8bit-01",
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v10-d/v2-results/paired-main/audio152-main-e5.run.json",
+      "mode": "live-audio",
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 62
+    },
+    {
+      "path": "outputs/v10-d/v2-results/paired-main/audio152-main-fs0.run.json",
+      "mode": "live-audio",
+      "model": null,
+      "backend": null,
+      "asr": null,
+      "timeout": null,
+      "sources": 62
+    },
+    {
+      "path": "outputs/v11-p/v11-p-main-anchor-gold152-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v11-p/v11-p-main-bm25-gold152-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v11-p/v11-p-main-repair-gold152-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v11-p/v11-p-main-bm25-audio152-02.run.json",
+      "mode": "aggregate_of_disjoint_chunks",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": "models/v7-b-asr2-8bit-01",
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v11-p/v11-p-main-quota-audio152-01.run.json",
+      "mode": "live-audio",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": "models/v7-b-asr2-8bit-01",
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v11-p/v11-p-main-mmrquota-gold152-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v11-p/v11-p-main-mmrquota-audio152-01.run.json",
+      "mode": "live-audio",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": "models/v7-b-asr2-8bit-01",
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v11-p/v11-p-main-quota-gold152-01.run.json",
+      "mode": "gold-transcript-train-diagnostic",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": null,
+      "timeout": 60.0,
+      "sources": 19
+    },
+    {
+      "path": "outputs/v11-p/v11-p-main-anchor-audio152-01.run.json",
+      "mode": "live-audio",
+      "model": "models/v10-d-main-4bit",
+      "backend": "mlx",
+      "asr": "models/v7-b-asr2-8bit-01",
+      "timeout": 60.0,
+      "sources": 19
+    }
+  ],
+  "key": "config excluding output/root/manifest/limit/command + models + source SHA + selection SHA + transcript SHA; exact JSON identity"
+}

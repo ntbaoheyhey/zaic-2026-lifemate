@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-06T05:25:19+07:00",
+  "commit": "4d6f24c",
+  "pushed": true,
+  "source_and_test_hashes_verified": true,
+  "tests": {
+    "focused": 6,
+    "full_unittest": 988,
+    "expected_skips": 7,
+    "torch": 48,
+    "ruff": true,
+    "exact_control_parity": [
+      "trainable tensors",
+      "optimizer moments",
+      "GradScaler",
+      "Python RNG",
+      "torch RNG",
+      "core journal",
+      "cursor"
+    ],
+    "failures": [
+      "nonfinite loss before backward/optimizer",
+      "nonfinite gradient before optimizer",
+      "missing gradient before optimizer",
+      "actual GradScaler overflow skip and immediate abort",
+      "existing output refusal"
+    ],
+    "valid_zero_gradients_without_tensor_changes": true,
+    "cpu2": "finite both-reduction parity and nonfinite rejection in6focused"
+  },
+  "guard_note": "Initial publication guard expected Ruff log to contain only All checks passed; log also contained 2 files already formatted. Shell continued to commit after that assertion. Reverification confirms all pinned logs pass and source unchanged; no test failure or code change."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "research17-repair-replay-01",
+  "time": "2026-11-05T10:59:54.802232+07:00",
+  "kind": "fixed-rule CPU replay and reach audit",
+  "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+  "source_sha256": "4d3c399ef8fddf58e17451bb10c0eba97b2645dd56971d7507857ed147f823e3",
+  "arms": {
+    "main-quota-gold": {
+      "source": "outputs/v11-p/v11-p-main-quota-gold152-01.jsonl",
+      "prediction_sha256": "814e5bbef210ff1d61f98a9c0b08c26bac7eb89d1a75dfc823f30b509f93bd46",
+      "run_sha256": "41b29b5cc5f828669ee3d2ea8272d946c265ecde2fdb3469e8e8db9856a1afde",
+      "samples": 152,
+      "changed_call_samples": 0,
+      "changed_calls_by_tool": {},
+      "wrong_argument_samples": 35,
+      "wrong_argument_samples_touched": 0,
+      "schema_rejections": 0,
+      "control_score": 38.63408521303257,
+      "replay_score": 38.63408521303257,
+      "paired": {
+        "samples": 152,
+        "delta_points": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_repeats": 10000,
+        "seed": 2026,
+        "higher": 0,
+        "lower": 0,
+        "equal": 152,
+        "state_fixed": 0,
+        "state_regressed": 0
+      },
+      "valid_hashes": true,
+      "changes": []
+    }
+  },
+  "limitations": [
+    "Replay freezes later LLM decisions; not live quality, latency or a rejection gate",
+    "No thresholds/rules chosen on dev-A; prior P4 live screen remains after P2",
+    "Audit of executed calls excludes unexecuted proposals rejected before repair"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "at": "2026-11-02T17:20:05+07:00",
+  "task": "T002",
+  "status": "WAITING",
+  "commit": "791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e",
+  "remote_matches_head": true,
+  "clean_worktree": true,
+  "counts": {
+    "outputs/e2n-dev-a-gold-01.jsonl": 100,
+    "outputs/e2n-dev-a-gold-01.traces.jsonl": 100
+  },
+  "checks": [
+    {
+      "criterion": "Output 152/152 with matching traces and identical provenance",
+      "status": "PENDING",
+      "evidence": "100/152 currently paired; 26 preflight checks passed; original87 prefix hashes unchanged; source immutable; registered detached job active."
+    },
+    {
+      "criterion": "Committed score, delta vs C1, CI95, timeouts, P95, activation count summary",
+      "status": "PENDING",
+      "evidence": "Full run incomplete; no quality evaluation performed. Exact next commands saved in postprocess-commands.txt."
+    },
+    {
+      "criterion": "Decision journal and best/plateau state updated",
+      "status": "PENDING",
+      "evidence": "Resume event committed; state queue running. Keep/discard pending; best C1, discards1, P2 uses2, latency1, dev-B1, validation0 deliberately unchanged."
+    },
+    {
+      "criterion": "Tests + Ruff green; commit pushed",
+      "status": "PASS",
+      "evidence": "195 unittest tests/no skips; Ruff lint pass; Ruff format103 files pass; git push0; remote HEAD matches 791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e"
+    }
+  ],
+  "safe_resume_checks": {
+    "old_pids_absent": true,
+    "identical_provenance": true,
+    "original87_bytes_unchanged": true,
+    "one_model_job": true,
+    "pid_and_start_identities_match": true,
+    "same_reservation": true,
+    "source_immutable": true,
+    "queue_json_read_only": true,
+    "split_unchanged": true,
+    "heldout_budgets_unchanged": true,
+    "raw_data_untracked": true
+  },
+  "job": {
+    "id": "E2n-dev-A-gold-01",
+    "pid": 9057,
+    "identity": "Mon Nov  2 17:16:42 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+    "worker_pid": 9058,
+    "worker_identity": "Mon Nov  2 17:16:42 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+    "cmd": [
+      ".venv-full/bin/python",
+      "-m",
+      "lifemate.cli",
+      "infer",
+      "--root",
+      "/Users/bao/Downloads/train+public_test",
+      "--manifest",
+      "outputs/dev-ab.json",
+      "--partition",
+      "dev-A",
+      "--backend",
+      "mlx",
+      "--controller",
+      "native",
+      "--model",
+      "models/qwen3.5-4b-4bit",
+      "--timeout",
+      "30",
+      "--max-tokens",
+      "256",
+      "--resume",
+      "--output",
+      "outputs/e2n-dev-a-gold-01.jsonl",
+      "--ask-continues"
+    ],
+    "log": "outputs/logs/e2n-dev-a-gold-01-worker.log",
+    "output": "outputs/e2n-dev-a-gold-01.jsonl",
+    "started": "2026-11-02T17:16:42+07:00",
+    "estimate": "unknown until measured",
+    "partition": "dev-A"
+  },
+  "recheck_after_s": 1200
+}

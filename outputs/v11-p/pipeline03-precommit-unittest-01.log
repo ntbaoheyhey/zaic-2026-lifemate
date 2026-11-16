@@ -1,0 +1,72 @@
+.............................................................................................................................................................................................{"role": "model", "verified_files": 0}
+{"package_sealed": true, "template_sha256": "c4d2935400c5c3d77f17af96207009bafff887d7511a12dfa2d3f3a51474a2f6"}
+.....................................................{"package_sealed": true, "template_sha256": "3f684c0a0771fd6ad0d69e07d8a3a278c1a865c293a89bc4d091169316c2a1dc"}
+..........................................usage: python -m unittest [-h]
+                          {split,infer,evaluate,transcribe,asr-evaluate} ...
+python -m unittest: error: --current-read-prompt supports --controller native only
+......./opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 10347 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......EE...........{"id": "one", "calls": 1, "reason": "final_text"}
+.{"index": 1, "id": "one", "seconds": 0.0}
+....................................................................................................................................................................................................................E....................................{"phase": "smoke20", "arm": "main-e5", "fewshot_token_budget": 2048, "samples": 20, "timeouts": 0, "execution_errors": 0}
+{"phase": "smoke20", "arm": "main-fs0", "fewshot_token_budget": 0, "samples": 20, "timeouts": 0, "execution_errors": 0}
+{"phase": "audio152", "arm": "main-e5", "fewshot_token_budget": 2048, "samples": 152, "timeouts": 0, "execution_errors": 0}
+{"phase": "audio152", "arm": "main-fs0", "fewshot_token_budget": 0, "samples": 152, "timeouts": 0, "execution_errors": 0}
+..........................................................................................................................................................E..........ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+..........................................
+======================================================================
+ERROR: test_canonical_scalar_order_and_unit_spacing (test_diagnose_v10.DiagnosticCanonicalTests.test_canonical_scalar_order_and_unit_spacing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_diagnose_v10.py", line 31, in test_canonical_scalar_order_and_unit_spacing
+    runtime = load_runtime(Path(os.environ["LIFEMATE_DATA_ROOT"]), "train")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/src/lifemate/data.py", line 70, in load_runtime
+    raise ValueError(f"Runtime missing: {package}")
+ValueError: Runtime missing: /Users/bao/Documents/ChatGPT/zaic/data/train/zaic_tools
+
+======================================================================
+ERROR: test_official_state_hash_excludes_text_meta_live_apps (test_diagnose_v10.DiagnosticCanonicalTests.test_official_state_hash_excludes_text_meta_live_apps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_diagnose_v10.py", line 15, in test_official_state_hash_excludes_text_meta_live_apps
+    runtime = load_runtime(Path(os.environ["LIFEMATE_DATA_ROOT"]), "train")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/src/lifemate/data.py", line 70, in load_runtime
+    raise ValueError(f"Runtime missing: {package}")
+ValueError: Runtime missing: /Users/bao/Documents/ChatGPT/zaic/data/train/zaic_tools
+
+======================================================================
+ERROR: test_all_controller_system_prompts_against_train_and_public_catalogs (test_no_dev_leak.NoDevLeakTests.test_all_controller_system_prompts_against_train_and_public_catalogs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_no_dev_leak.py", line 38, in test_all_controller_system_prompts_against_train_and_public_catalogs
+    (root / split / f"{split}_tools_catalog.json").read_text()
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/train/train_tools_catalog.json'
+
+======================================================================
+ERROR: test_supplied_session_rejected_calls_and_read_only_log_copies (test_submission_runtime.SubmissionWatchdogTests.test_supplied_session_rejected_calls_and_read_only_log_copies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_submission_runtime.py", line 123, in test_supplied_session_rejected_calls_and_read_only_log_copies
+    runtime = load_runtime(Path(root), "train")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/src/lifemate/data.py", line 70, in load_runtime
+    raise ValueError(f"Runtime missing: {package}")
+ValueError: Runtime missing: /Users/bao/Documents/ChatGPT/zaic/data/train/zaic_tools
+
+----------------------------------------------------------------------
+Ran 772 tests in 19.243s
+
+FAILED (errors=4)

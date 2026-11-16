@@ -1,0 +1,24 @@
+{
+  "time": "2026-11-05T18:37:08+07:00",
+  "id": "R33",
+  "question": "Does expanded curated R3 add novel nonterminal call supervision after prompt-cap filtering, or mostly duplicate existing gold targets?",
+  "control": [
+    "outputs/v11-r5-render-main-e5-01",
+    "outputs/v11-r5-render-r4-grounded-e5-02"
+  ],
+  "candidate": "outputs/v11-r3-expanded-render-e5-02",
+  "scope": "TRAIN CPU exact equality and token exposure only; no training, no causal quality claim",
+  "criteria": "Report duplicates, alternative-target-known-prompt, novel prompt split by call/terminal and source/tool coverage; any contradictions require manual review before future use; do not alter frozen pilot.",
+  "source": {
+    "time": "2026-11-05T18:37:08+07:00",
+    "query": "R33 read verified cached STaR primary abstract and compare expanded427R3 trajectories/1188pairs with frozen main+R4; no new model run",
+    "question": "Does expanded curated R3 add novel nonterminal call supervision after prompt-cap filtering, or mostly duplicate existing gold targets?",
+    "url": "https://arxiv.org/abs/2203.14465",
+    "authors": "Eric Zelikman, Yuhuai Wu, Jesse Mu, Noah D. Goodman",
+    "year": 2022,
+    "quote": "fine-tune on all the rationales that ultimately yielded correct answers",
+    "snapshot": "outputs/l10-sources/star.txt",
+    "sha256": "fa2c912c634296a8d2b6da44a0ba74e7b38fd3007aa92f4e3ef79161e15509da",
+    "scope": "Method motivation; action-only dataset novelty audit does not prove gain or isolated STaR mechanism."
+  }
+}

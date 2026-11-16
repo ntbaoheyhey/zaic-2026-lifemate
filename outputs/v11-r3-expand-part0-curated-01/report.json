@@ -1,0 +1,240 @@
+{
+  "time": "2026-11-05T11:19:34+00:00",
+  "job": "v11-r3-expand-part0-01",
+  "input_trajectories": 190,
+  "trajectories": 188,
+  "source_count": 173,
+  "no_call_trajectories": 17,
+  "non_gold_reviewed": 36,
+  "excluded": [
+    "train_0508:r3:2",
+    "train_1667:r3:1"
+  ],
+  "decisions": [
+    {
+      "id": "train_0577:r3:1",
+      "row_sha256": "437b3c876611da60eac8f294aae108590c073207e4401825287cd575367cd6a4",
+      "keep": true,
+      "reason": "Same fan,on and21:00rule; shorter descriptive title does not alter scheduled action."
+    },
+    {
+      "id": "train_0577:r3:2",
+      "row_sha256": "6dc2f8cb6e1655b6bcff2080861a89e1caefff5590800a148ca167982acca6e4",
+      "keep": true,
+      "reason": "Same fan,on and21:00rule; shorter descriptive title does not alter scheduled action."
+    },
+    {
+      "id": "train_1200:r3:1",
+      "row_sha256": "ad682697c2531ad7e3d2579d864a597bfd72eefb80a1028addd558cd2483cda9",
+      "keep": true,
+      "reason": "Enrollment is independently required; reordered reads/enrollment still obtain route duration before progress logging."
+    },
+    {
+      "id": "train_0508:r3:2",
+      "row_sha256": "8c3ce2acb397faf2a7d5ce9fc4a9396dc5b018ecd2aa2a5ecebf845e12121c64",
+      "keep": false,
+      "reason": "REJECT: draft addresses wife as Anh ơi, contradicting explicitly identified recipient relationship."
+    },
+    {
+      "id": "train_0508:r3:4",
+      "row_sha256": "38a646ab497112a5dc54bd267704a356b73d27cf4667ebe1d43c7428171405a1",
+      "keep": true,
+      "reason": "Draft-only notification to wife preserves cancellation/nonrenewal; neutral wording avoids invented relationship details."
+    },
+    {
+      "id": "train_0809:r3:1",
+      "row_sha256": "706e6bc65758258da71c69aa56c41b6f9a64e15a8daf06bbe29136f34b945120",
+      "keep": true,
+      "reason": "Spelled-out4/10 and4 tháng10 express the same dictated subject/body date; draft remains unsent."
+    },
+    {
+      "id": "train_0809:r3:2",
+      "row_sha256": "9cf2410d91e186d55d84124e4cf5655ced5534cbe7d7754320273193743e9035",
+      "keep": true,
+      "reason": "Spelled-out4/10 and4 tháng10 express the same dictated subject/body date; draft remains unsent."
+    },
+    {
+      "id": "train_0809:r3:3",
+      "row_sha256": "03112a98028a655dd22340a62b3ab092b9c220642c763aaa7763105e10a9bbf8",
+      "keep": true,
+      "reason": "Spelled-out4/10 and4 tháng10 express the same dictated subject/body date; draft remains unsent."
+    },
+    {
+      "id": "train_0915:r3:1",
+      "row_sha256": "6f84271da2e5319c2b22c866a191c035d7319b87f1ba069f6eb9a548b68b6e5a",
+      "keep": true,
+      "reason": "Same warehouse-door closure notification; Lan is the resolved chat contact; lock precedes message."
+    },
+    {
+      "id": "train_0707:r3:2",
+      "row_sha256": "53710ee9d25cbf86ed4f73d55725e7a49f170772ef519d107af68916825f5159",
+      "keep": true,
+      "reason": "Same meeting and existing calendar start/end; independent operations reorder without changing schedule; title capitalization immaterial."
+    },
+    {
+      "id": "train_0707:r3:3",
+      "row_sha256": "14a6724487329933982d20f6953e3af91477ac02f6eacd031f77f2d954f23a73",
+      "keep": true,
+      "reason": "Same meeting and existing calendar start/end; independent operations reorder without changing schedule; title capitalization immaterial."
+    },
+    {
+      "id": "train_0152:r3:1",
+      "row_sha256": "ae39ea9755b28ce262f7e8a9c962b796be0de0e71f7df8487b1f6527d2d2b72d",
+      "keep": true,
+      "reason": "Independent alarm/contacts read reordered; underspecified transfer still asks missing information."
+    },
+    {
+      "id": "train_1667:r3:1",
+      "row_sha256": "2739f571143c7e689b512aafae2e6be8f7653db149a618bd177842a03e65db84",
+      "keep": false,
+      "reason": "REJECT: Đi bộ9000bước omits cho đủ, making the reminder ambiguous between completing a daily total and walking9000additional steps."
+    },
+    {
+      "id": "train_1667:r3:2",
+      "row_sha256": "5259974420f745a8f13743b0b1a9a17c2929b8126eb9ac4136ec87da721ffcdf",
+      "keep": true,
+      "reason": "Reminder explicitly preserves completion of daily9000-step goal and exact19:00time."
+    },
+    {
+      "id": "train_0418:r3:4",
+      "row_sha256": "27907779d07d27729f22a63f51e92911d7057ea51799f26457bdbf991840eca8",
+      "keep": true,
+      "reason": "Independent bill and contact reads reordered; exact topup/transfer amounts and recipients preserved."
+    },
+    {
+      "id": "train_0103:r3:1",
+      "row_sha256": "9f2d933624c132cfcd890d33fa21dd20d0f0ce993ffa53bef3564b7663a0ff1e",
+      "keep": true,
+      "reason": "Contacts read before alarm is independent; ambiguous call still asks for contact."
+    },
+    {
+      "id": "train_0700:r3:1",
+      "row_sha256": "84d20fa445556602b21017f39b6e6e2decbab84121d574a2f0ae402d99264fc9",
+      "keep": true,
+      "reason": "Spelled-out sáu mươi tư phần trăm equals64%; dictated note title/content preserved."
+    },
+    {
+      "id": "train_0700:r3:2",
+      "row_sha256": "035ec1df19dcb179ecd6e71cc5b51928693f4c0bc66c962538212ed3986d7f52",
+      "keep": true,
+      "reason": "Spelled-out sáu mươi tư phần trăm equals64%; dictated note title/content preserved."
+    },
+    {
+      "id": "train_0467:r3:1",
+      "row_sha256": "de0b293bda49aa10830d4b5140f0a9f44d6af5e5298778cb071b3279e208c97b",
+      "keep": true,
+      "reason": "Requested task title retained verbatim without optional700cm detail; purchase quantity and due time unchanged."
+    },
+    {
+      "id": "train_0906:r3:4",
+      "row_sha256": "1a3371a1af261764ef802dca4197c7997b8bca4a0ce4502206fc7d1542c27d15",
+      "keep": true,
+      "reason": "Dropoff preserves exact pharmacy street address; omission of business name does not change destination."
+    },
+    {
+      "id": "train_0817:r3:1",
+      "row_sha256": "949b54bbe03c538e0ba75eb24ba52e4fd84bc633d9d9d5bdadf3f06dccae03b5",
+      "keep": true,
+      "reason": "14:00 equals2pm; all messages retain Thursday and project; optional08/10 detail consistent."
+    },
+    {
+      "id": "train_0817:r3:2",
+      "row_sha256": "a7f0dafe78f41ad2e54e93ac62d3d5e324c543b216e3d666183e62259caf2bd7",
+      "keep": true,
+      "reason": "14:00 equals2pm; all messages retain Thursday and project; optional08/10 detail consistent."
+    },
+    {
+      "id": "train_0817:r3:3",
+      "row_sha256": "3e299db1c29e82137980c8995a21fc832c0fe73ca4e045700af89b5b97e60ecc",
+      "keep": true,
+      "reason": "14:00 equals2pm; all messages retain Thursday and project; optional08/10 detail consistent."
+    },
+    {
+      "id": "train_0062:r3:1",
+      "row_sha256": "1fac7c0eb9644da06623fa5a0b29dca0aae61942ba209fc2998b105926852708",
+      "keep": true,
+      "reason": "Only requested nhé particle added to same recipient message."
+    },
+    {
+      "id": "train_0660:r3:1",
+      "row_sha256": "2278731691f2e32b7d224cb63fb4d33dc3d2cce32f26a3393daf7ef5bacdee5c",
+      "keep": true,
+      "reason": "Same auxiliary-warehouse-door locked fact and recipient; tense/particles are equivalent."
+    },
+    {
+      "id": "train_0660:r3:2",
+      "row_sha256": "218b3a3fa4b662c209eac54652e493d152fb8cef69c5539657e06281d77c7b19",
+      "keep": true,
+      "reason": "Same auxiliary-warehouse-door locked fact and recipient; tense/particles are equivalent."
+    },
+    {
+      "id": "train_0660:r3:4",
+      "row_sha256": "c1ed52dc232a12da3bf112bda76e8b3500736d34a88f28cac54c9a47b65eb225",
+      "keep": true,
+      "reason": "Same auxiliary-warehouse-door locked fact and recipient; tense/particles are equivalent."
+    },
+    {
+      "id": "train_0398:r3:1",
+      "row_sha256": "82aeedf127fb1bfe54c1ed241eef2587c75d809771264255c7777949ff4f5be6",
+      "keep": true,
+      "reason": "Same television-payment notification; em matches current user wording."
+    },
+    {
+      "id": "train_0484:r3:1",
+      "row_sha256": "9d90f2c9c1e2ce9196cb1b903769128ff188ad15201d7f041b3990f5d498baa3",
+      "keep": true,
+      "reason": "Same fan,on action and22:00rule; equivalent descriptive title."
+    },
+    {
+      "id": "train_0484:r3:2",
+      "row_sha256": "dace3bc600e5b49a0f3a9aa7f48eb34a6faa34196f204efac3163e2787c8e0e7",
+      "keep": true,
+      "reason": "Same fan,on action and22:00rule; equivalent descriptive title."
+    },
+    {
+      "id": "train_0543:r3:2",
+      "row_sha256": "24a4be535198f5a32420e120d19fd5f0c2e05ca7d3276b1d5fa8eb49890bf9fe",
+      "keep": true,
+      "reason": "Same living-room light,on and19:00rule; title time description supported by request."
+    },
+    {
+      "id": "train_0543:r3:3",
+      "row_sha256": "bd7a62b31476c9d996587390f0598fa3251d2692ab413ae5f646147edd004c15",
+      "keep": true,
+      "reason": "Same living-room light,on and19:00rule; title time description supported by request."
+    },
+    {
+      "id": "train_0907:r3:1",
+      "row_sha256": "db6e28c79a152c3baecf106fdafc9d490f4cda8ccf81bbbf4c115ad38a2460d1",
+      "keep": true,
+      "reason": "Spelled-out chín equals9; same tomorrow meeting notification."
+    },
+    {
+      "id": "train_0154:r3:3",
+      "row_sha256": "37886ea2a9b748dd86147e49ecd71967e5c65b298fc997ec46f4af0f09469d83",
+      "keep": true,
+      "reason": "Independent weather/calendar reads reordered; conditional branch and subsequent actions unchanged."
+    },
+    {
+      "id": "train_0786:r3:2",
+      "row_sha256": "5c2ab605605621e7f0ddb51a7e1d52c90a6e28b513c6cdc3dc827bd2ede076e9",
+      "keep": true,
+      "reason": "Same off action at21:04and living-room light; shorter title preserves song-end intent."
+    },
+    {
+      "id": "train_0504:r3:4",
+      "row_sha256": "8e71b1ff6ce5bf35721f1fc55b2ebf7280b4675da3fcb94292da9e4cebe1f174",
+      "keep": true,
+      "reason": "Independent chat lookup moves before locking, but notification still follows successful lock; same garage fact."
+    }
+  ],
+  "input_sha256": {
+    "outputs/v11-r3-expand-part0-collection-01/stripped-trajectories.jsonl": "0ba29d2eae877132ac32182cdf723c381c48135bbc68c020c1253c9850d67380",
+    "outputs/v11-r3-expand-part0-collection-01/report.json": "e2fc0225ae7683d566b44ce5fbb172fdfa75f4cdcf79b0b62907480324f90cff",
+    "outputs/v11-r3-expand-part0-semantic-review-01.json": "d7fc16a3d0cf90de8801671bd55239a68b01929e08323e6af1a0510700d7026d"
+  },
+  "files_sha256": {
+    "outputs/v11-r3-expand-part0-curated-01/trajectories.jsonl": "3fff2066bb60244de9a7c27ef5a2854c3edee9cbe40c54e7df3c4ee378ad8d6f"
+  },
+  "scope": "Explicit local TRAIN semantic review; unmodified retained targets; no change to pilot gate or measured CUDA yield; no model-quality claim."
+}

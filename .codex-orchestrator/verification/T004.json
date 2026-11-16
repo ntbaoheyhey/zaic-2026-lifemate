@@ -1,0 +1,46 @@
+{
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "Flag implemented, default OFF, wired CLI->pipeline->native",
+      "result": "PASS",
+      "evidence": "Independently reviewed commit 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1 against parent 124485c. src/lifemate/cli.py registers --ask-policy-fix with store_true and forwards it to run_sample; pipeline.py defaults it to False, rejects non-native controllers and forwards enabled values; native_agent.py defaults it to False and conditionally adds SYSTEM_ASK_POLICY_FIX. The original SYSTEM expression is unchanged. Baseline remains the CLI default. The independent end-to-end synthetic test verified flag provenance and rejection of a changed flag on resume before backend load."
+    },
+    {
+      "criterion": "New unit tests cover the policy and default-off behaviour",
+      "result": "PASS",
+      "evidence": "Reviewed all eight tests in tests/test_ask_policy_fix.py and independently ran .venv-full/bin/python -m unittest discover -s tests -p test_ask_policy_fix.py -v with LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test: 8 tests, exit 0, OK. Coverage includes omitted/False prompt and execution equivalence, required-only/grounding/ask-last clauses, actual calls and observations, ask-continues independence, E9/E10 combinations, native-only guards, CLI->pipeline->native routing, one ToolEnv, label/final_state exclusion and strict resume."
+    },
+    {
+      "criterion": "tests/test_no_dev_leak.py and full suite + Ruff pass",
+      "result": "PASS",
+      "evidence": "Independent commands used PYTHONDONTWRITEBYTECODE=1 and LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test. Full unittest discovery: 219 tests in 1.803s, exit 0, OK, no skips. Focused test_no_dev_leak.py: 2 tests in 0.004s, exit 0, OK. .venv/bin/ruff check --no-cache .: exit 0, All checks passed. .venv/bin/ruff format --check --no-cache .: exit 0, 106 files already formatted. Full-suite output contained a non-failing ResourceWarning for subprocess 24636; subsequent ps confirmed it was absent. No new persistent verification logs were written."
+    },
+    {
+      "criterion": "Commit pushed",
+      "result": "PASS",
+      "evidence": "Local HEAD is 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1 on codex/lifemate-autopilot with a clean tracked worktree. Independent git ls-remote origin refs/heads/codex/lifemate-autopilot returned the same full hash. Worker git-push.log shows the fast-forward 124485c..3082316. Independent gh pr view 6 reports OPEN, isDraft=true, head codex/lifemate-autopilot, base codex/lifemate-baseline, mergedAt=null. No commit, push or fetch was performed by this verifier."
+    },
+    {
+      "criterion": "E9 policy follows v3 section 7.1 and is based only on original-train statistics",
+      "result": "PASS",
+      "evidence": "Read v3 sections 1 and 7.1 and inspected the added prompt: finish independent feasible work before asking; ask only for required arguments unresolved by input/context/history/read results; no guessing or optional asks. Its only concrete tool name is sys.ask_missing_info. An independent read-only aggregate audit selected only outputs/splits.json partitions.train before inspecting labels and reproduced all reported counts: 1081 train samples, 2477 calls, 151 asks, all 151 last, 42 ask-only samples, 109 ask-plus-action samples, 91/151 asked parameters declared required. Split/dataset/catalog/audit-script and selected-ID hashes match the report. Required-only and grounding are prescribed by v3; the report correctly does not claim all train asks satisfy required-only or that synthetic tests prove model quality."
+    },
+    {
+      "criterion": "No source used by the running model job was edited for T004",
+      "result": "PASS",
+      "evidence": "Preparation commit bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04 changes only HANDOFF, the prepared patch, its aggregate report and journal. Its src/lifemate file hashes independently match every source hash recorded by the E2n run. E2n run metadata is complete with 152 samples and completed_at=2026-11-02T10:33:10+00:00 (17:33:10 VN); the inspected worker-log tail reaches 152/152. Integration's initial snapshot is 18:02:21 VN and implementation commit is 18:06:02 VN, after completion. Recorded PIDs 9057/9058, start 17:16:42 VN, are absent; the independent process scan found no model job. E2n prediction/trace/run artifact hashes still match the pre-integration snapshot."
+    },
+    {
+      "criterion": "T004 complies with the binding safety rules",
+      "result": "PASS",
+      "evidence": "No safety violation found in the reviewed T004 commits and evidence. Changes are prompt/routing/tests and aggregate documentation; no model/data configuration, runtime input whitelist, ToolEnv creation, call accounting or external inference API was added or changed. The four implemented files match the report SHA256 values. experiments.jsonl lines 41 and 44 separately journal preparation and integration. Current state retains dev-B=1/6, validation=0/2, the same reservations/best/gates/P2 budget as the integration snapshot, and running_jobs=[]. splits.json SHA256 remains 5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4. The old prepared patch, user-edited resume prompt and E2n artifacts are unchanged. The task history is linear with no merges. No tracked data, audio, weights, raw traces or secrets were introduced in either T004 commit. The verifier launched no model or held-out run and wrote only this output file. queue.json has a later 18:09:07 VN mtime and T004 status running, so its current hash is not claimed to match the worker's earlier snapshot; it was read only."
+    }
+  ],
+  "reasons": [
+    "All four acceptance criteria independently pass on pushed commit 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1.",
+    "The train-only audit reproduces the reported statistics, and integration occurred after the model job completed.",
+    "Evidence establishes CPU prompt/routing contracts only; model compliance, quality and latency remain unmeasured."
+  ],
+  "corrective_tasks": []
+}

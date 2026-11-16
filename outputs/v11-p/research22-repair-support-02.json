@@ -1,0 +1,124 @@
+{
+  "time": "2026-11-05T12:00:09+07:00",
+  "plan": "research/lifemate/v11-p-research22-plan.json",
+  "plan_sha256": "8bad6ca398b2c199f70dfa1c7002c9a217d24d6445d3d805e006d7b7345775ce",
+  "script_sha256": "ec7c288ba33cc7915b1ef7a5768f466b7a8d3a6154f32aee5e25f6c72168a155",
+  "results": {
+    "gold": {
+      "samples": 152,
+      "generation_outputs": 456,
+      "all_parsed_proposals": 307,
+      "parse_errors": [],
+      "touched_samples": 1,
+      "changed_proposals": 1,
+      "changed_by_tool": {
+        "contacts.search": 1
+      },
+      "conditional_max_gain_points": 0.6578947368421053,
+      "cases": [
+        {
+          "id": "train_0156",
+          "score_before": 0.0,
+          "perfect_recovery_upper_bound_points": 0.6578947368421053,
+          "changes": [
+            {
+              "step": 2,
+              "proposal_index": 0,
+              "tool": "contacts.search",
+              "fields": [
+                "query"
+              ],
+              "before": {
+                "query": "bố"
+              },
+              "after": {
+                "query": "Bố"
+              }
+            }
+          ]
+        }
+      ],
+      "input_hashes": {
+        "outputs/v10-d/main-gold152-01.jsonl": "ae29ba2451bc55627dfb6813d2bc14e26d1a68b4170503bb967e5c66563f9a45",
+        "outputs/v10-d/main-gold152-01.traces.jsonl": "9aa4d7bf9c029f94ae5251513e27bb93825d0f436f2e9243b1b258faa18cc554",
+        "outputs/v11-p/v11-p-main-quota-gold152-01.score-details.json": "562130c7daa798f381a6f3a5642e89e4042f78d729266528647984d895d7756b"
+      }
+    },
+    "audio": {
+      "samples": 152,
+      "generation_outputs": 456,
+      "all_parsed_proposals": 308,
+      "parse_errors": [
+        {
+          "id": "train_0793",
+          "step": 2,
+          "error": "ValueError"
+        }
+      ],
+      "touched_samples": 2,
+      "changed_proposals": 2,
+      "changed_by_tool": {
+        "contacts.search": 2
+      },
+      "conditional_max_gain_points": 0.8771929824561404,
+      "cases": [
+        {
+          "id": "train_0250",
+          "score_before": 0.6666666666666666,
+          "perfect_recovery_upper_bound_points": 0.2192982456140351,
+          "changes": [
+            {
+              "step": 1,
+              "proposal_index": 0,
+              "tool": "contacts.search",
+              "fields": [
+                "query"
+              ],
+              "before": {
+                "query": "mẹ"
+              },
+              "after": {
+                "query": "Mẹ"
+              }
+            }
+          ]
+        },
+        {
+          "id": "train_0011",
+          "score_before": 0.0,
+          "perfect_recovery_upper_bound_points": 0.6578947368421053,
+          "changes": [
+            {
+              "step": 5,
+              "proposal_index": 0,
+              "tool": "contacts.search",
+              "fields": [
+                "query"
+              ],
+              "before": {
+                "query": "bố"
+              },
+              "after": {
+                "query": "Bố"
+              }
+            }
+          ]
+        }
+      ],
+      "input_hashes": {
+        "outputs/v10-d/main-audio152-01.jsonl": "eae67ebf613414ad87e0c6a20831df2c1074f008d235883ef0c11d242f4b9103",
+        "outputs/v10-d/main-audio152-01.traces.jsonl": "e1f8698e7f3409e115edd73c5b7169bfe0fb1e6a2ee9628e90403a0b4b4f9854",
+        "outputs/v11-p/v11-p-main-quota-audio152-01.score.details.json": "79548f9ed2ebc8367744c0b85f449ade3573ff1d24bec10ee9be0e4f9d4f416b"
+      }
+    }
+  },
+  "ToolEnv_created": 142,
+  "calls_executed": 0,
+  "model_loaded": false,
+  "assumption": "Untouched samples preserve baseline model trajectory; the observed-support bound does not constrain arbitrary numerical/timing drift or unseen stochastic behavior.",
+  "limitations": [
+    "Includes unexecuted parsed suffixes as conservative overapproximation. Parser errors cannot reach repair.",
+    "Changing an argument can alter future prompt even if tool result identical.",
+    "No gate change or cancellation of scheduled live P4 screen."
+  ]
+}

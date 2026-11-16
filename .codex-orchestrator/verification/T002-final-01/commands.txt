@@ -1,0 +1,21 @@
+Completion / original87 preservation / same provenance / all152 trace pairs / activation counts:
+.venv-full/bin/python .codex-orchestrator/verification/T002-final-01/verify_completion.py
+Evaluation (new output only):
+.venv-full/bin/python -m lifemate.cli evaluate --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-A --predictions outputs/e2n-dev-a-gold-01.jsonl --traces outputs/e2n-dev-a-gold-01.traces.jsonl --output outputs/e2n-dev-a-gold-01.metrics.json
+Paired diagnosis / bootstrap1000 seed2026:
+.venv-full/bin/python scripts/diagnose_runs.py --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-A --runs outputs/e1-native-dev-a-gold-01.metrics.json outputs/e2n-dev-a-gold-01.metrics.json --output outputs/e2n-vs-c1-dev-a-diagnosis-01.json
+V3 iteration gate:
+.venv-full/bin/python scripts/check_gates.py --report outputs/e2n-vs-c1-dev-a-diagnosis-01.json --gate iteration --output research/lifemate/e2n-dev-a-gate-01.json
+Full tests:
+LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+Summary / append-only journal / atomic state and HANDOFF:
+.venv-full/bin/python .codex-orchestrator/verification/T002-final-01/finalize.py
+Commit review:
+git diff --check
+git diff --cached --stat
+git commit -m 'Discard E2n after complete dev-A paired evaluation'
+git push origin codex/lifemate-autopilot
+Final every-criterion self-check and result:
+.venv-full/bin/python .codex-orchestrator/verification/T002-final-01/acceptance.py

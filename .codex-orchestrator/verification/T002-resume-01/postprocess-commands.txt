@@ -1,0 +1,8 @@
+# Run only after full152 completeness/provenance verification; do not overwrite existing reports.
+.venv-full/bin/python -m lifemate.cli evaluate --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-A --predictions outputs/e2n-dev-a-gold-01.jsonl --traces outputs/e2n-dev-a-gold-01.traces.jsonl --output outputs/e2n-dev-a-gold-01.metrics.json
+.venv-full/bin/python scripts/diagnose_runs.py --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-A --runs outputs/e1-native-dev-a-gold-01.metrics.json outputs/e2n-dev-a-gold-01.metrics.json --output outputs/e2n-vs-c1-dev-a-diagnosis-01.json
+.venv-full/bin/python scripts/check_gates.py --report outputs/e2n-vs-c1-dev-a-diagnosis-01.json --gate iteration --output research/lifemate/e2n-dev-a-gate-01.json
+# diagnose_runs.py invokes paired_bootstrap(... repeats=1000, seed=2026).
+# Count traces with step ask_continued==True and total events; report C1 and E2n (native_agent.py).
+# Final summary research/lifemate/e2n-ask-continues-dev-a-summary.json; enforce v3 3.2 step6.
+# The original87 prefix byte lengths/hashes are in preflight.json; preserve them on completion.

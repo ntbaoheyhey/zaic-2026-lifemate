@@ -1,0 +1,7 @@
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+The tokenizer you are loading from 'models/hf-qwen3-asr-original' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+reference synthetic case 0 {'input_ids': (1, 25), 'attention_mask': (1, 25), 'feature_attention_mask': (1, 50), 'input_features': (1, 128, 50)}
+reference synthetic case 1 {'input_ids': (1, 31), 'attention_mask': (1, 31), 'feature_attention_mask': (1, 100), 'input_features': (1, 128, 100)}
+reference synthetic case 2 {'input_ids': (1, 44), 'attention_mask': (1, 44), 'feature_attention_mask': (1, 200), 'input_features': (1, 128, 200)}
+reference synthetic case 3 {'input_ids': (1, 38), 'attention_mask': (1, 38), 'feature_attention_mask': (1, 150), 'input_features': (1, 128, 150)}

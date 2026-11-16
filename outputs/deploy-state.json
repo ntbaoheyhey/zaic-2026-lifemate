@@ -1,0 +1,3121 @@
+{
+  "schema_version": 1,
+  "session": "P",
+  "instruction_source": "research/lifemate/codex-v8-P.md",
+  "updated_at": "2026-11-04T15:14:38+07:00",
+  "user_paused": true,
+  "branch": "codex/lifemate-deploy",
+  "worktree": ".worktrees/deploy",
+  "automation": {
+    "status": "PAUSED",
+    "note": "đã gộp vào P"
+  },
+  "best": {
+    "path": "outputs/BEST.json",
+    "id": "C1+L3+E5+L5+ASR2",
+    "sha256": "7cbc97fc6deaacee3d482854da6637f30a8b4cae6bf27ec157842b28472ce8da",
+    "scores_mac": {
+      "dev_a_gold": 32.42585630743525,
+      "dev_a_audio": 18.283872560188353,
+      "timeouts_audio": 2,
+      "p95_audio_seconds": 27.3591
+    },
+    "observed_at": "2026-11-04T06:05:15+07:00",
+    "pending_new_audit": false
+  },
+  "accounts": {
+    "acc1": {
+      "gpu_hours_used": 7.39,
+      "gpu_hours_remaining": 22.61,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T10:04:45+07:00",
+      "inventory_checked_at": "2026-11-04T10:04:45+07:00",
+      "inventory_recent_count": 100,
+      "inventory_all_terminal": false,
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "inventory_no_active_gpu_job": true,
+      "inventory_note": "Newest committed run terminal. Three404 references are historical Aug/Sep runs, far beyond12hour GPU session lifetime; no newer run in canonical inventory.",
+      "inventory_latest_status": "COMPLETE",
+      "quota_response": [
+        {
+          "resource": "GPU",
+          "used": "7.13h",
+          "remaining": "22.87h",
+          "total": "30.00h",
+          "refreshAt": "2026-11-07T00:00:00+00:00"
+        },
+        {
+          "resource": "TPU",
+          "used": "0.00h",
+          "remaining": "20.00h",
+          "total": "20.00h",
+          "refreshAt": "2026-11-07T00:00:00+00:00"
+        }
+      ],
+      "token_present": true,
+      "kernels_list_exit": 0,
+      "datasets_list_exit": 0
+    },
+    "acc3": {
+      "gpu_hours_used": 4.36,
+      "gpu_hours_remaining": 25.64,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T10:04:45+07:00",
+      "inventory_checked_at": "2026-11-04T10:04:45+07:00",
+      "inventory_recent_count": 9,
+      "inventory_all_terminal": true,
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "inventory_no_active_gpu_job": true,
+      "quota_response": [
+        {
+          "resource": "GPU",
+          "used": "3.37h",
+          "remaining": "26.63h",
+          "total": "30.00h",
+          "refreshAt": "2026-11-07T00:00:00+00:00"
+        },
+        {
+          "resource": "TPU",
+          "used": "0.00h",
+          "remaining": "20.00h",
+          "total": "20.00h",
+          "refreshAt": "2026-11-07T00:00:00+00:00"
+        }
+      ],
+      "inventory_latest_status": "COMPLETE",
+      "token_present": true,
+      "kernels_list_exit": 0,
+      "datasets_list_exit": 0
+    },
+    "acc2": {
+      "gpu_hours_remaining": 22.85,
+      "gpu_hours_used": 7.15,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T10:04:45+07:00",
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "inventory_no_active_gpu_job": true,
+      "inventory_checked_at": "2026-11-04T10:04:45+07:00",
+      "inventory_latest_job": "v7-b-fast-merge-s1-02",
+      "inventory_latest_status": "COMPLETE",
+      "status_evidence": "B verified COMPLETE at loan; canonical inventory has no newer job",
+      "token_present": true,
+      "kernels_list_exit": 0,
+      "datasets_list_exit": 0
+    },
+    "acc4": {
+      "gpu_hours_remaining": 20.06,
+      "gpu_hours_used": 9.94,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T10:04:44+07:00",
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "token_present": true,
+      "kernels_list_exit": 0,
+      "datasets_list_exit": 0,
+      "inventory_checked_at": "2026-11-04T10:04:46+07:00"
+    },
+    "acc5": {
+      "gpu_hours_remaining": 27.55,
+      "gpu_hours_used": 2.45,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T10:04:44+07:00",
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "token_present": true,
+      "kernels_list_exit": 0,
+      "datasets_list_exit": 0,
+      "inventory_checked_at": "2026-11-04T10:04:44+07:00"
+    },
+    "acc6": {
+      "gpu_hours_remaining": 30.0,
+      "gpu_hours_used": 0.0,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T10:04:44+07:00",
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "token_present": true,
+      "kernels_list_exit": 0,
+      "datasets_list_exit": 0,
+      "inventory_checked_at": "2026-11-04T10:04:45+07:00",
+      "onboarding_status": "CPU PASS; GPU ERROR; shared unavailable claim",
+      "gpu_verified": false,
+      "phone_verification": "not exposed by CLI; pending operational GPU/Internet test",
+      "available": false,
+      "unavailable_reason": "nvidia-smi missing despite requested T4x2; check phone verification/GPU access",
+      "evidence": "outputs/handoff/kaggle-claims.json"
+    },
+    "acc7": {
+      "gpu_hours_remaining": 30.0,
+      "gpu_hours_used": 0.0,
+      "gpu_hours_total": 30.0,
+      "checked_at": "2026-11-04T10:04:44+07:00",
+      "refresh_at": "2026-11-07T00:00:00+00:00",
+      "token_present": true,
+      "kernels_list_exit": 0,
+      "datasets_list_exit": 0,
+      "inventory_checked_at": "2026-11-04T10:04:45+07:00",
+      "onboarding_status": "CPU/GPU PASS",
+      "gpu_verified": true,
+      "phone_verification": "CLI has no direct phone flag; GPU+Internet operational PASS",
+      "available": true,
+      "gpu_count": 2,
+      "gpu_names": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "internet_verified": true,
+      "evidence": "outputs/kaggle/v72-b-acc7-gpu-smoke-01/results/account-smoke.json",
+      "evidence_sha256": "550c67e1d2e446f80af12d44712c0f92674f59743fce1d8dedcc638dc0c75a56"
+    }
+  },
+  "kaggle_jobs": [
+    {
+      "id": "v6-cuda-eos-s20-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-cuda-eos-s20-01",
+      "status": "COMPLETE",
+      "prior_id": "v6-cuda-eos-s2-01",
+      "dataset_reused_from": "v6-cuda-eos-s2-01",
+      "gpu_budget_seconds": 3600,
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "9d576f9c7c72be9cd35a768120e2e00523ac0ace984d2c19a305fcb3be315fac",
+      "created_at": "2026-11-04T02:14:26+07:00",
+      "reason": "Expand successful EOS smoke to20 with identical frozen source, model pins, T4/FP16 and watchdog30. Only sample count changes.",
+      "share_required": true,
+      "preflight_checked_at": "2026-11-04T02:27:29+07:00",
+      "source_commit": "39163f0dbd935b19e15ff22c70260957583122ec",
+      "submit_started_at": "2026-11-04T02:27:51+07:00",
+      "accelerator": "NvidiaTeslaT4",
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "submit_exit": 0,
+      "submitted_at": "2026-11-04T02:27:54+07:00",
+      "next_status_after": "2026-11-04T02:58:21+07:00",
+      "last_status_at": "2026-11-04T02:48:21+07:00",
+      "query_exit": 0,
+      "results": "outputs/kaggle/v6-cuda-eos-s20-01/results",
+      "downloaded_at": "2026-11-04T02:50:19+07:00",
+      "journaled": true,
+      "results_verified": true,
+      "decision": "operational-smoke-timeout-fail",
+      "metrics": {
+        "samples": 20,
+        "timeouts": 2,
+        "execution_errors": 0,
+        "p50_seconds": 18.85679608700002,
+        "p95_seconds": 30.289843152000003,
+        "zero_call_samples": 2,
+        "gpu": "Tesla T4",
+        "dtype": "float16"
+      }
+    },
+    {
+      "id": "v7-c-l5-audio152-01",
+      "account": "acc1",
+      "status": "PREPARED",
+      "slug": "notebook-zaic26-v7-c-l5-audio152-01",
+      "notebook_sha256": "1cd739cba96bd2a77ce8b606502cf1e031e7430293b4b96a8b2ad2495f8ea6b5",
+      "samples": 152,
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "conditions": [
+        "EOS20 operational smoke PASS",
+        "Current BEST unchanged",
+        "acc1 idle and quota >=3 hours"
+      ],
+      "gpu_budget_seconds": 10800,
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T02:46:49+07:00",
+      "handoff_to": "A",
+      "c_launch_allowed": false,
+      "handoff_at": "2026-11-04T06:45:05+07:00"
+    },
+    {
+      "id": "v7-c-prefill2048-s20-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v7-c-prefill2048-s20-01",
+      "status": "COMPLETE",
+      "prior_id": "v6-cuda-eos-s20-01",
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 3600,
+      "samples": 20,
+      "source_commit": "894a9f47591e337856c2e951c61a1525e53b11aa",
+      "notebook_sha256": "e33486acfeae41a2f581b522b64fb9ea06d9fb9cfd383438ef0c63f8956495d0",
+      "reason": "Only change CUDA prefill chunk512 to2048 after measured first-turn prefill6–8sec; frozen EOS source/model/controller/watchdog unchanged.",
+      "conditions": [
+        "EOS20 terminal",
+        "acc3 free quota >=3 hours",
+        "Four-layout preflight and complete tests PASS"
+      ],
+      "preflight_layouts_passed": 4,
+      "share_required": true,
+      "dataset_create_exit": 0,
+      "dataset_create_checked_at": "2026-11-04T03:01:11+07:00",
+      "dataset_created_at": "2026-11-04T03:01:11+07:00",
+      "submit_started_at": "2026-11-04T03:01:49+07:00",
+      "submit_exit": 0,
+      "submitted_at": "2026-11-04T03:01:54+07:00",
+      "next_status_after": "2026-11-04T03:32:59+07:00",
+      "last_status_at": "2026-11-04T03:31:58+07:00",
+      "query_exit": 0,
+      "results": "outputs/kaggle/v7-c-prefill2048-s20-01/results",
+      "downloaded_at": "2026-11-04T03:25:56+07:00",
+      "journaled": true,
+      "results_verified": true,
+      "decision": "discard-prefill2048-regression",
+      "metrics": {
+        "samples": 20,
+        "timeouts": 4,
+        "execution_errors": 0,
+        "p50_seconds": 22.130658470500066,
+        "p95_seconds": 30.286269508000032,
+        "zero_call_samples": 2,
+        "gpu": "Tesla T4",
+        "dtype": "float16"
+      }
+    },
+    {
+      "id": "v7-c-prefill2048-a152-01",
+      "account": "acc1",
+      "slug": "notebook-zaic26-v7-c-prefill2048-a152-01",
+      "status": "BLOCKED",
+      "prior_id": "v7-c-prefill2048-s20-01",
+      "samples": 152,
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 10800,
+      "notebook_sha256": "49a8a78f1ff5ce867b843671407354cbc2e69bbcbe0e26a0d1fc0186a2cdce92",
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T03:17:00+07:00",
+      "conditions": [
+        "C1-prefill2048 smoke20 PASS",
+        "Current BEST unchanged",
+        "acc1 latest run terminal; sufficient quota"
+      ],
+      "reason": "Parent smoke20 regressed to4timeouts; do not upload/push."
+    },
+    {
+      "id": "v7-c-exactcache-s20-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v7-c-exactcache-s20-01",
+      "status": "COMPLETE",
+      "prior_id": "v6-cuda-eos-s20-01",
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 3600,
+      "samples": 20,
+      "source_commit": "9381d99dd797cbb2405ce292cf8bcde546b55e9f",
+      "notebook_sha256": "4eba4d5e79fb398d9ecb204ca25776032b5b4ca6b72d1e50f6a4aabf79a099f3",
+      "reason": "Only retain exact stable prefix with512token prefill chunks; frozen EOS20 model/prompt/watchdog unchanged.",
+      "created_at": "2026-11-04T03:31:33+07:00",
+      "share_required": true,
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T03:32:05+07:00",
+      "dataset_create_exit": 0,
+      "dataset_create_checked_at": "2026-11-04T03:32:37+07:00",
+      "dataset_created_at": "2026-11-04T03:32:37+07:00",
+      "submit_started_at": "2026-11-04T03:32:51+07:00",
+      "submit_exit": 0,
+      "submitted_at": "2026-11-04T03:32:55+07:00",
+      "next_status_after": "2026-11-04T04:03:40.519524+07:00",
+      "last_status_at": "2026-11-04T03:53:40.519524+07:00",
+      "query_exit": 0,
+      "results": "outputs/kaggle/v7-c-exactcache-s20-01/results",
+      "downloaded_at": "2026-11-04T03:55:35.465429+07:00",
+      "journaled": true,
+      "results_verified": true,
+      "decision": "promote-exactcache-to152",
+      "metrics": {
+        "samples": 20,
+        "timeouts": 1,
+        "execution_errors": 0,
+        "p50_seconds": 19.800690185999997,
+        "p95_seconds": 29.880939029000047,
+        "zero_call_samples": 2,
+        "gpu": "Tesla T4",
+        "dtype": "float16"
+      }
+    },
+    {
+      "id": "v7-c-exactcache-a152-01",
+      "account": "acc1",
+      "slug": "notebook-zaic26-v7-c-exactcache-a152-01",
+      "status": "COMPLETE",
+      "prior_id": "v7-c-exactcache-s20-01",
+      "samples": 152,
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 10800,
+      "notebook_sha256": "2be6a421f32781e944c6c51363c1fd5501e0a4ec2de338b00e087d43af7e4252",
+      "conditions": [
+        "exact-cache smoke20 PASS",
+        "Current BEST unchanged",
+        "acc1 idle quota>=3hours"
+      ],
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T04:03:13.710577+07:00",
+      "dataset_create_exit": 0,
+      "dataset_create_checked_at": "2026-11-04T04:03:13.710577+07:00",
+      "dataset_created_at": "2026-11-04T04:03:13.710577+07:00",
+      "submit_started_at": "2026-11-04T04:04:09.896778+07:00",
+      "share_required": true,
+      "submit_exit": 0,
+      "submitted_at": "2026-11-04T04:04:12.542300+07:00",
+      "next_status_after": "2026-11-04T06:23:08+07:00",
+      "last_status_at": "2026-11-04T06:13:08+07:00",
+      "query_exit": 0,
+      "results": "outputs/kaggle/v7-c-exactcache-a152-01/results",
+      "downloaded_at": "2026-11-04T05:22:06.579787+07:00",
+      "download_scope": "Top-level predictions/traces/run/summary/package/freeze/logs complete; partial redundant watchdog copies preserved.",
+      "journaled": true,
+      "results_verified": true,
+      "decision": "fail-timeouts-and-quality",
+      "metrics": {
+        "samples": 152,
+        "timeouts": 12,
+        "execution_errors": 0,
+        "p50_seconds": 19.89466154050001,
+        "p95_seconds": 30.29707431299994,
+        "zero_call_samples": 23,
+        "gpu": "Tesla T4",
+        "dtype": "float16"
+      },
+      "summary": "research/lifemate/v7-c-exactcache-a152-01-summary.json"
+    },
+    {
+      "id": "v7-c-fixedfp16-s2-01",
+      "account": "acc1",
+      "slug": "notebook-zaic26-v7-c-fixedfp16-s2-01",
+      "status": "SUPERSEDED",
+      "prior_id": "v7-c-exactcache-s20-01",
+      "samples": 2,
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 900,
+      "notebook_sha256": "64de4d80e325857a604b2f7d347f68f9bf80739c10f040d2fd213c6566a6b604",
+      "reason": "Unlaunched; retain original acc1 preparation, use acc3 to preserve C2 priority.",
+      "conditions": [
+        "exact-cache parent smoke20 PASS",
+        "C2 full152 has priority on acc1",
+        "acc1 idle quota>=3hours",
+        "preflight4 PASS"
+      ],
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T03:46:43+07:00",
+      "superseded_by": "v7-c-fixedfp16-s2-02"
+    },
+    {
+      "id": "v7-c-fixedfp16-s2-02",
+      "account": "acc3",
+      "status": "COMPLETE",
+      "slug": "notebook-zaic26-v7-c-fixedfp16-s2-01",
+      "prior_id": "v7-c-exactcache-s20-01",
+      "samples": 2,
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 900,
+      "notebook_sha256": "7492f1ee1dff595d8a3c14ad96c124b2d646ee3592ed63587cd4aaf9dd16c17e",
+      "created_at": "2026-11-04T04:01:06.558452+07:00",
+      "conditions": [
+        "C2 submitted on acc1",
+        "acc3 idle quota>=3hours",
+        "preflight4 PASS",
+        "current BEST unchanged"
+      ],
+      "reason": "Move unlaunched fixed-FP16 smoke to idle acc3; preserve acc1 for complete C2. Only dtype policy changes versus exact-cache control.",
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T04:01:43.274439+07:00",
+      "dataset_create_exit": 0,
+      "dataset_create_checked_at": "2026-11-04T04:04:39.746067+07:00",
+      "dataset_created_at": "2026-11-04T04:04:39.746067+07:00",
+      "submit_started_at": "2026-11-04T04:05:30.547220+07:00",
+      "share_required": true,
+      "submit_exit": 0,
+      "submitted_at": "2026-11-04T04:05:33.703538+07:00",
+      "next_status_after": "2026-11-04T04:58:20.790593+07:00",
+      "last_status_at": "2026-11-04T04:48:20.790593+07:00",
+      "query_exit": 0,
+      "canonical_slug": "notebook-zaic26-v7-c-fixedfp16-s2-01",
+      "canonical_source": "push.log and account inventory",
+      "status_query_error_count": 2,
+      "requested_slug": "notebook-zaic26-v7-c-fixedfp16-s2-02",
+      "results": "outputs/kaggle/v7-c-fixedfp16-s2-02/results",
+      "downloaded_at": "2026-11-04T04:48:48.809249+07:00",
+      "journaled": true,
+      "results_verified": true,
+      "decision": "fixed-fp16-smoke-pass-await-C2",
+      "metrics": {
+        "samples": 2,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "p50_seconds": 13.498625581499994,
+        "p95_seconds": 17.143853601999922,
+        "zero_call_samples": 0,
+        "gpu": "Tesla T4",
+        "dtype": "float16"
+      },
+      "summary": "research/lifemate/v7-c-fixedfp16-s2-02-summary.json"
+    },
+    {
+      "id": "v7-c-fixedfp16-a152-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v7-c-fixedfp16-a152-01",
+      "status": "BLOCKED",
+      "prior_id": "v7-c-fixedfp16-s2-02",
+      "samples": 152,
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 10800,
+      "dataset_reused_from": "v7-c-fixedfp16-s2-02",
+      "notebook_sha256": "38e146e9fc26dc258a112c4d281e60ee345cd5c101980803a66359ceab1bc573",
+      "conditions": [
+        "C2 complete152 PASS",
+        "BEST unchanged",
+        "acc3 idle with sufficient free quota",
+        "preflight4 PASS"
+      ],
+      "created_at": "2026-11-04T04:59:59.735322+07:00",
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T05:00:38.884274+07:00",
+      "reason": "C2 control failed timeout and score gates; do not launch unchanged complete152."
+    },
+    {
+      "id": "v7-c-fs1024-s20-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v7-c-fs1024-s20-01",
+      "status": "COMPLETE",
+      "prior_id": "v7-c-exactcache-s20-01",
+      "samples": 20,
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 3600,
+      "notebook_sha256": "b739d1a945cb6566743d3b82129428cd1f65c5c53bedf2808458b0bca88e2305",
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T05:32:46+07:00",
+      "cuda_runtime_overrides": {
+        "fewshot_token_budget": 1024
+      },
+      "conditions": [
+        "BEST unchanged",
+        "acc3 idle with sufficient free quota"
+      ],
+      "share_required": true,
+      "dataset_create_exit": 0,
+      "dataset_create_checked_at": "2026-11-04T05:34:13+07:00",
+      "dataset_created_at": "2026-11-04T05:34:13+07:00",
+      "submit_started_at": "2026-11-04T05:34:49+07:00",
+      "submitted_at": "2026-11-04T05:34:52+07:00",
+      "submit_exit": 0,
+      "submission_commit": "464a0fad9bea9c201bb7b7d5f7ee5674cfb5a797",
+      "next_status_after": "2026-11-04T06:34:10+07:00",
+      "last_status_at": "2026-11-04T06:24:10+07:00",
+      "query_exit": 0,
+      "results": "outputs/kaggle/v7-c-fs1024-s20-01/results",
+      "downloaded_at": "2026-11-04T05:56:17+07:00",
+      "journaled": true,
+      "results_verified": true,
+      "decision": "historical-smoke-only-BEST-changed",
+      "metrics": {
+        "samples": 20,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "p50_seconds": 18.34297522700001,
+        "p95_seconds": 28.96860648100005,
+        "zero_call_samples": 3,
+        "gpu": "Tesla T4",
+        "dtype": "float16"
+      }
+    },
+    {
+      "id": "v7-c-fs1024-a152-01",
+      "account": "acc1",
+      "slug": "notebook-zaic26-v7-c-fs1024-a152-01",
+      "status": "BLOCKED",
+      "prior_id": "v7-c-fs1024-s20-01",
+      "samples": 152,
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 10800,
+      "notebook_sha256": "5af9069ec4fff6ec27f83d7f533cbbf5b780004cc522e9f7e7878a5817a639d4",
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T05:35:17+07:00",
+      "cuda_runtime_overrides": {
+        "fewshot_token_budget": 1024
+      },
+      "conditions": [
+        "fewshot1024 smoke20 operational PASS",
+        "Current BEST unchanged",
+        "acc1 idle and free quota >=3h"
+      ],
+      "reason": "BEST changed to retained ASR2; preserve old prepared artifacts, do not submit."
+    },
+    {
+      "id": "v7-c-asr2-s20-01",
+      "account": "acc3",
+      "slug": "notebook-zaic26-v7-c-asr2-s20-01",
+      "status": "COMPLETE",
+      "prior_id": "v7-c-exactcache-s20-01",
+      "samples": 20,
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 3600,
+      "notebook_sha256": "18a11d927fcde9215c58a47386cb00ba24f6ed3a37862b62e1d95b6494045eb4",
+      "conditions": [
+        "ASR2 audit PASS",
+        "Preflight4 PASS",
+        "Full unittest and Ruff PASS",
+        "acc3 idle with free quota",
+        "BEST unchanged"
+      ],
+      "share_required": true,
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T06:05:15+07:00",
+      "dataset_create_exit": 0,
+      "dataset_create_checked_at": "2026-11-04T06:20:11+07:00",
+      "dataset_created_at": "2026-11-04T06:20:11+07:00",
+      "dataset_readiness": {
+        "status": "ready",
+        "checked_at": "2026-11-04T06:23:18+07:00",
+        "status_endpoint_error": "access-denied after create succeeded",
+        "status_attempts": 2,
+        "status_exit": 0,
+        "response": {
+          "status": "ready",
+          "current_version_number": 1
+        }
+      },
+      "submit_started_at": "2026-11-04T06:24:10+07:00",
+      "submit_exit": 0,
+      "submitted_at": "2026-11-04T06:24:13+07:00",
+      "next_status_after": "2026-11-04T09:15:23+07:00",
+      "submission_commit": "7627eec",
+      "accelerator": "NvidiaTeslaT4",
+      "last_status_at": "2026-11-04T09:05:23+07:00",
+      "query_exit": 0,
+      "results": "outputs/kaggle/v7-c-asr2-s20-01/results",
+      "journaled": true,
+      "journal_owner": "A",
+      "journal": "research/lifemate/experiments.jsonl",
+      "summary": "research/lifemate/v7-c-asr2-s20-01-summary.json",
+      "results_verified": true,
+      "metrics": {
+        "samples": 20,
+        "timeouts": 3,
+        "execution_errors": 0,
+        "p50_seconds": 21.46786669000005,
+        "p95_seconds": 30.29893490900008,
+        "zero_call_samples": 0,
+        "gpu": "Tesla T4",
+        "dtype": "float16"
+      },
+      "decision": "smoke-fail-timeout-threshold"
+    },
+    {
+      "id": "v7-c-asr2-a152-01",
+      "account": "acc1",
+      "slug": "notebook-zaic26-v7-c-asr2-a152-01",
+      "status": "PREPARED",
+      "prior_id": "v7-c-asr2-s20-01",
+      "samples": 152,
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 10800,
+      "notebook_sha256": "b9242b716b8a50fcd05c2270924e469c6c1169c8b592cc0f8ea1653dcf10e566",
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T06:08:01+07:00",
+      "conditions": [
+        "ASR2 smoke20 operational PASS",
+        "Current BEST unchanged",
+        "acc1 idle and free quota >=3h"
+      ],
+      "dataset_upload": {
+        "pid": 97465,
+        "started_at": "2026-11-04T06:13:40+07:00",
+        "status": "complete",
+        "log": "outputs/kaggle/v7-c-asr2-a152-01/dataset-create.log"
+      },
+      "dataset_create_exit": 0,
+      "dataset_create_checked_at": "2026-11-04T06:27:30+07:00",
+      "dataset_created_at": "2026-11-04T06:27:30+07:00",
+      "share_required": true,
+      "dataset_readiness": {
+        "checked_at": "2026-11-04T06:30:57+07:00",
+        "status_exit": 0,
+        "status": "ready",
+        "response": {
+          "status": "ready",
+          "current_version_number": 1
+        }
+      },
+      "handoff_to": "A",
+      "c_launch_allowed": false,
+      "handoff_at": "2026-11-04T06:45:05+07:00"
+    },
+    {
+      "id": "v7-c-asr2-fs1024-s20-01",
+      "account": "acc2",
+      "status": "BLOCKED",
+      "samples": 20,
+      "notebook_sha256": "75ed28b24ad25080044a733b16c0ed3a8c44f6e2ca24ff10025ab94ee05456a1",
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T09:45:04+07:00",
+      "reason": "acc2 cannot read private ASR2 source (403); no push occurred",
+      "conditions": [
+        "v7.2 claim before push; exclude busy/unavailable; quota >= estimate+3h",
+        "Private source dataset accessible",
+        "Final notebook four-layout preflight PASS",
+        "Smoke20 operational PASS before152",
+        "Same T4/dtype/pip as A reference before comparison"
+      ],
+      "platform": "kaggle",
+      "gpu": "Tesla T4",
+      "accelerator": "NvidiaTeslaT4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 3600,
+      "source_dataset_account": "acc3",
+      "source_dataset_job": "v7-c-asr2-s20-01",
+      "prepared_account": "acc2",
+      "account_not_reserved": true,
+      "account_selection": "acc1–acc7 by v7.2 at push; metadata/preflight must match selected owner"
+    },
+    {
+      "id": "v7-c-asr2-fs1024-a152-01",
+      "account": "acc2",
+      "status": "BLOCKED",
+      "samples": 152,
+      "notebook_sha256": "62a497d0822d2ac0b400177d827359f9a881cdbda50eb15caebcfe70b625d3bb",
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T09:45:04+07:00",
+      "reason": "acc2 cannot read private ASR2 source (403); no push occurred",
+      "conditions": [
+        "v7.2 claim before push; exclude busy/unavailable; quota >= estimate+3h",
+        "Private source dataset accessible",
+        "Final notebook four-layout preflight PASS",
+        "Smoke20 operational PASS before152",
+        "Same T4/dtype/pip as A reference before comparison"
+      ],
+      "platform": "kaggle",
+      "gpu": "Tesla T4",
+      "accelerator": "NvidiaTeslaT4",
+      "dtype": "float16",
+      "gpu_budget_seconds": 10800,
+      "source_dataset_account": "acc3",
+      "source_dataset_job": "v7-c-asr2-s20-01",
+      "prepared_account": "acc2",
+      "account_not_reserved": true,
+      "account_selection": "acc1–acc7 by v7.2 at push; metadata/preflight must match selected owner"
+    },
+    {
+      "id": "v7-c-asr2-fs1024-s20-02",
+      "account": "acc5",
+      "status": "COMPLETE",
+      "samples": 20,
+      "platform": "kaggle",
+      "gpu": "Tesla T4 x2",
+      "dtype": "float16",
+      "gpu_budget_seconds": 3600,
+      "notebook_sha256": "eb00816f5d0e8afb8a6488bf3a99bf6d414c37447f73d698e406c91c62985203",
+      "preflight_layouts_passed": 4,
+      "preflight_checked_at": "2026-11-04T10:31:13+07:00",
+      "parent_run": "v7-c-asr2-fs1024-s20-01",
+      "reason": "Same frozen weight/source/config; hydrate identical ASR2 weight from B own-account kernel output; no weight transfer via Mac.",
+      "conditions": [
+        "v7.2 eligible account claim",
+        "source kernel readable",
+        "private dataset READY",
+        "same T4/dtype/pip as A"
+      ],
+      "submitted_at": "2026-11-04T10:36:38+07:00",
+      "last_status_at": "2026-11-04T11:21:07+07:00",
+      "next_status_after": null,
+      "notebook_private_verified": true,
+      "preparation_commit": "6ce017a",
+      "dataset_private": true,
+      "source_kernel_account": "acc5",
+      "share_required": true,
+      "results": "outputs/kaggle/v7-c-asr2-fs1024-s20-02/results",
+      "downloaded_at": "2026-11-04T11:23:53+07:00",
+      "results_verified": true,
+      "journaled": true,
+      "summary": "research/lifemate/v7-c-asr2-fs1024-s20-02-summary.json",
+      "decision": "reject-expansion-smoke-timeouts",
+      "metrics": {
+        "samples": 20,
+        "timeouts": 3,
+        "execution_errors": 0,
+        "p50_seconds": 20.482140037499903,
+        "p95_seconds": 30.276421950999975,
+        "zero_call_samples": 1,
+        "gpu": "Tesla T4",
+        "dtype": "float16",
+        "cuda_score_with_recorded_timeouts": 16.166666666666664
+      }
+    },
+    {
+      "id": "v7-c-asr2-fs1024-a152-02",
+      "account": "acc5",
+      "status": "BLOCKED",
+      "samples": 152,
+      "gpu_budget_seconds": 10800,
+      "notebook_sha256": "19d108dac7dd7fff76391bcdba2f73116c1c2c69bbabdffc532434f3c4c949c4",
+      "preflight_layouts": [
+        {
+          "archive": true,
+          "nested": false,
+          "passed": true
+        },
+        {
+          "archive": true,
+          "nested": true,
+          "passed": true
+        },
+        {
+          "archive": false,
+          "nested": false,
+          "passed": true
+        },
+        {
+          "archive": false,
+          "nested": true,
+          "passed": true
+        }
+      ],
+      "preflight_checked_at": "2026-11-04T10:36:03+07:00",
+      "conditions": [
+        "v7.2 account claim before dataset creation and kernel push",
+        "same T4x2/FP16/pip as A control",
+        "private sources accessible on selected account",
+        "no model inference on Mac",
+        "ASR2 fs1024 smoke20 operational PASS",
+        "A control same152ids/runtime available for paired comparison",
+        "fresh v7.2 account selection and claim"
+      ],
+      "reason": "Parent smoke20 failed operational threshold: 3/20 timeouts >1; no full152 push."
+    },
+    {
+      "platform": "kaggle",
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "input_sha256": "b1587b47fcc6c298af64efd5ce66ec812f78004cf30430c2b4aae5de77563ff9",
+      "bundle_sha256": "09ec9d052eff7d9358811500180aa4f9365ed70d46210e0efdcd6f34924e0d61",
+      "frozen_source_sha256": {
+        "Dockerfile": "3b9f333fd73a12a5e2a991e60b655387358758200dde502173fc9bced8343546",
+        "pyproject.toml": "04f5f82ad5b0fc884e6b1b3fa59fd7f36486ed38fac7d4fd71b3a59721b6eca5",
+        "README.md": "4b045a3cd6b613b0e84325e30807e921a0aa188398435c55658b692bddd9ff32",
+        ".dockerignore": "56932bd47647978d32224a883a7539beb4f0524c496bfd8cb6fe51a63533e980",
+        "training/train_lora_cuda.py": "2c1645270e080f3be8d7bf30ca9b3a7584c8312139dcb1b1e2965fd76796951a",
+        "training/completion_dataset.py": "41513dd2227f183b7513642f9143ee8f29c26316f8930023af24ffaaf1b0201b",
+        "models/asr/model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+        "models/asr/tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+        "models/asr/config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+        "models/asr/tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+        "models/asr/processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+        "models/asr/generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+        "models/asr/chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d",
+        "models/asr/run.json": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+        "configs/models.json": "a862abbc526ecbb06d35eecae27b52e6c4a5758fc729477c8d4197bc8a115f33",
+        "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+        "scripts/cuda_exact_cache.py": "152b2fee1b248738bea383e96ace18d8abafc80d61257f95f3a9065fc8cb6b5d",
+        "scripts/submission_runtime.py": "ff64619b10055635cce9a5db977ee269471c76cc4ba6a91e0f6e123588769312",
+        "scripts/cuda_warmup.py": "7f9536bdaa372372851042cb810134ad1ca2fb83e122884a0522c09268464852",
+        "scripts/cuda_cached.py": "f77d88e4d4d2b15e709a0181523f333f332f3899f581ef2f10822791e62937e0",
+        "scripts/cuda_audio.py": "af389e594ce7f53196af215f9bdb048542fd0ae480f0d69a9eab0d28b0d73475",
+        "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+        "scripts/submission_entrypoint.py": "5cf9e5bb18e3453516e8f5c3dc1f22743a77943a395be1f26e7901d27dfce52c",
+        "data/train-membership.json": "d40f9b0dced84478d28c38cdf71b4065eeabc2d1a1a39ea4270fda3564d7aacd",
+        "data/fewshot/examples.jsonl": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "data/fewshot/manifest.json": "fed372ff81ab388a609c2c9bafec639a0486f36a76ab64a2b4be49dac7acea38",
+        "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+        "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+        "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+        "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+        "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+        "src/lifemate/asr.py": "6ed96dccb56402854b2c6cd52a644415f739a65f167818a17c83025c588dfc4a",
+        "src/lifemate/native_agent.py": "86fa4349f53b012f373f35f1e4c8fc6912bc7f9f595e8de0cf5a4cf2e0efde8d",
+        "src/lifemate/backends.py": "6457b08d04d1cefc258c23bf8bc4a41332cd591fee5a9dd2ee0174b096ddd235",
+        "src/lifemate/cli.py": "422518a66dc61e137194f79ac840fd77cd642cb9c74c82bd45e8d8c2d6019cda",
+        "src/lifemate/pipeline.py": "bf6a110fabe5ef74b84d51ffcf4528cd002985d2979b8af591977133b26489ec",
+        "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+        "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+        "src/lifemate/fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+        "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+        "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+        "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+        "src/lifemate/numerics.py": "20db51d89b65ac97e22d9d9b1324c6c450e1b03e14354e082bf2b1aeea7a1a1d",
+        "scripts/cuda_fla_conv.py": "e048aa808c7c59060525a1eedad15a34ac0a850bd6c5a7f5465cbea555fcbfc2",
+        "scripts/fla_conv_runtime.py": "b6c92b484d3e66ea2e7ae284651a61badbc810e5a2eebc2110ad54f8bbf5846f"
+      },
+      "frozen_parent_commit": "e738a1dfb6b2c8034a6699dda00cda81ab59ef4a",
+      "backend_change": "FLA Triton convolution using installed fla-core0.6.0; synthetic CUDA checks before model loading",
+      "id": "v7-c-asr2-flaconv-s20-01",
+      "account": "acc5",
+      "status": "ERROR",
+      "samples": 20,
+      "best_id": "C1+L3+E5+L5+ASR2",
+      "best_snapshot": {
+        "id": "C1+L3+E5+L5+ASR2",
+        "commit": "3a107c8a5bc1b45767d2c45edb9483a9917d6fa5",
+        "controller": "native",
+        "flags": [
+          "--block-repeated-calls",
+          "--fewshot-token-budget",
+          "2048",
+          "--min-generation-seconds",
+          "3"
+        ],
+        "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+        "asr": {
+          "model_key": "qwen3-asr",
+          "precision": "8bit",
+          "context": "none",
+          "postprocess": "none",
+          "language": "Vietnamese",
+          "max_tokens": 256,
+          "model_path": "models/v7-b-asr2-8bit-01",
+          "fp16_model_path": "models/v7-b-asr2-fp16-01",
+          "fine_tuned": true,
+          "base_model": "Qwen/Qwen3-ASR-0.6B",
+          "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+          "training_run": "v7-b-asr2-epoch-01",
+          "selected_checkpoint": "checkpoint-792",
+          "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+          "handoff_id": "asr-ft-epoch2-01"
+        },
+        "llm": {
+          "model_key": "qwen3.5-4b",
+          "precision": "4bit-mlx",
+          "adapter": null
+        },
+        "inference": {
+          "timeout": 30,
+          "max_steps": 10,
+          "max_tokens": 256,
+          "context_limit": 16384
+        },
+        "scores_mac": {
+          "dev_a_gold": 32.42585630743525,
+          "dev_a_audio": 18.283872560188353,
+          "timeouts_audio": 2,
+          "p95_audio_seconds": 27.3591
+        },
+        "evidence": {
+          "gold_run": "outputs/m4-l5-gold-v5-01.run.json",
+          "audio_run": "outputs/v7-a1-asr2-agent-audio-152-01.run.json",
+          "gold_summary": "research/lifemate/m4-l5-gold-v5-summary.json",
+          "audio_summary": "research/lifemate/v7-a1-asr2-agent-audio-summary.json",
+          "asr_summary": "outputs/v7-a1-asr2-mlx-152-01/summary.json",
+          "gold_note": "ASR-only change; unchanged LLM, prompt and few-shot bank keep the existing gold evidence."
+        },
+        "training_render_needed": false,
+        "training_bundle": "outputs/e5-training-bundle-v4-01",
+        "updated": "2026-11-04T05:48:29+07:00",
+        "retention": {
+          "rule": "v7-A section 2.1",
+          "delta_points": 3.465576820839978,
+          "ci95": [
+            -1.7323398458266879,
+            8.95889344573555
+          ],
+          "checks": {
+            "gain": true,
+            "empty_regression_at_most_two": true,
+            "timeouts_increase_at_most_three": true
+          },
+          "control_best_id": "C1+L3+E5+L5",
+          "dev_b_confirmation": "eligible-pending",
+          "final_candidate": false
+        }
+      },
+      "source_commit": "5549b0235e6d9e8cb3e66ae6ab9e13d49adcfc14",
+      "notebook_sha256": "6409e6c42e0b96f4793fd5473c2209b6443ddb3607c3c42c39af33b1eba0dc12",
+      "frozen_package_sha256": "e04135402aa9129d1ed51045b708e8bd30f894ba428175294d95d34006f566a4",
+      "archive_sha256": "8d7ea06cda31f0f8b5f67e6e60675762406cd108aaee11db9e60fd8c2a97e935",
+      "merged_checkpoints": {
+        "asr": {
+          "best_asr": {
+            "model_key": "qwen3-asr",
+            "precision": "8bit",
+            "context": "none",
+            "postprocess": "none",
+            "language": "Vietnamese",
+            "max_tokens": 256,
+            "model_path": "models/v7-b-asr2-8bit-01",
+            "fp16_model_path": "models/v7-b-asr2-fp16-01",
+            "fine_tuned": true,
+            "base_model": "Qwen/Qwen3-ASR-0.6B",
+            "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+            "training_run": "v7-b-asr2-epoch-01",
+            "selected_checkpoint": "checkpoint-792",
+            "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+            "handoff_id": "asr-ft-epoch2-01"
+          },
+          "directory": "models/asr",
+          "export_run_sha256": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+          "files_sha256": {
+            "model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+            "tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+            "config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+            "tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+            "processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+            "generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+            "chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d"
+          },
+          "parameters": 782426112,
+          "license": "Apache-2.0"
+        }
+      },
+      "setup_sha256": {
+        "prepare_asr_hf.py": "7e941879c62b5d391f8af953fb1fac211ac464d6abb8429f7a7afbe0e0127da7",
+        "cuda_asr_handoff.py": "86a00cab9f3deec7bf41c6079ee46201a811091294534a643d8c284a33023806",
+        "verify_hf_snapshot.py": "24891dcf2967ea494227425fa639a08f303654d4bd3137fdcff1319a57191d10",
+        "count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+        "materialize_cuda_package.py": "f316ae25804164d03cb5a4e5afc2740fbc95ce0884e19d8460ae55aaece0d3b0"
+      },
+      "parent_run": "v7-c-asr2-s20-01",
+      "created_at": "2026-11-04T06:04:06+07:00",
+      "dataset_sources_private": true,
+      "change": "Only Qwen convolution changes from Torch to FLA Triton; BEST fs2048, models, prompt, exact cache, watchdog and pip remain fixed.",
+      "preflight_layouts": [
+        {
+          "archive": true,
+          "nested": false,
+          "passed": true
+        },
+        {
+          "archive": true,
+          "nested": true,
+          "passed": true
+        },
+        {
+          "archive": false,
+          "nested": false,
+          "passed": true
+        },
+        {
+          "archive": false,
+          "nested": true,
+          "passed": true
+        }
+      ],
+      "preflight_checked_at": "2026-11-04T11:29:26+07:00",
+      "preparation_commit": "5549b0235e6d9e8cb3e66ae6ab9e13d49adcfc14",
+      "source_parent_commit": "78d60aba7bb5b2b3664d4983f8833a920e5c465f",
+      "weights_reuploaded": false,
+      "gpu_budget_seconds": 3600,
+      "gpu_hours_estimate": 1.0,
+      "conditions": [
+        "Synthetic CUDA numerical checks PASS within300s",
+        "Fresh v7.2 claim with sufficient quota and readable source",
+        "Same T4x2 FP16 pip runtime as A control"
+      ],
+      "source_dataset_account": "acc5",
+      "submitted_at": "2026-11-04T11:36:43+07:00",
+      "last_status_at": "2026-11-04T11:57:22+07:00",
+      "next_status_after": null,
+      "notebook_private_verified": true,
+      "dataset_private": true,
+      "source_kernel_account": "acc5",
+      "share_required": true,
+      "artifact_failure": {
+        "observed_at": "2026-11-04T11:52:12+07:00",
+        "stage": "worker-startup",
+        "visible_error": "EOFError",
+        "predictions": 0,
+        "synthetic_cuda_passed": true,
+        "diagnostics": "outputs/kaggle/v7-c-asr2-flaconv-s20-01/results"
+      },
+      "journaled": true,
+      "summary": "research/lifemate/v7-c-asr2-flaconv-s20-01-summary.json",
+      "decision": "reject-expansion-incomplete-smoke",
+      "samples_completed": 0
+    },
+    {
+      "platform": "kaggle",
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "input_sha256": "b1587b47fcc6c298af64efd5ce66ec812f78004cf30430c2b4aae5de77563ff9",
+      "bundle_sha256": "09ec9d052eff7d9358811500180aa4f9365ed70d46210e0efdcd6f34924e0d61",
+      "frozen_source_sha256": {
+        "Dockerfile": "3b9f333fd73a12a5e2a991e60b655387358758200dde502173fc9bced8343546",
+        "pyproject.toml": "04f5f82ad5b0fc884e6b1b3fa59fd7f36486ed38fac7d4fd71b3a59721b6eca5",
+        "README.md": "4b045a3cd6b613b0e84325e30807e921a0aa188398435c55658b692bddd9ff32",
+        ".dockerignore": "56932bd47647978d32224a883a7539beb4f0524c496bfd8cb6fe51a63533e980",
+        "training/train_lora_cuda.py": "2c1645270e080f3be8d7bf30ca9b3a7584c8312139dcb1b1e2965fd76796951a",
+        "training/completion_dataset.py": "41513dd2227f183b7513642f9143ee8f29c26316f8930023af24ffaaf1b0201b",
+        "models/asr/model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+        "models/asr/tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+        "models/asr/config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+        "models/asr/tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+        "models/asr/processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+        "models/asr/generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+        "models/asr/chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d",
+        "models/asr/run.json": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+        "configs/models.json": "a862abbc526ecbb06d35eecae27b52e6c4a5758fc729477c8d4197bc8a115f33",
+        "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+        "scripts/cuda_exact_cache.py": "152b2fee1b248738bea383e96ace18d8abafc80d61257f95f3a9065fc8cb6b5d",
+        "scripts/submission_runtime.py": "a9ee7ba8b8b9efeb2cb1a6df7958d2636dbf76b8efbe4a989613c96739bf4137",
+        "scripts/cuda_warmup.py": "7f9536bdaa372372851042cb810134ad1ca2fb83e122884a0522c09268464852",
+        "scripts/cuda_cached.py": "f77d88e4d4d2b15e709a0181523f333f332f3899f581ef2f10822791e62937e0",
+        "scripts/cuda_audio.py": "af389e594ce7f53196af215f9bdb048542fd0ae480f0d69a9eab0d28b0d73475",
+        "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+        "scripts/submission_entrypoint.py": "5cf9e5bb18e3453516e8f5c3dc1f22743a77943a395be1f26e7901d27dfce52c",
+        "data/train-membership.json": "d40f9b0dced84478d28c38cdf71b4065eeabc2d1a1a39ea4270fda3564d7aacd",
+        "data/fewshot/examples.jsonl": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "data/fewshot/manifest.json": "fed372ff81ab388a609c2c9bafec639a0486f36a76ab64a2b4be49dac7acea38",
+        "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+        "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+        "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+        "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+        "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+        "src/lifemate/asr.py": "6ed96dccb56402854b2c6cd52a644415f739a65f167818a17c83025c588dfc4a",
+        "src/lifemate/native_agent.py": "86fa4349f53b012f373f35f1e4c8fc6912bc7f9f595e8de0cf5a4cf2e0efde8d",
+        "src/lifemate/backends.py": "6457b08d04d1cefc258c23bf8bc4a41332cd591fee5a9dd2ee0174b096ddd235",
+        "src/lifemate/cli.py": "422518a66dc61e137194f79ac840fd77cd642cb9c74c82bd45e8d8c2d6019cda",
+        "src/lifemate/pipeline.py": "bf6a110fabe5ef74b84d51ffcf4528cd002985d2979b8af591977133b26489ec",
+        "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+        "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+        "src/lifemate/fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+        "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+        "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+        "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+        "src/lifemate/numerics.py": "20db51d89b65ac97e22d9d9b1324c6c450e1b03e14354e082bf2b1aeea7a1a1d",
+        "scripts/cuda_fla_conv.py": "e048aa808c7c59060525a1eedad15a34ac0a850bd6c5a7f5465cbea555fcbfc2",
+        "scripts/fla_conv_runtime.py": "b6c92b484d3e66ea2e7ae284651a61badbc810e5a2eebc2110ad54f8bbf5846f"
+      },
+      "frozen_parent_commit": "e738a1dfb6b2c8034a6699dda00cda81ab59ef4a",
+      "backend_change": "FLA Triton convolution using installed fla-core0.6.0; synthetic CUDA checks before model loading",
+      "id": "v7-c-asr2-flaconv-s20-02",
+      "account": "acc5",
+      "status": "ERROR",
+      "samples": 20,
+      "best_id": "C1+L3+E5+L5+ASR2",
+      "best_snapshot": {
+        "id": "C1+L3+E5+L5+ASR2",
+        "commit": "3a107c8a5bc1b45767d2c45edb9483a9917d6fa5",
+        "controller": "native",
+        "flags": [
+          "--block-repeated-calls",
+          "--fewshot-token-budget",
+          "2048",
+          "--min-generation-seconds",
+          "3"
+        ],
+        "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+        "asr": {
+          "model_key": "qwen3-asr",
+          "precision": "8bit",
+          "context": "none",
+          "postprocess": "none",
+          "language": "Vietnamese",
+          "max_tokens": 256,
+          "model_path": "models/v7-b-asr2-8bit-01",
+          "fp16_model_path": "models/v7-b-asr2-fp16-01",
+          "fine_tuned": true,
+          "base_model": "Qwen/Qwen3-ASR-0.6B",
+          "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+          "training_run": "v7-b-asr2-epoch-01",
+          "selected_checkpoint": "checkpoint-792",
+          "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+          "handoff_id": "asr-ft-epoch2-01"
+        },
+        "llm": {
+          "model_key": "qwen3.5-4b",
+          "precision": "4bit-mlx",
+          "adapter": null
+        },
+        "inference": {
+          "timeout": 30,
+          "max_steps": 10,
+          "max_tokens": 256,
+          "context_limit": 16384
+        },
+        "scores_mac": {
+          "dev_a_gold": 32.42585630743525,
+          "dev_a_audio": 18.283872560188353,
+          "timeouts_audio": 2,
+          "p95_audio_seconds": 27.3591
+        },
+        "evidence": {
+          "gold_run": "outputs/m4-l5-gold-v5-01.run.json",
+          "audio_run": "outputs/v7-a1-asr2-agent-audio-152-01.run.json",
+          "gold_summary": "research/lifemate/m4-l5-gold-v5-summary.json",
+          "audio_summary": "research/lifemate/v7-a1-asr2-agent-audio-summary.json",
+          "asr_summary": "outputs/v7-a1-asr2-mlx-152-01/summary.json",
+          "gold_note": "ASR-only change; unchanged LLM, prompt and few-shot bank keep the existing gold evidence."
+        },
+        "training_render_needed": false,
+        "training_bundle": "outputs/e5-training-bundle-v4-01",
+        "updated": "2026-11-04T05:48:29+07:00",
+        "retention": {
+          "rule": "v7-A section 2.1",
+          "delta_points": 3.465576820839978,
+          "ci95": [
+            -1.7323398458266879,
+            8.95889344573555
+          ],
+          "checks": {
+            "gain": true,
+            "empty_regression_at_most_two": true,
+            "timeouts_increase_at_most_three": true
+          },
+          "control_best_id": "C1+L3+E5+L5",
+          "dev_b_confirmation": "eligible-pending",
+          "final_candidate": false
+        }
+      },
+      "source_commit": "35046f6433e6dd5952408fe42008bcb90f9e36b4",
+      "notebook_sha256": "c39bd2a8221d473c2c1cd4238a2a0c891d12b05ab5679c7de609466005b1346d",
+      "frozen_package_sha256": "5aa8a2c27a504ea6928cd3d346c1fe40cd49efe970c3b9ce343a4b92ed03a11c",
+      "archive_sha256": "7ad7b6399d2858d24695cf345a7cda12ec2087702e5680432416c8dc496d9855",
+      "merged_checkpoints": {
+        "asr": {
+          "best_asr": {
+            "model_key": "qwen3-asr",
+            "precision": "8bit",
+            "context": "none",
+            "postprocess": "none",
+            "language": "Vietnamese",
+            "max_tokens": 256,
+            "model_path": "models/v7-b-asr2-8bit-01",
+            "fp16_model_path": "models/v7-b-asr2-fp16-01",
+            "fine_tuned": true,
+            "base_model": "Qwen/Qwen3-ASR-0.6B",
+            "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+            "training_run": "v7-b-asr2-epoch-01",
+            "selected_checkpoint": "checkpoint-792",
+            "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+            "handoff_id": "asr-ft-epoch2-01"
+          },
+          "directory": "models/asr",
+          "export_run_sha256": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+          "files_sha256": {
+            "model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+            "tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+            "config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+            "tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+            "processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+            "generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+            "chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d"
+          },
+          "parameters": 782426112,
+          "license": "Apache-2.0"
+        }
+      },
+      "setup_sha256": {
+        "prepare_asr_hf.py": "7e941879c62b5d391f8af953fb1fac211ac464d6abb8429f7a7afbe0e0127da7",
+        "cuda_asr_handoff.py": "86a00cab9f3deec7bf41c6079ee46201a811091294534a643d8c284a33023806",
+        "verify_hf_snapshot.py": "24891dcf2967ea494227425fa639a08f303654d4bd3137fdcff1319a57191d10",
+        "count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+        "materialize_cuda_package.py": "f316ae25804164d03cb5a4e5afc2740fbc95ce0884e19d8460ae55aaece0d3b0"
+      },
+      "parent_run": "v7-c-asr2-flaconv-s20-01",
+      "created_at": "2026-11-04T06:04:06+07:00",
+      "dataset_sources_private": true,
+      "change": "Only Qwen convolution changes from Torch to FLA Triton; BEST fs2048, models, prompt, exact cache, watchdog and pip remain fixed.",
+      "preflight_layouts": [
+        {
+          "archive": true,
+          "nested": false,
+          "passed": true
+        },
+        {
+          "archive": true,
+          "nested": true,
+          "passed": true
+        },
+        {
+          "archive": false,
+          "nested": false,
+          "passed": true
+        },
+        {
+          "archive": false,
+          "nested": true,
+          "passed": true
+        }
+      ],
+      "preflight_checked_at": "2026-11-04T11:53:10+07:00",
+      "preparation_commit": "35046f6",
+      "source_parent_commit": "5549b0235e6d9e8cb3e66ae6ab9e13d49adcfc14",
+      "weights_reuploaded": false,
+      "gpu_budget_seconds": 3600,
+      "gpu_hours_estimate": 1.0,
+      "conditions": [
+        "Synthetic CUDA numerical checks PASS within300s",
+        "Fresh v7.2 claim with sufficient quota and readable source",
+        "Same T4x2 FP16 pip runtime as A control"
+      ],
+      "dataset_private": true,
+      "source_kernel_account": "acc5",
+      "share_required": true,
+      "diagnostic_change": "Only startup exception handshake; preserve convolution/model/config/data; first run had0predictions and discarded startup cause",
+      "source_dataset_account": "acc5",
+      "submitted_at": "2026-11-04T12:32:47+07:00",
+      "last_status_at": "2026-11-04T14:11:53+07:00",
+      "next_status_after": null,
+      "notebook_private_verified": true,
+      "diagnostic": "ValueError at fla_conv_runtime.causal_conv1d_update line34 during startup",
+      "summary": "research/lifemate/v7-c-asr2-flaconv-s20-02-summary.json",
+      "journaled": true,
+      "samples_completed": 0
+    },
+    {
+      "id": "v73-c-pipeline01-s5-01",
+      "status": "COMPLETE",
+      "best_snapshot": {
+        "id": "C1+L3+E5+L5+ASR2",
+        "commit": "3a107c8a5bc1b45767d2c45edb9483a9917d6fa5",
+        "controller": "native",
+        "flags": [
+          "--block-repeated-calls",
+          "--fewshot-token-budget",
+          "2048",
+          "--min-generation-seconds",
+          "3"
+        ],
+        "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+        "asr": {
+          "model_key": "qwen3-asr",
+          "precision": "8bit",
+          "context": "none",
+          "postprocess": "none",
+          "language": "Vietnamese",
+          "max_tokens": 256,
+          "model_path": "models/v7-b-asr2-8bit-01",
+          "fp16_model_path": "models/v7-b-asr2-fp16-01",
+          "fine_tuned": true,
+          "base_model": "Qwen/Qwen3-ASR-0.6B",
+          "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+          "training_run": "v7-b-asr2-epoch-01",
+          "selected_checkpoint": "checkpoint-792",
+          "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+          "handoff_id": "asr-ft-epoch2-01"
+        },
+        "llm": {
+          "model_key": "qwen3.5-4b",
+          "precision": "4bit-mlx",
+          "adapter": null
+        },
+        "inference": {
+          "timeout": 30,
+          "max_steps": 10,
+          "max_tokens": 256,
+          "context_limit": 16384
+        },
+        "scores_mac": {
+          "dev_a_gold": 32.42585630743525,
+          "dev_a_audio": 18.283872560188353,
+          "timeouts_audio": 2,
+          "p95_audio_seconds": 27.3591
+        },
+        "evidence": {
+          "gold_run": "outputs/m4-l5-gold-v5-01.run.json",
+          "audio_run": "outputs/v7-a1-asr2-agent-audio-152-01.run.json",
+          "gold_summary": "research/lifemate/m4-l5-gold-v5-summary.json",
+          "audio_summary": "research/lifemate/v7-a1-asr2-agent-audio-summary.json",
+          "asr_summary": "outputs/v7-a1-asr2-mlx-152-01/summary.json",
+          "gold_note": "ASR-only change; unchanged LLM, prompt and few-shot bank keep the existing gold evidence."
+        },
+        "training_render_needed": false,
+        "training_bundle": "outputs/e5-training-bundle-v4-01",
+        "updated": "2026-11-04T05:48:29+07:00",
+        "retention": {
+          "rule": "v7-A section 2.1",
+          "delta_points": 3.465576820839978,
+          "ci95": [
+            -1.7323398458266879,
+            8.95889344573555
+          ],
+          "checks": {
+            "gain": true,
+            "empty_regression_at_most_two": true,
+            "timeouts_increase_at_most_three": true
+          },
+          "control_best_id": "C1+L3+E5+L5",
+          "dev_b_confirmation": "eligible-pending",
+          "final_candidate": false
+        }
+      },
+      "release": "outputs/release/pipeline-01",
+      "entrypoint_sha256": "8d02a84c769d0c1692248fd1968d69b7bc020d6eef3dc228bdf6e6d258bcf8aa",
+      "package_sha256": "260c70bdeaa8a81db04c759aa3431f12357a4c949c4adcc0ccd8b66a76fa2520",
+      "notebook_sha256": "90bc8fae547d496afb17d82d0317ec91cdfe7a41c1cc17ebf529d2ca8434eb44",
+      "archive_sha256": "d92cf1724fe90c5c7ae5f2eba3131e63d594ee261e78bae79de4ba3cc6e03a4b",
+      "preflight_layouts": [
+        {
+          "archive": true,
+          "nested": false,
+          "passed": true
+        },
+        {
+          "archive": true,
+          "nested": true,
+          "passed": true
+        },
+        {
+          "archive": false,
+          "nested": false,
+          "passed": true
+        },
+        {
+          "archive": false,
+          "nested": true,
+          "passed": true
+        }
+      ],
+      "gpu_hours_estimate": 0.5,
+      "samples": 5,
+      "platform": "kaggle",
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "gate_passed": false,
+      "account": "acc3",
+      "source_dataset_account": "acc3",
+      "submitted_at": "2026-11-04T14:12:52+07:00",
+      "last_status_at": "2026-11-04T14:34:09+07:00",
+      "next_status_after": null,
+      "notebook_private_verified": true,
+      "preparation_commit": "c1d2d2d626b39295abbfd9a774f70c9d5a9bfc0a",
+      "dataset_private": true,
+      "source_kernel_account": "acc5",
+      "share_required": true,
+      "results": "outputs/kaggle/v73-c-pipeline01-s5-01/results",
+      "downloaded_at": "2026-11-04T14:37:55+07:00",
+      "results_verified": true,
+      "journaled": true,
+      "metrics": {
+        "samples": 5,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "format": "PASS",
+        "gpu": "Tesla T4",
+        "dtype": "float16"
+      },
+      "completed_at": "2026-11-04T07:23:55+00:00"
+    },
+    {
+      "platform": "kaggle",
+      "gpu": "Tesla T4",
+      "dtype": "float16",
+      "input_sha256": "b1587b47fcc6c298af64efd5ce66ec812f78004cf30430c2b4aae5de77563ff9",
+      "bundle_sha256": "09ec9d052eff7d9358811500180aa4f9365ed70d46210e0efdcd6f34924e0d61",
+      "frozen_source_sha256": {
+        "Dockerfile": "3b9f333fd73a12a5e2a991e60b655387358758200dde502173fc9bced8343546",
+        "pyproject.toml": "04f5f82ad5b0fc884e6b1b3fa59fd7f36486ed38fac7d4fd71b3a59721b6eca5",
+        "README.md": "4b045a3cd6b613b0e84325e30807e921a0aa188398435c55658b692bddd9ff32",
+        ".dockerignore": "56932bd47647978d32224a883a7539beb4f0524c496bfd8cb6fe51a63533e980",
+        "training/train_lora_cuda.py": "2c1645270e080f3be8d7bf30ca9b3a7584c8312139dcb1b1e2965fd76796951a",
+        "training/completion_dataset.py": "41513dd2227f183b7513642f9143ee8f29c26316f8930023af24ffaaf1b0201b",
+        "models/asr/model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+        "models/asr/tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+        "models/asr/config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+        "models/asr/tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+        "models/asr/processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+        "models/asr/generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+        "models/asr/chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d",
+        "models/asr/run.json": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+        "configs/models.json": "a862abbc526ecbb06d35eecae27b52e6c4a5758fc729477c8d4197bc8a115f33",
+        "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+        "scripts/cuda_exact_cache.py": "152b2fee1b248738bea383e96ace18d8abafc80d61257f95f3a9065fc8cb6b5d",
+        "scripts/submission_runtime.py": "a9ee7ba8b8b9efeb2cb1a6df7958d2636dbf76b8efbe4a989613c96739bf4137",
+        "scripts/cuda_warmup.py": "7f9536bdaa372372851042cb810134ad1ca2fb83e122884a0522c09268464852",
+        "scripts/cuda_cached.py": "f77d88e4d4d2b15e709a0181523f333f332f3899f581ef2f10822791e62937e0",
+        "scripts/cuda_audio.py": "af389e594ce7f53196af215f9bdb048542fd0ae480f0d69a9eab0d28b0d73475",
+        "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+        "scripts/submission_entrypoint.py": "5cf9e5bb18e3453516e8f5c3dc1f22743a77943a395be1f26e7901d27dfce52c",
+        "data/train-membership.json": "d40f9b0dced84478d28c38cdf71b4065eeabc2d1a1a39ea4270fda3564d7aacd",
+        "data/fewshot/examples.jsonl": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "data/fewshot/manifest.json": "fed372ff81ab388a609c2c9bafec639a0486f36a76ab64a2b4be49dac7acea38",
+        "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+        "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+        "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+        "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+        "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+        "src/lifemate/asr.py": "6ed96dccb56402854b2c6cd52a644415f739a65f167818a17c83025c588dfc4a",
+        "src/lifemate/native_agent.py": "86fa4349f53b012f373f35f1e4c8fc6912bc7f9f595e8de0cf5a4cf2e0efde8d",
+        "src/lifemate/backends.py": "6457b08d04d1cefc258c23bf8bc4a41332cd591fee5a9dd2ee0174b096ddd235",
+        "src/lifemate/cli.py": "422518a66dc61e137194f79ac840fd77cd642cb9c74c82bd45e8d8c2d6019cda",
+        "src/lifemate/pipeline.py": "bf6a110fabe5ef74b84d51ffcf4528cd002985d2979b8af591977133b26489ec",
+        "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+        "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+        "src/lifemate/fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+        "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+        "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+        "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+        "src/lifemate/numerics.py": "20db51d89b65ac97e22d9d9b1324c6c450e1b03e14354e082bf2b1aeea7a1a1d",
+        "scripts/cuda_fla_conv.py": "e048aa808c7c59060525a1eedad15a34ac0a850bd6c5a7f5465cbea555fcbfc2",
+        "scripts/fla_conv_runtime.py": "d90fd314da6adca52a6676fdec910342f49a1c0ae3791db1812a277759172322"
+      },
+      "frozen_parent_commit": "e738a1dfb6b2c8034a6699dda00cda81ab59ef4a",
+      "backend_change": "FLA Triton convolution using installed fla-core0.6.0; synthetic CUDA checks before model loading",
+      "id": "v7-c-asr2-flaconv-s20-03",
+      "account": "acc1",
+      "status": "COMPLETE",
+      "samples": 20,
+      "best_id": "C1+L3+E5+L5+ASR2",
+      "best_snapshot": {
+        "id": "C1+L3+E5+L5+ASR2",
+        "commit": "3a107c8a5bc1b45767d2c45edb9483a9917d6fa5",
+        "controller": "native",
+        "flags": [
+          "--block-repeated-calls",
+          "--fewshot-token-budget",
+          "2048",
+          "--min-generation-seconds",
+          "3"
+        ],
+        "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+        "asr": {
+          "model_key": "qwen3-asr",
+          "precision": "8bit",
+          "context": "none",
+          "postprocess": "none",
+          "language": "Vietnamese",
+          "max_tokens": 256,
+          "model_path": "models/v7-b-asr2-8bit-01",
+          "fp16_model_path": "models/v7-b-asr2-fp16-01",
+          "fine_tuned": true,
+          "base_model": "Qwen/Qwen3-ASR-0.6B",
+          "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+          "training_run": "v7-b-asr2-epoch-01",
+          "selected_checkpoint": "checkpoint-792",
+          "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+          "handoff_id": "asr-ft-epoch2-01"
+        },
+        "llm": {
+          "model_key": "qwen3.5-4b",
+          "precision": "4bit-mlx",
+          "adapter": null
+        },
+        "inference": {
+          "timeout": 30,
+          "max_steps": 10,
+          "max_tokens": 256,
+          "context_limit": 16384
+        },
+        "scores_mac": {
+          "dev_a_gold": 32.42585630743525,
+          "dev_a_audio": 18.283872560188353,
+          "timeouts_audio": 2,
+          "p95_audio_seconds": 27.3591
+        },
+        "evidence": {
+          "gold_run": "outputs/m4-l5-gold-v5-01.run.json",
+          "audio_run": "outputs/v7-a1-asr2-agent-audio-152-01.run.json",
+          "gold_summary": "research/lifemate/m4-l5-gold-v5-summary.json",
+          "audio_summary": "research/lifemate/v7-a1-asr2-agent-audio-summary.json",
+          "asr_summary": "outputs/v7-a1-asr2-mlx-152-01/summary.json",
+          "gold_note": "ASR-only change; unchanged LLM, prompt and few-shot bank keep the existing gold evidence."
+        },
+        "training_render_needed": false,
+        "training_bundle": "outputs/e5-training-bundle-v4-01",
+        "updated": "2026-11-04T05:48:29+07:00",
+        "retention": {
+          "rule": "v7-A section 2.1",
+          "delta_points": 3.465576820839978,
+          "ci95": [
+            -1.7323398458266879,
+            8.95889344573555
+          ],
+          "checks": {
+            "gain": true,
+            "empty_regression_at_most_two": true,
+            "timeouts_increase_at_most_three": true
+          },
+          "control_best_id": "C1+L3+E5+L5",
+          "dev_b_confirmation": "eligible-pending",
+          "final_candidate": false
+        }
+      },
+      "source_commit": "851537a06e897da60bd034ac4d2597a330ae7d22",
+      "notebook_sha256": "f4f29b4d73a29fb15923123e8082c9fcbfbc6fd396fc3cbb0bbb236d67fbf580",
+      "frozen_package_sha256": "95c190d678c91f628362ec77d5a48a38a481203d2ca300411839f837372eb64e",
+      "archive_sha256": "103e1fb798312e6f3eecc48bbe8b98469939173bc8880b3d1ced13021149b152",
+      "merged_checkpoints": {
+        "asr": {
+          "best_asr": {
+            "model_key": "qwen3-asr",
+            "precision": "8bit",
+            "context": "none",
+            "postprocess": "none",
+            "language": "Vietnamese",
+            "max_tokens": 256,
+            "model_path": "models/v7-b-asr2-8bit-01",
+            "fp16_model_path": "models/v7-b-asr2-fp16-01",
+            "fine_tuned": true,
+            "base_model": "Qwen/Qwen3-ASR-0.6B",
+            "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+            "training_run": "v7-b-asr2-epoch-01",
+            "selected_checkpoint": "checkpoint-792",
+            "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+            "handoff_id": "asr-ft-epoch2-01"
+          },
+          "directory": "models/asr",
+          "export_run_sha256": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+          "files_sha256": {
+            "model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+            "tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+            "config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+            "tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+            "processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+            "generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+            "chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d"
+          },
+          "parameters": 782426112,
+          "license": "Apache-2.0"
+        }
+      },
+      "setup_sha256": {
+        "prepare_asr_hf.py": "7e941879c62b5d391f8af953fb1fac211ac464d6abb8429f7a7afbe0e0127da7",
+        "cuda_asr_handoff.py": "86a00cab9f3deec7bf41c6079ee46201a811091294534a643d8c284a33023806",
+        "verify_hf_snapshot.py": "24891dcf2967ea494227425fa639a08f303654d4bd3137fdcff1319a57191d10",
+        "count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+        "materialize_cuda_package.py": "f316ae25804164d03cb5a4e5afc2740fbc95ce0884e19d8460ae55aaece0d3b0"
+      },
+      "parent_run": "v7-c-asr2-flaconv-s20-02",
+      "created_at": "2026-11-04T06:04:06+07:00",
+      "dataset_sources_private": true,
+      "change": "Only Qwen convolution changes from Torch to FLA Triton; BEST fs2048, models, prompt, exact cache, watchdog and pip remain fixed.",
+      "preflight_layouts": [
+        {
+          "archive": true,
+          "nested": false,
+          "passed": true
+        },
+        {
+          "archive": true,
+          "nested": true,
+          "passed": true
+        },
+        {
+          "archive": false,
+          "nested": false,
+          "passed": true
+        },
+        {
+          "archive": false,
+          "nested": true,
+          "passed": true
+        }
+      ],
+      "preflight_checked_at": "2026-11-04T11:53:10+07:00",
+      "preparation_commit": "851537a06e897da60bd034ac4d2597a330ae7d22",
+      "source_parent_commit": "5549b0235e6d9e8cb3e66ae6ab9e13d49adcfc14",
+      "weights_reuploaded": false,
+      "gpu_budget_seconds": 3600,
+      "gpu_hours_estimate": 1.0,
+      "conditions": [
+        "Synthetic CUDA numerical checks PASS within300s",
+        "Fresh v7.2 claim with sufficient quota and readable source",
+        "Same T4x2 FP16 pip runtime as A control"
+      ],
+      "dataset_private": true,
+      "source_kernel_account": "acc5",
+      "share_required": true,
+      "diagnostic_change": "Copy contiguous updated FLA cache back to original strided Qwen view; synthetic parity both layouts.",
+      "source_dataset_account": "acc1",
+      "submitted_at": "2026-11-04T14:21:17+07:00",
+      "last_status_at": "2026-11-04T15:05:01+07:00",
+      "next_status_after": null,
+      "notebook_private_verified": true,
+      "journaled": true,
+      "summary": "research/lifemate/v7-c-asr2-flaconv-s20-03-summary.json",
+      "results_verified": true
+    }
+  ],
+  "queue": [
+    {
+      "id": "C1-exactcache",
+      "command": "Kaggle acc3 v7-c-exactcache-s20-01",
+      "reason": "Measured chunk rounding repeats stable suffix; chunk2048 regressed.",
+      "conditions": [
+        "preflight4 PASS",
+        "acc3 idle with >=3h quota",
+        "frozen control differs only in exact prefix retention"
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "C2-audio152",
+      "command": "Read A acc1 CUDA152 control/evaluation evidence",
+      "reason": "Kaggle-only follow-up assigns acc1 to A; do not duplicate full152.",
+      "conditions": [
+        "Verified A run on same configuration/GPU/dtype/pip",
+        "No labels or held-out evaluation by C"
+      ],
+      "status": "handed-to-A"
+    },
+    {
+      "id": "C3-public",
+      "command": "Read public-requests.json; eligible requests use v7.2 selected/claimed account",
+      "reason": "Public Kaggle nếu BEST khác public gần nhất.",
+      "conditions": [
+        "Verified current Kaggle152 gate from A",
+        "same GPU/dtype/pip",
+        "v7.2 claim acquired on idle available account; highest quota >= estimate+3h",
+        "Private input/model sources accessible",
+        "Combined A+C public limit <=2/day"
+      ],
+      "status": "trial-owned-by-A-no-duplicate"
+    },
+    {
+      "id": "C5-docker",
+      "command": "Docker linux/amd64 + Kaggle entrypoint152 + CPU smoke2",
+      "reason": "v7.3 user exception completed: CPU2 and Kaggle smoke5 PASS; full152 timeout gate remains failed.",
+      "conditions": [
+        "BEST đã qua cổng CUDA.",
+        "CPU smoke không trùng public634 của A."
+      ],
+      "status": "pipeline-01-done-user-gate-exception",
+      "pipeline_01": "outputs/release/pipeline-01"
+    },
+    {
+      "id": "C2-v71-fs1024",
+      "command": "Do not expand fs1024 to152; smoke had3/20timeouts",
+      "reason": "Change only fewshot_token_budget 2048 to1024 on frozen BEST ASR2 baseline",
+      "conditions": [
+        "v7.2 claim before push, no busy/unavailable account",
+        "Idle account with highest eligible quota >= estimate+3h",
+        "Private ASR2 source readable; no weights re-upload",
+        "Final notebook hash passes four layouts",
+        "A control evidence before keep decision"
+      ],
+      "status": "rejected-smoke-timeouts"
+    },
+    {
+      "id": "C2-v71-flaconv",
+      "command": "Poll v7-c-asr2-flaconv-s20-02 after 2026-11-04T12:42:48+07:00; collect small result artifacts, verify and record once",
+      "reason": "Replace only Torch convolution with pinned FLA Triton; same BEST fs2048, models, exact-cache and watchdog30",
+      "conditions": [
+        "Status polls at least10minutes apart",
+        "No Mac model execution",
+        "Operational smoke PASS before full152",
+        "Fresh v7.2 claim before any additional push"
+      ],
+      "status": "diagnostic-running"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "acc1-stale-inventory",
+      "reason": "Three old notebook status references returned404 on three attempts; do not launch until account activity is resolved.",
+      "failures": 3,
+      "next_action": "Inspect canonical inventory; one final retry after10minutes.",
+      "recorded_at": "2026-11-04T03:14:31+07:00",
+      "status": "resolved-by-canonical-inventory-and-terminal-newest-run",
+      "resolved_at": "2026-11-04T03:26:48+07:00",
+      "final_retry_needed": false
+    },
+    {
+      "id": "local-tool-js-return",
+      "reason": "Three tool wrappers used unsupported top-level return; commands did not execute. Changed wrapper syntax, final retry succeeded.",
+      "failures": 3,
+      "status": "resolved",
+      "recorded_at": "2026-11-04T04:11:04.399785+07:00"
+    },
+    {
+      "id": "local-command-newline",
+      "status": "resolved-wrapper-changed",
+      "failures": 3,
+      "recorded_at": "2026-11-04T05:02:07.165172+07:00",
+      "reason": "Literal newline escape in shell Python source prevented execution; use multiline source and one final attempt. No remote action occurred."
+    },
+    {
+      "id": "v71-acc2-private-source-access",
+      "status": "bypassed-by-own-account-kernel-source",
+      "failures": 3,
+      "checked_at": "2026-11-04T09:43:18+07:00",
+      "sources": [
+        "acc3 ASR2 dataset",
+        "acc1 ASR2 dataset",
+        "acc5 ASR2 kernel output"
+      ],
+      "reason": "All three approved private source references returned403 to acc2; no weights transferred and no job pushed.",
+      "next_action": "One final metadata read after sharing changes; alternatively select available owner account with readable source under v7.2 claims",
+      "final_retry_after": "confirmed sharing or source-owning account becomes available; no unchanged403 polling",
+      "user_confirmed_not_shared_at": "2026-11-04T09:49:17+07:00",
+      "resolved_at": "2026-11-04T10:39:25+07:00",
+      "resolution": "Same ASR2 weight hash restored from B output on acc5; frozen metadata preserved; no weights uploaded. Acc2 old403 unchanged."
+    }
+  ],
+  "cuda_gate": {
+    "passed": false,
+    "last_run": "v7-c-asr2-a152-01",
+    "reason": "A control152 verified;10timeouts,0execution errors, score22.730263; no duplicate model run.",
+    "gate": {
+      "passed": false,
+      "reasons": [
+        "timeouts-over-3"
+      ],
+      "cuda_proxy_score": 22.73026315789474,
+      "policy": "kaggle-only-v7",
+      "reference_platform": "kaggle",
+      "reference_id": "v7-c-asr2-a152-01",
+      "reference_run_fingerprint": "5a0139d7c2a94cf5e970b132a0f660ed5899e2f921ade7a99eca4f0c40747e35",
+      "paired_kaggle_proxy_score": 22.73026315789474,
+      "delta_points": 0.0,
+      "official_score_claim": false,
+      "reference_note": "A run is the current BEST control itself; score is reference only. Gate fails timeout guard; no quality improvement claim."
+    },
+    "port_diagnostic": {
+      "selection": "five largest paired dev-A score losses; stable original manifest order for ties",
+      "samples": 5,
+      "cuda_timeouts": 0,
+      "execution_errors": 0,
+      "cuda_state_hashes_valid": 5,
+      "cuda_schema_rejections": 0,
+      "final_text_stop": 5,
+      "first_turn_fewshot_source_ids_equal": 5,
+      "first_turn_fewshot_added_tokens_equal": 5,
+      "asr_text_identical": 2,
+      "asr_text_different": 3,
+      "first_prompt_token_count_equal": 2,
+      "resolved_chat_template_equal": true,
+      "resolved_special_tokens_equal": true,
+      "tokenizer_vocab_and_normalized_merges_equal": true,
+      "eos_config_equal": true,
+      "dtype_comparison": "CUDA FP16 versus Mac MLX4 LLM / MLX8 ASR",
+      "conclusion": "No demonstrated template/EOS/selection port defect. ASR and numeric precision differ; two losses persist with identical ASR and first-turn context counts. Do not hard-code these samples. Next authorized latency factor is lower few-shot budget."
+    },
+    "status": "current-BEST-Kaggle152-fail-timeouts",
+    "historical_mac_gate_only": false,
+    "policy": "kaggle-only-v7"
+  },
+  "public_submission": {
+    "id": "v7-a-pub-asr2-trial-01",
+    "status": "RUNNING",
+    "owner": "A",
+    "account": "acc3",
+    "quality_gate_waived_by_user": true,
+    "duplicate_forbidden": true,
+    "request": "outputs/handoff/public-requests.json",
+    "observed_at": "2026-11-04T09:08:08+07:00"
+  },
+  "docker": {
+    "status": "pipeline-01-done-user-gate-exception",
+    "cli_available": true,
+    "daemon_running": true,
+    "observed_at": "2026-11-04T02:34:03+07:00",
+    "template_note": "Template cũ Torch2.6/cu124 khác runtime EOS2 Torch2.11/cu130; chưa build.",
+    "candidate_base_image": {
+      "tag": "pytorch/pytorch:2.11.0-cuda13.0-cudnn9-runtime",
+      "descriptors": [
+        {
+          "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+          "digest": "sha256:bfbb4a2b4fdba0fefdb428ea737e626d61bb3daf74a16e1ff935bdb03aa7c3f0",
+          "size": 1585,
+          "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+          }
+        }
+      ],
+      "checked_at": "2026-11-04T02:55:13+07:00",
+      "built": false,
+      "python_major_minor": "3.12",
+      "compressed_layers_gb": 3.013,
+      "gate_python": "3.13.16",
+      "runtime_match": false
+    },
+    "explicit_dtype_option": "--cuda-dtype float16",
+    "explicit_dtype_status": "smoke2 T4 FP16 verified; complete152 release gate required",
+    "preparer": "scripts/prepare_cuda_release.py",
+    "entrypoint": "scripts/cuda_release_entrypoint.py",
+    "preparation_status": "exact Python stage and verified dependency freeze; tested, not built",
+    "release_gate_requirements": [
+      "complete152 passed exact-source runtime",
+      "explicit FP16 policy measured on CUDA",
+      "sealed weight/source package identical to gate",
+      "same Python/Torch/package versions in base image",
+      "full152 release entrypoint gate and CPU structure2 before recommendation"
+    ],
+    "explicit_dtype_smoke": {
+      "job": "v7-c-fixedfp16-s2-02",
+      "status": "complete",
+      "priority": "after C2 submitted on acc1",
+      "preflight_layouts": 4,
+      "account": "acc3",
+      "summary": "research/lifemate/v7-c-fixedfp16-s2-02-summary.json",
+      "operational_smoke_passed": true,
+      "dtype_policy": "float16"
+    },
+    "candidate_python_image": {
+      "tag": "python:3.13.16-slim-bookworm",
+      "digest": "sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd",
+      "architecture": "linux/amd64",
+      "checked_at": "2026-11-04T03:54:21.155692+07:00",
+      "built": false
+    },
+    "candidate_cuda_base": {
+      "tag": "nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04",
+      "digest": "sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49",
+      "architecture": "linux/amd64",
+      "checked_at": "2026-11-04T03:54:21.155692+07:00",
+      "built": false
+    },
+    "sealed_smoke_package": {
+      "path": "outputs/release/v7-c-exactcache-smoke-package-01",
+      "sha256": "c3f9e88cb40ed6c892e529322310762fa81b281d10bf540fc0c2434bbbe0fa73",
+      "files": 59,
+      "model_loaded": false,
+      "quality_claim": false,
+      "verified_at": "2026-11-04T03:59:46.515237+07:00"
+    },
+    "constraints_smoke_verified": {
+      "dependency_pins": 933,
+      "source": "outputs/kaggle/v7-c-exactcache-s20-01/results/b1-fla-requirements.txt",
+      "build_performed": false
+    },
+    "runtime_build": {
+      "id": "v7-c-runtime313-build-02",
+      "status": "complete",
+      "path": "outputs/release/v7-c-runtime313-build-02",
+      "log": "outputs/logs/v7-c-runtime313-build-02.log",
+      "model_loaded": false,
+      "quality_claim": false,
+      "started_at": "2026-11-04T04:11:04.399785+07:00",
+      "image": "lifemate-runtime:v7-c-py313-02",
+      "image_id": "sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171",
+      "image_created_at": "2026-11-03T21:16:11.710765337Z",
+      "observed_at": "2026-11-04T04:39:17.516433+07:00",
+      "architecture": "linux/amd64",
+      "runtime_check": "PASS",
+      "runtime_check_at": "2026-11-04T04:39:51.990132+07:00"
+    },
+    "runtime_build_history": [
+      {
+        "id": "v7-c-runtime313-build-01",
+        "status": "failed",
+        "path": "outputs/release/v7-c-runtime313-build-01",
+        "log": "outputs/logs/v7-c-runtime313-build-01.log",
+        "model_loaded": false,
+        "quality_claim": false,
+        "started_at": "2026-11-04T04:06:04.246055+07:00",
+        "reason": "PyTorch-only index cannot resolve frozen setuptools81.0.0; preserve all dependency pins and add PyPI index.",
+        "finished_at": "2026-11-04T04:10:22.201468+07:00"
+      }
+    ],
+    "structural_preparation": {
+      "status": "complete",
+      "pid": 87882,
+      "started_at": "2026-11-04T04:40:45.233951+07:00",
+      "log": "outputs/logs/v7-c-docker-structural2-prep-01.log",
+      "package": "outputs/release/v7-c-exactcache-smoke-package-01",
+      "model_loaded": false,
+      "quality_claim": false,
+      "final_release_claim": false,
+      "finished_observed_at": "2026-11-04T04:42:42.239422+07:00",
+      "result": {
+        "structural_smoke": "PASS",
+        "samples": 2,
+        "audio_references": 2,
+        "model_loaded": false,
+        "predictions_written": false
+      }
+    },
+    "fixed_fp16_package": {
+      "status": "sealed",
+      "pid": 88625,
+      "started_at": "2026-11-04T04:50:41.344981+07:00",
+      "path": "outputs/release/v7-c-fixedfp16-smoke-package-01",
+      "log": "outputs/logs/v7-c-fixedfp16-seal-01.log",
+      "model_loaded": false,
+      "quality_claim": false,
+      "observed_completed_at": "2026-11-04T04:52:07.411606+07:00",
+      "package_sha256": "a3d82ff50faae845851c3c4577400e45cf5b75aee6db028a8fe4d17ad101c765",
+      "files": 59,
+      "cuda_quality_claim": false
+    },
+    "explicit_dtype_full": {
+      "job": "v7-c-fixedfp16-a152-01",
+      "status": "blocked-C2-failed",
+      "conditions": [
+        "C2 complete152 PASS",
+        "BEST unchanged",
+        "acc3 idle with sufficient free quota"
+      ],
+      "preflight_layouts": 4
+    },
+    "pipeline_01": {
+      "request": "outputs/handoff/pipeline-requests.json",
+      "status": "done",
+      "gate_passed": false,
+      "note": "Đã bàn giao theo ngoại lệ người dùng; chưa qua cổng timeout152. CPU2 và Kaggle smoke5 PASS; không chứng minh chất lượng A30.",
+      "checked_at": "2026-11-04T14:04:03+07:00",
+      "release": "outputs/release/pipeline-01",
+      "smoke_job": "v73-c-pipeline01-s5-01",
+      "preflight_layouts": 4,
+      "cpu2": {
+        "samples": 2,
+        "passed": true,
+        "model_loaded": false
+      },
+      "image_id": "sha256:7b5dd5ed94a7c04f5773ee0be80849e922e7f0e790256e8fc3730bca5feac8f4",
+      "archive": "outputs/release/pipeline-01/pipeline-01-chua-qua-cong-timeout.tar",
+      "archive_sha256": "9c7c7599efeff054036f5af16fefefb40e67583bc3587405005a9276e34cfa19",
+      "archive_bytes": 13506831360,
+      "completed_at": "2026-11-04T14:37:55+07:00",
+      "kaggle_smoke_passed": true,
+      "kaggle_smoke": {
+        "job": "v73-c-pipeline01-s5-01",
+        "samples": 5,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "format": "PASS"
+      },
+      "verification": "outputs/release/pipeline-01/verification.json",
+      "readme": "outputs/release/pipeline-01/README.md",
+      "sha256_manifest": "outputs/release/pipeline-01/SHA256SUMS"
+    }
+  },
+  "process_check": {
+    "at": "2026-11-04T12:34:52+07:00",
+    "local_model_processes": [],
+    "action": "Inspected PID, PPID, full command and lstart. No matching active model/Kaggle launcher; recovered own unsubmitted claim only. Remote A/B claims preserved."
+  },
+  "forbidden_skipped": [
+    "Không model Mac, dọn disk, helper/browser, sửa BEST/state A/B, tuning public, portal hoặc Drive; không nâng watchdog."
+  ],
+  "inventory_checks": [
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-lifemate-preflight",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:29+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-v6-cuda-conv-s2-02",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:31+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-v6-cuda-conv-s2-01",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:32+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-v6-cuda-warm-s2-01",
+      "status": "COMPLETE",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:33+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-l5-fla-s5-v51-01",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:35+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-e5-b1-smoke-v51-01",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:37+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-e5-smoke-v51-02",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:38+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-e5-smoke-v51-01",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:41+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-e5-audio-backends-v5-03",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:43+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-k1-e5-audio-b0b1-v5-02",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:44+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-cuda-eos-s2-01",
+      "status": "COMPLETE",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:46+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-cuda-cache-s20-01",
+      "status": "COMPLETE",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:49+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-cuda-cache-s2-01",
+      "status": "COMPLETE",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:52+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-ft-llm-fla-cap8072-s5-02",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:53+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-v6-ft-llm-fla-cap8072-s5-01",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:54+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-p2-ft-llm-fla-s5-v5-01",
+      "status": "COMPLETE",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:55+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-k5-asr-heldout-b0-v51-01",
+      "status": "COMPLETE",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:57+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-k5-asr-heldout-b0-s5-v51-01",
+      "status": "COMPLETE",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:26:59+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-k3-e5-lr5e5-v5-03",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:27:01+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-k3-e5-lr5e5-v5-02",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:27:02+07:00"
+    },
+    {
+      "account": "acc3",
+      "slug": "notebook-zaic26-k3-e5-lr5e5-v5-01",
+      "status": "COMPLETE",
+      "exit": 0,
+      "checked_at": "2026-11-04T02:27:05+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-v6-cuda-conv-s2-02",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-v6-cuda-conv-s2-01",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-v6-cuda-warm-s2-01",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-k1-l5-fla-s5-v51-01",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-k1-e5-b1-smoke-v51-01",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-k1-e5-smoke-v51-02",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-k1-e5-smoke-v51-01",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-k1-e5-audio-backends-v5-03",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-k1-e5-audio-b0b1-v5-02",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-lifemate-submission-v1",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook-zaic26-lifemate-preflight",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-evidencebge",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-rerank-r006",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-rerank-r005",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-rerank-r004",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-rerank-r003",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-rerank-r002",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-rerank-r001",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-rerankbge",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-rerank-r008",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-rerank-r007",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-rerankpipeline",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-retrievecandidates",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-embedcorpus",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s026",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s025",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s024",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s023",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s022",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s021",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s020",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s019",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s018",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s017",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s016",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-help-qwen-s015",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-preparetrainingdata",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-pipelinepreflight",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-finalizetrainingqueries",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-finetunebgem3",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-finetuneqwenembedding",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-minetrainingnegatives",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-finetuneretrievers",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-articletextcrawl",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai-s3-crawl-linkscorpus",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "r2ai26-crawl-vizh",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e36c-retrieval-qwen3-e97-repro",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e36c-retrieval-vietlegal-e97-repro",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "aic26-14-kaggle-gpu-visual-query-encoder",
+      "status": "QUERY_ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "aic26-21-upload-batch2-keyframes-r2",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "aic26-19-repair-finalize-asr-batch2",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "aic26-18-asr-batch2-news-cycling-shard",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "traffic-keyframes-shard-03-remaining-partb",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "traffic-keyframes-shard-03-remaining-parta",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "aic26-17-upload-batch1-keyframes-r2",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "aic26-16-upload-batch2-videos-r2",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e73-counterfactual-query",
+      "status": "ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e67-vietlegale5-retrieval",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e62-gte-retrieval",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e63-snowflake-retrieval",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e62-jinacolbert-retrieval",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e39-bge-generator-gate",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e62-deepx-retrieval",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e39-retrieval-fusion-gate",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e39-bge-index",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e39-gte-index",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e36c-private-me5-embeddings",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e36c-private-bge-rerank",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e38a-c2to4-private",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e38a-c2to10-private",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e38a-gen1-private",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "aic26-14-kaggle-gpu-visual-query-encoder-cl",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e30-public",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e30-diverse100",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e27-public",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e25-public",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e24-public",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e35-competition-aware-evidence",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook88eb2a7f27",
+      "status": "QUERY_ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e19-qwen25-sft",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e33-mp-r5-reranker-p4",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e32-final-fusion-prep",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e32-bge-e3-reranker-refit",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e32-q2q-hybrid-ltr",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e32-bge-e3-reranker-part-0-1-2",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e9-full-public",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e9-full-sft",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "aic26-15-prepare-faststart-videos-r2-shard-1",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "aic26-15-prepare-faststart-videos-r2-shard-0",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e32-finetune-qwen3-part-0-4",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e32-bge-m3-retrieval",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e32-nemotron-part2-v3",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task1-e32-qwen3-retrieval",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "notebook900b731bad",
+      "status": "QUERY_ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e4-selective-copy-decoding",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e1-validation-700",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e1-decoding-guard",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-e1-context-sft",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "dsc26-task2-pipeline-sft-context-builder",
+      "status": "COMPLETE",
+      "account": "acc1",
+      "checked_at": "2026-11-04T02:52:24+07:00"
+    },
+    {
+      "slug": "aic26-14-kaggle-gpu-visual-query-encoder",
+      "status": "QUERY_ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T03:02:41+07:00",
+      "exit": 1,
+      "attempt": 2
+    },
+    {
+      "slug": "notebook88eb2a7f27",
+      "status": "QUERY_ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T03:02:44+07:00",
+      "exit": 1,
+      "attempt": 2
+    },
+    {
+      "slug": "notebook900b731bad",
+      "status": "QUERY_ERROR",
+      "account": "acc1",
+      "checked_at": "2026-11-04T03:02:47+07:00",
+      "exit": 1,
+      "attempt": 2
+    },
+    {
+      "account": "acc1",
+      "slug": "aic26-14-kaggle-gpu-visual-query-encoder",
+      "status": "QUERY_ERROR",
+      "exit": 1,
+      "http_status": 404,
+      "attempt": 3,
+      "checked_at": "2026-11-04T03:14:31+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook88eb2a7f27",
+      "status": "QUERY_ERROR",
+      "exit": 1,
+      "http_status": 404,
+      "attempt": 3,
+      "checked_at": "2026-11-04T03:14:31+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook900b731bad",
+      "status": "QUERY_ERROR",
+      "exit": 1,
+      "http_status": 404,
+      "attempt": 3,
+      "checked_at": "2026-11-04T03:14:31+07:00"
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-v6-cuda-conv-s2-02",
+      "status": "QUERY_PARSE_ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T03:15:46+07:00",
+      "reason": "CLI status is an enum-qualified value; parser omitted the terminal suffix. Preserve prior verified status and recheck after10minutes."
+    },
+    {
+      "account": "acc1",
+      "slug": "notebook-zaic26-v6-cuda-conv-s2-02",
+      "status": "ERROR",
+      "exit": 0,
+      "checked_at": "2026-11-04T03:26:48+07:00"
+    }
+  ],
+  "source_commit": "f4b6f4aa255cebcce7c3f294620a8bffdc28fdae",
+  "merge_A": {
+    "commit": "5ba2a9f",
+    "status": "merged-committed-pushed",
+    "at": "2026-11-04T12:35:06+07:00",
+    "merge_commit": "030e229bf916ff3bdcdc8a80061a630e984a1251"
+  },
+  "checks": {
+    "at": "2026-11-04T14:23:00+07:00",
+    "unittest": 581,
+    "LIFEMATE_DATA_ROOT": "data-local",
+    "PYTHONPATH": "src:scripts",
+    "ruff": "PASS",
+    "ruff_format": "PASS",
+    "formatted_files": 389,
+    "log": "outputs/logs/v73-c-strided-cache-unittest-01.log",
+    "model_runs": 0,
+    "initial_check_note": "First invocation lacked scripts on PYTHONPATH; rerun full suite with documented modules available passed."
+  },
+  "gate_report": {
+    "script": "scripts/cuda_gate_report.py",
+    "status": "Kaggle-only reporter verified against returned ASR2 smoke; Mac files not read",
+    "model_loaded": false,
+    "reference_required": "full152 A run, same package/config/input/runtime and pip freeze",
+    "legacy_public_gate_rejected": true,
+    "score": "score_with_recorded_timeouts"
+  },
+  "submission_preparation": {
+    "status": "frozen-gate-sharded-runner-integrated-tested",
+    "module": "scripts/kaggle_public_shards.py",
+    "model_runs": 0,
+    "remaining": [
+      "Passed152 gate on current BEST",
+      "Real private smoke5 then full shards",
+      "Final local make_submission/validate"
+    ],
+    "gate_binding": {
+      "module": "scripts/kaggle_public_gate.py",
+      "status": "integrated; synthetic preflight4 PASS; no public inference",
+      "source": "immutable measured notebook/template only",
+      "smoke_samples": 5
+    },
+    "deterministic_asr_manifest": {
+      "status": "tested byte-identical under reversed filesystem order",
+      "pending": "Use converter in next fresh CUDA snapshot; current live snapshot untouched"
+    }
+  },
+  "public_preparation": {
+    "status": "waiting-C1-timeout-fix",
+    "notes": [
+      "Require passed152 report bound to exact run fingerprint before merging shards.",
+      "Old public runner still requires smoke5 and exact EOS cached entrypoint integration; do not launch it."
+    ],
+    "exact_cache_supported_after_gate": true,
+    "dtype_policy_propagation": "tested; old snapshots omit unsupported dtype flag",
+    "latest_public_checked": {
+      "registry": "origin/codex/lifemate-autopilot:research/lifemate/public-submissions.md",
+      "id": "pub-l5-01",
+      "configuration": "C1+L3+E5+L5",
+      "checked_at": "2026-11-04T04:00:21.290192+07:00",
+      "same_best": true,
+      "decision": "Do not duplicate current BEST public submission."
+    },
+    "active_A_public": {
+      "id": "pub-asr2-01",
+      "best_id": "C1+L3+E5+L5+ASR2",
+      "observed_at": "2026-11-04T06:05:15+07:00",
+      "decision": "Do not duplicate A public generation; recheck registry and reservation before C3."
+    }
+  },
+  "cache_experiment": {
+    "id": "v7-c-exactcache-s20-01",
+    "status": "promote-exactcache-to152",
+    "control": "v6-cuda-eos-s20-01",
+    "factor": "Retain exact stable prefix; keep chunk512, unchanged frozen controller/model/watchdog.",
+    "model_runs": 0
+  },
+  "last_update": "2026-11-04T15:14:38+07:00",
+  "documentation": "research/lifemate/deploy-report-v7.md",
+  "asr2_audit": {
+    "at": "2026-11-04T06:01:42+07:00",
+    "best_id": "C1+L3+E5+L5+ASR2",
+    "source": "models/v7-b-asr2-fp16-01",
+    "parameters": 782426112,
+    "export_run_sha256": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+    "upstream_license": "apache-2.0",
+    "upstream_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+    "hashes_match_B": true,
+    "model_loaded": false
+  },
+  "dataset_upload": {
+    "job": "v7-c-asr2-s20-01",
+    "account": "acc3",
+    "pid": 96717,
+    "supervisor_pid": 96707,
+    "started_at": "2026-11-04T06:06:48+07:00",
+    "status": "complete",
+    "log": "outputs/kaggle/v7-c-asr2-s20-01/dataset-create.log",
+    "finished_at": "2026-11-04T06:20:11+07:00"
+  },
+  "last_models_check": {
+    "at": "2026-11-04T10:00:52+07:00",
+    "path": "outputs/handoff/models.json",
+    "ids": [
+      "asr-ft-epoch2-01",
+      "llm-ft-fast-01"
+    ],
+    "kaggle_source_pending": [],
+    "note": "B now supplies both remote sources; current BEST remains ASR2, no model switch or remote download by C."
+  },
+  "status": "handed-off-v8-P",
+  "paused_at": "2026-11-04T12:43:59+07:00",
+  "pause_reason": "Phiên C kết thúc theo v8; đã gộp vào P, không phải lệnh dừng P hoặc Kaggle.",
+  "resume_instruction": "Người dùng: tiếp tục; xử lý fs1024 và C1–C4 theo v7.1/v7.2.",
+  "pause_preserves_remote_jobs": true,
+  "instruction_sources": [
+    "research/lifemate/codex-v7-C.md",
+    "research/lifemate/codex-v7-C-kaggle-only.md",
+    "research/lifemate/codex-v7.1-C.md",
+    "research/lifemate/codex-v7.2-accounts.md"
+  ],
+  "account_assignment": {
+    "mode": "shared-pool-v7.2",
+    "accounts": [
+      "acc1",
+      "acc2",
+      "acc3",
+      "acc4",
+      "acc5",
+      "acc6",
+      "acc7"
+    ],
+    "max_simultaneous_accounts": 3,
+    "claims_path": "outputs/handoff/kaggle-claims.json",
+    "lock_path": "outputs/handoff/kaggle-claims.lockdir",
+    "legacy_loans": "obsolete; do not read accounts.json",
+    "checked_at": "2026-11-04T10:09:30+07:00"
+  },
+  "execution_policy": {
+    "models": "Kaggle only",
+    "mac_allowed": [
+      "git",
+      "code",
+      "tests and Ruff",
+      "notebook preflight",
+      "packaging",
+      "Kaggle CLI",
+      "light CPU scoring of downloaded predictions",
+      "Docker build",
+      "Docker CPU structural smoke2"
+    ],
+    "model_merge_or_conversion_on_mac": false,
+    "comparison": "Kaggle same GPU allocation T4x2, dtype and pip versions; Mac measurements historical only",
+    "gate152_owner": "A on acc1; C reuses evidence and does not duplicate"
+  },
+  "resumed_at": "2026-11-04T14:04:03+07:00",
+  "resume_history": [
+    {
+      "at": "2026-11-04T09:05:23+07:00",
+      "instruction": "tiếp tục việc của bạn, không cần dọn disk",
+      "disk_cleanup": false
+    }
+  ],
+  "external_gpu_jobs": [
+    {
+      "id": "v7-a-pub-asr2-trial-01",
+      "account": "acc3",
+      "status": "RUNNING",
+      "last_status_at": "2026-11-04T09:50:11+07:00",
+      "next_status_after": "2026-11-04T10:00:11+07:00",
+      "owner": "A",
+      "source": "outputs/autopilot-state.json",
+      "observed_at": "2026-11-04T10:00:52+07:00",
+      "do_not_duplicate": true,
+      "checked_by_C_at": "2026-11-04T09:50:38+07:00",
+      "query_owner": "C read-only; A retains execution ownership"
+    }
+  ],
+  "last_pushed_commit": "92056f3",
+  "v71": {
+    "C0": "Merged A v7.1 handoff a9fbb89; full557 tests and Ruff PASS; smoke already journaled once",
+    "C1": "complete: independently frozen candidate may compare with A control; same inputs, Tesla T4, dtype, runtime and pip required",
+    "C2": "Convolution diagnostic smoke20 RUNNING acc5; original failed before any sample; full152 remains blocked until operational smoke PASS.",
+    "C3": "trial executor A; do not duplicate",
+    "C4": "await qualified current BEST gate",
+    "C5": "Superseded by v7.2 shared acc1–acc7 claims; no account loans or returns.",
+    "asr2_smoke_verified_at": "2026-11-04T09:36:01+07:00",
+    "causal_conv1d_wheel": {
+      "checked_at": "2026-11-04T09:43:18+07:00",
+      "releases_checked": [
+        "v1.7.0",
+        "v1.6.2.post1",
+        "v1.6.2",
+        "v1.6.1.post4",
+        "v1.6.1.post3"
+      ],
+      "required": "cp313/cu13/torch2.11/linux_x86_64",
+      "matching_wheels": 0,
+      "action": "skip source build; existing FLA0.6.0 retained",
+      "source": "https://github.com/Dao-AILab/causal-conv1d/releases"
+    },
+    "latency_reporter": "ready; paired bootstrap1000 seed2026; strict lower>-1, timeout/P95 gain and empty/timeout/model guards; no BEST mutation",
+    "source_access_question": {
+      "asked_at": "2026-11-04T09:47:58+07:00",
+      "status": "answered-not-shared",
+      "required_action": "Share private ASR2 dataset from acc3 with acc2 view access; keep private",
+      "answered_at": "2026-11-04T09:49:17+07:00",
+      "user_answer": "Chưa chia sẻ"
+    },
+    "control_observed": {
+      "id": "v7-c-asr2-a152-01",
+      "account": "acc1",
+      "status": "COMPLETE",
+      "last_status_at": "2026-11-04T11:24:38+07:00",
+      "C_gate_audit": "outputs/kaggle/v7-c-asr2-a152-01/C-gate-report.json"
+    },
+    "heartbeat_checked_at": "2026-11-04T12:34:52+07:00",
+    "causal_conv1d_alternative": {
+      "implementation": "fla-core0.6.0 Triton convolution",
+      "source": "PyPI pinned MIT wheel",
+      "build_from_source": false,
+      "status": "awaiting-CUDA-check"
+    }
+  },
+  "account_policy": {
+    "before_every_push": "mkdir lock; no busy/unavailable claim; inventory idle; quota >= estimate+3h; select most remaining GPU hours; atomic claimed; unlock; push; lock to update status",
+    "lock_retry_seconds": 5,
+    "lock_wait_max_seconds": 120,
+    "stale_lock_seconds": 600,
+    "other_session_release": "exact kernel terminal COMPLETE/ERROR/CANCELLED and now > expected_end+30min; note in HANDOFF",
+    "priority": [
+      "A evaluation/control",
+      "B resume",
+      "C CUDA/public/Docker",
+      "B new variant"
+    ],
+    "wait_recheck_seconds": 600
+  },
+  "v72": {
+    "instruction_saved_exact": true,
+    "checked_at": "2026-11-04T10:09:30+07:00",
+    "local_paths_normalized": [
+      "acc6",
+      "acc7"
+    ],
+    "inventory_report": "outputs/kaggle/v7-c-v72-inventory/reconciliation.json",
+    "unclaimed_active_jobs_found": 0,
+    "C_active_claims": 1,
+    "onboarding_owner": "B for acc6/acc7 per shared claims; no duplicate CPU/GPU push by C",
+    "account_table": "kaggle/ACCOUNTS.md",
+    "status": "acc5 diagnostic smoke running; acc6 unavailable; v7.2 pool checked before push",
+    "onboarding_observed_at": "2026-11-04T10:39:25+07:00",
+    "external_weight_preflight": "outputs/kaggle/v7-c-asr2-fs1024-s20-02/preflight-final.json",
+    "external_weight_notebook_sha256": "eb00816f5d0e8afb8a6488bf3a99bf6d414c37447f73d698e406c91c62985203",
+    "weights_reuploaded": false
+  },
+  "prepared_candidates": {
+    "v7-c-asr2-flaconv-a152-01": {
+      "status": "blocked-parent-smoke-startup-error",
+      "preflight_layouts_passed": 4,
+      "conditions": [
+        "synthetic CUDA and smoke20 PASS",
+        "fresh v7.2 claim",
+        "same A control runtime and input152"
+      ],
+      "gpu_hours_estimate": 3.0
+    },
+    "v7-c-asr2-flaconv-s20-02": {
+      "status": "running",
+      "preflight_layouts_passed": 4,
+      "notebook_sha256": "c39bd2a8221d473c2c1cd4238a2a0c891d12b05ab5679c7de609466005b1346d",
+      "conditions": [
+        "Synthetic CUDA numerical checks PASS within300s",
+        "Fresh v7.2 claim with sufficient quota and readable source",
+        "Same T4x2 FP16 pip runtime as A control"
+      ],
+      "change": "Only startup exception handshake; preserve convolution/model/config/data; first run had0predictions and discarded startup cause"
+    }
+  },
+  "diagnostic_recovery": {
+    "job": "v7-c-asr2-flaconv-s20-02",
+    "at": "2026-11-04T12:34:52+07:00",
+    "cause": "Dataset status403 referred to a never-created dataset, not inaccessible source weights; owned inventory confirmed absent and source was readable.",
+    "dataset_created_private": true,
+    "notebook_private_verified": true,
+    "duplicate_kernel_checked": true,
+    "quota_remaining_at_claim": 27.05,
+    "weights_uploaded": false
+  },
+  "pipeline_01": {
+    "request": "outputs/handoff/pipeline-requests.json",
+    "status": "done",
+    "gate_passed": false,
+    "note": "Đã bàn giao theo ngoại lệ người dùng; chưa qua cổng timeout152. CPU2 và Kaggle smoke5 PASS; không chứng minh chất lượng A30.",
+    "checked_at": "2026-11-04T14:04:03+07:00",
+    "release": "outputs/release/pipeline-01",
+    "smoke_job": "v73-c-pipeline01-s5-01",
+    "preflight_layouts": 4,
+    "cpu2": {
+      "samples": 2,
+      "passed": true,
+      "model_loaded": false
+    },
+    "image_id": "sha256:7b5dd5ed94a7c04f5773ee0be80849e922e7f0e790256e8fc3730bca5feac8f4",
+    "archive": "outputs/release/pipeline-01/pipeline-01-chua-qua-cong-timeout.tar",
+    "archive_sha256": "9c7c7599efeff054036f5af16fefefb40e67583bc3587405005a9276e34cfa19",
+    "archive_bytes": 13506831360,
+    "completed_at": "2026-11-04T14:37:55+07:00",
+    "kaggle_smoke_passed": true,
+    "kaggle_smoke": {
+      "job": "v73-c-pipeline01-s5-01",
+      "samples": 5,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "format": "PASS"
+    },
+    "verification": "outputs/release/pipeline-01/verification.json",
+    "readme": "outputs/release/pipeline-01/README.md",
+    "sha256_manifest": "outputs/release/pipeline-01/SHA256SUMS",
+    "completion_commit": "92056f3"
+  },
+  "pipeline_instruction_source": "research/lifemate/codex-v7.3-C-addon.md",
+  "v8_handoff": {
+    "at": "2026-11-04T15:09:11+07:00",
+    "owner": "P",
+    "instruction_source": "research/lifemate/codex-v8-P.md (repo chính)",
+    "C_session_ended": true,
+    "remote_jobs_preserved": true,
+    "claims_unchanged": true,
+    "job": "v7-c-asr2-flaconv-s20-03",
+    "remote_status_from_shared_state": "COMPLETE",
+    "remote_status_checked_by_P_at": "2026-11-04T15:05:01+07:00",
+    "C_did_not_duplicate_poll_download_or_journal": true,
+    "handoff": "research/lifemate/HANDOFF-deploy.md"
+  }
+}

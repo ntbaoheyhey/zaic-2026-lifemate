@@ -1,0 +1,12 @@
+failed to connect to the docker API at unix:///Users/bao/.docker/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /Users/bao/.docker/run/docker.sock: connect: no such file or directory
+{"time": "2026-11-05T19:00:39+07:00", "pid": 16062, "status": "error-review-required", "model_loaded": false, "expected_current_R_job": "v11-r5-step4-h150-e5-30s-01", "deadline": "2026-11-05T19:45:39+07:00", "started_at": "2026-11-05T19:24:10+07:00", "error": "CalledProcessError: Command '['docker', 'image', 'inspect', 'sha256:0a32fa680f82e581b8c367e4f346f7080b6bf214f15f23a635f1699006b8d22b']' returned non-zero exit status 1.", "finished_at": "2026-11-05T19:24:12+07:00"}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v11-p/pipeline03-release-window-01.local.py", line 63, in <module>
+    fallback=json.loads(subprocess.check_output(['docker','image','inspect',prior['image']['Id']],text=True))[0]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['docker', 'image', 'inspect', 'sha256:0a32fa680f82e581b8c367e4f346f7080b6bf214f15f23a635f1699006b8d22b']' returned non-zero exit status 1.

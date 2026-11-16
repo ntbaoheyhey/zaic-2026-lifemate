@@ -1,0 +1,53 @@
+{
+  "time": "2026-11-05T14:41:44+07:00",
+  "job": "v11-p-retrieval-a152-01",
+  "status": "prepared-unqualified-not-staged",
+  "requires": "Verified terminal152 MMRaudio live report and audio_to_kaggle_pass; preserveE5BESTpins; no fabricated evidence. FinalCPU2/preflight4, freshactualquota/sourceaccess,atomicclaim beforepush.",
+  "command": [
+    ".venv-full/bin/python",
+    "scripts/prepare_retrieval_audio.py",
+    "--control",
+    "outputs/kaggle/v9-p-main-control-source-01",
+    "--export-metadata",
+    "outputs/kaggle/v8-r-main-merge-fp16-02/results/merged-llm-fp16",
+    "--best",
+    "outputs/v11-p/p3-best-fp16-01.json",
+    "--output",
+    "outputs/kaggle/v11-p-retrieval-a152-01",
+    "--job-id",
+    "v11-p-retrieval-a152-01",
+    "--kernel-source",
+    "gianghuongtruong/notebook-zaic26-v8-r-main-merge-fp16-02",
+    "--asr-source",
+    "outputs/kaggle/v9-p-main-control-source-01/asr-source.json",
+    "--runtime-reference",
+    "outputs/kaggle/v9-p-main-control-source-01/runtime-reference.json",
+    "--qualification",
+    "outputs/v11-p/mmr-qualified-arms-01.json",
+    "--arm",
+    "main-mmr-quota"
+  ],
+  "qualification_source": "outputs/v11-p/v11-p-main-mmrquota-audio152-01.score.json",
+  "copy_only": [
+    "qualification"
+  ],
+  "arms": [
+    "main-e5",
+    "main-mmr-quota"
+  ],
+  "model_loads_per_notebook": 1,
+  "scorer_command": [
+    ".venv-full/bin/python",
+    "scripts/score_retrieval_audio.py",
+    "--results",
+    "outputs/kaggle/v11-p-retrieval-a152-01/results",
+    "--job",
+    "outputs/kaggle/v11-p-retrieval-a152-01",
+    "--root",
+    "../../../Downloads/train+public_test",
+    "--manifest",
+    "outputs/dev-ab.json",
+    "--output",
+    "outputs/v11-p/v11-p-retrieval-a152-01.score.json"
+  ]
+}

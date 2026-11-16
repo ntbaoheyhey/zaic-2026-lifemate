@@ -1,0 +1,663 @@
+{
+  "time": "2026-11-06T12:14:36+07:00",
+  "ticket": "T-041",
+  "summary": "outputs/v13-eng/t041-launch-01/terminal-summary.json",
+  "summary_sha256": "fb5f906205197dc0e669a23d6924b385b94d309ae23fb7261f48f33c4f4733a0",
+  "receipt_sha256": "63d44ba0075141b306e71c81d29477f128e02f72d07f22a1353c1c7d40ce35d0",
+  "collector_freeze_sha256": "6a506fec95a7e6e8d2b702752347ca5867dba64535b95fdc901d5a2422584627",
+  "metrics": {
+    "status": "KernelWorkerStatus.ERROR",
+    "classification": "incomplete_or_failed",
+    "component_classification": "incomplete_or_failed",
+    "complete": false,
+    "files": 24,
+    "bytes": 16102234,
+    "gpu_h": 0.3951777777777785,
+    "installer_error": {
+      "type": "ValueError",
+      "message": "Isolated subprocess failed: component-child"
+    },
+    "wrapper_error": {
+      "type": "ValueError",
+      "message": "Complete isolated provenance gate failed"
+    },
+    "final_provenance_error": {
+      "type": "ValueError",
+      "message": "Final isolated provenance gate failed"
+    },
+    "final_source_error": null,
+    "component_error": null,
+    "routes": 0,
+    "comparisons": [],
+    "failed_checks": [
+      "installer_complete",
+      "wrapper_complete",
+      "exit_success",
+      "complete_report",
+      "before_accepted",
+      "before_active_origins",
+      "after_accepted",
+      "after_active_origins"
+    ],
+    "boundaries": {
+      "preimport": {
+        "accepted": true,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 0,
+        "mappings": 0,
+        "refusals": {
+          "metadata": [],
+          "modules": [],
+          "mappings": []
+        }
+      },
+      "before": {
+        "accepted": false,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 855,
+        "mappings": 35,
+        "refusals": {
+          "metadata": [],
+          "modules": [
+            {
+              "name": "torch._C._acc",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._aoti",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._cpu",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._cudart",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._cudnn",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._cusparselt",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._distributed",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._dynamo",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._dynamo.autograd_compiler",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._dynamo.eval_frame",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._dynamo.guards",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._dynamo.utils",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._export",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._export.pt2_archive_constants",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._fft",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._functionalization",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._functorch",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._instruction_counter",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._itt",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._jit",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._jit_tree_views",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._lazy",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._lazy_ts_backend",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._linalg",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._monitor",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._nativert",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._nested",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._nn",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._nvtx",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._onnx",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._profiler",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._return_types",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._sparse",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._special",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._te",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._verbose",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C.cpp",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C.cpp.nn",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._VF",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            }
+          ],
+          "mappings": []
+        }
+      },
+      "after": {
+        "accepted": false,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 855,
+        "mappings": 35,
+        "refusals": {
+          "metadata": [],
+          "modules": [
+            {
+              "name": "torch._C._acc",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._aoti",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._cpu",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._cudart",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._cudnn",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._cusparselt",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._distributed",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._dynamo",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._dynamo.autograd_compiler",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._dynamo.eval_frame",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._dynamo.guards",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._dynamo.utils",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._export",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._export.pt2_archive_constants",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._fft",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._functionalization",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._functorch",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._instruction_counter",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._itt",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._jit",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._jit_tree_views",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._lazy",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._lazy_ts_backend",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._linalg",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._monitor",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._nativert",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._nested",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._nn",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._nvtx",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._onnx",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._profiler",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._return_types",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._sparse",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._special",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._te",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C._verbose",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C.cpp",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._C.cpp.nn",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            },
+            {
+              "name": "torch._VF",
+              "path": null,
+              "error": {
+                "message": "Unknown dynamic object without origin"
+              }
+            }
+          ],
+          "mappings": []
+        }
+      }
+    },
+    "startup": {
+      "preimport": {
+        "accepted": true,
+        "kind": "reviewed_early_failure",
+        "errors": [],
+        "complete_observation": true
+      },
+      "before": {
+        "accepted": true,
+        "kind": "reviewed_early_failure",
+        "errors": [],
+        "complete_observation": true
+      },
+      "after": {
+        "accepted": true,
+        "kind": "reviewed_early_failure",
+        "errors": [],
+        "complete_observation": true
+      }
+    },
+    "actual_child_startup_accepted": true
+  },
+  "claim_closed": true,
+  "source_commit": "c5f6a5d",
+  "readiness_granted": false,
+  "model_or_targets": false,
+  "limitations": [
+    "Synthetic component only; no full-model cause or readiness",
+    "No training or BEST decision",
+    "Timings include observer/hash/profiler overhead"
+  ],
+  "next": "ARCH independent terminal review and separate prospective ticket decision"
+}

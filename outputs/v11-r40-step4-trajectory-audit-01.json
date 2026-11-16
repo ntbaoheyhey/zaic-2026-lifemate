@@ -1,0 +1,144 @@
+{
+  "time": "2026-11-05T12:55:52+00:00",
+  "status": "complete",
+  "samples": 150,
+  "call_relations": {
+    "identical": 148,
+    "candidate_longer_prefix": 1,
+    "candidate_shorter_prefix": 1
+  },
+  "generation_relations": {
+    "identical": 146,
+    "candidate_longer_prefix": 1,
+    "candidate_shorter_prefix": 3
+  },
+  "changed_state_hashes": 1,
+  "state_fixed": 0,
+  "state_regressed": 0,
+  "changed_rows": [
+    {
+      "id": "train_0203",
+      "calls_relation": "candidate_longer_prefix",
+      "model_output_relation": "candidate_longer_prefix",
+      "state_hash_identical": true,
+      "control_state_match": false,
+      "candidate_state_match": false,
+      "delta": 0.0,
+      "arms": {
+        "control": {
+          "call_count": 6,
+          "tool_names": [
+            "bill_payment.list_bills",
+            "ewallet.get_balance",
+            "bill_payment.pay",
+            "bill_payment.pay",
+            "bill_payment.pay",
+            "bill_payment.pay"
+          ],
+          "score": 0.0,
+          "call_f1_ignoring_state": 0.36363636363636365,
+          "matched_calls": 2,
+          "stop_reason": "generation_budget_stop",
+          "elapsed_seconds": 27.0029,
+          "last_budget_guard": {
+            "step": 6,
+            "not_executed": "insufficient generation time",
+            "remaining_seconds": 2.9974529159953818,
+            "min_generation_seconds": 3.0,
+            "executed_call_count": 6
+          }
+        },
+        "step4": {
+          "call_count": 7,
+          "tool_names": [
+            "bill_payment.list_bills",
+            "ewallet.get_balance",
+            "bill_payment.pay",
+            "bill_payment.pay",
+            "bill_payment.pay",
+            "bill_payment.pay",
+            "contacts.search"
+          ],
+          "score": 0.0,
+          "call_f1_ignoring_state": 0.5,
+          "matched_calls": 3,
+          "stop_reason": "generation_budget_stop",
+          "elapsed_seconds": 28.3755,
+          "last_budget_guard": {
+            "step": 7,
+            "not_executed": "insufficient generation time",
+            "remaining_seconds": 1.62489758300012,
+            "min_generation_seconds": 3.0,
+            "executed_call_count": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "train_0226",
+      "calls_relation": "candidate_shorter_prefix",
+      "model_output_relation": "candidate_shorter_prefix",
+      "state_hash_identical": false,
+      "control_state_match": false,
+      "candidate_state_match": false,
+      "delta": 0.0,
+      "arms": {
+        "control": {
+          "call_count": 6,
+          "tool_names": [
+            "bill_payment.list_bills",
+            "banking.get_balance",
+            "banking.list_beneficiaries",
+            "banking.transfer",
+            "banking.transfer",
+            "banking.transfer"
+          ],
+          "score": 0.0,
+          "call_f1_ignoring_state": 0.7272727272727273,
+          "matched_calls": 4,
+          "stop_reason": "generation_budget_stop",
+          "elapsed_seconds": 28.4892,
+          "last_budget_guard": {
+            "step": 7,
+            "not_executed": "insufficient generation time",
+            "remaining_seconds": 1.5119578760059085,
+            "min_generation_seconds": 3.0,
+            "executed_call_count": 6
+          }
+        },
+        "step4": {
+          "call_count": 5,
+          "tool_names": [
+            "bill_payment.list_bills",
+            "banking.get_balance",
+            "banking.list_beneficiaries",
+            "banking.transfer",
+            "banking.transfer"
+          ],
+          "score": 0.0,
+          "call_f1_ignoring_state": 0.6,
+          "matched_calls": 3,
+          "stop_reason": "generation_budget_stop",
+          "elapsed_seconds": 29.4314,
+          "last_budget_guard": {
+            "step": 6,
+            "not_executed": "insufficient generation time",
+            "remaining_seconds": 0.5689292509998722,
+            "min_generation_seconds": 3.0,
+            "executed_call_count": 5
+          }
+        }
+      }
+    }
+  ],
+  "input_sha256": {
+    "outputs/v11-r5-step4-h150-comparison-01.json": "be7018f8f5c5fd8c7255fa099e327a71852dea34498191d773cc9f5ee60aee82",
+    "outputs/v11-r5-main-h150-complete-01/predictions.jsonl": "4903cd74156eecb68bf69a244d5efa5c1bf54eb61fa84139dcca1e658df64f88",
+    "outputs/v11-r5-step4-h150-e5-30s-01.jsonl": "e90a3c91d88d2ed053902175cbb1878f9f71d80e75614dd96ba49cc33330fea6",
+    "outputs/v11-r5-main-h150-complete-01/traces.jsonl": "5d8e9b43a16c2bb6e533c9733bf4aacd57745caeaa3bbedc641ce666f77c707b",
+    "outputs/v11-r5-step4-h150-e5-30s-01.traces.jsonl": "9d33bc47c68b0f9538f11d911c7157d11cdb6be63d64b475bfce919224cbd23b",
+    "outputs/v11-r5-main-h150-complete-01/metrics.json": "6a7e6310d3bfed4e55fdd654ff99a8e8da15faafb29518a8e24926874beedec3",
+    "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r40-step4-trajectory-audit-01.py": "71bc1dbb059b6171d031a3c65a50ba81925d55bb546425a285569100e75ffd85"
+  },
+  "scope": "Completed step4/control150 only. Prefix-length differences ending at generation-budget guard do not establish learned tool/argument changes; no causal timing claim. State hash equality is distinct from correct-state indicator. Frozen score gate unchanged."
+}

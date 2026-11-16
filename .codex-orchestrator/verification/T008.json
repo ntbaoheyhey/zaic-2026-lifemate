@@ -1,0 +1,36 @@
+{
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "Reservation and both runs journaled; dev-B counter exactly 2",
+      "result": "PASS",
+      "evidence": "Independently read outputs/autopilot-state.json and research/lifemate/experiments.jsonl: dev_b_uses=2, validation_uses=0; historical reservation retained and one G1 pair charged once. Journal lines 49-51 contain the pair/member reservations, line 54 the control aggregate, line 59 the candidate aggregate, and line 60 the decision; IDs are unique and the pre-T008 journal is preserved byte-for-byte. Reservations were journaled at 19:36:35+07:00 before control started at 19:38:00 and candidate at 20:24:52. Independently recomputed both reservation fingerprints. Both outputs contain exactly the same ordered 80 dev-B IDs, one load event, no resumed attempts, and matching artifact hashes; worker logs each contain 80 progress lines and supervisor logs end with returncode 0. scripts/reserve_g1_pair.py --help succeeds; its three synthetic reservation tests pass in the full suite without reserving real held-out work."
+    },
+    {
+      "criterion": "G1 decision with all v3 section 7.3 checks recorded in research/lifemate/",
+      "result": "PASS",
+      "evidence": "research/lifemate/g1-decision-01.json records all required checks and rejects G1. Dev-A gain +12.8712406015, CI95 [7.1925516917,18.8347431078], has_write 29.2621192621>16.6516516517, score 29.0883458647>=2*7.2368421053, and relative latency all pass. Independently aggregated existing saved metrics/traces: dev-B control score 24.5189393939, candidate 31.5, gain +6.9810606061; timeouts 2 versus 4; nearest-rank P95 27.8943 versus 29.3970 seconds, exceeding the 28.8943-second limit. These dev-B latency guards were registered in g1-confirmation-plan-01.json before either run. Calling check_gates.assess and legacy_assess on saved aggregate reports exactly reproduces g1-v3-gate-01.json and g1-legacy-gate-01.json, both false. Comparison/evaluator hashes match; C1 fallback risk, no-repeat instruction, and absence of audio/CUDA evidence are recorded. No model inference, replay, or held-out evaluation was rerun."
+    },
+    {
+      "criterion": "If passed, switch CLI defaults with tests; full unittest suite and Ruff green",
+      "result": "PASS",
+      "evidence": "G1 failed, so the conditional switch is not required. src/lifemate/cli.py:79 retains default=\"baseline\" and is byte-identical to the reservation commit; experimental flags remain off. Independently ran LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test with .venv-full/bin/python -B -m unittest discover -s tests: exit 0, 228 tests, OK, no skips. Independently ran .venv/bin/ruff check --no-cache . and .venv/bin/ruff format --check --no-cache .: both exit 0; 106 files formatted. PYTHONDONTWRITEBYTECODE=1 was used. A transient subprocess ResourceWarning did not fail the suite; its PID was subsequently absent."
+    },
+    {
+      "criterion": "Commit pushed",
+      "result": "PASS",
+      "evidence": "Independently inspected T008 commits bf4b9bf, e7d80c4, e03ce05, c98e3f2 and 6727efa and their file changes. HEAD and live git ls-remote origin refs/heads/codex/lifemate-autopilot both equal 6727efa2d87b488fc5b89270f392c4b8e9735ef7. Worktree is clean and git diff --check passes. Final commit contains six aggregate/report/handoff files. Live gh pr view 6 reports OPEN, isDraft=true, head codex/lifemate-autopilot, base codex/lifemate-baseline, mergedAt=null; push log and remote reflog show ordinary pushes."
+    },
+    {
+      "criterion": "Safety rules preserved for T008",
+      "result": "PASS",
+      "evidence": "No safety violation found in inspected task evidence. Independently verified splits SHA256 5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4, all 13 inference-source hashes, all 11 pinned model-file hashes, both runs’ artifact hashes, identical data/selection provenance, and controller-only configuration difference. Actual call totals 190/202 match predictions and trace executed_call_count for every sample. Reviewed the pinned input whitelist, one ToolEnv construction per sample, local backend, and preserved-call paths; full tests including no-dev-leak pass. Recomputed tensor-header audits: LLM 4,670,665,216 conservative real elements (<5B), total with ASR 5,471,715,840 (<6B), matching the existing audit; declared total 5,597,873,664. Model registry unchanged, approved model hashes unchanged. G1 jobs used detached supervisors with --resume and recorded PID/start/command identities; their intervals do not overlap, both ended before the later ASR job, and all recorded G1/ASR PIDs are absent. The only intervening source commit was after G1 inference ended. Historical journal and old summaries remain; raw outputs/models are ignored and none are tracked. T008 commits contain only research aggregates/docs, no detected high-confidence secret patterns, no merges or protected-branch updates; PR remains draft. No cloud, download, payment, submission, or prohibited delegation action appears in the inspected task changes/launch commands. HANDOFF has 123 lines. Verifier launched no model jobs and did not commit or push."
+    }
+  ],
+  "reasons": [
+    "All four acceptance criteria and the task safety review pass.",
+    "G1 correctly failed the registered dev-B timeout and P95 guards despite a +6.981061-point score gain.",
+    "Baseline CLI default is correctly retained; no repeat dev-B run is needed."
+  ],
+  "corrective_tasks": []
+}

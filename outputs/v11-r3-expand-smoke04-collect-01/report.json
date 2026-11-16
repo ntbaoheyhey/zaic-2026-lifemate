@@ -1,0 +1,35 @@
+{
+  "time": "2026-11-05T07:00:04+00:00",
+  "job": "v11-r3-expand-smoke-04",
+  "sources": 2,
+  "tasks": 8,
+  "full_success_rollouts": 3,
+  "timeouts": 0,
+  "execution_errors": 0,
+  "actual_calls": 41,
+  "kept_unique_trajectories": 1,
+  "non_gold_needing_semantic_review": 0,
+  "input_and_observation_replay_verified": true,
+  "pip_evidence_supplement": {},
+  "details": [
+    {
+      "id": "train_1050:r3:2",
+      "exact_gold_calls": true,
+      "row_sha256": "cec6b1f65a0aeb03c4b691299e2f532b621dfb0effee7810f350ad42d68889ad"
+    }
+  ],
+  "input_sha256": {
+    "outputs/kaggle/v11-r3-expand-smoke-04/generation.json": "1629b846c8cbb6e1cca26fa0f6c146a85c702ce95f71811bb4d91c276b9bd287",
+    "outputs/kaggle/v11-r3-expand-smoke-04/tasks.jsonl": "203436cbaaa6a22ca6d66ef817f48199c31d94163b27ae97f32d731eb6d62c95",
+    "outputs/kaggle/v11-r3-expand-smoke-04/results/generation/run.json": "6a62337a9f1a797060be4b56568d6baae2ab0770ec53010287b16be064c2bdb4",
+    "outputs/kaggle/v11-r3-expand-smoke-04/results/generation/rollouts.jsonl": "477be4101d0a94e9c34a8522dee6cc80edc4166bad5bfbd3f5c9785d7dba94ce",
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/v8-r-agent-heldout-150-01/manifest.json": "ca2993b8de320c014c00501c1304e52319579894b970c28dcfedc60ac3e3fa3e"
+  },
+  "files_sha256": {
+    "outputs/v11-r3-expand-smoke04-collect-01/scored-rollouts.jsonl": "b8b4da91e7af28ad58dc49c4f4f54986d58419f07cfba0147d3794c6b42d80e9",
+    "outputs/v11-r3-expand-smoke04-collect-01/stripped-trajectories.jsonl": "a2a9bc26515bbfbd96e7306c88010f07cdc77746dedb634b469bd0511321a443"
+  },
+  "scope": "CUDA TRAIN data yield only; no CUDA greedy control, no Mac/T4 paired gain; non-gold targets require pinned semantic review before SFT"
+}

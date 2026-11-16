@@ -1,0 +1,96 @@
+{
+  "time": "2026-11-05T21:33:20+07:00",
+  "source_report": "outputs/v11-p/research59-r3-pool-01.json",
+  "source_report_sha256": "b318eeffcd0d614ee74bafcfdba68894373dde297d7c52cf3d8d6eaaf81c502b",
+  "script_sha256": "572d76aa76d30b75160d2f3b1d288df62ff958553072ed446790245c0afbe3cd",
+  "details": [
+    {
+      "source_id": "train_0744",
+      "r3_trajectory": "train_0744:r3:2",
+      "changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "body",
+          "kind": "other_text"
+        },
+        {
+          "tool": "tasks.add",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "all_other_actions_and_arguments_identical": true
+    },
+    {
+      "source_id": "train_0744",
+      "r3_trajectory": "train_0744:r3:3",
+      "changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "body",
+          "kind": "other_text"
+        },
+        {
+          "tool": "tasks.add",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "all_other_actions_and_arguments_identical": true
+    },
+    {
+      "source_id": "train_0744",
+      "r3_trajectory": "train_0744:r3:4",
+      "changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "body",
+          "kind": "other_text"
+        },
+        {
+          "tool": "tasks.add",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "all_other_actions_and_arguments_identical": true
+    }
+  ],
+  "summary": {
+    "matched_trajectories": 90,
+    "sources": 60,
+    "same_tool_multiset": 90,
+    "identical_action_sequence": 1,
+    "reorder_only": 6,
+    "changed_text_arguments": 83,
+    "changed_field_occurrences": 96,
+    "unclassified_changes": 0,
+    "changed_numeric_fields": 0,
+    "changed_id_fields": 0,
+    "changed_date_fields": 0
+  },
+  "all_changed_fields": {
+    "chat_ott.send_message.content": 22,
+    "sms.send.content": 5,
+    "reminders.create.content": 10,
+    "email.create_draft.body": 10,
+    "email.create_draft.subject": 7,
+    "tasks.add.title": 8,
+    "notes.create.content": 14,
+    "home_automation.create_rule.title": 8,
+    "ride_hailing.book.dropoff": 2,
+    "shopping_list.add.name": 2,
+    "video_meeting.create.title": 1,
+    "notes.create.title": 5,
+    "notes.append.content": 1,
+    "alarm.create.label": 1
+  },
+  "limitations": [
+    "Recorded replay hash equality is not a new replay or model gain",
+    "Exact action/field taxonomy is not semantic usefulness",
+    "No changed witness, sampler, data recipe, threshold or training",
+    "No inference about all R3/R4 data or semantic correctness of textual variations"
+  ],
+  "model_loaded": false,
+  "R_files_modified": false
+}

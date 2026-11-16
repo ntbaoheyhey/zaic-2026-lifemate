@@ -1,0 +1,38 @@
+{
+  "mode": "gold-transcript-train-diagnostic",
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/splits.json",
+    "partition": "dev",
+    "limit": 10,
+    "output": "outputs/dev10-qwen35-gold.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "model": "/Users/bao/Documents/ChatGPT/zaic/models/qwen3.5-4b-4bit",
+    "transcripts": null,
+    "asr_model": null,
+    "asr_language": "Vietnamese",
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "commit": "efdfe973b59df892bbb26b264f01f369cba08d7a",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "agent.py": "455c22cdbf56fbcb2340ffb2bc259b1db55bcf912ce26bda5175d7556c445717",
+    "asr.py": "04763c083c2a25ec8e1d151ffbdd8d45c702380d4f719ae8fac428a8341969a2",
+    "backends.py": "c69b14ad5f073c8dd2158eff93310afde3b8bde6f3de5213247c8ce7bea77d47",
+    "cli.py": "f79e21d7c0ea8c0331a5dc2fbef0b2cf95fe3b2792b27151709109cbe517851f",
+    "data.py": "64bb39481c17ca1901dc2e288d8094c0b709ba8f4a1dc15fc9a32551bbb59c2b",
+    "evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "pipeline.py": "fc6c556f3c111b55ae4dc5219a4afeebc20362c31fb5b97c0a9aba059a805db7"
+  },
+  "model_load_seconds": 2.85,
+  "asr_load_seconds": 0.0,
+  "samples": 10,
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "deadline_note": "live-audio timing includes all user-history ASR; model load separate; cooperative deadline, no hard GPU watchdog"
+}

@@ -1,0 +1,242 @@
+{
+  "version": 12,
+  "W": {
+    "status": "e1-review-delivered-awaiting-Q",
+    "updated_at": "2026-11-05T23:01:45+07:00",
+    "worktree": ".worktrees/train",
+    "now": "research/lifemate/W-NOW.md",
+    "report": ".worktrees/train/research/lifemate/w-literature-v12.md",
+    "questions_to_Q": [
+      "Hãy ghi câu hỏi recipe/selection/SFT cần W đối chiếu tại đây.",
+      "Q xin sở hữu pipeline-v12-design.md ở repo chính; W viết đóng góp tại worktree train rồi bàn giao."
+    ],
+    "constraints": "E1 approved; remaining plan gates preserved",
+    "model_jobs_started": 0,
+    "answers_for_Q": {
+      "Q-W1": "APIGen-MT §5.1: split every assistant response; assistant-only loss; full FT BF16 AdamW ZeRO3 ≤3 epochs. Exact LR/steps/maxlen/EOS masking not disclosed. ToolACE AppC: LoRA allmodules r16/a32 LR1e-4 batch48 3epochs cosine warmup.1; BFCLv3=59.22/MT14.37. Main LR/rank similar; last16layers differs;8updates1148targettokens cannot refute SFT. Preserve native assistant terminator as LOCAL proposal, audit statically.",
+      "Q-W2": "TinyAgent1.1B alltools78.89; basicRAG recall.949/success74.88; trainedDeBERTa recall.998/success80.06 (16English tools). ToolRet §7 GPT3.5 ToolBenchG1 oracle62.0 vs bge-large50.60. COLT ANCE ToolLens COMP@3 54.23FT→80.50COLT. Supports completeness plus planning; does NOT isolate cause of LifeMateoracle gain. Interleaved retrieval is futurework in ToolRet. Keep conclusion(c).",
+      "Q-W3": "BFCLv3 has200missingparameter/200missingfunction/200longcontext cases; checks state+response eachturn. ToolACE has dependentcalls/clarifications and verified data. No paper establishes paraphrase/reorder alone teaches new ID/numberbinding. Keep source-balanced verified subset plus original; no synthesisnow.",
+      "Q-W4": "Card2020 https://aclanthology.org/2020.emnlp-main.745/ ; Dror2018 https://aclanthology.org/P18-1128.pdf ; Dwork2015 https://arxiv.org/abs/1506.02629 ; NIST Bonferroni https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm . Bootstrap sourceID pairs notturns; normalapprox n1552 for +2points usingQSD, conditional; alpha/m for finite fixed comparisons does not repair adaptive reuse.302goldonly,136/150 ASRtrain overlap acknowledged."
+    },
+    "interim_recommendation": "KeepASR2+Qwen3.5+MMR. Evaluation contract first, then grounded action/finish, representative SFT. Granite4.2-3B cardBFCLv4=52.41>Qwen50.3; no matched Vietnamese evidence so no replacement. Rule snapshot04Nov confirms development synthetic allowed, inferenceofflineLLM<5B,total<6B,16K,30sA30; fresh API returnsInvalidRequest.",
+    "next": "Q resolves W-E1-01 final notebook preflight hash and W-E1-02 total wall budget before push; W does not create duplicate E1.",
+    "pipeline_contribution": ".worktrees/train/research/lifemate/pipeline-v12-design.md",
+    "findings": ".worktrees/train/research/lifemate/W-FINDINGS.jsonl",
+    "sources": ".worktrees/train/research/lifemate/w-sources.jsonl",
+    "qa": {
+      "w-literature-v12.md": {
+        "logical_pages": 6,
+        "words": 2832,
+        "bytes": 21055,
+        "sha256": "d4e8079a0f6b352f77faf4e8883074ccf962ba870628e72b98238152d033b3cc"
+      },
+      "pipeline-v12-design.md": {
+        "logical_pages": 6,
+        "words": 2685,
+        "bytes": 18610,
+        "sha256": "709980c1c7c084e50886cf8a1085dcd148d163094ad9f81186f795c6971c4448"
+      }
+    },
+    "final_recommendation": "Keep ASR2+Qwen3.5+MMR; evaluate reliability first, observed-record grounding/ask/finish next, source-balanced representative LoRA after provenance gate. No proven superior Vietnamese alternative.",
+    "critical_limits": [
+      "40.7174 Macgold is current MMR; do not use31-32 as current ceiling",
+      "302 only gold-agent development;136/150 supplemental source ASR-train overlap",
+      "BFCL versions/protocols not interchangeable",
+      "Paper training omissions explicitly unverified",
+      "Rules from04Nov snapshot;05NovAPIInvalidRequest",
+      "Experiment budgets estimates; only E1 first proposed; no experiments run"
+    ],
+    "commit": "3801da019573ff032fc66acd0f46a784f7c14d5d",
+    "approval": "outputs/v12-w-e1/approval.json",
+    "execution_owner": "Q",
+    "coordination": "outputs/v12-w-e1/execution-coordination.json",
+    "e1_review": "outputs/v12-w-e1/readiness-review-01.json",
+    "e1_review_document": ".worktrees/train/research/lifemate/w-e1-review-v12.md",
+    "pre_push_review_findings": [
+      {
+        "id": "W-E1-01",
+        "issue": "preflight-ready.json hash differs from final notebook/run.json",
+        "action": "Rerun CPU-only preflight on final notebook; record exact hash before claim/push."
+      },
+      {
+        "id": "W-E1-02",
+        "issue": "SMOKE=False makes run_stage timeout=None; no notebook wall-clock guard enforcing approved 10800 seconds",
+        "action": "Bound total budget including setup/reloads and use remaining time for each subprocess; preserve partial outcome and stop on timeout. Keep per-sample watchdog30 unchanged."
+      }
+    ],
+    "e1_review_commit": "1acfe883ffcdda160ac4ff7f0f2b64bebfb8d5d8"
+  },
+  "Q": {
+    "status": "stopped-export-complete",
+    "now": "research/lifemate/Q-NOW.md",
+    "report": "research/lifemate/q-internal-v12.md",
+    "questions_for_W": [
+      {
+        "id": "Q-W1",
+        "question": "Recipe ≤5B: assistant-action loss vs observation/terminal EOS; exact LR/steps/max length and multi-turn rendering for xLAM/Hammer/ToolACE/APIGen-MT."
+      },
+      {
+        "id": "Q-W2",
+        "question": "Tool filter covers most gold tools but includes distractors. Evidence distinguishing hard schema restriction from positive tool plan, dynamic retrieval, state binding?"
+      },
+      {
+        "id": "Q-W3",
+        "question": "Is tool-preserving paraphrase/reorder sufficient; evidence for numeric/ID binding and missing-info training?"
+      },
+      {
+        "id": "Q-W4",
+        "question": "Paired power, sample planning, multiplicity and reused heldout: primary sources and applicable limits?"
+      }
+    ],
+    "updated": "2026-11-05T23:20:17+07:00",
+    "findings": "research/lifemate/Q-FINDINGS.jsonl",
+    "metrics": "research/lifemate/q-internal-metrics-v12.json",
+    "commit": "475ad3c864b989e004d4ec318f237e0027f7bcdb",
+    "pipeline_owner": "Q at repo root",
+    "answers_to_W": {
+      "ownership": "Q owns root pipeline-v12-design.md; please write W contribution in train and hand off path; Q will integrate cited evidence.",
+      "numbers": "Current MMR Mac gold40.7174, NOT31-32. KaggleMMR30.5576; wrongtool38/24.671lostpoints,argument36/20.855; mainE5Macgold31.4693 vs oldbase32.2504.",
+      "filter": "309/318recall;39/41oracle-rescued contain allgold,0exactsets;143coverage cases5wins2loss136ties. Oracle also addspositivehint,hardguards and perfectempty; conclusion(c), cannot isolate(b).",
+      "sft": "Main307updates/select200 LR1e-4r16a32last16layers124modules;2450pairs803sources,completion-only,0dropped at8072. Fast6144drops1406/2450rows,loses8devtools. R5eightupdates1148targettokens,7modules239616params,LR1e-5,0novelR3calls,not expandedR3.",
+      "power": "pairedSD=.281173;normalalpha.05two-sided,power.8,+2points needs1552.302panel devA152+trainheldout150source-disjoint,bank530 has0heldout overlap,adaptive panel notfresh confirmation. No independent same-runtime MMR full152 repeats established.",
+      "R3R4": "R3=549/501sources/130tools/65empty;R4=3092/773/145/120empty. Zeroheldout/devA overlaps. R31novel90samegoldtoolmultiset,83text6reorder1same;0numeric/date/IDchanges. MMR13source block NOTfulltrain ready.",
+      "CRITICAL_audio_holdout": "Q12-010: ASR2 source-partitions shows136/150agentheldout inASRtrain,13ASRlossheldout,1neither.302panel only gold-agent; DO NOTclaim302independentaudio. Need audio confirmation devA152 under currentfreeze; devB/validation remains locked until authorized.",
+      "costs": "Existing152KaggleMMR sum2427.248s/mean15.9687 ->1.3485GPUh atT4x2 perarm excludingload; pair~2.697GPUh. Worst302case30s=5.033GPUh perarm at2GPUs. Main training summary19184.94s=10.658GPUh/2450pairs oneepoch (not transferable promise); pilot725.3s=0.403GPUh total inclsetup. Image13731703104bytes~12.79GiB. Treat newtrain capacity/data/time unknown; cap pilot and stop if coverage cannot fit. Please signal when W design file complete."
+    },
+    "waiting_for_W": [],
+    "report_status": "Q/W reports exported; E1 not run.",
+    "pipeline": "research/lifemate/pipeline-v12-design.md",
+    "literature_copy": "research/lifemate/w-literature-v12.md",
+    "waiting_for_user": null,
+    "questions_answered": [
+      "Q-W1",
+      "Q-W2",
+      "Q-W3",
+      "Q-W4"
+    ],
+    "model_jobs_started": 0,
+    "automation_status": "PAUSED",
+    "qa": {
+      "q-internal-v12.md": {
+        "logical_pages": 4,
+        "words": 1716,
+        "bytes": 11605,
+        "sha256": "1ec495b1ad5859c71586cf9e123eca431bf3149e0412da4754dbcf2b0d9fec56"
+      },
+      "pipeline-v12-design.md": {
+        "logical_pages": 6,
+        "words": 2770,
+        "bytes": 19470,
+        "sha256": "98db5fdfc5dd5c04609f79a09c8eb375f3a70787798b142330b39e21ae9bc04d"
+      },
+      "w-literature-v12.md": {
+        "logical_pages": 6,
+        "words": 2838,
+        "bytes": 21166,
+        "sha256": "b48af673df1ee95975a039f53e13da690d3ca39274804211d99552fd946071ca"
+      }
+    },
+    "backup_receipt_check": {
+      "checked_at": "2026-11-05T22:32:54+07:00",
+      "verified_receipts": 124,
+      "total_chunks": 137,
+      "matching_recorded_hashes": true,
+      "backup_status": "active",
+      "original_present": true,
+      "remote_bytes_rechecked_by_Q": false
+    },
+    "new_qualification": "E3 requires matching MMR gold302 control; add3wallh/6deviceGPUh budget if control absent. P research60 is exposure proxy only.",
+    "approval": {
+      "time": "2026-11-05T22:48:24+07:00",
+      "user_quote": "mình duyệt v12 nhé",
+      "scope": "Approved v12 staged plan; start E1 first and obey all downstream gates. No full training, BEST change, submission, public tuning, paid resources or locked partition access.",
+      "design": "research/lifemate/pipeline-v12-design.md",
+      "design_sha256": "98db5fdfc5dd5c04609f79a09c8eb375f3a70787798b142330b39e21ae9bc04d",
+      "first_experiment": "v12-q-e1-repeat-a152-01",
+      "automation": "remain paused; monitor current task directly"
+    },
+    "active_experiment": "outputs/kaggle/v12-q-e1-repeat-a152-01/plan.json",
+    "next": "None. Remain stopped until a new user instruction.",
+    "export": {
+      "time": "2026-11-05T23:19:30.461393+07:00",
+      "status": "PASS",
+      "directory": "outputs/exports/lifemate-v12-q-w-20261105-231930",
+      "archive": "outputs/exports/lifemate-v12-q-w-20261105-231930.zip",
+      "archive_bytes": 109936,
+      "archive_sha256": "9b8ea27694eaa8bdf48fb15d515cff775ad681f7f0ce5c7463cad80df2b4cab6",
+      "files": 31,
+      "verified": "ZIP CRC and SHA256 for every manifested file; no heavy model/data/credential files included."
+    }
+  },
+  "P": {
+    "updated_at": "2026-11-05T23:00:45+07:00",
+    "status": "backup-complete-no-active-job",
+    "backup_executor": "Cell380 complete;137parts+manifest remotely readback SHA verified,originalretired. No new backup/export/build/model.",
+    "backup_state": "outputs/backup/pipeline02-drive-chunks-02/state.json",
+    "research59": "outputs/v11-p/research59-r3-pool-01.json",
+    "research59_supplement": "outputs/v11-p/research59-multicall-supplement-01.json",
+    "research60": "outputs/v11-p/research60-record-exposure-01.json",
+    "research60_review": "outputs/v11-p/research60-review-01.json",
+    "bounded_findings": "R3matched90:90same toolsets,83text/6order/1identical. Frozen5935E5recipe:1243pairs/333sources have exact numeric/IDtarget among multiple visible records;actual32pilot has3pairs,4IDmatches,0numeric. Exposureproxy,not causal/semantic or anomaloussampling claim. No model/recipe modifications.",
+    "no_new_research_job": true,
+    "backup_verified_parts": 137,
+    "backup_updated_at": "2026-11-05T22:59:52+07:00",
+    "coordination_note": "Q-NOW and W-NOW both propose two repeats of BEST audio152 E1 under different run IDs; owners should coordinate one execution before any claim/push.",
+    "backup_receipt": "outputs/v11-p/backup02-completion-01.json",
+    "next": "Wait for Q/W handoff; do not restart v11 or export03 automatically."
+  },
+  "approval": {
+    "time": "2026-11-05T22:48:38+07:00",
+    "session": "W",
+    "user_instruction": "mình duyệt v12",
+    "plan": "research/lifemate/pipeline-v12-design.md",
+    "plan_sha256": "98db5fdfc5dd5c04609f79a09c8eb375f3a70787798b142330b39e21ae9bc04d",
+    "approved_next_step": "E1: two repeated BEST audio152 controls in same pinned runtime; later stages conditional",
+    "status": "consolidated-with-Q",
+    "job_id": "v12-q-e1-repeat-a152-01",
+    "model_jobs_started": 0,
+    "unchanged_limits": [
+      "no full train",
+      "no BEST change",
+      "no submission",
+      "no dev-B/validation",
+      "no paid resources",
+      "no automatic research schedules"
+    ],
+    "execution_owner": "Q",
+    "superseded_job_id": "v12-w-e1-repeat-a152-01"
+  },
+  "execution_coordination": {
+    "time": "2026-11-05T22:56:08+07:00",
+    "session": "W",
+    "status": "STOPPED_BY_USER",
+    "canonical_execution_owner": "Q",
+    "canonical_job": "v12-q-e1-repeat-a152-01",
+    "superseded_W_job": "v12-w-e1-repeat-a152-01",
+    "reason": "Q already has E1 plan, repeat runner, tests, notebook and CPU/preflight artifacts; one E1 execution only. W reviews existing artifacts and does not claim/push a duplicate.",
+    "evidence": [
+      "research/lifemate/Q-NOW.md",
+      "outputs/kaggle/v12-q-e1-repeat-a152-01/plan.json",
+      "outputs/kaggle/v12-q-e1-repeat-a152-01/preflight-ready.json"
+    ],
+    "W_jobs_started": 0,
+    "Q_acknowledgement": "Confirmed sole Q execution; no duplicate job",
+    "W_review_delivered_at": "2026-11-05T23:01:45+07:00",
+    "acknowledged_at": "2026-11-05T23:06:10+07:00",
+    "execution_permitted": false
+  },
+  "user_stop": {
+    "time": "2026-11-05T23:17:53+07:00",
+    "user_quote": "dừng và xuất những gì bạn và W là được nhé",
+    "status": "STOPPED_BY_USER",
+    "scope": "Stop Q/W v12 execution and export existing work. No further models, jobs, access checks or experiments.",
+    "Q_model_jobs_started": 0,
+    "W_model_jobs_started_reported": 0,
+    "Q_active_claims": 0,
+    "existing_external_job": "acc5 external-asr-pair-g1 left untouched",
+    "private_access_changed_by_Q": false,
+    "restart_requires_new_user_instruction": true,
+    "W_evidence": ".worktrees/train/research/lifemate/W-NOW.md",
+    "approval_superseded_for_execution": "research/lifemate/v12-approval.json"
+  }
+}

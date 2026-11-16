@@ -1,0 +1,35 @@
+.................................................................................................................../opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 32831 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......F.........................................................................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+......................
+======================================================================
+FAIL: test_actual_launcher_pair_and_resume_charge_once (test_g1_reservation.G1PairTests.test_actual_launcher_pair_and_resume_charge_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/tests/test_g1_reservation.py", line 75, in test_actual_launcher_pair_and_resume_charge_once
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/launch_job.py", line 161, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/launch_job.py", line 75, in main
+    reserve_run(args.state, args.id, args.partition, args.purpose, fingerprint)
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/autopilot_state.py", line 124, in reserve_run
+    return update_state(path, reserve)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/autopilot_state.py", line 54, in update_state
+    updated = transform(copy.deepcopy(state))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/verification/T006-e10-parent-schema-02/staged/scripts/autopilot_state.py", line 107, in reserve
+    raise ValueError("Run ID already reserved with different provenance")
+ValueError: Run ID already reserved with different provenance
+
+
+----------------------------------------------------------------------
+Ran 222 tests in 1.786s
+
+FAILED (failures=1)

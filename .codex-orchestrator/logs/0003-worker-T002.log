@@ -1,0 +1,3056 @@
+OpenAI Codex v0.166.0
+--------
+workdir: /Users/bao/Documents/ChatGPT/zaic
+model: gpt-6-astra
+provider: codexunlimit
+approval: never
+sandbox: danger-full-access
+reasoning effort: ultra
+reasoning summaries: none
+session id: 01a19bc0-5332-7141-a63d-724465ad3c5e
+--------
+user
+ROLE: WORKER (fresh process, no memory). Do EXACTLY ONE task, then exit.
+Orchestrator state dir: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator (GOAL.md; queue.json is READ-ONLY for you; handoffs/, results/, verification/).
+Repo: /Users/bao/Documents/ChatGPT/zaic. Read first: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/GOAL.md, AGENTS.md, research/lifemate/HANDOFF.md (narrowly).
+Current time: 2026-11-02T17:13+07:00.
+
+TASK T002 [P0]: E2n: finish native ask-continues on dev-A gold and decide
+Detail: Resume E2n-dev-A-gold-01 from 87/152 with identical provenance (detached, --resume). When complete: evaluate on the 152 dev-A ids, diagnose_runs vs C1, paired bootstrap 1000, check_gates v3 latency. Count how often ask_continues fires. Keep/discard per v3 3.2 step 6; update best/plateau/queue/journal/HANDOFF; commit.
+Acceptance criteria:
+- Output has 152/152 samples with matching traces and the same provenance as the 87 partial
+- Summary json with score, delta vs C1, CI95, timeouts, P95 and activation count committed
+- Journal decision line appended; state best/plateau counters updated
+- Tests + Ruff green, commit pushed
+GOAL link: criterion 2
+Attempt 1. Verifier feedback from earlier attempt (fix this first): none
+Previous WAITING note (a job you launched earlier; check its PID/start time/log first): none
+Dependency handoffs to read first (short):
+- /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T001.md
+Check Git and outputs/autopilot-state.json first so you never duplicate a commit, run, held-out use or job.
+Self-check against EVERY acceptance criterion with real command output (logged to files). Do not claim what you did not run.
+After each finished step follow AGENTS.md: update state + HANDOFF, run full unittest + Ruff before code commits, commit, push.
+OUTPUT_FILE: /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/results/T002.json
+WHEN DONE write that file:
+{"status":"DONE|WAITING|BLOCKED","summary":"...","evidence":["log paths / commands / commit"],
+"recheck_after_s":1800,"followups":[{"title":"...","detail":"...","acceptance_criteria":["..."],"priority":"P0-P3","why":"...","goal_link":"..."}]}
+and a SHORT handoff /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T002.md (<=40 lines: what changed, commit, job PID/log, how to verify, gotchas).
+WAITING = a detached model job (yours, or another task's holding the single model slot) must finish before the
+criteria can be checked; set recheck_after_s (300-7200) to the expected remaining time. You will be restarted later.
+followups: max 3, only real bugs/gaps/splits/missing dependencies that serve the GOAL; each MUST carry
+"goal_link":"<which GOAL.md criterion it serves>". No scope creep, no unrelated features, no duplicates.
+BLOCKED only for things that truly need the user or are forbidden by SAFETY (record in HANDOFF "Viec nguoi dung lam sau").
+SAFETY (never cross; the repo AGENTS.md and research/lifemate/codex-mega-prompt-v3.md section 1 are binding):
+- Contest rules: agent input never contains label, final_state or *_environment/ files; one ToolEnv per sample, no
+  pick-best-of-N on the same sample; no human/model labelling; no external API at inference; LLM <5B and all inference
+  models <6B (count real tensors); training/few-shot/trajectories ONLY from the original train partition;
+  outputs/splits.json never changes; no hard-coded dev app/tool names/IDs/args (tests/test_no_dev_leak.py stays green).
+- Held-out budgets: dev-B at most 6 uses in total (reserve + journal BEFORE running); validation at most 2 candidates,
+  one audio run each, only at G5 (from 13/11). Read current counts in outputs/autopilot-state.json; never exceed them.
+- No new models/datasets beyond configs/models.json; no downloads of new weights; no money spent; no Kaggle/cloud
+  runs on the user's account (prepare notebooks + docs only); never submit to the contest portal.
+- Git: branch codex/lifemate-autopilot only; never merge into codex/lifemate-baseline or main, never force-push,
+  never rewrite history; draft PR #6 stays draft. Never commit data, audio, weights, raw traces or secrets.
+- Mac: ONLY ONE model/GPU job at a time (inference, ASR or training). Check PID + start time in state before
+  launching. Long jobs (> ~20 min) MUST be launched detached with scripts/launch_job.py / detach_job.py and
+  --resume, never in the foreground of this process. If the model slot is busy and the task needs it, or your
+  own job is still running, write status WAITING (see below) and exit. Never kill a job you did not start.
+- Never overwrite old experiment outputs; one factor per experiment; record every run in experiments.jsonl.
+- Ports: if anything needs a local server use ports 8700-8799 only (other projects run on this Mac).
+- Freeze: no model/controller change after 2026-11-15 23:59 Asia/Ho_Chi_Minh; after that only docs/bundle fixes.
+- Over-limit work is SKIPPED (one line in HANDOFF "Da bo qua vi vuot gioi han"), not asked about.
+NO subagents, workers, helpers, schedulers, automations or timers: you do the work yourself in this one process.
+Quiet commands: `cmd > <logfile> 2>&1; echo exit=$?` then read only the exit code + tail -n 30 or grep. Narrow
+reads (grep, sed -n, head); never cat large files or dump traces. Python: .venv-full/bin/python, Ruff: .venv/bin/ruff,
+tests need LIFEMATE_DATA_ROOT (see HANDOFF). Reply in English.
+codex
+I’ll check the handoff, state, Git, and model-job slot before resuming E2n. If the detached run is still in progress, I’ll record WAITING and exit as instructed.
+exec
+/bin/zsh -lc "pwd && sed -n '1,180p' .codex-orchestrator/GOAL.md && sed -n '1,200p' AGENTS.md && sed -n '1,150p' research/lifemate/HANDOFF.md && sed -n '1,220p' outputs/autopilot-state.json" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+/Users/bao/Documents/ChatGPT/zaic
+# GOAL — LifeMate (Zalo AI Challenge 2026) — mega prompt cho orchestrator, freeze 16/11/2026
+
+Soạn 02/11/2026 16:20 VN từ kiểm tra thật repo `/Users/bao/Documents/ChatGPT/zaic` (HEAD `8676a95`,
+nhánh `codex/lifemate-autopilot`), `outputs/autopilot-state.json`, `research/lifemate/HANDOFF.md`,
+`experiments.jsonl`, `codex-mega-prompt-v3.md` và `codex-cli-resume-prompt.md` (bản người dùng sửa, chưa commit).
+Mọi con số dưới đây là **đã đo/đã commit lúc soạn**; bạn vẫn phải kiểm lại bằng git và state, không tin mù.
+
+Bạn là một tiến trình `codex exec` do orchestrator gọi (Planner/Worker/Verifier/Auditor). Bộ nhớ nằm trên đĩa:
+file này, `AGENTS.md`, HANDOFF, state, journal, và `.codex-orchestrator/handoffs/`. Không có chat để nhớ.
+
+---
+
+## 0. Ủy quyền mới của người dùng (02/11/2026) — đọc trước
+
+1. **RESUME đã được duyệt.** Trạng thái PAUSED lúc 15:03 VN kết thúc khi orchestrator chạy. Task đầu tiên chuyển
+   `status=running`, `user_paused=false`, ghi `resumed_at` qua `scripts/autopilot_state.py`, giữ mọi counter/lịch sử.
+2. **Kiến trúc orchestrator thay luật "chỉ một phiên".** Người dùng giao việc cho orchestrator: mỗi vai là một
+   `codex exec` mới, chạy tuần tự. Câu "không gọi phiên Codex khác" trong `codex-cli-resume-prompt.md`/HANDOFF
+   nghĩa là: **bạn** không được tự gọi Codex/subagent/helper/AI khác; orchestrator gọi bạn là hợp lệ.
+   Ghi một dòng như vậy vào HANDOFF khi resume.
+3. **Không còn điểm dừng hỏi người.** Việc vượt giới hạn thì bỏ qua và ghi vào HANDOFF mục
+   "Đã bỏ qua vì vượt giới hạn"; việc chỉ người làm được thì chuẩn bị đủ và ghi vào "Việc người dùng làm sau".
+4. Nếu người dùng muốn dừng: họ `touch .codex-orchestrator/STOP`. Bạn không tự tạo cờ đó.
+5. Thứ tự ưu tiên chỉ thị: file này > `codex-cli-resume-prompt.md` > `codex-mega-prompt-v3.md` > v2.1.
+   Luật thi và ngân sách held-out (mục 3) thì không bao giờ được nới.
+
+## 1. Trạng thái đã kiểm (02/11/2026 ~16:00 VN)
+
+**Hạ tầng & dữ liệu**
+- Dataset `/Users/bao/Downloads/train+public_test`. Python `.venv-full/bin/python`, Ruff `.venv/bin/ruff`.
+  Test: `LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests`
+  (lần cuối 186 test PASS, không skip; Ruff lint + format sạch ở `842158b`).
+- Split: `outputs/splits.json` SHA256 `5ebddbe4…96cfa4`, dev-A 152, dev-B 80, validation khóa.
+- Models (`configs/models.json`): `qwen3.5-4b` (MLX 4-bit), `qwen3-4b`, `qwen3-asr` (0.6B 8-bit). Không có model nào khác.
+- Draft PR #6 (`codex/lifemate-autopilot` → `codex/lifemate-baseline`), 48 commit, không merge.
+
+**Kết quả đã đo (dev-A gold, train-proxy scorer, chưa phải scorer chính thức)**
+| Run | Điểm | Timeout | Quyết định |
+|---|---|---|---|
+| G0 baseline control | 16,2171 | 12 (P95 30,03 s) | reference, G0 qua |
+| E0 do-nothing | 7,2368 | – | reference |
+| **C1 = E1 native** | **29,0883** (+12,87, CI95 [7,19; 18,83]) | 9 (P95 30,02 s) | **best**, promote theo luật v3 |
+| E2 ask-continues (baseline) | 16,2171 (Δ0) | 15 | discard |
+| E3 recheck-empty-done (baseline) | 16,2171 (Δ0) | 15 | discard |
+| L1 compact tool spec (native) | 26,2970 | 6 (P95 29,71 s) | discard (non-inferiority fail) |
+| E2n ask-continues (native) | **dở 87/152**, đã đặt chỗ, resume cùng provenance | – | chưa chấm |
+
+Điểm yếu đo được của C1: ask gần như không bao giờ đúng (meta recall 0/21, `ask_only` 0/7, `ask_plus_action` 12,4);
+`dev-A-rare` 22,8 (25 mẫu); prefill 65,7% thời gian; truncation 4/466 = 0,86% (E4n **không** đủ điều kiện >3%).
+
+**Đã chuẩn bị (CPU, có test) nhưng chưa chạy thật**
+- P4: partition 1026 train + 54 train-heldout; replay gold 1080 nguồn/2472 calls; 3370+182 ví dụ mỗi renderer;
+  loader completion-only; custom loss exclusive-end (`scripts/completion_loss.py`); gold export audit qua;
+  ASR train preflight 1080 nguồn/3516 audio (`P4-train-ASR-01` **planned, chưa chạy**); ASR augmentation +
+  ASR export audit có code/test. **G3 chưa qua** (thiếu ASR train, slot audit thật, render theo best sau G1).
+- P5: static LoRA plan (124 module/16 layer, ~16,2M tham số adapter, rank16/alpha32); checkpoint storage
+  resume bit-identical. **`scripts/completion_trainer.py` là WIP chưa commit, chưa test, Ruff còn lỗi (I001 + 2×B023).**
+- CUDA: bundle `outputs/cuda-latency-c1-02` (224 file, 152 dev-A, không label/final_state), `docs/kaggle-latency.md`.
+  Chưa đo CUDA/watchdog/audio. Người dùng chưa cho chạy Kaggle.
+- G1 pair reservation (baseline + candidate = 1 lần dev-B) có code + integration test, chưa dùng.
+
+**Ngân sách:** dev-B **1/6**, validation **0/2**, P2 v3 **2/10** vòng (L1 + E2n đặt chỗ), latency run **1/4**,
+consecutive discards **1**.
+**Worktree bẩn:** `research/lifemate/codex-cli-resume-prompt.md` (người dùng sửa — giữ nguyên, có thể commit
+nguyên văn), `scripts/completion_trainer.py` (untracked WIP). Không `git reset/clean/stash` làm mất WIP.
+
+## 2. Mục tiêu và tiêu chí hoàn thành cấp dự án (Auditor chấm từng mục)
+
+Hạn theo giờ Việt Nam. Tới hạn mà chưa xong: **đóng băng best hiện có, ghi lý do, sang mốc sau** — không kéo dài,
+không đánh dấu cổng chưa đủ bằng chứng là qua. "Xong" = có file/commit/journal kiểm được.
+
+1. **[P0, 02/11] Resume sạch:** state `running`, HANDOFF ghi ủy quyền mục 0, WIP trainer hoặc đã sửa + test + commit
+   hoặc vẫn untracked có ghi chú; test + Ruff xanh; push.
+2. **[P0, 05/11] P2 trên native xong:** E2n chạy tiếp từ 87/152 đến 152 (cùng provenance), chấm + bootstrap 1000 +
+   `check_gates.py` v3, quyết định ghi journal; E3n tương tự; tiếp các vòng theo taxonomy (ưu tiên E9 ask policy,
+   E10 chuẩn hoá argument, E5 few-shot train-only) trong giới hạn ≤10 vòng (đã dùng 2), ≤4 latency run (đã dùng 1),
+   plateau = 3 discard liên tiếp → đóng băng. Có `best` cuối P2 trong state.
+3. **[P0, 05/11] G1 quyết định:** cặp baseline + best trên 80 dev-B gold = **1 lần dùng (2/6)** qua reservation
+   đã có; kết quả và quyết định trong journal; nếu qua thì đổi mặc định CLI sang best (có test). Trượt thì không
+   chạy lại dev-B cho cùng cấu hình, ghi rủi ro.
+4. **[P0, 04/11 đêm → 06/11] G3:** ASR toàn bộ train (`P4-train-ASR-01`, `--resume`), slot audit thật, biến thể
+   ASR, leakage audit cuối, thống kê token, render theo best sau G1 → `research/lifemate/p4-g3.json`.
+5. **[P1, 06/11] G2 audio:** E7 (best với audio live, 152 dev-A, so control audio cùng tập), E8 slot audit dev-A,
+   E11 chỉ khi E8 cho thấy số/ngày/tiền mất nhiều. Ghi quyết định G2.
+6. **[P1, 06–10/11] P5/G4:** hoàn thiện trainer (custom loss + checkpoint resume), smoke 50 bước, LoRA chạy đêm,
+   đánh giá dev-A gold + audio, G4 (dev-B audio 3/6 chỉ khi các mục khác của G4 qua). Không qua sau 3 lần chỉnh
+   → giữ bản không fine-tune, ghi lý do. Kết quả nào cũng phải được ghi.
+7. **[P1, 11–12/11] Track L CUDA:** rebuild bundle theo best cuối, notebook + `docs/kaggle-latency.md` đủ để
+   người dùng tự chạy; watchdog cứng 30 s trong code nộp có test. Đo CUDA thật chỉ khi người dùng đã cho phép
+   (ghi trong inbox/HANDOFF); nếu chưa, mục này đạt khi đã chuẩn bị đủ và nằm trong "Việc người dùng làm sau".
+8. **[P0, 13/11] G5/P7:** chọn ≤2 ứng viên, mỗi ứng viên **một** lần validation audio (0/2 → tối đa 2/2),
+   không chỉnh sau khi xem; đếm tensor thật < 5B LLM / < 6B tổng.
+9. **[P0, 14–15/11] Bundle nộp:** Docker/entrypoint theo BTC (nếu đã có hướng dẫn), watchdog, `docs/submission-checklist.md`,
+   báo cáo cuối `research/lifemate/autopilot-report.md` (giữ bản cũ trong git), mô tả PR #6 cập nhật. **Không nộp bài.**
+10. **[P0, luôn luôn] Kỷ luật:** test + Ruff xanh trên HEAD đã push; mọi run có `run.json` + dòng journal; HANDOFF
+    ≤150 dòng, state đúng; không vi phạm mục 3; sau 15/11 23:59 không đổi model/controller.
+
+Ưu tiên: P0 (1,2,3,4,8,9,10) > P1 (5,6,7) > P2 (E6 Qwen3-4B, E5 few-shot nếu còn thời gian) > P3 (tối ưu phụ, docs).
+
+## 3. Guardrail an toàn (không bao giờ vượt)
+
+- **Luật thi:** agent không nhận `label`, `final_state`, file `*_environment/`; một ToolEnv mỗi mẫu, không chạy nhiều
+  phương án trên cùng mẫu rồi chọn; không gán nhãn bằng người/model; không API ngoài lúc inference;
+  LLM < 5B, tổng < 6B (declared + tensor thật); training/few-shot/trajectory **chỉ** từ partition train gốc;
+  `splits.json` bất biến; không hard-code tên app/tool/ID/argument của dev (`tests/test_no_dev_leak.py` luôn xanh);
+  model/dữ liệu ngoài phải trước 26/10/2026 và có trong `configs/models.json`. Tài liệu BTC chặt hơn thì theo BTC.
+- **Held-out:** dev-B tối đa 6 (đang 1), đặt chỗ + journal **trước** khi chạy; validation tối đa 2 ứng viên × 1 lần,
+  chỉ từ G5. Verifier/Auditor không bao giờ chạy held-out.
+- **Tiền/tài khoản:** không chi tiền, không tải model/dataset mới, không chạy Kaggle/cloud bằng tài khoản người dùng
+  khi chưa được cho phép, không nộp bài, không đăng gì công khai, repo giữ private.
+- **Git:** chỉ `codex/lifemate-autopilot`; không merge vào baseline/main, không force-push, không rewrite history;
+  không commit data/audio/weights/trace thô/secret; commit sau mỗi bước, push.
+- **Mac:** chỉ **một** job model/GPU (inference, ASR, training) tại một thời điểm; kiểm PID + command + start time.
+  Job dài chạy detached (`scripts/launch_job.py`/`detach_job.py`, `--resume`), Worker báo `WAITING` rồi thoát;
+  không sửa source/provenance mà job đang dùng; không kill job mình không khởi.
+- **Máy dùng chung với Taskbar Hero:** chỉ dùng cổng 8700–8799 nếu cần server; không đụng `/Users/bao/taskbar-hero`;
+  không `pkill python3`/`pkill codex`.
+- Bảo toàn output cũ và kết quả âm; không suy CUDA/A30 từ M3; unit test/replay/smoke không phải bằng chứng chất lượng.
+
+## 4. Cách làm việc trong orchestrator
+
+- Mỗi task phải xong trong một phiên < 2 h. Job model dài: Worker chuẩn bị + smoke + launch detached → `WAITING`
+  với `recheck_after_s` ≈ thời gian còn lại; lần sau Worker kiểm job, chấm, quyết định, ghi journal → `DONE`.
+- Khi job model đang chạy, các task CPU-only (code + test, audit, báo cáo, chuẩn bị Kaggle/bundle) vẫn làm được.
+- Follow-up/gap phải gắn `goal_link` tới một tiêu chí ở mục 2. Không thêm tính năng ngoài GOAL.
+- Output quan trọng nằm trong repo (journal, research/*.json, HANDOFF, state); handoff của orchestrator chỉ là tóm tắt.
+# LifeMate autonomous development
+
+- Trước khi làm gì, đọc `research/lifemate/HANDOFF.md` và
+  `outputs/autopilot-state.json`. Kiểm tra job nền còn chạy không trước khi
+  khởi chạy job mới.
+- User instruction source: `research/lifemate/codex-mega-prompt-v3.md`.
+  v3 supersedes v2.1 where they differ; RESUME authorized 2026-11-02.
+- Work on `codex/lifemate-autopilot`; one draft PR into `codex/lifemate-baseline`.
+- Never merge into baseline/main, force-push, spend money, or add unlisted
+  models/datasets. Skip forbidden work, record reason, continue permitted work.
+  Apply stricter contest rules if sources conflict; model comparison is E6.
+- Agent input excludes labels, final_state and hidden environment files.
+- One ToolEnv per inference sample; preserve all actual calls; no external API.
+- Training/few-shot/trajectories come ONLY from the original train partition.
+- Keep `outputs/splits.json` unchanged. Validation is locked until G5:
+  one audio run per final candidate, at most two candidates, all uses recorded.
+- At most six dev-B uses; reserve each use before starting a replay/inference
+  run and record it in the experiment journal. v3 section7.3 counts the G1
+  baseline/candidate pair as one use. Other pairs count separately; preserve
+  historical charges. Journal every member of the G1 pair.
+- Split creation and train deduplication are metadata audits, not model evals;
+  track access separately, never tune on held-out labels/results.
+- LLM <5B; all inference models/adapters <6B. Audit declared and real counts.
+- External models/data must predate 2026-10-26 and have suitable licences.
+- Preserve baseline CLI default until G1; then adopt tested winner defaults.
+- v3 P2/P3/P5 latency: candidate timeouts <= control, P95 <= control+1s.
+  G5 requires measured CUDA P95 <=25s, timeouts <=2%, hard watchdog30s.
+  Keep legacy gate functions/results; never infer CUDA speed from M3.
+- Each experiment changes one factor, uses identical IDs to its control, and
+  records config, source/model/data provenance, score, timing and decision.
+- Never overwrite old outputs. Resume only with identical provenance.
+- Implement and test flags before invoking them.
+- Do not hard-code dev app/tool names, IDs, arguments or content into policies.
+- Never claim static hypotheses, unit tests or gold replay as model quality.
+- Run only ONE model/GPU job on this Mac at a time; jobs may run for hours.
+- Check PID identity/start time, not only existence, before resuming a job.
+- Long jobs: detached process, log under outputs/logs, PID/command/artifacts in
+  state and HANDOFF; inspect tail -n 5 and compact counts, never entire logs.
+- Diagnostic scripts print <=40 lines; write per-sample details only locally.
+- Avoid cat on large files. Read bounded sections; inspect raw content only
+  for one focused training/dev-A case, never dump full transcripts or traces.
+- After each completed step, atomically update state and HANDOFF (<=150 lines),
+  append one aggregate record per run, and commit the finished step.
+- Before each code commit: full unittest suite, Ruff lint and format check.
+- Do not commit broken code. If blocked, commit only the handoff explanation.
+- Data, audio, weights, raw transcripts/traces stay gitignored. Only the exact
+  aggregate journal research/lifemate/experiments.jsonl is exempted.
+- User instruction (2026-11-02): do not use helpers or subagents.
+  Perform all work directly in the main chat; no delegation.
+- Preserve user steering and pauses; do not relaunch interrupted jobs blindly.
+- Save handoff before compaction; saving a file is not actual compaction.
+- Use only documented/native compaction. Never start another Codex app-server
+  or edit session history to compact. Existing threshold is documented in HANDOFF.
+- Repeated same failure three times: record blocker, switch to independent work.
+- v3 P2: <=10 new iterations including <=4 latency runs; three discarded
+  consecutively means freeze best and move on. No approval checkpoints.
+- v3 section1.3: plateau/control wins/G4 fails3/Kaggle unavailable -> record
+  decision and continue next permitted work; never wait for approval.
+- Disable the30min automation and periodic backups; ignore stale deliveries.
+  No new automation, heartbeat or checkpoint schedule. Save after each step.
+- CPU-only code/tests/audits may proceed during a model job; keep the running
+  source immutable (prepare future src edits outside it until job completes).
+- Queue jobs with id/command/reason/conditions in state; HANDOFF includes queue
+  and schedule. VN deadlines: Nov2 A0; Nov3 latency; Nov5 P2/G1; Nov6 P3/G2/G3;
+  Nov4 night train ASR; Nov6–9 LoRA; Nov10 G4; Nov11–12 CUDA; Nov13 validation;
+  Nov14–15 bundle; freeze Nov16. Finish early when possible. At a deadline,
+  freeze best and advance; do not claim unmet gates passed.
+# HANDOFF — cập nhật 2026-11-02T17:04:51+07:00, RUNNING
+## Giai đoạn và cổng hiện tại
+P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
+Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
+Không helper/subagent. User đã yêu cầu RESUME và bảo toàn WIP.
+Ủy quyền GOAL§0: orchestrator gọi tuần tự codex exec là hợp lệ; worker không tự gọi Codex/subagent/helper/AI khác.
+T001 chỉ resume/cleanup; không launch job. Kaggle chỉ chuẩn bị artifact.
+L1 đã xong/chấm/discard,không chạy lại;E2n resume đã kiểm PID+command+start time.
+Branch codex/lifemate-autopilot; draft PR#6 vào codex/lifemate-baseline, không merge.
+Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
+## Cấu hình tốt nhất hiện tại
+C1=native E1, Qwen3.5-4B MLX4bit; ASR Qwen3-ASR-0.6B8bit; chưa adapter; flags OFF.
+Dev-A gold29.0883458647/100;9 timeout;P95=30.0214s; audio chưa đo.
+So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
+G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đến G1.
+Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
+## Job đang chạy
+Không còn job model: supervisor95959/worker95960 đã dừng và xác minh PID biến mất.
+E2n giữ 87/152 output và 87 trace; malformed=0+0.
+State giữ pause/identity/hashes; đã xác minh PID95959/95960 không tồn tại; không có model job.
+E2n chỉ resume ở T002 sau kiểm provenance/cặp output-trace; T001 không khởi model.
+Log outputs/logs/e2n-dev-a-gold-01-worker.log; không chấm E2n partial thành kết quả full.
+## Bước vừa xong
+A0: git pull ff-only đồng bộ; lưu v3; đổi AGENTS; re-gate E1/E2/E3 không chạy model.
+E1 promote dưới luật v3; E2/E3 baseline vẫn discard (delta0,timeouts15).
+research/lifemate/v3-regate.json giữ cả legacy/v3; journal append quyết định mới.
+143 unittest xanh không skip (LIFEMATE_DATA_ROOT); Ruff lint/format sạch.
+Automation30phút đã đặt PAUSED qua tool; không tạo lịch/heartbeat/backup định kỳ mới.
+PR#6 đã cập nhật; giữ draft. A0 commit b034b00 đã push lên origin.
+Latency CPU đã review/test: native prefill65.706%,length4/466=0.858%; không đủ E4n>3%.
+E2 baseline ask_continued kích hoạt24/152; không sửa journal/summary cũ.
+L1 token audit: prompt mean5231.01→4274.66 (-18.282%); SYSTEM376 token.
+Không suy ra chất lượng/tốc độ từ token audit;L1 full152 đã chấm/discard,giữ C1.
+Tool/overhead không đo riêng; timeout prompt không ghi nên báo unknown, không bịa.
+P4 scripts/asr_slot_audit.py đã code/test8; toàn suite138 unittest/Ruff qua, không skip.
+Lọc mọi non-fuzzy scalar target theo ASR user turns; gold-absent không gọi là ASR-loss.
+Chưa chạy train ASR; slot audit chỉ synthetic tests, không phải model quality/G3.
+P4 train prep: original1081 bỏ1 near-duplicate;1026 train+54 train-heldout.
+P4 replay1080 samples/2472 calls,77 empty,108 ask-plus-action; một ToolEnv/source.
+Mỗi renderer baseline/native3370 train+182 loss-heldout assistant examples; roundtrip7104/7104.
+Raw outputs/p4-gold-trajectories-01; manifest outputs/p4-training-partition-01/manifest.json.
+Loader scripts/completion_dataset.py tránh chat template lần2; tokenizer audit baseline3552 kept.
+Native3391 kept/drop161>8192;8192 là cap audit, chưa config training cuối.
+MLX0.32.2 default_loss đếm padding; custom loss scripts/completion_loss.py đã test CPU.
+162 unittest PASS/no skip; Ruff lint+format PASS. Loss loại padding+gradient đúng.
+Report p4-exclusive-end-loss-01.json; G3 chưa qua, chưa training.
+G1 pair reservation đã integration-test supervisor: cặp chỉ1 use, chưa dùng dev-B.
+P4 transcribe_training.py --resume đã test4, preflight1080 nguồn/3516 audio hashes.
+Report p4-training-asr-preflight-01.json; queue P4-train-ASR-01, chưa chạy ASR.
+Report p4-loss-mask-audit.json; chưa patch dependency hoặc train.
+P4 gold export audit:1080 sources/2472 calls replay một lần,7104 examples khớp causal reconstruction.
+Không trùng held-out theo exact/Jaccard>0.8; metadata-only, không tốn held-out use.
+Report p4-gold-export-audit-01.json;165 tests PASS/no skip,Ruff PASS;G3 vẫn thiếu ASR/final G1 render.
+CUDA prep WIP đã review:169 tests PASS/no skip, Ruff sạch; source L1 giữ nguyên.
+Bundle outputs/cuda-latency-c1-02 verified224 files/152 dev-A; label/final_state bị loại.
+HF base revisions/licence/date đã kiểm qua metadata, không chạy model remote.
+Report cuda-latency-preparation-01.json; docs/kaggle-latency.md; G5 chưa có evidence.
+P4 ASR export audit hoàn tất code/test:178 unittest PASS/no skip,Ruff PASS.
+Report p4-asr-export-audit-implementation-01.json; audit thực chưa chạy vì ASR còn queued.
+Kiểm đầy đủ hash provenance, causal examples, slot filters và aggregate counts/groups/tokens;G3 chưa qua.
+P5 checkpoint storage CPU đã xong:186 unittest/no skip,Ruff sạch;chưa tích hợp full trainer.
+Report p5-checkpoint-storage-01.json;Adam synthetic resume bit-identical,RNG/cursor/BF16 được giữ.
+## Bước tiếp theo
+T001 RESUME-0: trainer library hoàn tất,195 unittest/no skips,Ruff lint+format PASS.
+Report p5-completion-trainer-01.json; evidence .codex-orchestrator/verification/T001-20261102T165752/.
+Queue orchestrator: T001 hoàn tất cleanup → T002 E2n → T003 E3n; T004/006 policy CPU, T008 G1.
+T005/T007 chạy E9/E10 sau implementation và khi ngân sách/plateau cho phép; queue.json chỉ đọc.
+Sau đó T009/010 ASR/G3, T011 audio, T012/013 trainer/G4, T014 CUDA, T015 G5, T016 bundle.
+scripts/completion_trainer.py có9 CPU tests; RNG MLX0.32.4 restore in-place, exact resume/dropout/Adam.
+Có accumulation/final-short-group, token-weighted eval, patience, provenance/cursor/nonfinite guards.
+User-edited codex-cli-resume-prompt.md giữ nguyên byte;SHA256 a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f.
+WIP gốc được giữ ở evidence/completion_trainer.py.before; không mất code; không launch model.
+ASR audit c799e83 đã push;LoRA static plan code/report đã hoàn tất,không phải G3/G4.
+P5 static plan đã kiểm181 unittest/Ruff;report p5-lora-static-plan-01.json;chưa training.
+Static LoRA:124 modules/16 layers,16,232,448 adapter params dự kiến;scale2=alpha32/rank16;chưa train.
+Custom trainer giữ optimizer/RNG/data position; chưa real LoRA, BF16/memory/smoke50; G1/G3 vẫn bắt buộc.
+T012/T013 tiếp runner/provenance thật và training; không cần làm lại cleanup library của T001.
+P4 ASR augmentation WIP đã review/hoàn tất; 174 unittest PASS/no skip,Ruff lint+format PASS.
+Report research/lifemate/p4-asr-augmentation-implementation-01.json; chưa chạy ASR/export thực.
+Thêm hash weights/config/tokenizer ASR cho provenance; source src/lifemate không đổi.
+L1 đã chấm,discard; summary l1-compact-spec-dev-a-summary.json; C1 giữ nguyên.
+E2n plan e2n-experiment-plan.json: native C1 + ask-continues duy nhất; smoke10 rồi full152.
+Giữ nguyên user-edited codex-cli-resume-prompt.md; không helpers/subagents/AI ngoài phiên.
+## Giả thuyết và giới hạn
+Đã đo: native tăng điểm có CI dương và ít timeout hơn baseline; chưa biết audio/CUDA.
+Native truncation4/466; L1:timeout9→6,P9529.709 nhưng quality/noninferiority fail,discard. L2 SYSTEM376<512 chunk;
+chưa có bằng chứng prefix cache chung đủ lợi; không tự kết luận parity.
+Unit tests/replay/parity/smoke không phải model quality. Mọi L/P2 changes one-factor.
+## Lỗi đã gặp và xử lý
+Bare nohup từng mất worker; dùng detach_job/launch_job + PID identity/start time.
+Cache aligned512 có parity:baseline26/26,native36/36. Không tái chạy E1/E2/E3 cũ.
+Ruff ở .venv/bin/ruff; Python ở .venv-full/bin/python; no-dev-leak cần LIFEMATE_DATA_ROOT.
+## Lịch và hạn (mục 4)
+Hôm nay02/11 VN:A0/CUDA prep/L1 xong;E2n đã dừng theo user,giữ output partial.
+Ngày VN02/11 chưa trễ hạn;RESUME theo GOAL§0;không tạo automation/heartbeat.
+03/11 latency;03–05/11 P2<=10 vòng mới gồm<=4 L;plateau3 discard thì sang việc tiếp.
+04/11 đêm train ASR;05/11 G1;06/11 audio G2/G3;06–09/11 LoRA;10/11 G4.
+11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
+Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
+## Hàng đợi job
+State queue: E2n paused-partial87/152 (T002 sẽ resume);E3n/P4 ASR planned,đủ điều kiện+model slot trống mới khởi.
+L-analysis/L1 đã chấm/discard,không chạy lại;E2n partial chưa quyết định;consecutive discards1.
+Sau L-run đủ điều kiện:E2n ask-continues, E3n recheck-empty-done trên best native.
+P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
+## Compaction
+CLI0.166.0; observed context258400; setting180880 scope total; runtime chưa xác minh.
+Receipt ~/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json.
+Chỉ native compaction sau lưu handoff; không app-server khác hoặc sửa history.
+## Việc người dùng làm sau
+Đã chuẩn bị bundle/scripts+docs/kaggle-latency.md; chưa đo CUDA/watchdog/audio.
+User chỉ cho làm trong phiên này: không chạy Kaggle; phải rebuild bundle theo best cuối.
+Người dùng sẽ cần chạy notebook GPU bằng tài khoản Kaggle; không dừng việc Mac.
+## Đã bỏ qua vì vượt giới hạn
+Không có. Không chi tiền/thêm model-data/merge/force-push/vượt ngân sách.
+## Ngân sách held-out
+Dev-B1/6 (G0 replay),validation0/2; P2 cũ3, v3 mới2/10 (E2n reserved); latency1/4; consecutive discards1.
+V3§7.3 cho G1 baseline+candidate cặp=1 use; các pair khác tính từng run, journal đủ.
+P4 held-out chỉ metadata id/audio_text để dedup, không labels/results/evaluation.
+splits SHA2565ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 bất biến.
+{
+  "phase": "P2",
+  "status": "running",
+  "gate_passed": [
+    "G0"
+  ],
+  "iteration": {
+    "P2": 3
+  },
+  "best": {
+    "controller": "native",
+    "flags": [],
+    "model": "models/qwen3.5-4b-4bit",
+    "dev_a_gold": 29.088345864661655,
+    "dev_a_audio": null,
+    "gold_metrics": "outputs/e1-native-dev-a-gold-01.metrics.json",
+    "id": "C1",
+    "gold_output": "outputs/e1-native-dev-a-gold-01.jsonl",
+    "g1_passed": false
+  },
+  "running_jobs": [],
+  "dev_b_uses": 1,
+  "validation_uses": 0,
+  "reserved_runs": {
+    "P0-cache-parity-01": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "e1fb85ab69e64b09789da071a52e3fc09fa9679ed29ebb7822c013f6dd2d0359",
+      "reserved_at": "2026-11-01T23:23:56+07:00"
+    },
+    "P0-cache-parity-02": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "73ad5ff98d1591d72be08c66f9bb6183af0ad98a8e90e4c1e217870b536446cb",
+      "reserved_at": "2026-11-01T23:31:27+07:00"
+    },
+    "P0-gold-replay-B-01": {
+      "partition": "dev-B",
+      "purpose": "gold-replay",
+      "fingerprint": "4bcb83faf5c3aa082a6f613a6ce70b91c3762d86cef590980b000545af882f18",
+      "reserved_at": "2026-11-01T23:32:13+07:00"
+    },
+    "P0-control-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "control",
+      "fingerprint": "01b77c49487ec2d4c38d5ba7f6291ce3ac089d02fba9f9e45df4332b301910e4",
+      "reserved_at": "2026-11-01T23:43:41+07:00"
+    },
+    "E1-native-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "cb13bafffb19f73fc4de70cd2c4453ad5fc43a72c08fc0e9a497557d7c918875",
+      "reserved_at": "2026-11-02T01:42:54+07:00"
+    },
+    "E1-native-smoke-02": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "3745b753f34b7eb91f6a29c4c57fb27568728f5d3590af5757d360ce0d39f5f8",
+      "reserved_at": "2026-11-02T01:47:58+07:00"
+    },
+    "E1-native-parity-01": {
+      "partition": "dev-A",
+      "purpose": "cache-parity",
+      "fingerprint": "31497c7eac5411d6ac2f161aebac60d8b39643d5794749070de9a70e8a00850a",
+      "reserved_at": "2026-11-02T07:45:24+07:00"
+    },
+    "E1-native-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "579c5c620677ede67aa5f05ce1c2d1046f39220ab8a1deb50e1fb3baa0076d0a",
+      "reserved_at": "2026-11-02T07:55:19+07:00"
+    },
+    "E2-ask-continues-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "973bc3392f84eb16b5ea4303ef2b508e84c1b53f895fd652758941b13519b893",
+      "reserved_at": "2026-11-02T09:52:37+07:00"
+    },
+    "E2-ask-continues-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "08dd70f7d013d9f9d6f63279b34fc2cad54ef47a58343d6e97872f4515cc3d92",
+      "reserved_at": "2026-11-02T09:56:22+07:00"
+    },
+    "E3-recheck-empty-done-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "fdc81a97927aea55ce378389ac4507619c07718e75395ffbd39a5ab065345ead",
+      "reserved_at": "2026-11-02T11:33:59+07:00"
+    },
+    "E3-recheck-empty-done-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "dcb1a1b46d4233673b2f599a648babb17f81e37460ea7f46cea9dc9c1c7f4cac",
+      "reserved_at": "2026-11-02T11:42:42+07:00"
+    },
+    "L1-compact-spec-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "06166c068a7adbbe864dc047c2d970001e521dac35db15617721483e93524dab",
+      "reserved_at": "2026-11-02T13:27:15+07:00"
+    },
+    "L1-compact-spec-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "114f7b4239512659290780d9fbc8a1788fa603cf55693446ee1b7218fc441735",
+      "reserved_at": "2026-11-02T13:31:51+07:00"
+    },
+    "E2n-smoke-01": {
+      "partition": "dev-A",
+      "purpose": "smoke",
+      "fingerprint": "4b7c234429cbf9ae600d7d95a2038a7c28e38ec053e6320dc059aba99a340ff5",
+      "reserved_at": "2026-11-02T14:33:02+07:00"
+    },
+    "E2n-dev-A-gold-01": {
+      "partition": "dev-A",
+      "purpose": "candidate",
+      "fingerprint": "9d8d385581be8e2566a582fded174a59f38d87ca2ae50b44ed75c106e09c2b00",
+      "reserved_at": "2026-11-02T14:37:05+07:00"
+    }
+  },
+  "baseline_commit": "62b0f217ceebe40e0538312adb403defbffe8c45",
+  "next_step": "T002: verify E2n full provenance, old PID identities and 87 paired records; resume detached with the existing reservation. T001 launches no model. Do not rerun L1.",
+  "compaction": {
+    "cli_version": "0.166.0",
+    "configured_limit": 180880,
+    "scope": "total",
+    "observed_active_context_window": 258400,
+    "runtime_applied": "NOT_VERIFIED",
+    "receipt": "/Users/bao/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json",
+    "checkpoint": "/Users/bao/.codex/handoffs/context-compact/checkpoint-20261101T170232-d283a3d3.json",
+    "native_compaction": "NOT_VERIFIED"
+  },
+  "heldout_accounting": "Historical charges preserved. v3 G1 baseline/candidate confirmation pair = one reserved use; other replay/inference runs each consume a use. Journal every run; validation max2.",
+  "last_update": "2026-11-02T17:08:05+07:00",
+  "completed_steps": [
+    "bootstrap",
+    "resume",
+    "dev-ab",
+    "telemetry-parity-supervisor",
+    "A0-v3-regate-resume",
+    "CLI-resume-L1-review-and-L-analysis",
+    "G1-pair-reservation-implementation",
+    "P4-exclusive-end-loss",
+    "P4-resumable-ASR-preflight",
+    "P4-gold-export-audit",
+    "CUDA-latency-preparation-01",
+    "P4-ASR-augmentation-implementation-01",
+    "P4-ASR-export-audit-implementation-01",
+    "P5-LoRA-static-plan-01",
+    "P5-checkpoint-storage-01",
+    "RESUME-0-T001"
+  ],
+  "pr": 6,
+  "tests_passed": 195,
+  "dev_manifest": "outputs/dev-ab.json",
+  "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "cache_parity": {
+    "attempt": 2,
+    "passed": true,
+    "equal_steps": 26,
+    "total_steps": 26,
+    "predictions_identical": true
+  },
+  "cache_hypothesis": "partial prefill snapshot changes recurrent chunk grid; test aligned 512-token boundary",
+  "g0_checks": {
+    "tests": true,
+    "gold_replay_dev_a": true,
+    "gold_replay_dev_b": true,
+    "cache_parity": true,
+    "dev_ab_manifest": true,
+    "resume": true,
+    "dev_a_gold_control": true
+  },
+  "recovered_jobs": [
+    {
+      "id": "P0-cache-parity-02",
+      "pid": 38842,
+      "identity": "Sun Nov  1 23:31:27 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id P0-cache-parity-02 --partition dev-A --purpose cache-parity --log outputs/logs/p0-cache-parity-02-worker.log --output outputs/p0-cache-parity-02.parity.json -- .venv-full/bin/python scripts/cache_parity.py --root /Users/bao/Downloads/train+public_test --model models/qwen3.5-4b-4bit --prefix outputs/p0-cache-parity-02",
+      "worker_pid": 38846,
+      "worker_identity": "Sun Nov  1 23:31:27 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/cache_parity.py --root /Users/bao/Downloads/train+public_test --model models/qwen3.5-4b-4bit --prefix outputs/p0-cache-parity-02",
+      "cmd": [
+        ".venv-full/bin/python",
+        "scripts/cache_parity.py",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--prefix",
+        "outputs/p0-cache-parity-02"
+      ],
+      "log": "outputs/logs/p0-cache-parity-02-worker.log",
+      "output": "outputs/p0-cache-parity-02.parity.json",
+      "started": "2026-11-01T23:31:27+07:00",
+      "estimate": "unknown until measured",
+      "partition": "dev-A",
+      "supervisor_exit": "unobserved; both PIDs absent",
+      "artifact_passed": true
+    }
+  ],
+  "model_tensor_audit": "research/lifemate/p0-model-tensor-audit.json",
+  "local_parameter_budget_verified": true,
+  "progress_snapshot": {
+    "at": "2026-11-02T17:04:51+07:00",
+    "jobs": [],
+    "interrupted": [
+      {
+        "id": "E2n-dev-A-gold-01",
+        "completed": 87,
+        "total": 152,
+        "status": "resume-pending-T002-provenance-check"
+      }
+    ]
+  },
+  "subagent_preference": "User forbids helpers and subagents; main chat only.",
+  "last_job": {
+    "id": "E2n-dev-A-gold-01",
+    "returncode": 130,
+    "ended": "2026-11-02T15:03:43+07:00",
+    "elapsed_seconds": 575.27,
+
+**Narrowing v3 sections**
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY'
+import json,subprocess
+from pathlib import Path
+s=json.loads(Path('outputs/autopilot-state.json').read_text())
+for k in s:\\n if k not in ['reserved_runs','recovered_jobs','completed_steps','g0_checks','best','compaction','progress_snapshot'] and isinstance(s[k],(dict,list)):
+  print(k, json.dumps(s[k],ensure_ascii=False))
+for k in ['user_paused','resumed_at']:
+ print(k,s.get(k))
+p=subprocess.run(['ps','-axo','pid,ppid,lstart,command'],capture_output=True,text=True)
+lines=[l for l in p.stdout.splitlines() if any(t in l for t in ['launch_job.py','detach_job.py','lifemate.run','run_inference.py','transcribe_training.py','completion_trainer.py','95959','95960']) and 'exec_command' not in l and '/bin/zsh -' not in l]
+print('PROCESS_MATCHES',len(lines))
+print('\\n'.join(lines[:15]))
+PY
+rg --files scripts research/lifemate outputs | rg '(e2n|launch_job|detach_job|autopilot_state|check_gates|bootstrap|diagnose_runs|evaluate|l1-compact.*summary)'" in /Users/bao/Documents/ChatGPT/zaic
+exec
+/bin/zsh -lc "git status --short --branch && git log -5 --oneline && sed -n '1,60p' .codex-orchestrator/handoffs/T001.md && sed -n '1,150p' research/lifemate/codex-mega-prompt-v3.md && rg -n '"'^##|''^###|Bước 6|step 6|discard|plateau|3'"\\.2' research/lifemate/codex-mega-prompt-v3.md" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+  File "<stdin>", line 4
+    for k in s:\n if k not in ['reserved_runs','recovered_jobs','completed_steps','g0_checks','best','compaction','progress_snapshot'] and isinstance(s[k],(dict,list)):
+                ^
+SyntaxError: unexpected character after line continuation character
+scripts/diagnose_runs.py
+scripts/detach_job.py
+scripts/autopilot_state.py
+scripts/launch_job.py
+scripts/check_gates.py
+research/lifemate/e2n-experiment-plan.json
+research/lifemate/l1-compact-spec-dev-a-summary.json
+research/lifemate/e2n-smoke-01.json
+outputs/e2n-smoke-01.lock
+outputs/cuda-latency-c1-01/src/lifemate/evaluate.py
+outputs/e2n-dev-a-gold-01.run.json
+outputs/baseline-source/lifemate/evaluate.py
+outputs/agent-v4-source/lifemate/evaluate.py
+outputs/e2n-dev-a-gold-01.lock
+outputs/cuda-latency-c1-02/src/lifemate/evaluate.py
+outputs/e2n-smoke-01.run.json
+outputs/agent-control-source/lifemate/evaluate.py
+outputs/full-v2-source/lifemate/evaluate.py
+outputs/logs/e3-recheck-empty-done-evaluate-01.log
+outputs/logs/e1-native-evaluate-01.log
+outputs/logs/e2n-smoke-01-supervisor.log
+outputs/logs/e2-ask-continues-evaluate-01.log
+outputs/logs/e2n-dev-a-gold-01-worker.log
+outputs/logs/bootstrap-check-0.log
+outputs/logs/bootstrap-check-1.log
+outputs/logs/bootstrap-check-2.log
+outputs/agent-v3-source/lifemate/evaluate.py
+outputs/logs/e2n-smoke-01-worker.log
+outputs/logs/e2n-dev-a-gold-01-supervisor.log
+
+ succeeded in 0ms:
+## codex/lifemate-autopilot...origin/codex/lifemate-autopilot
+ca78707 Resume orchestrator work and finish completion trainer cleanup
+8676a95 Record user stop and preserve E2n partial outputs and trainer WIP
+842158b Preserve optimizer RNG and data position in immutable training checkpoints
+e80da6e Plan pinned Qwen3.5 LoRA modules and resume E2n with preserved provenance
+a69b3a8 Record user pause and preserve interrupted E2n plus LoRA planning WIP
+# T001 — DONE
+- Resume authorization: GOAL section 0; state running, user_paused=false.
+- Commit: ca78707e012c2819248c89e0f7eeb7c3c939aa45, pushed to origin/codex/lifemate-autopilot.
+- Prior pause commit 8676a95 was preserved and pushed too; clean worktree.
+- HANDOFF records orchestrator authorization, current queues, deadlines and pending gates.
+- User-edited codex-cli-resume-prompt.md committed byte-for-byte (SHA256 a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f).
+- Trainer WIP finished: MLX RNG snapshot/restore, optimizer-boundary guard, lint fixes, 9 synthetic CPU tests.
+- Original WIP backup: .codex-orchestrator/verification/T001-20261102T165752/completion_trainer.py.before.
+- On committed HEAD: 195 unittest tests PASS, no skips; Ruff lint and format PASS (103 files).
+- Evidence: .codex-orchestrator/verification/T001-20261102T165752/acceptance.json and acceptance.log.
+- Commands: LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+- Commands: .venv/bin/ruff check . ; .venv/bin/ruff format --check .
+- Logs: unittest-head.log, ruff-check-head.log, ruff-format-head.log, git-push.log, remote-head.log in the evidence directory.
+- Job PID: none launched; prior E2n supervisor95959/worker95960 absent (identity/start-time evidence saved).
+- Prior job log: outputs/logs/e2n-dev-a-gold-01-worker.log; tail and partial file hashes retained.
+- E2n remains 87/152; output and traces unchanged. T002 must verify provenance before detached resume.
+- dev-B remains 1/6, validation 0/2; reservations, P2/latency counters, queues and pause history unchanged.
+- Journal: one RESUME-0-T001 aggregate; report research/lifemate/p5-completion-trainer-01.json.
+- T012/T013 remain responsible for real-model runner/provenance, BF16/memory, G1/G3, smoke50 and LoRA runs.
+- Synthetic tests are not model-quality, CUDA, G3 or G4 evidence. No held-out inference, weight download or model job.
+- PR #6 remains open/draft against baseline; queue.json was read-only and is byte-identical.
+# LifeMate — Mega prompt v3 cho Codex (resume, tự chạy tối đa đến ngày freeze)
+
+> Soạn ngày 02/11/2026, dựa trên `research/lifemate/autopilot-report.md`, `HANDOFF.md`, `p1-diagnosis.md`, `e1-native-dev-a-summary.json`, `scripts/check_gates.py` và `AGENTS.md` ở commit `1a412ce` (nhánh `codex/lifemate-autopilot`, draft PR #6).
+> Người review đọc code và số liệu đã commit, **không** chạy model và không xem trace thô. Mọi nhận định ở mục 2 là từ số đã báo cáo, Codex vẫn phải đo khi cần.
+
+---
+
+## 0. Đây là lệnh RESUME
+
+**Người dùng yêu cầu tiếp tục chương trình ngay bây giờ.** Trạng thái "paused" trong HANDOFF kết thúc khi bạn đọc prompt này. Bạn làm việc **tự động và liên tục** trên Mac M3 Pro 36 GB tại `/Users/bao/Documents/ChatGPT/zaic`, nhánh `codex/lifemate-autopilot`, cho tới khi xong mục 10 hoặc tới ngày freeze **16/11/2026**.
+
+Người dùng muốn bạn **làm được nhiều nhất có thể mà không cần hỏi**. Vì vậy prompt này:
+- thay luật latency đang chặn mọi tiến bộ (mục 2.1),
+- bỏ mọi điểm dừng chờ người và checkpoint định kỳ của v2.1 (mục 1.3, 1.4, 11),
+- chạy song song các việc không dùng model khi job model đang chạy (mục 3.3),
+- đặt lịch theo ngày để không bị kẹt ở một giai đoạn (mục 4).
+
+Prompt v3 **thay thế** v2.1. Phần nào của v2.1 không bị v3 sửa thì vẫn giữ (hạ tầng, resume, telemetry, dev-A/dev-B, cách chấm, cách ghi journal). Khi hai bản mâu thuẫn, theo v3.
+
+**Việc đầu tiên (≤ 30 phút):** làm mục 5 (A0).
+
+---
+
+## 1. Luật
+
+### 1.1. Luật thi và dữ liệu (giữ nguyên, không được vi phạm)
+
+1. Input của agent không chứa `label`, `final_state` hay file trong `*_environment/`. Evaluator chỉ đọc state train để chấm.
+2. Few-shot, trajectory, dữ liệu training **chỉ** từ partition `train` gốc (`outputs/splits.json`, SHA256 `5ebddbe4…96cfa4`, không sửa).
+3. Validation khóa tới G5: tối đa 2 ứng viên, mỗi ứng viên chạy **một lần** audio. Hiện đã dùng 0/2.
+4. Dev-B tối đa 6 lần cả chương trình, hiện đã dùng 1/6. Đặt chỗ trước khi chạy, ghi journal.
+5. Một ToolEnv mỗi mẫu inference. Không chạy nhiều phương án trên cùng mẫu rồi chọn. Không gán nhãn bằng người/model. Không API ngoài lúc inference.
+6. LLM < 5B, tổng mọi model lúc inference < 6B. Adapter tính vào. Kiểm bằng declared budget **và** đếm tensor thật.
+7. Model/dữ liệu ngoài phải phát hành trước 26/10/2026, licence phù hợp. Chỉ dùng model có trong `configs/models.json`.
+8. Không hard-code tên app/tool/ID/argument/nội dung của dev vào prompt hay controller (`tests/test_no_dev_leak.py` phải luôn xanh).
+
+### 1.2. Kỷ luật thí nghiệm (giữ nguyên)
+
+- Mỗi thí nghiệm đổi một yếu tố, cùng tập ID với control, có `run.json` đầy đủ provenance. Không ghi đè output cũ.
+- Flag mới có code + test trước khi chạy.
+- Giải thích thay đổi bằng nhóm lỗi trong taxonomy, không bằng một mẫu cụ thể.
+- Báo cáo tách **đã đo / suy luận từ code / giả thuyết / chưa biết**. Không bịa số.
+- Smoke, unit test, gold replay, parity không phải bằng chứng chất lượng.
+
+### 1.3. Tự quyết thay vì dừng hỏi
+
+Trong v2.1 bạn dừng ở §6.4 và chờ người. Từ v3, các tình huống sau **tự quyết theo quy tắc**, ghi lý do vào HANDOFF và journal, rồi đi tiếp:
+
+| Tình huống | Quy tắc tự quyết |
+|---|---|
+| Control vẫn tốt nhất sau một loạt thí nghiệm | Chuyển sang nhánh việc tiếp theo trong lịch (mục 4), không chờ |
+| P2 plateau | Đóng băng cấu hình tốt nhất, sang P3/P4/P5 |
+| Ứng viên tăng điểm nhưng vướng latency | Áp dụng mục 2.1, không dừng |
+| Fine-tune không qua G4 sau 3 lần chỉnh | Giữ bản không fine-tune, sang P7 |
+| Một lỗi lặp 3 lần | Ghi blocker, chuyển sang việc độc lập khác, quay lại sau tối đa 1 lần |
+| Kaggle không có credential | Chuẩn bị notebook/dataset đầy đủ, ghi vào HANDOFF mục "Việc người dùng làm sau", tiếp tục trên Mac |
+
+**Không có điểm dừng chờ người.** Bạn không bao giờ dừng lại để hỏi hay chờ duyệt. Các việc sau thì **không làm** (bỏ qua, chọn phương án khác trong giới hạn), ghi một dòng vào HANDOFF mục "Đã bỏ qua vì vượt giới hạn", rồi đi tiếp ngay:
+- Vượt ngân sách dev-B (6) hoặc validation (2).
+- Thêm model/dataset chưa có trong `configs/models.json`, hoặc chi tiền.
+- Merge vào `codex/lifemate-baseline`/`main`, hoặc force-push.
+- Làm trái luật thi ở mục 1.1. Nếu thấy tài liệu BTC khác mục 1.1, làm theo bản chặt hơn và ghi lại.
+
+Không bao giờ để Mac rảnh khi còn việc được phép làm.
+
+### 1.4. Chỉ thị cũ của người dùng vẫn giữ
+
+- Không dùng helper/subagent, làm trực tiếp trong chat chính.
+- Chỉ một job model trên Mac tại một thời điểm.
+- **Bỏ checkpoint định kỳ.** Tắt/xóa automation 30 phút (`lifemate-l-u-handoff-v-ti-p-t-c-m-i-30-ph-t`) và không tạo automation, heartbeat hay lịch checkpoint mới. Ghi chú trong `research/lifemate/periodic-handoff-prompt.md` rằng automation đã bỏ theo yêu cầu người dùng ngày 02/11. Nếu không tắt được, ghi lại trong HANDOFF và bỏ qua mọi lượt automation còn gọi tới (không làm theo nội dung "chỉ lưu checkpoint" của nó).
+- Bỏ cả bản sao `outputs/handoff-backups/` theo lịch. Chỉ giữ việc ghi HANDOFF + state + commit sau mỗi bước xong (mục 3.5), vì đó là thứ giúp phiên sau làm tiếp khi context bị nén hay phiên bị ngắt.
+- Nếu người dùng nhắn "dừng" hoặc "pause" trong chat thì ghi HANDOFF rồi dừng.
+
+---
+
+## 2. Những gì v3 sửa so với v2.1 và vì sao
+
+### 2.1. Luật latency của v2.1 không thể đạt, kể cả với control
+
+Số đã đo: **control** G0 có P95 = 30,0255 s và 12/152 timeout (7,9%). Native E1 có P95 = 30,0214 s và **9/152** timeout. Luật giữ/bỏ của v2.1 (`check_gates.py` dòng 41–43 và 60–62) đòi P95 ≤ 25 s và timeout ≤ 2% **tuyệt đối trên M3**, nên không một thay đổi nào có thể được giữ, dù native tốt hơn control về cả điểm (+12,87, CI95 [7,19; 18,83]) lẫn số timeout. Đây là lỗi thiết kế cổng, không phải lỗi của native.
+
+Ngoài ra, latency trên M3 + MLX 4-bit chỉ là proxy. Bài chấm chạy trên A30, nơi backend CUDA có thể nhanh hơn nhiều, nhưng chưa đo nên không được giả định.
+
+**Luật mới, tách hai lớp:**
+
+1. **Guard tương đối (dùng ở mọi vòng P2/P3/P5):** ứng viên được giữ nếu qua tiêu chí điểm, **và** `timeouts(candidate) ≤ timeouts(control)` **và** `P95(candidate) ≤ P95(control) + 1,0 s`. Mẫu timeout vẫn tính 0 điểm nên điểm đã phạt timeout.
+2. **Mục tiêu latency tuyệt đối (track L, mục 6):** đo trên backend nộp bài thật. Bắt buộc ở G5: P95 ≤ 25 s và timeout ≤ 2% trên **GPU CUDA** (Kaggle, ghi rõ loại GPU), cộng watchdog cứng 30 s. Trên M3, theo dõi và báo cáo nhưng không dùng để loại thí nghiệm.
+
+Việc cần làm: sửa `scripts/check_gates.py` theo luật mới, giữ hàm cũ dưới tên `legacy_*` để tái hiện kết quả cũ, thêm test cho cả hai luật. Chạy lại cổng trên các run đã có (không chạy lại model). Kết quả mong đợi: **E1 native được promote** thành cấu hình tốt nhất. Ghi vào journal một dòng `"decision":"promoted-under-v3-latency-rule"` cho E1, không sửa dòng cũ.
+
+Từ đây, **control chính thức của P2 là native E1** (gọi là C1, 29,0883/100 dev-A gold). Baseline vẫn là mặc định CLI cho tới G1, sau đó đổi mặc định sang native (có test).
+
+### 2.2. E2 và E3 mới được thử trên baseline, chưa thử trên native
+
+Cả hai cho delta đúng 0 trên cả 152 mẫu và tăng timeout 12 → 15. Hai flag đã có code cho native (`native_agent.py` dòng 199–200, 293, 333, 396). Baseline có thể không bao giờ chạm nhánh đó theo cách có ích. Phải chạy lại trên C1 (E2n, E3n) trước khi kết luận.
+
+Riêng E2: kiểm tra trong trace control xem `ask_continues` có thực sự kích hoạt ở bao nhiêu mẫu. Delta 0 trên mọi mẫu mà timeout tăng là dấu hiệu nhánh có chạy nhưng không đổi call cuối, hoặc chỉ tốn thêm lượt. Ghi con số kích hoạt vào summary.
+
+### 2.3. Ask gần như chưa bao giờ đúng
+
+Native: `meta` recall 0/21, `ask_only` 0/7 điểm, `ask_plus_action` 12,4. Train có 151/151 ask ở cuối chuỗi call. Đây là nhóm lỗi có cấu trúc rõ, nên là ứng viên đầu tiên cho P2 sau E2n/E3n.
+
+### 2.4. Nhóm `dev-A-rare` giảm với native (27,0 → 22,8, 25 mẫu)
+
+Mẫu nhỏ, chưa có ý nghĩa thống kê, nhưng phải theo dõi ở mọi cổng vì public có 11 app và 34 tool không có trong train.
+
+### 2.5. Còn 14 ngày tới freeze
+
+Không còn thời gian để mỗi giai đoạn chạy tuần tự rồi mới sang giai đoạn sau. Mục 4 là lịch theo ngày, có thời hạn cứng.
+
+---
+
+## 3. Vòng tự chạy
+
+### 3.1. Vòng chính
+
+```
+đọc AGENTS.md + HANDOFF + autopilot-state
+→ kiểm job nền (PID + start time)
+→ nếu Mac rảnh: khởi job model tiếp theo theo lịch (mục 4)
+→ trong lúc job chạy: làm việc CPU-only (mục 3.3)
+→ job xong: evaluate + diagnose + check_gates (luật v3)
+→ giữ / bỏ → journal + state + HANDOFF + commit
+→ lặp
+```
+
+### 3.2. Một vòng P2 (thí nghiệm controller trên gold)
+
+1. Lấy nhóm lỗi lớn nhất từ taxonomy của cấu hình tốt nhất trên dev-A.
+2. Viết giả thuyết một câu, đổi một yếu tố, viết test.
+3. Smoke 10 mẫu dev-A (chỉ bắt crash).
+4. Chạy đủ 152 dev-A gold ở nền, `--resume`.
+5. Evaluate + `diagnose_runs` + paired bootstrap 1.000 so với cấu hình tốt nhất.
+6. **Giữ** khi: (delta > 0 và cận dưới CI95 > 0) **hoặc** delta ≥ +2,0 điểm; nhóm `empty` không giảm quá 2 mẫu; guard latency tương đối (mục 2.1) qua. Ngược lại **bỏ**, flag mặc định tắt.
+7. Journal, state, HANDOFF, commit.
+
+### 3.3. Việc CPU-only được làm song song khi job model đang chạy
+
+Không cần chờ job model xong mới làm các việc sau. Không chạy ASR hay training (cũng là job model) song song với inference.
+
+- Viết code + test cho thí nghiệm kế tiếp.
+- Phân tích trace của run vừa xong (timing, taxonomy, so cặp).
+- P4: leakage audit, thống kê token, custom loss + test, dedup.
+- Chuẩn bị notebook Kaggle, Dockerfile, watchdog, checklist nộp.
+- Viết báo cáo.
+
+### 3.4. Hàng đợi job model
+
+Giữ hàng đợi trong `outputs/autopilot-state.json` (`"queue": [...]`), mỗi phần tử có id, lệnh, lý do, điều kiện chạy. Khi job xong, lấy phần tử kế tiếp đủ điều kiện. Đêm và lúc người dùng vắng là lúc chạy job dài (ASR train, LoRA).
+
+8:## 0. Đây là lệnh RESUME
+24:## 1. Luật
+26:### 1.1. Luật thi và dữ liệu (giữ nguyên, không được vi phạm)
+37:### 1.2. Kỷ luật thí nghiệm (giữ nguyên)
+45:### 1.3. Tự quyết thay vì dừng hỏi
+52:| P2 plateau | Đóng băng cấu hình tốt nhất, sang P3/P4/P5 |
+66:### 1.4. Chỉ thị cũ của người dùng vẫn giữ
+76:## 2. Những gì v3 sửa so với v2.1 và vì sao
+78:### 2.1. Luật latency của v2.1 không thể đạt, kể cả với control
+93:### 2.2. E2 và E3 mới được thử trên baseline, chưa thử trên native
+99:### 2.3. Ask gần như chưa bao giờ đúng
+103:### 2.4. Nhóm `dev-A-rare` giảm với native (27,0 → 22,8, 25 mẫu)
+107:### 2.5. Còn 14 ngày tới freeze
+113:## 3. Vòng tự chạy
+115:### 3.1. Vòng chính
+127:### 3.2. Một vòng P2 (thí nghiệm controller trên gold)
+137:### 3.3. Việc CPU-only được làm song song khi job model đang chạy
+147:### 3.4. Hàng đợi job model
+153:### 3.5. Context và handoff (giữ như v2.1, nhắc lại phần quan trọng)
+163:## 4. Lịch theo ngày (hạn cứng)
+187:## 5. A0: cập nhật nền tảng (làm ngay, không tốn model)
+200:## 6. Track L: latency
+202:### 6.1. Phân tích trace sẵn có (CPU-only)
+219:L1 và L2 không được đổi nội dung quy tắc của prompt. Mọi L-run dùng 152 dev-A gold, so với C1 theo luật 3.2 bước 6. Một L-run có thể được giữ khi **điểm không giảm có ý nghĩa** (cận dưới CI95 của delta > −1,0) và timeout hoặc P95 giảm rõ (timeout giảm ≥ 3 mẫu hoặc P95 giảm ≥ 2 s).
+221:### 6.2. Thứ tự
+225:### 6.3. Latency trên CUDA (bắt buộc trước G5)
+234:## 7. P2 trên native
+236:### 7.1. Thứ tự thí nghiệm
+250:Sau các ID trên, mỗi vòng tiếp theo chọn từ taxonomy (mục 3.2). Ghi chú: E2/E3 trên baseline đã bị bỏ, không chạy lại trên baseline.
+252:### 7.2. Giới hạn
+257:### 7.3. Cổng G1 (sửa theo v3)
+271:## 8. P3: audio và ASR
+285:## 9. P4–P6: dữ liệu và fine-tune
+287:### 9.1. Hoàn thành P4 (G3)
+299:### 9.2. P5: LoRA trên Mac
+301:**Điều kiện vào:** G3 qua và G1 đã chốt (không cần chờ P2 plateau, vì hạn). Training là job model, xếp vào đêm.
+319:### 9.3. P6: Kaggle (song song khi có thể)
+328:## 10. P7: chốt ứng viên và nộp bài (bắt đầu muộn nhất 13/11)
+330:### Cổng G5
+339:### Báo cáo cuối `research/lifemate/autopilot-report.md` (ghi đè, giữ bản cũ trong backups)
+353:## 11. Không báo cáo giữa chừng
+
+**Ensuring the long trailer**
+exec
+/bin/zsh -lc "sed -n '1,160p' outputs/e2n-dev-a-gold-01.run.json && sed -n '1,180p' research/lifemate/e2n-experiment-plan.json && sed -n '1,180p' scripts/autopilot_state.py && tail -n 5 outputs/logs/e2n-dev-a-gold-01-worker.log && rg -n 'fingerprint|provenance|resume|source_hash|sha256|run.json' src/lifemate/cli.py scripts/launch_job.py scripts/detach_job.py && git status --porcelain && git ls-files outputs/autopilot-state.json" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+{
+  "mode": "gold-transcript-train-diagnostic",
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/dev-ab.json",
+    "partition": "dev-A",
+    "limit": null,
+    "output": "outputs/e2n-dev-a-gold-01.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "no_prefix_cache": false,
+    "controller": "native",
+    "model": "/Users/bao/Documents/ChatGPT/zaic/models/qwen3.5-4b-4bit",
+    "transcripts": null,
+    "asr_model": null,
+    "asr_language": "Vietnamese",
+    "asr_backend": "mlx",
+    "ask_continues": true,
+    "recheck_empty_done": false,
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "compact_tool_spec": false,
+    "context_limit": 16384
+  },
+  "commit": "e110b1baf59acb3d22f38cbd26c6c4e8dc9be8aa",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "cli.py": "0f04e627bf455fcec277cf65bc3b85edd87a30132537db77cd2b1796018d12bd",
+    "data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "native_agent.py": "d3f80c0d5e6a5dd8d4256556a4547abe30ec22e8fd1a232fbd429a1723220374",
+    "pipeline.py": "81675d43c9543e24fe57674c9a208e6c3f8d1f93ad3b93c259f4925c600060f7",
+    "run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "models": {
+    "llm": {
+      "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "directory": "qwen3.5-4b-4bit",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_parameter_count": 4659865088,
+      "license": "Apache-2.0 (upstream Qwen model)"
+    },
+    "asr": {},
+    "declared_parameters": 4659865088,
+    "status": "declared manifest check; not an independent tensor audit"
+  },
+  "samples": 152,
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c",
+  "manifest_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+  "transcripts_sha256": null,
+  "deadline_note": "live-audio includes user-history ASR; model load separate; cooperative deadline",
+  "resume_note": "train development only; unpaired partial attempts backed up before retry",
+  "created_at": "2026-11-02T07:37:05+00:00",
+  "resumed_at": [
+    {
+      "at": "2026-11-02T07:54:07+00:00",
+      "completed_samples": 50,
+      "repairs": [],
+      "commit": "a69b3a8c14a173daabb27777220a018cc685b696"
+    }
+  ],
+  "status": "running",
+  "load_events": [
+    {
+      "at": "2026-11-02T07:37:07+00:00",
+      "model_load_seconds": 2.494,
+      "asr_load_seconds": 0.0
+    },
+    {
+      "at": "2026-11-02T07:54:09+00:00",
+      "model_load_seconds": 1.55,
+      "asr_load_seconds": 0.0
+    }
+  ],
+  "model_load_seconds": 2.494,
+  "asr_load_seconds": 0.0
+}
+{
+  "id": "E2n-ask-continues",
+  "at": "2026-11-02T14:33:01+07:00",
+  "hypothesis": "Continuing after ask allows remaining feasible actions; retest native separately from discarded baseline E2.",
+  "factor": "ask_continues only",
+  "control": "outputs/e1-native-dev-a-gold-01.jsonl",
+  "control_run_sha256": "92e0eba2169f24a9a56bd1820375e43a0c6c0e2f740392e171ee484a17c01032",
+  "commands": {
+    "smoke": [
+      ".venv-full/bin/python",
+      "-m",
+      "lifemate.cli",
+      "infer",
+      "--root",
+      "/Users/bao/Downloads/train+public_test",
+      "--manifest",
+      "outputs/dev-a-smoke10.json",
+      "--partition",
+      "dev-A",
+      "--backend",
+      "mlx",
+      "--controller",
+      "native",
+      "--model",
+      "models/qwen3.5-4b-4bit",
+      "--timeout",
+      "30",
+      "--max-tokens",
+      "256",
+      "--resume",
+      "--output",
+      "outputs/e2n-smoke-01.jsonl",
+      "--ask-continues"
+    ],
+    "full": [
+      ".venv-full/bin/python",
+      "-m",
+      "lifemate.cli",
+      "infer",
+      "--root",
+      "/Users/bao/Downloads/train+public_test",
+      "--manifest",
+      "outputs/dev-ab.json",
+      "--partition",
+      "dev-A",
+      "--backend",
+      "mlx",
+      "--controller",
+      "native",
+      "--model",
+      "models/qwen3.5-4b-4bit",
+      "--timeout",
+      "30",
+      "--max-tokens",
+      "256",
+      "--resume",
+      "--output",
+      "outputs/e2n-dev-a-gold-01.jsonl",
+      "--ask-continues"
+    ]
+  },
+  "controller": "native",
+  "control_flags": [],
+  "candidate_flags": [
+    "--ask-continues"
+  ],
+  "source_sha256": {
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "src/lifemate/asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "src/lifemate/backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "src/lifemate/cli.py": "0f04e627bf455fcec277cf65bc3b85edd87a30132537db77cd2b1796018d12bd",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "src/lifemate/native_agent.py": "d3f80c0d5e6a5dd8d4256556a4547abe30ec22e8fd1a232fbd429a1723220374",
+    "src/lifemate/pipeline.py": "81675d43c9543e24fe57674c9a208e6c3f8d1f93ad3b93c259f4925c600060f7",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "data_sha256": {
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/dev-ab.json": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+    "outputs/dev-a-smoke10.json": "46a39d90758db41078f1b149de2d2f92af2f2a6052177d7604af3f13a8e02276"
+  },
+  "model": {
+    "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+    "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+    "directory": "qwen3.5-4b-4bit",
+    "base_model": "Qwen/Qwen3.5-4B",
+    "base_parameter_count": 4659865088,
+    "license": "Apache-2.0 (upstream Qwen model)"
+  },
+  "model_sha256": {
+    "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "config.json": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa",
+    "download-manifest.json": "6176a12cf16e7992f116d163c2ef5802cb33d9be92bb0e34aff432ced7086651",
+    "model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+    "model.safetensors.index.json": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "processor_config.json": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b",
+    "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  },
+  "tests": {
+    "unittest": 174,
+    "skips": 0,
+    "ruff": "pass",
+    "format": "pass"
+  },
+  "gates": "v3 iteration; paired bootstrap1000 on full identical152 dev-A; smoke crash only"
+}
+"""Atomic checkpoints and an append-only aggregate experiment journal."""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import fcntl
+import json
+import os
+import tempfile
+from contextlib import contextmanager
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+
+def now():
+    return datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).isoformat(timespec="seconds")
+
+
+@contextmanager
+def locked(path):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.with_name(path.name + ".lock").open("a") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+
+def atomic_write(path, value):
+    path = Path(path)
+    payload = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix="." + path.name, dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def update_state(path, transform):
+    """Serialize read-modify-write; reject invalid budgets before replacement."""
+    path = Path(path)
+    with locked(path):
+        state = json.loads(path.read_text()) if path.exists() else {}
+        updated = transform(copy.deepcopy(state))
+        for key, limit in (("dev_b_uses", 6), ("validation_uses", 2)):
+            value = updated.get(key, 0)
+            if type(value) is not int or not 0 <= value <= limit:
+                raise ValueError(f"{key} must be between 0 and {limit}")
+            if value < state.get(key, 0):
+                raise ValueError(f"Cannot decrease {key}")
+        updated["last_update"] = now()
+        atomic_write(path, updated)
+        return updated
+
+
+def append_experiment(path, event):
+    """One completed/failed aggregate record per run, never edit previous rows."""
+    required = {"id", "partition", "commit", "decision", "reason"}
+    if not required <= event.keys():
+        raise ValueError(f"Missing journal fields: {sorted(required - event.keys())}")
+    forbidden = {
+        "messages",
+        "transcript",
+        "transcripts",
+        "tool_calls",
+        "arguments",
+        "label",
+        "final_state",
+    }
+    if forbidden & event.keys():
+        raise ValueError("Raw sample data must not be in the aggregate journal")
+    payload = json.dumps(event, ensure_ascii=False, allow_nan=False) + "\n"
+    path = Path(path)
+    with locked(path):
+        rows = path.read_text().splitlines() if path.exists() else []
+        if any(json.loads(row)["id"] == event["id"] for row in rows):
+            raise ValueError("Run already journaled")
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+
+
+def reserve_run(path, run_id, partition, purpose, fingerprint):
+    """Charge held-out use before starting; resume reuses the same reservation."""
+
+    def reserve(old):
+        records = old.setdefault("reserved_runs", {})
+        existing = records.get(run_id)
+        identity = {
+            "partition": partition,
+            "purpose": purpose,
+            "fingerprint": fingerprint,
+        }
+        if existing:
+            if any(existing.get(k) != v for k, v in identity.items()):
+                raise ValueError("Run ID already reserved with different provenance")
+            return old
+        if partition == "validation":
+            if old.get("phase") != "P7" or "G2" not in old.get("gate_passed", []):
+                raise ValueError("Validation is locked until P7/G5 after G2")
+            old["validation_uses"] = old.get("validation_uses", 0) + 1
+        if partition == "dev-B":
+            if not (old.get("phase") == "P0" and purpose == "gold-replay") and old.get(
+                "pending_gate"
+            ) not in {"G1", "G4", "G5"}:
+                raise ValueError(
+                    "dev-B is only available for an explicit gate confirmation"
+                )
+            old["dev_b_uses"] = old.get("dev_b_uses", 0) + 1
+        records[run_id] = {**identity, "reserved_at": now()}
+        return old
+
+    return update_state(path, reserve)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--path", default="outputs/autopilot-state.json")
+    parser.add_argument("--patch", help="JSON file containing top-level updates")
+    args = parser.parse_args()
+    if args.patch:
+        patch = json.loads(Path(args.patch).read_text())
+        state = update_state(args.path, lambda old: {**old, **patch})
+    else:
+        state = json.loads(Path(args.path).read_text())
+    print(
+        json.dumps(
+            {
+                k: state.get(k)
+                for k in (
+                    "phase",
+                    "gate_passed",
+                    "running_jobs",
+                    "dev_b_uses",
+                    "validation_uses",
+                    "last_update",
+                )
+            },
+            ensure_ascii=False,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
+83/152 train_0184: 4 calls, final_text, 23.00s
+84/152 train_1270: 1 calls, final_text, 7.24s
+85/152 train_0129: 5 calls, final_text, 17.13s
+86/152 train_1584: 2 calls, final_text, 13.18s
+87/152 train_0447: 0 calls, final_text, 7.54s
+scripts/launch_job.py:61:            str(f): hashlib.sha256(f.read_bytes()).hexdigest()
+scripts/launch_job.py:66:                value: hashlib.sha256(Path(value).read_bytes()).hexdigest()
+scripts/launch_job.py:71:        identity = {"cmd": [x for x in cmd if x != "--resume"], "source": sources}
+scripts/launch_job.py:72:        fingerprint = hashlib.sha256(
+scripts/launch_job.py:75:        reserve_run(args.state, args.id, args.partition, args.purpose, fingerprint)
+src/lifemate/cli.py:100:                "--resume",
+src/lifemate/cli.py:102:                help="Resume a train development run with identical provenance",
+src/lifemate/cli.py:160:            read_jsonl(path), hashlib.sha256(path.read_bytes()).hexdigest(), args.seed
+src/lifemate/cli.py:254:    source_hashes = {
+src/lifemate/cli.py:255:        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+src/lifemate/cli.py:260:        return hashlib.sha256(Path(path).read_bytes()).hexdigest() if path else None
+src/lifemate/cli.py:262:    config = {k: v for k, v in vars(args).items() if k != "resume"}
+src/lifemate/cli.py:273:        "source_sha256": source_hashes,
+src/lifemate/cli.py:276:        "dataset_sha256": digest(root / split_name / f"{split_name}.jsonl"),
+src/lifemate/cli.py:277:        "selection_sha256": hashlib.sha256("\n".join(identifiers).encode()).hexdigest(),
+src/lifemate/cli.py:278:        "manifest_sha256": digest(args.manifest),
+src/lifemate/cli.py:279:        "transcripts_sha256": digest(args.transcripts),
+src/lifemate/cli.py:281:        "resume_note": "train development only; unpaired partial attempts backed up before retry",
+src/lifemate/cli.py:283:    with RunStore(args.output, metadata, identifiers, resume=args.resume) as store:
+src/lifemate/cli.py:372:    meta_path = output.with_suffix(".run.json")
+src/lifemate/cli.py:388:            "dataset_sha256": hashlib.sha256(
+
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY'
+import json,subprocess
+from pathlib import Path
+s=json.loads(Path('outputs/autopilot-state.json').read_text())
+for k in ['last_job','paused_jobs','interrupted_jobs','p2_v3','queue','user_paused','resumed_at']:
+ print(k, json.dumps(s.get(k),ensure_ascii=False))
+print('OTHER_KEYS',','.join(s))
+p=subprocess.run(['ps','-axo','pid,ppid,lstart,command'],capture_output=True,text=True)
+lines=[l for l in p.stdout.splitlines() if any(t in l for t in ['launch_job.py','detach_job.py','lifemate.run','run_inference.py','transcribe_training.py','completion_trainer.py','95959','95960']) and '/bin/zsh -' not in l]
+print('PROCESS_MATCHES',len(lines))
+print('\\n'.join(lines[:15]))
+PY
+sed -n '1,200p' scripts/detach_job.py
+sed -n '1,230p' scripts/launch_job.py" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+last_job {"id": "E2n-dev-A-gold-01", "returncode": 130, "ended": "2026-11-02T15:03:43+07:00", "elapsed_seconds": 575.27, "log": "outputs/logs/e2n-dev-a-gold-01-worker.log", "output": "outputs/e2n-dev-a-gold-01.jsonl"}
+paused_jobs null
+interrupted_jobs null
+p2_v3 {"new_iterations": 2, "max_iterations": 10, "consecutive_discards": 1, "deadline": "2026-11-05T23:59:59+07:00"}
+queue [{"id": "L-analysis-01", "command": [".venv-full/bin/python", "scripts/latency_breakdown.py"], "reason": "Existing CPU output preserved; L1 audit reproduced with pinned model/tokenizer/source/data hashes", "conditions": ["A0 complete", "CPU-only analysis; no held-out use"], "status": "complete", "reports": ["research/lifemate/latency-breakdown-01.json", "research/lifemate/l1-token-audit-02.json"]}, {"id": "L1-compact-spec-smoke-01", "command": [".venv-full/bin/python", "-m", "lifemate.cli", "infer", "--root", "/Users/bao/Downloads/train+public_test", "--partition", "dev-A", "--backend", "mlx", "--controller", "native", "--model", "models/qwen3.5-4b-4bit", "--timeout", "30", "--max-tokens", "256", "--compact-tool-spec", "--resume", "--manifest", "outputs/dev-a-smoke10.json", "--output", "outputs/l1-compact-spec-smoke-01.jsonl"], "reason": "Reducing schema annotation tokens lowers prefill cost while preserving policy and constraints; validate quality and latency against C1.", "conditions": ["Mac model slot free", "review and full tests passed"], "status": "complete"}, {"id": "L1-compact-spec-dev-A-gold-01", "command": [".venv-full/bin/python", "-m", "lifemate.cli", "infer", "--root", "/Users/bao/Downloads/train+public_test", "--partition", "dev-A", "--backend", "mlx", "--controller", "native", "--model", "models/qwen3.5-4b-4bit", "--timeout", "30", "--max-tokens", "256", "--compact-tool-spec", "--resume", "--manifest", "outputs/dev-ab.json", "--output", "outputs/l1-compact-spec-dev-a-gold-01.jsonl"], "reason": "Reducing schema annotation tokens lowers prefill cost while preserving policy and constraints; validate quality and latency against C1.", "conditions": ["Mac model slot free", "L1 smoke completed without crash", "P2 new rounds<10 and latency runs<4"], "status": "complete-discarded", "summary": "research/lifemate/l1-compact-spec-dev-a-summary.json"}, {"id": "E2n-smoke-01", "command": [".venv-full/bin/python", "-m", "lifemate.cli", "infer", "--root", "/Users/bao/Downloads/train+public_test", "--manifest", "outputs/dev-a-smoke10.json", "--partition", "dev-A", "--backend", "mlx", "--controller", "native", "--model", "models/qwen3.5-4b-4bit", "--timeout", "30", "--max-tokens", "256", "--resume", "--output", "outputs/e2n-smoke-01.jsonl", "--ask-continues"], "reason": "Crash-only smoke before E2n full native experiment", "conditions": ["Mac model slot free", "174 tests and Ruff pass", "best C1 flags OFF verified"], "status": "complete"}, {"id": "E2n-dev-A-gold-01", "command": [".venv-full/bin/python", "-m", "lifemate.cli", "infer", "--root", "/Users/bao/Downloads/train+public_test", "--manifest", "outputs/dev-ab.json", "--partition", "dev-A", "--backend", "mlx", "--controller", "native", "--model", "models/qwen3.5-4b-4bit", "--timeout", "30", "--max-tokens", "256", "--resume", "--output", "outputs/e2n-dev-a-gold-01.jsonl", "--ask-continues"], "reason": "Retest existing flag on retained native control", "conditions": ["Mac model slot free", "10-case smoke passed", "freeze exact best-control flags and provenance before launch", "P2 new rounds <10; consecutive discards <3; before Nov6"], "status": "paused-partial"}, {"id": "E3n-dev-A-gold-01", "command": [".venv-full/bin/python", "-m", "lifemate.cli", "infer", "--root", "/Users/bao/Downloads/train+public_test", "--manifest", "outputs/dev-ab.json", "--partition", "dev-A", "--backend", "mlx", "--controller", "native", "--model", "models/qwen3.5-4b-4bit", "--timeout", "30", "--max-tokens", "256", "--resume", "--output", "outputs/e3n-dev-a-gold-01.jsonl", "--recheck-empty-done"], "reason": "Retest existing flag on retained native control", "conditions": ["Mac model slot free", "10-case smoke passed", "freeze exact best-control flags and provenance before launch", "P2 new rounds <10; consecutive discards <3; before Nov6"], "status": "planned"}, {"id": "P4-train-ASR-01", "command": [".venv-full/bin/python", "scripts/transcribe_training.py", "--root", "/Users/bao/Downloads/train+public_test", "--manifest", "outputs/p4-training-partition-01/manifest.json", "--asr-model", "models/qwen3-asr-0.6b-8bit", "--output-dir", "outputs/p4-train-asr-01", "--resume"], "reason": "P4 G3 requires train ASR before slot filtering and LoRA; run early if P2 job slot permits, by Nov4 night", "conditions": ["Mac model slot free", "script tests passed", "preserve source and provenance throughout resume"], "status": "planned"}]
+user_paused false
+resumed_at "2026-11-02T16:59:31+07:00"
+OTHER_KEYS phase,status,gate_passed,iteration,best,running_jobs,dev_b_uses,validation_uses,reserved_runs,baseline_commit,next_step,compaction,heldout_accounting,last_update,completed_steps,pr,tests_passed,dev_manifest,original_manifest_sha256,cache_parity,cache_hypothesis,g0_checks,recovered_jobs,model_tensor_audit,local_parameter_budget_verified,progress_snapshot,subagent_preference,last_job,handoff_schedule,control_gold,helper_preference,subagents_used,noop_dev_a_gold,pending_experiment,p4_preparation,metadata_access_audits,native_cache_parity,last_heartbeat,last_completed_experiment,p2_results,pause_history,monitoring_preference,p2_stop,pending_decisions,stop_report,pr_updated_at,last_checkpoint_commit,user_paused,pause,native_latency_followup,last_handoff_backup,instruction_source,rule_version,queue,p2_v3,cli_handoff_prompt,work_in_progress,latency_analysis,resume,g1_pair_reservation,kaggle,session_scope,cuda_preparation,wip,resumed_at,resume_history,p5_preparation,orchestrator_authorization,t001_verification
+PROCESS_MATCHES 0
+
+"""Start a nohup supervisor in its own session and verify its state handshake."""
+
+import argparse
+import json
+import os
+import signal
+import subprocess
+import time
+from pathlib import Path
+
+from launch_job import active
+
+
+def detach(command, log, state_path, run_id, timeout=10):
+    state_path, log = Path(state_path), Path(log)
+    state = json.loads(state_path.read_text())
+    if any(active(job) for job in state.get("running_jobs", [])):
+        raise RuntimeError("A recorded model job is active")
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a") as handle:
+        process = subprocess.Popen(
+            ["nohup", *command],
+            stdout=handle,
+            stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        current = json.loads(state_path.read_text())
+        jobs = current.get("running_jobs", [])
+        if any(
+            j.get("id") == run_id and j.get("pid") == process.pid and active(j)
+            for j in jobs
+        ):
+            return {
+                "id": run_id,
+                "pid": process.pid,
+                "status": "running",
+                "supervisor_log": str(log),
+            }
+        if process.poll() is not None:
+            if (
+                process.returncode == 0
+                and current.get("last_job", {}).get("id") == run_id
+            ):
+                return {
+                    "id": run_id,
+                    "pid": process.pid,
+                    "status": "completed",
+                    "supervisor_log": str(log),
+                }
+            raise RuntimeError(f"Supervisor exited {process.returncode}; inspect {log}")
+        time.sleep(0.05)
+    # Do not leave a supervisor running without a verified checkpoint record.
+    os.killpg(process.pid, signal.SIGTERM)
+    try:
+        process.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGKILL)
+        process.wait()
+    raise TimeoutError(f"Supervisor did not register its PID; inspect {log}")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--state", default="outputs/autopilot-state.json")
+    p.add_argument("--id", required=True)
+    p.add_argument("--supervisor-log", required=True)
+    p.add_argument("command", nargs=argparse.REMAINDER)
+    args = p.parse_args()
+    command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    if not command:
+        p.error("Provide a supervisor command after --")
+    print(json.dumps(detach(command, args.supervisor_log, args.state, args.id)))
+
+
+if __name__ == "__main__":
+    main()
+"""Detached job supervisor: one model job, persistent PID identity, bounded logs."""
+
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import time
+from pathlib import Path
+
+from autopilot_state import now, reserve_run, update_state
+
+
+def process_identity(pid):
+    if not isinstance(pid, int) or pid <= 0:
+        return None
+    result = subprocess.run(
+        ["ps", "-p", str(pid), "-o", "lstart=", "-o", "command="],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def active(job):
+    return any(
+        job.get(key)
+        and job.get(identity)
+        and process_identity(job[key]) == job[identity]
+        for key, identity in (("pid", "identity"), ("worker_pid", "worker_identity"))
+    )
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--state", default="outputs/autopilot-state.json")
+    p.add_argument("--id", required=True)
+    p.add_argument("--partition", required=True)
+    p.add_argument("--purpose", required=True)
+    p.add_argument("--log", required=True)
+    p.add_argument("--output", required=True)
+    p.add_argument("command", nargs=argparse.REMAINDER)
+    args = p.parse_args()
+    cmd = args.command[1:] if args.command[:1] == ["--"] else args.command
+    if not cmd:
+        p.error("Provide a command after --")
+    state_path = Path(args.state)
+    lock_path = state_path.with_name("model-job.lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with lock_path.open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        previous = json.loads(state_path.read_text())
+        if any(active(job) for job in previous.get("running_jobs", [])):
+            raise RuntimeError(
+                "A recorded model process is still alive; do not launch another"
+            )
+        sources = {
+            str(f): hashlib.sha256(f.read_bytes()).hexdigest()
+            for f in sorted(Path("src/lifemate").glob("*.py"))
+        }
+        sources.update(
+            {
+                value: hashlib.sha256(Path(value).read_bytes()).hexdigest()
+                for value in cmd
+                if value.endswith(".py") and Path(value).is_file()
+            }
+        )
+        identity = {"cmd": [x for x in cmd if x != "--resume"], "source": sources}
+        fingerprint = hashlib.sha256(
+            json.dumps(identity, sort_keys=True).encode()
+        ).hexdigest()
+        reserve_run(args.state, args.id, args.partition, args.purpose, fingerprint)
+        log = Path(args.log)
+        log.parent.mkdir(parents=True, exist_ok=True)
+        started = time.monotonic()
+        result = 130
+        child = None
+
+        def stop(signum, frame):
+            raise KeyboardInterrupt()
+
+        signal.signal(signal.SIGTERM, stop)
+        signal.signal(signal.SIGINT, stop)
+        try:
+            with log.open("a") as handle:
+                child = subprocess.Popen(
+                    cmd,
+                    stdout=handle,
+                    stderr=subprocess.STDOUT,
+                    stdin=subprocess.DEVNULL,
+                    start_new_session=True,
+                )
+                job = {
+                    "id": args.id,
+                    "pid": os.getpid(),
+                    "identity": process_identity(os.getpid()),
+                    "worker_pid": child.pid,
+                    "worker_identity": process_identity(child.pid),
+                    "cmd": cmd,
+                    "log": str(log),
+                    "output": args.output,
+                    "started": now(),
+                    "estimate": "unknown until measured",
+                    "partition": args.partition,
+                }
+                update_state(args.state, lambda old: {**old, "running_jobs": [job]})
+                print(
+                    json.dumps(
+                        {
+                            "started": args.id,
+                            "pid": os.getpid(),
+                            "worker_pid": child.pid,
+                        }
+                    ),
+                    flush=True,
+                )
+                result = child.wait()
+        except KeyboardInterrupt:
+            if child and child.poll() is None:
+                os.killpg(child.pid, signal.SIGTERM)
+                try:
+                    child.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    os.killpg(child.pid, signal.SIGKILL)
+                    child.wait()
+        finally:
+            if child:
+                try:
+                    os.killpg(child.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+                if child.poll() is None:
+                    try:
+                        child.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(child.pid, signal.SIGKILL)
+                        child.wait()
+            update_state(
+                args.state,
+                lambda old: {
+                    **old,
+                    "running_jobs": [],
+                    "last_job": {
+                        "id": args.id,
+                        "returncode": result,
+                        "ended": now(),
+                        "elapsed_seconds": round(time.monotonic() - started, 3),
+                        "log": str(log),
+                        "output": args.output,
+                    },
+                },
+            )
+        print(json.dumps({"finished": args.id, "returncode": result}), flush=True)
+        raise SystemExit(result)
+
+
+if __name__ == "__main__":
+    main()
+
+**Creating an evidence directory**
+**Saving resume provenance**
+codex
+The model slot is free, and E2n still has 87 paired outputs and traces. Its reservation is intact, with dev-B at 1/6 and validation at 0/2. I’m checking the source, data, model hashes, and resume command before restarting the remaining 65 samples.
+exec
+/bin/zsh -lc "sed -n '180,315p' src/lifemate/cli.py && sed -n '1,260p' src/lifemate/run_io.py && sed -n '1,120p' research/lifemate/e2n-smoke-01.json && sed -n '1,160p' research/lifemate/l1-compact-spec-dev-a-summary.json" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+        )
+        return
+    if args.command == "transcribe":
+        run_transcription(args, rows, root, split_name)
+        return
+    catalog = tools_from_catalog(root, split_name)
+    if args.command == "evaluate":
+        from .evaluate import evaluate_train
+
+        predictions = read_jsonl(args.predictions)
+        traces = {r["id"]: r for r in read_jsonl(args.traces)} if args.traces else None
+        result = evaluate_train(
+            rows, predictions, catalog, load_runtime(root, "train"), root, traces
+        )
+        write_json(args.output, result)
+        print(
+            json.dumps(
+                {k: v for k, v in result.items() if k != "details"},
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return
+    if (
+        args.timeout <= 0
+        or args.max_steps < 1
+        or not 1 <= args.max_tokens < args.context_limit <= 16384
+    ):
+        parser.error("Invalid timeout, max-steps or token budget.")
+    model_path = Path(args.model).expanduser().resolve()
+    if not model_path.is_dir():
+        parser.error(
+            "Download a pinned checkpoint first; --model must be a local directory."
+        )
+    args.model = str(model_path)
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+    if args.asr_model and args.transcripts:
+        parser.error("Use live --asr-model OR --transcripts, not both.")
+    if split_name != "train" and not (args.asr_model or args.transcripts):
+        parser.error(
+            "Public/private inference requires live ASR or predicted transcripts."
+        )
+    asr_path = Path(args.asr_model).expanduser().resolve() if args.asr_model else None
+    if asr_path and not asr_path.is_dir():
+        parser.error("--asr-model must be a local checkpoint directory.")
+    if asr_path:
+        validate_audio_inputs(rows, root, split_name)
+    budget = declared_budget(model_path, asr_path)
+    transcripts = (
+        json.loads(Path(args.transcripts).read_text()) if args.transcripts else None
+    )
+    # Fail before loading model / opening any environment if a transcript is missing.
+    if not asr_path:
+        # Preflight only; the model will never receive the raw labeled row.
+        for row in rows:
+            make_input(row, split_name, transcripts)
+    run_inference(args, rows, root, split_name, catalog, budget, transcripts, asr_path)
+
+
+def run_inference(args, rows, root, split_name, catalog, budget, transcripts, asr_path):
+    from .run_io import RunStore, timestamp
+
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        dirty = bool(
+            subprocess.check_output(
+                ["git", "status", "--porcelain"], text=True, stderr=subprocess.DEVNULL
+            ).strip()
+        )
+    except (OSError, subprocess.CalledProcessError):
+        commit, dirty = None, None
+    source_hashes = {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(Path(__file__).parent.glob("*.py"))
+    }
+
+    def digest(path):
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest() if path else None
+
+    config = {k: v for k, v in vars(args).items() if k != "resume"}
+    identifiers = [r["id"] for r in rows]
+    metadata = {
+        "mode": "live-audio"
+        if asr_path
+        else "gold-transcript-train-diagnostic"
+        if transcripts is None
+        else "local-asr-transcripts",
+        "config": config,
+        "commit": commit,
+        "working_tree_dirty": dirty,
+        "source_sha256": source_hashes,
+        "models": budget,
+        "samples": len(rows),
+        "dataset_sha256": digest(root / split_name / f"{split_name}.jsonl"),
+        "selection_sha256": hashlib.sha256("\n".join(identifiers).encode()).hexdigest(),
+        "manifest_sha256": digest(args.manifest),
+        "transcripts_sha256": digest(args.transcripts),
+        "deadline_note": "live-audio includes user-history ASR; model load separate; cooperative deadline",
+        "resume_note": "train development only; unpaired partial attempts backed up before retry",
+    }
+    with RunStore(args.output, metadata, identifiers, resume=args.resume) as store:
+        completed = set(store.completed)
+        pending = [r for r in rows if r["id"] not in completed]
+        if not pending:
+            store.update_metadata({"status": "complete"})
+            print(f"Already complete: {len(completed)}/{len(rows)}", flush=True)
+            return
+        from .backends import load_backend
+        from .pipeline import run_sample
+
+        loaded = time.monotonic()
+        backend = load_backend(
+            args.backend,
+            args.model,
+            args.context_limit,
+            use_prefix_cache=not getattr(args, "no_prefix_cache", False),
+        )
+        load_seconds = time.monotonic() - loaded
+        asr, asr_load_seconds = None, 0.0
+        if asr_path:
+            from .asr import load_asr
+
+            loaded = time.monotonic()
+            asr = load_asr(args.asr_backend, asr_path, args.asr_language)
+            asr_load_seconds = time.monotonic() - loaded
+        runtime = load_runtime(root, split_name)
+        loads = store.meta.get("load_events", [])
+        loads.append(
+            {
+                "at": timestamp(),
+                "model_load_seconds": round(load_seconds, 3),
+                "asr_load_seconds": round(asr_load_seconds, 3),
+            }
+"""Durable paired outputs and strict development-run resume."""
+
+from __future__ import annotations
+
+import fcntl
+import json
+import os
+import shutil
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
+
+
+def timestamp():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def atomic_bytes(path, payload):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix="." + path.name, dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(payload)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def atomic_json(path, value):
+    atomic_bytes(
+        path,
+        (
+            json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+        ).encode(),
+    )
+
+
+def read_prefix(path, selected_ids, prediction=False):
+    """Only an unparsable LAST line is recoverable; never hide middle corruption."""
+    path = Path(path)
+    lines = path.read_bytes().splitlines(keepends=True) if path.exists() else []
+    rows = []
+    for i, line in enumerate(lines):
+        try:
+            row = json.loads(line)
+        except (ValueError, UnicodeDecodeError):
+            if i == len(lines) - 1:
+                break
+            raise ValueError(f"Corrupt non-final line in {path.name}") from None
+        if not isinstance(row, dict) or row.get("id") != (
+            selected_ids[i] if i < len(selected_ids) else None
+        ):
+            raise ValueError(f"Duplicate, unexpected or out-of-order ID in {path.name}")
+        if prediction and not {"id", "tool_calls", "state_hash"} <= row.keys():
+            raise ValueError(f"Malformed prediction in {path.name}")
+        rows.append(row)
+    return rows
+
+
+class RunStore:
+    """One writer per output; preserve interrupted attempts before any repair."""
+
+    def __init__(self, output, expected, selected_ids, resume=False):
+        self.output = Path(output)
+        self.trace = self.output.with_suffix(".traces.jsonl")
+        self.meta_path = self.output.with_suffix(".run.json")
+        self.asr_path = self.output.with_suffix(".asr.json")
+        self.expected, self.ids, self.resume = expected, list(selected_ids), resume
+        self.completed, self.transcripts = [], {}
+        self.handle = None
+
+    def __enter__(self):
+        self.output.parent.mkdir(parents=True, exist_ok=True)
+        self.handle = self.output.with_suffix(".lock").open("a")
+        try:
+            fcntl.flock(self.handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            self.prepare()
+        except BaseException:
+            self.handle.close()
+            raise
+        return self
+
+    def __exit__(self, *exc):
+        self.handle.close()
+
+    def prepare(self):
+        paths = (self.output, self.trace, self.meta_path, self.asr_path)
+        if self.resume and self.expected["config"].get("split") != "train":
+            raise ValueError(
+                "--resume is for train development runs only; test runtime recovery is not established"
+            )
+        # A fresh development run may use the same resumable command from its
+        # first launch. Any existing artifact still requires matching run.json.
+        if not self.resume or not any(p.exists() for p in paths):
+            if any(p.exists() for p in paths):
+                raise ValueError(
+                    "Output exists; choose a new name or explicit --resume"
+                )
+            self.meta = {**self.expected, "created_at": timestamp(), "resumed_at": []}
+            atomic_json(self.meta_path, self.meta)
+            self.output.touch(exist_ok=False)
+            self.trace.touch(exist_ok=False)
+            return
+        # Interrupted test inference can have already executed actions without a
+        # durable trace. Do not silently recreate a test environment to retry it.
+        if not self.meta_path.exists():
+            raise ValueError("Cannot resume without run.json")
+        self.meta = json.loads(self.meta_path.read_text())
+        keys = (
+            "config",
+            "source_sha256",
+            "dataset_sha256",
+            "models",
+            "selection_sha256",
+            "manifest_sha256",
+            "transcripts_sha256",
+        )
+        for key in keys:
+            if self.meta.get(key) != self.expected.get(key):
+                raise ValueError(f"Resume provenance mismatch: {key}")
+        pred = read_prefix(self.output, self.ids, prediction=True)
+        trace = read_prefix(self.trace, self.ids)
+        if abs(len(pred) - len(trace)) > 1:
+            raise ValueError("Prediction/trace gap exceeds a single interrupted sample")
+        count = min(len(pred), len(trace))
+        self.completed = self.ids[:count]
+        repairs = []
+        for path, rows in ((self.output, pred), (self.trace, trace)):
+            clean = b"".join(
+                (json.dumps(r, ensure_ascii=False, allow_nan=False) + "\n").encode()
+                for r in rows[:count]
+            )
+            original = path.read_bytes() if path.exists() else b""
+            # Canonicalizing complete records is unnecessary; retain bytes if
+            # every line is complete, paired and newline-terminated.
+            intact = (
+                len(rows) == count
+                and len(original.splitlines()) == count
+                and (not original or original.endswith(b"\n"))
+            )
+            if not intact:
+                backup = path.with_name(path.name + ".interrupted-" + uuid4().hex)
+                if path.exists():
+                    shutil.copyfile(path, backup)
+                atomic_bytes(path, clean)
+                repairs.append(
+                    {
+                        "path": str(path),
+                        "backup": str(backup) if backup.exists() else None,
+                        "kept_rows": count,
+                    }
+                )
+            elif not path.exists():
+                path.touch()
+        for row in trace[:count]:
+            for segment in row.get("asr_segments", []):
+                self.transcripts[segment["audio"]] = segment["text"]
+        if self.expected.get("mode") == "live-audio":
+            atomic_json(self.asr_path, self.transcripts)
+        self.meta.setdefault("resumed_at", []).append(
+            {
+                "at": timestamp(),
+                "completed_samples": count,
+                "repairs": repairs,
+                "commit": self.expected.get("commit"),
+            }
+        )
+        self.update_metadata({"status": "running"})
+
+    def update_metadata(self, values):
+        self.meta.update(values)
+        atomic_json(self.meta_path, self.meta)
+
+    def append(self, prediction, trace, mapping=None):
+        ident = (
+            self.ids[len(self.completed)]
+            if len(self.completed) < len(self.ids)
+            else None
+        )
+        if prediction.get("id") != ident or trace.get("id") != ident:
+            raise ValueError(
+                "Output IDs must follow the selected sequence exactly once"
+            )
+        # Serialize both before the first append so serialization errors cannot
+        # produce a paired-file gap. A process crash can still leave one orphan.
+        payloads = [
+            (p, (json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n").encode())
+            for p, row in ((self.output, prediction), (self.trace, trace))
+        ]
+        if mapping:
+            self.transcripts.update(mapping)
+            atomic_json(self.asr_path, self.transcripts)
+        for path, payload in payloads:
+            with path.open("ab") as f:
+                f.write(payload)
+                f.flush()
+                os.fsync(f.fileno())
+        self.completed.append(ident)
+{
+  "id": "E2n-smoke-01",
+  "at": "2026-11-02T14:37:05+07:00",
+  "samples": 10,
+  "timeouts": 0,
+  "execution_errors": 0,
+  "backend_errors": 0,
+  "decision": "crash-smoke-pass",
+  "quality_claim": false,
+  "provenance": {
+    "outputs/e2n-smoke-01.jsonl": "e59770f31da74d80a8bd6d89b06d75a8842c4df4330c5125c0c0740dd63752b5",
+    "outputs/e2n-smoke-01.traces.jsonl": "d5d4d97fe613772014dcb8207c92f3919fcab3c271dce686554592d960dedea3",
+    "outputs/e2n-smoke-01.run.json": "3ad21e35988011dcddc1c8e77dd99a158ef6d88ece3b0ad0955e7e2872a8e05d"
+  }
+}
+{
+  "kind": "Full dev-A gold TRAIN PROXY comparison; not official scorer",
+  "run_id": "L1-compact-spec-dev-A-gold-01",
+  "at": "2026-11-02T14:32:02+07:00",
+  "partition": "dev-A",
+  "factor": "compact_tool_spec only; unchanged SYSTEM",
+  "control": {
+    "run": "e1-native-dev-a-gold-01",
+    "mode": "gold-transcript-train-diagnostic",
+    "samples": 152,
+    "score": 29.088345864661655,
+    "semantic_proxy_score": 29.735275689223055,
+    "state_match_rate": 0.5263157894736842,
+    "timeouts": 9,
+    "execution_errors": 0,
+    "groups": {
+      "has_write": {
+        "samples": 111,
+        "score": 29.262119262119263,
+        "state_matches": 52,
+        "full_score_samples": 22
+      },
+      "contains_write_including_ask": {
+        "samples": 116,
+        "score": 28.345648604269293,
+        "state_matches": 53,
+        "full_score_samples": 22
+      },
+      "dev-A-rare": {
+        "samples": 25,
+        "score": 22.8,
+        "state_matches": 14,
+        "full_score_samples": 3
+      },
+      "ask_plus_action": {
+        "samples": 14,
+        "score": 12.38095238095238,
+        "state_matches": 6,
+        "full_score_samples": 0
+      },
+      "read_only": {
+        "samples": 9,
+        "score": 33.33333333333333,
+        "state_matches": 9,
+        "full_score_samples": 2
+      },
+      "empty": {
+        "samples": 11,
+        "score": 63.63636363636363,
+        "state_matches": 10,
+        "full_score_samples": 7
+      },
+      "ask_only": {
+        "samples": 7,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      }
+    },
+    "step0_empty_stop": {
+      "has_write|history=True": 4,
+      "empty|history=False": 4,
+      "empty|history=True": 3,
+      "ask_only|history=True": 2,
+      "has_write|history=False": 1,
+      "ask_plus_action|history=True": 1,
+      "ask_plus_action|history=False": 1
+    },
+    "call_recall": {
+      "read": {
+        "matched": 61,
+        "gold": 143,
+        "recall": 0.42657342657342656
+      },
+      "write": {
+        "matched": 87,
+        "gold": 175,
+        "recall": 0.49714285714285716
+      },
+      "meta": {
+        "matched": 0,
+        "gold": 21,
+        "recall": 0.0
+      }
+    },
+    "validation_errors": {
+      "json_or_output_shape": 3,
+      "ungrounded_reference": 14,
+      "argument_schema": 5
+    },
+    "heuristic_taxonomy": {
+      "extra_or_mismatched_write": 78,
+      "missing_write": 69,
+      "possible_fuzzy_argument_mismatch": 32,
+      "possible_nonfuzzy_argument_mismatch": 72,
+      "extra_or_mismatched_read": 66,
+      "missing_read": 68,
+      "tool_name_not_in_gold": 49,
+      "extra_optional_argument": 39,
+      "missing_meta": 21,
+      "possible_premature_stop": 10,
+      "timeout": 9,
+      "possible_history_replay": 1
+    },
+    "recorded_model_steps": 466,
+    "finish_reason_known_steps": 466,
+    "truncated_steps": 4,
+    "truncation_rate_known_steps": 0.008583690987124463,
+    "median_seconds": 13.26285,
+    "p95_seconds": 30.0214
+  },
+  "candidate": {
+    "run": "l1-compact-spec-dev-a-gold-01",
+    "mode": "gold-transcript-train-diagnostic",
+    "samples": 152,
+    "score": 26.296992481203,
+    "semantic_proxy_score": 26.56015037593984,
+    "state_match_rate": 0.4868421052631579,
+    "timeouts": 6,
+    "execution_errors": 0,
+    "groups": {
+      "has_write": {
+        "samples": 111,
+        "score": 28.2024882024882,
+        "state_matches": 47,
+        "full_score_samples": 22
+      },
+      "contains_write_including_ask": {
+        "samples": 116,
+        "score": 26.98686371100164,
+        "state_matches": 47,
+        "full_score_samples": 22
+      },
+      "dev-A-rare": {
+        "samples": 25,
+        "score": 24.666666666666668,
+        "state_matches": 13,
+        "full_score_samples": 4
+      },
+      "ask_plus_action": {
+        "samples": 14,
+        "score": 4.761904761904762,
+        "state_matches": 6,
+        "full_score_samples": 0
+      },
+      "read_only": {
+        "samples": 9,
+        "score": 22.22222222222222,
+        "state_matches": 9,
+        "full_score_samples": 1
+      },
+      "empty": {
+        "samples": 11,
+        "score": 54.54545454545454,
+        "state_matches": 9,
+        "full_score_samples": 6
+      },
+      "ask_only": {
+        "samples": 7,
+        "score": 0.0,
+
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY'
+import json
+from pathlib import Path
+s=json.loads(Path('outputs/autopilot-state.json').read_text())
+for k in ['pending_experiment','pause','pause_history','p2_results','latency_analysis','pending_decisions','last_completed_experiment','native_latency_followup','resume']:
+ print(k, json.dumps(s.get(k),ensure_ascii=False))
+rows=[json.loads(l) for l in Path('research/lifemate/experiments.jsonl').read_text().splitlines()]
+for row in rows:
+ if 'e2n' in row['id'].lower(): print('JOURNAL',json.dumps(row))
+print('JOURNAL_IDS',len(rows))
+print('STOP',Path('.codex-orchestrator/STOP').exists())
+print('T002_RESULT_EXISTS',Path('.codex-orchestrator/results/T002.json').exists())
+PY
+rg -n 'add_argument|bootstrap|def main|guard|iteration' scripts/diagnose_runs.py scripts/check_gates.py
+sed -n '1,90p' src/lifemate/cli.py
+sed -n '350,405p' src/lifemate/cli.py" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+pending_experiment {"id": "E2n-ask-continues", "hypothesis": "Continuing after ask allows remaining feasible actions; retest native separately from discarded baseline E2.", "factor": "ask_continues only", "control": "outputs/e1-native-dev-a-gold-01.jsonl", "partition": "dev-A", "mode": "gold-transcript-train-diagnostic", "status": "full-running", "plan": "research/lifemate/e2n-experiment-plan.json"}
+pause {"at": "2026-11-02T15:03:42+07:00", "reason": "User instruction: dừng", "interrupted_jobs": [{"id": "E2n-dev-A-gold-01", "pid": 95959, "identity": "Mon Nov  2 14:54:07 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues", "worker_pid": 95960, "worker_identity": "Mon Nov  2 14:54:07 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues", "cmd": [".venv-full/bin/python", "-m", "lifemate.cli", "infer", "--root", "/Users/bao/Downloads/train+public_test", "--manifest", "outputs/dev-ab.json", "--partition", "dev-A", "--backend", "mlx", "--controller", "native", "--model", "models/qwen3.5-4b-4bit", "--timeout", "30", "--max-tokens", "256", "--resume", "--output", "outputs/e2n-dev-a-gold-01.jsonl", "--ask-continues"], "log": "outputs/logs/e2n-dev-a-gold-01-worker.log", "output": "outputs/e2n-dev-a-gold-01.jsonl", "started": "2026-11-02T14:54:07+07:00", "estimate": "unknown until measured", "partition": "dev-A"}], "automatic_resume": false, "stopped_verified_at": "2026-11-02T15:04:16+07:00", "partial_counts": {"jsonl": {"complete_records": 87, "incomplete_records": 0, "bytes": 30440, "sha256": "cf143a91df22a3bf6896dd9e8d895ef4ae8263b2bb371c25eb0b469a75b507df"}, "traces.jsonl": {"complete_records": 87, "incomplete_records": 0, "bytes": 298539, "sha256": "e368c8bedfae58741ebe3c8dcb799de5092d02375fddc2c2ff933a00e82f0cde"}}}
+pause_history [{"at": "2026-11-02T08:39:01+07:00", "reason": "User explicitly requested temporary pause and save handoff", "resume_requires": "Explicit user instruction to continue", "resumed_at": "2026-11-02T09:47:38+07:00"}, {"at": "2026-11-02T14:10:36+07:00", "reason": "User explicitly requested tạm dừng in the current session", "resume_requires": "Explicit user instruction to continue", "resumed_at": "2026-11-02T14:25:54+07:00"}, {"at": "2026-11-02T14:50:08+07:00", "reason": "User instruction: tạm dừng", "interrupted_jobs": [{"id": "E2n-dev-A-gold-01", "pid": 88515, "identity": "Mon Nov  2 14:37:05 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues", "worker_pid": 88516, "worker_identity": "Mon Nov  2 14:37:05 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues", "cmd": [".venv-full/bin/python", "-m", "lifemate.cli", "infer", "--root", "/Users/bao/Downloads/train+public_test", "--manifest", "outputs/dev-ab.json", "--partition", "dev-A", "--backend", "mlx", "--controller", "native", "--model", "models/qwen3.5-4b-4bit", "--timeout", "30", "--max-tokens", "256", "--resume", "--output", "outputs/e2n-dev-a-gold-01.jsonl", "--ask-continues"], "log": "outputs/logs/e2n-dev-a-gold-01-worker.log", "output": "outputs/e2n-dev-a-gold-01.jsonl", "started": "2026-11-02T14:37:05+07:00", "estimate": "unknown until measured", "partition": "dev-A"}], "automatic_resume": false}, {"at": "2026-11-02T15:03:42+07:00", "reason": "User instruction: dừng", "interrupted_jobs": [{"id": "E2n-dev-A-gold-01", "pid": 95959, "identity": "Mon Nov  2 14:54:07 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues", "worker_pid": 95960, "worker_identity": "Mon Nov  2 14:54:07 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues", "cmd": [".venv-full/bin/python", "-m", "lifemate.cli", "infer", "--root", "/Users/bao/Downloads/train+public_test", "--manifest", "outputs/dev-ab.json", "--partition", "dev-A", "--backend", "mlx", "--controller", "native", "--model", "models/qwen3.5-4b-4bit", "--timeout", "30", "--max-tokens", "256", "--resume", "--output", "outputs/e2n-dev-a-gold-01.jsonl", "--ask-continues"], "log": "outputs/logs/e2n-dev-a-gold-01-worker.log", "output": "outputs/e2n-dev-a-gold-01.jsonl", "started": "2026-11-02T14:54:07+07:00", "estimate": "unknown until measured", "partition": "dev-A"}], "automatic_resume": false, "stopped_verified_at": "2026-11-02T15:04:16+07:00", "partial_counts": {"jsonl": {"complete_records": 87, "incomplete_records": 0, "bytes": 30440, "sha256": "cf143a91df22a3bf6896dd9e8d895ef4ae8263b2bb371c25eb0b469a75b507df"}, "traces.jsonl": {"complete_records": 87, "incomplete_records": 0, "bytes": 298539, "sha256": "e368c8bedfae58741ebe3c8dcb799de5092d02375fddc2c2ff933a00e82f0cde"}}}]
+p2_results {"E1": {"score": 29.088345864661655, "delta_points": 12.871240601503759, "ci95": [7.192551691729324, 18.834743107769423], "kept": true, "reason": "promoted-under-v3-latency-rule", "report": "research/lifemate/e1-native-dev-a-summary.json", "regate": "research/lifemate/v3-regate.json"}, "E2": {"score": 16.217105263157894, "delta_points": 0, "ci95": [0, 0], "kept": false, "reason": "Zero paired score gain for all152 cases; timeouts increased12 to15 and P95 exceeds25s. Keep flag off and retained baseline.", "report": "research/lifemate/e2-ask-continues-dev-a-summary.json"}, "E3": {"score": 16.217105263157894, "delta_points": 0.0, "ci95": [0.0, 0.0], "timeouts": 15, "p95_seconds": 30.0334, "kept": false, "summary": "research/lifemate/e3-recheck-empty-done-dev-a-summary.json"}, "L1": {"score": 26.296992481203, "delta_points": -2.7913533834586466, "ci95": [-7.470969089390139, 1.8946324143692574], "timeouts": 6, "p95_seconds": 29.7091, "kept": false, "summary": "research/lifemate/l1-compact-spec-dev-a-summary.json"}}
+latency_analysis {"status": "complete", "native_prefill_elapsed_fraction": 0.6570593597357912, "native_length_fraction": 0.008583690987124463, "baseline_e2_ask_continued_samples": 24, "l1_prompt_token_reduction_fraction": 0.18282284049834363, "fixed_system_tokens": 376, "hypothesis": "L1 measured and discarded: lower score; preserve token savings as measurement only. C1 retained.", "token_audit": "research/lifemate/l1-token-audit-02.json"}
+pending_decisions []
+last_completed_experiment {"id": "L1-compact-spec-dev-A-gold-01", "summary": "research/lifemate/l1-compact-spec-dev-a-summary.json", "decision": "discard"}
+native_latency_followup {"authorized": true, "max_experiments": 4, "started_experiments": 1, "remaining_experiments": 3, "gates_unchanged": false, "status": "L1-discarded; C1-retained; L2 ineligible: fixed SYSTEM376 tokens below aligned512 cache chunk", "authorization_at": "2026-11-02T13:00:19+07:00"}
+resume {"at": "2026-11-02T16:59:31+07:00", "source": ".codex-orchestrator/GOAL.md", "model_jobs_verified_absent": true, "wip_preserved": true, "verified_at": "2026-11-02T16:59:31+07:00", "last_identity_verified_at": "2026-11-02T15:00:39+07:00", "reason": "GOAL.md section 0: orchestrator RESUME authorized; T001 only", "pid_evidence": ".codex-orchestrator/verification/T001-20261102T165752/pid-identities.json"}
+JOURNAL {"id": "E2n-smoke-01", "partition": "dev-A", "commit": "d50d6adab71daa23c3607bf21af0ef830de8b8e3", "decision": "crash-smoke-pass", "reason": "10/10 completed with zero timeouts/execution/backend errors. Smoke only; no quality inference. Proceed full152 on same source/config.", "report": "research/lifemate/e2n-smoke-01.json", "samples": 10, "heldout_uses": 0}
+JOURNAL {"id": "E2n-dev-A-gold-01-user-pause-01", "run_id": "E2n-dev-A-gold-01", "partition": "dev-A", "commit": "c799e83ed6e58a76ae029fd84a342de43e57c9e7", "decision": "interrupted-user-pause", "reason": "User t\u1ea1m d\u1eebng; verified supervisor and worker stopped; partial outputs preserved without evaluation or restart", "at": "2026-11-02T14:51:23+07:00", "counts": {"jsonl": {"complete_records": 50, "incomplete_records": 0}, "traces.jsonl": {"complete_records": 50, "incomplete_records": 0}}, "quality_evaluated": false, "p2_discard_charged": false, "dev_b_uses": 1, "validation_uses": 0}
+JOURNAL {"id": "E2n-dev-A-gold-01-resume-01", "run_id": "E2n-dev-A-gold-01", "partition": "dev-A", "commit": "a69b3a8c14a173daabb27777220a018cc685b696", "decision": "resume-same-provenance", "reason": "Explicit user resume; verified no active model before launch, identical source/model/data hashes, preserved50 paired records; original reservation reused", "at": "2026-11-02T14:54:42+07:00", "paired_records_retained": 50, "extra_dev_b_uses": 0, "extra_validation_uses": 0}
+JOURNAL_IDS 39
+STOP False
+T002_RESULT_EXISTS False
+scripts/check_gates.py:53:    if gate == "iteration":
+scripts/check_gates.py:54:        # Interpret the empty/timeout/latency guards as applying to BOTH arms of
+scripts/check_gates.py:109:    """v3 relative guard; M3 absolute latency is reported, not a veto."""
+scripts/check_gates.py:137:        "iteration" if gate == "latency" else gate,
+scripts/check_gates.py:143:    if gate in {"iteration", "latency"}:
+scripts/check_gates.py:183:def main():
+scripts/check_gates.py:185:    p.add_argument("--report", required=True)
+scripts/check_gates.py:186:    p.add_argument(
+scripts/check_gates.py:187:        "--gate", choices=["iteration", "latency", "G1-pre", "G1", "G2"], required=True
+scripts/check_gates.py:189:    p.add_argument("--legacy", action="store_true", help="Reproduce v2.1 decisions")
+scripts/check_gates.py:190:    p.add_argument("--noop-score", type=float)
+scripts/check_gates.py:191:    p.add_argument("--gold-score", type=float)
+scripts/check_gates.py:192:    p.add_argument("--confirmation")
+scripts/check_gates.py:193:    p.add_argument("--output", required=True)
+scripts/diagnose_runs.py:59:def paired_bootstrap(control, candidate, repeats=1000, seed=2026):
+scripts/diagnose_runs.py:72:        "bootstrap_repeats": repeats,
+scripts/diagnose_runs.py:368:def main():
+scripts/diagnose_runs.py:370:    p.add_argument("--root", required=True)
+scripts/diagnose_runs.py:371:    p.add_argument("--manifest", required=True)
+scripts/diagnose_runs.py:372:    p.add_argument(
+scripts/diagnose_runs.py:375:    p.add_argument("--runs", nargs="*", default=[])
+scripts/diagnose_runs.py:376:    p.add_argument("--baseline", choices=["do-nothing", "gold-replay"])
+scripts/diagnose_runs.py:377:    p.add_argument("--run-id")
+scripts/diagnose_runs.py:378:    p.add_argument("--state", default="outputs/autopilot-state.json")
+scripts/diagnose_runs.py:379:    p.add_argument("--original-manifest", default="outputs/splits.json")
+scripts/diagnose_runs.py:380:    p.add_argument("--train-policy", action="store_true")
+scripts/diagnose_runs.py:381:    p.add_argument("--output", required=True)
+scripts/diagnose_runs.py:474:            report["paired"] = paired_bootstrap(*metric_runs)
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import time
+from pathlib import Path
+
+from .data import (
+    build_manifest,
+    checkpoint_manifest,
+    declared_budget,
+    load_runtime,
+    make_input,
+    read_jsonl,
+    select_rows,
+    tools_from_catalog,
+    write_json,
+)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="LifeMate local development baseline")
+    sub = parser.add_subparsers(dest="command", required=True)
+    split = sub.add_parser(
+        "split",
+        help="Create deterministic train/dev/validation manifest from train labels",
+    )
+    split.add_argument(
+        "--root",
+        default=os.getenv("LIFEMATE_DATA_ROOT"),
+        required=not bool(os.getenv("LIFEMATE_DATA_ROOT")),
+    )
+    split.add_argument("--output", default="outputs/splits.json")
+    split.add_argument("--seed", type=int, default=2026)
+    for name in ("infer", "evaluate", "transcribe", "asr-evaluate"):
+        p = sub.add_parser(name)
+        p.add_argument(
+            "--root",
+            default=os.getenv("LIFEMATE_DATA_ROOT"),
+            required=not bool(os.getenv("LIFEMATE_DATA_ROOT")),
+        )
+        p.add_argument("--manifest")
+        p.add_argument(
+            "--partition",
+            choices=["train", "dev", "dev-A", "dev-B", "validation"],
+            default="dev",
+        )
+        p.add_argument("--limit", type=int)
+        p.add_argument("--output", required=True)
+        if name in {"transcribe", "asr-evaluate"}:
+            if name == "asr-evaluate":
+                p.add_argument("--transcripts", required=True)
+            if name == "transcribe":
+                p.add_argument(
+                    "--split",
+                    choices=["train", "public_test", "private_test"],
+                    default="train",
+                )
+                p.add_argument("--asr-model", required=True)
+                p.add_argument("--asr-language", default="Vietnamese")
+                p.add_argument(
+                    "--asr-backend", choices=["mlx", "transformers"], default="mlx"
+                )
+            continue
+        if name == "infer":
+            p.add_argument(
+                "--split",
+                choices=["train", "public_test", "private_test"],
+                default="train",
+            )
+            p.add_argument("--backend", choices=["mlx", "transformers"], default="mlx")
+            p.add_argument("--no-prefix-cache", action="store_true")
+            p.add_argument(
+                "--controller",
+                choices=["baseline", "batch-reference", "batch-turns", "native"],
+                default="baseline",
+                help="baseline is the best measured audio control; batch variants are experimental",
+            )
+            p.add_argument(
+                "--model",
+                required=True,
+                help="Pinned local model directory recommended",
+            )
+            p.add_argument(
+                "--transcripts",
+                help="JSON mapping relative audio path to local ASR text; otherwise train gold mode",
+            )
+                f"{len(store.completed)}/{len(rows)} {row['id']}: "
+                f"{len(pred['tool_calls'])} calls, {trace['stop_reason']}, "
+                f"{trace['elapsed_seconds']:.2f}s",
+                flush=True,
+            )
+        store.update_metadata({"status": "complete", "completed_at": timestamp()})
+
+
+def validate_audio_inputs(rows, root, split):
+    from .asr import audio_path, audio_references
+
+    for row in rows:
+        for relative in audio_references(row):
+            audio_path(root, split, relative)
+
+
+def run_transcription(args, rows, root, split):
+    from .asr import load_asr, transcribe_row
+
+    model_path = Path(args.asr_model).expanduser().resolve()
+    output = Path(args.output)
+    trace_path = output.with_suffix(".segments.jsonl")
+    meta_path = output.with_suffix(".run.json")
+    if not model_path.is_dir():
+        raise ValueError("Download a local ASR checkpoint first.")
+    if any(p.exists() for p in (output, trace_path, meta_path)):
+        raise ValueError("Output exists; choose a fresh filename.")
+    validate_audio_inputs(rows, root, split)
+    os.environ["HF_HUB_OFFLINE"] = os.environ["TRANSFORMERS_OFFLINE"] = "1"
+    loaded = time.monotonic()
+    backend = load_asr(args.asr_backend, model_path, args.asr_language)
+    write_json(
+        meta_path,
+        {
+            "config": vars(args),
+            "samples": len(rows),
+            "asr_load_seconds": round(time.monotonic() - loaded, 3),
+            "model": checkpoint_manifest(model_path),
+            "dataset_sha256": hashlib.sha256(
+                (root / split / f"{split}.jsonl").read_bytes()
+            ).hexdigest(),
+            "note": "offline ASR-only diagnostic; no total agent deadline",
+        },
+    )
+    mapping = {}
+    with trace_path.open("x", encoding="utf-8") as fout:
+        for i, row in enumerate(rows, 1):
+            pred, segments = transcribe_row(row, root, split, backend)
+            mapping.update(pred)
+            write_json(output, mapping)
+            fout.write(
+                json.dumps({"id": row["id"], "segments": segments}, ensure_ascii=False)
+                + "\n"
+            )
+            fout.flush()
+            print(
+
+**Preparing verification evidence**
+**Preparing mock CLI verification**
+**Preparing test logs**
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY'
+import json
+from pathlib import Path
+p=Path('.codex-orchestrator/verification/T002-resume-01')
+p.mkdir(parents=True,exist_ok=False)
+for source,name in [('outputs/autopilot-state.json','state-before.json'),('outputs/e2n-dev-a-gold-01.run.json','run-before.json'),('.codex-orchestrator/queue.json','queue-before.json')]:
+ (p/name).write_bytes(Path(source).read_bytes())
+print(p)
+PY
+ git check-ignore .codex-orchestrator/verification/T002-resume-01 outputs/autopilot-state.json" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+.codex-orchestrator/verification/T002-resume-01
+.codex-orchestrator/verification/T002-resume-01
+outputs/autopilot-state.json
+
+exec
+/bin/zsh -lc "sed -n '125,183p' src/lifemate/cli.py && sed -n '105,175p' scripts/check_gates.py && sed -n '368,395p' scripts/diagnose_runs.py && sed -n '438,485p' scripts/diagnose_runs.py && rg -n 'ask_continued|ask_continues' src/lifemate/native_agent.py" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+            p.add_argument("--traces")
+    args = parser.parse_args()
+    if (
+        args.command == "infer"
+        and args.compact_tool_spec
+        and args.controller != "native"
+    ):
+        parser.error("--compact-tool-spec supports native only")
+    if (
+        args.command == "infer"
+        and args.ask_continues
+        and args.controller not in {"baseline", "native"}
+    ):
+        parser.error("--ask-continues supports baseline and native controllers only")
+    if (
+        args.command == "infer"
+        and args.recheck_empty_done
+        and args.controller not in {"baseline", "native"}
+    ):
+        parser.error(
+            "--recheck-empty-done supports baseline and native controllers only"
+        )
+    if (
+        getattr(args, "partition", None) in {"dev-A", "dev-B"}
+        and args.limit is not None
+    ):
+        parser.error(
+            "Use an explicit subset manifest for dev-A/dev-B; --limit is not allowed"
+        )
+    if getattr(args, "partition", None) in {"dev-A", "dev-B"} and not args.manifest:
+        parser.error("dev-A/dev-B require an explicit manifest")
+    root = Path(args.root).expanduser().resolve()
+    if args.command == "split":
+        path = root / "train/train.jsonl"
+        result = build_manifest(
+            read_jsonl(path), hashlib.sha256(path.read_bytes()).hexdigest(), args.seed
+        )
+        write_json(args.output, result)
+        print(json.dumps(result["counts"]), "->", args.output)
+        return
+    split_name = args.split if args.command in {"infer", "transcribe"} else "train"
+    rows = select_rows(root, split_name, args.manifest, args.partition, args.limit)
+    if args.command == "asr-evaluate":
+        from .asr import evaluate_asr_train
+
+        result = evaluate_asr_train(
+            rows, json.loads(Path(args.transcripts).read_text())
+        )
+        write_json(args.output, result)
+        print(
+            json.dumps(
+                {k: v for k, v in result.items() if k != "details"},
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return
+    if args.command == "transcribe":
+        run_transcription(args, rows, root, split_name)
+    }
+
+
+def latency_ok(control, candidate):
+    """v3 relative guard; M3 absolute latency is reported, not a veto."""
+    p95s = [run.get("p95_seconds") for run in (control, candidate)]
+    return (
+        control["samples"] == candidate["samples"] > 0
+        and 0 <= candidate["timeouts"] <= control["timeouts"] <= control["samples"]
+        and all(
+            isinstance(p, (float, int)) and math.isfinite(p) and p >= 0 for p in p95s
+        )
+        and p95s[1] <= p95s[0] + 1.0
+    )
+
+
+def cuda_latency_ok(run):
+    """Absolute G5 latency requires measured CUDA evidence, never M3 inference."""
+    return (
+        run.get("backend") == "transformers"
+        and run.get("device") == "cuda"
+        and bool(run.get("gpu_name"))
+        and run.get("watchdog_seconds") == 30
+        and legacy_latency_ok(run)
+    )
+
+
+def assess(report, gate, noop_score=None, gold_score=None, confirmation=None):
+    mode = "live-audio" if gate == "G2" else "gold-transcript-train-diagnostic"
+    old, new, pair = paired_runs(report, "dev-A", mode)
+    result = legacy_assess(
+        report,
+        "iteration" if gate == "latency" else gate,
+        noop_score,
+        gold_score,
+        confirmation,
+    )
+    checks = result["checks"]
+    if gate in {"iteration", "latency"}:
+        del checks["p95_at_most_25_seconds"]
+        checks["relative_latency"] = latency_ok(old, new)
+        if gate == "latency":
+            checks["gain"] = checks["gain"] or (
+                pair["ci95"][0] > -1.0
+                and (
+                    old["timeouts"] - new["timeouts"] >= 3
+                    or (
+                        old.get("p95_seconds") is not None
+                        and new.get("p95_seconds") is not None
+                        and old["p95_seconds"] - new["p95_seconds"] >= 2
+                    )
+                )
+            )
+    elif gate in {"G1-pre", "G1"}:
+        checks["dev_a_latency"] = latency_ok(old, new)
+        if gate == "G1" and confirmation is not None:
+            a, b, _ = paired_runs(confirmation, "dev-B", mode)
+            checks["dev_b_latency"] = latency_ok(a, b)
+    elif gate == "G2":
+        checks["audio_latency"] = latency_ok(old, new)
+    result.update(
+        gate=gate,
+        passed=all(checks.values()),
+        rule_version="v3",
+        groups={
+            name: {"control": group(old, name), "candidate": group(new, name)}
+            for name in ("empty", "has_write", "ask_plus_action", "dev-A-rare")
+        },
+        absolute_latency_observation={
+            "control": legacy_latency_ok(old),
+            "candidate": legacy_latency_ok(new),
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", required=True)
+    p.add_argument("--manifest", required=True)
+    p.add_argument(
+        "--partition", choices=["train", "dev", "dev-A", "dev-B"], default="dev-A"
+    )
+    p.add_argument("--runs", nargs="*", default=[])
+    p.add_argument("--baseline", choices=["do-nothing", "gold-replay"])
+    p.add_argument("--run-id")
+    p.add_argument("--state", default="outputs/autopilot-state.json")
+    p.add_argument("--original-manifest", default="outputs/splits.json")
+    p.add_argument("--train-policy", action="store_true")
+    p.add_argument("--output", required=True)
+    args = p.parse_args()
+    if bool(args.runs) == bool(args.baseline):
+        p.error("Choose either --runs or --baseline")
+    output = Path(args.output)
+    if output.exists() or output.with_suffix(".details.json").exists():
+        raise ValueError("Diagnostic output exists; choose a fresh filename")
+    root = Path(args.root)
+    if args.baseline and args.partition == "dev-B":
+        if not args.run_id:
+            p.error("dev-B audits require --run-id and a reserved budget")
+        fingerprint = hashlib.sha256(
+            Path(args.manifest).read_bytes() + args.baseline.encode()
+        ).hexdigest()
+        reserve_run(args.state, args.run_id, args.partition, args.baseline, fingerprint)
+                    (root / "train/train.jsonl").read_bytes()
+                ).hexdigest(),
+                "selection_sha256": hashlib.sha256(
+                    "\n".join(r["id"] for r in rows).encode()
+                ).hexdigest(),
+                "models": [],
+                "samples": len(rows),
+                "timing_scope": "audit-no-model",
+            },
+        )
+        summary, details = summarize_run(rows, predictions, [], metrics, catalog, rare)
+        report["runs"].append({"run": args.baseline, "mode": args.baseline, **summary})
+        detail_runs.append({"run": args.baseline, "details": details})
+    else:
+        for path in args.runs:
+            metrics = json.loads(Path(path).read_text())
+            prefix = path.removesuffix(".metrics.json")
+            predictions = read_jsonl(prefix + ".jsonl")
+            traces = (
+                read_jsonl(prefix + ".traces.jsonl")
+                if Path(prefix + ".traces.jsonl").exists()
+                else []
+            )
+            summary, details = summarize_run(
+                rows, predictions, traces, metrics, catalog, rare
+            )
+            metadata_path = Path(prefix + ".run.json")
+            mode = (
+                json.loads(metadata_path.read_text()).get("mode", "unknown")
+                if metadata_path.exists()
+                else "unknown"
+            )
+            report["runs"].append({"run": Path(prefix).name, "mode": mode, **summary})
+            detail_runs.append({"run": Path(prefix).name, "details": details})
+            metric_runs.append(metrics)
+        if len(metric_runs) == 2:
+            report["paired"] = paired_bootstrap(*metric_runs)
+    if args.train_policy:
+        report["train_policy"] = train_policy(training, catalog)
+    if args.partition != "dev-B":
+        atomic_json(output.with_suffix(".details.json"), {"runs": detail_runs})
+    atomic_json(output, report)
+    for row in report["runs"]:
+        print(
+            json.dumps(
+                {
+                    k: row[k]
+                    for k in (
+229:    ask_continues=False,
+375:                if ask_continues and name == "sys.ask_missing_info":
+438:                if not ask_continues:
+445:                            "ask_continued": True,
+
+**Creating preflight script**
+exec
+/bin/zsh -lc "cat > .codex-orchestrator/verification/T002-resume-01/preflight.py <<'PY'
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path('scripts').resolve()))
+from autopilot_state import atomic_write, now
+from launch_job import active, process_identity
+from lifemate import cli
+from lifemate.run_io import read_prefix
+
+base = Path('.codex-orchestrator/verification/T002-resume-01')
+state = json.loads((base / 'state-before.json').read_text())
+plan = json.loads(Path('research/lifemate/e2n-experiment-plan.json').read_text())
+meta = json.loads((base / 'run-before.json').read_text())
+command = plan['commands']['full']
+checks = {}
+def check(name, value):
+    checks[name] = bool(value)
+    assert value, name
+
+def sha(path):
+    with Path(path).open('rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
+
+check('authorized', state['status'] == 'running' and state['user_paused'] is False)
+check('stop_absent', not Path('.codex-orchestrator/STOP').exists())
+check('branch', subprocess.check_output(['git','branch','--show-current'],text=True).strip() == 'codex/lifemate-autopilot')
+check('no_recorded_model', not any(active(job) for job in state['running_jobs']))
+old_job = state['pause']['interrupted_jobs'][0]
+identities = {str(pid): process_identity(pid) for pid in [old_job['pid'],old_job['worker_pid']]}
+check('old_pids_absent', all(x is None for x in identities.values()))
+processes = subprocess.check_output(['ps','-axo','pid,ppid,lstart,command'],text=True)
+(base/'processes-before.log').write_text(processes)
+model_processes = [line for line in processes.splitlines() if any(word in line for word in ['scripts/launch_job.py','-m lifemate.cli infer','scripts/transcribe_training.py','scripts/train_lora.py']) and '/bin/zsh -' not in line]
+check('no_unrecorded_model', not model_processes)
+check('same_resume_command', command == old_job['cmd'] and '--resume' in command)
+sources = {str(p): sha(p) for p in sorted(Path('src/lifemate').glob('*.py'))}
+check('source_plan_identical', sources == plan['source_sha256'])
+check('source_run_identical', {Path(k).name:v for k,v in sources.items()} == meta['source_sha256'])
+check('all_data_hashes_identical', all(sha(path) == digest for path,digest in plan['data_sha256'].items()))
+check('all_model_hashes_identical', all(sha(Path(meta['config']['model'])/name) == digest for name,digest in plan['model_sha256'].items()))
+check('c1_run_unchanged', sha('outputs/e1-native-dev-a-gold-01.run.json') == plan['control_run_sha256'])
+with patch.object(sys,'argv',['lifemate.cli',*command[3:]]), patch.object(cli,'run_inference') as intercepted:
+    cli.main()
+    intercepted.assert_called_once()
+    args,rows,root,split_name,catalog,budget,transcripts,asr_path = intercepted.call_args.args
+config = {k:v for k,v in vars(args).items() if k "'!= '"'resume'}
+ids = [row['id'] for row in rows]
+check('config_identical', config == meta['config'])
+check('models_manifest_identical', budget == meta['models'])
+check('dataset_identical', sha(root/split_name/f'{split_name}.jsonl') == meta['dataset_sha256'])
+check('selection_identical', hashlib.sha256('\\n'.join(ids).encode()).hexdigest() == meta['selection_sha256'])
+check('manifest_identical', sha(args.manifest) == meta['manifest_sha256'])
+check('gold_mode_identical', transcripts is None and asr_path is None and meta['transcripts_sha256'] is None and meta['mode'] == 'gold-transcript-train-diagnostic')
+check('selected_152', len(ids) == meta['samples'] == 152 and len(set(ids)) == 152)
+artifacts = {}
+for suffix,prediction in [('jsonl',True),('traces.jsonl',False)]:
+    path = Path('outputs/e2n-dev-a-gold-01.'+suffix)
+    content = path.read_bytes()
+    parsed = read_prefix(path,ids,prediction=prediction)
+    check('paired_prefix_'+suffix, len(parsed) == len(content.splitlines()) == 87 and content.endswith(b'\\n'))
+    record = {'bytes':len(content),'sha256':sha(path),'complete_records':len(parsed),'incomplete_records':0}
+    check('pause_bytes_'+suffix, record == state['pause']['partial_counts'][suffix])
+    artifacts[str(path)] = record
+fingerprint = hashlib.sha256(json.dumps({'cmd':[x for x in command if x "'!= '"'--resume'],'source':sources},sort_keys=True).encode()).hexdigest()
+check('reservation_fingerprint_identical', fingerprint == state['reserved_runs']['E2n-dev-A-gold-01']['fingerprint'])
+check('budgets_preserved', state['dev_b_uses'] == 1 and state['validation_uses'] == 0 and state['p2_v3']['new_iterations'] == 2 and state['p2_v3']['consecutive_discards'] == 1)
+smoke = json.loads(Path('research/lifemate/e2n-smoke-01.json').read_text())
+check('existing_smoke_passed', smoke['samples'] == 10 and smoke['timeouts'] == smoke['execution_errors'] == smoke['backend_errors'] == 0)
+report = {'id':'E2n-dev-A-gold-01-T002-resume-preflight','at':now(),'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'checks':checks,'passed':all(checks.values()),'model_loaded':False,'quality_evaluated':False,'old_pid_identities':identities,'preserved_records':87,'remaining_records':65,'reservation_fingerprint':fingerprint,'artifacts_before':artifacts,'run_metadata_sha256_before':sha(base/'run-before.json'),'source_hashes':sources,'data_hashes':plan['data_sha256'],'model_hashes':plan['model_sha256'],'command':command,'orchestrator_queue_sha256':sha('.codex-orchestrator/queue.json')}
+atomic_write(base/'preflight.json',report)
+print(json.dumps({'passed':report['passed'],'checks':len(checks),'paired_records':87,'remaining':65,'fingerprint':fingerprint,'model_loaded':False}))
+PY
+.venv-full/bin/python .codex-orchestrator/verification/T002-resume-01/preflight.py > .codex-orchestrator/verification/T002-resume-01/preflight.log 2>&1; echo exit="'$?' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 1610ms:
+exit=0
+
+**Running tests**
+exec
+/bin/zsh -lc '.venv/bin/ruff format --check . > .codex-orchestrator/verification/T002-resume-01/ruff-format.log 2>&1; echo exit=$?' in /Users/bao/Documents/ChatGPT/zaic
+exec
+/bin/zsh -lc '.venv/bin/ruff check . > .codex-orchestrator/verification/T002-resume-01/ruff-check.log 2>&1; echo exit=$?' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+
+ succeeded in 0ms:
+exit=0
+
+exec
+/bin/zsh -lc "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests > .codex-orchestrator/verification/T002-resume-01/unittest.log 2>&1; echo exit="'$?' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 2232ms:
+exit=0
+
+**Reviewing the preflight log**
+**Appending verified resume journal**
+codex
+The provenance audit passed: the original 87 records are unchanged, all source/data/model hashes match, and the existing reservation can be reused. Ruff is green; the full test suite is still running. Then I’ll launch the detached resume and save a WAITING handoff.
+exec
+/bin/zsh -lc "tail -n 5 .codex-orchestrator/verification/T002-resume-01/preflight.log && tail -n 5 .codex-orchestrator/verification/T002-resume-01/ruff-check.log && tail -n 5 .codex-orchestrator/verification/T002-resume-01/ruff-format.log && tail -n 8 .codex-orchestrator/verification/T002-resume-01/unittest.log && sed -n '45,80p' scripts/diagnose_runs.py && sed -n '1,100p' .gitignore" in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+{"passed": true, "checks": 26, "paired_records": 87, "remaining": 65, "fingerprint": "9d8d385581be8e2566a582fded174a59f38d87ca2ae50b44ed75c106e09c2b00", "model_loaded": false}
+All checks passed!
+103 files already formatted
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+......................
+----------------------------------------------------------------------
+Ran 195 tests in 2.180s
+
+OK
+        if detail.get("timed_out") or detail.get("execution_error")
+        else detail["score"],
+    )
+
+
+def percentile(values, q):
+    ordered = sorted(values)
+    if not ordered:
+        return None
+    pos = q * (len(ordered) - 1)
+    lo, hi = math.floor(pos), math.ceil(pos)
+    return ordered[lo] + (ordered[hi] - ordered[lo]) * (pos - lo)
+
+
+def paired_bootstrap(control, candidate, repeats=1000, seed=2026):
+    a = {d["id"]: d for d in control["details"]}
+    b = {d["id"]: d for d in candidate["details"]}
+    if a.keys() != b.keys() or not a:
+        raise ValueError("Paired comparison requires identical nonempty ID sets")
+    ids = sorted(a)
+    delta = [100 * (effective(b[i]) - effective(a[i])) for i in ids]
+    rng = random.Random(seed)
+    means = [sum(rng.choice(delta) for _ in delta) / len(delta) for _ in range(repeats)]
+    return {
+        "samples": len(ids),
+        "delta_points": statistics.mean(delta),
+        "ci95": [percentile(means, 0.025), percentile(means, 0.975)],
+        "bootstrap_repeats": repeats,
+        "seed": seed,
+        "higher": sum(x > 0 for x in delta),
+        "lower": sum(x < 0 for x in delta),
+        "equal": sum(x == 0 for x in delta),
+        "state_fixed": sum(
+            b[i]["state_match"] and not a[i]["state_match"] for i in ids
+        ),
+        "state_regressed": sum(
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and editor files
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+
+# Competition data, environments, audio and predictions stay local
+/data/
+/datasets/
+/train+public_test/
+/train/
+/public_test/
+/private_test/
+**/*_environment/
+**/zaic_tools/
+**/state.json
+*.jsonl
+!research/lifemate/experiments.jsonl
+research/lifemate/experiments.jsonl.lock
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.mp4
+
+# Models and runtime artifacts
+/models/
+/checkpoints/
+/outputs/
+/results/
+/result/
+/runs/
+/logs/
+/wandb/
+/mlruns/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.tar
+*.tar.gz
+*.zip
+
+# Local research evidence and previous-track working notes
+/research/sources/
+/research/DATAMATE_DEEP_RESEARCH_2026-11-01.md
+/research/lifemate/dataset-profile.json
+/research/lifemate/train-replay-audit.json
+
+**Checking the launch environment**
+**Launching the prepared runner**
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY' > .codex-orchestrator/verification/T002-resume-01/launch.log 2>&1
+import json,subprocess,sys
+from pathlib import Path
+sys.path.insert(0,'scripts')
+from launch_job import active,process_identity
+base=Path('.codex-orchestrator/verification/T002-resume-01')
+state=json.loads(Path('outputs/autopilot-state.json').read_text())
+assert not Path('.codex-orchestrator/STOP').exists()
+assert state['status']=='running' and not state['user_paused']
+assert not any(active(j) for j in state['running_jobs'])
+assert process_identity(95959) is None and process_identity(95960) is None
+assert json.loads((base/'preflight.json').read_text())['passed']
+assert 'Ran 195 tests' in (base/'unittest.log').read_text() and (base/'unittest.log').read_text().rstrip().endswith('OK')
+assert (base/'ruff-check.log').read_text().strip()=='All checks passed"'!'"'
+assert '103 files already formatted' in (base/'ruff-format.log').read_text()
+cmd=json.loads(Path('research/lifemate/e2n-experiment-plan.json').read_text())['commands']['full']
+launch=['.venv-full/bin/python','scripts/detach_job.py','--id','E2n-dev-A-gold-01','--supervisor-log','outputs/logs/e2n-dev-a-gold-01-supervisor.log','--','.venv-full/bin/python','scripts/launch_job.py','--id','E2n-dev-A-gold-01','--partition','dev-A','--purpose','candidate','--log','outputs/logs/e2n-dev-a-gold-01-worker.log','--output','outputs/e2n-dev-a-gold-01.jsonl','--',*cmd]
+(base/'launch-command.json').write_text(json.dumps(launch,indent=2)+'\\n')
+result=subprocess.run(launch,capture_output=True,text=True)
+print(result.stdout,end='')
+print(result.stderr,end='')
+if result.returncode==0:
+ (base/'launch-result.json').write_text(result.stdout)
+raise SystemExit(result.returncode)
+PY
+echo exit="'$?' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 101ms:
+exit=0
+
+**Preparing the run snapshot**
+**Verifying source fingerprint**
+**Creating run metadata**
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY' > .codex-orchestrator/verification/T002-resume-01/resume-record.log 2>&1
+import hashlib,json,subprocess,sys
+from pathlib import Path
+sys.path.insert(0,'scripts')
+from autopilot_state import append_experiment,atomic_write,now,update_state
+from launch_job import active,process_identity
+from lifemate.run_io import atomic_bytes
+base=Path('.codex-orchestrator/verification/T002-resume-01')
+pre=json.loads((base/'preflight.json').read_text())
+before=json.loads((base/'state-before.json').read_text())
+state=json.loads(Path('outputs/autopilot-state.json').read_text())
+assert len(state['running_jobs'])==1
+job=state['running_jobs'][0]
+assert job['id']=='E2n-dev-A-gold-01' and active(job)
+identities={str(job[key]):process_identity(job[key]) for key in ['pid','worker_pid']}
+assert identities[str(job['pid'])]==job['identity']
+assert identities[str(job['worker_pid'])]==job['worker_identity']
+counts={}
+for path,expected in pre['artifacts_before'].items():
+ data=Path(path).read_bytes()
+ assert hashlib.sha256(data[:expected['bytes']]).hexdigest()==expected['sha256']
+ records=[json.loads(line) for line in data.splitlines()]
+ counts[path]=len(records)
+meta=json.loads(Path('outputs/e2n-dev-a-gold-01.run.json').read_text())
+original=json.loads((base/'run-before.json').read_text())
+for key in ['config','source_sha256','dataset_sha256','models','selection_sha256','manifest_sha256','transcripts_sha256']:
+ assert meta[key]==original[key],key
+assert meta['resumed_at'][-1]['completed_samples']==87
+assert meta['resumed_at'][-1]['repairs']==[]
+assert meta['resumed_at'][-1]['commit']==pre['commit']
+for key in ['best','p2_v3','reserved_runs','dev_b_uses','validation_uses','native_latency_followup']:
+ assert state[key]==before[key],key
+assert Path('.codex-orchestrator/queue.json').read_bytes()==(base/'queue-before.json').read_bytes()
+assert not Path('.codex-orchestrator/STOP').exists()
+when=now()
+report_path='research/lifemate/e2n-resume-t002-01.json'
+report={
+ 'id':'E2n-dev-A-gold-01-resume-02-T002','at':when,'run_id':job['id'],'status':'WAITING',
+ 'decision':'resume-same-provenance','quality_decision':'pending-full-152','quality_evaluated':False,
+ 'resumed_from_paired_records':87,'target_samples':152,'counts_at_verification':counts,
+ 'preflight_checks_passed':len(pre['checks']),'reservation_fingerprint':pre['reservation_fingerprint'],
+ 'original_87_bytes_preserved':True,'resume_repairs':[],'provenance_fields_identical':True,
+ 'source_model_data_hashes_verified':True,'old_supervisor_worker_pids_absent':[95959,95960],
+ 'job':job,'pid_identities_verified_at':when,'source_commit':pre['commit'],
+ 'tests':{'unittest':195,'skips':0,'ruff_lint':'pass','ruff_format':'pass'},
+ 'best_unchanged':'C1','p2_new_iterations':2,'consecutive_discards':1,'latency_runs':1,
+ 'dev_b_uses':1,'validation_uses':0,'extra_budget_charges':0,
+ 'evidence_directory':str(base),'preflight':str(base/'preflight.json'),
+ 'recheck_after_s':1200,'remaining_work':['Wait for the registered supervisor/worker to finish; check identities/start times and tail -n 5.', 'Verify all 152 selected IDs have paired predictions/traces, preserve the original 87 prefix hashes and unchanged provenance.', 'Evaluate full dev-A, diagnose against C1 (paired bootstrap 1000 seed 2026), run v3 iteration gate, count ask_continued activations.', 'Commit aggregate score/delta/CI95/timeouts/P95/activation summary; journal keep/discard and update best/plateau/state queue/HANDOFF; run tests+Ruff and push.']
+}
+assert not Path(report_path).exists()
+atomic_write(report_path,report)
+atomic_write(base/'postlaunch-verification.json',{'at':when,'job':job,'identities':identities,'counts':counts,'resume_entry':meta['resumed_at'][-1],'original_prefixes_preserved':True,'budgets_unchanged':True,'queue_json_unchanged':True})
+def transform(s):
+ assert s['running_jobs'][0]['pid']==job['pid'] and active(s['running_jobs'][0])
+ for item in s['queue']:
+  if item['id']==job['id']:
+   item.update(status='running',resumed_at=when,resume_report=report_path)
+ s['pending_experiment'].update(status='full-running',resume_report=report_path)
+ s['next_step']='T002 WAITING: E2n resumed from 87/152 with identical provenance. Inspect registered PID/start identities; after complete evaluate all152, diagnose C1/bootstrap1000, v3 iteration gate and ask activation count, then decide and update best/plateau. No duplicate run.'
+ s['progress_snapshot']={'at':when,'jobs':[{'id':job['id'],'pid':job['pid'],'worker_pid':job['worker_pid'],'completed':min(counts.values()),'total':152,'status':'running-resumed'}]}
+ s['t002_verification']={'status':'WAITING','evidence':str(base),'report':report_path,'resumed_from':87,'recheck_after_s':1200}
+ s['tests_passed']=195
+ s['completed_steps'].append('T002-E2n-identical-provenance-resume')
+ return s
+update_state('outputs/autopilot-state.json',transform)
+append_experiment('research/lifemate/experiments.jsonl',{'id':report['id'],'run_id':job['id'],'partition':'dev-A','commit':pre['commit'],'decision':'resume-same-provenance','reason':'T002 authorized resume; old PIDs absent, 26 preflight checks passed, source/model/data/selection/config match, original87 paired record bytes preserved; original reservation reused. Full evaluation and keep/discard remain pending.','at':when,'paired_records_retained':87,'report':report_path,'extra_dev_b_uses':0,'extra_validation_uses':0,'extra_p2_iterations':0,'quality_evaluated':False})
+handoff=Path('research/lifemate/HANDOFF.md')
+text=handoff.read_text()
+text=text.replace(text.splitlines()[0],f'# HANDOFF — cập nhật {when}, RUNNING')
+start=text.index('## Job đang chạy\\n')
+end=text.index('## Bước vừa xong\\n',start)
+text=text[:start]+f'''## Job đang chạy
+T002 WAITING: E2n-dev-A-gold-01 đã resume từ87/152, cùng provenance và reservation.
+Supervisor {job['pid']}; worker {job['worker_pid']}; started {job['started']}.
+PID+command+start time đã khớp state lúc {when}; job dùng src/lifemate bất biến.
+Worker log outputs/logs/e2n-dev-a-gold-01-worker.log; supervisor log cùng prefix-supervisor.log.
+Command nguyên trạng tại state.running_jobs[0].cmd / e2n-experiment-plan.json commands.full; --resume --ask-continues.
+Output outputs/e2n-dev-a-gold-01.jsonl + .traces.jsonl + .run.json; không sửa/ghi đè source hoặc output.
+26 preflight checks qua; source/model/data/config/selection giống87 partial; bytes87 giữ nguyên; repairs0.
+Report research/lifemate/e2n-resume-t002-01.json; evidence .codex-orchestrator/verification/T002-resume-01/.
+Recheck khoảng1200s; chưa chấm partial, chưa quyết định E2n; best C1/discards1/ngân sách giữ nguyên.
+Sau đủ152: evaluate, diagnose C1/bootstrap1000, v3 iteration gate, đếm ask_continued; quyết định+commit+push.
+''' + text[end:]
+text=text.replace('Queue orchestrator: T001 hoàn tất cleanup → T002 E2n → T003 E3n; T004/006 policy CPU, T008 G1.','Queue orchestrator: T001 DONE; T002 E2n WAITING detached → T003 E3n; T004/006 policy CPU, T008 G1.')
+text=text.replace('Hôm nay02/11 VN:A0/CUDA prep/L1 xong;E2n đã dừng theo user,giữ output partial.','Hôm nay02/11 VN:A0/CUDA prep/L1 xong;T002 resume E2n từ87 cùng provenance theo GOAL§0.')
+text=text.replace('State queue: E2n paused-partial87/152 (T002 sẽ resume);E3n/P4 ASR planned,đủ điều kiện+model slot trống mới khởi.','State queue: E2n running-resumed (T002 WAITING);E3n/P4 ASR planned,chỉ khởi khi slot trống+đủ điều kiện.')
+text=text.replace('L-analysis/L1 đã chấm/discard,không chạy lại;E2n partial chưa quyết định;consecutive discards1.','L-analysis/L1 đã chấm/discard,không chạy lại;E2n chưa quyết định;consecutive discards1;P2 mới2/10.')
+assert len(text.splitlines())<=150,len(text.splitlines())
+atomic_bytes(handoff,text.encode())
+post_commands=\"\"\"# Run only after full152 completeness/provenance verification; do not overwrite existing reports.
+.venv-full/bin/python -m lifemate.cli evaluate --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-A --predictions outputs/e2n-dev-a-gold-01.jsonl --traces outputs/e2n-dev-a-gold-01.traces.jsonl --output outputs/e2n-dev-a-gold-01.metrics.json
+.venv-full/bin/python scripts/diagnose_runs.py --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-A --runs outputs/e1-native-dev-a-gold-01.metrics.json outputs/e2n-dev-a-gold-01.metrics.json --output outputs/e2n-vs-c1-dev-a-diagnosis-01.json
+.venv-full/bin/python scripts/check_gates.py --report outputs/e2n-vs-c1-dev-a-diagnosis-01.json --gate iteration --output research/lifemate/e2n-dev-a-gate-01.json
+# diagnose_runs.py invokes paired_bootstrap(... repeats=1000, seed=2026).
+# Count traces with step ask_continued==True and total events; report C1 and E2n (native_agent.py).
+# Final summary research/lifemate/e2n-ask-continues-dev-a-summary.json; enforce v3 3.2 step6.
+# The original87 prefix byte lengths/hashes are in preflight.json; preserve them on completion.
+\"\"\"
+atomic_bytes(base/'postprocess-commands.txt',post_commands.encode())
+print(json.dumps({'status':'WAITING','pid':job['pid'],'worker_pid':job['worker_pid'],'started':job['started'],'counts':counts,'report':report_path,'handoff_lines':len(text.splitlines()),'budgets_unchanged':True}))
+PY
+echo exit="'$?
+tail -n 5 .codex-orchestrator/verification/T002-resume-01/resume-record.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+{"status": "WAITING", "pid": 9057, "worker_pid": 9058, "started": "2026-11-02T17:16:42+07:00", "counts": {"outputs/e2n-dev-a-gold-01.jsonl": 92, "outputs/e2n-dev-a-gold-01.traces.jsonl": 92}, "report": "research/lifemate/e2n-resume-t002-01.json", "handoff_lines": 124, "budgets_unchanged": true}
+
+**Committing and pushing changes**
+**Inspecting the final diff**
+codex
+E2n resumed successfully and has reached 92/152 paired samples. Supervisor PID 9057 and worker PID 9058 match their recorded identities and start times. All 195 tests and both Ruff checks passed. I’m committing the resume record and WAITING handoff; scoring and the keep/discard decision remain pending.
+exec
+/bin/zsh -lc 'git diff --check > .codex-orchestrator/verification/T002-resume-01/diff-check.log 2>&1; echo exit=$?
+git diff --stat > .codex-orchestrator/verification/T002-resume-01/diff-stat.log 2>&1
+git diff -- research/lifemate/HANDOFF.md research/lifemate/experiments.jsonl > .codex-orchestrator/verification/T002-resume-01/review.diff
+git status --short
+tail -n 30 .codex-orchestrator/verification/T002-resume-01/review.diff
+tail -n 5 outputs/logs/e2n-dev-a-gold-01-worker.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+ M research/lifemate/HANDOFF.md
+ M research/lifemate/experiments.jsonl
+?? research/lifemate/e2n-resume-t002-01.json
+ Sau đó T009/010 ASR/G3, T011 audio, T012/013 trainer/G4, T014 CUDA, T015 G5, T016 bundle.
+ scripts/completion_trainer.py có9 CPU tests; RNG MLX0.32.4 restore in-place, exact resume/dropout/Adam.
+@@ -91,15 +96,15 @@ Bare nohup từng mất worker; dùng detach_job/launch_job + PID identity/start
+ Cache aligned512 có parity:baseline26/26,native36/36. Không tái chạy E1/E2/E3 cũ.
+ Ruff ở .venv/bin/ruff; Python ở .venv-full/bin/python; no-dev-leak cần LIFEMATE_DATA_ROOT.
+ ## Lịch và hạn (mục 4)
+-Hôm nay02/11 VN:A0/CUDA prep/L1 xong;E2n đã dừng theo user,giữ output partial.
++Hôm nay02/11 VN:A0/CUDA prep/L1 xong;T002 resume E2n từ87 cùng provenance theo GOAL§0.
+ Ngày VN02/11 chưa trễ hạn;RESUME theo GOAL§0;không tạo automation/heartbeat.
+ 03/11 latency;03–05/11 P2<=10 vòng mới gồm<=4 L;plateau3 discard thì sang việc tiếp.
+ 04/11 đêm train ASR;05/11 G1;06/11 audio G2/G3;06–09/11 LoRA;10/11 G4.
+ 11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
+ Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
+ ## Hàng đợi job
+-State queue: E2n paused-partial87/152 (T002 sẽ resume);E3n/P4 ASR planned,đủ điều kiện+model slot trống mới khởi.
+-L-analysis/L1 đã chấm/discard,không chạy lại;E2n partial chưa quyết định;consecutive discards1.
++State queue: E2n running-resumed (T002 WAITING);E3n/P4 ASR planned,chỉ khởi khi slot trống+đủ điều kiện.
++L-analysis/L1 đã chấm/discard,không chạy lại;E2n chưa quyết định;consecutive discards1;P2 mới2/10.
+ Sau L-run đủ điều kiện:E2n ask-continues, E3n recheck-empty-done trên best native.
+ P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
+ ## Compaction
+diff --git a/research/lifemate/experiments.jsonl b/research/lifemate/experiments.jsonl
+index c499446..b0d600e 100644
+--- a/research/lifemate/experiments.jsonl
++++ b/research/lifemate/experiments.jsonl
+@@ -37,3 +37,4 @@
+ {"id": "E2n-dev-A-gold-01-resume-01", "run_id": "E2n-dev-A-gold-01", "partition": "dev-A", "commit": "a69b3a8c14a173daabb27777220a018cc685b696", "decision": "resume-same-provenance", "reason": "Explicit user resume; verified no active model before launch, identical source/model/data hashes, preserved50 paired records; original reservation reused", "at": "2026-11-02T14:54:42+07:00", "paired_records_retained": 50, "extra_dev_b_uses": 0, "extra_validation_uses": 0}
+ {"id": "P5-checkpoint-storage-01", "at": "2026-11-02T15:00:39+07:00", "partition": "synthetic-CPU", "commit": "e80da6e5a28c498da0b398e02b2bd4ce4fdf7a8e", "decision": "implementation-tested", "reason": "Preserve optimizer, RNG and data position beyond stock adapter-only resume; full trainer integration remains", "report": "research/lifemate/p5-checkpoint-storage-01.json", "tests": 186, "training_started": false}
+ {"id": "RESUME-0-T001", "at": "2026-11-02T17:04:51+07:00", "partition": "synthetic-CPU", "commit": "8676a95981af447c0ad3a36c1dbffd289c543bac", "decision": "resume-authorized-and-trainer-library-tested", "reason": "GOAL section0 authorizes sequential orchestrator workers; preserve original WIP and prompt; fix MLX RNG resume and validate trainer mechanics; no model run or held-out use", "report": "research/lifemate/p5-completion-trainer-01.json", "run_manifest": "outputs/t001-resume-0-01/run.json", "tests": 195, "training_started": false, "extra_dev_b_uses": 0, "extra_validation_uses": 0}
++{"id": "E2n-dev-A-gold-01-resume-02-T002", "run_id": "E2n-dev-A-gold-01", "partition": "dev-A", "commit": "ca78707e012c2819248c89e0f7eeb7c3c939aa45", "decision": "resume-same-provenance", "reason": "T002 authorized resume; old PIDs absent, 26 preflight checks passed, source/model/data/selection/config match, original87 paired record bytes preserved; original reservation reused. Full evaluation and keep/discard remain pending.", "at": "2026-11-02T17:18:04+07:00", "paired_records_retained": 87, "report": "research/lifemate/e2n-resume-t002-01.json", "extra_dev_b_uses": 0, "extra_validation_uses": 0, "extra_p2_iterations": 0, "quality_evaluated": false}
+90/152 train_0609: 4 calls, final_text, 16.80s
+91/152 train_1487: 2 calls, final_text, 9.91s
+92/152 train_1605: 1 calls, final_text, 12.22s
+93/152 train_0091: 3 calls, final_text, 17.13s
+94/152 train_1114: 0 calls, final_text, 7.56s
+
+**Preserving source hashing**
+exec
+/bin/zsh -lc "git add -- research/lifemate/HANDOFF.md research/lifemate/experiments.jsonl research/lifemate/e2n-resume-t002-01.json && git commit -m 'Resume E2n with verified provenance and preserve waiting handoff' > .codex-orchestrator/verification/T002-resume-01/git-commit.log 2>&1; echo exit="'$?
+tail -n 5 .codex-orchestrator/verification/T002-resume-01/git-commit.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 0ms:
+exit=0
+[codex/lifemate-autopilot 791c2b2] Resume E2n with verified provenance and preserve waiting handoff
+ 3 files changed, 103 insertions(+), 10 deletions(-)
+ create mode 100644 research/lifemate/e2n-resume-t002-01.json
+
+exec
+/bin/zsh -lc 'git push origin codex/lifemate-autopilot > .codex-orchestrator/verification/T002-resume-01/git-push.log 2>&1; echo exit=$?
+tail -n 5 .codex-orchestrator/verification/T002-resume-01/git-push.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 1906ms:
+exit=0
+To https://github.com/ntbaoheyhey/zaic-2026-lifemate.git
+   ca78707..791c2b2  codex/lifemate-autopilot -> codex/lifemate-autopilot
+
+**Polling remote head**
+**Verifying output log paths**
+**Updating verification progress**
+**Checking remote branch**
+exec
+/bin/zsh -lc 'git ls-remote origin refs/heads/codex/lifemate-autopilot > .codex-orchestrator/verification/T002-resume-01/remote-head.log 2>&1; echo exit=$?
+tail -n 2 .codex-orchestrator/verification/T002-resume-01/remote-head.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 932ms:
+exit=0
+791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e	refs/heads/codex/lifemate-autopilot
+
+**Ensuring status remains running**
+exec
+/bin/zsh -lc ".venv-full/bin/python - <<'PY' > .codex-orchestrator/verification/T002-resume-01/acceptance.log 2>&1
+import hashlib,json,subprocess,sys
+from pathlib import Path
+sys.path.insert(0,'scripts')
+from autopilot_state import atomic_write,now,update_state
+from launch_job import active,process_identity
+from lifemate.run_io import atomic_bytes,read_prefix
+from lifemate.data import select_rows
+base=Path('.codex-orchestrator/verification/T002-resume-01')
+pre=json.loads((base/'preflight.json').read_text())
+before=json.loads((base/'state-before.json').read_text())
+state=json.loads(Path('outputs/autopilot-state.json').read_text())
+head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+assert head==(base/'remote-head.log').read_text().split()[0]
+assert not subprocess.check_output(['git','status','--porcelain'],text=True).strip()
+job=state['running_jobs'][0]
+assert len(state['running_jobs'])==1 and active(job)
+assert process_identity(job['pid'])==job['identity']
+assert process_identity(job['worker_pid'])==job['worker_identity']
+for path,expected in pre['source_hashes'].items():
+ assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==expected
+rows=select_rows(Path('/Users/bao/Downloads/train+public_test'),'train','outputs/dev-ab.json','dev-A',None)
+ids=[r['id'] for r in rows]
+counts={}
+for path,prior in pre['artifacts_before'].items():
+ data=Path(path).read_bytes()
+ assert hashlib.sha256(data[:prior['bytes']]).hexdigest()==prior['sha256']
+ records=read_prefix(path,ids,prediction=not path.endswith('.traces.jsonl'))
+ counts[path]=len(records)
+paired=min(counts.values())
+assert 87<=paired<152
+assert abs(max(counts.values())-paired)<=1
+assert hashlib.sha256(Path('outputs/splits.json').read_bytes()).hexdigest()==before['original_manifest_sha256']
+assert Path('.codex-orchestrator/queue.json').read_bytes()==(base/'queue-before.json').read_bytes()
+for key in ['best','p2_v3','reserved_runs','dev_b_uses','validation_uses','native_latency_followup']:
+ assert state[key]==before[key],key
+unit=(base/'unittest.log').read_text()
+assert 'Ran 195 tests' in unit and unit.rstrip().endswith('OK') and 'skipped=' not in unit
+assert (base/'ruff-check.log').read_text().strip()=='All checks passed"'!'"'
+assert '103 files already formatted' in (base/'ruff-format.log').read_text()
+assert (base/'diff-check.log').read_text()==''
+entries=[json.loads(line) for line in Path('research/lifemate/experiments.jsonl').read_text().splitlines()]
+assert sum(row['id']=='E2n-dev-A-gold-01-resume-02-T002' for row in entries)==1
+assert len(Path('research/lifemate/HANDOFF.md').read_text().splitlines())<=150
+tracked=subprocess.check_output(['git','show','--format=','--name-only',head],text=True).splitlines()
+assert set(tracked)=={'research/lifemate/HANDOFF.md','research/lifemate/experiments.jsonl','research/lifemate/e2n-resume-t002-01.json'}
+when=now()
+acceptance={'at':when,'task':'T002','status':'WAITING','commit':head,'remote_matches_head':True,'clean_worktree':True,'counts':counts,'checks':[
+ {'criterion':'Output 152/152 with matching traces and identical provenance','status':'PENDING','evidence':f'{paired}/152 currently paired; 26 preflight checks passed; original87 prefix hashes unchanged; source immutable; registered detached job active.'},
+ {'criterion':'Committed score, delta vs C1, CI95, timeouts, P95, activation count summary','status':'PENDING','evidence':'Full run incomplete; no quality evaluation performed. Exact next commands saved in postprocess-commands.txt.'},
+ {'criterion':'Decision journal and best/plateau state updated','status':'PENDING','evidence':'Resume event committed; state queue running. Keep/discard pending; best C1, discards1, P2 uses2, latency1, dev-B1, validation0 deliberately unchanged.'},
+ {'criterion':'Tests + Ruff green; commit pushed','status':'PASS','evidence':'195 unittest tests/no skips; Ruff lint pass; Ruff format103 files pass; git push0; remote HEAD matches '+head}],
+ 'safe_resume_checks':{'old_pids_absent':True,'identical_provenance':True,'original87_bytes_unchanged':True,'one_model_job':True,'pid_and_start_identities_match':True,'same_reservation':True,'source_immutable':True,'queue_json_read_only':True,'split_unchanged':True,'heldout_budgets_unchanged':True,'raw_data_untracked':True},'job':job,'recheck_after_s':1200}
+atomic_write(base/'acceptance.json',acceptance)
+def transform(s):
+ s['t002_verification'].update(commit=head,acceptance=str(base/'acceptance.json'),verified_at=when)
+ s['progress_snapshot']={'at':when,'jobs':[{'id':job['id'],'pid':job['pid'],'worker_pid':job['worker_pid'],'completed':paired,'total':152,'status':'running-resumed'}]}
+ return s
+update_state('outputs/autopilot-state.json',transform)
+handoff=f'''# T002 — WAITING
+- E2n resumed from87/152 using the original command/reservation/provenance; now {paired}/152 paired at {when}.
+- Commit {head}, pushed to origin/codex/lifemate-autopilot; clean worktree.
+- Supervisor PID {job['pid']}, worker PID {job['worker_pid']}; started {job['started']}.
+- Both PID command/start identities match outputs/autopilot-state.json running_jobs[0].
+- Worker log: outputs/logs/e2n-dev-a-gold-01-worker.log (inspect only tail -n 5).
+- Supervisor log: outputs/logs/e2n-dev-a-gold-01-supervisor.log.
+- Run artifacts: outputs/e2n-dev-a-gold-01.jsonl, .traces.jsonl, .run.json.
+- Provenance: 26 checks passed; source/model/data/selection/config match; original87 bytes unchanged; repairs0.
+- Aggregate resume report: research/lifemate/e2n-resume-t002-01.json; journal resume event committed.
+- Evidence: {base}/acceptance.json and acceptance.log; preflight.json/log; postlaunch-verification.json.
+- Tests: 195 unittest PASS/no skips; Ruff lint PASS; Ruff format PASS103 files; logs in evidence.
+- Full command: LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+- Ruff commands: .venv/bin/ruff check . ; .venv/bin/ruff format --check .
+- Recheck after1200s; do not launch another model or mutate src/lifemate while these PIDs remain active.
+- On re-entry verify PID identity/start and progress; if active return WAITING; if complete verify all152 IDs/trace pairs.
+- Verify original87 prefix bytes using lengths/hashes in preflight.json, and run provenance against run-before.json.
+- Postprocessing commands: {base}/postprocess-commands.txt (do not overwrite pre-existing reports).
+- Evaluate full152 then diagnose_runs vs C1; default paired bootstrap1000 seed2026; check_gates --gate iteration uses v3.
+- Count ask_continued True events and samples in native trace steps; report candidate and control counts.
+- Commit final aggregate score/delta/CI95/timeouts/P95/activation summary plus decision; update best/plateau/queue/journal/HANDOFF.
+- Pending acceptance1/2/3: run incomplete, no quality score or keep/discard decision claimed. Acceptance4 PASS for resume step.
+- C1 best/discards1/P2 new2/10/latency1/4 unchanged; dev-B1/6, validation0/2, original reservation unchanged.
+- outputs/splits.json unchanged; .codex-orchestrator/queue.json read-only/byte-identical; no raw data committed.
+- Next task remains T002 continuation; no additional followups or jobs created.
+'''
+assert len(handoff.splitlines())<=40
+atomic_bytes('.codex-orchestrator/handoffs/T002.md',handoff.encode())
+result={'status':'WAITING','summary':f'E2n resumed detached from87/152 with identical provenance; {paired}/152 paired at {when}. Supervisor{job[\"pid\"]}/worker{job[\"worker_pid\"]} active. Full scoring and keep/discard decision pending. Resume report/state/HANDOFF/journal saved; 195 tests and Ruff pass; commit {head} pushed.','evidence':[str(base/'acceptance.json'),str(base/'acceptance.log'),str(base/'preflight.json'),str(base/'preflight.log'),str(base/'postlaunch-verification.json'),str(base/'unittest.log'),str(base/'ruff-check.log'),str(base/'ruff-format.log'),str(base/'git-push.log'),str(base/'remote-head.log'),'research/lifemate/e2n-resume-t002-01.json','outputs/logs/e2n-dev-a-gold-01-worker.log',str(base/'postprocess-commands.txt'),'commit '+head],'recheck_after_s':1200,'followups':[]}
+assert not Path('.codex-orchestrator/results/T002.json').exists()
+atomic_write('.codex-orchestrator/results/T002.json',result)
+print(json.dumps({'status':'WAITING','paired':paired,'target':152,'commit':head,'remote_matches':True,'tests':195,'ruff':'PASS','pid':job['pid'],'worker_pid':job['worker_pid'],'criteria':{str(i+1):v['status'] for i,v in enumerate(acceptance['checks'])},'output':'.codex-orchestrator/results/T002.json','recheck_after_s':1200}))
+PY
+echo exit="'$?
+tail -n 5 .codex-orchestrator/verification/T002-resume-01/acceptance.log' in /Users/bao/Documents/ChatGPT/zaic
+ succeeded in 70ms:
+exit=0
+{"status": "WAITING", "paired": 100, "target": 152, "commit": "791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e", "remote_matches": true, "tests": 195, "ruff": "PASS", "pid": 9057, "worker_pid": 9058, "criteria": {"1": "PENDING", "2": "PENDING", "3": "PENDING", "4": "PASS"}, "output": ".codex-orchestrator/results/T002.json", "recheck_after_s": 1200}
+
+**Awaiting decision review**
+codex
+WAITING: E2n resumed with identical provenance; 100/152 samples complete. PIDs 9057/9058 remain active. Scoring and the keep/discard decision are pending.
+
+195 tests and Ruff passed. Commit `791c2b2` pushed. Recheck in 20 minutes.
+
+[Result](/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/results/T002.json) · [Handoff](/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T002.md)
+WAITING: E2n resumed with identical provenance; 100/152 samples complete. PIDs 9057/9058 remain active. Scoring and the keep/discard decision are pending.
+
+195 tests and Ruff passed. Commit `791c2b2` pushed. Recheck in 20 minutes.
+
+[Result](/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/results/T002.json) · [Handoff](/Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/handoffs/T002.md)

@@ -1,0 +1,5 @@
+cd /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/src && codex exec --help | grep -E 'sandbox|approve|bypass|output-last' && REPO=/Users/bao/Documents/ChatGPT/zaic python3 orch-lifemate.py status   # đã init sẵn (16 task); kiểm cờ codex trước khi chạy
+tmux new -d -s lifemate "cd /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/src && REPO=/Users/bao/Documents/ChatGPT/zaic CODEX_FLAGS='--dangerously-bypass-approvals-and-sandbox' STOP_AT=2026-11-16T00:00:00+07:00 python3 orch-lifemate.py run 2>&1 | tee -a ../orch.out"   # xem: tmux attach -t lifemate (thoát: Ctrl-b d)
+echo "- [ ] việc cần làm thêm" >> /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/inbox.md   # orchestrator đổi thành [>] và đưa vào queue (P0)
+REPO=/Users/bao/Documents/ChatGPT/zaic python3 /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/src/orch-lifemate.py status; tail -n 20 /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/logs/orchestrator.log
+touch /Users/bao/Documents/ChatGPT/zaic/.codex-orchestrator/STOP   # dừng sau bước hiện tại; tiếp tục: rm file STOP rồi chạy lại dòng 2. Khẩn cấp: pkill -f orch-lifemate.py

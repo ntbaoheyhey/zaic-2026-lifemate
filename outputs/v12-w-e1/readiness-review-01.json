@@ -1,0 +1,62 @@
+{
+  "reviewed_at": "2026-11-05T23:01:45+07:00",
+  "reviewer": "W",
+  "execution_owner": "Q",
+  "job": "v12-q-e1-repeat-a152-01",
+  "status": "needs_final_preflight_and_budget_guard",
+  "review_type": "read-only files and lightweight CPU analysis; no model loaded",
+  "notebook_sha256": "5e23b2f91cfacd86208444849b3f647cdd722403f69692de6f0e38fe67c257b5",
+  "run_notebook_sha256": "5e23b2f91cfacd86208444849b3f647cdd722403f69692de6f0e38fe67c257b5",
+  "preflight_notebook_sha256": "d3f8ab8d5c9fcc02fa9c6f7034e96cae265ad3fdcaac98b15c5c04d7a9079bdd",
+  "historical_manifest_matches": {
+    "input_sha256": true,
+    "bundle_sha256": true,
+    "frozen_package_sha256": true,
+    "frozen_source_sha256": true,
+    "runtime_reference": true,
+    "external_weights": true
+  },
+  "best_plan_hash_matches": true,
+  "runner_hash_matches": true,
+  "recorded_checks": {
+    "cpu2": "PASS, model_loaded=false; recorded by Q",
+    "layout_preflight": "4 PASS on older notebook hash",
+    "full_unittest": "774 PASS in existing Q log; not rerun by W",
+    "ruff": "PASS in existing Q log"
+  },
+  "required_followup": [
+    {
+      "id": "W-E1-01",
+      "issue": "preflight-ready.json hash differs from final notebook/run.json",
+      "action": "Rerun CPU-only preflight on final notebook; record exact hash before claim/push."
+    },
+    {
+      "id": "W-E1-02",
+      "issue": "SMOKE=False makes run_stage timeout=None; no notebook wall-clock guard enforcing approved 10800 seconds",
+      "action": "Bound total budget including setup/reloads and use remaining time for each subprocess; preserve partial outcome and stop on timeout. Keep per-sample watchdog30 unchanged."
+    }
+  ],
+  "metadata_note": "reference_best_snapshot is historical E5 parent; plan pins current BEST MMR and runner selects main-mmr-quota. Label historical/current snapshots distinctly.",
+  "source_access_snapshot": {
+    "time": "2026-11-05T22:54:16+07:00",
+    "dataset_metadata_allowed": [
+      "acc5"
+    ],
+    "dataset_metadata_403": [
+      "acc6",
+      "acc7",
+      "acc8"
+    ],
+    "note": "Quota/list success is not source access. Q must verify all sources for chosen account."
+  },
+  "statistical_contract": {
+    "replicates": 2,
+    "unique_source_samples": 152,
+    "not_independent_n": 304,
+    "paired_delta_threshold_points": 2,
+    "two_run_score_sd": "abs(score1-score2)/sqrt(2), only one degree of freedom; descriptive",
+    "bootstrap": "Resample 152 paired source IDs for score delta; not precise runtime variance.",
+    "promotion": "No BEST change from E1; E2-E6 conditional."
+  },
+  "W_jobs_started": 0
+}

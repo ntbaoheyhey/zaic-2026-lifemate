@@ -1,0 +1,23 @@
+{
+  "huggingface": {
+    "repo": "mlx-community/whisper-large-v3-turbo",
+    "bytes": 1614136776,
+    "project_exact_reference_found": false,
+    "related_but_different_reference": "openai/whisper-large-v3-turbo",
+    "decision": "KEEP_OUTSIDE",
+    "origin": "HF cache snapshot references shared content-addressed blob",
+    "usage": "Not a BEST or current v16 path; other projects may use it",
+    "reproducible": "HF model, but ownership not established",
+    "copies": "No exact ZAIC cache/source pairing proven",
+    "impact": "Deletion could affect unrelated project; no action"
+  },
+  "pip_cache": {
+    "decision": "KEEP_OUTSIDE",
+    "reason": "Shared user cache, no project PIP_CACHE_DIR ownership"
+  },
+  "docker_build_cache": {
+    "decision": "KEEP_MIXED",
+    "bytes": 64025575659,
+    "reason": "cs201-lab, cs201-datalab and Playwright images coexist; global prune forbidden by prompt I"
+  }
+}

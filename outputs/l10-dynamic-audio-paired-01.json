@@ -1,0 +1,63 @@
+{
+  "control": {
+    "samples": 152,
+    "score": 17.881161236424397,
+    "score_with_recorded_timeouts": 17.881161236424397,
+    "state_match_rate": 0.3815789473684211,
+    "timeouts": 1,
+    "execution_errors": 0,
+    "false_empty": 17,
+    "true_empty_n": 11,
+    "true_empty_correct": 4,
+    "schema_rejections": 0,
+    "invalid_hashes": 0,
+    "mean_elapsed_mac_s": 17.88854605263158,
+    "samples_elapsed_over30s": 9,
+    "mean_calls": 2.276315789473684
+  },
+  "dynamic_bm25": {
+    "samples": 152,
+    "score": 25.53467000835421,
+    "score_with_recorded_timeouts": 25.53467000835421,
+    "state_match_rate": 0.42105263157894735,
+    "timeouts": 0,
+    "execution_errors": 0,
+    "false_empty": 32,
+    "true_empty_n": 11,
+    "true_empty_correct": 7,
+    "schema_rejections": 0,
+    "invalid_hashes": 0,
+    "mean_elapsed_mac_s": 15.788429605263158,
+    "samples_elapsed_over30s": 1,
+    "mean_calls": 1.7763157894736843
+  },
+  "delta_points": 7.6535087719298245,
+  "paired_bootstrap95": [
+    2.1882440476190483,
+    13.491658834586465
+  ],
+  "wins": 24,
+  "losses": 9,
+  "ties": 119,
+  "method": "paired bootstrap10000 seed2026 over152same IDs; live-audio60s Mac diagnostic, not30s/A30/T4",
+  "core_sha_parity": true,
+  "predictions_sha256": "2107ca1fbd6323c79e54ae010c45e694516fd64d539e07aae6fd923935e83cf8",
+  "asr_identical": true,
+  "asr_control_keys": 534,
+  "asr_dynamic_keys": 534,
+  "asr_changed_entries": 0,
+  "subgroups": {
+    "gold_empty": {
+      "n": 11,
+      "control_score": 36.36363636363637,
+      "bm25_score": 63.63636363636363,
+      "contribution_points": 1.9736842105263157
+    },
+    "gold_action": {
+      "n": 141,
+      "control_score": 16.4392660137341,
+      "bm25_score": 22.562197455814477,
+      "contribution_points": 5.6798245614035086
+    }
+  }
+}

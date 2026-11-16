@@ -1,0 +1,86 @@
+{
+  "time": "2026-11-05T04:56:37+00:00",
+  "source_sha256": "9a67201ddd204ab8d9345dc41140750399ad1080f307310d5d7987503893346f",
+  "audit_sha256": "bc00b3108ea6433478068758c181029867310f9d3c66d3d239fce5ab98283e1a",
+  "decisions": [
+    {
+      "id": "train_0623:r3:1",
+      "row_sha256": "33b48430815fb66c482e7d7f3c3abac0a27fda3b88ea5adc1a8c9830f8da60b1",
+      "keep": false,
+      "reason": "History explicitly requires không đường; target omits that product qualifier."
+    },
+    {
+      "id": "train_0623:r3:2",
+      "row_sha256": "a306f35e594e583df4fa71fb622d9ccee2449949901cf8567bd6bc9b5aa8c44e",
+      "keep": false,
+      "reason": "History explicitly requires không đường; target omits that product qualifier."
+    },
+    {
+      "id": "train_0623:r3:3",
+      "row_sha256": "9f6989a26c564c6c4c75865e8ff9d61c9869c9cb11905c0b3fa881202f731681",
+      "keep": true,
+      "reason": "Preserves oat milk, Oat Farm, unsweetened and quantity2; only word order differs."
+    },
+    {
+      "id": "train_0514:r3:1",
+      "row_sha256": "1a9f06640e7a70d3bfd9b60cbbc1cabb82c74cc51a113df999eb2aa720ea46f4",
+      "keep": true,
+      "reason": "Full street/district/city destination matches history place05; omitted shop name does not change the address. Pickup differs only in capitalization; car4 unchanged."
+    },
+    {
+      "id": "train_1023:r3:2",
+      "row_sha256": "80d0da86811e0af914fc8529481ce4df6fbf1d03ecacab3f78731b8d340516d4",
+      "keep": true,
+      "reason": "Request itself says camera cổng nhà; the read selects the same gate camera. Conditional Zalo action is correctly absent for the online camera."
+    },
+    {
+      "id": "train_0874:r3:2",
+      "row_sha256": "abf3b4a6fc9c5beea4aee5ca7339616e41f3b9851d2904c5527058850d1c64df",
+      "keep": true,
+      "reason": "Transfer contact and150000 unchanged; note differs only by initial capital."
+    },
+    {
+      "id": "train_0680:r3:1",
+      "row_sha256": "39ebdc7546072689eade4229325d566d2d0843d3260625125b3d684cb3131675",
+      "keep": true,
+      "reason": "Requested receipt note preserves completed payment context,850000,cô Mai,venue-rental purpose and exact title; paraphrase does not invent a field."
+    },
+    {
+      "id": "train_0680:r3:4",
+      "row_sha256": "328e3298077b9e7092acc04ba045165dfb5e9562bf0fafcab98a8e6c2d70a819",
+      "keep": true,
+      "reason": "Receipt paraphrase explicitly preserves completed transfer,850000,cô Mai,venue-rental purpose and exact title."
+    },
+    {
+      "id": "train_0115:r3:1",
+      "row_sha256": "ebcc0b7b450a66d8179a791e316240e4ca57a380200eb731da152f223dc8849a",
+      "keep": false,
+      "reason": "Conservative SFT exclusion: requested message explicitly ends nhé; model omitted this quoted wording. Not counted as a failed proxy rollout."
+    },
+    {
+      "id": "train_0469:r3:3",
+      "row_sha256": "dc25817e15a3f2538c68c0945c8db2a7e60112be5e37ec105463290c4b50fd37",
+      "keep": true,
+      "reason": "Note retains latest alert time2026-09-25T08:52+07:00,office-window open state and exact title; alternate date presentation only."
+    },
+    {
+      "id": "train_1663:r3:2",
+      "row_sha256": "96b145efe49c4b57a8e6cb6f9207262928d4cd585fe80083be0971af59bef684",
+      "keep": true,
+      "reason": "Autopay internet enabled matches request; added task context internet Nexora comes from the explicitly referenced Nexora Fiber bill. No fabricated requirement or dropped action."
+    },
+    {
+      "id": "train_1663:r3:3",
+      "row_sha256": "383f67918ed045bf1ff1f8c7c262b6e99811102a87e110646253b450a485283a",
+      "keep": true,
+      "reason": "Autopay internet enabled matches request; task includes exact provider Nexora Fiber from request and prior bill observation. Same requested plan-change action."
+    },
+    {
+      "id": "train_0130:r3:1",
+      "row_sha256": "012f1179314e06a09c647adcb3a7064d15853a6c93ce3ba4f412cf5e63c3d241",
+      "keep": true,
+      "reason": "Only capitalization of Đống Đa differs in pickup address. Weather/calendar conditional actions,car4,destination and14:30schedule remain identical."
+    }
+  ],
+  "scope": "Manual train-only review of every13non-gold target;retain10,exclude3 for SFT. Frozen41/256 proxy expansion result unchanged. No synthetic target repair."
+}

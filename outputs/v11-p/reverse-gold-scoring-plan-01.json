@@ -1,0 +1,27 @@
+{
+  "time": "2026-11-05T14:10:08+07:00",
+  "command": [
+    ".venv-full/bin/python",
+    "scripts/score_mac_retrieval.py",
+    "--candidate",
+    "outputs/v11-p/v11-p-main-reverse-gold152-01.jsonl",
+    "--control",
+    "outputs/v10-d/main-gold152-01.jsonl",
+    "--mechanism-control",
+    "outputs/v11-p/v11-p-main-bm25-gold152-01.jsonl",
+    "--root",
+    "../../../Downloads/train+public_test",
+    "--manifest",
+    "outputs/dev-ab.json",
+    "--mode",
+    "gold",
+    "--supervisor",
+    "outputs/v11-p/v11-p-main-reverse-gold152-01-supervisor/run.json",
+    "--output",
+    "outputs/v11-p/v11-p-main-reverse-gold152-01.score.json"
+  ],
+  "environment": {
+    "PYTHONPATH": "src:scripts"
+  },
+  "requires": "Complete152 reverse; same-day mainE5 and BM25 provenance; BM25delta>=1 and E5delta>0 beforeaudio"
+}

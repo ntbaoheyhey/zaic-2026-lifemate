@@ -1,0 +1,5 @@
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Traceback (most recent call last):
+  File "<stdin>", line 106, in <module>
+  File "<stdin>", line 47, in main
+ValueError: {"role": "llm", "missing": ["lm_head.weight"], "unexpected": ["mtp.fc.weight", "mtp.layers.0.input_layernorm.weight", "mtp.layers.0.mlp.down_proj.weight", "mtp.layers.0.mlp.gate_proj.weight", "mtp.layers.0.mlp.up_proj.weight"], "shape_mismatch": []}

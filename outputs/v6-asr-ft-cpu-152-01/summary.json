@@ -1,0 +1,99 @@
+{
+  "kind": "fine-tuned-ASR-CPU",
+  "samples": 152,
+  "selection_sha256": "fdd893e4f1ad988dd910ab46d8a1d79ff898959b0a8a4a7f4754bad2c72545ec",
+  "asr": {
+    "surface": {
+      "current": {
+        "turns": 152,
+        "words": 3530,
+        "chars": 14886,
+        "word_errors": 777,
+        "char_errors": 1991,
+        "wer": 0.22011331444759208,
+        "cer": 0.13374983205696628
+      },
+      "all_occurrences": {
+        "turns": 534,
+        "words": 7629,
+        "chars": 31900,
+        "word_errors": 1773,
+        "char_errors": 4497,
+        "wer": 0.23240267400707826,
+        "cer": 0.1409717868338558
+      },
+      "unique_audio": {
+        "turns": 534,
+        "words": 7629,
+        "chars": 31900,
+        "word_errors": 1773,
+        "char_errors": 4497,
+        "wer": 0.23240267400707826,
+        "cer": 0.1409717868338558
+      },
+      "history": {
+        "turns": 382,
+        "words": 4099,
+        "chars": 17014,
+        "word_errors": 996,
+        "char_errors": 2506,
+        "wer": 0.24298609416930958,
+        "cer": 0.14729046667450335
+      }
+    },
+    "normalization": "NFC, lowercase, word characters; punctuation removed; written numbers remain different from digits.",
+    "slots": {
+      "number": {
+        "total": 28,
+        "gold_present": 17,
+        "gold_absent": 11,
+        "asr_lost": 3,
+        "recall_gold_present": 0.8235294117647058
+      },
+      "name-or-other-text": {
+        "total": 261,
+        "gold_present": 26,
+        "gold_absent": 235,
+        "asr_lost": 11,
+        "recall_gold_present": 0.5769230769230769
+      },
+      "currency": {
+        "total": 20,
+        "gold_present": 3,
+        "gold_absent": 17,
+        "asr_lost": 1,
+        "recall_gold_present": 0.6666666666666666
+      },
+      "date-time": {
+        "total": 68,
+        "gold_present": 0,
+        "gold_absent": 68,
+        "asr_lost": 0,
+        "recall_gold_present": null
+      }
+    },
+    "missing_turns": {},
+    "timing": {
+      "samples": 152,
+      "transcribed_segments": 534,
+      "expected_unique_per_sample": 534,
+      "unique_files": 534,
+      "duplicate_calls_within_sample": 0,
+      "segments_per_sample_p50": 3.0,
+      "segments_per_sample_p95": 11.0,
+      "per_segment_p50_seconds": 1.398830062500565,
+      "per_segment_p95_seconds": 3.220840137399862,
+      "per_sample_p50_seconds": 4.728240437498243,
+      "per_sample_p95_seconds": 13.90204070595082
+    },
+    "limitations": "Surface error and exact scalar presence are heuristics. Gold-absent slots are not ASR losses; name-or-other-text includes non-name strings. Missing turns are excluded and counted explicitly."
+  },
+  "model": "models/p2-asr-ft-396-fp16-v5-02",
+  "parameters": 782426112,
+  "platform": "mac-cpu",
+  "device": "cpu",
+  "dtype": "float32",
+  "run_json": "outputs/v6-asr-ft-cpu-152-01/run.json",
+  "latency_gate_passed": false,
+  "note": "CPU quality diagnostic; MLX precision and latency gates remain unmeasured."
+}

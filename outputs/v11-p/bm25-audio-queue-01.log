@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/p11_mac_job.py", line 115, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/p11_mac_job.py", line 111, in main
+    print(json.dumps(run(args.job, command, args.output, args.seconds)), flush=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/p11_mac_job.py", line 68, in run
+    child.wait(timeout=min(30, remaining))
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 2047, in _wait
+    time.sleep(delay)
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/p11_mac_job.py", line 100, in stop
+    raise KeyboardInterrupt()
+KeyboardInterrupt

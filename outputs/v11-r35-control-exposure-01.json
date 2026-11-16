@@ -1,0 +1,2217 @@
+{
+  "time": "2026-11-05T11:53:35+00:00",
+  "samples": 150,
+  "control_score": 24.614141414141415,
+  "coverage": {
+    "all.samples": 150,
+    "all.gold_action": 146,
+    "all.gold_empty": 4,
+    "all.any_tool_exposed": 81,
+    "all.all_tools_exposed": 17,
+    "all.no_tool_exposed": 65,
+    "all.all_tools_full_mix": 145,
+    "all.any_field_exposed": 67,
+    "all.all_fields_exposed": 30,
+    "all.gold_tool_instances": 443,
+    "all.exposed_tool_instances": 108,
+    "imperfect.samples": 123,
+    "imperfect.gold_action": 121,
+    "imperfect.gold_empty": 2,
+    "imperfect.any_tool_exposed": 73,
+    "imperfect.all_tools_exposed": 15,
+    "imperfect.no_tool_exposed": 48,
+    "imperfect.all_tools_full_mix": 120,
+    "imperfect.any_field_exposed": 61,
+    "imperfect.all_fields_exposed": 28,
+    "imperfect.gold_tool_instances": 383,
+    "imperfect.exposed_tool_instances": 97,
+    "perfect.samples": 27,
+    "perfect.gold_action": 25,
+    "perfect.gold_empty": 2,
+    "perfect.any_tool_exposed": 8,
+    "perfect.all_tools_exposed": 2,
+    "perfect.no_tool_exposed": 17,
+    "perfect.all_tools_full_mix": 25,
+    "perfect.any_field_exposed": 6,
+    "perfect.all_fields_exposed": 2,
+    "perfect.gold_tool_instances": 60,
+    "perfect.exposed_tool_instances": 11
+  },
+  "imperfect_heuristic_flags": {
+    "extra_or_mismatched_read": 56,
+    "possible_history_replay": 11,
+    "tool_name_not_in_gold": 64,
+    "extra_or_mismatched_write": 76,
+    "missing_meta": 34,
+    "missing_read": 45,
+    "missing_write": 83,
+    "possible_nonfuzzy_argument_mismatch": 49,
+    "possible_fuzzy_argument_mismatch": 24,
+    "extra_optional_argument": 10,
+    "possible_premature_stop": 1
+  },
+  "imperfect_unexposed_tool_demand": {
+    "bill_payment.list_bills": 21,
+    "banking.list_beneficiaries": 11,
+    "contacts.search": 40,
+    "weather.get_current": 1,
+    "sms.send": 16,
+    "maps.search_place": 2,
+    "appliances.stop": 2,
+    "smart_home.climate_set": 5,
+    "smart_home.get_status": 11,
+    "smart_home.light_set": 11,
+    "ride_hailing.book": 10,
+    "chat_ott.send_message": 2,
+    "home_automation.delete_rule": 2,
+    "door_lock.list_locks": 1,
+    "door_lock.set_lock": 1,
+    "food_delivery.get_menu": 7,
+    "food_delivery.list_restaurants": 7,
+    "food_delivery.place_order": 7,
+    "calendar.cancel_event": 5,
+    "weather.get_forecast": 11,
+    "calendar.list_events": 19,
+    "household_chores.list_chores": 3,
+    "email.send": 1,
+    "smart_home.fan_set": 1,
+    "ride_hailing.get_ride": 1,
+    "bill_payment.pay": 10,
+    "ewallet.get_balance": 9,
+    "alarm.update": 2,
+    "home_security.acknowledge_alert": 1,
+    "calendar.update_event": 6,
+    "maps.save_place": 1,
+    "loyalty.list_vouchers": 1,
+    "alarm.create": 13,
+    "loyalty.redeem": 1,
+    "alarm.list": 1,
+    "phone.recent_calls": 1,
+    "home_automation.list_rules": 2,
+    "bike_rental.find_bikes": 1,
+    "shopping_list.remove": 1,
+    "ewallet.topup_mobile": 3,
+    "tasks.list": 1,
+    "learning.schedule_lesson": 1,
+    "chat_ott.call": 1,
+    "reminders.list": 1,
+    "reminders.complete": 1,
+    "flights.check_in": 1,
+    "exchange_rate.get_rate": 1,
+    "household_chores.assign": 1,
+    "lottery.check_ticket": 1,
+    "appliances.list": 3,
+    "video_meeting.join": 1,
+    "medication.remove": 1,
+    "medication.add": 1,
+    "calendar.create_event": 2,
+    "home_security.arm": 1,
+    "calculator.calculate": 1,
+    "smart_home.switch_set": 1,
+    "video_meeting.create": 1,
+    "appliances.start_cycle": 1,
+    "exchange_rate.convert": 1
+  },
+  "imperfect_exposed_tool_demand": {
+    "sys.ask_missing_info": 35,
+    "banking.get_balance": 11,
+    "banking.transfer": 11,
+    "reminders.create": 10,
+    "chat_ott.list_chats": 10,
+    "home_security.list_alerts": 2,
+    "loyalty.get_points": 2,
+    "home_automation.create_rule": 1,
+    "music.list_tracks": 1,
+    "learning.list_courses": 1,
+    "gold_price.get_price": 1,
+    "tasks.add": 2,
+    "ewallet.transfer": 2,
+    "home_security.get_camera": 1
+  },
+  "input_sha256": {
+    "outputs/v11-r5-main-h150-complete-01/metrics.json": "6a7e6310d3bfed4e55fdd654ff99a8e8da15faafb29518a8e24926874beedec3",
+    "outputs/v11-r5-main-h150-complete-01/predictions.jsonl": "4903cd74156eecb68bf69a244d5efa5c1bf54eb61fa84139dcca1e658df64f88",
+    "outputs/v11-r5-main-h150-complete-01/traces.jsonl": "5d8e9b43a16c2bb6e533c9733bf4aacd57745caeaa3bbedc641ce666f77c707b",
+    "outputs/v11-r31-supervision-coverage-01.json": "adb9d89d8125c4e3636644bb99ab2bf27e2cac2985c3327111d0411b9a212723",
+    "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r35-control-exposure-01.py": "5d7f22df058da8ab0ff1b206eef69ad319d1955c8f79c3d216f0839742dd09fb"
+  },
+  "rows": [
+    {
+      "id": "train_0266",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "possible_history_replay",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 0,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 0,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 0
+    },
+    {
+      "id": "train_1741",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "possible_history_replay",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0208",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0161",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 4,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1604",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1673",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "missing_write",
+        "possible_history_replay",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0192",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0679",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_1709",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_read",
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1721",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1618",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_read",
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0092",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0264",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0172",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "missing_read",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_1736",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1628",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1529",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 1,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0035",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1427",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1274",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0203",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_1389",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1616",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_read",
+        "missing_write"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0883",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0226",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0001",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 7,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_1266",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_read",
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1716",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_write"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1634",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_optional_argument",
+        "extra_or_mismatched_read",
+        "missing_meta",
+        "missing_read",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0194",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 7,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0971",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 1,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1670",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 1,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0307",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0369",
+      "score": 0.4,
+      "heuristic_flags": [
+        "extra_optional_argument",
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1711",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1608",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_optional_argument",
+        "extra_or_mismatched_read",
+        "missing_read",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1704",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_meta",
+        "missing_read",
+        "possible_premature_stop"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0333",
+      "score": 0.7272727272727273,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_1748",
+      "score": 0.6666666666666666,
+      "heuristic_flags": [
+        "missing_read"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1712",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0445",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 0,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 0,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 0
+    },
+    {
+      "id": "train_0377",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0105",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0111",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1475",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "possible_history_replay",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0393",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0290",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0209",
+      "score": 0.8,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0292",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 7,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_1735",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0323",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0084",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0397",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_1652",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1599",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1320",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1219",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0280",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_1720",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_write"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 1,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0012",
+      "score": 0.8,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_1214",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "missing_write",
+        "possible_history_replay",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1362",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0365",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1074",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_read",
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 1,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1682",
+      "score": 0.6666666666666666,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 1,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0378",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "possible_history_replay",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 0,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 0,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 0
+    },
+    {
+      "id": "train_0972",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1733",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0257",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_1661",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 0,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 0,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 0
+    },
+    {
+      "id": "train_1651",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_read",
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0390",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 4,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0165",
+      "score": 0.5,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0376",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0262",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0119",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_optional_argument",
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0135",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_1317",
+      "score": 0.5,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 7,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1591",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 0,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_1753",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_write"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0071",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0325",
+      "score": 0.8,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_1749",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1617",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 1,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1332",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 1,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0240",
+      "score": 0.6666666666666666,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0265",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0309",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0412",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0186",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 7,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0360",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_1414",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0025",
+      "score": 0.6,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_meta",
+        "missing_read",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0204",
+      "score": 0.7272727272727273,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_history_replay",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0399",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0392",
+      "score": 0.3333333333333333,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_meta",
+        "missing_read",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1641",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1184",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_write"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 1,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0716",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0288",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0244",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_optional_argument",
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0310",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0221",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0406",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0199",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0212",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0293",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_history_replay",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_1432",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "possible_fuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 1,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0188",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0211",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_1631",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0424",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0282",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0147",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1402",
+      "score": 0.6666666666666666,
+      "heuristic_flags": [
+        "extra_optional_argument",
+        "extra_or_mismatched_read",
+        "missing_read",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0238",
+      "score": 0.0,
+      "heuristic_flags": [
+        "missing_write"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0189",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0996",
+      "score": 0.4,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 7,
+      "prefix_field_overlap": 1,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0408",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_optional_argument",
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_1676",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1653",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1537",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0150",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_1431",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0379",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_optional_argument",
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0256",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 7,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_1668",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "possible_history_replay",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 1,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0436",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0070",
+      "score": 0.6666666666666666,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1598",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "possible_history_replay",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_1728",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_0346",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_1632",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0258",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0382",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0065",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0179",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 5,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 5
+    },
+    {
+      "id": "train_0312",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1500",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_fuzzy_argument_mismatch",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0145",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_optional_argument",
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0414",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_write",
+        "missing_meta",
+        "missing_write",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_1271",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0684",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_meta",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 1,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 2,
+      "full_mix_tool_overlap": 1
+    },
+    {
+      "id": "train_1626",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_0407",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_optional_argument",
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_1746",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 3,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_1379",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 4,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    },
+    {
+      "id": "train_0195",
+      "score": 1.0,
+      "heuristic_flags": [],
+      "gold_tool_types": 2,
+      "prefix_tool_overlap": 1,
+      "gold_argument_keys": 2,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 2
+    },
+    {
+      "id": "train_1602",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "missing_read",
+        "missing_write",
+        "possible_nonfuzzy_argument_mismatch"
+      ],
+      "gold_tool_types": 4,
+      "prefix_tool_overlap": 2,
+      "gold_argument_keys": 6,
+      "prefix_field_overlap": 3,
+      "full_mix_tool_overlap": 4
+    },
+    {
+      "id": "train_0380",
+      "score": 0.0,
+      "heuristic_flags": [
+        "extra_or_mismatched_read",
+        "extra_or_mismatched_write",
+        "missing_write",
+        "possible_history_replay",
+        "tool_name_not_in_gold"
+      ],
+      "gold_tool_types": 3,
+      "prefix_tool_overlap": 0,
+      "gold_argument_keys": 5,
+      "prefix_field_overlap": 0,
+      "full_mix_tool_overlap": 3
+    }
+  ],
+  "scope": "Descriptive exact target-name/key exposure only; pretrained and main knowledge not measured. Heuristic flags overlap and are not causal error labels. No recipe/seed/threshold changes or new inference."
+}

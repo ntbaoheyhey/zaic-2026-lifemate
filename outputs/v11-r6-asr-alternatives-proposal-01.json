@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-05T18:43:07+07:00",
+  "id": "R6-after-R5",
+  "status": "proposal-not-executable",
+  "question": "Can primary greedy plus one explicitly sampled localASR alternative improve actual agent decisions within30s?",
+  "control": "Current main+retained prompt, one greedy ASR hypothesis; freeze exact source/model hashes and heldout IDs before any run.",
+  "candidate": "Greedy remains first. One extra sampled hypothesis from sameASR model, deduplicated, clearly marked as uncertain alternative; no label,gold text,extra model or external service. Full audio/history cost included.",
+  "prerequisites": [
+    "R5 step4/8 complete and Mac lock available",
+    "Freeze sampling settings using TRAIN only and a seed fixed before results",
+    "CPU tests for alternatives provenance, missing/duplicate/empty behavior, labels exclusion, prompt/cache serialization and deadline accounting",
+    "Small train-only feasibility before complete paired heldout agent run",
+    "Maintain oneToolEnv/sample and actualcall trace; no choice using dev-B/validation/public",
+    "P retained prompt integration must be documented separately from frozen E5pilot"
+  ],
+  "gate": "Select by complete paired train-heldout agent score, CI95lower>0, no more falseempty/timeouts. Record CER only as diagnosis. Kaggle confirmation before deployment.",
+  "limitations": "Sampled hypotheses are not ranked beam nbest. No sampling temperature selected from old devA times or labels. No additional training authorized."
+}

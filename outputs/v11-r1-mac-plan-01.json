@@ -1,0 +1,113 @@
+{
+  "time": "2026-11-05T00:16:33+00:00",
+  "control": "outputs/v10-d/main-gold152-01.jsonl",
+  "smoke_command": [
+    "../../.venv-full/bin/python",
+    "-m",
+    "lifemate.cli",
+    "infer",
+    "--root",
+    "data",
+    "--manifest",
+    "outputs/dev-ab.json",
+    "--partition",
+    "dev-A",
+    "--split",
+    "train",
+    "--backend",
+    "mlx",
+    "--controller",
+    "native",
+    "--model",
+    "models/v10-d-main-4bit",
+    "--block-repeated-calls",
+    "--fewshot-bank",
+    "outputs/e5-fewshot-bank-v4-02",
+    "--fewshot-token-budget",
+    "2048",
+    "--min-generation-seconds",
+    "3",
+    "--timeout",
+    "60",
+    "--max-steps",
+    "10",
+    "--max-tokens",
+    "256",
+    "--context-limit",
+    "16384",
+    "--limit",
+    "2",
+    "--output",
+    "outputs/v11-r1-mac-control2-01.jsonl"
+  ],
+  "candidate_command": [
+    "../../.venv-full/bin/python",
+    "-m",
+    "lifemate.cli",
+    "infer",
+    "--root",
+    "data",
+    "--manifest",
+    "outputs/dev-ab.json",
+    "--partition",
+    "dev-A",
+    "--split",
+    "train",
+    "--backend",
+    "mlx",
+    "--controller",
+    "native",
+    "--model",
+    "models/v10-d-main-4bit",
+    "--block-repeated-calls",
+    "--fewshot-bank",
+    "outputs/e5-fewshot-bank-v4-02",
+    "--fewshot-token-budget",
+    "2048",
+    "--min-generation-seconds",
+    "3",
+    "--timeout",
+    "60",
+    "--max-steps",
+    "10",
+    "--max-tokens",
+    "256",
+    "--context-limit",
+    "16384",
+    "--tool-filter",
+    "clf",
+    "--tool-filter-bank",
+    "outputs/v11-r1-tool-filter-cpu-01",
+    "--output",
+    "outputs/v11-r1-main-clf-gold152-01.jsonl"
+  ],
+  "gates": {
+    "gold_to_audio_delta": 1,
+    "kaggle_delta": 0,
+    "kaggle_ci_low": -0.5,
+    "max_falseempty_increase": 2
+  },
+  "notes": "Only launch after mkdir shared Mac lock succeeds. Smoke default2 must exactly match D control2. No dev tuning.",
+  "control_source_changes": {
+    "argument_repair.py": {
+      "control": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+      "current": null
+    },
+    "asr.py": {
+      "control": "66f9080ed6e751acd22ae36fd1347501f98610676efdb7e35dc945685f0aecd7",
+      "current": "c6a4cf8720aaaf4adcc49b112e8f87701a67f4490ed10b8d9af271919bb36e7a"
+    },
+    "cli.py": {
+      "control": "d1f364d2641db652abe9df3bd236e1ae9eb9049cbd30e0b30848398c8e71e729",
+      "current": "c6f3ec63b62b42744885e9795e7495f60a5a35838ca6824c3fb8df343c21dc6c"
+    },
+    "native_agent.py": {
+      "control": "76127d600179f8be51ac80a13f0ff55d4f3fffc8af1bea03ad12441ca00060d4",
+      "current": "bb0bc5f073e9e0b6d200b921905c96a95f56d0706d68f2f51bb438b417cd0e90"
+    },
+    "pipeline.py": {
+      "control": "24ba53d61269f4201325a9700897b4df14aca5255beeff80f406b6a201a8dcc2",
+      "current": "93ddd4a84ade2d8627fdde04f18fdb14bb14aa9cd682997c8911e95e24022957"
+    }
+  }
+}

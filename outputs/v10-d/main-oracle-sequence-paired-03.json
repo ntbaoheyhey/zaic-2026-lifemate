@@ -1,0 +1,53 @@
+{
+  "mode": "sequence",
+  "control": "outputs/v10-d/main-gold152-01.jsonl",
+  "candidate": "outputs/v10-d/main-oracle-sequence-03.jsonl",
+  "control_score": 31.469298245614027,
+  "candidate_score": 47.87280701754386,
+  "pair": {
+    "samples": 152,
+    "delta_points": 16.403508771929825,
+    "ci95": [
+      9.203125,
+      23.435763888888886
+    ],
+    "bootstrap_repeats": 10000,
+    "seed": 2026,
+    "higher": 42,
+    "lower": 11,
+    "equal": 99,
+    "state_fixed": 32,
+    "state_regressed": 9
+  },
+  "exact_name_sequence": 104,
+  "outside_oracle_name_calls": 0,
+  "oracle_parse_error_turns": 146,
+  "stop_reasons": {
+    "final_text": 98,
+    "max_steps": 36,
+    "generation_budget_stop": 5,
+    "ask_missing_info": 5,
+    "timeout": 8
+  },
+  "subgroups": {
+    "gold_empty": {
+      "samples": 11,
+      "control_score": 54.54545454545455,
+      "candidate_score": 100.0,
+      "contribution_points": 3.289473684210526
+    },
+    "gold_action": {
+      "samples": 141,
+      "control_score": 29.669030732860517,
+      "candidate_score": 43.806146572104005,
+      "contribution_points": 13.114035087719293
+    }
+  },
+  "false_empty": 9,
+  "timeouts": 8,
+  "execution_errors": 0,
+  "schema_rejections": 0,
+  "invalid_hashes": 0,
+  "same19coreSHA": true,
+  "caveat": "Label-aware diagnostic only. Names includes perfect empty detection and reduced schema. Sequence also supplies count/stop; controller can block incomplete arguments. Independent of CPU argument/prefix probes; no additive waterfall or latency claim."
+}

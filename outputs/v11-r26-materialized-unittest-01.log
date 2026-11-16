@@ -1,0 +1,51 @@
+.................................................................................................................................................................................{"role": "model", "verified_files": 0}
+{"package_sealed": true, "template_sha256": "c4d2935400c5c3d77f17af96207009bafff887d7511a12dfa2d3f3a51474a2f6"}
+.....................................................{"package_sealed": true, "template_sha256": "3f684c0a0771fd6ad0d69e07d8a3a278c1a865c293a89bc4d091169316c2a1dc"}
+.........................................usage: python -m unittest [-h]
+                          {split,infer,evaluate,transcribe,asr-evaluate} ...
+python -m unittest: error: --current-read-prompt supports --controller native only
+......./opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 37826 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................................................................................................................................................................................................................................................................/Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='data/train/train_tools_catalog.json' mode='r' encoding='utf-8'>
+  catalog = json.load(open(cp, encoding="utf-8")) if cp.is_file() else None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='data/train/train_environment/train_1050/state.json' mode='r' encoding='utf-8'>
+  return Session(question_id, json.load(open(state_path, encoding="utf-8")), catalog)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...................................................E...................{"step": 1, "loss": 1.2643699645996094, "tokens": 2, "lr": 0.0001}
+{"step": 2, "loss": 1.2640520334243774, "tokens": 2, "lr": 0.0001}
+..........................................................................................................................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+..........................................
+======================================================================
+ERROR: test_materialized_ladder_requires_own_source_and_matched_suffix_gradients (test_r11_pilot_gates.IndependentLadderTests.test_materialized_ladder_requires_own_source_and_matched_suffix_gradients)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_r11_pilot_gates.py", line 237, in test_materialized_ladder_requires_own_source_and_matched_suffix_gradients
+    atomic_json(path, {**report, **change})
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/src/lifemate/run_io.py", line 38, in atomic_json
+    json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/encoder.py", line 398, in _iterencode_dict
+    yield _floatstr(value)
+          ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/encoder.py", line 240, in floatstr
+    raise ValueError(
+ValueError: Out of range float values are not JSON compliant: nan
+
+----------------------------------------------------------------------
+Ran 773 tests in 16.117s
+
+FAILED (errors=1)

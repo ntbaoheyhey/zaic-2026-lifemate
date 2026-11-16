@@ -1,0 +1,53 @@
+{
+  "task": "T006",
+  "attempt": 2,
+  "status": "WAITING",
+  "at": "2026-11-02T18:47:36+07:00",
+  "preparation_commit": "18da40cc34148617ecb9c07e5d9e54adb1e2d635",
+  "remote_head": "18da40cc34148617ecb9c07e5d9e54adb1e2d635",
+  "clean_worktree": true,
+  "criteria": [
+    {
+      "criterion": "Flag implemented, default OFF, tests for coercion and enum matching",
+      "result": "WAITING",
+      "details": "Existing flag stays default OFF. Verifier correction and three new regression tests are prepared in isolated files; integration is forbidden while E3n uses live source.",
+      "regression_before": "19 tests,32 failing subtests; expected reproduction",
+      "regression_after": "19 tests PASS"
+    },
+    {
+      "criterion": "Full suite + Ruff + no-dev-leak pass",
+      "result": "PASS_IN_ISOLATION",
+      "staged_tests": 222,
+      "live_tests": 219,
+      "skips": 0,
+      "ruff": "PASS for staged and live",
+      "no_dev_leak": "2 tests PASS for staged and live",
+      "commands": ".codex-orchestrator/verification/T006-e10-parent-schema-02/commands.json",
+      "remaining": "Repeat on live source after integration."
+    },
+    {
+      "criterion": "Commit pushed",
+      "result": "WAITING",
+      "details": "Preparation report/HANDOFF/journal commit pushed and remote hash verified; integrated code fix commit/push remains pending.",
+      "preparation_commit": "18da40cc34148617ecb9c07e5d9e54adb1e2d635",
+      "logs": [
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/commit.log",
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/git-push.log",
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/remote-head.log"
+      ]
+    }
+  ],
+  "integrity": "24 checks passed; live source, splits, queue, budgets/reservations and user prompt unchanged.",
+  "waiting_on": {
+    "id": "E3n-dev-A-gold-01",
+    "pid": 29817,
+    "worker_pid": 29818,
+    "started": "2026-11-02T18:25:39+07:00",
+    "log": "outputs/logs/e3n-dev-a-gold-01-worker.log",
+    "output": "outputs/e3n-dev-a-gold-01.jsonl"
+  },
+  "recheck_after_s": 1800,
+  "model_jobs_started": 0,
+  "heldout_uses_added": 0,
+  "followups": []
+}

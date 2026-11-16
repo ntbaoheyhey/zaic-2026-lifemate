@@ -1,0 +1,122 @@
+{
+  "id": "C1+L3+E5+L5+ASR2+MAIN200",
+  "commit": "d32ba5cf369fee9cd3c8d8fcf68627426ef1a18e",
+  "controller": "native",
+  "flags": [
+    "--block-repeated-calls",
+    "--fewshot-token-budget",
+    "2048",
+    "--min-generation-seconds",
+    "3"
+  ],
+  "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+  "asr": {
+    "model_key": "qwen3-asr",
+    "precision": "8bit",
+    "context": "none",
+    "postprocess": "none",
+    "language": "Vietnamese",
+    "max_tokens": 256,
+    "model_path": "models/v7-b-asr2-8bit-01",
+    "fp16_model_path": "models/v7-b-asr2-fp16-01",
+    "fine_tuned": true,
+    "base_model": "Qwen/Qwen3-ASR-0.6B",
+    "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+    "training_run": "v7-b-asr2-epoch-01",
+    "selected_checkpoint": "checkpoint-792",
+    "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+    "handoff_id": "asr-ft-epoch2-01"
+  },
+  "llm": {
+    "model_key": "qwen3.5-4b",
+    "precision": "float16",
+    "adapter": null,
+    "fine_tuned": true,
+    "base_model": "Qwen/Qwen3.5-4B",
+    "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "training_run": "v7-b-main-resume-01",
+    "training_run_sha256": "835f6d09084e8f769a20299c0829f98d631f2bff6b2dc9b541c9b8b33cffaec5",
+    "selected_checkpoint": "checkpoint-000200",
+    "handoff_id": "llm-ft-main-01",
+    "export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c"
+  },
+  "inference": {
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "scores_mac": {
+    "dev_a_gold": 31.469298245614027,
+    "note": "Mac MLX4bit diagnostic60s; not Kaggle/A30 latency.",
+    "dev_a_audio": 23.863304093567248,
+    "timeouts_audio": 0
+  },
+  "evidence": {
+    "gold_run": "outputs/v10-d/main-gold152-01.run.json",
+    "kaggle_summary": "outputs/v10-d/v2-score.json",
+    "promotion_audit": "research/lifemate/v11-p1-promotion.json",
+    "public_reported_score": 26.44,
+    "public_use": "Consistency check only; not used to select or tune.",
+    "audio_run": "outputs/v10-d/main-audio152-01.run.json"
+  },
+  "training_render_needed": false,
+  "training_bundle": "outputs/e5-training-bundle-v4-01",
+  "updated": "2026-11-05T06:51:24+07:00",
+  "retention": {
+    "rule": "v11-P P1 / v7 gain and empty guard; timeout nonincrease verified",
+    "delta_points": 4.674707602339181,
+    "ci95": [
+      -0.27467105263157915,
+      10.176260964912279
+    ],
+    "checks": {
+      "gain": true,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": true,
+      "no_execution_errors": true,
+      "timeout_nonincrease": true
+    },
+    "control_best_id": "C1+L3+E5+L5+ASR2",
+    "empty_counts": {
+      "control": {
+        "samples": 152,
+        "gold_empty": 11,
+        "correct_empty": 3,
+        "score": 22.73026315789474
+      },
+      "candidate": {
+        "samples": 152,
+        "gold_empty": 11,
+        "correct_empty": 6,
+        "score": 27.404970760233912
+      },
+      "candidate_path": "outputs/v10-d/v2-results/paired-main/audio152-main-e5.jsonl",
+      "control_job": "outputs/kaggle/v7-c-asr2-a152-01",
+      "passed": true
+    },
+    "dev_b_confirmation": "eligible-pending",
+    "final_candidate": false,
+    "caveat": "CI95 lower bound is below zero; promotion uses delta>=2 rule, not statistically certain gain."
+  },
+  "scores_kaggle": {
+    "samples": 152,
+    "fewshot_token_budget": 2048,
+    "score": 27.404970760233912,
+    "timeouts": 3,
+    "execution_errors": 0,
+    "zero_call_samples": 14,
+    "p50_seconds": 15.122110320499814,
+    "p95_seconds": 28.516208132999964,
+    "empty_full_score": 6,
+    "artifacts_sha256": {
+      "audio152-main-e5.jsonl": "fe417536b88603dcf7f290cc234502fb0d816970e33d1c31c50ce81f1620ef9c",
+      "audio152-main-e5.traces.jsonl": "b22c5206bbbc7a5e0e0d46ea64fbe810c0c3731bd2b90fe1da88a82a06b69385",
+      "audio152-main-e5.run.json": "d0aac0f5890fb045255571935c22f12a6a94fae7c9bd5d8c91ec23ee4cec80ea",
+      "audio152-main-e5.summary.json": "bf3b031af58f0a0c12c93d7bd51aa575d6d22e595fba3b630445b4f413509319"
+    },
+    "provenance_verified": true,
+    "runtime": "T4x2/FP16/pip verified",
+    "summary": "outputs/v10-d/v2-score.json"
+  }
+}

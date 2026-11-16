@@ -1,0 +1,25 @@
+{
+  "time": "2026-11-05T14:10:08+07:00",
+  "command": [
+    ".venv-full/bin/python",
+    "scripts/score_mac_retrieval.py",
+    "--candidate",
+    "outputs/v11-p/v11-p-main-mmrquota-audio152-01.jsonl",
+    "--control",
+    "outputs/v10-d/main-audio152-01.jsonl",
+    "--root",
+    "../../../Downloads/train+public_test",
+    "--manifest",
+    "outputs/dev-ab.json",
+    "--mode",
+    "audio",
+    "--supervisor",
+    "outputs/v11-p/v11-p-main-mmrquota-audio152-01-supervisor/run.json",
+    "--output",
+    "outputs/v11-p/v11-p-main-mmrquota-audio152-01.score.json"
+  ],
+  "environment": {
+    "PYTHONPATH": "src:scripts"
+  },
+  "requires": "Complete152 audio; same-day mainE5; no partialscore;standardCI/falseemptygates"
+}

@@ -1,0 +1,57 @@
+{
+  "at": "2026-11-02T22:13:56+07:00",
+  "state_running_jobs": [],
+  "last_completed_job": {
+    "id": "P4-train-ASR-01",
+    "returncode": 0,
+    "ended": "2026-11-02T21:13:58+07:00",
+    "elapsed_seconds": 695.933,
+    "log": "outputs/logs/p4-train-asr-01-worker.log",
+    "output": "outputs/p4-train-asr-01/checkpoint.json"
+  },
+  "prior_pid_checks": [
+    {
+      "pid": 62063,
+      "recorded_start": "Mon Nov  2 21:02:22 2026",
+      "identity": "ASR supervisor",
+      "present": false,
+      "ps_exit": 1,
+      "observed_identity": null
+    },
+    {
+      "pid": 62064,
+      "recorded_start": "Mon Nov  2 21:02:22 2026",
+      "identity": "ASR worker",
+      "present": false,
+      "ps_exit": 1,
+      "observed_identity": null
+    },
+    {
+      "pid": 52551,
+      "recorded_start": "Mon Nov  2 20:24:52 2026",
+      "identity": "G1 candidate supervisor",
+      "present": false,
+      "ps_exit": 1,
+      "observed_identity": null
+    },
+    {
+      "pid": 52552,
+      "recorded_start": "Mon Nov  2 20:24:52 2026",
+      "identity": "G1 candidate worker",
+      "present": false,
+      "ps_exit": 1,
+      "observed_identity": null
+    }
+  ],
+  "matching_python_model_processes": [],
+  "tail_command": [
+    "tail",
+    "-n",
+    "5",
+    "outputs/logs/p4-train-asr-01-worker.log"
+  ],
+  "tail_lines": 5,
+  "tail_sha256": "7f8fad16188f040505e160b1a8b609ab1b8591d64cf2c994b55473d6aaef4ed4",
+  "model_jobs_launched": 0,
+  "job_audit_scope": "Recorded prior PID identity/start checks and Python process scan; no jobs started, resumed, or killed."
+}

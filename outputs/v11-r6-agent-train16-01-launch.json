@@ -1,0 +1,21 @@
+{
+  "time": "2026-11-05T13:26:01+00:00",
+  "pid": 34668,
+  "job": "v11-r6-agent-train16-01",
+  "command": [
+    "../../.venv-full/bin/python",
+    "scripts/r11_mac_job.py",
+    "--job",
+    "v11-r6-agent-train16-01",
+    "--output",
+    "outputs/v11-r6-agent-train16-01-supervisor",
+    "--seconds",
+    "1800",
+    "--",
+    "../../.venv-full/bin/python",
+    "outputs/v11-r6-run-agent-01.py"
+  ],
+  "plan_sha256": "a309e67021fcabfba7e93b1a3d6cb6d508c5f3084b16b0686cd789a3545c3a45",
+  "phase1_report_sha256": "f6444c43e5fe70feac90af45c7cb324befb49043a2992006cbf0738c713e7160",
+  "status": "launched"
+}

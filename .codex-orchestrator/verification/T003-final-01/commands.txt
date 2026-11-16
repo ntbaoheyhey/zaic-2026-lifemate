@@ -1,0 +1,27 @@
+Completion / provenance (31 checks; first attempt used the wrong smoke-report key and was corrected, with both logs preserved):
+.venv-full/bin/python .codex-orchestrator/verification/T003-final-01/verify_completion.py
+
+Evaluation (existing completed artifacts only; no inference/replay/held-out use):
+.venv-full/bin/python -m lifemate.cli evaluate --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-A --predictions outputs/e3n-dev-a-gold-01.jsonl --traces outputs/e3n-dev-a-gold-01.traces.jsonl --output outputs/e3n-dev-a-gold-01.metrics.json
+
+Paired bootstrap, 1000 repetitions, seed 2026 (diagnose_runs.py defaults):
+.venv-full/bin/python scripts/diagnose_runs.py --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-A --runs outputs/e1-native-dev-a-gold-01.metrics.json outputs/e3n-dev-a-gold-01.metrics.json --output outputs/e3n-vs-c1-dev-a-diagnosis-01.json
+
+V3 iteration gate:
+.venv-full/bin/python scripts/check_gates.py --report outputs/e3n-vs-c1-dev-a-diagnosis-01.json --gate iteration --output research/lifemate/e3n-dev-a-gate-01.json
+
+Legacy gate retained separately:
+.venv-full/bin/python scripts/check_gates.py --report outputs/e3n-vs-c1-dev-a-diagnosis-01.json --gate iteration --legacy --output research/lifemate/e3n-dev-a-legacy-gate-01.json
+
+Full verification before commit:
+LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+
+Commit/push receipts in git-commit.log, git-push.log, remote-head.log:
+git commit -m "Discard E3n after full dev-A comparison and freeze P2 on C1"
+git push origin codex/lifemate-autopilot
+git ls-remote origin refs/heads/codex/lifemate-autopilot
+
+Final acceptance:
+.venv-full/bin/python .codex-orchestrator/verification/T003-final-01/acceptance.py

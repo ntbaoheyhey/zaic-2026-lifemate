@@ -1,0 +1,34 @@
+{
+  "time": "2026-11-05T09:50:16+07:00",
+  "runner": "outputs/v11-r3-subgroup-render-audit-03.py",
+  "sha256": "bd22712c81525924a436efd0e056f9928f5b85d8576291b3ffe3e32e49df81d6",
+  "source01": "outputs/v11-r3-subgroup-render-audit-01.py",
+  "source01_status": "syntax error before execution,corrected in02;no model/output touched",
+  "part_commands": [
+    {
+      "part": 0,
+      "source": "outputs/v11-r3-pilot64-part0-01",
+      "output": "outputs/v11-r3-part0-cpu-audit-01"
+    },
+    {
+      "part": 1,
+      "source": "outputs/v11-r3-pilot64-part1-01",
+      "output": "outputs/v11-r3-part1-cpu-audit-01"
+    },
+    {
+      "part": 2,
+      "source": "outputs/v11-r3-pilot64-part2-01",
+      "output": "outputs/v11-r3-part2-cpu-audit-01"
+    },
+    {
+      "part": 3,
+      "source": "outputs/v11-r3-pilot64-part3-01",
+      "output": "outputs/v11-r3-part3-cpu-audit-01"
+    }
+  ],
+  "aggregate_output": "outputs/v11-r3-all64-cpu-audit-01",
+  "requires": "Complete immutable part report or verified four-part collection;no partial yield gate",
+  "no_training": true,
+  "supersedes": "outputs/v11-r3-postprocess-plan-01.json",
+  "reader_fix": "Use read_rollouts for repeated source IDs;unique(id,trial) checked by summarize"
+}

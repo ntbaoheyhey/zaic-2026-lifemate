@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v13-eng/t014-t027-entrypoint-01/bundle/scripts/v13_train_paired.py", line 378, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v13-eng/t014-t027-entrypoint-01/bundle/scripts/v13_train_paired.py", line 335, in main
+    manifest = verify_bundle(args.bundle, args.manifest_sha)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v13-eng/t014-t027-entrypoint-01/bundle/scripts/v13_train_paired.py", line 92, in verify_bundle
+    raise ValueError("Bundle manifest differs from reviewed identity")
+ValueError: Bundle manifest differs from reviewed identity

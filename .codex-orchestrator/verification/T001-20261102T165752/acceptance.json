@@ -1,0 +1,49 @@
+{
+  "task": "T001",
+  "checked_at": "2026-11-02T17:08:05+07:00",
+  "commit": "ca78707e012c2819248c89e0f7eeb7c3c939aa45",
+  "remote_commit": "ca78707e012c2819248c89e0f7eeb7c3c939aa45",
+  "commands": {
+    "unittest-head": {
+      "command": "LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test .venv-full/bin/python -m unittest discover -s tests",
+      "exit": 0,
+      "log": ".codex-orchestrator/verification/T001-20261102T165752/unittest-head.log"
+    },
+    "ruff-check-head": {
+      "command": ".venv/bin/ruff check .",
+      "exit": 0,
+      "log": ".codex-orchestrator/verification/T001-20261102T165752/ruff-check-head.log"
+    },
+    "ruff-format-head": {
+      "command": ".venv/bin/ruff format --check .",
+      "exit": 0,
+      "log": ".codex-orchestrator/verification/T001-20261102T165752/ruff-format-head.log"
+    }
+  },
+  "acceptance": {
+    "state_running_unpaused_budgets_unchanged": true,
+    "handoff_authorization_and_current_queue": true,
+    "full_unittest_and_ruff_on_committed_head": true,
+    "pushed_and_no_wip_lost": true
+  },
+  "counts": {
+    "tests": 195,
+    "skips": 0,
+    "dev_b_uses": 1,
+    "validation_uses": 0
+  },
+  "model_job_launched": false,
+  "remaining_python_processes": "Existing orchestrators only; no model/GPU job",
+  "prompt_verbatim_sha256": "a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f",
+  "worktree": "clean",
+  "draft_pr": {
+    "baseRefName": "codex/lifemate-baseline",
+    "headRefName": "codex/lifemate-autopilot",
+    "isDraft": true,
+    "number": 6,
+    "state": "OPEN",
+    "url": "https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/6"
+  },
+  "historical_state_and_queue_preserved": true,
+  "original_trainer_backup": ".codex-orchestrator/verification/T001-20261102T165752/completion_trainer.py.before"
+}

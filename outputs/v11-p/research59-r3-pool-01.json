@@ -1,0 +1,1743 @@
+{
+  "time": "2026-11-05T21:21:01+07:00",
+  "plan": "research/lifemate/v11-p-research59-plan.json",
+  "plan_sha256": "ebb76ab8f09691d1410d0212c23a622360da7e409b381adaaa6e1114bfde7448",
+  "script_sha256": "d921a79e8ef2cd9ab7965cef413081b7a640b74e8a5402698ca46664c1cc7c43",
+  "verified_input_sha256": {
+    "outputs/v11-r33-expanded-novelty-01.json": "ce241ab861a6c381b376ecfb875c314f0f0e6ddf4ba027c6b8d5a8f5231d065b",
+    "outputs/v11-r5-render-main-e5-01/train-ready.jsonl": "68ecb316e6d7633b03de8014569c43722d9a420f87d9030c79807388bcb75ddb",
+    "outputs/v11-r3-expanded-render-e5-02/train-ready.jsonl": "8c21e9c4c4e7b2df64c25cec8adfb8f29a0cca8abe1438e738c46ee957befff6",
+    "outputs/v11-r5-main-trajectories-01/trajectories.jsonl": "c8991c4294277f15ed1341012434cb9e90a9edccfcb89cbe96cb3ba59478ded0",
+    "outputs/v11-r3-expanded-curated-01/trajectories.jsonl": "2753a40ec65e80b1e883080035ca552f4a17c472caf8a8b3f630c767fd22ab36"
+  },
+  "summary": {
+    "all90": {
+      "trajectories": 90,
+      "reorder_only": 6,
+      "changed_tool_multiset": 0,
+      "unclassified_multiset_change": 3,
+      "changed_action_multiset": 83,
+      "identical": 1
+    },
+    "equal_target_tokens17": {
+      "trajectories": 17,
+      "reorder_only": 6,
+      "changed_tool_multiset": 0,
+      "unclassified_multiset_change": 0,
+      "changed_action_multiset": 10,
+      "identical": 1
+    },
+    "witness15": {
+      "trajectories": 15,
+      "reorder_only": 5,
+      "changed_tool_multiset": 0,
+      "unclassified_multiset_change": 0,
+      "changed_action_multiset": 9,
+      "identical": 1
+    },
+    "mmr_fit13": {
+      "trajectories": 13,
+      "reorder_only": 4,
+      "changed_tool_multiset": 0,
+      "unclassified_multiset_change": 0,
+      "changed_action_multiset": 8,
+      "identical": 1
+    }
+  },
+  "changed_field_types": {
+    "all90": {
+      "other_text": 90
+    },
+    "equal_target_tokens17": {
+      "other_text": 10
+    },
+    "witness15": {
+      "other_text": 9
+    },
+    "mmr_fit13": {
+      "other_text": 8
+    }
+  },
+  "all_changed_fields": {
+    "chat_ott.send_message.content": 22,
+    "sms.send.content": 5,
+    "reminders.create.content": 10,
+    "email.create_draft.body": 7,
+    "email.create_draft.subject": 7,
+    "tasks.add.title": 5,
+    "notes.create.content": 14,
+    "home_automation.create_rule.title": 8,
+    "ride_hailing.book.dropoff": 2,
+    "shopping_list.add.name": 2,
+    "video_meeting.create.title": 1,
+    "notes.create.title": 5,
+    "notes.append.content": 1,
+    "alarm.create.label": 1
+  },
+  "details": [
+    {
+      "source_id": "train_0042",
+      "r3_trajectory": "train_0042:r3:2",
+      "control_trajectory": "train_0042:main:gold",
+      "category": "reorder_only",
+      "same_tool_multiset": true,
+      "single_call_changes": [],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0062",
+      "r3_trajectory": "train_0062:r3:1",
+      "control_trajectory": "train_0062:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0103",
+      "r3_trajectory": "train_0103:r3:1",
+      "control_trajectory": "train_0103:main:gold",
+      "category": "reorder_only",
+      "same_tool_multiset": true,
+      "single_call_changes": [],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0177",
+      "r3_trajectory": "train_0177:r3:1",
+      "control_trajectory": "train_0177:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0225",
+      "r3_trajectory": "train_0225:r3:1",
+      "control_trajectory": "train_0225:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "sms.send",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0304",
+      "r3_trajectory": "train_0304:r3:1",
+      "control_trajectory": "train_0304:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0433",
+      "r3_trajectory": "train_0433:r3:1",
+      "control_trajectory": "train_0433:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0448",
+      "r3_trajectory": "train_0448:r3:1",
+      "control_trajectory": "train_0448:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "body",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0448",
+      "r3_trajectory": "train_0448:r3:2",
+      "control_trajectory": "train_0448:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "body",
+          "kind": "other_text"
+        },
+        {
+          "tool": "email.create_draft",
+          "field": "subject",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0448",
+      "r3_trajectory": "train_0448:r3:4",
+      "control_trajectory": "train_0448:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "body",
+          "kind": "other_text"
+        },
+        {
+          "tool": "email.create_draft",
+          "field": "subject",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0467",
+      "r3_trajectory": "train_0467:r3:1",
+      "control_trajectory": "train_0467:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "tasks.add",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0469",
+      "r3_trajectory": "train_0469:r3:3",
+      "control_trajectory": "train_0469:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0474",
+      "r3_trajectory": "train_0474:r3:3",
+      "control_trajectory": "train_0474:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0484",
+      "r3_trajectory": "train_0484:r3:1",
+      "control_trajectory": "train_0484:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "home_automation.create_rule",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0484",
+      "r3_trajectory": "train_0484:r3:2",
+      "control_trajectory": "train_0484:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "home_automation.create_rule",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0485",
+      "r3_trajectory": "train_0485:r3:1",
+      "control_trajectory": "train_0485:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0485",
+      "r3_trajectory": "train_0485:r3:3",
+      "control_trajectory": "train_0485:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0504",
+      "r3_trajectory": "train_0504:r3:4",
+      "control_trajectory": "train_0504:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0508",
+      "r3_trajectory": "train_0508:r3:4",
+      "control_trajectory": "train_0508:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "body",
+          "kind": "other_text"
+        },
+        {
+          "tool": "email.create_draft",
+          "field": "subject",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0514",
+      "r3_trajectory": "train_0514:r3:1",
+      "control_trajectory": "train_0514:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "ride_hailing.book",
+          "field": "dropoff",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0543",
+      "r3_trajectory": "train_0543:r3:2",
+      "control_trajectory": "train_0543:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "home_automation.create_rule",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0543",
+      "r3_trajectory": "train_0543:r3:3",
+      "control_trajectory": "train_0543:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "home_automation.create_rule",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0571",
+      "r3_trajectory": "train_0571:r3:1",
+      "control_trajectory": "train_0571:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0571",
+      "r3_trajectory": "train_0571:r3:2",
+      "control_trajectory": "train_0571:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0577",
+      "r3_trajectory": "train_0577:r3:1",
+      "control_trajectory": "train_0577:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "home_automation.create_rule",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0577",
+      "r3_trajectory": "train_0577:r3:2",
+      "control_trajectory": "train_0577:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "home_automation.create_rule",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0623",
+      "r3_trajectory": "train_0623:r3:1",
+      "control_trajectory": "train_0623:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "shopping_list.add",
+          "field": "name",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0623",
+      "r3_trajectory": "train_0623:r3:2",
+      "control_trajectory": "train_0623:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "shopping_list.add",
+          "field": "name",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90",
+        "equal_target_tokens17"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0624",
+      "r3_trajectory": "train_0624:r3:1",
+      "control_trajectory": "train_0624:main:gold",
+      "category": "identical",
+      "same_tool_multiset": true,
+      "single_call_changes": [],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0647",
+      "r3_trajectory": "train_0647:r3:1",
+      "control_trajectory": "train_0647:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0647",
+      "r3_trajectory": "train_0647:r3:4",
+      "control_trajectory": "train_0647:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0660",
+      "r3_trajectory": "train_0660:r3:1",
+      "control_trajectory": "train_0660:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0660",
+      "r3_trajectory": "train_0660:r3:2",
+      "control_trajectory": "train_0660:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0660",
+      "r3_trajectory": "train_0660:r3:4",
+      "control_trajectory": "train_0660:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0672",
+      "r3_trajectory": "train_0672:r3:1",
+      "control_trajectory": "train_0672:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0674",
+      "r3_trajectory": "train_0674:r3:1",
+      "control_trajectory": "train_0674:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0680",
+      "r3_trajectory": "train_0680:r3:3",
+      "control_trajectory": "train_0680:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0682",
+      "r3_trajectory": "train_0682:r3:2",
+      "control_trajectory": "train_0682:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0700",
+      "r3_trajectory": "train_0700:r3:1",
+      "control_trajectory": "train_0700:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0700",
+      "r3_trajectory": "train_0700:r3:2",
+      "control_trajectory": "train_0700:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0701",
+      "r3_trajectory": "train_0701:r3:3",
+      "control_trajectory": "train_0701:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "tasks.add",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0701",
+      "r3_trajectory": "train_0701:r3:4",
+      "control_trajectory": "train_0701:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "tasks.add",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0707",
+      "r3_trajectory": "train_0707:r3:2",
+      "control_trajectory": "train_0707:main:gold",
+      "category": "reorder_only",
+      "same_tool_multiset": true,
+      "single_call_changes": [],
+      "stages": [
+        "all90",
+        "equal_target_tokens17"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0707",
+      "r3_trajectory": "train_0707:r3:3",
+      "control_trajectory": "train_0707:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "video_meeting.create",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0731",
+      "r3_trajectory": "train_0731:r3:2",
+      "control_trajectory": "train_0731:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "home_automation.create_rule",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0734",
+      "r3_trajectory": "train_0734:r3:1",
+      "control_trajectory": "train_0734:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "tasks.add",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0734",
+      "r3_trajectory": "train_0734:r3:4",
+      "control_trajectory": "train_0734:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "tasks.add",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0744",
+      "r3_trajectory": "train_0744:r3:2",
+      "control_trajectory": "train_0744:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0744",
+      "r3_trajectory": "train_0744:r3:3",
+      "control_trajectory": "train_0744:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0744",
+      "r3_trajectory": "train_0744:r3:4",
+      "control_trajectory": "train_0744:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0745",
+      "r3_trajectory": "train_0745:r3:1",
+      "control_trajectory": "train_0745:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        },
+        {
+          "tool": "notes.create",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0745",
+      "r3_trajectory": "train_0745:r3:3",
+      "control_trajectory": "train_0745:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        },
+        {
+          "tool": "notes.create",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0770",
+      "r3_trajectory": "train_0770:r3:1",
+      "control_trajectory": "train_0770:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0771",
+      "r3_trajectory": "train_0771:r3:2",
+      "control_trajectory": "train_0771:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "home_automation.create_rule",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0782",
+      "r3_trajectory": "train_0782:r3:1",
+      "control_trajectory": "train_0782:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0809",
+      "r3_trajectory": "train_0809:r3:1",
+      "control_trajectory": "train_0809:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "body",
+          "kind": "other_text"
+        },
+        {
+          "tool": "email.create_draft",
+          "field": "subject",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0809",
+      "r3_trajectory": "train_0809:r3:2",
+      "control_trajectory": "train_0809:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "subject",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0809",
+      "r3_trajectory": "train_0809:r3:3",
+      "control_trajectory": "train_0809:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "body",
+          "kind": "other_text"
+        },
+        {
+          "tool": "email.create_draft",
+          "field": "subject",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0817",
+      "r3_trajectory": "train_0817:r3:1",
+      "control_trajectory": "train_0817:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0817",
+      "r3_trajectory": "train_0817:r3:2",
+      "control_trajectory": "train_0817:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0817",
+      "r3_trajectory": "train_0817:r3:3",
+      "control_trajectory": "train_0817:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0833",
+      "r3_trajectory": "train_0833:r3:2",
+      "control_trajectory": "train_0833:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0837",
+      "r3_trajectory": "train_0837:r3:1",
+      "control_trajectory": "train_0837:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0849",
+      "r3_trajectory": "train_0849:r3:1",
+      "control_trajectory": "train_0849:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0849",
+      "r3_trajectory": "train_0849:r3:2",
+      "control_trajectory": "train_0849:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0876",
+      "r3_trajectory": "train_0876:r3:1",
+      "control_trajectory": "train_0876:main:gold",
+      "category": "reorder_only",
+      "same_tool_multiset": true,
+      "single_call_changes": [],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0879",
+      "r3_trajectory": "train_0879:r3:1",
+      "control_trajectory": "train_0879:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        },
+        {
+          "tool": "notes.create",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0879",
+      "r3_trajectory": "train_0879:r3:2",
+      "control_trajectory": "train_0879:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        },
+        {
+          "tool": "notes.create",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0879",
+      "r3_trajectory": "train_0879:r3:3",
+      "control_trajectory": "train_0879:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.create",
+          "field": "content",
+          "kind": "other_text"
+        },
+        {
+          "tool": "notes.create",
+          "field": "title",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0882",
+      "r3_trajectory": "train_0882:r3:3",
+      "control_trajectory": "train_0882:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "subject",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0886",
+      "r3_trajectory": "train_0886:r3:3",
+      "control_trajectory": "train_0886:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "email.create_draft",
+          "field": "body",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0906",
+      "r3_trajectory": "train_0906:r3:4",
+      "control_trajectory": "train_0906:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "ride_hailing.book",
+          "field": "dropoff",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0907",
+      "r3_trajectory": "train_0907:r3:1",
+      "control_trajectory": "train_0907:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_0915",
+      "r3_trajectory": "train_0915:r3:1",
+      "control_trajectory": "train_0915:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1049",
+      "r3_trajectory": "train_1049:r3:1",
+      "control_trajectory": "train_1049:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "sms.send",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1049",
+      "r3_trajectory": "train_1049:r3:3",
+      "control_trajectory": "train_1049:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "sms.send",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1057",
+      "r3_trajectory": "train_1057:r3:4",
+      "control_trajectory": "train_1057:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "notes.append",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1157",
+      "r3_trajectory": "train_1157:r3:1",
+      "control_trajectory": "train_1157:main:gold",
+      "category": "reorder_only",
+      "same_tool_multiset": true,
+      "single_call_changes": [],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1162",
+      "r3_trajectory": "train_1162:r3:2",
+      "control_trajectory": "train_1162:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "sms.send",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1162",
+      "r3_trajectory": "train_1162:r3:4",
+      "control_trajectory": "train_1162:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "sms.send",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1200",
+      "r3_trajectory": "train_1200:r3:1",
+      "control_trajectory": "train_1200:main:gold",
+      "category": "reorder_only",
+      "same_tool_multiset": true,
+      "single_call_changes": [],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1201",
+      "r3_trajectory": "train_1201:r3:4",
+      "control_trajectory": "train_1201:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1233",
+      "r3_trajectory": "train_1233:r3:1",
+      "control_trajectory": "train_1233:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1233",
+      "r3_trajectory": "train_1233:r3:2",
+      "control_trajectory": "train_1233:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1233",
+      "r3_trajectory": "train_1233:r3:3",
+      "control_trajectory": "train_1233:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1233",
+      "r3_trajectory": "train_1233:r3:4",
+      "control_trajectory": "train_1233:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "chat_ott.send_message",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1318",
+      "r3_trajectory": "train_1318:r3:2",
+      "control_trajectory": "train_1318:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "alarm.create",
+          "field": "label",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1423",
+      "r3_trajectory": "train_1423:r3:4",
+      "control_trajectory": "train_1423:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1667",
+      "r3_trajectory": "train_1667:r3:2",
+      "control_trajectory": "train_1667:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    },
+    {
+      "source_id": "train_1695",
+      "r3_trajectory": "train_1695:r3:1",
+      "control_trajectory": "train_1695:main:gold",
+      "category": "changed_action_multiset",
+      "same_tool_multiset": true,
+      "single_call_changes": [
+        {
+          "tool": "reminders.create",
+          "field": "content",
+          "kind": "other_text"
+        }
+      ],
+      "stages": [
+        "all90",
+        "equal_target_tokens17",
+        "witness15",
+        "mmr_fit13"
+      ],
+      "same_input_and_recorded_replay_hash": true
+    }
+  ],
+  "model_loaded": false,
+  "actual_calls_executed": 0,
+  "R_files_modified": false,
+  "scope": "The90 historical-E5 novel trajectories with original-main matched inputs; not all expandedR3 or groundedR4",
+  "limitations": [
+    "Recorded replay hash equality is not a new replay or model gain",
+    "Exact action/field taxonomy is not semantic usefulness",
+    "No changed witness, sampler, data recipe, threshold or training"
+  ]
+}

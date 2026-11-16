@@ -1,0 +1,301 @@
+{
+  "time": "2026-11-06T10:19:55+07:00",
+  "ticket": "T-039",
+  "summary": "outputs/v13-eng/t039-launch-01/terminal-summary.json",
+  "summary_sha256": "d9eedae75e0fc0ece2796de4e596d179623d1ca886677a1b00f0b3609f1d032f",
+  "receipt_sha256": "7b6579d05b7dc91a650a890109a7af8f48cdc60d8987250ee30c7dd3df839c51",
+  "collector_freeze_sha256": "735fa064677d479aae564780c7b64a7c65d8470187883c1d98257748f6189c39",
+  "metrics": {
+    "status": "KernelWorkerStatus.ERROR",
+    "classification": "incomplete_or_failed",
+    "component_classification": "incomplete_or_failed",
+    "complete": false,
+    "files": 21,
+    "bytes": 14197471,
+    "gpu_h": 0.35633777777778164,
+    "installer_error": {
+      "type": "ValueError",
+      "message": "Isolated subprocess failed: component-child"
+    },
+    "wrapper_error": {
+      "type": "ValueError",
+      "message": "Complete isolated provenance gate failed"
+    },
+    "final_provenance_error": {
+      "type": "ValueError",
+      "message": "Final isolated provenance gate failed"
+    },
+    "final_source_error": null,
+    "component_error": null,
+    "routes": 0,
+    "comparisons": [],
+    "failed_checks": [
+      "installer_complete",
+      "wrapper_complete",
+      "exit_success",
+      "complete_report",
+      "before_accepted",
+      "before_active_origins",
+      "after_accepted",
+      "after_active_origins"
+    ],
+    "boundaries": {
+      "preimport": {
+        "accepted": true,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 0,
+        "mappings": 0,
+        "refusals": {
+          "metadata": [],
+          "modules": [],
+          "mappings": []
+        }
+      },
+      "before": {
+        "accepted": false,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 816,
+        "mappings": 35,
+        "refusals": {
+          "metadata": [],
+          "modules": [
+            {
+              "name": "torch._C._autograd",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/_C.cpython-313-x86_64-linux-gnu.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch._C._distributed_autograd",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/_C.cpython-313-x86_64-linux-gnu.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch._C._distributed_c10d",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/_C.cpython-313-x86_64-linux-gnu.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch._C._distributed_rpc",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/_C.cpython-313-x86_64-linux-gnu.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.cudnn",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/cudnn/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.cudnn.rnn",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/cudnn/rnn.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.miopen",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/miopen/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.mkldnn",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/mkldnn/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.opt_einsum",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/opt_einsum/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.quantized",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/quantized/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.classes",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/_classes.py",
+              "error": {
+                "message": "Outside-venv active wheel module"
+              }
+            },
+            {
+              "name": "torch.ops",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/_ops.py",
+              "error": {
+                "message": "Outside-venv active wheel module"
+              }
+            }
+          ],
+          "mappings": []
+        }
+      },
+      "after": {
+        "accepted": false,
+        "complete": true,
+        "errors": [],
+        "metadata": 65,
+        "modules": 816,
+        "mappings": 35,
+        "refusals": {
+          "metadata": [],
+          "modules": [
+            {
+              "name": "torch._C._autograd",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/_C.cpython-313-x86_64-linux-gnu.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch._C._distributed_autograd",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/_C.cpython-313-x86_64-linux-gnu.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch._C._distributed_c10d",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/_C.cpython-313-x86_64-linux-gnu.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch._C._distributed_rpc",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/_C.cpython-313-x86_64-linux-gnu.so",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.cudnn",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/cudnn/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.cudnn.rnn",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/cudnn/rnn.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.miopen",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/miopen/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.mkldnn",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/mkldnn/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.opt_einsum",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/opt_einsum/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.backends.quantized",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/venv/lib/python3.13/site-packages/torch/backends/quantized/__init__.py",
+              "error": {
+                "type": "ValueError",
+                "message": "Module/spec origins differ"
+              }
+            },
+            {
+              "name": "torch.classes",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/_classes.py",
+              "error": {
+                "message": "Outside-venv active wheel module"
+              }
+            },
+            {
+              "name": "torch.ops",
+              "path": "/kaggle/temp/v13-eng-t039-isolated-01/probe/_ops.py",
+              "error": {
+                "message": "Outside-venv active wheel module"
+              }
+            }
+          ],
+          "mappings": []
+        }
+      }
+    }
+  },
+  "claim_closed": true,
+  "source_commit": "5a2b46a",
+  "readiness_granted": false,
+  "runtime_scope": "Exact reviewed isolated environment only",
+  "model_or_targets": false,
+  "limitations": [
+    "Synthetic component only; no full-model cause or readiness",
+    "No training or BEST decision",
+    "Timings include observer/hash/profiler overhead"
+  ],
+  "next": "ARCH independent terminal review and separate prospective decision; no full-model attribution or readiness"
+}

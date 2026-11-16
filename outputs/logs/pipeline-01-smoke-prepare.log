@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/deploy/scripts/prepare_pipeline_smoke.py", line 196, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/deploy/scripts/prepare_pipeline_smoke.py", line 192, in main
+    print(json.dumps(prepare(**vars(parser.parse_args()))))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/deploy/scripts/prepare_pipeline_smoke.py", line 163, in prepare
+    report = preflight(
+             ^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/deploy/scripts/kaggle_preflight.py", line 54, in preflight
+    compile("".join(cell["source"]), "notebook", "exec")
+  File "notebook", line 38
+    +    subprocess.run([sys.executable,"-m","pip","freeze"],stdout=f,check=True)
+    ^
+IndentationError: expected an indented block after 'with' statement on line 37

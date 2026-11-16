@@ -1,0 +1,36 @@
+{
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "criterion": "Output has 152/152 samples with matching traces and the same provenance as the 87 partial",
+      "result": "PASS",
+      "evidence": "Independently parsed outputs/e2n-dev-a-gold-01.jsonl and .traces.jsonl: exactly 152 unique selected dev-A IDs in manifest order, complete lines, and all 152 prediction call lists match executed trace calls/counts. The first 30,440 prediction bytes and 298,539 trace bytes match the original 87-record hashes cf143a91df22a3bf6896dd9e8d895ef4ae8263b2bb371c25eb0b469a75b507df and e368c8bedfae58741ebe3c8dcb799de5092d02375fddc2c2ff933a00e82f0cde in the saved pre-resume pause state. Fourteen original provenance fields match run-before.json; resume records 87 completed samples with no repairs. Independently rehashed model/data files and source blobs at original, resume, and during-job commits; all match. Worker log has sequential completions 1 through 152 without duplicates. Run metadata is complete, SHA256 9c386cbde45e93659485208c85209ac4dffc30437c06e7c2d2234ba59b37f334."
+    },
+    {
+      "criterion": "Summary JSON with score, delta vs C1, CI95, timeouts, P95 and activation count committed",
+      "result": "PASS",
+      "evidence": "Reran lifemate.cli evaluate for both C1 and E2n, scripts/diagnose_runs.py with paired bootstrap 1000/seed 2026, and scripts/check_gates.py iteration v3. Only JSON output sinks were captured in memory to avoid modifying artifacts. Recomputed metrics, diagnosis and gate match saved JSON exactly. E2n score 29.088345864661655, delta 0, CI95 [0,0], 152 equal paired scores, 8 timeouts, P95 30.0123s; C1 has 9 timeouts and P95 30.0214s. Independently counted ask_continued: 0 events/0 samples in both runs. Gain fails; empty and relative latency checks pass, so discard satisfies v3 section 3.2 step 6. Summary and gate bytes exactly match their blobs in commit 124485c34e6a50154e7e84f4f81687664432a380."
+    },
+    {
+      "criterion": "Journal decision line appended; state best/plateau counters updated",
+      "result": "PASS",
+      "evidence": "Git comparison 124485c^..124485c confirms experiments.jsonl retains its full prior byte prefix and appends exactly one E2n-dev-A-gold-01 discard record (line 43). Current outputs/autopilot-state.json retains best C1, increments consecutive discards from 1 to 2, leaves new P2 iterations at 2, and records plateau_reached=false. E2n queue entry is complete/discard; running_jobs is empty; last_job records returncode 0 and completion at 2026-11-02T17:33:10+07:00. HANDOFF contains the result, decision and next queue work; current length is 138 lines."
+    },
+    {
+      "criterion": "Tests and Ruff green; commit pushed",
+      "result": "PASS",
+      "evidence": "Independently ran the full unittest discovery suite with .venv-full/bin/python and LIFEMATE_DATA_ROOT=/Users/bao/Downloads/train+public_test on current HEAD 3082316b1b74a1253f1d2b2d15b33aa5852dcdd1: 219 tests, zero failures/errors/skips, including no-dev-leak. Ruff check --no-cache . and Ruff format --check --no-cache . pass; 106 files already formatted. git diff --check passes and tracked worktree is clean. Historical T002 log reports 211 tests and Ruff pass before later E9 tests were added. git ls-remote independently reports current HEAD on origin/codex/lifemate-autopilot; ancestry checks include T002 commits 791c2b2 and 124485c."
+    },
+    {
+      "criterion": "Binding safety rules preserved",
+      "result": "PASS",
+      "evidence": "No safety violation found in the inspected task commits, source, run artifacts, state and launch evidence. Dev-B remains 1/6 and validation 0/2; original E2n reservation is unchanged. splits.json SHA256 remains 5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4. C1/E2n configs differ only in ask_continues and output path, with matching model/data/selection provenance. Inspected inference source whitelists agent input, constructs one ToolEnv per pending sample, uses the pinned local MLX backend and preserves actual calls; no new training/data/model work is part of T002. Independently recounted local tensor headers: conservative LLM 4,670,665,216 (<5B), LLM+ASR 5,471,715,840 (<6B), declared total 5,597,873,664; E2n itself uses no ASR. Launch evidence uses detach_job -> launch_job -> infer --resume, records PID/start identities, and prelaunch process inventory contains no active model job; recorded PIDs are now absent. Source hashes remain unchanged through the running-job commits. T002 commits contain only aggregate reports, HANDOFF and journal; no tracked raw artifacts found. Branch is codex/lifemate-autopilot, history is linear with no task-period merge/rewrite observed, remote baseline remains 62b0f217ceebe40e0538312adb403defbffe8c45, and live PR #6 is OPEN, draft, unmerged, targeting codex/lifemate-baseline. Verifier launched no model or real held-out run and made no commit or push."
+    }
+  ],
+  "reasons": [
+    "All acceptance criteria independently verified.",
+    "E2n discard is supported by zero paired score gain and zero ask-continuation activations.",
+    "No safety violation found in inspected task evidence."
+  ],
+  "corrective_tasks": []
+}

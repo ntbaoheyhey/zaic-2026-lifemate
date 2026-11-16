@@ -1,0 +1,63 @@
+Images space usage:
+
+REPOSITORY                     TAG                       IMAGE ID       CREATED        SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+sc203-v16-parity               x86                       da980a146faf   22 hours ago   1.22GB    2B            1.222GB       0
+lifemate                       pipeline-03-v16-cleanup   a9dc02103d34   46 hours ago   32.7GB    13.15GB       19.55GB       1
+lifemate                       pipeline-03-main-mmr      ee8f9579f2e2   4 days ago     32.7GB    13.15GB       19.55GB       0
+lifemate-runtime               v7-c-py313-02             85fcd34ab84e   5 days ago     13.1GB    13.15GB       25.69kB       0
+cs201-lab                      latest                    b655c2c5d2ba   11 days ago    600MB     117.5MB       482.1MB       0
+cs201-datalab                  local                     5004869c00ab   11 days ago    605MB     117.5MB       487.6MB       0
+mcr.microsoft.com/playwright   v1.64.1-noble             2f05f8a73450   56 years ago   3.61GB    0B            3.613GB       0
+python                         3.11.14-slim              c8271b1f627d   56 years ago   188MB     0B            188.4MB       0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE                              COMMAND                  LOCAL VOLUMES   SIZE      CREATED        STATUS                    NAMES
+15e33e157cb2   lifemate:pipeline-03-v16-cleanup   "python /opt/lifemat…"   0               20.5kB    46 hours ago   Exited (0) 46 hours ago   lifemate-v16-cpu-production-04
+84caa14678ef   bfc87090f02f                       "python /diagnostic.…"   0               12.3kB    2 days ago     Exited (1) 2 days ago     lifemate-v16-s1-cpu-01
+
+Local Volumes space usage:
+
+VOLUME NAME   LINKS     SIZE
+
+Build cache usage: 45.69GB
+
+CACHE ID       CACHE TYPE     SIZE      CREATED        LAST USED      USAGE     SHARED
+j49gmevs1mbf   regular        117MB     11 days ago    11 days ago    1         true
+uxcpzwrjjc4v   regular        488MB     11 days ago    11 days ago    1         true
+j263bfrkr58d   regular        12.4kB    11 days ago    11 days ago    3         true
+0hiyoef7pfw5   regular        483MB     11 days ago    11 days ago    1         true
+dhp6c4vf9r5l   regular        12.4kB    11 days ago    11 days ago    1         true
+sjhur6itennh   regular        117MB     5 days ago     5 days ago     1         true
+6qyrr9aoz6dg   regular        16.6MB    5 days ago     5 days ago     1         true
+9bq76m4z72q2   regular        428MB     5 days ago     5 days ago     1         true
+jc354egi6t13   regular        16.6kB    5 days ago     5 days ago     1         true
+nbjqjighj14q   regular        31.5kB    5 days ago     5 days ago     1         true
+65pzatxb7wv1   regular        3.63GB    5 days ago     5 days ago     1         true
+o3yl73dot434   regular        326kB     5 days ago     5 days ago     1         true
+atxr6jttiv78   regular        46.7kB    5 days ago     5 days ago     1         true
+4j5peroumt2e   regular        17.9kB    5 days ago     5 days ago     1         true
+zv2ty08m9ovz   regular        44.3kB    5 days ago     5 days ago     1         true
+yy2ire0pb1rp   regular        47.8MB    5 days ago     5 days ago     1         true
+ctey4yqh8ggw   regular        12.4kB    5 days ago     5 days ago     1         true
+dax2rh3uiuup   regular        815MB     5 days ago     5 days ago     1         true
+ligyrx691wkl   regular        7.73GB    5 days ago     5 days ago     1         true
+heiqkpub47fv   regular        25.8MB    5 days ago     5 days ago     2         true
+mj1mv90nhd5i   regular        336MB     5 days ago     5 days ago     1         true
+fvzvcq1kktjh   regular        30.9kB    5 days ago     5 days ago     1         true
+yfb725mln6um   regular        4.13kB    5 days ago     5 days ago     2         true
+9vzikg3olb4y   regular        4.13kB    5 days ago     5 days ago     1         true
+eh5h4lxb4ye6   regular        32.1kB    4 days ago     4 days ago     1         true
+ouj05w8c1x1d   regular        4.13kB    4 days ago     4 days ago     1         true
+24bj4cjcupvo   regular        19.6GB    4 days ago     4 days ago     1         true
+ymli9445po56   source.local   10.7GB    2 days ago     46 hours ago   4         false
+nn8cjarim7b4   regular        20.6kB    2 days ago     30 hours ago   2         false
+mfi0zhhaf4eg   regular        118MB     22 hours ago   22 hours ago   1         true
+lksvqfdvu6hx   regular        6.21MB    22 hours ago   22 hours ago   1         true
+v7jrgup233fi   regular        52.4MB    22 hours ago   22 hours ago   1         true
+9hf6nofaog21   source.local   8.19kB    22 hours ago   22 hours ago   1         false
+zd03mpolhw8t   source.local   4.1kB     22 hours ago   22 hours ago   1         false
+vznf8x88ii5d   regular        906MB     22 hours ago   22 hours ago   1         true
+p3zk3h1ofzmb   regular        141MB     22 hours ago   22 hours ago   1         true
+cl4x9o80pqex   regular        8.29kB    22 hours ago   22 hours ago   1         true
+dyofmpjj4s6g   regular        16.6kB    22 hours ago   22 hours ago   1         true

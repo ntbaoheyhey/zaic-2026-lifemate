@@ -1,0 +1,260 @@
+[
+  {
+    "id": "train_0572",
+    "tool_calls": [
+      {
+        "name": "calculator.convert_unit",
+        "arguments": {
+          "value": 5,
+          "from_unit": "m",
+          "to_unit": "cm"
+        }
+      },
+      {
+        "name": "shopping_list.add",
+        "arguments": {
+          "name": "vải",
+          "quantity": 500
+        }
+      }
+    ],
+    "state_hash": "5f5447dd87cf80ffae36ee0487072722c053e0afffbef5c8537273acdcc6d0ea"
+  },
+  {
+    "id": "train_1030",
+    "tool_calls": [
+      {
+        "name": "exchange_rate.convert",
+        "arguments": {
+          "amount": 200,
+          "from_currency": "USD",
+          "to_currency": "VND"
+        }
+      },
+      {
+        "name": "contacts.search",
+        "arguments": {
+          "query": "Ba"
+        }
+      },
+      {
+        "name": "contacts.search",
+        "arguments": {
+          "query": "Chị Hai"
+        }
+      },
+      {
+        "name": "chat_ott.list_chats",
+        "arguments": {}
+      },
+      {
+        "name": "chat_ott.send_message",
+        "arguments": {
+          "chat_id": "chat_496",
+          "content": "200 USD = 5.219.400 VND"
+        }
+      },
+      {
+        "name": "chat_ott.send_message",
+        "arguments": {
+          "chat_id": "chat_117",
+          "content": "200 USD = 5.219.400 VND"
+        }
+      }
+    ],
+    "state_hash": "d2f9a28473975a60a9e457bc53d5ef8cd6742c0882f0cd2568e0057c6a4fc98a"
+  },
+  {
+    "id": "train_0242",
+    "tool_calls": [
+      {
+        "name": "bill_payment.list_bills",
+        "arguments": {}
+      },
+      {
+        "name": "banking.get_balance",
+        "arguments": {}
+      },
+      {
+        "name": "bill_payment.pay",
+        "arguments": {
+          "bill_id": "bill_01",
+          "source": "bank"
+        }
+      },
+      {
+        "name": "bill_payment.pay",
+        "arguments": {
+          "bill_id": "bill_02",
+          "source": "bank"
+        }
+      },
+      {
+        "name": "bill_payment.pay",
+        "arguments": {
+          "bill_id": "bill_03",
+          "source": "bank"
+        }
+      }
+    ],
+    "state_hash": "fcad01367c05eaa34e80de10262be819dc77b1cadbcaaf76d1817ba0d36de3f7"
+  },
+  {
+    "id": "train_0677",
+    "tool_calls": [
+      {
+        "name": "ewallet.transfer",
+        "arguments": {
+          "amount": 300000,
+          "phone": "09123456785"
+        }
+      },
+      {
+        "name": "notes.create",
+        "arguments": {
+          "content": "Đối soát quỹ: Chuyển 300000 cho anh thủ quỹ câu lạc bộ. Số tiền còn lại: 700000.",
+          "title": "Đối soát quỹ"
+        }
+      }
+    ],
+    "state_hash": "c1743dd7864dad0861bd2170a797c6693dc30a5e556cf16f8b00488b55cd4adf"
+  },
+  {
+    "id": "train_1346",
+    "tool_calls": [
+      {
+        "name": "lottery.get_results",
+        "arguments": {
+          "province": "Sài Gòn",
+          "date": "2026-11-29"
+        }
+      }
+    ],
+    "state_hash": "2f30df6952c63d2223aa5fd5eea946bdcd89c273c9b194195a1966ca589685c0"
+  },
+  {
+    "id": "train_1730",
+    "tool_calls": [
+      {
+        "name": "shopping_list.add",
+        "arguments": {
+          "name": "nước suối",
+          "quantity": 2
+        }
+      }
+    ],
+    "state_hash": "b7a18a2a7b392738f28e3f5e3cb90eeb8810c4b85d941984b9123b77dcdefdec"
+  },
+  {
+    "id": "train_0948",
+    "tool_calls": [
+      {
+        "name": "learning.schedule_lesson",
+        "arguments": {
+          "course_id": "course_936",
+          "time": "2026-10-15T08:00:00+07:00"
+        }
+      },
+      {
+        "name": "smart_home.light_set",
+        "arguments": {
+          "device_id": "light_office",
+          "power": "on"
+        }
+      }
+    ],
+    "state_hash": "1a49ab10222e13ff99f78882f58f504b91f65b87b93412f84a090b00f5b16adc"
+  },
+  {
+    "id": "train_1093",
+    "tool_calls": [
+      {
+        "name": "home_security.acknowledge_alert",
+        "arguments": {
+          "alert_id": "alert_1515"
+        }
+      },
+      {
+        "name": "contacts.search",
+        "arguments": {
+          "query": "Tuấn"
+        }
+      },
+      {
+        "name": "sms.send",
+        "arguments": {
+          "contact_id": "c_17",
+          "content": "Chào Tuấn, chiều nay có hẹn. Nếu không tiện xem camera gara lúc này thì tối nay Tuấn qua xem giúp nhé."
+        }
+      }
+    ],
+    "state_hash": "aa00d5d239f8a9cd5a701be3af90b81c855ac8521b353f1c87503a13b3e037d8"
+  },
+  {
+    "id": "train_1520",
+    "tool_calls": [
+      {
+        "name": "flights.book",
+        "arguments": {
+          "flight_id": "fl_8138",
+          "passengers": 1,
+          "seat_class": "economy"
+        }
+      }
+    ],
+    "state_hash": "7754c9523917f738720b606211de26b72e512736b20b16b801af79eaa5166c83"
+  },
+  {
+    "id": "train_0087",
+    "tool_calls": [
+      {
+        "name": "banking.get_balance",
+        "arguments": {}
+      },
+      {
+        "name": "banking.list_beneficiaries",
+        "arguments": {}
+      },
+      {
+        "name": "bill_payment.list_bills",
+        "arguments": {
+          "type": "water"
+        }
+      },
+      {
+        "name": "bill_payment.list_bills",
+        "arguments": {
+          "type": "electricity"
+        }
+      },
+      {
+        "name": "banking.transfer",
+        "arguments": {
+          "from_account_id": "acc_01",
+          "beneficiary_id": "ben_03",
+          "amount": 209000,
+          "note": "Tiền nước tháng này"
+        }
+      },
+      {
+        "name": "banking.transfer",
+        "arguments": {
+          "from_account_id": "acc_01",
+          "beneficiary_id": "ben_01",
+          "amount": 848000,
+          "note": "Tiền điện tháng này"
+        }
+      },
+      {
+        "name": "banking.transfer",
+        "arguments": {
+          "from_account_id": "acc_02",
+          "beneficiary_id": "ben_01",
+          "amount": 848000,
+          "note": "Tiền điện tháng này (từ tiết kiệm)"
+        }
+      }
+    ],
+    "state_hash": "758cae79432e360d3e033162a6d311efdf3d117ebd4a78a54c27cac0f4f60b7f"
+  }
+]

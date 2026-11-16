@@ -1,0 +1,10 @@
+{
+  "path": "models/hf-qwen3-asr-native-v4-01/model.safetensors",
+  "bytes": 1876093320,
+  "allocated_bytes": 1876094976,
+  "sha256": "8188b109fdfafa2801bebe4910bd1dd48c5dc094b140ca360077f923fec0fcb3",
+  "deleted_at": "2026-11-04T19:04:17.345429+07:00",
+  "reason": "Superseded package/model; active set excluded; source provenance retained",
+  "restore": "hf download Qwen/Qwen3-ASR-0.6B --revision 5eb144179a02acc5e5ba31e748d22b0cf3e303b0 --local-dir models/hf-qwen3-asr-original && .venv/bin/python scripts/prepare_asr_hf.py --source models/hf-qwen3-asr-original --output models/hf-qwen3-asr-native-v4-01; use converter_sha256 ca619f9561a2ee6364facc01c923d14741de467c4193917367bf4dd6fe4611cf recorded in retained download-manifest.json; required sha256 8188b109fdfafa2801bebe4910bd1dd48c5dc094b140ca360077f923fec0fcb3; retrieve matching converter with git show 9d70d2c3d4d94e1ece89d4878827e5e2694a1ee5:scripts/prepare_asr_hf.py into a separate restore directory (keep dependencies at same commit)",
+  "group": "E"
+}

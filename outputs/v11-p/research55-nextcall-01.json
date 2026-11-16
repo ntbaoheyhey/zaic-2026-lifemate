@@ -1,0 +1,35 @@
+{
+  "time": "2026-11-05T20:40:23+07:00",
+  "plan": "research/lifemate/v11-p-research55-plan.json",
+  "plan_sha256": "e97c9db336d232703e40375beae41db24040dd21f986c088bb371956f3679df0",
+  "script_sha256": "4ccc88693bacd378d75f7c64fc85371923850415a15827fcf2ddb8913e5b1141",
+  "preflight": "outputs/v11-p/research55-cpu-preflight-01.json",
+  "model_manifest_sha256": "519491598b20833e820cd1496050f425514d28b8179623d4633d0735fcf17d91",
+  "model_files_verified": 8,
+  "pairs": 7,
+  "independent_sources": 5,
+  "metrics": {
+    "control": {
+      "exact": 4,
+      "parse_errors": 0,
+      "timeouts": 0
+    },
+    "candidate": {
+      "exact": 4,
+      "parse_errors": 0,
+      "timeouts": 0
+    }
+  },
+  "regressed": [],
+  "gates": {
+    "additional_exact_calls": false,
+    "no_regression": true,
+    "no_added_parse_errors": true,
+    "no_added_timeouts": true
+  },
+  "decision": "reject-nextcall-feasibility",
+  "events_sha256": "519e00f9644f2838c52897d8cc6ee5808a99cb8e7a43eefc3b220fba6164d2fa",
+  "ToolEnv_created": false,
+  "actual_calls_executed": 0,
+  "limitation": "Selected original-train E5 teacher-forced prefixes with fresh-cache raw MLX generation; not deployment parity, end-to-end agent or competition score."
+}

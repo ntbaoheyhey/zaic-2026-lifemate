@@ -1,0 +1,58 @@
+.........FFF...................................................................................../opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 13075 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.................................................................................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+......................
+======================================================================
+FAIL: test_cli_pipeline_native_provenance_default_and_no_labels (test_ask_policy_fix.AskPolicyFixTests.test_cli_pipeline_native_provenance_default_and_no_labels) (flags=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/t004-e9-prep-01/tests/test_ask_policy_fix.py", line 240, in test_cli_pipeline_native_provenance_default_and_no_labels
+    make_env.assert_called_once_with("train", "synthetic", root=root)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 951, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 939, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: mock('train', 'synthetic', root=PosixPath('/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmpgoysgpdd'))
+  Actual: mock('train', 'synthetic', root=PosixPath('/private/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmpgoysgpdd'))
+
+======================================================================
+FAIL: test_cli_pipeline_native_provenance_default_and_no_labels (test_ask_policy_fix.AskPolicyFixTests.test_cli_pipeline_native_provenance_default_and_no_labels) (flags=['--controller', 'native'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/t004-e9-prep-01/tests/test_ask_policy_fix.py", line 240, in test_cli_pipeline_native_provenance_default_and_no_labels
+    make_env.assert_called_once_with("train", "synthetic", root=root)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 951, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 939, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: mock('train', 'synthetic', root=PosixPath('/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmpgoysgpdd'))
+  Actual: mock('train', 'synthetic', root=PosixPath('/private/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmpgoysgpdd'))
+
+======================================================================
+FAIL: test_cli_pipeline_native_provenance_default_and_no_labels (test_ask_policy_fix.AskPolicyFixTests.test_cli_pipeline_native_provenance_default_and_no_labels) (flags=['--controller', 'native', '--ask-policy-fix'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/t004-e9-prep-01/tests/test_ask_policy_fix.py", line 240, in test_cli_pipeline_native_provenance_default_and_no_labels
+    make_env.assert_called_once_with("train", "synthetic", root=root)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 951, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/mock.py", line 939, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: mock('train', 'synthetic', root=PosixPath('/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmpgoysgpdd'))
+  Actual: mock('train', 'synthetic', root=PosixPath('/private/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmpgoysgpdd'))
+
+----------------------------------------------------------------------
+Ran 202 tests in 1.845s
+
+FAILED (failures=3)

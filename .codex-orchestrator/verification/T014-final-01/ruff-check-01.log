@@ -1,0 +1,41 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> notebooks/kaggle-latency.ipynb:cell 2:1:1
+  |
+1 | / from pathlib import Path
+2 | | import os, shutil, subprocess, sys
+  | |__________________________________^
+3 |   # Edit this path to the PRIVATE dataset's bundle root (contains bundle.json).
+4 |   BUNDLE_INPUT = Path('/kaggle/input/your-private-dataset/cuda-latency-c1-03')
+  |
+help: Organize imports
+ ::: cell 2
+  |
+1 + import os
+2 + import shutil
+3 + import subprocess
+4 + import sys
+5 | from pathlib import Path
+  - import os, shutil, subprocess, sys
+6 +
+7 | # Edit this path to the PRIVATE dataset's bundle root (contains bundle.json).
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> notebooks/kaggle-latency.ipynb:cell 6:2:1
+  |
+1 | # Aggregate report only; never display raw predictions/traces or sample content.
+2 | import json
+  | ^^^^^^^^^^^
+3 | summary = json.loads(Path('/kaggle/working/cuda-dev-a-01.cuda-summary.json').read_text())
+4 | keys = ['samples', 'gpu_name', 'dtype', 'p50_seconds', 'p95_seconds', 'max_seconds',
+  |
+help: Organize imports
+ ::: cell 6
+  |
+2 | import json
+3 +
+4 | summary = json.loads(Path('/kaggle/working/cuda-dev-a-01.cuda-summary.json').read_text())
+  |
+
+Found 2 errors.
+[*] 2 fixable with `--fix`.

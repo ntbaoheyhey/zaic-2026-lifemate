@@ -1,0 +1,37 @@
+{
+  "time": "2026-11-05T11:16:47+00:00",
+  "status": "exported-for-agent-evaluation",
+  "optimizer_steps": 8,
+  "model_path": "models/v10-d-main-4bit",
+  "model_identity": {
+    "manifest_sha256": "0c6176b9aa99f69215dba62e2965ca09c563d08a10cc72f12a9ffffe6bd17f00",
+    "files_sha256": {
+      "model.safetensors": "b544eb7dc74a263cbe09f86301eff3060a251a184360bf38fe8270a8812c0ede",
+      "tokenizer_config.json": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892",
+      "config.json": "8ab327d76d33b62e65eb233f300d0fdd5fd40c5bfad803143ffc00aa84f4b657",
+      "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+      "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+      "README.md": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6",
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "model.safetensors.index.json": "5a3779ecc1a94f395f26612fdc9a491c1884250eda9353d214322717564a69c7"
+    }
+  },
+  "adapter_parameters": 239616,
+  "recorded_base_parameter_count": 4337150976,
+  "recorded_asr_parameter_count": 938008576,
+  "quality_claim": false,
+  "checkpoint_selected": false,
+  "mapping": "PEFT A.T/B.T FP32, alpha/rank=1; identical source, quantized Mac screen only",
+  "input_sha256": {
+    "outputs/kaggle/v11-r5-cuda-pilot-01/results/pilot/run.json": "c0a66c27dd310f99b91ae62d1a5e6032f8632a233409a92af42107ac9f4a8b21",
+    "outputs/kaggle/v11-r5-cuda-pilot-01/cuda-pilot.json": "b868174d92c0b2eabf91f201f8368de2644d2e88f8fe43707e9a17ffb5b241a4",
+    "outputs/v11-r5-lastlayer-parameter-audit-01.json": "6b8d7379795fec7d7f46fd4020b925693b2cd3245a59df3acb99ea9dddd5361b",
+    "outputs/kaggle/v11-r5-cuda-pilot-01/results/pilot/step-008/checkpoint.json": "01fa61250627c4b8741229c1acd6d8cc243cc32fef33925f67a5330b5c966ccc",
+    "outputs/kaggle/v11-r5-cuda-pilot-01/results/pilot/step-008/adapters.safetensors": "1f8bed8d0073200ac9abfde4b153917894e5817fe73c328e8e915eeb9c0a0606",
+    "scripts/r11_cuda_adapter_export.py": "500f6cc5ac3fec3dab1bd97ee08b0ef0cadf5769ad5b9cc57e07a11d6558004d"
+  },
+  "files_sha256": {
+    "outputs/v11-r5-cuda-pilot01-step8-mlx-01/adapters.safetensors": "be0fb4164a1e9af25b73abec234d5ea83bbbdeb01ab15fca5927ec3ae86ac4f3",
+    "outputs/v11-r5-cuda-pilot01-step8-mlx-01/adapter_config.json": "e74610bddb6499fda3fa6aebc09e03f69b11f7f7b3318517e182792d9dd2c0c8"
+  }
+}

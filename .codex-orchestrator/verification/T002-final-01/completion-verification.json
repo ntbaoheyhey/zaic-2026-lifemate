@@ -1,0 +1,141 @@
+{
+  "at": "2026-11-02T17:51:44+07:00",
+  "passed": true,
+  "checks": {
+    "original_supervisor_worker_absent": true,
+    "job_success": true,
+    "no_running_jobs": true,
+    "run_complete": true,
+    "same_original_provenance": true,
+    "resume_history_preserved": true,
+    "resume_from_87_without_repairs": true,
+    "reservation_unchanged": true,
+    "data_hashes_unchanged": true,
+    "model_hashes_unchanged": true,
+    "dataset_hash_unchanged": true,
+    "source_matches_resume_commit": true,
+    "evaluation_source_unchanged": true,
+    "control_metadata_unchanged": true,
+    "same_control_selection_data_models": true,
+    "one_factor_vs_control": true,
+    "selection_matches_152": true,
+    "e1-native_152_paired_records": true,
+    "e1-native_trace_calls_match_predictions": true,
+    "e1-native.jsonl_complete_lines": true,
+    "e1-native.traces.jsonl_complete_lines": true,
+    "e2n_152_paired_records": true,
+    "e2n_trace_calls_match_predictions": true,
+    "e2n.jsonl_complete_lines": true,
+    "preserved_original_87.jsonl": true,
+    "e2n.traces.jsonl_complete_lines": true,
+    "preserved_original_87.traces.jsonl": true,
+    "heldout_budgets_unchanged": true,
+    "orchestrator_queue_untouched": true
+  },
+  "identities_now": {
+    "9057": null,
+    "9058": null
+  },
+  "prior_job": {
+    "id": "E2n-dev-A-gold-01",
+    "pid": 9057,
+    "identity": "Mon Nov  2 17:16:42 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/launch_job.py --id E2n-dev-A-gold-01 --partition dev-A --purpose candidate --log outputs/logs/e2n-dev-a-gold-01-worker.log --output outputs/e2n-dev-a-gold-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+    "worker_pid": 9058,
+    "worker_identity": "Mon Nov  2 17:16:42 2026     /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e2n-dev-a-gold-01.jsonl --ask-continues",
+    "cmd": [
+      ".venv-full/bin/python",
+      "-m",
+      "lifemate.cli",
+      "infer",
+      "--root",
+      "/Users/bao/Downloads/train+public_test",
+      "--manifest",
+      "outputs/dev-ab.json",
+      "--partition",
+      "dev-A",
+      "--backend",
+      "mlx",
+      "--controller",
+      "native",
+      "--model",
+      "models/qwen3.5-4b-4bit",
+      "--timeout",
+      "30",
+      "--max-tokens",
+      "256",
+      "--resume",
+      "--output",
+      "outputs/e2n-dev-a-gold-01.jsonl",
+      "--ask-continues"
+    ],
+    "log": "outputs/logs/e2n-dev-a-gold-01-worker.log",
+    "output": "outputs/e2n-dev-a-gold-01.jsonl",
+    "started": "2026-11-02T17:16:42+07:00",
+    "estimate": "unknown until measured",
+    "partition": "dev-A"
+  },
+  "last_job": {
+    "id": "E2n-dev-A-gold-01",
+    "returncode": 0,
+    "ended": "2026-11-02T17:33:10+07:00",
+    "elapsed_seconds": 988.788,
+    "log": "outputs/logs/e2n-dev-a-gold-01-worker.log",
+    "output": "outputs/e2n-dev-a-gold-01.jsonl"
+  },
+  "provenance_fields_compared": [
+    "config",
+    "commit",
+    "source_sha256",
+    "dataset_sha256",
+    "manifest_sha256",
+    "selection_sha256",
+    "models",
+    "transcripts_sha256",
+    "mode",
+    "samples",
+    "created_at",
+    "working_tree_dirty",
+    "deadline_note",
+    "resume_note"
+  ],
+  "reservation_fingerprint": "9d8d385581be8e2566a582fded174a59f38d87ca2ae50b44ed75c106e09c2b00",
+  "preserved_original_records": 87,
+  "paired_samples": 152,
+  "artifacts": {
+    "outputs/e1-native-dev-a-gold-01.jsonl": {
+      "bytes": 51215,
+      "sha256": "193f8b2e3b1a241c88acfab1d9b014e4f3a7b65f3d4e6697ffae14eb23e29765",
+      "samples": 152
+    },
+    "outputs/e1-native-dev-a-gold-01.traces.jsonl": {
+      "bytes": 492158,
+      "sha256": "d528c6ae52696b84a44cd09cc4b6a655ba47eb21bb3a66d6af11fdbff70c8f8f",
+      "samples": 152
+    },
+    "outputs/e2n-dev-a-gold-01.jsonl": {
+      "bytes": 51861,
+      "sha256": "456bff657a2126096b9d6fb83a33a1ad189c1646410e85ec2c015ddb4ab3bf90",
+      "samples": 152
+    },
+    "outputs/e2n-dev-a-gold-01.traces.jsonl": {
+      "bytes": 497284,
+      "sha256": "ea77058f8385c182b459c85c782c7d5a0cb60416d4a26dc85748e712c96031f6",
+      "samples": 152
+    }
+  },
+  "activation": {
+    "e1-native": {
+      "samples": 152,
+      "activated_samples": 0,
+      "activation_events": 0,
+      "executed_ask_calls": 0
+    },
+    "e2n": {
+      "samples": 152,
+      "activated_samples": 0,
+      "activation_events": 0,
+      "executed_ask_calls": 0
+    }
+  },
+  "source_note": "Inference source stayed immutable until completion. Later T006 source edits are not part of this run; original source is verified against the resume commit."
+}

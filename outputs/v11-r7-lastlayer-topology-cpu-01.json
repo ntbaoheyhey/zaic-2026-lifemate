@@ -1,0 +1,38 @@
+{
+  "time": "2026-11-05T07:37:22+00:00",
+  "main_loaded": false,
+  "device": "cpu",
+  "reduced_dimensions": true,
+  "main_layers": 32,
+  "prefix_eval_layers": 31,
+  "trainable_layer_indices": [
+    31
+  ],
+  "trainable_tensor_names": [
+    "model.layers.31.self_attn.q_proj.lora_a",
+    "model.layers.31.self_attn.q_proj.lora_b",
+    "model.layers.31.self_attn.k_proj.lora_a",
+    "model.layers.31.self_attn.k_proj.lora_b",
+    "model.layers.31.self_attn.v_proj.lora_a",
+    "model.layers.31.self_attn.v_proj.lora_b",
+    "model.layers.31.self_attn.o_proj.lora_a",
+    "model.layers.31.self_attn.o_proj.lora_b",
+    "model.layers.31.mlp.gate_proj.lora_a",
+    "model.layers.31.mlp.gate_proj.lora_b",
+    "model.layers.31.mlp.down_proj.lora_a",
+    "model.layers.31.mlp.down_proj.lora_b",
+    "model.layers.31.mlp.up_proj.lora_a",
+    "model.layers.31.mlp.up_proj.lora_b"
+  ],
+  "trainable_tensors": 14,
+  "gdn_trainable": false,
+  "standalone_attention_forward_absolute_difference": 0.0,
+  "standalone_attention_gradient_relative_l2": 0.0,
+  "gate_pass": true,
+  "source_sha256": {
+    "installed_qwen3_5.py": "67ca08a4d08cb7be124965e95399735e556f1eaeb21a16bc23cb88d1ac035e11",
+    "scripts/r11_mlx_backward_probe.py": "f0a5d440b80fe2bf588509070ad38fbc0dadfa2d9716890f7e93fd97e208fcfa",
+    "models/v10-d-main-4bit/config.json": "8ab327d76d33b62e65eb233f300d0fdd5fd40c5bfad803143ffc00aa84f4b657"
+  },
+  "scope": "Topology plus isolated reduced-dimension final-block train/eval parity only. Not main model whole-prompt feasibility,not LoRA16 parity,not quality."
+}

@@ -1,0 +1,62 @@
+{
+  "arms": {
+    "e5-sequence": {
+      "configuration_file_sha256": "a744b81bf0ce5afa07071967419a445b62463810a70c84b454b7f70b5808dea8",
+      "configuration_sha256": "b40b64a4b34cfa7554ef7e781a659efc5694383852fd3dec2e68637e8683e5aa",
+      "plan_file_sha256": "bd3c5616f87fddad201dd2dd2e2dc4363b89c9dd4ae6d1cea337a17e83d23a5e",
+      "plan_sha256": "7fa9dc53ad9355db8220d8f221a20ac029f5a327011251368e9178e419269c56"
+    },
+    "e5-token": {
+      "configuration_file_sha256": "9d04be92e443d4616a23b6a4c9979923d6e2eb3cc068874386c4054f02085b9b",
+      "configuration_sha256": "5e340cbe18f35dabc2ab1d586bcd6d1656d622328a6a19b240ebabdda119c65f",
+      "plan_file_sha256": "40ed8d0fd9c353d9de1ceb4cc6c0ca09d93f8ff234e8cd0265778015503a8ae8",
+      "plan_sha256": "28120347f9ac31aac955712973b5d65c62c5ebaf1eaa90e8afc87834a146e7e2"
+    },
+    "mmr-sequence": {
+      "configuration_file_sha256": "e6626c821250c28e6dfcba757630a5327d8615bbbc51576c6305fc30d79af642",
+      "configuration_sha256": "f3a6369db177ac6484da14359f7a346d5af60499cf8fb05c253f08270c5f6a46",
+      "plan_file_sha256": "552130d7dc5e999b2f4cff49490b6941d25dac752a700a6eb6d060faa08eed0c",
+      "plan_sha256": "f53c0851b31a7951da6a0157e73b15881c2ba4eb3e429255ab5b9e10361a4f49"
+    }
+  },
+  "blockers": [
+    "pending full tokenizer parity review",
+    "pending T030 numerical readiness",
+    "pending explicit TRAIN-target route clarification",
+    "separate final training-launch source/manifest review"
+  ],
+  "execution_ready": false,
+  "files": {
+    "e5-sequence-config.json": "a744b81bf0ce5afa07071967419a445b62463810a70c84b454b7f70b5808dea8",
+    "e5-sequence-dryrun.json": "6cc23dd839713021b4a3360290bf4213eb787d3c232a6b9a461d94115361619c",
+    "e5-sequence-plan.json": "bd3c5616f87fddad201dd2dd2e2dc4363b89c9dd4ae6d1cea337a17e83d23a5e",
+    "e5-token-config.json": "9d04be92e443d4616a23b6a4c9979923d6e2eb3cc068874386c4054f02085b9b",
+    "e5-token-dryrun.json": "a0c3dc7fa3253c0db9b98a6fcf22c9f235a86bb526e9469f83621f4ae2e5e0f4",
+    "e5-token-plan.json": "40ed8d0fd9c353d9de1ceb4cc6c0ca09d93f8ff234e8cd0265778015503a8ae8",
+    "mmr-sequence-config.json": "e6626c821250c28e6dfcba757630a5327d8615bbbc51576c6305fc30d79af642",
+    "mmr-sequence-dryrun.json": "c2604d2ca62ae9c4e7bb679458ac51c6527afa268af45dace6b00dfc0fadf9ea",
+    "mmr-sequence-plan.json": "552130d7dc5e999b2f4cff49490b6941d25dac752a700a6eb6d060faa08eed0c",
+    "shared-control.json": "411a492bcc34429326209436837f618851f26a1b1dc4d69248ab3eb7f3d4e21c"
+  },
+  "same_row_orders_lrs_targetcounts": true,
+  "scope": "local CPU plan preparation only; no model or target transfer",
+  "shared_control_identical": true,
+  "source_sha256": {
+    "scripts/autopilot_state.py": "2e26c4397db24bef4590625bd6b87d8032babbfb0e6d646210bdf40ac1098757",
+    "scripts/completion_dataset.py": "e526757e48d9caeee5a268a8a96fa045f82086c698160e58dd899aef11862109",
+    "scripts/multi_epoch_cuda.py": "01ee8211fa5adb6983db10c854cf0e144d1d1dab7f5e57d9c9d31443cca7bcee",
+    "scripts/multi_epoch_plan.py": "7e5d98f96781c2d2a2dc0edbad6f9b7e91584fecdc8a2a0cdb429a41808471d1",
+    "scripts/p2_fla_runtime.py": "8ce80ca0d06cab700ce2fc63517a87638c7010e6c17d90c254b972a0c687e44a",
+    "scripts/p2_training_runtime.py": "81b61d6459cebca4335e4a0dd6666026ddb69e3b700f5f5f0990e64957408737",
+    "scripts/train_lora_cuda.py": "04b7de79b421c8b50625e1e45cf0ea21e4f76d2b58e93883084f32fb027a5c08",
+    "scripts/v13_cuda_readiness.py": "3151bdd947f05c52bc725ca55d28169d352c356546c16b849629d0764f165fd2",
+    "src/lifemate/fewshot.py": "cd9be753893e302145608757fea6b22d864d68152adfe340c1ca9b2d690d40bf",
+    "src/lifemate/native_agent.py": "454d79c44409f99db4b5df1451b49c4f6d582bbbfe73848ebedead3c958a209b",
+    "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46"
+  },
+  "tickets": [
+    "T-014",
+    "T-027"
+  ],
+  "time": "2026-11-05T22:14:17.797139+00:00"
+}

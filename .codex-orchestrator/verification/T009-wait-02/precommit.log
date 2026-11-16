@@ -1,0 +1,27 @@
+diff --git a/research/lifemate/HANDOFF.md b/research/lifemate/HANDOFF.md
+index c0be971..d526cf5 100644
+--- a/research/lifemate/HANDOFF.md
++++ b/research/lifemate/HANDOFF.md
+@@ -1,4 +1,4 @@
+-# HANDOFF — cập nhật 2026-11-02T19:40:32+07:00, RUNNING
++# HANDOFF — cập nhật 2026-11-02T19:49:29+07:00, RUNNING
+ ## Giai đoạn và cổng hiện tại
+ P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
+ RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
+@@ -67,8 +67,11 @@ Native token audit3391 kept/drop161>8192;8192 cap audit chưa phải final train
+ Reports p4-gold-export-audit-01.json,p4-exclusive-end-loss-01.json,p4-loss-mask-audit.json.
+ ASR preflight1080 nguồn/3516 audio;P4-train-ASR-01 planned,chưa launch,chưa checkpoint/transcripts/report run.
+ Command trong state.queue:transcribe_training.py --root dataset --manifest outputs/p4-training-partition-01/manifest.json --asr-model models/qwen3-asr-0.6b-8bit --output-dir outputs/p4-train-asr-01 --resume.
+-T009 chưa launch;T008 G1 đang chiếm slot;phải kiểm PID/provenance hiện tại,không dùng preflight13:40 mù.
+-T009 wait evidence .codex-orchestrator/verification/T009-wait-01/acceptance.json là lịch sử;không relaunch T003.
++T009 WAITING 2026-11-02T19:46:44+07:00:G1 control44118/44121 start19:37:59 PID+command+start match;43/80 rows,không chấm.
++ASR vẫn planned,0/3516 audio,không checkpoint/transcripts;1080 sources;report+journal+result push còn PENDING.
++Evidence .codex-orchestrator/verification/T009-wait-02/acceptance.json;recheck1800s;wait-01 giữ lịch sử.
++E3n29817/29818 absent;không relaunch;trước ASR kiểm slot và full source/model/audio provenance mới.
++T009 chỉ docs/state:không model/held-out use;không thêm journal run giả;source/splits/journal/queue.json giữ nguyên.
+ ASR slot audit/augmentation/export audit code+tests xong;chưa audit thực vì chưa ASR;lọc non-fuzzy gold-present scalars.
+ Reports p4-asr-augmentation-implementation-01.json,p4-asr-export-audit-implementation-01.json.
+ G3 chưa qua:thiếu train ASR,slot audit thật,final export/leakage/token audit và render theo best sau G1.
+PASS protected sources, split, manifest, journal and queue hashes unchanged
+PASS running jobs, reservations and held-out counters unchanged; both G1 identities still match
+PASS docs-only diff; tests and Ruff not rerun (no code changed)

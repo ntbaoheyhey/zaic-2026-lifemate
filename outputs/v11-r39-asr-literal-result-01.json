@@ -1,0 +1,210 @@
+{
+  "time": "2026-11-05T13:26:01+00:00",
+  "status": "complete",
+  "samples": 16,
+  "totals": {
+    "all_argument_scalars": 45,
+    "reference_anchored": 5,
+    "primary_present": 3,
+    "newly_available_in_alternative": 0,
+    "primary_only": 2
+  },
+  "rows_with_anchored_literals": 4,
+  "rows": [
+    {
+      "id": "train_0308",
+      "all_argument_scalars": 4,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_1123",
+      "all_argument_scalars": 7,
+      "reference_anchored": 1,
+      "primary_present": 1,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": [
+        {
+          "call_index": 0,
+          "tool": "smart_home.get_status",
+          "field": "room",
+          "literal": "phòng khách",
+          "primary_present": true,
+          "alternative_present": true
+        }
+      ]
+    },
+    {
+      "id": "train_1034",
+      "all_argument_scalars": 1,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_1388",
+      "all_argument_scalars": 2,
+      "reference_anchored": 1,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": [
+        {
+          "call_index": 0,
+          "tool": "maps.search_place",
+          "field": "query",
+          "literal": "crestview hotels",
+          "primary_present": false,
+          "alternative_present": false
+        }
+      ]
+    },
+    {
+      "id": "train_1577",
+      "all_argument_scalars": 2,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_0600",
+      "all_argument_scalars": 0,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_0020",
+      "all_argument_scalars": 4,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_1739",
+      "all_argument_scalars": 3,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_0977",
+      "all_argument_scalars": 1,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_1723",
+      "all_argument_scalars": 2,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_0780",
+      "all_argument_scalars": 2,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_0829",
+      "all_argument_scalars": 4,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_1568",
+      "all_argument_scalars": 3,
+      "reference_anchored": 1,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": [
+        {
+          "call_index": 1,
+          "tool": "reminders.create",
+          "field": "content",
+          "literal": "ghé thư viện lấy sách",
+          "primary_present": false,
+          "alternative_present": false
+        }
+      ]
+    },
+    {
+      "id": "train_1691",
+      "all_argument_scalars": 2,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    },
+    {
+      "id": "train_0144",
+      "all_argument_scalars": 6,
+      "reference_anchored": 2,
+      "primary_present": 2,
+      "newly_available_in_alternative": 0,
+      "primary_only": 2,
+      "literal_details": [
+        {
+          "call_index": 1,
+          "tool": "smart_home.light_set",
+          "field": "brightness",
+          "literal": "40",
+          "primary_present": true,
+          "alternative_present": false
+        },
+        {
+          "call_index": 2,
+          "tool": "smart_home.climate_set",
+          "field": "temperature",
+          "literal": "26",
+          "primary_present": true,
+          "alternative_present": false
+        }
+      ]
+    },
+    {
+      "id": "train_1205",
+      "all_argument_scalars": 2,
+      "reference_anchored": 0,
+      "primary_present": 0,
+      "newly_available_in_alternative": 0,
+      "primary_only": 0,
+      "literal_details": []
+    }
+  ],
+  "input_sha256": {
+    "outputs/v11-r6-asr-pair-train16-plan-02.json": "c108ee9b88ba164556a5d45e978f68f5dffca41b29c7fc91f263fa682b03a211",
+    "data/train/train.jsonl": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+    "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/outputs/v11-r39-asr-literal-audit-01.py": "eabfad106bfd7f7ac177cb5d92aba6b64bcf91a6f373840dbaa913a1ba09bf46",
+    "outputs/v11-r6-asr-pair-train16-01/pairs.jsonl": "c22a2bfbe89422fcd7ca9fac04d4396050cf4de9bd373bb098f233b7d3223c7b"
+  },
+  "scope": "Offline current-utterance literal overlap only. Repeated gold argument instances counted separately; no semantic match, number normalization, inferred IDs, or causality claim. Missing overlap does not imply unavailable semantic evidence. No inference selection or R6 gate change."
+}

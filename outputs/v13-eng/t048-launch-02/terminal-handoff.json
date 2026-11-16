@@ -1,0 +1,493 @@
+{
+  "time": "2026-11-07T01:53:57+07:00",
+  "ticket": "T-048",
+  "classification": "incomplete_or_failed",
+  "complete": false,
+  "claim_closed": true,
+  "summary": "outputs/v13-eng/t048-launch-02/terminal-summary.json",
+  "summary_sha256": "ad3548ab93698645579600d98512c5a93e952180b2e70fb6e602abe92f0e9a20",
+  "receipt_sha256": "25ee2d8bd61cd265486f1b245a171bda63ca9af55ab370f5dc6032ef10aa82f3",
+  "collector_freeze_sha256": "6e1f287251e3da834a807f643add6dc505169a33ecf1b0b87b0db0a7691ad02d",
+  "source_commit": "62a903ca86ab20735bda4f76765b58a9a23a1a48",
+  "readiness_granted": false,
+  "files": 113,
+  "bytes": 531609337,
+  "gpu_h": 5.513258055555557,
+  "modes": {
+    "default": {
+      "complete": false,
+      "numerical": {
+        "finite_protocol_complete": true,
+        "classification": "repeated_computation_or_untracked_state",
+        "first_observed_mismatch": "gradients-A1-B1",
+        "all_exact": false,
+        "routes": 4,
+        "comparison_count": 20,
+        "error": null,
+        "comparisons": [
+          {
+            "name": "serialization-A0",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-A1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-A2",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "A0-B0",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-B0",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "gradients-A1-B1",
+            "exact": false,
+            "changed_tensor_count": 118,
+            "changed_element_count": 7502668,
+            "max_abs": 0.00012969970703125
+          },
+          {
+            "name": "A1-B1",
+            "exact": false,
+            "changed_tensor_count": 354,
+            "changed_element_count": 20600390,
+            "max_abs": 0.0001996221617446281
+          },
+          {
+            "name": "serialization-B1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "gradients-A2-B2",
+            "exact": false,
+            "changed_tensor_count": 248,
+            "changed_element_count": 15607727,
+            "max_abs": 0.0003814697265625
+          },
+          {
+            "name": "A2-B2",
+            "exact": false,
+            "changed_tensor_count": 744,
+            "changed_element_count": 42190102,
+            "max_abs": 0.00038019118073862046
+          },
+          {
+            "name": "serialization-B2",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "A0-C0",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-C0",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "gradients-A1-C1",
+            "exact": false,
+            "changed_tensor_count": 118,
+            "changed_element_count": 7507120,
+            "max_abs": 0.0001068115234375
+          },
+          {
+            "name": "A1-C1",
+            "exact": false,
+            "changed_tensor_count": 354,
+            "changed_element_count": 20615218,
+            "max_abs": 0.000199817462998908
+          },
+          {
+            "name": "serialization-C1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "restore-C1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "gradients-A2-C2",
+            "exact": false,
+            "changed_tensor_count": 248,
+            "changed_element_count": 15612430,
+            "max_abs": 0.00048828125
+          },
+          {
+            "name": "A2-C2",
+            "exact": false,
+            "changed_tensor_count": 744,
+            "changed_element_count": 42193609,
+            "max_abs": 0.00039065089367795736
+          },
+          {
+            "name": "serialization-C2",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          }
+        ]
+      },
+      "failed_checks": [
+        "wrapper",
+        "before_generated",
+        "before_runtime",
+        "after_generated",
+        "after_runtime",
+        "child_returncode"
+      ],
+      "errors": [
+        {
+          "check": "wrapper",
+          "type": "ValueError",
+          "message": "Evidence contract refused wrapper"
+        },
+        {
+          "check": "before_generated",
+          "type": "ValueError",
+          "message": "Tensor map type differs"
+        },
+        {
+          "check": "before_runtime",
+          "type": "KeyError",
+          "message": "'valid'"
+        },
+        {
+          "check": "after_generated",
+          "type": "ValueError",
+          "message": "Generated boundary refused"
+        },
+        {
+          "check": "after_runtime",
+          "type": "AssertionError",
+          "message": ""
+        },
+        {
+          "check": "child_returncode",
+          "type": "ValueError",
+          "message": "Evidence contract refused child_returncode"
+        }
+      ],
+      "raw_summary": {
+        "ticket": "T-044",
+        "mode": "default",
+        "complete": false,
+        "readiness_granted": false,
+        "quality_claim": false,
+        "loaded": true,
+        "startup_kind": "reviewed_early_failure",
+        "diagnostic_started": true,
+        "finite_protocol_complete": true,
+        "numerical_classification": "repeated_computation_or_untracked_state",
+        "final_provenance_accepted": false,
+        "final_provenance_error": {
+          "type": "ValueError",
+          "message": "Final full-model provenance gate failed"
+        },
+        "final_sources_accepted": true,
+        "generated_final": {
+          "accepted": true,
+          "pid": 126,
+          "mode": "default",
+          "journal_sha256": "a5da6e726d072a27615ce69a806a3192f1f0297ea6df6b7adbaa69a7f9e6f77d"
+        },
+        "classification": "incomplete_or_failed",
+        "seconds": 10555.727551308999
+      }
+    },
+    "strict": {
+      "complete": false,
+      "numerical": {
+        "finite_protocol_complete": true,
+        "classification": "no_observed_divergence",
+        "first_observed_mismatch": null,
+        "all_exact": true,
+        "routes": 4,
+        "comparison_count": 20,
+        "error": null,
+        "comparisons": [
+          {
+            "name": "serialization-A0",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-A1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-A2",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "A0-B0",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-B0",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "gradients-A1-B1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "A1-B1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-B1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "gradients-A2-B2",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "A2-B2",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-B2",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "A0-C0",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-C0",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "gradients-A1-C1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "A1-C1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-C1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "restore-C1",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "gradients-A2-C2",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "A2-C2",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          },
+          {
+            "name": "serialization-C2",
+            "exact": true,
+            "changed_tensor_count": 0,
+            "changed_element_count": 0,
+            "max_abs": 0
+          }
+        ]
+      },
+      "failed_checks": [
+        "wrapper",
+        "before_generated",
+        "before_runtime",
+        "after_generated",
+        "after_runtime",
+        "child_returncode"
+      ],
+      "errors": [
+        {
+          "check": "wrapper",
+          "type": "ValueError",
+          "message": "Evidence contract refused wrapper"
+        },
+        {
+          "check": "before_generated",
+          "type": "ValueError",
+          "message": "Tensor map type differs"
+        },
+        {
+          "check": "before_runtime",
+          "type": "KeyError",
+          "message": "'valid'"
+        },
+        {
+          "check": "after_generated",
+          "type": "ValueError",
+          "message": "Generated boundary refused"
+        },
+        {
+          "check": "after_runtime",
+          "type": "AssertionError",
+          "message": ""
+        },
+        {
+          "check": "child_returncode",
+          "type": "ValueError",
+          "message": "Evidence contract refused child_returncode"
+        }
+      ],
+      "raw_summary": {
+        "ticket": "T-044",
+        "mode": "strict",
+        "complete": false,
+        "readiness_granted": false,
+        "quality_claim": false,
+        "loaded": true,
+        "startup_kind": "reviewed_early_failure",
+        "diagnostic_started": true,
+        "finite_protocol_complete": true,
+        "numerical_classification": "no_observed_divergence",
+        "final_provenance_accepted": false,
+        "final_provenance_error": {
+          "type": "ValueError",
+          "message": "Final full-model provenance gate failed"
+        },
+        "final_sources_accepted": true,
+        "generated_final": {
+          "accepted": true,
+          "pid": 346,
+          "mode": "strict",
+          "journal_sha256": "b3bd32947162e88df98c5d32a38f500d482770db826916e3f35698448c7b5b90"
+        },
+        "classification": "incomplete_or_failed",
+        "seconds": 9110.551683333
+      }
+    }
+  },
+  "failed_checks": [
+    "installer",
+    "pair_complete",
+    "exit_success",
+    "generated_pair_evidence",
+    "generated_pair_complete"
+  ],
+  "errors": [
+    {
+      "check": "installer",
+      "type": "ValueError",
+      "message": "Evidence contract refused installer"
+    },
+    {
+      "check": "pair_complete",
+      "type": "ValueError",
+      "message": "Evidence contract refused pair_complete"
+    },
+    {
+      "check": "exit_success",
+      "type": "ValueError",
+      "message": "Evidence contract refused exit_success"
+    },
+    {
+      "check": "generated_pair_evidence",
+      "type": "ValueError",
+      "message": "Failed boundary classification has no retained refusal"
+    },
+    {
+      "check": "generated_pair_complete",
+      "type": "TypeError",
+      "message": "'NoneType' object is not subscriptable"
+    }
+  ],
+  "next": "ARCH independent terminal review and separate readiness decision"
+}

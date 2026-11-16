@@ -1,0 +1,33 @@
+{
+  "time": "2026-11-05T16:01:51+07:00",
+  "status": "PASS",
+  "full_unittest": {
+    "tests": 766,
+    "data_root_available": true,
+    "log": "outputs/v11-p/public-retrieval-full-tests-01.log"
+  },
+  "ruff": "outputs/v11-p/public-retrieval-ruff-01.log",
+  "pinned_container": {
+    "image": "lifemate:pipeline-02-main-e5",
+    "platform": "linux/amd64",
+    "network": "none",
+    "tests": 44,
+    "log": "outputs/v11-p/public-retrieval-pinned-01.log"
+  },
+  "preflight_layouts": 4,
+  "negative_checks": [
+    "gain<2",
+    "extra_timeout",
+    "empty_regression>2",
+    "execution_error",
+    "partial",
+    "unverified",
+    "source_or_arm_drift",
+    "changed_artifacts",
+    "unpromoted_BEST",
+    "silent_E5_fallback"
+  ],
+  "changed_runtime_model_sources": false,
+  "best_updated": false,
+  "public_job_pushed": false
+}

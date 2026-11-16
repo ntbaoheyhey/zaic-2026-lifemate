@@ -1,0 +1,43 @@
+{
+  "time": "2026-11-05T15:13:47+07:00",
+  "plan_sha256": "f115880fb1802f96d01874ebd8150aed67f5d1123fe344bdfa05d88bfa5adcf2",
+  "scores_sha256": {
+    "gold": "26df8d7b9d9b87b6cc78ec614a66d080683b3e7ba3c77d5aad220d0593790490",
+    "audio": "b45e9a673e94aa53d84f87ef712ab40cace69e90ec2724124f629600bc4f61f2"
+  },
+  "samples": 152,
+  "gold_advantage_points": 9.24812030075188,
+  "audio_advantage_points": 5.859962406015038,
+  "advantage_change_points": -3.3881578947368425,
+  "groups": [
+    {
+      "mmrquota_selection_changed": false,
+      "control_selection_changed": false,
+      "samples": 41,
+      "gold_advantage_points": 1.5131578947368418,
+      "audio_advantage_points": -0.6030701754385964,
+      "advantage_change_points": -2.116228070175439,
+      "advantage_increased": 2,
+      "advantage_decreased": 5,
+      "mmrquota_gold_perfect_audio_not": 4,
+      "control_gold_perfect_audio_not": 3
+    },
+    {
+      "mmrquota_selection_changed": true,
+      "control_selection_changed": false,
+      "samples": 111,
+      "gold_advantage_points": 7.734962406015036,
+      "audio_advantage_points": 6.463032581453634,
+      "advantage_change_points": -1.2719298245614041,
+      "advantage_increased": 17,
+      "advantage_decreased": 22,
+      "mmrquota_gold_perfect_audio_not": 16,
+      "control_gold_perfect_audio_not": 13
+    }
+  ],
+  "limitations": [
+    "Grouped observational differences, not effects of changing retrieval. Audio changes the model input and can change truncation/selection jointly.",
+    "Scores are existing complete152 official local results; no new inference, ToolEnv or partial MMR score.",
+    "No new arm, rerun, threshold change or Kaggle qualification."
+  ]
+}

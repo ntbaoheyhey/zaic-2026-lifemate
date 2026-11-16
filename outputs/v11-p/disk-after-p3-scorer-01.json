@@ -1,0 +1,521 @@
+{
+  "mode": "dry-run",
+  "free_gib": 457.14,
+  "disk_policy": "NORMAL",
+  "violations": [
+    {
+      "kind": "models",
+      "count": 4,
+      "limit": 2
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v7-c-fixedfp16-s2-02",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v8-r-main-merge-fp16-02",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v8-r-main-common-s2-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v7-c-asr2-flaconv-s20-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "k1-e5-b1-smoke-v51-01",
+      "files": 2
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v6-ft-llm-fla-cap8072-s5-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v71-a-llm-fast-a152-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "k1-e5-smoke-v51-01",
+      "files": 2
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v8-r-main-common48-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v8-r-main-merge-s1-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v7-c-asr2-flaconv-s20-02",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v71-a-llm-fast-a152-02",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "k1-e5-smoke-v51-02",
+      "files": 2
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "k5-asr-heldout-b0-v51-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v6-ft-llm-fla-cap8072-s5-02",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v71-a-llm-fast-a152-03",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v9-p-main-control-source-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "k1-l5-fla-s5-v51-01",
+      "files": 2
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "k5-asr-resume-v51-01",
+      "files": 3
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v6-cuda-conv-s2-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v8-r-fastpair-h150-01",
+      "files": 2
+    }
+  ],
+  "files": [
+    {
+      "path": "models/qwen3.5-4b-4bit/model.safetensors",
+      "bytes": 3034300695,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner",
+        "BEST-or-live-reference"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/qwen3.5-4b-4bit/model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "models/v6-asr-ft-bf16-01/model.safetensors",
+      "bytes": 1564921888,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/v6-asr-ft-bf16-01/model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "models/v10-d-main-4bit/model.safetensors",
+      "bytes": 2367236474,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner",
+        "BEST-or-live-reference"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/v10-d-main-4bit/model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "models/v10-d-main-download/merged-llm-fp16/model.safetensors",
+      "bytes": 9078619816,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/v10-d-main-download/merged-llm-fp16/model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "models/v7-b-asr2-fp16-01/model.safetensors",
+      "bytes": 1564927472,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner",
+        "BEST-or-live-reference"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/v7-b-asr2-fp16-01/model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "models/hf-qwen3.5-4b/model.safetensors-00001-of-00002.safetensors",
+      "bytes": 5329398688,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner",
+        "BEST-or-live-reference"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/hf-qwen3.5-4b/model.safetensors-00001-of-00002.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "models/hf-qwen3.5-4b/model.safetensors-00002-of-00002.safetensors",
+      "bytes": 3990429408,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner",
+        "BEST-or-live-reference"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/hf-qwen3.5-4b/model.safetensors-00002-of-00002.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "models/v6-asr-ft-8bit-01/model.safetensors",
+      "bytes": 1006229426,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/v6-asr-ft-8bit-01/model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "models/p2-asr-ft-396-fp16-v5-02/model.safetensors",
+      "bytes": 1564927472,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/p2-asr-ft-396-fp16-v5-02/model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "models/hf-qwen3-asr-original/model.safetensors",
+      "bytes": 1876091704,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner",
+        "BEST-or-live-reference"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/hf-qwen3-asr-original/model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "models/v7-b-asr2-8bit-01/model.safetensors",
+      "bytes": 1006229426,
+      "owner": "R",
+      "reason": "rejected-or-retention-limit; preserve protected BEST",
+      "blocked": [
+        "other-session-or-unknown-owner",
+        "BEST-or-live-reference"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path models/v7-b-asr2-8bit-01/model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v7-c-fixedfp16-s2-02/dataset/bundle.tar.gz",
+      "bytes": 65579155,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v7-c-fixedfp16-s2-02/dataset/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v8-r-main-merge-fp16-02/upload/training.tar.gz",
+      "bytes": 187374357,
+      "owner": "R",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v8-r-main-merge-fp16-02/upload/training.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v8-r-main-common-s2-01/upload/training.tar.gz",
+      "bytes": 67135281,
+      "owner": "R",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v8-r-main-common-s2-01/upload/training.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v7-c-asr2-flaconv-s20-01/dataset/bundle.tar.gz",
+      "bytes": 68175286,
+      "owner": "P",
+      "reason": "post-push-staging-copy",
+      "blocked": [],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v7-c-asr2-flaconv-s20-01/dataset/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-b1-smoke-v51-01/dataset/bundle.tar.gz",
+      "bytes": 65575736,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k1-e5-b1-smoke-v51-01/dataset/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-b1-smoke-v51-01/upload/bundle.tar.gz",
+      "bytes": 65575736,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k1-e5-b1-smoke-v51-01/upload/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v6-ft-llm-fla-cap8072-s5-01/upload/training.tar.gz",
+      "bytes": 3080030,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v6-ft-llm-fla-cap8072-s5-01/upload/training.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v71-a-llm-fast-a152-01/dataset/adapter-input.tar.gz",
+      "bytes": 59791032,
+      "owner": "P",
+      "reason": "post-push-staging-copy",
+      "blocked": [],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v71-a-llm-fast-a152-01/dataset/adapter-input.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-smoke-v51-01/dataset/bundle.tar.gz",
+      "bytes": 65574511,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k1-e5-smoke-v51-01/dataset/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-smoke-v51-01/upload/bundle.tar.gz",
+      "bytes": 65574511,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k1-e5-smoke-v51-01/upload/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v8-r-main-common48-01/upload/training.tar.gz",
+      "bytes": 67135219,
+      "owner": "R",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v8-r-main-common48-01/upload/training.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v8-r-main-merge-s1-01/upload/training.tar.gz",
+      "bytes": 187374056,
+      "owner": "R",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v8-r-main-merge-s1-01/upload/training.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v7-c-asr2-flaconv-s20-02/dataset/bundle.tar.gz",
+      "bytes": 68175619,
+      "owner": "P",
+      "reason": "post-push-staging-copy",
+      "blocked": [],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v7-c-asr2-flaconv-s20-02/dataset/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v71-a-llm-fast-a152-02/dataset/adapter-input.tar.gz",
+      "bytes": 59790984,
+      "owner": "P",
+      "reason": "post-push-staging-copy",
+      "blocked": [],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v71-a-llm-fast-a152-02/dataset/adapter-input.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-smoke-v51-02/dataset/bundle.tar.gz",
+      "bytes": 65575705,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k1-e5-smoke-v51-02/dataset/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k1-e5-smoke-v51-02/upload/bundle.tar.gz",
+      "bytes": 65575705,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k1-e5-smoke-v51-02/upload/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-heldout-b0-v51-01/upload/asr-eval.tar.gz",
+      "bytes": 43485326,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k5-asr-heldout-b0-v51-01/upload/asr-eval.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v6-ft-llm-fla-cap8072-s5-02/upload/training.tar.gz",
+      "bytes": 3080037,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v6-ft-llm-fla-cap8072-s5-02/upload/training.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v71-a-llm-fast-a152-03/dataset/adapter-input.tar.gz",
+      "bytes": 59791022,
+      "owner": "P",
+      "reason": "post-push-staging-copy",
+      "blocked": [],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v71-a-llm-fast-a152-03/dataset/adapter-input.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v9-p-main-control-source-01/payload/package/models/asr/model.safetensors",
+      "bytes": 1564927472,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v9-p-main-control-source-01/payload/package/models/asr/model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k1-l5-fla-s5-v51-01/dataset/bundle.tar.gz",
+      "bytes": 65576175,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k1-l5-fla-s5-v51-01/dataset/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k1-l5-fla-s5-v51-01/upload/bundle.tar.gz",
+      "bytes": 65576175,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k1-l5-fla-s5-v51-01/upload/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-resume-v51-01/payload/resume-checkpoint/adapter_model.safetensors",
+      "bytes": 20242352,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k5-asr-resume-v51-01/payload/resume-checkpoint/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-resume-v51-01/payload/resume-checkpoint/optimizer.pt",
+      "bytes": 40705339,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k5-asr-resume-v51-01/payload/resume-checkpoint/optimizer.pt --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-resume-v51-01/upload/asr-training.tar.gz",
+      "bytes": 484534263,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k5-asr-resume-v51-01/upload/asr-training.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v6-cuda-conv-s2-01/dataset/bundle.tar.gz",
+      "bytes": 65576862,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v6-cuda-conv-s2-01/dataset/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v8-r-fastpair-h150-01/payload/adapter/adapter_model.safetensors",
+      "bytes": 64967160,
+      "owner": "R",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v8-r-fastpair-h150-01/payload/adapter/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v8-r-fastpair-h150-01/upload/bundle.tar.gz",
+      "bytes": 60550786,
+      "owner": "R",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v8-r-fastpair-h150-01/upload/bundle.tar.gz --restore-from <retained-identical-copy>"
+    }
+  ],
+  "docker_commands": [
+    "docker system df",
+    "docker image ls --filter reference=*lifemate*",
+    "docker builder prune -f --keep-storage 15GB",
+    "docker image prune -f"
+  ],
+  "docker_note": "P only; inspect BEST and candidate before pruning; maximum two LifeMate images.",
+  "recovery_note": "Apply requires a retained identical copy; unique/remote-only artifacts require verified backup first.",
+  "docker": {
+    "status": "checked",
+    "lifemate_images": 3,
+    "limit": 2,
+    "violation": true
+  },
+  "df": "Filesystem   1G-blocks Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s1       926  442       457    50% 7089519 4793414800    0%   /System/Volumes/Data"
+}

@@ -1,0 +1,35 @@
+{
+  "run": "v11-r4-entities-cpu911-01",
+  "time": "2026-11-05T00:10:38+00:00",
+  "source_samples": 911,
+  "source_no_call": 72,
+  "attempts": 3644,
+  "counts": {
+    "accepted": 3128,
+    "accepted_empty": 120,
+    "unchanged_visible_trajectory": 504,
+    "target_state_hash_mismatch": 12
+  },
+  "accepted_transforms": {
+    "entity": 3128,
+    "number": 0,
+    "relative_time": 2
+  },
+  "sources_augmented": 782,
+  "new_per_source": 3.433589462129528,
+  "total_with_original_multiplier": 4.433589462129528,
+  "source_coverage": {
+    "4": 782
+  },
+  "input_sha256": {
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "outputs/v8-r-agent-heldout-150-01/manifest.json": "ca2993b8de320c014c00501c1304e52319579894b970c28dcfedc60ac3e3fa3e"
+  },
+  "files_sha256": {
+    "outputs/v11-r4-entities-cpu911-01/trajectories.jsonl": "d0f7c8024a9ec35e3833f6b3123752dda111c7d9fdb956103e34e2d4063f1eba",
+    "outputs/v11-r4-entities-cpu911-01/lineage.jsonl": "90cc4a2b5f31c517b8e59ec3dae0da4151b858de36185a5a1e4d562947572c9f",
+    "outputs/v11-r4-entities-cpu911-01/data/train/train.jsonl": "2759dd5a2f7ed10b312d88b2f2cd2f6907e0786ec45bd91657e3ad6d4b296514"
+  },
+  "limits": "Text-only; no TTS, no new audio. Actual ToolEnv replay/hash match is necessary, not a proof of linguistic naturalness. Whole-value entity aliases are deterministic; number changes require visible digits; clock shifts refuse absolute anchors/day crossing. Balance empty-source ratio during SFT; do not upload labels/final_state."
+}

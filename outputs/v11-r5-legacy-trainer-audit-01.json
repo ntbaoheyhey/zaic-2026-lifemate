@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-05T09:49:44+07:00",
+  "scope": "CPU code-path audit,not training",
+  "legacy_blanket_train": true,
+  "legacy_loss_patience": true,
+  "direct_reuse_suitable": false,
+  "requires": [
+    "preserve verified frozen-prefix mode if R7passes",
+    "main converted checkpoint pin",
+    "fixed update budget",
+    "agent-heldout checkpointselection"
+  ],
+  "source_sha256": {
+    "scripts/train_lora.py": "906e3a72a99bf3f52590d80918aa3a2b7cb52c92f16d6d57b2555bc510203d34",
+    "scripts/completion_trainer.py": "b6d8950908d162182631b3cbe34d87aa16443a87eb9114b325c482e08f6148c5",
+    "scripts/r11_mlx_backward_probe.py": "4fa30699a622f7ec4fd4e54a21e0a74b7cc1a70d9219bf9aaea51aad22456874"
+  },
+  "plan": "research/lifemate/r11-r5-pilot-runtime-plan.md"
+}

@@ -1,0 +1,138 @@
+{
+  "job": "l10-grammar-generate-02",
+  "kind": "MLX/Qwen tokenizer+model paired grammar smoke; no T4/A30 inference",
+  "package": "lm-format-enforcer==0.11.3",
+  "setup_seconds": 1.4675664999958826,
+  "records": [
+    {
+      "case": 0,
+      "constrained": false,
+      "response": "{\"action\": \"call\", \"name\": \"alarm.create\", \"arguments\": {\"time\": \"07:00\"}}",
+      "schema_valid": true,
+      "expected_action_and_time": true,
+      "elapsed_seconds": 0.8810646250058198,
+      "generation_tokens": 27,
+      "mask_calls": 0,
+      "mask_total_seconds": 0,
+      "error": null
+    },
+    {
+      "case": 0,
+      "constrained": true,
+      "response": "{\"action\": \"call\", \"name\": \"alarm.create\", \"arguments\": {\"time\": \"07:00\"}}",
+      "schema_valid": true,
+      "expected_action_and_time": true,
+      "elapsed_seconds": 1.1302137080056127,
+      "generation_tokens": 27,
+      "mask_calls": 28,
+      "mask_total_seconds": 0.7923923719645245,
+      "error": null
+    },
+    {
+      "case": 1,
+      "constrained": true,
+      "response": "{\"action\": \"finish\"}",
+      "schema_valid": true,
+      "expected_action_and_time": true,
+      "elapsed_seconds": 0.4666631250001956,
+      "generation_tokens": 7,
+      "mask_calls": 8,
+      "mask_total_seconds": 0.1768738770042546,
+      "error": null
+    },
+    {
+      "case": 1,
+      "constrained": false,
+      "response": "{\"action\": \"finish\"}",
+      "schema_valid": true,
+      "expected_action_and_time": true,
+      "elapsed_seconds": 0.4434743330057245,
+      "generation_tokens": 7,
+      "mask_calls": 0,
+      "mask_total_seconds": 0,
+      "error": null
+    },
+    {
+      "case": 2,
+      "constrained": false,
+      "response": "{\"action\": \"call\", \"name\": \"alarm.create\", \"arguments\": {\"time\": \"18:30\"}}",
+      "schema_valid": true,
+      "expected_action_and_time": true,
+      "elapsed_seconds": 0.845946166999056,
+      "generation_tokens": 27,
+      "mask_calls": 0,
+      "mask_total_seconds": 0,
+      "error": null
+    },
+    {
+      "case": 2,
+      "constrained": true,
+      "response": "{\"action\": \"call\", \"name\": \"alarm.create\", \"arguments\": {\"time\": \"18:30\"}}",
+      "schema_valid": true,
+      "expected_action_and_time": true,
+      "elapsed_seconds": 0.9568537920131348,
+      "generation_tokens": 27,
+      "mask_calls": 28,
+      "mask_total_seconds": 0.6502842080226401,
+      "error": null
+    }
+  ],
+  "schema": {
+    "anyOf": [
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "finish"
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "call"
+            ]
+          },
+          "name": {
+            "enum": [
+              "alarm.create"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "properties": {
+              "time": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "time"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "action",
+          "name",
+          "arguments"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "mask_median_ms": 21.91177049826365,
+  "caveats": [
+    "Synthetic tiny action schema, not native XML controller integration",
+    "No ToolEnv/actual calls; no LifeMate score",
+    "Six decodes not a latency benchmark; output lengths may differ",
+    "Grammar does not guarantee semantic correctness"
+  ]
+}

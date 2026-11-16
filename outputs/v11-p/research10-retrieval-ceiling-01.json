@@ -1,0 +1,4869 @@
+{
+  "plan": "research/lifemate/v11-p-research10-plan.json",
+  "plan_sha256": "3671b79d6272ed02a61d58372d927d322d04da9ba8f6b9a92529fc350bbb4df0",
+  "prior_report": "outputs/v11-p/research9-request-only-heldout-01.json",
+  "prior_report_sha256": "16bd65ae0cc721fb95bf4dbf512ba41d9a3258dcea92013d6aac17b72ea105b7",
+  "script_sha256": "2c7d304d1a834506152268f3d1ca18fb39a5c10f63025d184ea436a18800e853",
+  "stats": {
+    "gold": {
+      "samples": 150,
+      "wanted_names": 421,
+      "unselected": 87,
+      "selected": 302,
+      "ineligible": 25,
+      "absent_bank": 5,
+      "outside_top32": 2,
+      "missing_names": 119,
+      "ranking_or_selection_missing": 89
+    },
+    "audio": {
+      "samples": 149,
+      "wanted_names": 416,
+      "unselected": 105,
+      "selected": 272,
+      "ineligible": 25,
+      "outside_top32": 9,
+      "absent_bank": 5,
+      "missing_names": 144,
+      "ranking_or_selection_missing": 114
+    }
+  },
+  "missing_tools": {
+    "gold": {
+      "sys.ask_missing_info": 14,
+      "contacts.search": 21,
+      "sms.send": 17,
+      "appliances.stop": 2,
+      "maps.search_place": 2,
+      "chat_ott.send_message": 3,
+      "chat_ott.list_chats": 2,
+      "calendar.cancel_event": 3,
+      "email.send": 1,
+      "weather.get_forecast": 1,
+      "reminders.create": 2,
+      "smart_home.light_set": 2,
+      "home_security.acknowledge_alert": 1,
+      "notes.append": 1,
+      "notes.list": 1,
+      "calendar.update_event": 4,
+      "calendar.list_events": 1,
+      "maps.save_place": 1,
+      "alarm.create": 3,
+      "news.save": 1,
+      "smart_home.climate_set": 2,
+      "phone.recent_calls": 1,
+      "home_automation.list_rules": 1,
+      "shopping_list.remove": 1,
+      "tasks.list": 1,
+      "ewallet.get_balance": 2,
+      "reminders.complete": 1,
+      "reminders.list": 1,
+      "exchange_rate.get_rate": 1,
+      "ride_hailing.book": 2,
+      "household_chores.assign": 1,
+      "household_chores.list_chores": 1,
+      "lottery.check_ticket": 1,
+      "tasks.add": 2,
+      "email.read": 1,
+      "medication.remove": 1,
+      "medication.add": 1,
+      "video_meeting.join": 1,
+      "calculator.calculate": 1,
+      "calendar.create_event": 2,
+      "smart_home.get_status": 2,
+      "smart_home.switch_set": 1,
+      "ewallet.transfer": 1,
+      "bill_payment.list_bills": 1,
+      "home_energy.set_alert": 1,
+      "music.control": 1,
+      "door_lock.set_lock": 1,
+      "exchange_rate.convert": 1,
+      "banking.list_beneficiaries": 1,
+      "banking.transfer": 1
+    },
+    "audio": {
+      "sys.ask_missing_info": 15,
+      "contacts.search": 22,
+      "sms.send": 17,
+      "appliances.stop": 2,
+      "ride_hailing.book": 3,
+      "chat_ott.send_message": 5,
+      "chat_ott.list_chats": 4,
+      "email.send": 1,
+      "smart_home.fan_set": 1,
+      "reminders.create": 4,
+      "smart_home.light_set": 3,
+      "alarm.update": 2,
+      "home_security.acknowledge_alert": 1,
+      "home_security.list_alerts": 1,
+      "notes.append": 1,
+      "notes.list": 1,
+      "calendar.update_event": 4,
+      "calendar.list_events": 2,
+      "maps.save_place": 1,
+      "maps.search_place": 1,
+      "alarm.create": 4,
+      "news.save": 1,
+      "smart_home.climate_set": 2,
+      "bike_rental.reserve": 1,
+      "bike_rental.find_bikes": 1,
+      "alarm.list": 1,
+      "phone.recent_calls": 1,
+      "home_automation.list_rules": 1,
+      "alarm.delete": 1,
+      "learning.list_courses": 1,
+      "shopping_list.remove": 1,
+      "smart_home.get_status": 3,
+      "tasks.list": 1,
+      "ewallet.get_balance": 2,
+      "reminders.complete": 1,
+      "reminders.list": 1,
+      "exchange_rate.get_rate": 1,
+      "calendar.cancel_event": 4,
+      "lottery.check_ticket": 1,
+      "tasks.add": 2,
+      "email.read": 1,
+      "ewallet.topup_mobile": 2,
+      "medication.remove": 1,
+      "medication.add": 1,
+      "video_meeting.join": 1,
+      "calculator.calculate": 1,
+      "smart_home.switch_set": 1,
+      "weather.get_forecast": 1,
+      "appliances.list": 1,
+      "appliances.start_cycle": 1,
+      "ewallet.transfer": 1,
+      "home_energy.set_alert": 1,
+      "home_automation.delete_rule": 1,
+      "music.control": 1,
+      "door_lock.set_lock": 1,
+      "food_delivery.place_order": 1,
+      "food_delivery.get_menu": 1,
+      "food_delivery.list_restaurants": 1,
+      "exchange_rate.convert": 1,
+      "banking.list_beneficiaries": 1,
+      "banking.transfer": 1
+    }
+  },
+  "details": [
+    {
+      "id": "train_0266",
+      "mode": "gold",
+      "categories": {},
+      "eligible_count": 210,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0128",
+        "train_0082",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_0266",
+      "mode": "audio",
+      "categories": {},
+      "eligible_count": 210,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0082",
+        "train_0128",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_1741",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 105,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1035",
+        "train_0606",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_1741",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 105,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1035",
+        "train_1091",
+        "train_0896"
+      ]
+    },
+    {
+      "id": "train_0208",
+      "mode": "gold",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 180,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0208",
+      "mode": "audio",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 180,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0161",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "reminders.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 158,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0153",
+        "train_0336",
+        "train_0314"
+      ]
+    },
+    {
+      "id": "train_0161",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "reminders.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 158,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0153",
+        "train_0336",
+        "train_0314"
+      ]
+    },
+    {
+      "id": "train_1604",
+      "mode": "gold",
+      "categories": {
+        "weather.get_current": "selected",
+        "contacts.search": "unselected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 120,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0248",
+        "train_0860",
+        "train_0533"
+      ]
+    },
+    {
+      "id": "train_1604",
+      "mode": "audio",
+      "categories": {
+        "weather.get_current": "selected",
+        "contacts.search": "unselected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 120,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0248",
+        "train_0860",
+        "train_0533"
+      ]
+    },
+    {
+      "id": "train_1673",
+      "mode": "gold",
+      "categories": {
+        "appliances.stop": "unselected",
+        "maps.search_place": "unselected"
+      },
+      "eligible_count": 73,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1499",
+        "train_1016",
+        "train_0036"
+      ]
+    },
+    {
+      "id": "train_1673",
+      "mode": "audio",
+      "categories": {
+        "appliances.stop": "outside_top32",
+        "maps.search_place": "selected"
+      },
+      "eligible_count": 73,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1016",
+        "train_0715",
+        "train_0629"
+      ]
+    },
+    {
+      "id": "train_0192",
+      "mode": "gold",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "smart_home.climate_set": "selected"
+      },
+      "eligible_count": 158,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0373",
+        "train_0275",
+        "train_0606"
+      ]
+    },
+    {
+      "id": "train_0192",
+      "mode": "audio",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "smart_home.climate_set": "selected"
+      },
+      "eligible_count": 158,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0227",
+        "train_0140",
+        "train_0606"
+      ]
+    },
+    {
+      "id": "train_0679",
+      "mode": "gold",
+      "categories": {
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 100,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0085",
+        "train_0668",
+        "train_1505"
+      ]
+    },
+    {
+      "id": "train_0679",
+      "mode": "audio",
+      "categories": {
+        "ride_hailing.book": "unselected"
+      },
+      "eligible_count": 100,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0887",
+        "train_0588",
+        "train_0653"
+      ]
+    },
+    {
+      "id": "train_1709",
+      "mode": "gold",
+      "categories": {
+        "home_automation.delete_rule": "selected",
+        "chat_ott.send_message": "unselected",
+        "chat_ott.list_chats": "unselected"
+      },
+      "eligible_count": 129,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1256",
+        "train_1091",
+        "train_1097"
+      ]
+    },
+    {
+      "id": "train_1709",
+      "mode": "audio",
+      "categories": {
+        "home_automation.delete_rule": "selected",
+        "chat_ott.send_message": "unselected",
+        "chat_ott.list_chats": "unselected"
+      },
+      "eligible_count": 129,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1256",
+        "train_0459",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_1721",
+      "mode": "gold",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 98,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0123",
+        "train_0272",
+        "train_1384"
+      ]
+    },
+    {
+      "id": "train_1721",
+      "mode": "audio",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 98,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0182",
+        "train_0255",
+        "train_0272"
+      ]
+    },
+    {
+      "id": "train_1618",
+      "mode": "gold",
+      "categories": {
+        "home_security.list_alerts": "selected",
+        "door_lock.list_locks": "selected",
+        "door_lock.set_lock": "selected"
+      },
+      "eligible_count": 133,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1286",
+        "train_0449",
+        "train_0669"
+      ]
+    },
+    {
+      "id": "train_1618",
+      "mode": "audio",
+      "categories": {
+        "home_security.list_alerts": "selected",
+        "door_lock.list_locks": "selected",
+        "door_lock.set_lock": "selected"
+      },
+      "eligible_count": 133,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0449",
+        "train_1286",
+        "train_0669"
+      ]
+    },
+    {
+      "id": "train_0092",
+      "mode": "gold",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 149,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_0092",
+      "mode": "audio",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 149,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_0264",
+      "mode": "gold",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "smart_home.climate_set": "selected"
+      },
+      "eligible_count": 174,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0329",
+        "train_0140",
+        "train_0533"
+      ]
+    },
+    {
+      "id": "train_0264",
+      "mode": "audio",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "smart_home.climate_set": "selected"
+      },
+      "eligible_count": 174,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0329",
+        "train_0140",
+        "train_0533"
+      ]
+    },
+    {
+      "id": "train_0172",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "unselected",
+        "sys.ask_missing_info": "unselected",
+        "calendar.cancel_event": "unselected",
+        "weather.get_forecast": "selected",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 200,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0128",
+        "train_0002",
+        "train_0154"
+      ]
+    },
+    {
+      "id": "train_1736",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "household_chores.list_chores": "selected"
+      },
+      "eligible_count": 132,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1417",
+        "train_1116",
+        "train_0565"
+      ]
+    },
+    {
+      "id": "train_1736",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "household_chores.list_chores": "selected"
+      },
+      "eligible_count": 132,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1169",
+        "train_1417",
+        "train_0532"
+      ]
+    },
+    {
+      "id": "train_1628",
+      "mode": "gold",
+      "categories": {
+        "email.send": "absent_bank",
+        "weather.get_forecast": "unselected",
+        "contacts.search": "unselected"
+      },
+      "eligible_count": 133,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1318",
+        "train_0937",
+        "train_1116"
+      ]
+    },
+    {
+      "id": "train_1628",
+      "mode": "audio",
+      "categories": {
+        "email.send": "absent_bank",
+        "weather.get_forecast": "selected",
+        "contacts.search": "unselected"
+      },
+      "eligible_count": 133,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0937",
+        "train_1067",
+        "train_0008"
+      ]
+    },
+    {
+      "id": "train_1529",
+      "mode": "gold",
+      "categories": {
+        "library.reserve": "selected"
+      },
+      "eligible_count": 96,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0626",
+        "train_0634",
+        "train_0710"
+      ]
+    },
+    {
+      "id": "train_1529",
+      "mode": "audio",
+      "categories": {
+        "library.reserve": "selected"
+      },
+      "eligible_count": 96,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0634",
+        "train_0626",
+        "train_1169"
+      ]
+    },
+    {
+      "id": "train_0035",
+      "mode": "gold",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected"
+      },
+      "eligible_count": 102,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0047",
+        "train_0405",
+        "train_0019"
+      ]
+    },
+    {
+      "id": "train_0035",
+      "mode": "audio",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected"
+      },
+      "eligible_count": 102,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0559",
+        "train_0490",
+        "train_0443"
+      ]
+    },
+    {
+      "id": "train_1427",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "smart_home.fan_set": "selected"
+      },
+      "eligible_count": 134,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0904",
+        "train_0036",
+        "train_0329"
+      ]
+    },
+    {
+      "id": "train_1427",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "smart_home.fan_set": "unselected"
+      },
+      "eligible_count": 134,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0741",
+        "train_0329",
+        "train_0587"
+      ]
+    },
+    {
+      "id": "train_1274",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "unselected",
+        "smart_home.light_set": "unselected",
+        "ride_hailing.get_ride": "selected"
+      },
+      "eligible_count": 164,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1505",
+        "train_1097",
+        "train_1397"
+      ]
+    },
+    {
+      "id": "train_1274",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "unselected",
+        "smart_home.light_set": "unselected",
+        "ride_hailing.get_ride": "selected"
+      },
+      "eligible_count": 164,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1505",
+        "train_1097",
+        "train_0997"
+      ]
+    },
+    {
+      "id": "train_0203",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 218,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0317"
+      ]
+    },
+    {
+      "id": "train_0203",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 218,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0151",
+        "train_0317",
+        "train_0112"
+      ]
+    },
+    {
+      "id": "train_1389",
+      "mode": "gold",
+      "categories": {
+        "alarm.update": "selected",
+        "chat_ott.send_message": "unselected",
+        "chat_ott.list_chats": "unselected"
+      },
+      "eligible_count": 147,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0008",
+        "train_0278",
+        "train_0559"
+      ]
+    },
+    {
+      "id": "train_1389",
+      "mode": "audio",
+      "categories": {
+        "alarm.update": "unselected",
+        "chat_ott.send_message": "unselected",
+        "chat_ott.list_chats": "unselected"
+      },
+      "eligible_count": 147,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1244",
+        "train_0008",
+        "train_0559"
+      ]
+    },
+    {
+      "id": "train_1616",
+      "mode": "gold",
+      "categories": {
+        "home_security.acknowledge_alert": "unselected",
+        "home_security.list_alerts": "selected",
+        "contacts.search": "unselected",
+        "sms.send": "unselected"
+      },
+      "eligible_count": 108,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1381",
+        "train_0880",
+        "train_1185"
+      ]
+    },
+    {
+      "id": "train_1616",
+      "mode": "audio",
+      "categories": {
+        "home_security.acknowledge_alert": "unselected",
+        "home_security.list_alerts": "unselected",
+        "contacts.search": "unselected",
+        "sms.send": "unselected"
+      },
+      "eligible_count": 108,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0735",
+        "train_1587",
+        "train_1499"
+      ]
+    },
+    {
+      "id": "train_0883",
+      "mode": "gold",
+      "categories": {
+        "notes.append": "ineligible",
+        "notes.list": "unselected"
+      },
+      "eligible_count": 172,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0902",
+        "train_1294",
+        "train_1019"
+      ]
+    },
+    {
+      "id": "train_0883",
+      "mode": "audio",
+      "categories": {
+        "notes.append": "ineligible",
+        "notes.list": "outside_top32"
+      },
+      "eligible_count": 172,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0486",
+        "train_0803",
+        "train_0993"
+      ]
+    },
+    {
+      "id": "train_0226",
+      "mode": "gold",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 192,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0230",
+        "train_0049",
+        "train_0798"
+      ]
+    },
+    {
+      "id": "train_0226",
+      "mode": "audio",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 192,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0230",
+        "train_0049",
+        "train_0798"
+      ]
+    },
+    {
+      "id": "train_0001",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "unselected",
+        "calendar.update_event": "unselected",
+        "sms.send": "ineligible",
+        "weather.get_forecast": "selected",
+        "calendar.list_events": "unselected"
+      },
+      "eligible_count": 195,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0082",
+        "train_0008",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_0001",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "unselected",
+        "calendar.update_event": "unselected",
+        "sms.send": "ineligible",
+        "weather.get_forecast": "selected",
+        "calendar.list_events": "unselected"
+      },
+      "eligible_count": 195,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0082",
+        "train_0008",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_1266",
+      "mode": "gold",
+      "categories": {
+        "maps.save_place": "unselected",
+        "loyalty.list_vouchers": "selected",
+        "maps.search_place": "unselected"
+      },
+      "eligible_count": 64,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1025",
+        "train_0634",
+        "train_0534"
+      ]
+    },
+    {
+      "id": "train_1266",
+      "mode": "audio",
+      "categories": {
+        "maps.save_place": "unselected",
+        "loyalty.list_vouchers": "selected",
+        "maps.search_place": "unselected"
+      },
+      "eligible_count": 64,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1025",
+        "train_0634",
+        "train_0534"
+      ]
+    },
+    {
+      "id": "train_1716",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "selected",
+        "household_chores.list_chores": "selected"
+      },
+      "eligible_count": 148,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1188",
+        "train_0624",
+        "train_0828"
+      ]
+    },
+    {
+      "id": "train_1716",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "unselected",
+        "household_chores.list_chores": "selected"
+      },
+      "eligible_count": 148,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0624",
+        "train_1417",
+        "train_1116"
+      ]
+    },
+    {
+      "id": "train_1634",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "loyalty.get_points": "selected"
+      },
+      "eligible_count": 122,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1360",
+        "train_0920",
+        "train_1310"
+      ]
+    },
+    {
+      "id": "train_1634",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "loyalty.get_points": "selected"
+      },
+      "eligible_count": 122,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0920",
+        "train_1310",
+        "train_1360"
+      ]
+    },
+    {
+      "id": "train_0194",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "unselected",
+        "calendar.update_event": "selected",
+        "alarm.create": "unselected",
+        "sms.send": "ineligible",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 176,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0026",
+        "train_0040",
+        "train_0326"
+      ]
+    },
+    {
+      "id": "train_0194",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "unselected",
+        "calendar.update_event": "selected",
+        "alarm.create": "unselected",
+        "sms.send": "ineligible",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 176,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0026",
+        "train_0040",
+        "train_0326"
+      ]
+    },
+    {
+      "id": "train_0971",
+      "mode": "gold",
+      "categories": {
+        "loyalty.get_points": "selected",
+        "alarm.create": "unselected",
+        "loyalty.redeem": "selected"
+      },
+      "eligible_count": 141,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1208",
+        "train_1310",
+        "train_0920"
+      ]
+    },
+    {
+      "id": "train_0971",
+      "mode": "audio",
+      "categories": {
+        "loyalty.get_points": "selected",
+        "alarm.create": "unselected",
+        "loyalty.redeem": "selected"
+      },
+      "eligible_count": 141,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1310",
+        "train_1208",
+        "train_0920"
+      ]
+    },
+    {
+      "id": "train_1670",
+      "mode": "gold",
+      "categories": {
+        "news.save": "unselected",
+        "news.search": "selected"
+      },
+      "eligible_count": 121,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0879",
+        "train_0506",
+        "train_0513"
+      ]
+    },
+    {
+      "id": "train_1670",
+      "mode": "audio",
+      "categories": {
+        "news.save": "unselected",
+        "news.search": "selected"
+      },
+      "eligible_count": 121,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0647",
+        "train_1351",
+        "train_0879"
+      ]
+    },
+    {
+      "id": "train_0307",
+      "mode": "gold",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "smart_home.climate_set": "unselected"
+      },
+      "eligible_count": 134,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0202",
+        "train_0159",
+        "train_0036"
+      ]
+    },
+    {
+      "id": "train_0307",
+      "mode": "audio",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "smart_home.climate_set": "unselected"
+      },
+      "eligible_count": 134,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0202",
+        "train_0159",
+        "train_0036"
+      ]
+    },
+    {
+      "id": "train_0369",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 183,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0269",
+        "train_0243",
+        "train_0068"
+      ]
+    },
+    {
+      "id": "train_0369",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 183,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0086",
+        "train_0269",
+        "train_0068"
+      ]
+    },
+    {
+      "id": "train_1711",
+      "mode": "gold",
+      "categories": {
+        "bike_rental.reserve": "selected",
+        "bike_rental.find_bikes": "selected"
+      },
+      "eligible_count": 126,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0554",
+        "train_1403",
+        "train_1156"
+      ]
+    },
+    {
+      "id": "train_1711",
+      "mode": "audio",
+      "categories": {
+        "bike_rental.reserve": "unselected",
+        "bike_rental.find_bikes": "unselected"
+      },
+      "eligible_count": 126,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1097",
+        "train_0002",
+        "train_0910"
+      ]
+    },
+    {
+      "id": "train_1608",
+      "mode": "gold",
+      "categories": {
+        "alarm.update": "selected",
+        "alarm.list": "selected",
+        "weather.get_forecast": "selected"
+      },
+      "eligible_count": 190,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0008",
+        "train_0278",
+        "train_0248"
+      ]
+    },
+    {
+      "id": "train_1608",
+      "mode": "audio",
+      "categories": {
+        "alarm.update": "unselected",
+        "alarm.list": "unselected",
+        "weather.get_forecast": "selected"
+      },
+      "eligible_count": 190,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0176",
+        "train_0295",
+        "train_0611"
+      ]
+    },
+    {
+      "id": "train_1704",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "phone.recent_calls": "absent_bank",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 128,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0919",
+        "train_0824",
+        "train_0760"
+      ]
+    },
+    {
+      "id": "train_1704",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "phone.recent_calls": "absent_bank",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 128,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0824",
+        "train_0565",
+        "train_0907"
+      ]
+    },
+    {
+      "id": "train_0333",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 181,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ]
+    },
+    {
+      "id": "train_0333",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 181,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0064",
+        "train_0112",
+        "train_0151"
+      ]
+    },
+    {
+      "id": "train_1748",
+      "mode": "gold",
+      "categories": {
+        "home_automation.list_rules": "unselected",
+        "home_automation.create_rule": "selected"
+      },
+      "eligible_count": 122,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0731",
+        "train_0771",
+        "train_0543"
+      ]
+    },
+    {
+      "id": "train_1748",
+      "mode": "audio",
+      "categories": {
+        "home_automation.list_rules": "unselected",
+        "home_automation.create_rule": "selected"
+      },
+      "eligible_count": 122,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0771",
+        "train_0653",
+        "train_0938"
+      ]
+    },
+    {
+      "id": "train_1712",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "bike_rental.find_bikes": "selected"
+      },
+      "eligible_count": 130,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1543",
+        "train_1403",
+        "train_0043"
+      ]
+    },
+    {
+      "id": "train_1712",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "bike_rental.find_bikes": "selected"
+      },
+      "eligible_count": 130,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1543",
+        "train_1403",
+        "train_0019"
+      ]
+    },
+    {
+      "id": "train_0445",
+      "mode": "gold",
+      "categories": {},
+      "eligible_count": 59,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0531",
+        "train_0459",
+        "train_0532"
+      ]
+    },
+    {
+      "id": "train_0445",
+      "mode": "audio",
+      "categories": {},
+      "eligible_count": 59,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0531",
+        "train_0459",
+        "train_0532"
+      ]
+    },
+    {
+      "id": "train_0377",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "selected",
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 191,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0076",
+        "train_0193",
+        "train_1242"
+      ]
+    },
+    {
+      "id": "train_0377",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "selected",
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 191,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0076",
+        "train_0193",
+        "train_0606"
+      ]
+    },
+    {
+      "id": "train_0105",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "selected",
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 179,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0193",
+        "train_0076",
+        "train_1505"
+      ]
+    },
+    {
+      "id": "train_0105",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "selected",
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 179,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0193",
+        "train_0076",
+        "train_0532"
+      ]
+    },
+    {
+      "id": "train_0111",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "selected",
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 209,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0193",
+        "train_0085",
+        "train_0606"
+      ]
+    },
+    {
+      "id": "train_0111",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "selected",
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 209,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0193",
+        "train_0085",
+        "train_0006"
+      ]
+    },
+    {
+      "id": "train_1475",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 90,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0925",
+        "train_0625",
+        "train_1557"
+      ]
+    },
+    {
+      "id": "train_1475",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 90,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0625",
+        "train_0925",
+        "train_0559"
+      ]
+    },
+    {
+      "id": "train_0393",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 141,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0269",
+        "train_0152",
+        "train_0345"
+      ]
+    },
+    {
+      "id": "train_0393",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 141,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0269",
+        "train_0859",
+        "train_0345"
+      ]
+    },
+    {
+      "id": "train_0290",
+      "mode": "gold",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected"
+      },
+      "eligible_count": 144,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0014",
+        "train_0202",
+        "train_0036"
+      ]
+    },
+    {
+      "id": "train_0290",
+      "mode": "audio",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected"
+      },
+      "eligible_count": 144,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0014",
+        "train_0202",
+        "train_0036"
+      ]
+    },
+    {
+      "id": "train_0209",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 226,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0151",
+        "train_0112",
+        "train_0317"
+      ]
+    },
+    {
+      "id": "train_0209",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 226,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0151",
+        "train_0112",
+        "train_0064"
+      ]
+    },
+    {
+      "id": "train_0292",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "selected",
+        "calendar.update_event": "unselected",
+        "alarm.create": "selected",
+        "sms.send": "ineligible",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 206,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0800",
+        "train_0176",
+        "train_0363"
+      ]
+    },
+    {
+      "id": "train_0292",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "unselected",
+        "calendar.update_event": "unselected",
+        "alarm.create": "selected",
+        "sms.send": "ineligible",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 206,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0800",
+        "train_0008",
+        "train_0028"
+      ]
+    },
+    {
+      "id": "train_1735",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "music.list_tracks": "selected"
+      },
+      "eligible_count": 142,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0490",
+        "train_0625",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_1735",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "music.list_tracks": "selected"
+      },
+      "eligible_count": 142,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0490",
+        "train_1067",
+        "train_0625"
+      ]
+    },
+    {
+      "id": "train_0323",
+      "mode": "gold",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 162,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0798"
+      ]
+    },
+    {
+      "id": "train_0323",
+      "mode": "audio",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 162,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0032",
+        "train_0163",
+        "train_0798"
+      ]
+    },
+    {
+      "id": "train_0084",
+      "mode": "gold",
+      "categories": {
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 183,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0193",
+        "train_0085",
+        "train_1242"
+      ]
+    },
+    {
+      "id": "train_0084",
+      "mode": "audio",
+      "categories": {
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 183,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0193",
+        "train_0085",
+        "train_1242"
+      ]
+    },
+    {
+      "id": "train_0397",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 164,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0217",
+        "train_1076",
+        "train_0047"
+      ]
+    },
+    {
+      "id": "train_0397",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 164,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0217",
+        "train_0798",
+        "train_0047"
+      ]
+    },
+    {
+      "id": "train_1652",
+      "mode": "gold",
+      "categories": {
+        "music.play": "selected",
+        "alarm.delete": "selected"
+      },
+      "eligible_count": 105,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0925",
+        "train_0611",
+        "train_0278"
+      ]
+    },
+    {
+      "id": "train_1652",
+      "mode": "audio",
+      "categories": {
+        "music.play": "selected",
+        "alarm.delete": "unselected"
+      },
+      "eligible_count": 105,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0925",
+        "train_0611",
+        "train_0711"
+      ]
+    },
+    {
+      "id": "train_1599",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "learning.list_courses": "selected"
+      },
+      "eligible_count": 137,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1502",
+        "train_1006",
+        "train_1386"
+      ]
+    },
+    {
+      "id": "train_1599",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "learning.list_courses": "unselected"
+      },
+      "eligible_count": 137,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1502",
+        "train_1080",
+        "train_0606"
+      ]
+    },
+    {
+      "id": "train_1320",
+      "mode": "gold",
+      "categories": {
+        "smart_home.climate_set": "selected",
+        "shopping_list.remove": "unselected"
+      },
+      "eligible_count": 167,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0533",
+        "train_0329",
+        "train_0275"
+      ]
+    },
+    {
+      "id": "train_1320",
+      "mode": "audio",
+      "categories": {
+        "smart_home.climate_set": "unselected",
+        "shopping_list.remove": "outside_top32"
+      },
+      "eligible_count": 167,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0606",
+        "train_0896",
+        "train_1453"
+      ]
+    },
+    {
+      "id": "train_1219",
+      "mode": "gold",
+      "categories": {
+        "library.reserve": "selected",
+        "library.search": "selected"
+      },
+      "eligible_count": 105,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0442",
+        "train_1411",
+        "train_0626"
+      ]
+    },
+    {
+      "id": "train_1219",
+      "mode": "audio",
+      "categories": {
+        "library.reserve": "selected",
+        "library.search": "selected"
+      },
+      "eligible_count": 105,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1411",
+        "train_0442",
+        "train_0788"
+      ]
+    },
+    {
+      "id": "train_0280",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 186,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0047",
+        "train_0042",
+        "train_1154"
+      ]
+    },
+    {
+      "id": "train_0280",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "smart_home.get_status": "unselected",
+        "smart_home.light_set": "unselected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 186,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0446",
+        "train_1505",
+        "train_0859"
+      ]
+    },
+    {
+      "id": "train_1720",
+      "mode": "gold",
+      "categories": {
+        "home_automation.delete_rule": "selected",
+        "home_automation.list_rules": "selected"
+      },
+      "eligible_count": 145,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1256",
+        "train_0731",
+        "train_0803"
+      ]
+    },
+    {
+      "id": "train_1720",
+      "mode": "audio",
+      "categories": {
+        "home_automation.delete_rule": "selected",
+        "home_automation.list_rules": "selected"
+      },
+      "eligible_count": 145,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0803",
+        "train_1256",
+        "train_0731"
+      ]
+    },
+    {
+      "id": "train_0012",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "selected",
+        "banking.list_beneficiaries": "selected",
+        "banking.get_balance": "selected",
+        "ewallet.topup_mobile": "selected",
+        "banking.transfer": "selected"
+      },
+      "eligible_count": 194,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0030",
+        "train_1367",
+        "train_0891"
+      ]
+    },
+    {
+      "id": "train_0012",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "selected",
+        "banking.list_beneficiaries": "selected",
+        "banking.get_balance": "selected",
+        "ewallet.topup_mobile": "selected",
+        "banking.transfer": "selected"
+      },
+      "eligible_count": 194,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0030",
+        "train_1367",
+        "train_1518"
+      ]
+    },
+    {
+      "id": "train_1214",
+      "mode": "gold",
+      "categories": {
+        "learning.schedule_lesson": "selected",
+        "tasks.list": "ineligible"
+      },
+      "eligible_count": 76,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1006",
+        "train_1097",
+        "train_1359"
+      ]
+    },
+    {
+      "id": "train_1214",
+      "mode": "audio",
+      "categories": {
+        "learning.schedule_lesson": "selected",
+        "tasks.list": "ineligible"
+      },
+      "eligible_count": 76,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1006",
+        "train_1097",
+        "train_1359"
+      ]
+    },
+    {
+      "id": "train_1362",
+      "mode": "gold",
+      "categories": {
+        "chat_ott.call": "selected",
+        "chat_ott.list_chats": "selected"
+      },
+      "eligible_count": 96,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0919",
+        "train_0532",
+        "train_0823"
+      ]
+    },
+    {
+      "id": "train_1362",
+      "mode": "audio",
+      "categories": {
+        "chat_ott.call": "selected",
+        "chat_ott.list_chats": "selected"
+      },
+      "eligible_count": 96,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0823",
+        "train_0919",
+        "train_0606"
+      ]
+    },
+    {
+      "id": "train_0365",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 168,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0269",
+        "train_0243",
+        "train_0152"
+      ]
+    },
+    {
+      "id": "train_0365",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 168,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0269",
+        "train_0152",
+        "train_0345"
+      ]
+    },
+    {
+      "id": "train_1074",
+      "mode": "gold",
+      "categories": {
+        "ewallet.get_balance": "unselected",
+        "reminders.complete": "absent_bank",
+        "reminders.list": "ineligible"
+      },
+      "eligible_count": 110,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0686",
+        "train_1185",
+        "train_1522"
+      ]
+    },
+    {
+      "id": "train_1074",
+      "mode": "audio",
+      "categories": {
+        "ewallet.get_balance": "unselected",
+        "reminders.complete": "absent_bank",
+        "reminders.list": "ineligible"
+      },
+      "eligible_count": 110,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1185",
+        "train_0686",
+        "train_1010"
+      ]
+    },
+    {
+      "id": "train_1682",
+      "mode": "gold",
+      "categories": {
+        "flights.check_in": "selected"
+      },
+      "eligible_count": 135,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1012",
+        "train_0453",
+        "train_0668"
+      ]
+    },
+    {
+      "id": "train_1682",
+      "mode": "audio",
+      "categories": {
+        "flights.check_in": "selected"
+      },
+      "eligible_count": 135,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1012",
+        "train_0428",
+        "train_0740"
+      ]
+    },
+    {
+      "id": "train_0378",
+      "mode": "gold",
+      "categories": {},
+      "eligible_count": 187,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0154",
+        "train_0128",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_0378",
+      "mode": "audio",
+      "categories": {},
+      "eligible_count": 187,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0176",
+        "train_0295",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_0972",
+      "mode": "gold",
+      "categories": {
+        "exchange_rate.get_rate": "ineligible",
+        "ride_hailing.book": "ineligible"
+      },
+      "eligible_count": 158,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1505",
+        "train_1097",
+        "train_0997"
+      ]
+    },
+    {
+      "id": "train_0972",
+      "mode": "audio",
+      "categories": {
+        "exchange_rate.get_rate": "ineligible",
+        "ride_hailing.book": "ineligible"
+      },
+      "eligible_count": 158,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1505",
+        "train_1167",
+        "train_0632"
+      ]
+    },
+    {
+      "id": "train_1733",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 111,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0668",
+        "train_0453",
+        "train_0894"
+      ]
+    },
+    {
+      "id": "train_1733",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 111,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0668",
+        "train_0529",
+        "train_0894"
+      ]
+    },
+    {
+      "id": "train_0257",
+      "mode": "gold",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 186,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_0019"
+      ]
+    },
+    {
+      "id": "train_0257",
+      "mode": "audio",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 186,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_0654"
+      ]
+    },
+    {
+      "id": "train_1661",
+      "mode": "gold",
+      "categories": {},
+      "eligible_count": 146,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1300",
+        "train_1080",
+        "train_1067"
+      ]
+    },
+    {
+      "id": "train_1661",
+      "mode": "audio",
+      "categories": {},
+      "eligible_count": 146,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1300",
+        "train_1498",
+        "train_0825"
+      ]
+    },
+    {
+      "id": "train_1651",
+      "mode": "gold",
+      "categories": {
+        "household_chores.assign": "unselected",
+        "ewallet.get_balance": "selected",
+        "household_chores.list_chores": "unselected"
+      },
+      "eligible_count": 95,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0196",
+        "train_0287",
+        "train_0006"
+      ]
+    },
+    {
+      "id": "train_1651",
+      "mode": "audio",
+      "categories": {
+        "household_chores.assign": "selected",
+        "ewallet.get_balance": "selected",
+        "household_chores.list_chores": "selected"
+      },
+      "eligible_count": 95,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0196",
+        "train_1329",
+        "train_0006"
+      ]
+    },
+    {
+      "id": "train_0390",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "reminders.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 191,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0336",
+        "train_0153",
+        "train_0162"
+      ]
+    },
+    {
+      "id": "train_0390",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "reminders.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 191,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0336",
+        "train_0153",
+        "train_0162"
+      ]
+    },
+    {
+      "id": "train_0165",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "unselected",
+        "sms.send": "ineligible",
+        "calendar.cancel_event": "unselected",
+        "weather.get_forecast": "selected",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 218,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0176",
+        "train_0128",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_0165",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "unselected",
+        "sms.send": "ineligible",
+        "calendar.cancel_event": "unselected",
+        "weather.get_forecast": "selected",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 218,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0176",
+        "train_0128",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_0376",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.list_bills": "selected",
+        "bill_payment.pay": "selected"
+      },
+      "eligible_count": 179,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0190",
+        "train_1395",
+        "train_0892"
+      ]
+    },
+    {
+      "id": "train_0376",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.list_bills": "selected",
+        "bill_payment.pay": "selected"
+      },
+      "eligible_count": 179,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0190",
+        "train_1395",
+        "train_0892"
+      ]
+    },
+    {
+      "id": "train_0262",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 154,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0345",
+        "train_0152",
+        "train_0042"
+      ]
+    },
+    {
+      "id": "train_0262",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 154,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0341",
+        "train_0345",
+        "train_0625"
+      ]
+    },
+    {
+      "id": "train_0119",
+      "mode": "gold",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 198,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0416"
+      ]
+    },
+    {
+      "id": "train_0119",
+      "mode": "audio",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 198,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0416"
+      ]
+    },
+    {
+      "id": "train_0135",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected"
+      },
+      "eligible_count": 146,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0269",
+        "train_0859",
+        "train_0068"
+      ]
+    },
+    {
+      "id": "train_0135",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected"
+      },
+      "eligible_count": 146,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0859",
+        "train_0269",
+        "train_0125"
+      ]
+    },
+    {
+      "id": "train_1317",
+      "mode": "gold",
+      "categories": {
+        "lottery.check_ticket": "ineligible",
+        "ride_hailing.book": "ineligible"
+      },
+      "eligible_count": 88,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1546",
+        "train_0634",
+        "train_1242"
+      ]
+    },
+    {
+      "id": "train_1317",
+      "mode": "audio",
+      "categories": {
+        "lottery.check_ticket": "ineligible",
+        "ride_hailing.book": "ineligible"
+      },
+      "eligible_count": 88,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0825",
+        "train_1546",
+        "train_0634"
+      ]
+    },
+    {
+      "id": "train_1591",
+      "mode": "gold",
+      "categories": {
+        "appliances.list": "selected"
+      },
+      "eligible_count": 153,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0486",
+        "train_1397",
+        "train_1076"
+      ]
+    },
+    {
+      "id": "train_1591",
+      "mode": "audio",
+      "categories": {
+        "appliances.list": "selected"
+      },
+      "eligible_count": 153,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0486",
+        "train_1397",
+        "train_0825"
+      ]
+    },
+    {
+      "id": "train_1753",
+      "mode": "gold",
+      "categories": {
+        "tasks.add": "unselected",
+        "gold_price.get_price": "selected"
+      },
+      "eligible_count": 115,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0125",
+        "train_1412",
+        "train_0006"
+      ]
+    },
+    {
+      "id": "train_1753",
+      "mode": "audio",
+      "categories": {
+        "tasks.add": "unselected",
+        "gold_price.get_price": "selected"
+      },
+      "eligible_count": 115,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0125",
+        "train_0532",
+        "train_0182"
+      ]
+    },
+    {
+      "id": "train_0071",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 177,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0268",
+        "train_0363",
+        "train_0152"
+      ]
+    },
+    {
+      "id": "train_0071",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 177,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0654",
+        "train_0363",
+        "train_0752"
+      ]
+    },
+    {
+      "id": "train_0325",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 197,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ]
+    },
+    {
+      "id": "train_0325",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 197,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ]
+    },
+    {
+      "id": "train_1749",
+      "mode": "gold",
+      "categories": {
+        "household_chores.assign": "selected",
+        "household_chores.list_chores": "selected"
+      },
+      "eligible_count": 154,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1417",
+        "train_1329",
+        "train_0890"
+      ]
+    },
+    {
+      "id": "train_1749",
+      "mode": "audio",
+      "categories": {
+        "household_chores.assign": "selected",
+        "household_chores.list_chores": "selected"
+      },
+      "eligible_count": 154,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1417",
+        "train_0890",
+        "train_0624"
+      ]
+    },
+    {
+      "id": "train_1617",
+      "mode": "gold",
+      "categories": {
+        "home_security.acknowledge_alert": "selected",
+        "home_security.get_camera": "selected",
+        "home_security.list_alerts": "selected"
+      },
+      "eligible_count": 139,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1566",
+        "train_1381",
+        "train_0526"
+      ]
+    },
+    {
+      "id": "train_1617",
+      "mode": "audio",
+      "categories": {
+        "home_security.acknowledge_alert": "selected",
+        "home_security.get_camera": "selected",
+        "home_security.list_alerts": "selected"
+      },
+      "eligible_count": 139,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1566",
+        "train_1286",
+        "train_1023"
+      ]
+    },
+    {
+      "id": "train_1332",
+      "mode": "gold",
+      "categories": {
+        "email.read": "absent_bank"
+      },
+      "eligible_count": 115,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0919",
+        "train_1135",
+        "train_0692"
+      ]
+    },
+    {
+      "id": "train_1332",
+      "mode": "audio",
+      "categories": {
+        "email.read": "absent_bank"
+      },
+      "eligible_count": 115,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0919",
+        "train_0780",
+        "train_0686"
+      ]
+    },
+    {
+      "id": "train_0240",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 160,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0363",
+        "train_0268",
+        "train_0152"
+      ]
+    },
+    {
+      "id": "train_0240",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 160,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0363",
+        "train_0425",
+        "train_0268"
+      ]
+    },
+    {
+      "id": "train_0265",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 190,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0314",
+        "train_0336",
+        "train_0004"
+      ]
+    },
+    {
+      "id": "train_0265",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "contacts.search": "unselected"
+      },
+      "eligible_count": 190,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0004",
+        "train_0047",
+        "train_0632"
+      ]
+    },
+    {
+      "id": "train_0309",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.list_bills": "selected",
+        "bill_payment.pay": "selected"
+      },
+      "eligible_count": 145,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0949",
+        "train_1438",
+        "train_1395"
+      ]
+    },
+    {
+      "id": "train_0309",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.list_bills": "selected",
+        "bill_payment.pay": "selected"
+      },
+      "eligible_count": 145,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1438",
+        "train_1395",
+        "train_0949"
+      ]
+    },
+    {
+      "id": "train_0412",
+      "mode": "gold",
+      "categories": {
+        "ewallet.transfer": "selected",
+        "ewallet.topup_mobile": "selected",
+        "bill_payment.list_bills": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 157,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1367",
+        "train_0059",
+        "train_0891"
+      ]
+    },
+    {
+      "id": "train_0412",
+      "mode": "audio",
+      "categories": {
+        "ewallet.transfer": "selected",
+        "ewallet.topup_mobile": "unselected",
+        "bill_payment.list_bills": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 157,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0665",
+        "train_0798",
+        "train_0059"
+      ]
+    },
+    {
+      "id": "train_0186",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "unselected",
+        "calendar.update_event": "selected",
+        "alarm.create": "unselected",
+        "sms.send": "ineligible",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 147,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0326",
+        "train_0026",
+        "train_0040"
+      ]
+    },
+    {
+      "id": "train_0186",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "unselected",
+        "calendar.update_event": "selected",
+        "alarm.create": "unselected",
+        "sms.send": "ineligible",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 147,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0326",
+        "train_0026",
+        "train_0040"
+      ]
+    },
+    {
+      "id": "train_0360",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected"
+      },
+      "eligible_count": 178,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0314",
+        "train_0031",
+        "train_0066"
+      ]
+    },
+    {
+      "id": "train_0360",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 178,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0031",
+        "train_0066",
+        "train_0061"
+      ]
+    },
+    {
+      "id": "train_1414",
+      "mode": "gold",
+      "categories": {
+        "medication.remove": "outside_top32",
+        "medication.add": "absent_bank",
+        "video_meeting.join": "unselected"
+      },
+      "eligible_count": 155,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1287",
+        "train_1510",
+        "train_0938"
+      ]
+    },
+    {
+      "id": "train_1414",
+      "mode": "audio",
+      "categories": {
+        "medication.remove": "outside_top32",
+        "medication.add": "absent_bank",
+        "video_meeting.join": "unselected"
+      },
+      "eligible_count": 155,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0708",
+        "train_1518",
+        "train_1510"
+      ]
+    },
+    {
+      "id": "train_0025",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "unselected",
+        "sys.ask_missing_info": "unselected",
+        "calendar.cancel_event": "selected",
+        "weather.get_forecast": "selected",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 228,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0037"
+      ]
+    },
+    {
+      "id": "train_0025",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "unselected",
+        "sys.ask_missing_info": "outside_top32",
+        "calendar.cancel_event": "unselected",
+        "weather.get_forecast": "selected",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 228,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0008"
+      ]
+    },
+    {
+      "id": "train_0204",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 238,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ]
+    },
+    {
+      "id": "train_0204",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 238,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0317"
+      ]
+    },
+    {
+      "id": "train_0399",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "selected"
+      },
+      "eligible_count": 157,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0066",
+        "train_0061",
+        "train_0301"
+      ]
+    },
+    {
+      "id": "train_0399",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "selected"
+      },
+      "eligible_count": 157,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1522",
+        "train_0301",
+        "train_0895"
+      ]
+    },
+    {
+      "id": "train_0392",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 184,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0363",
+        "train_0268",
+        "train_0425"
+      ]
+    },
+    {
+      "id": "train_0392",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 184,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0363",
+        "train_0425",
+        "train_0243"
+      ]
+    },
+    {
+      "id": "train_1641",
+      "mode": "gold",
+      "categories": {
+        "calendar.list_events": "selected",
+        "calendar.create_event": "selected"
+      },
+      "eligible_count": 119,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0896",
+        "train_0823",
+        "train_0583"
+      ]
+    },
+    {
+      "id": "train_1641",
+      "mode": "audio",
+      "categories": {
+        "calendar.list_events": "selected",
+        "calendar.create_event": "selected"
+      },
+      "eligible_count": 119,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0823",
+        "train_0896",
+        "train_1502"
+      ]
+    },
+    {
+      "id": "train_1184",
+      "mode": "gold",
+      "categories": {
+        "ewallet.get_balance": "unselected",
+        "home_security.arm": "selected"
+      },
+      "eligible_count": 110,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1078",
+        "train_1381",
+        "train_1023"
+      ]
+    },
+    {
+      "id": "train_1184",
+      "mode": "audio",
+      "categories": {
+        "ewallet.get_balance": "outside_top32",
+        "home_security.arm": "selected"
+      },
+      "eligible_count": 110,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1078",
+        "train_1381",
+        "train_1023"
+      ]
+    },
+    {
+      "id": "train_0716",
+      "mode": "gold",
+      "categories": {
+        "appliances.start_cycle": "selected"
+      },
+      "eligible_count": 89,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0888",
+        "train_0486",
+        "train_1512"
+      ]
+    },
+    {
+      "id": "train_0716",
+      "mode": "audio",
+      "categories": {
+        "appliances.start_cycle": "selected"
+      },
+      "eligible_count": 89,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0888",
+        "train_0486",
+        "train_1512"
+      ]
+    },
+    {
+      "id": "train_0288",
+      "mode": "gold",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 226,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1016",
+        "train_0788"
+      ]
+    },
+    {
+      "id": "train_0288",
+      "mode": "audio",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 226,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1016",
+        "train_0788"
+      ]
+    },
+    {
+      "id": "train_0244",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 145,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0363",
+        "train_0425",
+        "train_0243"
+      ]
+    },
+    {
+      "id": "train_0244",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "alarm.create": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 145,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0363",
+        "train_0652",
+        "train_0446"
+      ]
+    },
+    {
+      "id": "train_0310",
+      "mode": "gold",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 200,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_0310",
+      "mode": "audio",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 200,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_0715",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_0221",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.list_bills": "selected",
+        "bill_payment.pay": "selected"
+      },
+      "eligible_count": 176,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0190",
+        "train_0949",
+        "train_0317"
+      ]
+    },
+    {
+      "id": "train_0221",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.list_bills": "selected",
+        "bill_payment.pay": "selected"
+      },
+      "eligible_count": 176,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0190",
+        "train_1395",
+        "train_0892"
+      ]
+    },
+    {
+      "id": "train_0406",
+      "mode": "gold",
+      "categories": {
+        "calendar.list_events": "selected",
+        "weather.get_forecast": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 200,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0176",
+        "train_0154",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_0406",
+      "mode": "audio",
+      "categories": {
+        "calendar.list_events": "selected",
+        "weather.get_forecast": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 200,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0154",
+        "train_0176",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_0199",
+      "mode": "gold",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "smart_home.climate_set": "selected"
+      },
+      "eligible_count": 130,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0140",
+        "train_0275",
+        "train_0533"
+      ]
+    },
+    {
+      "id": "train_0199",
+      "mode": "audio",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "smart_home.climate_set": "selected"
+      },
+      "eligible_count": 130,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0329",
+        "train_0140",
+        "train_0533"
+      ]
+    },
+    {
+      "id": "train_0212",
+      "mode": "gold",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 179,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_0212",
+      "mode": "audio",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 179,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_0293",
+      "mode": "gold",
+      "categories": {
+        "calendar.update_event": "unselected",
+        "calendar.list_events": "selected",
+        "contacts.search": "unselected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 166,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0008",
+        "train_0154",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_0293",
+      "mode": "audio",
+      "categories": {
+        "calendar.update_event": "unselected",
+        "calendar.list_events": "selected",
+        "contacts.search": "unselected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 166,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0853",
+        "train_0295",
+        "train_0002"
+      ]
+    },
+    {
+      "id": "train_1432",
+      "mode": "gold",
+      "categories": {
+        "calculator.calculate": "ineligible"
+      },
+      "eligible_count": 112,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1502",
+        "train_1526",
+        "train_0825"
+      ]
+    },
+    {
+      "id": "train_1432",
+      "mode": "audio",
+      "categories": {
+        "calculator.calculate": "ineligible"
+      },
+      "eligible_count": 112,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1499",
+        "train_0715",
+        "train_0825"
+      ]
+    },
+    {
+      "id": "train_0188",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "selected"
+      },
+      "eligible_count": 164,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0193",
+        "train_0534",
+        "train_0031"
+      ]
+    },
+    {
+      "id": "train_0188",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "unselected"
+      },
+      "eligible_count": 164,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0634",
+        "train_1169",
+        "train_0474"
+      ]
+    },
+    {
+      "id": "train_0211",
+      "mode": "gold",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 185,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_0211",
+      "mode": "audio",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 185,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_1631",
+      "mode": "gold",
+      "categories": {
+        "household_chores.assign": "selected",
+        "calendar.create_event": "unselected"
+      },
+      "eligible_count": 137,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1417",
+        "train_0890",
+        "train_0624"
+      ]
+    },
+    {
+      "id": "train_1631",
+      "mode": "audio",
+      "categories": {
+        "household_chores.assign": "selected",
+        "calendar.create_event": "selected"
+      },
+      "eligible_count": 137,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1417",
+        "train_0896",
+        "train_0624"
+      ]
+    },
+    {
+      "id": "train_0424",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "smart_home.get_status": "unselected",
+        "smart_home.light_set": "unselected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 203,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0314",
+        "train_0082",
+        "train_0217"
+      ]
+    },
+    {
+      "id": "train_0424",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "contacts.search": "unselected"
+      },
+      "eligible_count": 203,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0047",
+        "train_0159",
+        "train_0977"
+      ]
+    },
+    {
+      "id": "train_0282",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "unselected",
+        "sys.ask_missing_info": "unselected",
+        "calendar.cancel_event": "unselected",
+        "weather.get_forecast": "selected",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 189,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0128",
+        "train_0002",
+        "train_0082"
+      ]
+    },
+    {
+      "id": "train_0282",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "unselected",
+        "sys.ask_missing_info": "unselected",
+        "calendar.cancel_event": "unselected",
+        "weather.get_forecast": "selected",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 189,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0082"
+      ]
+    },
+    {
+      "id": "train_0147",
+      "mode": "gold",
+      "categories": {
+        "chat_ott.send_message": "selected",
+        "chat_ott.list_chats": "selected"
+      },
+      "eligible_count": 211,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0648",
+        "train_0140",
+        "train_0039"
+      ]
+    },
+    {
+      "id": "train_0147",
+      "mode": "audio",
+      "categories": {
+        "chat_ott.send_message": "unselected",
+        "chat_ott.list_chats": "unselected"
+      },
+      "eligible_count": 211,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0140",
+        "train_0275",
+        "train_0428"
+      ]
+    },
+    {
+      "id": "train_1402",
+      "mode": "gold",
+      "categories": {
+        "tasks.add": "unselected",
+        "appliances.list": "selected",
+        "appliances.stop": "unselected"
+      },
+      "eligible_count": 68,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1397",
+        "train_1499",
+        "train_1076"
+      ]
+    },
+    {
+      "id": "train_1402",
+      "mode": "audio",
+      "categories": {
+        "tasks.add": "unselected",
+        "appliances.list": "selected",
+        "appliances.stop": "unselected"
+      },
+      "eligible_count": 68,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1397",
+        "train_0036",
+        "train_1076"
+      ]
+    },
+    {
+      "id": "train_0238",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "selected",
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 174,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0193",
+        "train_0076",
+        "train_0532"
+      ]
+    },
+    {
+      "id": "train_0238",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "selected",
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 174,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0193",
+        "train_0076",
+        "train_0532"
+      ]
+    },
+    {
+      "id": "train_0189",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 235,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0317"
+      ]
+    },
+    {
+      "id": "train_0189",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 235,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0112",
+        "train_0527",
+        "train_0151"
+      ]
+    },
+    {
+      "id": "train_0996",
+      "mode": "gold",
+      "categories": {
+        "smart_home.get_status": "unselected",
+        "contacts.search": "unselected",
+        "sms.send": "ineligible",
+        "smart_home.switch_set": "outside_top32",
+        "home_security.get_camera": "selected"
+      },
+      "eligible_count": 163,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1078",
+        "train_1023",
+        "train_1381"
+      ]
+    },
+    {
+      "id": "train_0996",
+      "mode": "audio",
+      "categories": {
+        "smart_home.get_status": "unselected",
+        "contacts.search": "unselected",
+        "sms.send": "ineligible",
+        "smart_home.switch_set": "outside_top32",
+        "home_security.get_camera": "selected"
+      },
+      "eligible_count": 163,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1078",
+        "train_1566",
+        "train_1023"
+      ]
+    },
+    {
+      "id": "train_0408",
+      "mode": "gold",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 155,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0411"
+      ]
+    },
+    {
+      "id": "train_0408",
+      "mode": "audio",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 155,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0163",
+        "train_0230",
+        "train_0151"
+      ]
+    },
+    {
+      "id": "train_1676",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "bill_payment.list_bills": "selected"
+      },
+      "eligible_count": 121,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0949",
+        "train_1438",
+        "train_1395"
+      ]
+    },
+    {
+      "id": "train_1676",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected",
+        "bill_payment.list_bills": "selected"
+      },
+      "eligible_count": 121,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1438",
+        "train_0949",
+        "train_1395"
+      ]
+    },
+    {
+      "id": "train_1653",
+      "mode": "gold",
+      "categories": {
+        "household_chores.assign": "selected",
+        "household_chores.list_chores": "selected"
+      },
+      "eligible_count": 152,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1417",
+        "train_1305",
+        "train_0859"
+      ]
+    },
+    {
+      "id": "train_1653",
+      "mode": "audio",
+      "categories": {
+        "household_chores.assign": "selected",
+        "household_chores.list_chores": "selected"
+      },
+      "eligible_count": 152,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1417",
+        "train_0624",
+        "train_0890"
+      ]
+    },
+    {
+      "id": "train_1537",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected"
+      },
+      "eligible_count": 140,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1249",
+        "train_0896",
+        "train_0653"
+      ]
+    },
+    {
+      "id": "train_1537",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected"
+      },
+      "eligible_count": 140,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0896",
+        "train_0653",
+        "train_1280"
+      ]
+    },
+    {
+      "id": "train_0150",
+      "mode": "gold",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 162,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_1150",
+        "train_1091"
+      ]
+    },
+    {
+      "id": "train_0150",
+      "mode": "audio",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.list_restaurants": "selected",
+        "chat_ott.list_chats": "selected",
+        "food_delivery.get_menu": "selected"
+      },
+      "eligible_count": 162,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0136",
+        "train_0775",
+        "train_0997"
+      ]
+    },
+    {
+      "id": "train_1431",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "selected",
+        "video_meeting.create": "selected"
+      },
+      "eligible_count": 152,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0606",
+        "train_0871",
+        "train_0683"
+      ]
+    },
+    {
+      "id": "train_1431",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "selected",
+        "video_meeting.create": "selected"
+      },
+      "eligible_count": 152,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0606",
+        "train_0871",
+        "train_0683"
+      ]
+    },
+    {
+      "id": "train_0379",
+      "mode": "gold",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 182,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0049",
+        "train_0230",
+        "train_0798"
+      ]
+    },
+    {
+      "id": "train_0379",
+      "mode": "audio",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 182,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0049",
+        "train_0163",
+        "train_0798"
+      ]
+    },
+    {
+      "id": "train_0256",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "unselected",
+        "calendar.update_event": "unselected",
+        "alarm.create": "selected",
+        "sms.send": "ineligible",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 196,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0028",
+        "train_0033",
+        "train_0193"
+      ]
+    },
+    {
+      "id": "train_0256",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "selected",
+        "calendar.update_event": "outside_top32",
+        "alarm.create": "unselected",
+        "sms.send": "ineligible",
+        "calendar.list_events": "unselected"
+      },
+      "eligible_count": 196,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0162",
+        "train_0287",
+        "train_0621"
+      ]
+    },
+    {
+      "id": "train_1668",
+      "mode": "gold",
+      "categories": {
+        "weather.get_forecast": "selected"
+      },
+      "eligible_count": 127,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0248",
+        "train_0611",
+        "train_0788"
+      ]
+    },
+    {
+      "id": "train_1668",
+      "mode": "audio",
+      "categories": {
+        "weather.get_forecast": "selected"
+      },
+      "eligible_count": 127,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0611",
+        "train_0788",
+        "train_0248"
+      ]
+    },
+    {
+      "id": "train_0436",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "selected",
+        "news.search": "selected"
+      },
+      "eligible_count": 96,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0537",
+        "train_0468",
+        "train_0513"
+      ]
+    },
+    {
+      "id": "train_0436",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "selected",
+        "news.search": "selected"
+      },
+      "eligible_count": 96,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0537",
+        "train_0468",
+        "train_0513"
+      ]
+    },
+    {
+      "id": "train_0070",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "selected",
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 172,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0076",
+        "train_0085",
+        "train_1505"
+      ]
+    },
+    {
+      "id": "train_0070",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "selected",
+        "calendar.list_events": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 172,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0076",
+        "train_0085",
+        "train_1505"
+      ]
+    },
+    {
+      "id": "train_1598",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 117,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1428",
+        "train_0459",
+        "train_0824"
+      ]
+    },
+    {
+      "id": "train_1598",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 117,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0248",
+        "train_0798",
+        "train_1351"
+      ]
+    },
+    {
+      "id": "train_1728",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected"
+      },
+      "eligible_count": 111,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1262",
+        "train_1127",
+        "train_1247"
+      ]
+    },
+    {
+      "id": "train_1728",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected"
+      },
+      "eligible_count": 111,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1262",
+        "train_1127",
+        "train_1247"
+      ]
+    },
+    {
+      "id": "train_0346",
+      "mode": "gold",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 142,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0163",
+        "train_0049",
+        "train_0798"
+      ]
+    },
+    {
+      "id": "train_0346",
+      "mode": "audio",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 142,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0049",
+        "train_0163",
+        "train_0798"
+      ]
+    },
+    {
+      "id": "train_1632",
+      "mode": "gold",
+      "categories": {
+        "reminders.create": "unselected",
+        "gold_price.get_price": "selected"
+      },
+      "eligible_count": 146,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1384",
+        "train_1412",
+        "train_1441"
+      ]
+    },
+    {
+      "id": "train_1632",
+      "mode": "audio",
+      "categories": {
+        "reminders.create": "unselected",
+        "gold_price.get_price": "selected"
+      },
+      "eligible_count": 146,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1384",
+        "train_1441",
+        "train_1412"
+      ]
+    },
+    {
+      "id": "train_0258",
+      "mode": "gold",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected"
+      },
+      "eligible_count": 142,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0159",
+        "train_0202",
+        "train_0036"
+      ]
+    },
+    {
+      "id": "train_0258",
+      "mode": "audio",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected"
+      },
+      "eligible_count": 142,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0096",
+        "train_0159",
+        "train_0532"
+      ]
+    },
+    {
+      "id": "train_0382",
+      "mode": "gold",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "smart_home.climate_set": "unselected"
+      },
+      "eligible_count": 145,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0159",
+        "train_0202",
+        "train_0036"
+      ]
+    },
+    {
+      "id": "train_0382",
+      "mode": "audio",
+      "categories": {
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "smart_home.climate_set": "selected"
+      },
+      "eligible_count": 145,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0329",
+        "train_0159",
+        "train_0036"
+      ]
+    },
+    {
+      "id": "train_0065",
+      "mode": "gold",
+      "categories": {
+        "contacts.search": "unselected",
+        "sys.ask_missing_info": "unselected",
+        "calendar.cancel_event": "selected",
+        "weather.get_forecast": "selected",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 190,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0002",
+        "train_0128",
+        "train_0037"
+      ]
+    },
+    {
+      "id": "train_0065",
+      "mode": "audio",
+      "categories": {
+        "contacts.search": "selected",
+        "sys.ask_missing_info": "unselected",
+        "calendar.cancel_event": "unselected",
+        "weather.get_forecast": "unselected",
+        "calendar.list_events": "selected"
+      },
+      "eligible_count": 190,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0934",
+        "train_1027",
+        "train_0533"
+      ]
+    },
+    {
+      "id": "train_0179",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 179,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0151",
+        "train_0112",
+        "train_0064"
+      ]
+    },
+    {
+      "id": "train_0179",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "contacts.search": "unselected",
+        "bill_payment.list_bills": "selected",
+        "ewallet.get_balance": "selected",
+        "sms.send": "ineligible"
+      },
+      "eligible_count": 179,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0112",
+        "train_0151",
+        "train_0064"
+      ]
+    },
+    {
+      "id": "train_0312",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.list_bills": "selected",
+        "bill_payment.pay": "selected"
+      },
+      "eligible_count": 163,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1395",
+        "train_0949",
+        "train_1438"
+      ]
+    },
+    {
+      "id": "train_0312",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.list_bills": "selected",
+        "bill_payment.pay": "selected"
+      },
+      "eligible_count": 163,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1395",
+        "train_1438",
+        "train_0949"
+      ]
+    },
+    {
+      "id": "train_1500",
+      "mode": "gold",
+      "categories": {
+        "appliances.list": "selected",
+        "calendar.create_event": "unselected",
+        "appliances.start_cycle": "selected"
+      },
+      "eligible_count": 174,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1397",
+        "train_0486",
+        "train_0687"
+      ]
+    },
+    {
+      "id": "train_1500",
+      "mode": "audio",
+      "categories": {
+        "appliances.list": "unselected",
+        "calendar.create_event": "selected",
+        "appliances.start_cycle": "unselected"
+      },
+      "eligible_count": 174,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0896",
+        "train_0907",
+        "train_0687"
+      ]
+    },
+    {
+      "id": "train_0145",
+      "mode": "gold",
+      "categories": {
+        "ewallet.transfer": "unselected",
+        "ewallet.topup_mobile": "selected",
+        "bill_payment.list_bills": "unselected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 177,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1367",
+        "train_0798",
+        "train_0152"
+      ]
+    },
+    {
+      "id": "train_0145",
+      "mode": "audio",
+      "categories": {
+        "ewallet.transfer": "unselected",
+        "ewallet.topup_mobile": "unselected",
+        "bill_payment.list_bills": "selected",
+        "contacts.search": "unselected"
+      },
+      "eligible_count": 177,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0798",
+        "train_0045",
+        "train_0163"
+      ]
+    },
+    {
+      "id": "train_0414",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "smart_home.get_status": "selected",
+        "smart_home.light_set": "selected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 169,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0047",
+        "train_0269",
+        "train_0159"
+      ]
+    },
+    {
+      "id": "train_0414",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "selected",
+        "smart_home.get_status": "unselected",
+        "smart_home.light_set": "unselected",
+        "contacts.search": "selected"
+      },
+      "eligible_count": 169,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0710",
+        "train_0269",
+        "train_0634"
+      ]
+    },
+    {
+      "id": "train_1271",
+      "mode": "gold",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "home_energy.set_alert": "unselected"
+      },
+      "eligible_count": 131,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0523",
+        "train_1075",
+        "train_0151"
+      ]
+    },
+    {
+      "id": "train_1271",
+      "mode": "audio",
+      "categories": {
+        "bill_payment.pay": "selected",
+        "home_energy.set_alert": "unselected"
+      },
+      "eligible_count": 131,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0523",
+        "train_1075",
+        "train_0151"
+      ]
+    },
+    {
+      "id": "train_0684",
+      "mode": "gold",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 93,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0437",
+        "train_0913",
+        "train_0824"
+      ]
+    },
+    {
+      "id": "train_0684",
+      "mode": "audio",
+      "categories": {
+        "sys.ask_missing_info": "unselected"
+      },
+      "eligible_count": 93,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0913",
+        "train_0437",
+        "train_0908"
+      ]
+    },
+    {
+      "id": "train_1626",
+      "mode": "gold",
+      "categories": {
+        "home_automation.delete_rule": "selected",
+        "chat_ott.send_message": "unselected"
+      },
+      "eligible_count": 145,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1256",
+        "train_0606",
+        "train_0559"
+      ]
+    },
+    {
+      "id": "train_1626",
+      "mode": "audio",
+      "categories": {
+        "home_automation.delete_rule": "unselected",
+        "chat_ott.send_message": "outside_top32"
+      },
+      "eligible_count": 145,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0606",
+        "train_0227",
+        "train_0864"
+      ]
+    },
+    {
+      "id": "train_0407",
+      "mode": "gold",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 150,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0049",
+        "train_0163",
+        "train_0416"
+      ]
+    },
+    {
+      "id": "train_0407",
+      "mode": "audio",
+      "categories": {
+        "banking.list_beneficiaries": "selected",
+        "bill_payment.list_bills": "selected",
+        "banking.transfer": "selected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 150,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0230",
+        "train_0163",
+        "train_0151"
+      ]
+    },
+    {
+      "id": "train_1746",
+      "mode": "gold",
+      "categories": {
+        "music.control": "unselected",
+        "door_lock.list_locks": "selected",
+        "door_lock.set_lock": "unselected"
+      },
+      "eligible_count": 134,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0992",
+        "train_1286",
+        "train_0991"
+      ]
+    },
+    {
+      "id": "train_1746",
+      "mode": "audio",
+      "categories": {
+        "music.control": "unselected",
+        "door_lock.list_locks": "selected",
+        "door_lock.set_lock": "unselected"
+      },
+      "eligible_count": 134,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1286",
+        "train_0991",
+        "train_0992"
+      ]
+    },
+    {
+      "id": "train_1379",
+      "mode": "gold",
+      "categories": {
+        "food_delivery.place_order": "selected",
+        "food_delivery.get_menu": "selected",
+        "food_delivery.list_restaurants": "selected"
+      },
+      "eligible_count": 138,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0715",
+        "train_0694",
+        "train_0825"
+      ]
+    },
+    {
+      "id": "train_1379",
+      "mode": "audio",
+      "categories": {
+        "food_delivery.place_order": "unselected",
+        "food_delivery.get_menu": "unselected",
+        "food_delivery.list_restaurants": "unselected"
+      },
+      "eligible_count": 138,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1522",
+        "train_0039",
+        "train_0809"
+      ]
+    },
+    {
+      "id": "train_0195",
+      "mode": "gold",
+      "categories": {
+        "chat_ott.send_message": "selected",
+        "chat_ott.list_chats": "selected"
+      },
+      "eligible_count": 178,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0050",
+        "train_0039",
+        "train_0125"
+      ]
+    },
+    {
+      "id": "train_0195",
+      "mode": "audio",
+      "categories": {
+        "chat_ott.send_message": "unselected",
+        "chat_ott.list_chats": "unselected"
+      },
+      "eligible_count": 178,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0050",
+        "train_0459",
+        "train_0858"
+      ]
+    },
+    {
+      "id": "train_1602",
+      "mode": "gold",
+      "categories": {
+        "exchange_rate.convert": "ineligible",
+        "banking.list_beneficiaries": "unselected",
+        "banking.transfer": "unselected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 110,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0798",
+        "train_1428",
+        "train_0651"
+      ]
+    },
+    {
+      "id": "train_1602",
+      "mode": "audio",
+      "categories": {
+        "exchange_rate.convert": "ineligible",
+        "banking.list_beneficiaries": "unselected",
+        "banking.transfer": "unselected",
+        "banking.get_balance": "selected"
+      },
+      "eligible_count": 110,
+      "top_count": 32,
+      "selected_ids": [
+        "train_1428",
+        "train_0798",
+        "train_0665"
+      ]
+    },
+    {
+      "id": "train_0380",
+      "mode": "gold",
+      "categories": {
+        "calendar.list_events": "selected",
+        "weather.get_forecast": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 194,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0295",
+        "train_0176",
+        "train_1587"
+      ]
+    },
+    {
+      "id": "train_0380",
+      "mode": "audio",
+      "categories": {
+        "calendar.list_events": "selected",
+        "weather.get_forecast": "selected",
+        "ride_hailing.book": "selected"
+      },
+      "eligible_count": 194,
+      "top_count": 32,
+      "selected_ids": [
+        "train_0176",
+        "train_0295",
+        "train_0002"
+      ]
+    }
+  ],
+  "model_loaded": false,
+  "ToolEnv_created": false,
+  "limitation": "Label-aware demo coverage ceilings; union of32 or allbank cannot fit2048budget. No feasible agent gain, semantics, or latency claim; no model/parameter selection."
+}

@@ -1,0 +1,84 @@
+{
+  "time": "2026-11-05T20:28:12+07:00",
+  "status": "PASS",
+  "plan": "research/lifemate/v11-p-research55-plan.json",
+  "plan_sha256": "e97c9db336d232703e40375beae41db24040dd21f986c088bb371956f3679df0",
+  "script_sha256": "48ea96502b4efe7ef496f9a8a67b1c1f7dcadb528ec65f9a6231b367a2ceefdb",
+  "prompt_file": "outputs/v11-p/research55-paired-prompts-01.json",
+  "prompt_file_sha256": "f91a8ff26cc35aea5dc70b08c62410cf1a9acdc976e8a10194bf68a1321663cb",
+  "pilot_exclusion_sha256": "b868174d92c0b2eabf91f201f8368de2644d2e88f8fe43707e9a17ffb5b241a4",
+  "pairs": 7,
+  "independent_sources": 5,
+  "all_nonintervention_bytes_identical": true,
+  "all_token_counts_match_frozen_control": true,
+  "max_added_tokens": 61,
+  "cases": [
+    {
+      "id": "train_0343:main:gold:3",
+      "source_id": "train_0343",
+      "control_tokens": 7735,
+      "candidate_tokens": 7796,
+      "added_tokens": 61,
+      "control_sha256": "cfdf016cde2e2541220ad178a75ed3ad24c0d946f6bd7a5a83ec39b8ab6a6f92",
+      "candidate_sha256": "c38a94871062c113761ea580705448c959d712b0291716dda667103531209bb1"
+    },
+    {
+      "id": "train_0343:main:gold:4",
+      "source_id": "train_0343",
+      "control_tokens": 7874,
+      "candidate_tokens": 7935,
+      "added_tokens": 61,
+      "control_sha256": "b3dc80e8b25caa7287325695855e41cab6224e092b7278a59af4310a3d8adfd9",
+      "candidate_sha256": "a2ed3574720ea63d29063d8de27c439804cbc0f0f94ef1750ee18c537bba1e36"
+    },
+    {
+      "id": "train_0045:main:gold:3",
+      "source_id": "train_0045",
+      "control_tokens": 7915,
+      "candidate_tokens": 7976,
+      "added_tokens": 61,
+      "control_sha256": "1e6983f6d5c47d482d2b51100b2db78e26ee6ce1db914be433382f507e58053c",
+      "candidate_sha256": "1e27b946716f5e35235a6277d26f73118907027a0a6502f7adbcf51bf9d74501"
+    },
+    {
+      "id": "train_0284:main:gold:3",
+      "source_id": "train_0284",
+      "control_tokens": 7712,
+      "candidate_tokens": 7773,
+      "added_tokens": 61,
+      "control_sha256": "e728584372649a65a611ec12493a4cb6b8dac836cdd2068cf5a25c7e007ce8cc",
+      "candidate_sha256": "76b243e8590ca4e33b111f5c4ffe357b3defa55d723ac71ac7d0a2700045efef"
+    },
+    {
+      "id": "train_0284:main:gold:4",
+      "source_id": "train_0284",
+      "control_tokens": 7850,
+      "candidate_tokens": 7911,
+      "added_tokens": 61,
+      "control_sha256": "824e02252470ef708802b8ce1e814c108c6cd0d34259141a40f094f6970bcfaa",
+      "candidate_sha256": "f96bd8aabad5259fb1949de6414d7050e98099d819fa16c90cd02c09ea429004"
+    },
+    {
+      "id": "train_0163:main:gold:3",
+      "source_id": "train_0163",
+      "control_tokens": 7593,
+      "candidate_tokens": 7654,
+      "added_tokens": 61,
+      "control_sha256": "5aeb80d9f1e64ed35aa34ee39c17c4ad9b29402a70b4b4ea9592ed2841200b5d",
+      "candidate_sha256": "7c3fa736cfa8f13880f190024fe7bd95992a906716131a41b65456b72efbb238"
+    },
+    {
+      "id": "train_0230:main:gold:3",
+      "source_id": "train_0230",
+      "control_tokens": 7740,
+      "candidate_tokens": 7801,
+      "added_tokens": 61,
+      "control_sha256": "3e44d01c533dde351d14b94b62b605a386c1885ece6302c4cb6900efabb903dc",
+      "candidate_sha256": "3b979a1776ffca268c1b7ba962b527df82e007314f7c3ee8a3815110686c70ff"
+    }
+  ],
+  "model_loaded": false,
+  "ToolEnv_created": false,
+  "production_runtime_changed": false,
+  "limitation": "Frozen E5 next-call feasibility only; not current MMR, full trajectory or score gain."
+}

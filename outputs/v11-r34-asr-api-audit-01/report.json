@@ -1,0 +1,82 @@
+{
+  "api": {
+    "generate": {
+      "line": 1234,
+      "named_parameters": [
+        "self",
+        "audio",
+        "max_tokens",
+        "batch_size",
+        "temperature",
+        "top_p",
+        "top_k",
+        "min_p",
+        "min_tokens_to_keep",
+        "repetition_penalty",
+        "repetition_context_size",
+        "language",
+        "prefill_step_size",
+        "chunk_duration",
+        "min_chunk_duration",
+        "verbose",
+        "stream",
+        "system_prompt",
+        "hotwords"
+      ],
+      "accepts_kwargs": "kwargs",
+      "discard_kwargs_at": []
+    },
+    "_generate_one": {
+      "line": 1338,
+      "named_parameters": [
+        "self",
+        "audio",
+        "max_tokens",
+        "batch_size",
+        "temperature",
+        "top_p",
+        "top_k",
+        "min_p",
+        "min_tokens_to_keep",
+        "repetition_penalty",
+        "repetition_context_size",
+        "language",
+        "prefill_step_size",
+        "chunk_duration",
+        "min_chunk_duration",
+        "verbose",
+        "stream",
+        "system_prompt",
+        "hotwords"
+      ],
+      "accepts_kwargs": "kwargs",
+      "discard_kwargs_at": [
+        1390
+      ]
+    }
+  },
+  "observed_asr_seconds": {
+    "count": 152,
+    "mean": 0.7002401315789474,
+    "p50": 0.60035,
+    "p95": 1.8651499999999999,
+    "max": 2.2792
+  },
+  "observed_current_audio_seconds": {
+    "count": 152,
+    "mean": 0.2837980263157895,
+    "p50": 0.2792,
+    "p95": 0.400435,
+    "max": 0.6014
+  },
+  "observed_segments": {
+    "count": 534,
+    "mean": 0.1993121722846442,
+    "p50": 0.17535,
+    "p95": 0.33698,
+    "max": 0.6014
+  },
+  "source_sha256": "2d9aaadea36945b0c7ada65fec12eaa5ff378628b6d3030aac54b5698a165da1",
+  "trace_sha256": "e1f8698e7f3409e115edd73c5b7169bfe0fb1e6a2ee9628e90403a0b4b4f9854",
+  "scope": "Source API plus descriptive existing devA60s audio timings only. Not30s feasibility, no selected thresholds, no sampling/beam runtime measurement, no extrapolation toCUDA/A30."
+}

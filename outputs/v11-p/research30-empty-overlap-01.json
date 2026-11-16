@@ -1,0 +1,260 @@
+{
+  "time": "2026-11-05T13:35:28+07:00",
+  "plan_sha256": "f8dfa3228689a142fdf7bdc38815cda5753a48f871b72ce2f0bcacf8bdd933cf",
+  "script_sha256": "051bcfc2676676f3074441fc2eeaa40431d09dd4cdb7b04ba6f0a0ac95f1f467",
+  "inputs_sha256": {
+    "outputs/v11-p/v11-p-main-bm25-gold152-01.score.json": "1797d48f0151d664ffd751dbab0caf6723d7a1649a037986b885d040f86f447d",
+    "outputs/v11-p/v11-p-main-bm25-gold152-01.score-details.json": "35c372430aea9f5802b3415422637932232c0b3bbce106b74d5e60139e8e83bf",
+    "outputs/v10-d/main-gold152-01.traces.jsonl": "9aa4d7bf9c029f94ae5251513e27bb93825d0f436f2e9243b1b258faa18cc554",
+    "outputs/v11-p/v11-p-main-bm25-gold152-01.traces.jsonl": "f029ed94d34f55077338139f8b8b445fa9abd4956faf4776003b7076f8e06523",
+    "outputs/v11-p/v11-p-main-quota-gold152-01.score.json": "9ed0c3d735173714f1bc17648f1fa13c43a98643c1511e597665732c2a73fb55",
+    "outputs/v11-p/v11-p-main-quota-gold152-01.score-details.json": "562130c7daa798f381a6f3a5642e89e4042f78d729266528647984d895d7756b",
+    "outputs/v11-p/v11-p-main-quota-gold152-01.traces.jsonl": "ccc7c8c8eba8f78516a4ebd8c1ef51ef94e056f2afb7c382517b492b2fd54427",
+    "outputs/v11-p/v11-p-main-anchor-gold152-01.score.json": "1cbdde562a4e820539aa2f9ec99d4d53c939b6484ee5d3dcdd8a888d44cd3a7a",
+    "outputs/v11-p/v11-p-main-anchor-gold152-01.score.details.json": "825bf388159dec39b4cbc80a608b82cfc17e16291b864b417bce5406133aedf9",
+    "outputs/v11-p/v11-p-main-anchor-gold152-01.traces.jsonl": "d9e9ffccabaa041a2a070241f404104c127d7ec8719a1e0b81b8a196f035da62",
+    "outputs/v11-p/v11-p-main-bm25-audio152-02.score.json": "f10ed96990d5d919870243db295b413fc0055be40d17cafaa36cbe1692942c7e",
+    "outputs/v11-p/v11-p-main-bm25-audio152-02.score-details.json": "f0f3d67342e0b9677195220ac6ddb66187cada0bb580f33d53f542cd37103812",
+    "outputs/v10-d/main-audio152-01.traces.jsonl": "e1f8698e7f3409e115edd73c5b7169bfe0fb1e6a2ee9628e90403a0b4b4f9854",
+    "outputs/v11-p/v11-p-main-bm25-audio152-02.traces.jsonl": "9ba550f2cef27e297d5e180e90373bcc838c5d176b2e99329b17e6842d900722",
+    "outputs/v11-p/v11-p-main-quota-audio152-01.score.json": "2212b9c68c6d2a4a6a203d3b286d458280fca909173ffe5864469f6850ff96cb",
+    "outputs/v11-p/v11-p-main-quota-audio152-01.score.details.json": "79548f9ed2ebc8367744c0b85f449ade3573ff1d24bec10ee9be0e4f9d4f416b",
+    "outputs/v11-p/v11-p-main-quota-audio152-01.traces.jsonl": "fd81cd79d2a8bf584875681d9b799db8ff74a5061fe0ae18039451d8055933ac",
+    "outputs/v11-p/v11-p-main-anchor-audio152-01.score.json": "eb1f43575b9208fff828e433a10ce8ebc2097c636e416a95aed897ce1e890f11",
+    "outputs/v11-p/v11-p-main-anchor-audio152-01.score.details.json": "29d05ce835b8e68a64ce05e0a5c541ee561689abc43de770272ede2e898b54b2",
+    "outputs/v11-p/v11-p-main-anchor-audio152-01.traces.jsonl": "5e74dae31a8a81de6641b5957a64761b436a2e9f0b18894092d189d7e61aa0f3"
+  },
+  "samples": 152,
+  "counts": {
+    "gold-e5": {
+      "false_empty": 7,
+      "mechanisms": {
+        "immediate_empty_eos": 7
+      }
+    },
+    "gold-bm25": {
+      "false_empty": 10,
+      "mechanisms": {
+        "immediate_empty_eos": 9,
+        "empty_eos_after_rejection": 1
+      }
+    },
+    "gold-quota": {
+      "false_empty": 9,
+      "mechanisms": {
+        "immediate_empty_eos": 8,
+        "empty_eos_after_rejection": 1
+      }
+    },
+    "gold-anchor": {
+      "false_empty": 9,
+      "mechanisms": {
+        "immediate_empty_eos": 8,
+        "empty_eos_after_rejection": 1
+      }
+    },
+    "audio-e5": {
+      "false_empty": 8,
+      "mechanisms": {
+        "immediate_empty_eos": 8
+      }
+    },
+    "audio-bm25": {
+      "false_empty": 12,
+      "mechanisms": {
+        "immediate_empty_eos": 11,
+        "empty_eos_after_rejection": 1
+      }
+    },
+    "audio-quota": {
+      "false_empty": 10,
+      "mechanisms": {
+        "immediate_empty_eos": 9,
+        "empty_eos_after_rejection": 1
+      }
+    },
+    "audio-anchor": {
+      "false_empty": 9,
+      "mechanisms": {
+        "immediate_empty_eos": 8,
+        "empty_eos_after_rejection": 1
+      }
+    }
+  },
+  "overlap": {
+    "gold": {
+      "union": 11,
+      "common_all4": 4,
+      "common_retrieval3": 7,
+      "patterns": [
+        {
+          "arms": [
+            "bm25",
+            "quota"
+          ],
+          "samples": 1
+        },
+        {
+          "arms": [
+            "bm25",
+            "quota",
+            "anchor"
+          ],
+          "samples": 3
+        },
+        {
+          "arms": [
+            "e5",
+            "anchor"
+          ],
+          "samples": 1
+        },
+        {
+          "arms": [
+            "e5",
+            "bm25",
+            "anchor"
+          ],
+          "samples": 1
+        },
+        {
+          "arms": [
+            "e5",
+            "bm25",
+            "quota"
+          ],
+          "samples": 1
+        },
+        {
+          "arms": [
+            "e5",
+            "bm25",
+            "quota",
+            "anchor"
+          ],
+          "samples": 4
+        }
+      ],
+      "baseline_rescues": {
+        "bm25": {
+          "baseline_falseempty_now_nonempty": 1,
+          "positive_score": 1,
+          "full_score": 1,
+          "new_falseempty": 4
+        },
+        "quota": {
+          "baseline_falseempty_now_nonempty": 2,
+          "positive_score": 1,
+          "full_score": 1,
+          "new_falseempty": 4
+        },
+        "anchor": {
+          "baseline_falseempty_now_nonempty": 1,
+          "positive_score": 0,
+          "full_score": 0,
+          "new_falseempty": 3
+        }
+      }
+    },
+    "audio": {
+      "union": 14,
+      "common_all4": 6,
+      "common_retrieval3": 8,
+      "patterns": [
+        {
+          "arms": [
+            "bm25"
+          ],
+          "samples": 1
+        },
+        {
+          "arms": [
+            "bm25",
+            "anchor"
+          ],
+          "samples": 1
+        },
+        {
+          "arms": [
+            "bm25",
+            "quota"
+          ],
+          "samples": 2
+        },
+        {
+          "arms": [
+            "bm25",
+            "quota",
+            "anchor"
+          ],
+          "samples": 2
+        },
+        {
+          "arms": [
+            "e5"
+          ],
+          "samples": 2
+        },
+        {
+          "arms": [
+            "e5",
+            "bm25",
+            "quota",
+            "anchor"
+          ],
+          "samples": 6
+        }
+      ],
+      "baseline_rescues": {
+        "bm25": {
+          "baseline_falseempty_now_nonempty": 2,
+          "positive_score": 2,
+          "full_score": 2,
+          "new_falseempty": 6
+        },
+        "quota": {
+          "baseline_falseempty_now_nonempty": 2,
+          "positive_score": 2,
+          "full_score": 2,
+          "new_falseempty": 4
+        },
+        "anchor": {
+          "baseline_falseempty_now_nonempty": 2,
+          "positive_score": 2,
+          "full_score": 2,
+          "new_falseempty": 3
+        }
+      }
+    }
+  },
+  "gold_audio_transitions": {
+    "e5": {
+      "both_modes": 5,
+      "audio_only": 3,
+      "gold_only": 2
+    },
+    "bm25": {
+      "both_modes": 7,
+      "audio_only": 5,
+      "gold_only": 3
+    },
+    "quota": {
+      "both_modes": 5,
+      "audio_only": 5,
+      "gold_only": 4
+    },
+    "anchor": {
+      "both_modes": 5,
+      "audio_only": 4,
+      "gold_only": 4
+    }
+  },
+  "common_all8": 2,
+  "model_loaded": false,
+  "ToolEnv_created": false,
+  "limitations": [
+    "Descriptive complete-run outcomes; no causal attribution, threshold changes or tuning on dev-A.",
+    "An empty-to-nonempty transition need not produce a correct tool action; score rescue is reported separately.",
+    "No new arm or partial P4 scoring."
+  ]
+}

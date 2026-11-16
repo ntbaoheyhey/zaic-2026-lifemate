@@ -1,0 +1,21 @@
+# T009 — WAITING
+- Waiting documentation commit 00c7288a856dee2487536aee501056be8da6e7cd; pushed and remote verified 2026-11-02T19:51:14+07:00.
+- E3n completed; old PIDs 29817/29818 absent. Do not relaunch E3n.
+- G1 baseline now owns the model slot: supervisor 44118, worker 44121, start 2026-11-02T19:37:59+07:00.
+- PID/start/commands matched state exactly; 43/80 rows at this check; no samples inspected or scored.
+- Worker log: outputs/logs/g1-control-dev-b-gold-01-worker.log (tail -n 5 only).
+- Supervisor log: outputs/logs/g1-control-dev-b-gold-01-supervisor.log; T008 owns G1 baseline/candidate.
+- ASR not launched; no model job stopped. P4-train-ASR-01 retains the queued --resume command.
+- No outputs/p4-train-asr-01 directory, checkpoint or transcripts; 0/3516 audio, target 1080 sources.
+- Acceptance: transcripts+provenance PENDING; aggregate report+journal PENDING; final-result commit/push PENDING.
+- No ASR run occurred, so no ASR journal record was fabricated; existing journal unchanged.
+- Recheck after 1800s. Re-read fresh state and verify every active PID/start/command before launch.
+- Full current source/model/audio provenance must be recomputed at launch; historical preflight is insufficient.
+- Use scripts/detach_job.py + scripts/launch_job.py with --resume only when the single model slot is free.
+- Evidence: .codex-orchestrator/verification/T009-wait-02/acceptance.json and acceptance.log.
+- Process/log evidence: processes.log, g1-log-tail.log, g1-supervisor-tail.log in that directory.
+- State and HANDOFF updated atomically; previous T009 receipt preserved in t009_verification_history.
+- Dev-B remains 2/6, validation 0/2; split, journal, active source and read-only orchestrator queue preserved.
+- Documentation-only commit: tests/Ruff not rerun; no code edits and no model-quality/G3 claim.
+- No follow-ups: existing T009 and T010 already cover remaining ASR/G3 work.
+- Final integrity/remote receipt: .codex-orchestrator/verification/T009-wait-02/final.json and final.log; commit.log/push.log/remote.log record commands.

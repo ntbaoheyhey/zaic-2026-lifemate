@@ -1,0 +1,18 @@
+T003 source unchanged; existing flag tests run in full219 suite.
+Smoke (supervised, bounded10):
+.venv-full/bin/python scripts/launch_job.py --id E3n-smoke-01 --partition dev-A --purpose smoke --log outputs/logs/e3n-smoke-01-worker.log --output outputs/e3n-smoke-01.jsonl -- .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-a-smoke10.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-smoke-01.jsonl --recheck-empty-done
+Full152 command: (launch with detach_job.py then exit WAITING)
+.venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-dev-a-gold-01.jsonl --recheck-empty-done
+After full completion verify PID identity/start, run.json complete,152 prediction/trace pairs, source/model/data hashes, same control IDs, only policy factor, actual calls preserved.
+Evaluation:
+.venv-full/bin/python -m lifemate.cli evaluate --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-A --predictions outputs/e3n-dev-a-gold-01.jsonl --traces outputs/e3n-dev-a-gold-01.traces.jsonl --output outputs/e3n-dev-a-gold-01.metrics.json
+Paired bootstrap1000 seed2026:
+.venv-full/bin/python scripts/diagnose_runs.py --root '/Users/bao/Downloads/train+public_test' --manifest outputs/dev-ab.json --partition dev-A --runs outputs/e1-native-dev-a-gold-01.metrics.json outputs/e3n-dev-a-gold-01.metrics.json --output outputs/e3n-vs-c1-dev-a-diagnosis-01.json
+V3:
+.venv-full/bin/python scripts/check_gates.py --report outputs/e3n-vs-c1-dev-a-diagnosis-01.json --gate iteration --output research/lifemate/e3n-dev-a-gate-01.json
+Decide using gate; retain legacy reporting. If discarded:discards2->3,freeze P2/C1; no E9/E10 inference. Existing T008 owns G1.
+Full unittest:
+LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+Commit only aggregate reports/journal/HANDOFF; git push origin codex/lifemate-autopilot; verify remote HEAD.

@@ -1,0 +1,200 @@
+{
+  "created_at": "2026-11-05T04:59:04+00:00",
+  "arms": [
+    {
+      "job": "v11-r7-l16-t32-blanket-01",
+      "stage": "tiny32-matched",
+      "requires": "R3 all4parts complete and shared Mac lock free",
+      "maximum_seconds": 240,
+      "supervisor": "outputs/v11-r7-l16-t32-blanket-01-supervisor",
+      "output": "outputs/v11-r7-l16-t32-blanket-01",
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_mlx_backward_probe.py",
+        "--job",
+        "v11-r7-l16-t32-blanket-01",
+        "--output",
+        "outputs/v11-r7-l16-t32-blanket-01",
+        "--layers",
+        "16",
+        "--mode",
+        "blanket",
+        "--tokens",
+        "32"
+      ]
+    },
+    {
+      "job": "v11-r7-l16-t32-frozen-prefix-01",
+      "stage": "tiny32-matched",
+      "requires": "R3 all4parts complete and shared Mac lock free",
+      "maximum_seconds": 240,
+      "supervisor": "outputs/v11-r7-l16-t32-frozen-prefix-01-supervisor",
+      "output": "outputs/v11-r7-l16-t32-frozen-prefix-01",
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_mlx_backward_probe.py",
+        "--job",
+        "v11-r7-l16-t32-frozen-prefix-01",
+        "--output",
+        "outputs/v11-r7-l16-t32-frozen-prefix-01",
+        "--layers",
+        "16",
+        "--mode",
+        "frozen-prefix",
+        "--tokens",
+        "32"
+      ]
+    },
+    {
+      "job": "v11-r7-l16-t128-blanket-01",
+      "stage": "tiny128-matched",
+      "requires": "both tiny32 gates pass and matched gradient relative L2<=1e-3",
+      "maximum_seconds": 360,
+      "supervisor": "outputs/v11-r7-l16-t128-blanket-01-supervisor",
+      "output": "outputs/v11-r7-l16-t128-blanket-01",
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_mlx_backward_probe.py",
+        "--job",
+        "v11-r7-l16-t128-blanket-01",
+        "--output",
+        "outputs/v11-r7-l16-t128-blanket-01",
+        "--layers",
+        "16",
+        "--mode",
+        "blanket",
+        "--tokens",
+        "128"
+      ]
+    },
+    {
+      "job": "v11-r7-l16-t128-frozen-prefix-01",
+      "stage": "tiny128-matched",
+      "requires": "both tiny32 gates pass and matched gradient relative L2<=1e-3",
+      "maximum_seconds": 360,
+      "supervisor": "outputs/v11-r7-l16-t128-frozen-prefix-01-supervisor",
+      "output": "outputs/v11-r7-l16-t128-frozen-prefix-01",
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_mlx_backward_probe.py",
+        "--job",
+        "v11-r7-l16-t128-frozen-prefix-01",
+        "--output",
+        "outputs/v11-r7-l16-t128-frozen-prefix-01",
+        "--layers",
+        "16",
+        "--mode",
+        "frozen-prefix",
+        "--tokens",
+        "128"
+      ]
+    },
+    {
+      "job": "v11-r7-l16-whole-frozen-prefix-01",
+      "stage": "whole-l16",
+      "requires": "tiny128 matched parity pass",
+      "maximum_seconds": 900,
+      "supervisor": "outputs/v11-r7-l16-whole-frozen-prefix-01-supervisor",
+      "output": "outputs/v11-r7-l16-whole-frozen-prefix-01",
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_mlx_backward_probe.py",
+        "--job",
+        "v11-r7-l16-whole-frozen-prefix-01",
+        "--output",
+        "outputs/v11-r7-l16-whole-frozen-prefix-01",
+        "--layers",
+        "16",
+        "--mode",
+        "frozen-prefix",
+        "--whole-training-pair",
+        "--training-pair-selection",
+        "outputs/v11-r5-feasibility-final64-input-03.json"
+      ]
+    },
+    {
+      "job": "v11-r7-l1-whole-frozen-prefix-01",
+      "stage": "whole-l1",
+      "requires": "LoRA16 whole fails; separate reduced-capacity probe, not matched remedy",
+      "maximum_seconds": 900,
+      "supervisor": "outputs/v11-r7-l1-whole-frozen-prefix-01-supervisor",
+      "output": "outputs/v11-r7-l1-whole-frozen-prefix-01",
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_mlx_backward_probe.py",
+        "--job",
+        "v11-r7-l1-whole-frozen-prefix-01",
+        "--output",
+        "outputs/v11-r7-l1-whole-frozen-prefix-01",
+        "--layers",
+        "1",
+        "--mode",
+        "frozen-prefix",
+        "--whole-training-pair",
+        "--training-pair-selection",
+        "outputs/v11-r5-feasibility-final64-input-03.json"
+      ]
+    },
+    {
+      "job": "v11-r7-l16-max-frozen-prefix-01",
+      "stage": "max-l16",
+      "requires": "LoRA16 whole2743 passes;choose only the feasible capacity;no quality claim",
+      "maximum_seconds": 900,
+      "supervisor": "outputs/v11-r7-l16-max-frozen-prefix-01-supervisor",
+      "output": "outputs/v11-r7-l16-max-frozen-prefix-01",
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_mlx_backward_probe.py",
+        "--job",
+        "v11-r7-l16-max-frozen-prefix-01",
+        "--output",
+        "outputs/v11-r7-l16-max-frozen-prefix-01",
+        "--layers",
+        "16",
+        "--mode",
+        "frozen-prefix",
+        "--whole-training-pair",
+        "--training-pair-selection",
+        "outputs/v11-r5-feasibility-final64-max-input-03.json"
+      ]
+    },
+    {
+      "job": "v11-r7-l1-max-frozen-prefix-01",
+      "stage": "max-l1",
+      "requires": "LoRA1 whole2743 passes;choose only the feasible capacity;no quality claim",
+      "maximum_seconds": 900,
+      "supervisor": "outputs/v11-r7-l1-max-frozen-prefix-01-supervisor",
+      "output": "outputs/v11-r7-l1-max-frozen-prefix-01",
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_mlx_backward_probe.py",
+        "--job",
+        "v11-r7-l1-max-frozen-prefix-01",
+        "--output",
+        "outputs/v11-r7-l1-max-frozen-prefix-01",
+        "--layers",
+        "1",
+        "--mode",
+        "frozen-prefix",
+        "--whole-training-pair",
+        "--training-pair-selection",
+        "outputs/v11-r5-feasibility-final64-max-input-03.json"
+      ]
+    }
+  ],
+  "input_sha256": {
+    "scripts/r11_mlx_backward_probe.py": "0accd0a737310d5bef5b858e9b1a522c97ce322c0ad62c322106fab7394d5e2d",
+    "scripts/r11_probe_parity.py": "89702b77ec082412ceaa6375cceb8e5d38fe2639e19a1f040873e5b77d230d4a",
+    "scripts/r11_rationalize.py": "4475ccf0bb01dcbfb850199870c1c7c3867cc37a1c7727828ffea728afac1fc4",
+    "outputs/v11-r5-mixed-e5-cpu-01/report.json": "5a39d12a6ba72c790960d158130f7cd69762da413c5f7d8ba080261369445bff",
+    "outputs/v11-r5-feasibility-final64-input-03.json": "b84d90417b59aed3f7605b597a740136fb8bf0c7159004bd22c0edfa5fc92fb0",
+    "outputs/v11-r5-feasibility-final64-max-input-03.json": "bcf5bda174ab2c79338357a6e469f3cc575b3f937d83a0cc24eebff240cb1dfc"
+  },
+  "gate": "finite nonzero gradients,loss relative<=1e-3,adapter-only finite SGD update; matched32/128 gradients relativeL2<=1e-3 when both complete; whole-prompt success required",
+  "guard": "No automatic chain; inspect result between arms,own one shared Mac slot,supervisor max900s,do not save adapter or claim quality",
+  "training_authorized": "runtime feasibility only; R5 pilot conditional,no train full",
+  "supersedes": "outputs/v11-r7-launch-plan-03.json",
+  "cpu2": "outputs/v11-r7-final64-stress-cpu2-03.json",
+  "pilot_guard": "Require full8068-token finite-gradient adapter-onlyupdate on chosen capacity before R5;shortest2743 is feasibility only.",
+  "data_note": "All4R3parts complete;semantic reviewed R3 + correctedR4 + main mixed without truncated trajectories;newmodel/runtime/input identity source pinned. No modelprobe yet."
+}

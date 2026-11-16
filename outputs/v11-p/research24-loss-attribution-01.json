@@ -1,0 +1,101 @@
+{
+  "time": "2026-11-05T12:23:43+07:00",
+  "source_report": "outputs/v11-p/research24-clf-demo-rerank-01.json",
+  "source_sha256": "1ca952313c1541a122879a8fa62bbf9c4601962184232a45e6fb4c1dbe037e73",
+  "script_sha256": "5d332969b822193200ffc213f380ad7ad19ec67995e18d58b78df51c74a3b5ed",
+  "stats": {
+    "gold": {
+      "changed_selection_queries": 22,
+      "lost_covered_instances": 4,
+      "gained_covered_instances": 3,
+      "loss_queries": 4,
+      "lost_but_predicted": 2,
+      "lost_and_not_predicted": 2
+    },
+    "audio": {
+      "changed_selection_queries": 24,
+      "lost_covered_instances": 2,
+      "gained_covered_instances": 4,
+      "loss_queries": 2,
+      "lost_but_predicted": 1,
+      "lost_and_not_predicted": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "train_1389",
+      "mode": "gold",
+      "lost_tools": [
+        "alarm.update"
+      ],
+      "gained_tools": [],
+      "lost_but_predicted": [
+        "alarm.update"
+      ],
+      "lost_not_predicted": []
+    },
+    {
+      "id": "train_1608",
+      "mode": "gold",
+      "lost_tools": [
+        "alarm.update"
+      ],
+      "gained_tools": [],
+      "lost_but_predicted": [],
+      "lost_not_predicted": [
+        "alarm.update"
+      ]
+    },
+    {
+      "id": "train_1652",
+      "mode": "gold",
+      "lost_tools": [
+        "alarm.delete"
+      ],
+      "gained_tools": [],
+      "lost_but_predicted": [],
+      "lost_not_predicted": [
+        "alarm.delete"
+      ]
+    },
+    {
+      "id": "train_1641",
+      "mode": "audio",
+      "lost_tools": [
+        "calendar.create_event"
+      ],
+      "gained_tools": [],
+      "lost_but_predicted": [],
+      "lost_not_predicted": [
+        "calendar.create_event"
+      ]
+    },
+    {
+      "id": "train_0065",
+      "mode": "audio",
+      "lost_tools": [
+        "contacts.search"
+      ],
+      "gained_tools": [
+        "weather.get_forecast"
+      ],
+      "lost_but_predicted": [
+        "contacts.search"
+      ],
+      "lost_not_predicted": []
+    },
+    {
+      "id": "train_1602",
+      "mode": "gold",
+      "lost_tools": [
+        "banking.get_balance"
+      ],
+      "gained_tools": [],
+      "lost_but_predicted": [
+        "banking.get_balance"
+      ],
+      "lost_not_predicted": []
+    }
+  ],
+  "limitation": "Descriptive attribution of already-failed frozen arm; no rule or gate adjustment, no model score."
+}

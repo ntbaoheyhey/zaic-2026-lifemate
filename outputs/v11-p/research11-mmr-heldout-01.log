@@ -1,0 +1,8 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+25
+50
+75
+100
+125
+150
+{"plan": "research/lifemate/v11-p-research11-plan.json", "plan_sha256": "241b457cbeeaf04d93ddb8039a4f7777bf01ceed9677437e0a40c03794378942", "script_sha256": "7e4ed124f81a044a62500511af36c5b133e6ce982e8723be5da0675cb947c792", "partition": "train-heldout", "source_baseline_choices_verified": 150, "model_loaded": false, "ToolEnv_created": false, "stats": {"BM25": {"gold": {"samples": 150, "covered_names": 302, "wanted_names": 421, "empty_demos": 81, "no_demos": 0}, "audio": {"samples": 149, "covered_names": 272, "wanted_names": 416, "empty_demos": 94, "no_demos": 0}}, "mmr": {"gold": {"samples": 150, "covered_names": 309, "wanted_names": 421, "empty_demos": 92, "no_demos": 0}, "audio": {"samples": 149, "covered_names": 283, "wanted_names": 416, "empty_demos": 98, "no_demos": 0}}}, "stability": {"BM25": {"samples": 149, "set_changed": 101, "order_changed": 118, "gold_covered": 300, "audio_covered": 272}, "mmr": {"samples": 149, "set_changed": 116, "order_changed": 130, "gold_covered": 306, "audio_covered": 283}}, "cpu_gates": {"gold_covered_names_no_decrease": true, "paired_audio_covered_names_strict_increase": true, "gold_empty_demos_no_increase": false, "audio_empty_demos_no_increase": false}, "decision": "reject-cpu", "limitation": "Existing p4 cache is an older ASR/source platform; this CPU diagnostic cannot qualify Kaggle or prove ASR2 agent gain. CPU retrieval coverage is not agent score; no dev/public selection."}

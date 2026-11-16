@@ -1,0 +1,226 @@
+{
+  "train-heldout": {
+    "counted_fuzzy_fields": 8,
+    "benign_fuzzy_fields": [
+      {
+        "id": "train_0188",
+        "tool": "reminders.create",
+        "path": [
+          "content"
+        ],
+        "token_f1": 1.0
+      }
+    ],
+    "fuzzy_field_scores": [
+      {
+        "id": "train_0203",
+        "tool": "sms.send",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.5
+      },
+      {
+        "id": "train_0001",
+        "tool": "sms.send",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.0
+      },
+      {
+        "id": "train_0165",
+        "tool": "sms.send",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.5714285714285714
+      },
+      {
+        "id": "train_1317",
+        "tool": "ride_hailing.book",
+        "path": [
+          "pickup"
+        ],
+        "token_f1": 0.0
+      },
+      {
+        "id": "train_0325",
+        "tool": "sms.send",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.5
+      },
+      {
+        "id": "train_1432",
+        "tool": "calculator.calculate",
+        "path": [
+          "expression"
+        ],
+        "token_f1": 0.0
+      },
+      {
+        "id": "train_0188",
+        "tool": "reminders.create",
+        "path": [
+          "content"
+        ],
+        "token_f1": 1.0
+      },
+      {
+        "id": "train_0996",
+        "tool": "sms.send",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.25
+      }
+    ],
+    "zero_mismatch_sources": []
+  },
+  "dev-A": {
+    "counted_fuzzy_fields": 12,
+    "benign_fuzzy_fields": [
+      {
+        "id": "train_0816",
+        "tool": "tasks.add",
+        "path": [
+          "title"
+        ],
+        "token_f1": 0.7777777777777778
+      },
+      {
+        "id": "train_1040",
+        "tool": "maps.get_route",
+        "path": [
+          "destination"
+        ],
+        "token_f1": 0.6666666666666666
+      },
+      {
+        "id": "train_1125",
+        "tool": "medication.add",
+        "path": [
+          "name"
+        ],
+        "token_f1": 0.8
+      },
+      {
+        "id": "train_0796",
+        "tool": "calendar.create_event",
+        "path": [
+          "title"
+        ],
+        "token_f1": 0.7692307692307693
+      },
+      {
+        "id": "train_1315",
+        "tool": "reminders.create",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.8
+      }
+    ],
+    "fuzzy_field_scores": [
+      {
+        "id": "train_0816",
+        "tool": "tasks.add",
+        "path": [
+          "title"
+        ],
+        "token_f1": 0.7777777777777778
+      },
+      {
+        "id": "train_1040",
+        "tool": "maps.get_route",
+        "path": [
+          "destination"
+        ],
+        "token_f1": 0.6666666666666666
+      },
+      {
+        "id": "train_1040",
+        "tool": "maps.get_route",
+        "path": [
+          "origin"
+        ],
+        "token_f1": 0.0
+      },
+      {
+        "id": "train_0156",
+        "tool": "sms.send",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.47619047619047616
+      },
+      {
+        "id": "train_0254",
+        "tool": "sms.send",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.2857142857142857
+      },
+      {
+        "id": "train_1125",
+        "tool": "medication.add",
+        "path": [
+          "name"
+        ],
+        "token_f1": 0.8
+      },
+      {
+        "id": "train_0730",
+        "tool": "notes.create",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.26666666666666666
+      },
+      {
+        "id": "train_0796",
+        "tool": "calendar.create_event",
+        "path": [
+          "title"
+        ],
+        "token_f1": 0.7692307692307693
+      },
+      {
+        "id": "train_0201",
+        "tool": "sms.send",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.2
+      },
+      {
+        "id": "train_0187",
+        "tool": "sms.send",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.4
+      },
+      {
+        "id": "train_1315",
+        "tool": "reminders.create",
+        "path": [
+          "content"
+        ],
+        "token_f1": 0.8
+      },
+      {
+        "id": "train_1275",
+        "tool": "calculator.calculate",
+        "path": [
+          "expression"
+        ],
+        "token_f1": 0.0
+      }
+    ],
+    "zero_mismatch_sources": []
+  }
+}

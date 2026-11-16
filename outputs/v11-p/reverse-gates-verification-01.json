@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-05T14:02:37+07:00",
+  "status": "PASS",
+  "tests": 759,
+  "unittest_log": "outputs/v11-p/reverse-gates-unittest-02.log",
+  "ruff_log": "outputs/v11-p/reverse-gates-ruff-01.log",
+  "source_sha256": {
+    "scripts/score_mac_retrieval.py": "38a89cd42ba502fd81edaf4729e3173f697be29ebe95c930b8dbc4a03e0ff5d5",
+    "scripts/prepare_retrieval_audio.py": "7f43df8bc5014b5466f503688f7f985fc91296d623ff1f34ae360d4f230fd920",
+    "tests/test_score_mac_retrieval.py": "fdd7078b9c73dd4fca8f61d96dbb61b626b0a4da1e9a7a852871d82192952987",
+    "tests/test_prepare_retrieval_audio.py": "d5f0b792717a95ff1c63ed9b120378e8fb6e9c6c7412cd9293f46c186651b1fd"
+  },
+  "frozen_core_files_verified": 19,
+  "scope": "Enforce previously frozen reverse-vsBM25 mechanism comparison in Mac scorer and Kaggle staging. Gold BM25delta>=1 and E5delta>0; audio BM25delta>0 plus standardE5 gate. Other arms unchanged; no model rerun or new parameter.",
+  "previous_test_failure": "01 used nonexistent data relative directory;4runtime/catalog errors.02 uses existing Downloads data, all759pass."
+}

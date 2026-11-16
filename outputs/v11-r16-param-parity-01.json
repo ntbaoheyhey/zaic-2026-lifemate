@@ -1,0 +1,121 @@
+{
+  "time": "2026-11-05T03:38:26+00:00",
+  "device": "cpu",
+  "runtime": "installed actual compute_g and sigmoid parameterization;isolated process,packages unchanged",
+  "elapsed_seconds": 0.20196854099049233,
+  "criterion": "finite outputs/state/all8parametergradients and each relativeL2<=1e-3;synthetic fp32 only",
+  "summary": {
+    "1870-r16": {
+      "cases": 5,
+      "passed": 5,
+      "failed": []
+    }
+  },
+  "details": [
+    {
+      "case": "mild",
+      "pr": "1870-r16",
+      "T": 64,
+      "scale": 0.2,
+      "differences": {
+        "output": 1.2935503098214268e-07,
+        "state": 8.470327762007664e-08,
+        "grad_q": 1.1981589653137372e-07,
+        "grad_k": 8.686382457818857e-08,
+        "grad_v": 9.007828273409975e-08,
+        "grad_a": 7.994120710929693e-08,
+        "grad_b": 1.5915113248698986e-07,
+        "grad_A_log": 1.041523834335991e-07,
+        "grad_dt_bias": 7.005942291476236e-08,
+        "grad_state": 2.770659719817695e-07
+      },
+      "finite": true,
+      "gate_pass": true
+    },
+    {
+      "case": "ragged",
+      "pr": "1870-r16",
+      "T": 96,
+      "scale": 0.2,
+      "differences": {
+        "output": 1.2677575787424358e-07,
+        "state": 8.897293111274817e-08,
+        "grad_q": 1.313516783671724e-07,
+        "grad_k": 1.6458403963378774e-07,
+        "grad_v": 1.1398202008794416e-07,
+        "grad_a": 1.424481841035702e-07,
+        "grad_b": 1.1317309868885657e-07,
+        "grad_A_log": 7.054737553618653e-08,
+        "grad_dt_bias": 1.157396683403487e-07,
+        "grad_state": 2.9663490385133246e-07
+      },
+      "finite": true,
+      "gate_pass": true
+    },
+    {
+      "case": "strong",
+      "pr": "1870-r16",
+      "T": 96,
+      "scale": 4,
+      "differences": {
+        "output": 9.875926376800012e-08,
+        "state": 4.4655647131382086e-08,
+        "grad_q": 1.0665745739452057e-07,
+        "grad_k": 5.553039302858657e-08,
+        "grad_v": 7.14609628420639e-08,
+        "grad_a": 1.0532051845259404e-07,
+        "grad_b": 1.2501048173424122e-07,
+        "grad_A_log": 1.5980777313690034e-07,
+        "grad_dt_bias": 1.1148583586918771e-07,
+        "grad_state": 1.6672397528390948e-07
+      },
+      "finite": true,
+      "gate_pass": true
+    },
+    {
+      "case": "extreme",
+      "pr": "1870-r16",
+      "T": 128,
+      "scale": 20,
+      "differences": {
+        "output": 8.523566660254258e-08,
+        "state": 5.979961118476233e-08,
+        "grad_q": 1.0116092404929932e-07,
+        "grad_k": 1.01004902008595e-07,
+        "grad_v": 1.231890565561878e-07,
+        "grad_a": 9.029736615502738e-07,
+        "grad_b": 8.635260483843708e-08,
+        "grad_A_log": 3.9074046823435657e-07,
+        "grad_dt_bias": 3.5402263406287813e-07,
+        "grad_state": 1.1044722995145995e-07
+      },
+      "finite": true,
+      "gate_pass": true
+    },
+    {
+      "case": "underflow",
+      "pr": "1870-r16",
+      "T": 128,
+      "scale": 100,
+      "differences": {
+        "output": 8.181853148524504e-08,
+        "state": 0.0,
+        "grad_q": 9.472154191470267e-08,
+        "grad_k": 8.289119840097354e-08,
+        "grad_v": 9.678006284885328e-08,
+        "grad_a": 1.7462765251714965e-08,
+        "grad_b": 6.295792464427714e-08,
+        "grad_A_log": 1.6941985291462848e-08,
+        "grad_dt_bias": 1.3553461338709856e-08,
+        "grad_state": 5.065398705455565e-24
+      },
+      "finite": true,
+      "gate_pass": true
+    }
+  ],
+  "input_sha256": {
+    "outputs/v11-r15-mlx-sources-01/gated_delta-pr1870-r16.py": "c5cc6b1d0b6104f416bc7a264cc122fae79a45ae1527b142718918d5e5718ed8",
+    "../../.venv-full/lib/python3.11/site-packages/mlx_lm/models/gated_delta.py": "f69e837ea68641dbb06fdb5dcc024a9a7e1d9353f08ae58c05275253a0c39428"
+  },
+  "scope": "Follow-up to retained raw-g failures;not a threshold revision. No model performance or quality claim."
+}

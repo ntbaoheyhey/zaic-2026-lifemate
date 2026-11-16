@@ -1,0 +1,749 @@
+.......FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..........
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'allOf': [{'type': 'object'}]}, boolean='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[20 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode[14 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[15 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'false',
+?                             ^^    -
+
++ ([{'arguments': {'enabled': False,
+?                             ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'allOf': [{'type': 'object'}]}, boolean='TrUe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [19 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode'[13 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [14 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'TrUe',
+?                             -  ^ -
+
++ ([{'arguments': {'enabled': True,
+?                               ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'anyOf': [{'type': 'object'}]}, boolean='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[20 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode[14 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[15 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'false',
+?                             ^^    -
+
++ ([{'arguments': {'enabled': False,
+?                             ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'anyOf': [{'type': 'object'}]}, boolean='TrUe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [19 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode'[13 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [14 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'TrUe',
+?                             -  ^ -
+
++ ([{'arguments': {'enabled': True,
+?                               ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'oneOf': [{'type': 'object'}]}, boolean='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[20 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode[14 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[15 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'false',
+?                             ^^    -
+
++ ([{'arguments': {'enabled': False,
+?                             ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'oneOf': [{'type': 'object'}]}, boolean='TrUe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [19 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode'[13 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [14 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'TrUe',
+?                             -  ^ -
+
++ ([{'arguments': {'enabled': True,
+?                               ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'not': {'type': 'array'}}, boolean='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[20 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode[14 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[15 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'false',
+?                             ^^    -
+
++ ([{'arguments': {'enabled': False,
+?                             ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'not': {'type': 'array'}}, boolean='TrUe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [19 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode'[13 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [14 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'TrUe',
+?                             -  ^ -
+
++ ([{'arguments': {'enabled': True,
+?                               ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'if': {'type': 'object'}, 'then': {}}, boolean='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[20 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode[14 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[15 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'false',
+?                             ^^    -
+
++ ([{'arguments': {'enabled': False,
+?                             ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'if': {'type': 'object'}, 'then': {}}, boolean='TrUe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [19 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode'[13 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [14 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'TrUe',
+?                             -  ^ -
+
++ ([{'arguments': {'enabled': True,
+?                               ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'$ref': '#/$defs/config', '$defs': {'config': {'type': 'object'}}}, boolean='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[20 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode[14 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[15 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'false',
+?                             ^^    -
+
++ ([{'arguments': {'enabled': False,
+?                             ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'$ref': '#/$defs/config', '$defs': {'config': {'type': 'object'}}}, boolean='TrUe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [19 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode'[13 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [14 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'TrUe',
+?                             -  ^ -
+
++ ([{'arguments': {'enabled': True,
+?                               ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'$dynamicRef': '#/$defs/config', '$defs': {'config': {'type': 'object'}}}, boolean='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[20 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode[14 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[15 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'false',
+?                             ^^    -
+
++ ([{'arguments': {'enabled': False,
+?                             ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'$dynamicRef': '#/$defs/config', '$defs': {'config': {'type': 'object'}}}, boolean='TrUe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [19 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode'[13 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [14 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'TrUe',
+?                             -  ^ -
+
++ ([{'arguments': {'enabled': True,
+?                               ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'patternProperties': {'^(quantity|ratio)$': {'type': 'number'}}}, boolean='false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[20 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode[14 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'false',[15 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'false',
+?                             ^^    -
+
++ ([{'arguments': {'enabled': False,
+?                             ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_native_scalar_decoding (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_native_scalar_decoding) (parent={'patternProperties': {'^(quantity|ratio)$': {'type': 'number'}}}, boolean='TrUe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 211, in test_skipped_parent_schemas_preserve_native_scalar_decoding
+    self.assertEqual(actual, expected)
+AssertionError: Tuples differ: ([{'n[45 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [19 chars], '') != ([{'n[45 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode'[13 chars], '')
+
+First differing element 0:
+[{'na[44 chars]ty': '3', 'ratio': '0.25', 'enabled': 'TrUe', [14 chars]E'}}]
+[{'na[44 chars]ty': 3, 'ratio': 0.25, 'enabled': True, 'mode': 'ACTIVE'}}]
+
+- ([{'arguments': {'enabled': 'TrUe',
+?                             -  ^ -
+
++ ([{'arguments': {'enabled': True,
+?                               ^
+
+                   'mode': 'ACTIVE',
+-                  'quantity': '3',
+?                              - -
+
++                  'quantity': 3,
+-                  'ratio': '0.25'},
+?                           -    -
+
++                  'ratio': 0.25},
+     'name': 'demo.configure'}],
+   '')
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'allOf': [{'type': 'object'}]}, enabled=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 243, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(env.validations, [expected])
+AssertionError: Lists differ: [{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}] != [{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}]
+
+First differing element 0:
+{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}
+{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}
+
+- [{'enabled': 'false', 'mode': 'ACTIVE', 'quantity': '3', 'ratio': '0.25'}]
+?              ^^    -                                - -           -    -
+
++ [{'enabled': False, 'mode': 'ACTIVE', 'quantity': 3, 'ratio': 0.25}]
+?              ^
+
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'allOf': [{'type': 'object'}]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 253, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(observed[0], observed[1])
+AssertionError: Tuples differ: ({'tool_calls': [{'name': 'demo.configure', 'arguments': {[4668 chars]}}]]) != ({'tool_calls': [], 'state_hash': 'synthetic-state'}, [[{'[4638 chars]}}]])
+
+First differing element 0:
+{'tool_calls': [{'name': 'demo.configure', 'arguments': {[96 chars]ate'}
+{'tool_calls': [], 'state_hash': 'synthetic-state'}
+
+Diff is 8382 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'anyOf': [{'type': 'object'}]}, enabled=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 243, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(env.validations, [expected])
+AssertionError: Lists differ: [{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}] != [{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}]
+
+First differing element 0:
+{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}
+{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}
+
+- [{'enabled': 'false', 'mode': 'ACTIVE', 'quantity': '3', 'ratio': '0.25'}]
+?              ^^    -                                - -           -    -
+
++ [{'enabled': False, 'mode': 'ACTIVE', 'quantity': 3, 'ratio': 0.25}]
+?              ^
+
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'anyOf': [{'type': 'object'}]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 253, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(observed[0], observed[1])
+AssertionError: Tuples differ: ({'tool_calls': [{'name': 'demo.configure', 'arguments': {[4668 chars]}}]]) != ({'tool_calls': [], 'state_hash': 'synthetic-state'}, [[{'[4638 chars]}}]])
+
+First differing element 0:
+{'tool_calls': [{'name': 'demo.configure', 'arguments': {[96 chars]ate'}
+{'tool_calls': [], 'state_hash': 'synthetic-state'}
+
+Diff is 8382 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'oneOf': [{'type': 'object'}]}, enabled=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 243, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(env.validations, [expected])
+AssertionError: Lists differ: [{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}] != [{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}]
+
+First differing element 0:
+{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}
+{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}
+
+- [{'enabled': 'false', 'mode': 'ACTIVE', 'quantity': '3', 'ratio': '0.25'}]
+?              ^^    -                                - -           -    -
+
++ [{'enabled': False, 'mode': 'ACTIVE', 'quantity': 3, 'ratio': 0.25}]
+?              ^
+
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'oneOf': [{'type': 'object'}]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 253, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(observed[0], observed[1])
+AssertionError: Tuples differ: ({'tool_calls': [{'name': 'demo.configure', 'arguments': {[4668 chars]}}]]) != ({'tool_calls': [], 'state_hash': 'synthetic-state'}, [[{'[4638 chars]}}]])
+
+First differing element 0:
+{'tool_calls': [{'name': 'demo.configure', 'arguments': {[96 chars]ate'}
+{'tool_calls': [], 'state_hash': 'synthetic-state'}
+
+Diff is 8382 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'not': {'type': 'array'}}, enabled=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 243, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(env.validations, [expected])
+AssertionError: Lists differ: [{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}] != [{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}]
+
+First differing element 0:
+{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}
+{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}
+
+- [{'enabled': 'false', 'mode': 'ACTIVE', 'quantity': '3', 'ratio': '0.25'}]
+?              ^^    -                                - -           -    -
+
++ [{'enabled': False, 'mode': 'ACTIVE', 'quantity': 3, 'ratio': 0.25}]
+?              ^
+
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'not': {'type': 'array'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 253, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(observed[0], observed[1])
+AssertionError: Tuples differ: ({'tool_calls': [{'name': 'demo.configure', 'arguments': {[4658 chars]}}]]) != ({'tool_calls': [], 'state_hash': 'synthetic-state'}, [[{'[4628 chars]}}]])
+
+First differing element 0:
+{'tool_calls': [{'name': 'demo.configure', 'arguments': {[96 chars]ate'}
+{'tool_calls': [], 'state_hash': 'synthetic-state'}
+
+Diff is 8372 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'if': {'type': 'object'}, 'then': {}}, enabled=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 243, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(env.validations, [expected])
+AssertionError: Lists differ: [{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}] != [{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}]
+
+First differing element 0:
+{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}
+{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}
+
+- [{'enabled': 'false', 'mode': 'ACTIVE', 'quantity': '3', 'ratio': '0.25'}]
+?              ^^    -                                - -           -    -
+
++ [{'enabled': False, 'mode': 'ACTIVE', 'quantity': 3, 'ratio': 0.25}]
+?              ^
+
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'if': {'type': 'object'}, 'then': {}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 253, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(observed[0], observed[1])
+AssertionError: Tuples differ: ({'tool_calls': [{'name': 'demo.configure', 'arguments': {[4682 chars]}}]]) != ({'tool_calls': [], 'state_hash': 'synthetic-state'}, [[{'[4652 chars]}}]])
+
+First differing element 0:
+{'tool_calls': [{'name': 'demo.configure', 'arguments': {[96 chars]ate'}
+{'tool_calls': [], 'state_hash': 'synthetic-state'}
+
+Diff is 8464 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'$ref': '#/$defs/config', '$defs': {'config': {'type': 'object'}}}, enabled=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 243, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(env.validations, [expected])
+AssertionError: Lists differ: [{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}] != [{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}]
+
+First differing element 0:
+{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}
+{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}
+
+- [{'enabled': 'false', 'mode': 'ACTIVE', 'quantity': '3', 'ratio': '0.25'}]
+?              ^^    -                                - -           -    -
+
++ [{'enabled': False, 'mode': 'ACTIVE', 'quantity': 3, 'ratio': 0.25}]
+?              ^
+
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'$ref': '#/$defs/config', '$defs': {'config': {'type': 'object'}}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 253, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(observed[0], observed[1])
+AssertionError: Tuples differ: ({'tool_calls': [{'name': 'demo.configure', 'arguments': {[4740 chars]}}]]) != ({'tool_calls': [], 'state_hash': 'synthetic-state'}, [[{'[4710 chars]}}]])
+
+First differing element 0:
+{'tool_calls': [{'name': 'demo.configure', 'arguments': {[96 chars]ate'}
+{'tool_calls': [], 'state_hash': 'synthetic-state'}
+
+Diff is 8522 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'$dynamicRef': '#/$defs/config', '$defs': {'config': {'type': 'object'}}}, enabled=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 243, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(env.validations, [expected])
+AssertionError: Lists differ: [{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}] != [{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}]
+
+First differing element 0:
+{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}
+{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}
+
+- [{'enabled': 'false', 'mode': 'ACTIVE', 'quantity': '3', 'ratio': '0.25'}]
+?              ^^    -                                - -           -    -
+
++ [{'enabled': False, 'mode': 'ACTIVE', 'quantity': 3, 'ratio': 0.25}]
+?              ^
+
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'$dynamicRef': '#/$defs/config', '$defs': {'config': {'type': 'object'}}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 253, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(observed[0], observed[1])
+AssertionError: Tuples differ: ({'tool_calls': [{'name': 'demo.configure', 'arguments': {[4754 chars]}}]]) != ({'tool_calls': [], 'state_hash': 'synthetic-state'}, [[{'[4724 chars]}}]])
+
+First differing element 0:
+{'tool_calls': [{'name': 'demo.configure', 'arguments': {[96 chars]ate'}
+{'tool_calls': [], 'state_hash': 'synthetic-state'}
+
+Diff is 8536 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'patternProperties': {'^(quantity|ratio)$': {'type': 'number'}}}, enabled=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 243, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(env.validations, [expected])
+AssertionError: Lists differ: [{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}] != [{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}]
+
+First differing element 0:
+{'quantity': '3', 'ratio': '0.25', 'enabled': 'false', 'mode': 'ACTIVE'}
+{'quantity': 3, 'ratio': 0.25, 'enabled': False, 'mode': 'ACTIVE'}
+
+- [{'enabled': 'false', 'mode': 'ACTIVE', 'quantity': '3', 'ratio': '0.25'}]
+?              ^^    -                                - -           -    -
+
++ [{'enabled': False, 'mode': 'ACTIVE', 'quantity': 3, 'ratio': 0.25}]
+?              ^
+
+
+======================================================================
+FAIL: test_skipped_parent_schemas_preserve_validation_execution_and_history (test_argument_normalization.NativeNormalizationTests.test_skipped_parent_schemas_preserve_validation_execution_and_history) (parent={'patternProperties': {'^(quantity|ratio)$': {'type': 'number'}}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_argument_normalization.py", line 253, in test_skipped_parent_schemas_preserve_validation_execution_and_history
+    self.assertEqual(observed[0], observed[1])
+AssertionError: Tuples differ: ({'tool_calls': [{'name': 'demo.configure', 'arguments': {[4736 chars]}}]]) != ({'tool_calls': [], 'state_hash': 'synthetic-state'}, [[{'[4706 chars]}}]])
+
+First differing element 0:
+{'tool_calls': [{'name': 'demo.configure', 'arguments': {[96 chars]ate'}
+{'tool_calls': [], 'state_hash': 'synthetic-state'}
+
+Diff is 8450 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.104s
+
+FAILED (failures=32)

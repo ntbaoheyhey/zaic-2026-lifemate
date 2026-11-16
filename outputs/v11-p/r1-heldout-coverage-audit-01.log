@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/v11-p/r1-heldout-coverage-audit.local.py", line 8, in <module>
+    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/src/lifemate/tool_filter.py", line 14, in <module>
+    from .environment_context import environment_entities
+ImportError: attempted relative import with no known parent package

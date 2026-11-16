@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-11-05T06:30:49+00:00",
+  "arms": [
+    {
+      "job": "v11-r7-l16-t32-frozen-prefix-02",
+      "stage": "tiny32-matched",
+      "requires": "Confirmed nested-empty parameter-tree correction,751fulltests/Ruff;sharedMac free;no automatic follow-on.",
+      "maximum_seconds": 240,
+      "supervisor": "outputs/v11-r7-l16-t32-frozen-prefix-02-supervisor",
+      "output": "outputs/v11-r7-l16-t32-frozen-prefix-02",
+      "command": [
+        "../../.venv-full/bin/python",
+        "scripts/r11_mlx_backward_probe.py",
+        "--job",
+        "v11-r7-l16-t32-frozen-prefix-02",
+        "--output",
+        "outputs/v11-r7-l16-t32-frozen-prefix-02",
+        "--layers",
+        "16",
+        "--mode",
+        "frozen-prefix",
+        "--tokens",
+        "32"
+      ]
+    }
+  ],
+  "input_sha256": {
+    "scripts/r11_mlx_backward_probe.py": "f0a5d440b80fe2bf588509070ad38fbc0dadfa2d9716890f7e93fd97e208fcfa",
+    "scripts/r11_probe_parity.py": "89702b77ec082412ceaa6375cceb8e5d38fe2639e19a1f040873e5b77d230d4a",
+    "scripts/r11_rationalize.py": "4475ccf0bb01dcbfb850199870c1c7c3867cc37a1c7727828ffea728afac1fc4",
+    "outputs/v11-r5-mixed-e5-cpu-01/report.json": "5a39d12a6ba72c790960d158130f7cd69762da413c5f7d8ba080261369445bff",
+    "outputs/v11-r5-feasibility-final64-input-03.json": "b84d90417b59aed3f7605b597a740136fb8bf0c7159004bd22c0edfa5fc92fb0",
+    "outputs/v11-r5-feasibility-final64-max-input-03.json": "bcf5bda174ab2c79338357a6e469f3cc575b3f937d83a0cc24eebff240cb1dfc",
+    "tests/test_r11_mlx_backward_probe.py": "9547eb18b4ad10969b421e5be8714abef1dd9503670f548af9adfa31964e051b"
+  },
+  "gate": "finite nonzero gradients,loss relative<=1e-3,adapter-only finite SGD update; matched32/128 gradients relativeL2<=1e-3 when both complete; whole-prompt success required",
+  "guard": "Corrective tiny32 diagnostic only. Historical blanket32 fails fixed1e-3 gate;do not advance128/whole/pilot based only on this arm.",
+  "training_authorized": "None;diagnostic runtime only",
+  "supersedes": "outputs/v11-r7-launch-plan-04.json",
+  "cpu2": "outputs/v11-r7-final64-stress-cpu2-03.json",
+  "pilot_guard": "Require full8068-token finite-gradient adapter-onlyupdate on chosen capacity before R5;shortest2743 is feasibility only.",
+  "data_note": "Frozen-prefix bug corrected after actual nestedMLX CPU reproduction. Preserve old model results;same data and tolerance."
+}

@@ -1,0 +1,34 @@
+{
+  "time": "2026-11-05T13:00:27+07:00",
+  "best_kaggle": 27.404970760233912,
+  "previous_kaggle": 22.73026315789474,
+  "public_observed": 26.44,
+  "submission_validated_rows": 634,
+  "new_v11_gain_confirmed": false,
+  "anchor_gold_delta": 5.863617376775272,
+  "anchor_audio_observed_samples": 107,
+  "R_now_snapshot": "# R-NOW — v11 ACTIVE — 2026-11-05T05:58:05+00:00\n- R user_paused=false;đĩa452GiB;smoke02 COMPLETE/replay8/8,claimdone;runtime04 CPU2exactpip/preflight4 PASS.\n- R7blanket32 gateFAIL lossrel0,00100347>0,001;secondarm waiter94237 chờ Panchor-audio trả Mac.\n- Bước kế tiếp:claimacc8 và push smoke04private8tasks;synthetic warmup+FLA/exactcache;chưa mở fullshard.\n- R21CPU53R3pairs=37trùng+7alternativecall+9newterminal;không đổi sampler/cổng,không suy heldoutgain.\n- R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.\n- Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.\n- Part1:13/64 mới đúng,4nguồn rescue;7unique,6fit8072,3fitrescue;replay/hash PASS.\n- Part2:3/64 mới đúng,2nguồn rescue;12unique,10fit8072,2fitrescue;replay/hash PASS.\n- R3curated34/37;13nongold giữ10/loại3;E5render23trajectories/53pairs/2empty;gatekhôngđổi.\n- R1 dừng:goldΔ+0,2924,CI[-2,6974;3,3189],falseempty7→7;khôngaudio/Kaggle;flag off. R8 fail.\n- R2 retryID chưa đạt:17/38field copyable,14/32mẫu chỉcopyable,0unsupported actual ID;heldoutfast15/34.\n- R4 grounded03:3092trajectories/773sources,replay/hash PASS;loại252alias thiếu nguồn;120empty,30numeric,2time.\n- R4 E5 render02:1177trajectories/3648pairs/93empty;loại328whole quá8072;source-family exclusion.\n- Dùng outputs/v11-r5-render-r4-grounded-e5-02;R4render01 cũ có7nhóm target mâu thuẫn,không dùng train.\n- Main E5:771trajectories/2234pairs/61empty (gold+ASR thật);combined main+R4=1948/5882;0targetconflicts.\n- R9 alternative mode-balanced main771/2234 vẫn chưa train;không tự đổi sampler/recipe.\n- R7 plan04/finalmix hashPASS;CPU2tiny/whole2743,max8068 đãpin;đợi Panchor rồi firstarm tựchạy.\n- R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.\n- R5 library scripts/r11_pilot_trainer.py fixed updates/resume/frozen-base CPU PASS;chưa CLI hay realtrain.\n- R5 ≤1h Mac/≤2GPUh;chờ R3/R7 và prompt;checkpoint theo train-heldout150 agent CIlo>0,không theo loss.\n- Heldout control outputs/v11-r5-main-h150-launch-plan-02.json đã kiểm disjoint;chưa modelrun.\n- R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.\n- R17/18:70lượt thiếu call;69 dừng1token khi còn budget;không chứng minh nguyên nhân hay cách sửa.\n- R20 semantic review10nongold/48nguồn:giữ7,loại3SFT;curation740tests/Ruff531PASS;khôngđổi gate15%.\n- CUDA warmup+collector:749fullunittest với data/Ruff536PASS;CPU2report05 khớp bundle04;acc8rảnh27h/sourceaccessPASS.\n- R5 exporter CPU roundtrip stockloader PASS;735fullunittest với LIFEMATE_DATA_ROOT=data và Ruff529PASS.\n- R6 chưa mở;đo agent,không chỉCER;Mac main audio23,8633/gold31,4693;không suy T4/A30.\n- Lịch R vắng trong inventory,L paused;không tạo lịch mới. Không sửa P/BEST/submission;train full cần đúng lệnh.\n",
+  "ETA_conditional": {
+    "audio_remaining_minutes": [
+      15,
+      25
+    ],
+    "then_kaggle_hours": [
+      2,
+      4
+    ],
+    "then_submission_hours": [
+      1,
+      3
+    ],
+    "gain_guaranteed": false
+  },
+  "active_lifemate_automations": [
+    {
+      "id": "lifemate-l-u-handoff-v-ti-p-t-c-m-i-gi",
+      "status": "ACTIVE",
+      "rrule": "FREQ=HOURLY;INTERVAL=1",
+      "target_thread_id": "01a1a9c5-93fe-7410-b3b6-33dc3ed86139"
+    }
+  ]
+}

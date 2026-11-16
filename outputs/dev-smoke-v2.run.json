@@ -1,0 +1,33 @@
+{
+  "mode": "gold-transcript-train-diagnostic",
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/splits.json",
+    "partition": "dev",
+    "limit": 10,
+    "output": "outputs/dev-smoke-v2.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "model": "models/qwen3-4b-instruct-2507-mlx-4bit",
+    "transcripts": null,
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "commit": "788b4f44287b49414fa9d1a37db76fde6b4370fe",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "agent.py": "8dca84aec6a28eae82780974d01494000f3f430e6aaadb71dbea4eb7367617cd",
+    "backends.py": "64426a031f9aee51df772c12284853ac0f5935ee01eb4d43b4d681c7a882c890",
+    "cli.py": "bbfd01424d82e00cc9f7423ed144a34a284cc8c7e86a33bb327662d50b864b03",
+    "data.py": "64bb39481c17ca1901dc2e288d8094c0b709ba8f4a1dc15fc9a32551bbb59c2b",
+    "evaluate.py": "042eeb39d8e78d03c37b7de677df79f1659a3d59fda9aedf75913b6793051b3d"
+  },
+  "model_load_seconds": 2.189,
+  "samples": 10,
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "deadline_note": "cooperative token deadline; prefill/kernel can overrun; not a submission Docker"
+}

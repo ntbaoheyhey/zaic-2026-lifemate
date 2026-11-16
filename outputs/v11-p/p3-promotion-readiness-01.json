@@ -1,0 +1,14 @@
+{
+  "time": "2026-11-05T16:38:07+07:00",
+  "promotion_helper": "outputs/v11-p/p3-promote-01.local.py",
+  "status": "compiled-only-not-executed",
+  "requires": [
+    "P3terminal score with retentionPASS",
+    "terminalreview and both artifactset hashes",
+    "matching oldBEST snapshots",
+    "fixedFP16 runtime",
+    "local P review then --apply"
+  ],
+  "representation_note": "Current BEST declares MLX4bit; paired Kaggle snapshot differs only in declared LLMprecisionFP16. Promotion proposes exact measuredFP16 core and retains Macscreen reports separately.",
+  "account_readiness": "acc2historicalCPUslug status404; no idle/account authorization inferred. Inspecting SDK metadata read-only; no remote mutation."
+}

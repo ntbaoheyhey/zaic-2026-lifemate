@@ -1,0 +1,26 @@
+unformatted: File would be reformatted
+  --> scripts/r11_curate_generation.py:67:8
+   |
+66 |     review = json.loads(review_path.read_text())
+   -     if (
+   -         review.get("source_sha256") != digest(source)
+   -         or review.get("audit_sha256") != digest(report_path)
+   -     ):
+67 +     if review.get("source_sha256") != digest(source) or review.get(
+68 +         "audit_sha256"
+69 +     ) != digest(report_path):
+70 |         raise ValueError("Semantic review is stale or belongs to another shard")
+   |
+
+unformatted: File would be reformatted
+  --> tests/test_r11_curate_generation.py:31:42
+   |
+30 |             }
+   -             for trial, args in enumerate(
+   -                 [{"text": "mua sữa"}, {"text": "mua bánh"}], 1
+   -             )
+31 +             for trial, args in enumerate([{"text": "mua sữa"}, {"text": "mua bánh"}], 1)
+32 |         ]
+   |
+
+2 files would be reformatted, 536 files already formatted

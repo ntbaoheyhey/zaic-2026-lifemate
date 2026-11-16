@@ -1,0 +1,22 @@
+Collecting torch==2.9.0
+  Downloading torch-2.9.0-cp311-none-macosx_11_0_arm64.whl.metadata (30 kB)
+Requirement already satisfied: filelock in ./.venv-full/lib/python3.11/site-packages (from torch==2.9.0) (4.2.6)
+Requirement already satisfied: typing-extensions>=4.10.0 in ./.venv-full/lib/python3.11/site-packages (from torch==2.9.0) (4.16.0)
+Collecting sympy>=1.13.3 (from torch==2.9.0)
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch==2.9.0)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Requirement already satisfied: jinja2 in ./.venv-full/lib/python3.11/site-packages (from torch==2.9.0) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in ./.venv-full/lib/python3.11/site-packages (from torch==2.9.0) (2026.9.0)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.9.0)
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv-full/lib/python3.11/site-packages (from jinja2->torch==2.9.0) (3.0.4)
+Downloading torch-2.9.0-cp311-none-macosx_11_0_arm64.whl (74.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 74.5/74.5 MB 9.0 MB/s  0:00:08
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 12.5 MB/s  0:00:00
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Installing collected packages: mpmath, sympy, networkx, torch
+
+Successfully installed mpmath-1.3.0 networkx-3.6.1 sympy-1.14.0 torch-2.9.0

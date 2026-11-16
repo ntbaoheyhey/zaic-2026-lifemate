@@ -1,0 +1,63 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 744B done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/lifemate-runtime:v7-c-py313-02
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 91B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/lifemate-runtime:v7-c-py313-02@sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171
+#4 resolve docker.io/library/lifemate-runtime:v7-c-py313-02@sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171 done
+#4 DONE 0.0s
+
+#5 [2/5] WORKDIR /opt/lifemate
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 887.59MB 5.0s
+#6 transferring context: 1.75GB 10.0s
+#6 transferring context: 2.57GB 15.0s
+#6 transferring context: 3.33GB 20.0s
+#6 transferring context: 4.12GB 25.0s
+#6 transferring context: 4.93GB 30.1s
+#6 transferring context: 5.48GB 35.1s
+#6 transferring context: 6.09GB 40.1s
+#6 transferring context: 6.70GB 45.1s
+#6 transferring context: 7.26GB 50.2s
+#6 transferring context: 7.92GB 55.2s
+#6 transferring context: 8.54GB 60.2s
+#6 transferring context: 9.24GB 65.2s
+#6 transferring context: 9.97GB 70.2s
+#6 transferring context: 10.66GB 75.2s
+#6 transferring context: 10.92GB 76.9s done
+#6 DONE 76.9s
+
+#7 [3/5] COPY package/ package/
+#7 DONE 10.4s
+
+#8 [4/5] COPY release.json cuda_release_entrypoint.py ./
+#8 DONE 0.1s
+
+#9 [5/5] RUN python -c "import json; from cuda_release_entrypoint import verify_runtime; verify_runtime(json.load(open('release.json'))['runtime'], structural=True)"
+#9 DONE 7.0s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 226.7s done
+#10 exporting manifest sha256:9cc7c958f58c39f924020b74985efa8e185135062784a44ff18d87ca0f2409b5 done
+#10 exporting config sha256:96b5df5bcf38d4187930f486c2ca87d881ee626a88117d167c94ed656ad6f2f7 done
+#10 exporting attestation manifest sha256:bd90fc62fd0c9f25e25fe8bde5a9ce91040bd28ba16f99264886c3208667663c done
+#10 exporting manifest list sha256:7b5dd5ed94a7c04f5773ee0be80849e922e7f0e790256e8fc3730bca5feac8f4 done
+#10 naming to docker.io/library/lifemate:pipeline-01-chua-qua-cong-timeout done
+#10 DONE 226.8s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/zhffowuwntf51pfm7oajg5xm0

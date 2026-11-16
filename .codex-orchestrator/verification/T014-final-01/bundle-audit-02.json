@@ -1,0 +1,48 @@
+{
+  "id": "T014-CUDA-bundle-audit-02",
+  "bundle": "outputs/cuda-latency-c1-06",
+  "bundle_sha256": "7aae80423c50003d01df9e8919e85d3c3860407acd75fe80cc87e098a9f46383",
+  "samples": 152,
+  "files_verified": 229,
+  "checks": {
+    "complete_dev_a": true,
+    "no_dev_b": true,
+    "no_validation": true,
+    "no_supervision_labels_or_final_states": true,
+    "one_initial_state_per_id": true,
+    "runtime_state_only_initial": true,
+    "no_audio_weights_or_credentials": true,
+    "current_best_options": true,
+    "best_c1_native_flags_off": true,
+    "g1_failure_retained": true,
+    "watchdog_30": true,
+    "reference_hash": true,
+    "first_ten_single_run": true,
+    "all_source_exact": true,
+    "runner_watchdog_docs_notebook_exact": true,
+    "all_protected_files_unchanged": true,
+    "heldout_counters_unchanged": true,
+    "notebook_unexecuted_syntax_valid": true,
+    "old_bundles_preserved": true,
+    "all_hashed": true
+  },
+  "passed": true,
+  "model": {
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "base_parameter_count": 4659865088,
+    "license": "Apache-2.0 (upstream Qwen model)"
+  },
+  "source_changes_since_mlx_run": [
+    "argument_normalization.py",
+    "baseline_agent.py",
+    "cli.py",
+    "native_agent.py",
+    "pipeline.py",
+    "run_io.py"
+  ],
+  "cuda_measured": false,
+  "model_executed": false,
+  "heldout_uses": 0,
+  "g5_passed": false
+}

@@ -1,0 +1,31 @@
+ASR 2/2 audio files
+ASR 2/2 audio files
+ASR 2/2 audio files
+ASR 2/2 audio files
+ASR 2/2 audio files
+............................................fatal: not a git repository (or any of the parent directories): .git
+E..................................................................................................................../opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 18706 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.................................................................................................................................................................................................................
+======================================================================
+ERROR: test_resume_checks_identity_and_exact_id_prefix (test_asr_eval.ASREvalTests.test_resume_checks_identity_and_exact_id_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/lifemate-ft-code-check-oz79o80f/tests/test_asr_eval.py", line 101, in test_resume_checks_identity_and_exact_id_prefix
+    meta, records = asr_eval.prepare_run(directory, identity, True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/lifemate-ft-code-check-oz79o80f/scripts/asr_eval.py", line 113, in prepare_run
+    "commit": subprocess.check_output(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 370 tests in 3.452s
+
+FAILED (errors=1)

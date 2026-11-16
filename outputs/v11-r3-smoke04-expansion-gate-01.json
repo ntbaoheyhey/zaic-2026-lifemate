@@ -1,0 +1,22 @@
+{
+  "time": "2026-11-05T06:40:40+00:00",
+  "gate_frozen_before_smoke04": true,
+  "prerequisites": [
+    "Kaggle smoke04 status COMPLETE;version1;exact T4x2/FP16 and pinned pip",
+    "8of8 tasks complete with exact task seeds and main-model identity",
+    "local scorer and actual-call/observation/state-hash replay on every rollout succeeds without execution errors",
+    "synthetic warmup recorded before task RNG/watchdog;inspect all task trace elapsed and per-call prefill to rule out residual cold-start overruns",
+    "No relaxing watchdog30 or pilot15percent;trajectory success is data yield only"
+  ],
+  "long_shards": {
+    "count": 3,
+    "sources_each": 303,
+    "tasks_each": 1212,
+    "maximum_generation_seconds": 37800,
+    "account_estimate_hours": 11.0,
+    "quota_reserve_hours": 3.0,
+    "requires": "fresh idle highest-quota accounts with actual private-source access and atomic claims;CPU2 exact staged bundle plus preflight4"
+  },
+  "disposition_if_gate_fails": "Do not push long shards;diagnose concrete runtime/replay failure with fresh immutable outputs.",
+  "manifest_sha256": "1629b846c8cbb6e1cca26fa0f6c146a85c702ce95f71811bb4d91c276b9bd287"
+}

@@ -1,0 +1,52 @@
+{
+  "time": "2026-11-06T08:37:14+07:00",
+  "ticket": "T-036",
+  "summary": "outputs/v13-eng/t036-launch-01/terminal-summary.json",
+  "summary_sha256": "528e41d988972d50f1874c8f9b711443c41e99d06733f162292566091533491e",
+  "receipt_sha256": "a4fb9eacebb4b66f0b0df76c1cd56e3389d1ff925d33fea6a36b00cd2ebee25b",
+  "collector_freeze_sha256": "85f72ae4514e09173b1d520cc8e85434d5b9107ada2bf9f6c4c793ae7b8991a9",
+  "metrics": {
+    "status": "KernelWorkerStatus.ERROR",
+    "classification": "incomplete_or_failed",
+    "component_classification": "incomplete_or_failed",
+    "complete": false,
+    "files": 9,
+    "bytes": 301018,
+    "gpu_h": 0.026393333333334823,
+    "runtime_error": {
+      "type": "ValueError",
+      "message": "Active root version differs: markupsafe"
+    },
+    "wrapper_error": {
+      "type": "ValueError",
+      "message": "Reviewed runtime acceptance failed before arithmetic"
+    },
+    "post_cuda_error": null,
+    "final_source_error": null,
+    "component_error": null,
+    "routes": 0,
+    "comparisons": [],
+    "failed_checks": [
+      "component_report_present",
+      "wrapper_complete",
+      "final_source_valid",
+      "exit_success",
+      "complete_report",
+      "before_cuda_valid",
+      "after_cuda_valid",
+      "runtime_acceptance"
+    ],
+    "native_cuda": {}
+  },
+  "claim_closed": true,
+  "source_commit": "e8681d3",
+  "readiness_granted": false,
+  "runtime_repair_authorized": false,
+  "model_or_targets": false,
+  "limitations": [
+    "Synthetic operation only; no attribution of full-model T033 cause",
+    "No split-count inference, tolerance acceptance, training permission or BEST change",
+    "Raw timings include observation/hash/profiler overhead and first-call effects"
+  ],
+  "next": "ARCH independent terminal review and separate prospective decision; no full-model attribution or readiness"
+}

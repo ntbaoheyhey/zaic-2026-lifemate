@@ -1,0 +1,57 @@
+{
+  "time": "2026-11-05T13:35:45+00:00",
+  "status": "verified-complete-reject-fixed-arm",
+  "samples": 16,
+  "actual_calls": {
+    "control": 28,
+    "alternative": 32
+  },
+  "all32_state_hash_valid": true,
+  "primary_asr_segments_equal": true,
+  "asr_segments_per_arm": {
+    "control": 74,
+    "alternative": 74
+  },
+  "same_call_sequences": 11,
+  "changed_scores": [
+    {
+      "id": "train_1739",
+      "control": 1.0,
+      "alternative": 0.8
+    }
+  ],
+  "durations_descriptive_mac_only": {
+    "control": {
+      "mean_pipeline_seconds": 14.9370125,
+      "max_pipeline_seconds": 22.3556
+    },
+    "alternative": {
+      "mean_pipeline_seconds": 15.54068125,
+      "max_pipeline_seconds": 23.4435
+    }
+  },
+  "paired": {
+    "samples": 16,
+    "delta_points": -1.2499999999999998,
+    "ci95": [
+      -3.749999999999999,
+      0.0
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 0,
+    "lower": 1,
+    "equal": 15,
+    "state_fixed": 0,
+    "state_regressed": 0
+  },
+  "passes_gate": false,
+  "own_mac_lock_released": true,
+  "input_sha256": {
+    "outputs/v11-r6-agent-train16-01/report.json": "84b2d3b6ded062090dc26d4029dacafa177947a9963527057a35442ea6c89dea",
+    "outputs/v11-r6-agent-train16-01-supervisor/run.json": "e5fce7694461b95518fed06339e347dcc17fa52fb1d2dfd9c8a8e03b45722679",
+    "outputs/v11-r6-agent-train16-plan-01.json": "a309e67021fcabfba7e93b1a3d6cb6d508c5f3084b16b0686cd789a3545c3a45",
+    "outputs/v11-r6-completion-audit-01.py": "d72800921315e5dd8d88f9db5cf0956e99c4ced1cc7ed8b96cf4ffe69e7553a7"
+  },
+  "decision": "No heldout150, no sweep, no P candidate; fixed sampled transcript branch fails preregistered phase2 gate."
+}

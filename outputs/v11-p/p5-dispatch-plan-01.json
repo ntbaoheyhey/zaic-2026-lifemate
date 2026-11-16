@@ -1,0 +1,34 @@
+{
+  "id": "v11-p5-public-dispatch-plan-01",
+  "time": "2026-11-05T16:51:23+07:00",
+  "condition": "Only after terminal P3 retention PASS and explicit P-owned BEST promotion",
+  "samples": 634,
+  "shards": 2,
+  "samples_per_shard": 317,
+  "preferred": "Two verified idle accounts with private-source access and enough quota, selected under shared claim lock",
+  "fallback": "Run the two shards sequentially on P3 acc5 after terminal, with fresh full inventory/quota/source checks before each claim",
+  "max_public_versions_per_day": 2,
+  "estimate": "317*30s = 2.642h per shard before setup/warmup; reserve 4h per shard plus mandatory3h quota margin. No measured ETA or score prediction.",
+  "unknown_accounts": [
+    "acc1",
+    "acc2",
+    "acc3",
+    "acc4"
+  ],
+  "quota_report": "outputs/v11-p/p5-quota-reservation-01.json",
+  "limitation": "Zero reserved GPU quota is not a terminal status for unknown kernels; do not bypass idle verification",
+  "ready": [
+    "P3 exact pinned public CPU2 integration",
+    "retrieval public gate and Docker dispatch",
+    "terminal score/review/promotion helpers"
+  ],
+  "pending": [
+    "P3 retention",
+    "fresh account/source checks",
+    "exact candidate payload/preflight4/privacy",
+    "634 predictions",
+    "make_submission and validate",
+    "Docker if gain>=2 versus prior Docker"
+  ],
+  "remote_mutation": false
+}

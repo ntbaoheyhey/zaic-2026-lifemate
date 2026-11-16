@@ -1,0 +1,84 @@
+{
+  "kind": "asr-only",
+  "samples": 2,
+  "selection_sha256": "bb4dc7e181fd30385fabac6c083bc34b43102a52ed02d43baef24ef7eff188ae",
+  "asr": {
+    "surface": {
+      "current": {
+        "turns": 2,
+        "words": 49,
+        "chars": 202,
+        "word_errors": 12,
+        "char_errors": 29,
+        "wer": 0.24489795918367346,
+        "cer": 0.14356435643564355
+      },
+      "all_occurrences": {
+        "turns": 2,
+        "words": 49,
+        "chars": 202,
+        "word_errors": 12,
+        "char_errors": 29,
+        "wer": 0.24489795918367346,
+        "cer": 0.14356435643564355
+      },
+      "unique_audio": {
+        "turns": 2,
+        "words": 49,
+        "chars": 202,
+        "word_errors": 12,
+        "char_errors": 29,
+        "wer": 0.24489795918367346,
+        "cer": 0.14356435643564355
+      }
+    },
+    "normalization": "NFC, lowercase, word characters; punctuation removed; written numbers remain different from digits.",
+    "slots": {
+      "number": {
+        "total": 2,
+        "gold_present": 2,
+        "gold_absent": 0,
+        "asr_lost": 0,
+        "recall_gold_present": 1.0
+      },
+      "name-or-other-text": {
+        "total": 4,
+        "gold_present": 0,
+        "gold_absent": 4,
+        "asr_lost": 0,
+        "recall_gold_present": null
+      },
+      "currency": {
+        "total": 2,
+        "gold_present": 0,
+        "gold_absent": 2,
+        "asr_lost": 0,
+        "recall_gold_present": null
+      }
+    },
+    "missing_turns": {},
+    "timing": {
+      "samples": 2,
+      "transcribed_segments": 2,
+      "expected_unique_per_sample": 2,
+      "unique_files": 2,
+      "duplicate_calls_within_sample": 0,
+      "segments_per_sample_p50": 1.0,
+      "segments_per_sample_p95": 1.0,
+      "per_segment_p50_seconds": 0.3374495210009627,
+      "per_segment_p95_seconds": 0.39540098989928085,
+      "per_sample_p50_seconds": 0.3374597714991978,
+      "per_sample_p95_seconds": 0.39540857775009497
+    },
+    "limitations": "Surface error and exact scalar presence are heuristics. Gold-absent slots are not ASR losses; name-or-other-text includes non-name strings. Missing turns are excluded and counted explicitly."
+  },
+  "config": {
+    "language": "Vietnamese",
+    "max_tokens": 256,
+    "context": "none",
+    "context_budget_chars": 2048,
+    "decoding": "greedy-temperature-0"
+  },
+  "model": "models/v6-asr-ft-8bit-01",
+  "run_json": "outputs/v6-asr-ft-8bit-smoke-01/run.json"
+}

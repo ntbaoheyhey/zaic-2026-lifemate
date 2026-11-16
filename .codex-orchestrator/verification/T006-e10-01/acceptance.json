@@ -1,0 +1,62 @@
+{
+  "task": "T006",
+  "status": "DONE",
+  "at": "2026-11-02T17:43:56+07:00",
+  "commit": "49a6e3885138bc41eb3670098ac1918551353467",
+  "remote_head": "49a6e3885138bc41eb3670098ac1918551353467",
+  "branch": "codex/lifemate-autopilot",
+  "clean_worktree": true,
+  "criteria": [
+    {
+      "criterion": "Flag implemented, default OFF, tests for coercion and enum matching",
+      "result": "PASS",
+      "flag": "--normalize-arguments",
+      "new_tests": 16,
+      "evidence": [
+        "src/lifemate/argument_normalization.py",
+        "tests/test_argument_normalization.py",
+        ".codex-orchestrator/verification/T006-e10-01/unittest-02.log",
+        ".codex-orchestrator/verification/T006-e10-01/cli-help.log"
+      ]
+    },
+    {
+      "criterion": "Full suite + Ruff + no-dev-leak pass",
+      "result": "PASS",
+      "tests": 211,
+      "skips": 0,
+      "no_dev_leak_tests": 2,
+      "command_exit_codes": {
+        "full_unittest": 0,
+        "ruff_check": 0,
+        "ruff_format": 0,
+        "no_dev_leak": 0
+      },
+      "logs": [
+        ".codex-orchestrator/verification/T006-e10-01/unittest-02.log",
+        ".codex-orchestrator/verification/T006-e10-01/ruff-check-02.log",
+        ".codex-orchestrator/verification/T006-e10-01/ruff-format-02.log",
+        ".codex-orchestrator/verification/T006-e10-01/no-dev-leak-02.log"
+      ]
+    },
+    {
+      "criterion": "Commit pushed",
+      "result": "PASS",
+      "commit": "49a6e3885138bc41eb3670098ac1918551353467",
+      "push_exit": 0,
+      "ls_remote_exit": 0,
+      "logs": [
+        ".codex-orchestrator/verification/T006-e10-01/commit.log",
+        ".codex-orchestrator/verification/T006-e10-01/git-push.log",
+        ".codex-orchestrator/verification/T006-e10-01/remote-head.log"
+      ]
+    }
+  ],
+  "integrity": "18 precommit checks PASS; final source hashes match report and completed E2n artifacts unchanged",
+  "no_model_job_launched": true,
+  "heldout_uses_added": 0,
+  "limitations": [
+    "Synthetic CPU tests establish contracts only; no model-quality/latency/CUDA/G1 evidence.",
+    "No inference/ASR/training/held-out run, added model/data or weight download.",
+    "E10 evaluation belongs to existing T007 and remains subject to P2 budget/plateau."
+  ]
+}

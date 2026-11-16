@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/submissions/source-01/lifemate/cli.py", line 469, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/submissions/source-01/lifemate/cli.py", line 283, in main
+    run_inference(args, rows, root, split_name, catalog, budget, transcripts, asr_path)
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/submissions/source-01/lifemate/cli.py", line 346, in run_inference
+    backend = load_backend(
+              ^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/submissions/source-01/lifemate/backends.py", line 256, in load_backend
+    return MLXBackend(model, context_limit, use_prefix_cache=use_prefix_cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/submissions/source-01/lifemate/backends.py", line 11, in __init__
+    from mlx_lm import load
+ModuleNotFoundError: No module named 'mlx_lm'

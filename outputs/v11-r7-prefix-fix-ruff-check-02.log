@@ -1,0 +1,20 @@
+PLR0402 [*] Use `from mlx import nn` in lieu of alias
+  --> tests/test_r11_mlx_backward_probe.py:54:20
+   |
+52 |         try:
+53 |             import mlx.core as mx
+54 |             import mlx.nn as nn
+   |                    ^^^^^^^^^^^^
+55 |         except ImportError:
+56 |             self.skipTest("MLX is unavailable")
+   |
+help: Replace with `from mlx import nn`
+   |
+53 |             import mlx.core as mx
+   -             import mlx.nn as nn
+54 +             from mlx import nn
+55 |         except ImportError:
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

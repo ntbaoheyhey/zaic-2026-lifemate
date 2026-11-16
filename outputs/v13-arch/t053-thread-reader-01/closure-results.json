@@ -1,0 +1,3600 @@
+{
+  "accepted": true,
+  "positive": {
+    "events": [
+      {
+        "index": 0,
+        "event": "call",
+        "accepted": true,
+        "member": "triton/compiler/compiler.py",
+        "function": "CompiledKernel._init_handles",
+        "code_id": 11,
+        "globals_id": 20,
+        "callable_id": 21,
+        "thread_token": 0,
+        "thread_id": 100,
+        "native_thread_id": 200,
+        "frame_id": 401,
+        "instruction_offset": 0,
+        "parent_call": null
+      },
+      {
+        "index": 1,
+        "event": "call",
+        "accepted": true,
+        "member": "triton/compiler/compiler.py",
+        "function": "CompiledKernel._init_handles.<locals>.raise_",
+        "code_id": 12,
+        "globals_id": 20,
+        "callable_id": 30,
+        "thread_token": 0,
+        "thread_id": 100,
+        "native_thread_id": 200,
+        "frame_id": 402,
+        "instruction_offset": 0,
+        "parent_call": 0
+      },
+      {
+        "index": 2,
+        "event": "unwind",
+        "accepted": true,
+        "member": "triton/compiler/compiler.py",
+        "function": "CompiledKernel._init_handles.<locals>.raise_",
+        "code_id": 12,
+        "globals_id": 20,
+        "callable_id": 30,
+        "thread_token": 0,
+        "thread_id": 100,
+        "native_thread_id": 200,
+        "frame_id": 402,
+        "instruction_offset": 20,
+        "call_index": 1,
+        "result": null,
+        "return_none_ambiguous": true,
+        "exception": {
+          "identity": {
+            "object_id": 300,
+            "type": {
+              "module": "builtins",
+              "qualname": "ValueError"
+            }
+          },
+          "arguments": [
+            "original",
+            7
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "event": "unwind",
+        "accepted": true,
+        "member": "triton/compiler/compiler.py",
+        "function": "CompiledKernel._init_handles",
+        "code_id": 11,
+        "globals_id": 20,
+        "callable_id": 21,
+        "thread_token": 0,
+        "thread_id": 100,
+        "native_thread_id": 200,
+        "frame_id": 401,
+        "instruction_offset": 20,
+        "call_index": 0,
+        "result": null,
+        "return_none_ambiguous": true,
+        "exception": {
+          "identity": {
+            "object_id": 300,
+            "type": {
+              "module": "builtins",
+              "qualname": "ValueError"
+            }
+          },
+          "arguments": [
+            "original",
+            7
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "event": "call",
+        "accepted": true,
+        "member": "triton/compiler/compiler.py",
+        "function": "CompiledKernel._init_handles",
+        "code_id": 11,
+        "globals_id": 20,
+        "callable_id": 21,
+        "thread_token": 0,
+        "thread_id": 100,
+        "native_thread_id": 200,
+        "frame_id": 401,
+        "instruction_offset": 0,
+        "parent_call": null
+      },
+      {
+        "index": 5,
+        "event": "call",
+        "accepted": true,
+        "member": "triton/compiler/compiler.py",
+        "function": "CompiledKernel._init_handles.<locals>.raise_",
+        "code_id": 12,
+        "globals_id": 20,
+        "callable_id": 31,
+        "thread_token": 0,
+        "thread_id": 100,
+        "native_thread_id": 200,
+        "frame_id": 402,
+        "instruction_offset": 0,
+        "parent_call": 4
+      },
+      {
+        "index": 6,
+        "event": "unwind",
+        "accepted": true,
+        "member": "triton/compiler/compiler.py",
+        "function": "CompiledKernel._init_handles.<locals>.raise_",
+        "code_id": 12,
+        "globals_id": 20,
+        "callable_id": 31,
+        "thread_token": 0,
+        "thread_id": 100,
+        "native_thread_id": 200,
+        "frame_id": 402,
+        "instruction_offset": 20,
+        "call_index": 5,
+        "result": null,
+        "return_none_ambiguous": true,
+        "exception": {
+          "identity": {
+            "object_id": 300,
+            "type": {
+              "module": "builtins",
+              "qualname": "ValueError"
+            }
+          },
+          "arguments": [
+            "original",
+            7
+          ]
+        }
+      },
+      {
+        "index": 7,
+        "event": "unwind",
+        "accepted": true,
+        "member": "triton/compiler/compiler.py",
+        "function": "CompiledKernel._init_handles",
+        "code_id": 11,
+        "globals_id": 20,
+        "callable_id": 21,
+        "thread_token": 0,
+        "thread_id": 100,
+        "native_thread_id": 200,
+        "frame_id": 401,
+        "instruction_offset": 20,
+        "call_index": 4,
+        "result": null,
+        "return_none_ambiguous": true,
+        "exception": {
+          "identity": {
+            "object_id": 300,
+            "type": {
+              "module": "builtins",
+              "qualname": "ValueError"
+            }
+          },
+          "arguments": [
+            "original",
+            7
+          ]
+        }
+      }
+    ],
+    "errors": [],
+    "active_calls": [],
+    "installed": false,
+    "restored": true,
+    "transport": "CPython3.13-interpreter-monitoring",
+    "tool_id": 5,
+    "event_mask": 4101,
+    "thread_count": 1,
+    "sources": {
+      "triton/compiler/compiler.py": {
+        "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+        "bytes": 18,
+        "status": "ok"
+      }
+    }
+  },
+  "refusals": [
+    {
+      "index": 1,
+      "field": "parent_call",
+      "value": null,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 1,
+      "field": "parent_call",
+      "value": 99,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 99
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 1,
+      "field": "code_id",
+      "value": 50,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 50,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 1,
+      "field": "globals_id",
+      "value": 60,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 60,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 1,
+      "field": "thread_token",
+      "value": 1,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 1,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 5,
+      "field": "parent_call",
+      "value": null,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 5,
+      "field": "parent_call",
+      "value": 99,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 99
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 5,
+      "field": "code_id",
+      "value": 50,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 50,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 5,
+      "field": "globals_id",
+      "value": 60,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 60,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 5,
+      "field": "thread_token",
+      "value": 1,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 1,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "field": "callable_id",
+      "value": 31,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 6,
+      "field": "callable_id",
+      "value": 30,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "field": "callable_id",
+      "value": 22,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 22,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "index": 7,
+      "field": "callable_id",
+      "value": 22,
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 22,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "case": "consistent_foreign_parent",
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "foreign",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "foreign",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "foreign",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "foreign",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "case": "module_level_callable_changed",
+      "raw": {
+        "events": [
+          {
+            "index": 0,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 1,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 0
+          },
+          {
+            "index": 2,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 30,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 1,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 3,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 21,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 0,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 4,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 22,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 0,
+            "parent_call": null
+          },
+          {
+            "index": 5,
+            "event": "call",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 0,
+            "parent_call": 4
+          },
+          {
+            "index": 6,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles.<locals>.raise_",
+            "code_id": 12,
+            "globals_id": 20,
+            "callable_id": 31,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 402,
+            "instruction_offset": 20,
+            "call_index": 5,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          },
+          {
+            "index": 7,
+            "event": "unwind",
+            "accepted": true,
+            "member": "triton/compiler/compiler.py",
+            "function": "CompiledKernel._init_handles",
+            "code_id": 11,
+            "globals_id": 20,
+            "callable_id": 22,
+            "thread_token": 0,
+            "thread_id": 100,
+            "native_thread_id": 200,
+            "frame_id": 401,
+            "instruction_offset": 20,
+            "call_index": 4,
+            "result": null,
+            "return_none_ambiguous": true,
+            "exception": {
+              "identity": {
+                "object_id": 300,
+                "type": {
+                  "module": "builtins",
+                  "qualname": "ValueError"
+                }
+              },
+              "arguments": [
+                "original",
+                7
+              ]
+            }
+          }
+        ],
+        "errors": [],
+        "active_calls": [],
+        "installed": false,
+        "restored": true,
+        "transport": "CPython3.13-interpreter-monitoring",
+        "tool_id": 5,
+        "event_mask": 4101,
+        "thread_count": 1,
+        "sources": {
+          "triton/compiler/compiler.py": {
+            "sha256": "753fdfd6980d55384a7333d22758bb18bd28a918ec06867c2b9e2581618cd31c",
+            "bytes": 18,
+            "status": "ok"
+          }
+        }
+      }
+    }
+  ]
+}

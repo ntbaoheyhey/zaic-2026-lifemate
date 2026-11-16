@@ -1,0 +1,637 @@
+{
+  "missing": [
+    {
+      "tool": "smart_home.get_status",
+      "parameter": "room",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "smart_home.get_status",
+      "parameter": "type",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "smart_home.light_set",
+      "parameter": "power",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "smart_home.light_set",
+      "parameter": "color",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "smart_home.fan_set",
+      "parameter": "power",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "smart_home.climate_set",
+      "parameter": "mode",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "smart_home.switch_set",
+      "parameter": "power",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "home_security.get_camera",
+      "parameter": "location",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "home_security.arm",
+      "parameter": "mode",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "door_lock.grant_guest_code",
+      "parameter": "label",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "appliances.list",
+      "parameter": "type",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "alarm.create",
+      "parameter": "label",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "alarm.create",
+      "parameter": "repeat",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "alarm.update",
+      "parameter": "label",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "alarm.update",
+      "parameter": "enabled",
+      "has_description": false,
+      "type": "boolean",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "reminders.create",
+      "parameter": "content",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "reminders.create",
+      "parameter": "repeat",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "calendar.create_event",
+      "parameter": "title",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "calendar.create_event",
+      "parameter": "location",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "calendar.update_event",
+      "parameter": "title",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "calendar.update_event",
+      "parameter": "location",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "notes.create",
+      "parameter": "title",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "notes.create",
+      "parameter": "content",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "notes.append",
+      "parameter": "content",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "tasks.list",
+      "parameter": "status",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "tasks.add",
+      "parameter": "title",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "tasks.add",
+      "parameter": "priority",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "contacts.update",
+      "parameter": "email",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "phone.recent_calls",
+      "parameter": "missed_only",
+      "has_description": false,
+      "type": "boolean",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "sms.send",
+      "parameter": "content",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "chat_ott.send_message",
+      "parameter": "content",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "chat_ott.call",
+      "parameter": "video",
+      "has_description": false,
+      "type": "boolean",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "email.list",
+      "parameter": "unread_only",
+      "has_description": false,
+      "type": "boolean",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "email.send",
+      "parameter": "subject",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "email.send",
+      "parameter": "body",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "email.create_draft",
+      "parameter": "subject",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "email.create_draft",
+      "parameter": "body",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "email.reply",
+      "parameter": "body",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "email.archive",
+      "parameter": "action",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "video_meeting.create",
+      "parameter": "title",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "banking.transfer",
+      "parameter": "note",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "ewallet.transfer",
+      "parameter": "note",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "bill_payment.list_bills",
+      "parameter": "type",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "bill_payment.pay",
+      "parameter": "source",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "bill_payment.schedule_autopay",
+      "parameter": "type",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "bill_payment.schedule_autopay",
+      "parameter": "enabled",
+      "has_description": false,
+      "type": "boolean",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "loyalty.list_vouchers",
+      "parameter": "merchant",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "loyalty.get_points",
+      "parameter": "program",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "loyalty.redeem",
+      "parameter": "program",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "weather.get_current",
+      "parameter": "location",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "gold_price.get_price",
+      "parameter": "type",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "fuel_price.get_price",
+      "parameter": "type",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "lottery.get_results",
+      "parameter": "province",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "lottery.check_ticket",
+      "parameter": "province",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "lottery.check_ticket",
+      "parameter": "number",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "exchange_rate.get_rate",
+      "parameter": "from_currency",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "exchange_rate.get_rate",
+      "parameter": "to_currency",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "exchange_rate.convert",
+      "parameter": "from_currency",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "exchange_rate.convert",
+      "parameter": "to_currency",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "maps.save_place",
+      "parameter": "label",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "food_delivery.place_order",
+      "parameter": "items",
+      "has_description": false,
+      "type": "array",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "food_delivery.place_order",
+      "parameter": "address",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "food_delivery.place_order",
+      "parameter": "payment",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "ride_hailing.get_quotes",
+      "parameter": "pickup",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "ride_hailing.get_quotes",
+      "parameter": "dropoff",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "ride_hailing.get_quotes",
+      "parameter": "vehicle",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "ride_hailing.book",
+      "parameter": "vehicle",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "ride_hailing.book",
+      "parameter": "payment",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "flights.book",
+      "parameter": "seat_class",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "music.play",
+      "parameter": "device",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "music.control",
+      "parameter": "action",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "tv.guide",
+      "parameter": "channel",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "tv.tune",
+      "parameter": "channel",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "tv.control",
+      "parameter": "action",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "medication.add",
+      "parameter": "name",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "medication.add",
+      "parameter": "times",
+      "has_description": false,
+      "type": "array",
+      "has_reference": false,
+      "has_enum": false
+    },
+    {
+      "tool": "medication.add",
+      "parameter": "days",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "home_automation.create_rule",
+      "parameter": "action",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": true
+    },
+    {
+      "tool": "home_automation.create_rule",
+      "parameter": "title",
+      "has_description": false,
+      "type": "string",
+      "has_reference": false,
+      "has_enum": false
+    }
+  ],
+  "missing_tool_descriptions": []
+}

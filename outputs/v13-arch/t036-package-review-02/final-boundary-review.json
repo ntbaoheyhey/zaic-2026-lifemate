@@ -1,0 +1,42 @@
+{
+  "four_final_boundary_cases": [
+    {
+      "component_error": false,
+      "guard_error": false,
+      "valid": true,
+      "preserved_component_error": false,
+      "preserved_guard_error": false
+    },
+    {
+      "component_error": false,
+      "guard_error": true,
+      "valid": false,
+      "preserved_component_error": false,
+      "preserved_guard_error": true
+    },
+    {
+      "component_error": true,
+      "guard_error": false,
+      "valid": true,
+      "preserved_component_error": true,
+      "preserved_guard_error": false
+    },
+    {
+      "component_error": true,
+      "guard_error": true,
+      "valid": false,
+      "preserved_component_error": true,
+      "preserved_guard_error": true
+    }
+  ],
+  "wrapper_only_AST_change": true,
+  "unchanged_component_call_AST": true,
+  "no_public_runtime_imports": true,
+  "pins": {
+    "outputs/v13-arch/t036-package-review-02/guard02-0-0/source-after.json": "45c5cbbe522687d80192d1a74fb0cd9bb030e1c1218eea60bf30780211ac8434",
+    "outputs/v13-arch/t036-package-review-02/guard02-0-1/source-after.json": "8b05e77e79103b534e656b2cae6e3f703b62a60fe497d6bc6970f019efab572b",
+    "outputs/v13-arch/t036-package-review-02/guard02-1-0/source-after.json": "2e820aa63bf32428b8d0ea1dab1d6e42357af6b25c9691f4fe62bef6a6ebaafc",
+    "outputs/v13-arch/t036-package-review-02/guard02-1-1/source-after.json": "d759f16d6cc3f5bcf9ff48952e90044ea87679a2b0e097457e946df33e02f914"
+  },
+  "reviewer_correction": "Initial independent extra check incorrectly expected p.atomic to create a journal; source-after is atomic but not journalled. Existing first output preserved. Corrected checks bind durable files directly, and terminal collector must include source-after."
+}

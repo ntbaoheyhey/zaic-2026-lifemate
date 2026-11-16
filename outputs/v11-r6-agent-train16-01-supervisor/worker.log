@@ -1,0 +1,35 @@
+control 1/16 train_0308 final_text
+control 2/16 train_1123 final_text
+control 3/16 train_1034 final_text
+control 4/16 train_1388 final_text
+control 5/16 train_1577 final_text
+control 6/16 train_0600 final_text
+control 7/16 train_0020 final_text
+control 8/16 train_1739 final_text
+control 9/16 train_0977 final_text
+control 10/16 train_1723 final_text
+control 11/16 train_0780 final_text
+control 12/16 train_0829 final_text
+control 13/16 train_1568 final_text
+control 14/16 train_1691 final_text
+control 15/16 train_0144 final_text
+control 16/16 train_1205 final_text
+alternative 1/16 train_0308 final_text
+alternative 2/16 train_1123 final_text
+alternative 3/16 train_1034 final_text
+alternative 4/16 train_1388 final_text
+alternative 5/16 train_1577 final_text
+alternative 6/16 train_0600 final_text
+alternative 7/16 train_0020 final_text
+alternative 8/16 train_1739 final_text
+alternative 9/16 train_0977 final_text
+alternative 10/16 train_1723 final_text
+alternative 11/16 train_0780 final_text
+alternative 12/16 train_0829 final_text
+alternative 13/16 train_1568 final_text
+alternative 14/16 train_1691 final_text
+alternative 15/16 train_0144 final_text
+alternative 16/16 train_1205 final_text
+{"time": "2026-11-05T13:34:12+00:00", "status": "complete", "samples": 16, "plan_sha256": "a309e67021fcabfba7e93b1a3d6cb6d508c5f3084b16b0686cd789a3545c3a45", "paired": {"samples": 16, "delta_points": -1.2499999999999998, "ci95": [-3.749999999999999, 0.0], "bootstrap_repeats": 1000, "seed": 2026, "higher": 0, "lower": 1, "equal": 15, "state_fixed": 0, "state_regressed": 0}, "control_score": 29.166666666666664, "candidate_score": 27.916666666666668, "false_empty": {"control": 0, "alternative": 0}, "timeouts": {"control": 0, "alternative": 0}, "execution_errors": {"control": 0, "alternative": 0}, "passes_gate": false, "load_seconds": [2.03016233299968], "scope": "TRAIN16 sequential feasibility,not generalization. LiveASR/history/agent under30s hardwatchdog; no labels in worker rows; fullpairedheldout150 needed before P handoff.", "files_sha256": {"outputs/v11-r6-agent-train16-01/alternative.jsonl": "3f10e7c440331e0fb3a8d9bf99e744ae6736b2659cb6a12e906bc868d2ab3e3a", "outputs/v11-r6-agent-train16-01/alternative.metrics.json": "db818d3c2195e629a4213486b722523ba7be15fbf8227a44bb63ef651a501355", "outputs/v11-r6-agent-train16-01/alternative.traces.jsonl": "520a72416446512d404e49773c7efcc29cb329ca491f7949c56392eb7b0a96cf", "outputs/v11-r6-agent-train16-01/control.jsonl": "f79f6fd53d6eae61b4724c1455fe840100e1fead41693bd9a4b07bedb8e22b54", "outputs/v11-r6-agent-train16-01/control.metrics.json": "484838fe15b3adc1bfad387fdd928b57571e371da60e7761cbeb70adc146cd76", "outputs/v11-r6-agent-train16-01/control.traces.jsonl": "494e05dbdd6ed583276273ee51b648db32470ecca5c48eed43da2733018dfb89"}}
+/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

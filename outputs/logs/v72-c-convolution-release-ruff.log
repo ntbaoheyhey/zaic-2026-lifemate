@@ -1,0 +1,21 @@
+RUF059 Unpacked variable `notebook` is never used
+   --> tests/test_kaggle_public_gate.py:261:17
+    |
+259 |             with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+260 |                 args = self.fixture(Path(tmp), "cuda_fla_conv.py")
+261 |                 notebook, deployment, run, report, package = args
+    |                 ^^^^^^^^
+262 |                 if change is None:
+263 |                     plan = frozen_backend_plan(*args)
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+    |
+260 |                 args = self.fixture(Path(tmp), "cuda_fla_conv.py")
+    -                 notebook, deployment, run, report, package = args
+261 +                 _notebook, deployment, run, report, package = args
+262 |                 if change is None:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 1 error.
+1 unsafe fix available with `--fix --unsafe-fixes`.

@@ -1,0 +1,26 @@
+{
+  "time": "2026-11-05T13:24:52+00:00",
+  "pid": 34564,
+  "job": "v11-r6-asr-pair-train16-01",
+  "command": [
+    "../../.venv-full/bin/python",
+    "scripts/r11_mac_job.py",
+    "--job",
+    "v11-r6-asr-pair-train16-01",
+    "--output",
+    "outputs/v11-r6-asr-pair-train16-01-supervisor",
+    "--seconds",
+    "300",
+    "--",
+    "../../.venv-full/bin/python",
+    "scripts/r11_asr_alternatives.py",
+    "--plan",
+    "outputs/v11-r6-asr-pair-train16-plan-02.json",
+    "--output",
+    "outputs/v11-r6-asr-pair-train16-01"
+  ],
+  "plan_sha256": "c108ee9b88ba164556a5d45e978f68f5dffca41b29c7fc91f263fa682b03a211",
+  "r5_decision_sha256": "91e0d3e58f691ca27e64384d7a89e85319e03eeaea7fc08e4327d5b2e70a28dd",
+  "launcher_sha256": "0c2eb437c41d584ddfc850d96e877f58758a263aed59eecafef69324d7e674fa",
+  "status": "launched"
+}
