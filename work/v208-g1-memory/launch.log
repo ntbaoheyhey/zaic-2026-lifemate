@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v208-g1-memory/launch.py", line 53, in <module>
+    if json.loads(api.dataset_status(dataset,format='json'))['status']=='ready':break
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py", line 5603, in dataset_status
+    status_response = kaggle.datasets.dataset_api_client.get_dataset_status(status_request)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/kagglesdk/datasets/services/dataset_api_service.py", line 157, in get_dataset_status
+    return self._client.call("datasets.DatasetApiService", "GetDatasetStatus", request, ApiGetDatasetStatusResponse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/kagglesdk/kaggle_http_client.py", line 106, in call
+    response = self._prepare_response(response_type, http_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/kagglesdk/kaggle_http_client.py", line 134, in _prepare_response
+    http_response.raise_for_status()
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/GetDatasetStatus

@@ -1,0 +1,82 @@
+{
+  "time": "2026-11-14T03:04:47.625756+07:00",
+  "session": "A",
+  "authority": "codex-v23-A A1.2 F5-seg1 public, section7 idle public queue; B2A current asr_final",
+  "checkpoint": "F5-c1646",
+  "source_job": "v22a-f5-fri-seg01-r02",
+  "asr": "W-PL epoch4",
+  "asr_sha256": "7c102e94c534cf6ea083337e42911097a58aa6d20e5f66a9f94a6b8901d31552",
+  "purpose": "Measure the existing best public LLM with the current shipping ASR; prior F5-seg1 file used W-PM. Public inference only.",
+  "priority": "After all remaining tonight pilots have an available account; no delay to A2",
+  "status": "READY_FOR_USER_UPLOAD",
+  "prepared_script": "work/v23a/prepare-f5-wpl-public.py",
+  "manifest_key": "F5-WPL",
+  "accounts": "Select only free authorized account with live>=4h; preserve release cutoff06:30 and one claim/account.",
+  "watchdog": 50,
+  "shards": 2,
+  "daily_upload_limit": 5,
+  "shard_plans": [
+    {
+      "job": "v23a-f5-seg1-wpl-public-p0-01",
+      "account": "acc18",
+      "index": 0,
+      "checkpoint": "c00001646",
+      "spec_sha256": "d778f01eb1f4d4981c941ad709a2c2a81c509bf731cde2323ee51f855aa57d4e",
+      "blocked_by_pilot_jobs": [
+        "v234a-p-f4-lr-half-01"
+      ],
+      "launch_before": "2026-11-14T04:30:00+07:00",
+      "status": "COLLECTED",
+      "readiness_receipt": "outputs/kaggle/v23a-f5-seg1-wpl-public-p0-01/launch/kernel-ready.json",
+      "submitted_at": "2026-11-14T03:10:43.837667+07:00",
+      "expected_end": "2026-11-14T05:10:41.211622+07:00",
+      "collected_at": "2026-11-14T04:51:39.106382+07:00"
+    },
+    {
+      "job": "v23a-f5-seg1-wpl-public-p1-01",
+      "account": "acc17",
+      "index": 1,
+      "checkpoint": "c00001646",
+      "spec_sha256": "d778f01eb1f4d4981c941ad709a2c2a81c509bf731cde2323ee51f855aa57d4e",
+      "blocked_by_pilot_jobs": [
+        "v234a-p-d2-01"
+      ],
+      "launch_before": "2026-11-14T04:30:00+07:00",
+      "status": "COLLECTED",
+      "readiness_receipt": "outputs/kaggle/v23a-f5-seg1-wpl-public-p1-01/launch/kernel-ready.json",
+      "submitted_at": "2026-11-14T04:01:37.934648+07:00",
+      "expected_end": "2026-11-14T06:01:35.400669+07:00",
+      "collected_at": "2026-11-14T05:22:36.484205+07:00"
+    }
+  ],
+  "hard_wall_seconds_per_shard": 7200,
+  "gpu_jobs_launched": 2,
+  "launch_script": "work/v22/launch-friday-public.py",
+  "launch_guard": "Current B2A pins; free account under shared claim lock; live inventory and quota >=4h; end before06:30. No launch while a pilot holds the account.",
+  "input_transport": {
+    "method": "Existing bounded resumable uploader, 8MiB chunks, bounded connect/read timeouts",
+    "diagnosis": "Unbounded SDK PUT stalled on the public input archive; only the local prepare-only process was interrupted. Same dataset id, unchanged bytes, retained resumable upload state.",
+    "gpu_jobs_launched": 0
+  },
+  "collection_command": "PYTHONPATH=src .venv/bin/python scripts/v22_collect.py v23a-f5-seg1-wpl-public-p0-01 v23a-f5-seg1-wpl-public-p1-01",
+  "assembly_command": ".venv/bin/python work/v22/record-friday-public.py F5 --manifest-arm F5-WPL",
+  "expected_public_file": "outputs/public/v23-f5-seg1-alpha1-wpl-e4-public.jsonl",
+  "local_verification": {
+    "time": "2026-11-14T03:03:42.560302+07:00",
+    "syntax_files": [
+      "work/v23a/prepare-f5-wpl-public.py",
+      "work/v22/launch-friday-public.py",
+      "work/v22/record-friday-public.py"
+    ],
+    "two_real_public_shards_validated": true,
+    "training_code_changed": false,
+    "no_gpu_jobs_launched": true
+  },
+  "updated_at": "2026-11-14T05:23:29.051583+07:00",
+  "public_file": "outputs/public/v23-f5-seg1-alpha1-wpl-e4-public.jsonl",
+  "public_sha256": "724e0ad30b1f0edf46a4110e22bd475520d9e13a82123ce01cb3dbd8e8580e06",
+  "empty": 56,
+  "ask_missing_info_last": 69,
+  "timeouts": 0,
+  "handed_to_user_at": "2026-11-14T05:23:29.051583+07:00"
+}

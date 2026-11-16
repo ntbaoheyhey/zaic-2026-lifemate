@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "network": "disabled",
+  "production_weights_loaded": false,
+  "tiny_random_qwen3_forward": true,
+  "asr_frontend": "Qwen3ASRProcessor",
+  "asr_feature_shapes": {
+    "input_ids": [
+      1,
+      31
+    ],
+    "attention_mask": [
+      1,
+      31
+    ],
+    "input_features": [
+      1,
+      128,
+      100
+    ],
+    "input_features_mask": [
+      1,
+      100
+    ]
+  },
+  "torch": "2.11.0+cu130",
+  "peft": "0.21.2"
+}

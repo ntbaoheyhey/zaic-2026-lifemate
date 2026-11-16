@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v26a_kaggle.py", line 770, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v26a_kaggle.py", line 724, in main
+    datasets, kernels = dependencies(
+                        ^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v26a_kaggle.py", line 315, in dependencies
+    read_dataset_file(
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/A/g1/operations-source-v1/v25_launch.py", line 156, in read_dataset_file
+    meta = metadata(client, {"kind": "datasets", "ref": ref})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/kaggle/group-sharing-20261105-01/share_records.py", line 30, in metadata
+    return c.datasets.dataset_api_client.get_dataset(req).to_dict(ignore_defaults=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/datasets/services/dataset_api_service.py", line 33, in get_dataset
+    return self._client.call("datasets.DatasetApiService", "GetDataset", request, ApiDataset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 106, in call
+    response = self._prepare_response(response_type, http_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 134, in _prepare_response
+    http_response.raise_for_status()
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/GetDataset

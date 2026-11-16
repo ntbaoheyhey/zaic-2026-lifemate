@@ -1,0 +1,20 @@
+{
+  "source_sha256": "6c945fa10d51d20f33071a2cf1c96ec6675b071be79bcf869a1fc7f7764e6396",
+  "source": "outputs/kaggle/v21-c2-seg03/collected/fit/training.json",
+  "training_seconds": 3231.360216539,
+  "updates": 177,
+  "config_projection": {
+    "rank": 64,
+    "learning_rate": 2.5e-05,
+    "epochs": 1,
+    "seed": "v20-g0",
+    "context_limit": 16384,
+    "base_precision": "FP16",
+    "supervision": "all",
+    "compact_json": false,
+    "fit_arm": "C2",
+    "gradient_accumulation": 4,
+    "lora_input_autocast": true
+  },
+  "scope": "Recorded process training time, not total account GPU consumption"
+}

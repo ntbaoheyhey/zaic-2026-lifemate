@@ -1,0 +1,88 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 425B 0.0s done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/lifemate-runtime:v21-qwen3-2507
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 214B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/lifemate-runtime:v21-qwen3-2507@sha256:57026284cce1d65140fb02e8bbf617a11bfd592c7031fc90244e9768f0ffca64
+#5 resolve docker.io/library/lifemate-runtime:v21-qwen3-2507@sha256:57026284cce1d65140fb02e8bbf617a11bfd592c7031fc90244e9768f0ffca64 0.0s done
+#5 DONE 0.1s
+
+#6 [2/4] COPY runtime-constraints.txt /tmp/v21-best-constraints.txt
+#6 DONE 0.0s
+
+#7 [3/4] RUN python -m pip install --no-cache-dir --only-binary=:all: -c /tmp/v21-best-constraints.txt flash-linear-attention==0.6.0 fla-core==0.6.0
+#7 4.780 Collecting flash-linear-attention==0.6.0
+#7 6.241   Downloading flash_linear_attention-0.6.0-py3-none-any.whl.metadata (44 kB)
+#7 6.838 Collecting fla-core==0.6.0
+#7 7.071   Downloading fla_core-0.6.0-py3-none-any.whl.metadata (44 kB)
+#7 7.184 Requirement already satisfied: transformers<6,>=5.6.2 in /usr/local/lib/python3.13/site-packages (from flash-linear-attention==0.6.0) (5.13.0)
+#7 7.470 Collecting einops (from fla-core==0.6.0)
+#7 7.745   Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+#7 8.314 Requirement already satisfied: huggingface-hub<2.0,>=1.5.0 in /usr/local/lib/python3.13/site-packages (from transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (1.10.1)
+#7 8.316 Requirement already satisfied: numpy>=1.17 in /usr/local/lib/python3.13/site-packages (from transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (2.1.3)
+#7 8.318 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/site-packages (from transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (26.3)
+#7 8.319 Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.13/site-packages (from transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (6.0.3)
+#7 8.320 Requirement already satisfied: regex>=2025.10.22 in /usr/local/lib/python3.13/site-packages (from transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (2025.11.3)
+#7 8.322 Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.13/site-packages (from transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (0.22.2)
+#7 8.323 Requirement already satisfied: typer in /usr/local/lib/python3.13/site-packages (from transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (0.27.3)
+#7 8.325 Requirement already satisfied: safetensors>=0.8.0 in /usr/local/lib/python3.13/site-packages (from transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (0.8.0)
+#7 8.327 Requirement already satisfied: tqdm>=4.60 in /usr/local/lib/python3.13/site-packages (from transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (4.67.3)
+#7 8.350 Requirement already satisfied: filelock>=3.10.0 in /usr/local/lib/python3.13/site-packages (from huggingface-hub<2.0,>=1.5.0->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (4.2.4)
+#7 8.351 Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/site-packages (from huggingface-hub<2.0,>=1.5.0->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (2025.12.0)
+#7 8.353 Requirement already satisfied: hf-xet<2.0.0,>=1.4.3 in /usr/local/lib/python3.13/site-packages (from huggingface-hub<2.0,>=1.5.0->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (1.7.0)
+#7 8.354 Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/lib/python3.13/site-packages (from huggingface-hub<2.0,>=1.5.0->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (0.28.1)
+#7 8.357 Requirement already satisfied: typing-extensions>=4.1.0 in /usr/local/lib/python3.13/site-packages (from huggingface-hub<2.0,>=1.5.0->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (4.16.0)
+#7 8.369 Requirement already satisfied: anyio in /usr/local/lib/python3.13/site-packages (from httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.5.0->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (4.15.1)
+#7 8.370 Requirement already satisfied: certifi in /usr/local/lib/python3.13/site-packages (from httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.5.0->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (2026.10.23)
+#7 8.371 Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/site-packages (from httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.5.0->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (1.0.9)
+#7 8.371 Requirement already satisfied: idna in /usr/local/lib/python3.13/site-packages (from httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.5.0->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (3.20)
+#7 8.378 Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/site-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.5.0->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (0.16.0)
+#7 8.445 Requirement already satisfied: shellingham>=1.3.0 in /usr/local/lib/python3.13/site-packages (from typer->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (1.5.4)
+#7 8.445 Requirement already satisfied: rich>=13.8.0 in /usr/local/lib/python3.13/site-packages (from typer->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (13.9.4)
+#7 8.446 Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.13/site-packages (from typer->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (0.0.5)
+#7 8.453 Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/lib/python3.13/site-packages (from rich>=13.8.0->typer->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (4.2.0)
+#7 8.455 Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/local/lib/python3.13/site-packages (from rich>=13.8.0->typer->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (2.21.0)
+#7 8.463 Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/site-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers<6,>=5.6.2->flash-linear-attention==0.6.0) (0.1.2)
+#7 8.681 Downloading flash_linear_attention-0.6.0-py3-none-any.whl (403 kB)
+#7 10.41 Downloading fla_core-0.6.0-py3-none-any.whl (1.1 MB)
+#7 13.76    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 326.2 kB/s  0:00:03
+#7 14.16 Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+#7 14.60 Installing collected packages: einops, fla-core, flash-linear-attention
+#7 16.70 
+#7 16.71 Successfully installed einops-0.8.2 fla-core-0.6.0 flash-linear-attention-0.6.0
+#7 16.71 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#7 16.72 
+#7 16.72 [notice] A new release of pip is available: 26.2.1 -> 26.3
+#7 16.72 [notice] To update, run: pip install --upgrade pip
+#7 DONE 16.9s
+
+#8 [4/4] RUN python -c "import importlib.metadata as m; assert m.version('flash-linear-attention') == m.version('fla-core') == '0.6.0'"
+#8 DONE 0.8s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.5s done
+#9 exporting manifest sha256:ee7334660fce5ff7eb3296e69059a7ad2737c8ec3b7b247c6f99a50031660549 done
+#9 exporting config sha256:076cd76d8eb23bfab18b50c2335f2401bdb15aecf8a56117029d6fd88e41c1b7 done
+#9 exporting attestation manifest sha256:537a2253b453bc95a5fad5602ecfbb1e5b2aa3fc9422be640fe25232290e6b87 0.0s done
+#9 exporting manifest list sha256:35f2ecd369e9bf2d1793ab2e8f91a8a8a39d331051de20da7b8c3b9b153e9a38 done
+#9 naming to docker.io/library/lifemate-runtime:v21-a035 done
+#9 DONE 0.6s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/u1aq6i300lqlr7gb86ltpu1yk

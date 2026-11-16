@@ -1,0 +1,420 @@
+{
+  "accepted": true,
+  "complete_observation": true,
+  "earlier_process_witness": {
+    "process": "pip-check",
+    "stderr": "Error in sitecustomize; set PYTHONVERBOSE for traceback:\nModuleNotFoundError: No module named 'wrapt'\n",
+    "returncode": 0,
+    "not_actual_child_stderr": true
+  },
+  "memberships": {
+    "sitecustomize": false,
+    "wrapt": false,
+    "usercustomize": false
+  },
+  "hooks": [
+    {
+      "type": {
+        "module": "_distutils_hack",
+        "qualname": "DistutilsMetaFinder"
+      },
+      "accepted": true,
+      "kind": "reviewed_setuptools",
+      "module": "_distutils_hack",
+      "qualname": "DistutilsMetaFinder",
+      "class_source": {
+        "module": "_distutils_hack",
+        "qualname": "DistutilsMetaFinder",
+        "method_names": [
+          "find_spec",
+          "frame_file_is_setup",
+          "is_cpython",
+          "pip_imported_during_build",
+          "spec_for_distutils",
+          "spec_for_pip",
+          "spec_for_sensitive_tests",
+          "spec_for_test.test_distutils"
+        ]
+      },
+      "source": {
+        "path": "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+        "resolved_path": "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+        "sha256": "df81e6bcba34ee3e3952f776551fb669143b9490fdd6c4caeb32609f97e985b4",
+        "bytes": 6755,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    {
+      "type": {
+        "module": "builtins",
+        "qualname": "type"
+      },
+      "accepted": true,
+      "kind": "frozen_stdlib",
+      "module": "_frozen_importlib",
+      "qualname": "BuiltinImporter",
+      "implementation_filename": "<frozen importlib._bootstrap>"
+    },
+    {
+      "type": {
+        "module": "builtins",
+        "qualname": "type"
+      },
+      "accepted": true,
+      "kind": "frozen_stdlib",
+      "module": "_frozen_importlib",
+      "qualname": "FrozenImporter",
+      "implementation_filename": "<frozen importlib._bootstrap>"
+    },
+    {
+      "type": {
+        "module": "builtins",
+        "qualname": "type"
+      },
+      "accepted": true,
+      "kind": "frozen_stdlib",
+      "module": "_frozen_importlib_external",
+      "qualname": "PathFinder",
+      "implementation_filename": "<frozen importlib._bootstrap_external>"
+    }
+  ],
+  "errors": [],
+  "tracked": {
+    "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py": {
+      "path": "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+      "resolved_path": "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+      "sha256": "df81e6bcba34ee3e3952f776551fb669143b9490fdd6c4caeb32609f97e985b4",
+      "bytes": 6755,
+      "stable_during_read": true,
+      "status": "ok"
+    },
+    "/usr/lib/python3.13/sitecustomize.py": {
+      "path": "/usr/lib/python3.13/sitecustomize.py",
+      "startup_path": true,
+      "limit": 4096,
+      "allow_missing": false,
+      "kind": "symlink",
+      "link_target": "/etc/python3.13/sitecustomize.py",
+      "resolved_path": "/etc/python3.13/sitecustomize.py",
+      "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+      "bytes": 3799,
+      "stable_during_read": true,
+      "status": "ok",
+      "referent": {
+        "path": "/etc/python3.13/sitecustomize.py",
+        "startup_path": true,
+        "limit": 4096,
+        "allow_missing": false,
+        "kind": "regular",
+        "link_target": null,
+        "resolved_path": "/etc/python3.13/sitecustomize.py",
+        "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+        "bytes": 3799,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    "/etc/python3.13/sitecustomize.py": {
+      "path": "/etc/python3.13/sitecustomize.py",
+      "startup_path": true,
+      "limit": 4096,
+      "allow_missing": false,
+      "kind": "regular",
+      "link_target": null,
+      "resolved_path": "/etc/python3.13/sitecustomize.py",
+      "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+      "bytes": 3799,
+      "stable_during_read": true,
+      "status": "ok"
+    },
+    "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc": {
+      "path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+      "startup_path": true,
+      "limit": 1048576,
+      "allow_missing": true,
+      "kind": "regular",
+      "link_target": null,
+      "resolved_path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+      "sha256": "4789cd92743b390afa39a6575c865598c62042542addbfb719aa19261f048fdd",
+      "bytes": 5218,
+      "stable_during_read": true,
+      "status": "ok"
+    }
+  },
+  "final_rechecks": [
+    {
+      "boundary": "current",
+      "path": "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+      "same_file": true,
+      "actual": {
+        "path": "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+        "resolved_path": "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+        "sha256": "df81e6bcba34ee3e3952f776551fb669143b9490fdd6c4caeb32609f97e985b4",
+        "bytes": 6755,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    {
+      "boundary": "current",
+      "path": "/usr/lib/python3.13/sitecustomize.py",
+      "same_file": true,
+      "actual": {
+        "path": "/usr/lib/python3.13/sitecustomize.py",
+        "startup_path": true,
+        "limit": 4096,
+        "allow_missing": false,
+        "kind": "symlink",
+        "link_target": "/etc/python3.13/sitecustomize.py",
+        "resolved_path": "/etc/python3.13/sitecustomize.py",
+        "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+        "bytes": 3799,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    {
+      "boundary": "current",
+      "path": "/etc/python3.13/sitecustomize.py",
+      "same_file": true,
+      "actual": {
+        "path": "/etc/python3.13/sitecustomize.py",
+        "startup_path": true,
+        "limit": 4096,
+        "allow_missing": false,
+        "kind": "regular",
+        "link_target": null,
+        "resolved_path": "/etc/python3.13/sitecustomize.py",
+        "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+        "bytes": 3799,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    {
+      "boundary": "current",
+      "path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+      "same_file": true,
+      "actual": {
+        "path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+        "startup_path": true,
+        "limit": 1048576,
+        "allow_missing": true,
+        "kind": "regular",
+        "link_target": null,
+        "resolved_path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+        "sha256": "4789cd92743b390afa39a6575c865598c62042542addbfb719aa19261f048fdd",
+        "bytes": 5218,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    {
+      "boundary": "previous",
+      "path": "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+      "same_file": true,
+      "actual": {
+        "path": "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+        "resolved_path": "/kaggle/temp/v13-eng-t044-fullmodel-01/probe/venv/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+        "sha256": "df81e6bcba34ee3e3952f776551fb669143b9490fdd6c4caeb32609f97e985b4",
+        "bytes": 6755,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    {
+      "boundary": "previous",
+      "path": "/usr/lib/python3.13/sitecustomize.py",
+      "same_file": true,
+      "actual": {
+        "path": "/usr/lib/python3.13/sitecustomize.py",
+        "startup_path": true,
+        "limit": 4096,
+        "allow_missing": false,
+        "kind": "symlink",
+        "link_target": "/etc/python3.13/sitecustomize.py",
+        "resolved_path": "/etc/python3.13/sitecustomize.py",
+        "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+        "bytes": 3799,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    {
+      "boundary": "previous",
+      "path": "/etc/python3.13/sitecustomize.py",
+      "same_file": true,
+      "actual": {
+        "path": "/etc/python3.13/sitecustomize.py",
+        "startup_path": true,
+        "limit": 4096,
+        "allow_missing": false,
+        "kind": "regular",
+        "link_target": null,
+        "resolved_path": "/etc/python3.13/sitecustomize.py",
+        "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+        "bytes": 3799,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    {
+      "boundary": "previous",
+      "path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+      "same_file": true,
+      "actual": {
+        "path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+        "startup_path": true,
+        "limit": 1048576,
+        "allow_missing": true,
+        "kind": "regular",
+        "link_target": null,
+        "resolved_path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+        "sha256": "4789cd92743b390afa39a6575c865598c62042542addbfb719aa19261f048fdd",
+        "bytes": 5218,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    }
+  ],
+  "sitecustomize_spec": {
+    "name": "sitecustomize",
+    "origin": "/usr/lib/python3.13/sitecustomize.py",
+    "cached": null,
+    "loader_type": {
+      "module": "_frozen_importlib_external",
+      "qualname": "SourceFileLoader"
+    },
+    "loader_name": "sitecustomize",
+    "loader_path": "/usr/lib/python3.13/sitecustomize.py",
+    "has_location": true
+  },
+  "wrapt_spec": null,
+  "kind": "reviewed_early_failure",
+  "paths": {
+    "selected": {
+      "path": "/usr/lib/python3.13/sitecustomize.py",
+      "startup_path": true,
+      "limit": 4096,
+      "allow_missing": false,
+      "kind": "symlink",
+      "link_target": "/etc/python3.13/sitecustomize.py",
+      "resolved_path": "/etc/python3.13/sitecustomize.py",
+      "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+      "bytes": 3799,
+      "stable_during_read": true,
+      "status": "ok",
+      "referent": {
+        "path": "/etc/python3.13/sitecustomize.py",
+        "startup_path": true,
+        "limit": 4096,
+        "allow_missing": false,
+        "kind": "regular",
+        "link_target": null,
+        "resolved_path": "/etc/python3.13/sitecustomize.py",
+        "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+        "bytes": 3799,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    "expected": {
+      "path": "/usr/lib/python3.13/sitecustomize.py",
+      "startup_path": true,
+      "limit": 4096,
+      "allow_missing": false,
+      "kind": "symlink",
+      "link_target": "/etc/python3.13/sitecustomize.py",
+      "resolved_path": "/etc/python3.13/sitecustomize.py",
+      "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+      "bytes": 3799,
+      "stable_during_read": true,
+      "status": "ok",
+      "referent": {
+        "path": "/etc/python3.13/sitecustomize.py",
+        "startup_path": true,
+        "limit": 4096,
+        "allow_missing": false,
+        "kind": "regular",
+        "link_target": null,
+        "resolved_path": "/etc/python3.13/sitecustomize.py",
+        "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+        "bytes": 3799,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    },
+    "loader": {
+      "path": "/usr/lib/python3.13/sitecustomize.py",
+      "startup_path": true,
+      "limit": 4096,
+      "allow_missing": false,
+      "kind": "symlink",
+      "link_target": "/etc/python3.13/sitecustomize.py",
+      "resolved_path": "/etc/python3.13/sitecustomize.py",
+      "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+      "bytes": 3799,
+      "stable_during_read": true,
+      "status": "ok",
+      "referent": {
+        "path": "/etc/python3.13/sitecustomize.py",
+        "startup_path": true,
+        "limit": 4096,
+        "allow_missing": false,
+        "kind": "regular",
+        "link_target": null,
+        "resolved_path": "/etc/python3.13/sitecustomize.py",
+        "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+        "bytes": 3799,
+        "stable_during_read": true,
+        "status": "ok"
+      }
+    }
+  },
+  "source": {
+    "path": "/usr/lib/python3.13/sitecustomize.py",
+    "startup_path": true,
+    "limit": 4096,
+    "allow_missing": false,
+    "kind": "symlink",
+    "link_target": "/etc/python3.13/sitecustomize.py",
+    "resolved_path": "/etc/python3.13/sitecustomize.py",
+    "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+    "bytes": 3799,
+    "stable_during_read": true,
+    "status": "ok",
+    "referent": {
+      "path": "/etc/python3.13/sitecustomize.py",
+      "startup_path": true,
+      "limit": 4096,
+      "allow_missing": false,
+      "kind": "regular",
+      "link_target": null,
+      "resolved_path": "/etc/python3.13/sitecustomize.py",
+      "sha256": "17dae20c1ae86840ecf56e9dbffd691ed3501d49e693e2846b2bb298fac32b7b",
+      "bytes": 3799,
+      "stable_during_read": true,
+      "status": "ok"
+    }
+  },
+  "cache": {
+    "path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+    "exists": true,
+    "identity": {
+      "path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+      "startup_path": true,
+      "limit": 1048576,
+      "allow_missing": true,
+      "kind": "regular",
+      "link_target": null,
+      "resolved_path": "/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc",
+      "sha256": "4789cd92743b390afa39a6575c865598c62042542addbfb719aa19261f048fdd",
+      "bytes": 5218,
+      "stable_during_read": true,
+      "status": "ok"
+    },
+    "source_filename": "/usr/lib/python3.13/sitecustomize.py",
+    "selection_not_execution_history": true
+  }
+}

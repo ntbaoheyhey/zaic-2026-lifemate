@@ -1,0 +1,6 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/work/v2010-i16/feasibility.py", line 32, in <module>
+    assert hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()==plan['template_sha256']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

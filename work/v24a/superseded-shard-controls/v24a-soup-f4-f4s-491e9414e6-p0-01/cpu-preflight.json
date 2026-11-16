@@ -1,0 +1,51 @@
+{
+  "job": "v24a-soup-f4-f4s-491e9414e6-p0-01",
+  "training": false,
+  "promotion": false,
+  "samples": 317,
+  "index": 0,
+  "hard_wall_seconds": 14400,
+  "estimate_hours": 4.0,
+  "plan_sha256": "84d02e8bfb43822f31d15f7acd584e2314786d5aa12c0329d24feac4d2834f38",
+  "worker_sha256": "e934bd2a16a9e58918a6fd14a838eef4bc9b8c515eeed1639435f6e110b5b084",
+  "notebook_sha256": "e53d9da363a8f458f1106bf0106a56421dc8fe2f7f9517221589b1f32c47c457",
+  "file_pins": 436,
+  "single_gpu_per_process": true,
+  "gpu_shards": 1,
+  "state": "PREPARED_REQUIRES_PRIVATE_ACCESS_QUOTA_AND_IDLE_ACCOUNT_CLAIM",
+  "passed": true,
+  "selection": [
+    {
+      "arm": "F4",
+      "job": "v22a-f4-seg02-r02",
+      "training_manifest": "outputs/kaggle/v22a-f4-seg02-r02/launch/plan.local.json",
+      "plan_sha256": "964ddfb1e76a8837e0640e0cbe5b5052a8c59df5584df2cdd2f2a56e24e12182",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source",
+      "checkpoint": "c00006188",
+      "sources_seen": 6188,
+      "training_sha256": "e3802522fd441856392e90767d650b452fdaa7337df7ebb3b95d50d0a561fe27",
+      "resume_receipt_sha256": "1e47d69d09a998673bf3f9f68ff8324b8c50cb547e956df2ffe1c2d51921af38",
+      "collection_sha256": "f6bdf85079842aa38cdc1118c2eca2c9cdbc0bd1d4493d1382a1e8a9c8c53dac",
+      "collection_status": "COMPLETE",
+      "selection_rule": "Exact final checkpoint; no development-score ranking"
+    },
+    {
+      "arm": "F4s",
+      "job": "v22a-f4s-seg02-r02",
+      "training_manifest": "outputs/kaggle/v22a-f4s-seg02-r02/launch/plan.local.json",
+      "plan_sha256": "a024d39247a985ea87953c3832cd331e6a1f8bf574f9806c11068a8dfba61be6",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source",
+      "checkpoint": "c00005904",
+      "sources_seen": 5904,
+      "training_sha256": "7a67e970f25dcb1624ae9d2d01f54407b42fd5691023edee2700d490fe8030d2",
+      "resume_receipt_sha256": "e5c283817d51f1635aa7f2a7b46becbc2a37dad4d74148061b5f40cf8921008b",
+      "collection_sha256": "e85546fefba81bdbec59911b00d5219fa3e6d295fa015803f1d50602594ba3ce",
+      "collection_status": "COMPLETE",
+      "selection_rule": "Exact final checkpoint; no development-score ranking"
+    }
+  ],
+  "watchdog_seconds": 50,
+  "memory_fix_commit": "4166941fc487532b50f068b4171f808f44b58f11",
+  "actual_public_inputs": 317,
+  "no_training": true
+}

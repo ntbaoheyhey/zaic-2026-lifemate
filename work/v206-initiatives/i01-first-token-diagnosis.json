@@ -1,0 +1,58 @@
+{
+  "time": "2026-11-11T11:04:46.726728+07:00",
+  "decision": "This can change whether a distinct corrected objective is justified;diagnose I01 training loss versus immediate-stop inference without new inference.",
+  "scope": "100 original training sources only;counterfactual teacher token replacement is diagnostic and never a score or promotion",
+  "objective_weights": {
+    "all": {
+      "sum_over_100_mean_row_losses": {
+        "history_text_spans": 182,
+        "history_text_first_token_loss_mass": 0.611898405247455,
+        "history_text_total_loss_mass": 41.038925980769065,
+        "tool_call_spans": 230,
+        "tool_call_first_token_loss_mass": 1.784567967207187,
+        "tool_call_total_loss_mass": 55.19609042265317,
+        "empty_terminal_spans": 89,
+        "empty_terminal_first_token_loss_mass": 3.764983596577755,
+        "empty_terminal_total_loss_mass": 3.764983596577755
+      },
+      "supervised_tokens": 20538,
+      "min_per_source": 1,
+      "max_per_source": 850
+    },
+    "current": {
+      "sum_over_100_mean_row_losses": {
+        "tool_call_spans": 230,
+        "tool_call_first_token_loss_mass": 3.0766831768378435,
+        "tool_call_total_loss_mass": 94.56514280511168,
+        "empty_terminal_spans": 89,
+        "empty_terminal_first_token_loss_mass": 5.434857194888295,
+        "empty_terminal_total_loss_mass": 5.434857194888295
+      },
+      "supervised_tokens": 7723,
+      "min_per_source": 1,
+      "max_per_source": 191
+    }
+  },
+  "teacher": {
+    "v20-g0-b-03": {
+      "current_spans": 319,
+      "exact_actions": 251,
+      "first_token_correct": 317,
+      "tool_spans": 230,
+      "tool_first_correct": 229,
+      "tool_first_is_eos": 1,
+      "tool_remainder_exact_tokens": 164
+    },
+    "v20-i01-current-b-01": {
+      "current_spans": 319,
+      "exact_actions": 89,
+      "first_token_correct": 89,
+      "tool_spans": 230,
+      "tool_first_correct": 0,
+      "tool_first_is_eos": 230,
+      "tool_remainder_exact_tokens": 131
+    }
+  },
+  "confirmed": "I01 replaces all230 current tool-call start tokens with EOS while all89 terminal EOS targets remain exact. No generated tool call occurs in100 train rollouts.",
+  "hypothesis": "Per-source mean loss reweights first decisions after history supervision is removed;directly optimizing only current turns can let terminal EOS dominate. Weighting is mechanistic evidence,not yet proof of causation or a validated repair."
+}

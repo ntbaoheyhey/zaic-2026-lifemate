@@ -1,0 +1,28 @@
+{
+  "time": "2026-11-12T08:04:56.635980+07:00",
+  "initiative": "I24",
+  "status": "CPU_REGISTERED",
+  "hypothesis": "A gold-only lower-rate batch1 recipe may learn enough before the fixed first guard;test optimization exposure jointly,not a causal batch-only claim.",
+  "evidence": [
+    "outputs/handoff/v20/s3-seg01-r02-verdict/report.json",
+    "outputs/handoff/v20/s3-seg02-verdict/report.json",
+    "outputs/handoff/v20/i15-heldout-01-verdict/report.json",
+    "work/v2010-stability-diagnosis/matched-s1-i13.json",
+    "v208-opt-smallbatch-v2",
+    "v208-opt-lora-batch-v2"
+  ],
+  "source_control": "v20-s3-seg01-r02",
+  "sources": 1282,
+  "learning_rate": 5e-05,
+  "gradient_accumulation": 1,
+  "initialization": "pinned base,trainable original head",
+  "epochs": 2,
+  "guard_unchanged": true,
+  "pilot_sources": 800,
+  "pilot_h20_minimum": 40,
+  "pilot_cap_hours": 4,
+  "total_cap_hours": 12,
+  "existing_runs_preserved": true,
+  "quality_claim": false,
+  "authorization": "USER PRE-APPROVED v20.6"
+}

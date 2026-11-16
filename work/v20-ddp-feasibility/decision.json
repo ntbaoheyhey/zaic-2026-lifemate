@@ -1,0 +1,51 @@
+{
+  "time": "2026-11-11T04:25:26.381905+07:00",
+  "decision": "Do not implement or launch DDP/FSDP before the pending B recovery;no evidence establishes single-T4 memory fit or sufficient G1/G3 throughput.",
+  "current_execution": "One process;one unpadded trajectory;sequential layer shards across2T4;no pipeline microbatches or data parallelism.",
+  "memory": {
+    "A": {
+      "base_inventory_parameters": 4659865088,
+      "adapter_parameters_from_config": 145915904,
+      "linear_modules": 249,
+      "fp16_inventory_storage_proxy_gib": 8.679675102233887,
+      "fp32_adapter_weights_grad_adam_gib": 2.17431640625,
+      "static_storage_proxy_gib": 10.853991508483887,
+      "additional_gradient_bucket_without_view_gib": 0.5435791015625
+    },
+    "B": {
+      "base_inventory_parameters": 4022468096,
+      "adapter_parameters_from_config": 142008320,
+      "linear_modules": 253,
+      "fp16_inventory_storage_proxy_gib": 7.492430686950684,
+      "fp32_adapter_weights_grad_adam_gib": 2.1160888671875,
+      "static_storage_proxy_gib": 9.608519554138184,
+      "additional_gradient_bucket_without_view_gib": 0.529022216796875
+    }
+  },
+  "projection": {
+    "full": {
+      "hypothetical_2x_tokens_per_second": 450.6421636424505,
+      "g1_2epoch_hours_at_hypothetical_2x": 12.682898649988848,
+      "g3_2epoch_hours_at_hypothetical_2x": 21.62069599406746
+    },
+    "steady": {
+      "hypothetical_2x_tokens_per_second": 537.0899476560553,
+      "g1_2epoch_hours_at_hypothetical_2x": 10.641511563997806,
+      "g3_2epoch_hours_at_hypothetical_2x": 18.140717890444723
+    }
+  },
+  "limitations": [
+    "Inventory storage is a proxy,not measured resident memory;shared/unused checkpoint tensors can differ.",
+    "Activation memory,temporary autocast tensors,CUDA context,allocator fragmentation and communication buffers are unmeasured.",
+    "2x is illustrative compute scaling,not a proven upper bound or actual speedup;placement/communication changes can alter it.",
+    "DDP changes global batch from1to2 and halves updates per epoch unless exposure changes;preserve honest optimizer accounting.",
+    "Documentation examples on8H100/70B or2x24GB/70B do not demonstrate T4 hybrid feasibility."
+  ],
+  "sources": [
+    "https://huggingface.co/docs/transformers/perf_train_gpu_many",
+    "https://docs.pytorch.org/docs/2.15/generated/torch.nn.parallel.DistributedDataParallel.html",
+    "https://huggingface.co/docs/peft/accelerate/fsdp"
+  ],
+  "changes": "G1 execution fallback assessment only;no gate,recipe,budget,ASR,BEST or retry authorization changes.",
+  "gpu_launch": false
+}

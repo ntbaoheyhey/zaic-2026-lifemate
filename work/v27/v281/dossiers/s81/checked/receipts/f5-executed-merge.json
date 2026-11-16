@@ -1,0 +1,140 @@
+{
+  "time": "2026-11-14T18:19:40.579589+07:00",
+  "question_id": "C24-B-F5-MERGE",
+  "status": "EXECUTED_MERGE_METADATA_VERIFIED_LOCAL_WEIGHTS_PENDING",
+  "job": "v24b-s1-merge-01",
+  "source_commit": "f6e0a694dcf03dcf6ca0c171a9c2cd7d45baa170",
+  "kernel_slug": "hngnguynqucc/zaic26-v24b-s1-merge-01",
+  "notebook_version": 1,
+  "notebook_path": "kaggle/jobs/v24b-s1-merge-01/kernel/notebook.ipynb",
+  "notebook_sha256": "d316cd908559c2f2e031ac72ba152448117fc0e8cdd60473354e3dcb51acad3a",
+  "plan_preflight": "kaggle/jobs/v24b-s1-merge-01/cpu-preflight.json",
+  "plan_preflight_sha256": "de7474e799ee66c6adb8c781947766cd5a15dc325117a36dcb798a2ad1ace9c7",
+  "executed_worker_command": [
+    "python",
+    "/kaggle/temp/v24b-s1-merge-01-source/package/scripts/v24_release_worker.py",
+    "--plan",
+    "/kaggle/temp/v24b-s1-merge-01-plan.json",
+    "--source",
+    "/kaggle/temp/v24b-s1-merge-01-source"
+  ],
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "PYTHONHASHSEED": "2026",
+    "PYTHONPATH": "/kaggle/temp/v24b-s1-merge-01-source/package/scripts:/kaggle/temp/v24b-s1-merge-01-source/package/src",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "seed": 2026,
+  "merge_function": "scripts/v22_release_qualify.py:bake -> scripts/v20_g1_evaluate.py:attach_adapter",
+  "source_root": "outputs/release/v24-solution1/context",
+  "source_manifest": "outputs/release/v24-solution1/source-release.json",
+  "source_manifest_sha256": "9bf11723d63d8b9646a9abf56ce0116edd0b595b759d9a7ad87d4d79c4b7f577",
+  "models": {
+    "llm": {
+      "name": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "licence": "Apache-2.0",
+      "release_date": "2025-08-05",
+      "alpha": 1.0,
+      "parameters_conservative": 4411424256,
+      "files_sha256": {
+        "chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+        "config.json": "a9b193d9086feff24e7df40f8234f081065475d6a7c5cb4c93ac25ce3963d4bc",
+        "generation_config.json": "6f0f51ed1b5adf526e59f1a9d25f7eafcdbe3ddbd86c0980fb112d18f3b28cf6",
+        "merge-receipt.json": "825d792e79eab147917193e5f8a5f70a0bf16da918d0ec00129747ccaa171917",
+        "model-00001-of-00003.safetensors": "b0b9cee6833ca512916018880cf7229c3d1c11dc8079cc06b9fb1eeab390ab81",
+        "model-00002-of-00003.safetensors": "4c870e4793a0c56addbf0ccb1ae1f7219da7f789fb692ff859f4ca307d8e13bc",
+        "model-00003-of-00003.safetensors": "349adfc49a04a3e789945c4f3f682be86a71e9e639a1ecb0cc0095c5ef919847",
+        "model.safetensors.index.json": "21b1ed72af381de84d679b183ad0e81e96723e9f9ccd9ec6974d51c2c7e84048",
+        "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+        "tokenizer_config.json": "3d1614cb194c7710b666fb6ba7b4a8fecff340889ff8db4bf6592ca249fa299f"
+      },
+      "files_bytes": {
+        "chat_template.jinja": 2630,
+        "config.json": 1594,
+        "generation_config.json": 213,
+        "merge-receipt.json": 274,
+        "model-00001-of-00003.safetensors": 3978184712,
+        "model-00002-of-00003.safetensors": 3990065920,
+        "model-00003-of-00003.safetensors": 854643344,
+        "model.safetensors.index.json": 32913,
+        "tokenizer.json": 11422650,
+        "tokenizer_config.json": 693
+      }
+    },
+    "asr": {
+      "name": "W-PL",
+      "kind": "whisper",
+      "revision": "b9136a44b5f2ca664bd0b8f74baecf1715f6eeeb",
+      "licence": "bsd-3-clause",
+      "release_date": "2023-12-19",
+      "parameters_conservative": 1543304960,
+      "files_sha256": {
+        "config.json": "1abcc866a26e7c8621028e2226e56ecb8ad5cfcf63fd128b399de157971fdba9",
+        "generation_config.json": "4c4938cfb1d7cab7f8c128061cee952fd87fe1198d4fa58f8429aaf886ad5d61",
+        "model.safetensors": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+        "processor_config.json": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68",
+        "tokenizer.json": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a",
+        "tokenizer_config.json": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749"
+      },
+      "files_bytes": {
+        "config.json": 1253,
+        "generation_config.json": 4191,
+        "model.safetensors": 3086759768,
+        "processor_config.json": 409,
+        "tokenizer.json": 3654169,
+        "tokenizer_config.json": 2224
+      }
+    }
+  },
+  "provenance": {
+    "checkpoint_spec_sha256": "b472e715286bff721717d0cfec626cbabb738f4939ad522a2b458b8f71990a37",
+    "canonical_spec_sha256": "769ec02e785e47f9cd7d99dfc89730b999c19c63e6f263c50c1778d432b50927",
+    "base_files_sha256": {
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+      "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+      "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+      "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+      "model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+    },
+    "adapter_files_sha256": {
+      "adapter_config.json": "fc5c66c67015be6c153be2810931cfba5a4dbbbeacc6e33d595f7dad282b4d8a",
+      "adapter_model.safetensors": "9e92fccba5a5b1c2576a033e6eb79c053bddabad3f673f0ac3e86df29d71e1d7",
+      "README.md": "2d00ebbd61f4b7cd1c645073185cead5ff8edc65870959e2da6ea81a78d37d49"
+    },
+    "alpha": 1.0,
+    "inference_transform": "untied-merge-cache-i10",
+    "helper": "scripts/v22_release_qualify.py:bake",
+    "merge_receipt_sha256": "825d792e79eab147917193e5f8a5f70a0bf16da918d0ec00129747ccaa171917"
+  },
+  "merge_receipt": {
+    "spec_sha256": "769ec02e785e47f9cd7d99dfc89730b999c19c63e6f263c50c1778d432b50927",
+    "alpha": 1.0,
+    "embedding": {
+      "input_embedding_sha256": "4a97ee15017660d4b5d5de8dd12bef2c775d7b65103d3d29d9e02ff19376ff25",
+      "unchanged": true
+    },
+    "parameters": 4411424256
+  },
+  "merge_receipt_file": "work/v24b/merge-metadata/release/package/models/llm/merge-receipt.json",
+  "runtime": {
+    "torch": "2.11.0+cu130",
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "visible_devices": 1,
+    "mode": "merge"
+  },
+  "release_manifest": "outputs/kaggle/v24b-s1-merge-01/collected/release/release.json",
+  "release_manifest_sha256": "d1dfbcf4246edc92b7b9f163493b5e5fbbf5901762c6e9144b15fc4657a56556",
+  "training_performed": false,
+  "base_weights_exported": false,
+  "gpu_parity_pass": false,
+  "local_weight_verification_pending": true,
+  "tokenizer_note": "save_pretrained serialized the tokenizer; use these exact exported tokenizer hashes for frozen-S1 rehearsal, not the earlier base tokenizer metadata. Full P50 remains required."
+}

@@ -1,0 +1,10 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v206-i05/preflight.py", line 50, in <module>
+    with patch('pathlib.Path',lambda value:root/str(value).removeprefix('/kaggle/')),patch('subprocess.Popen',return_value=BootstrapProcess()):exec(compile(source,'notebook','exec'),{})
+                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "notebook", line 7, in <module>
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v206-i05/preflight.py", line 49, in wait
+    def wait(self,timeout):assert 0<timeout<=2700;return 0
+                                  ^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,40 @@
+{
+  "time": "2026-11-15T22:04:19.959504+07:00",
+  "status": "PREPARED_SYNTAX_CHECKED_NOT_EXECUTED",
+  "operations": {
+    "seal-s3-v279.py": {
+      "source": "seal-s3-v278.py",
+      "source_sha256": "2275cbb83270f30bf5e1d026ff243f7b38756983d81a6379e69d904532d6a8c7",
+      "sha256": "1d2d4c465fa22e49547bf5b4d71907467fe575e55fc0e23bb3151632ab42f4a3"
+    },
+    "build-s3-final-v279.py": {
+      "source": "build-s3-final-v278.py",
+      "source_sha256": "b692e8db39ed045be41ed0e4ab308a303219d06335238a9ffd57f0428a10a2b5",
+      "sha256": "3c79e015f6b0ff41de8935c2a8c54c52ea6a5838714d2794320cd6fec8dd946b"
+    },
+    "s3-cpu3-v279.py": {
+      "source": "s1b-cpu3.py",
+      "source_sha256": "144e77ff27eadb605cbe798e3c529037de6b1e3a9156e0bef16704cb261310d8",
+      "sha256": "13ddd702a3ec1c902465da7633826365d0de5bf20485df9617512c7cd7ca18da"
+    },
+    "s3-vm-v279.py": {
+      "source": "s1b-vm.py",
+      "source_sha256": "54d49487f0cd6cb54ae0094bcc156d04b693e6a3c543d3b7bc25697c0ca4d2ad",
+      "sha256": "ce1f5b35334bd0ec2102de26807cd565d60b852f9ebc9356ae4de94f0051dda2"
+    },
+    "s3-smoke-driver-v279.py": {
+      "source": "s1b-smoke-driver.py",
+      "source_sha256": "5ab57aa5dd3392f31b51b8a7be629af230b01e721870010c158d7d1190239cd8",
+      "sha256": "6ba4e6213577e0599655e91dda375f51db185f243b65e4a9a341e300cc72ea9b"
+    },
+    "export-s3-v279.py": {
+      "source": "export-s1b.py",
+      "source_sha256": "59d85b5646fa770e29f314eb0a557c6e820559ca3c00edeb0c0bd4b70d5e1445",
+      "sha256": "3649c406f4efeef143f1c65099f5bb1fa39637ad2f8d31f90118ba583cf14e30"
+    }
+  },
+  "inference_source_changed": false,
+  "image_approved": false,
+  "archive_approved": false,
+  "required_before_execution": "Raw full parity producer/checker GO; final sealed-context GO, then build/K5/CPU3/export in order."
+}

@@ -1,0 +1,50 @@
+{
+  "status": "RENDERING",
+  "cards_sha256": "cd7fadf043e9296e051225d432a96583ae08f8965ad01194d0b298aa4d9c07a4",
+  "dropout": 0.3,
+  "dropout_seed": 2026,
+  "dropout_key": "pool:row_id plus tool name and schema SHA256",
+  "template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "synth_resample_report_sha256": "0d32f7aaf799f4190320ae924ad573eae799f61b5240e344c60112d6e8f6a694",
+  "pools": {
+    "GOLD_ALL": {
+      "rows": 1899,
+      "max_tokens": 11157,
+      "training": "GOLD_ALL.jsonl",
+      "training_sha256": "8f28ae118ef116b19f61af7afd1b87a283e005ec766d92e8c22e0ae00ca5ece0",
+      "source_messages": "outputs/handoff/v22/datasets-zipformer-01/GOLD_ALL/messages.jsonl",
+      "source_messages_sha256": "78f7b296fe169b77e010c60b7694ef24ddfd51e107419e21cc05274b5196dcd4",
+      "source_training_sha256": "284f594cf04e347e4fb788ebc6e16b9bf16054a5f7df0cc63380e2cbc72fd5ed"
+    },
+    "NOISY_ALL": {
+      "rows": 1545,
+      "max_tokens": 11203,
+      "training": "NOISY_ALL.jsonl",
+      "training_sha256": "f5fd71256f9c3eae0660847559b2de809aec53e520b7fc1ad8174789dacef3bd",
+      "source_messages": "outputs/handoff/v22/datasets-wpm-f51654051dfb/NOISY_ALL/messages.jsonl",
+      "source_messages_sha256": "d5fb603d1a59c901da23af383ff7299fcab4335cd593c366ee643bf02fe0417e",
+      "source_training_sha256": "6dca323ffd91f011aeeb5ea5c298822169ff3e19f67c063a051299e2c5b28679"
+    },
+    "REPLAY_PUBLIC": {
+      "rows": 1854,
+      "max_tokens": 3096,
+      "training": "REPLAY_PUBLIC.jsonl",
+      "training_sha256": "6f674b128884d5952ee68a2f527ebd9612bd510422ca7abcc228d09a6981ebab",
+      "source_messages": "outputs/handoff/v22/datasets-zipformer-01/REPLAY_PUBLIC/messages.jsonl",
+      "source_messages_sha256": "7074f33494019a5248f767dc0ec6bbd6f91116c0866ed468e3f94a4da4eef96b",
+      "source_training_sha256": "622a76b72175f6bb7aa084ec73469ab76eca6fb3b8cb2f53c0e942a16d6f5268"
+    },
+    "REPLAY_MASKED": {
+      "rows": 349,
+      "max_tokens": 10647,
+      "training": "REPLAY_MASKED.jsonl",
+      "training_sha256": "23d1364a2c7a32c0b35ec5519559cb6f142dd4803c7577c30c1e5d72e06f6650",
+      "source_messages": "outputs/handoff/v22/datasets-zipformer-01/REPLAY_MASKED/messages.jsonl",
+      "source_messages_sha256": "54cbdbf4421ee62f9d993a0ececc5d6f79e065f8258cf00d7eeb0c550ff0b49b",
+      "source_training_sha256": "4d3013b9443336f7a6620a9b5a69634ea4030f4bb144dd31b36c7bd196d63e7a"
+    }
+  },
+  "target_tokens_unchanged": true,
+  "test_rows": 0,
+  "dropped_rows": 0
+}

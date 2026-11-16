@@ -1,0 +1,68 @@
+{
+  "image": "sha256:232f78b32cbbe364b2dd2dd85988780508d54bdc23c264af80f602209b528b1e",
+  "data_root": "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-mini",
+  "result_dir": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-g1d-c720/final-build-v279/k5-producer-result",
+  "available_splits": [
+    "private_test"
+  ],
+  "selected_split": "private_test",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-mini:/data:ro",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-g1d-c720/final-build-v279/k5-producer-result:/result",
+    "sha256:232f78b32cbbe364b2dd2dd85988780508d54bdc23c264af80f602209b528b1e",
+    "/bin/bash",
+    "/code/predict.sh"
+  ],
+  "exit_code": 0,
+  "seconds": 70.0,
+  "container_log": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-g1d-c720/final-build-v279/k5-producer-result.container.log",
+  "input": 3,
+  "lines": 3,
+  "filled_by_safety_net": 3,
+  "errors": [],
+  "verdict": "PASS"
+}
+{
+  "image": "sha256:232f78b32cbbe364b2dd2dd85988780508d54bdc23c264af80f602209b528b1e",
+  "data_root": "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-public-mini",
+  "result_dir": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-g1d-c720/final-build-v279/k5b-producer-result",
+  "available_splits": [
+    "private_test",
+    "public_test"
+  ],
+  "selected_split": "private_test",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-public-mini:/data:ro",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-g1d-c720/final-build-v279/k5b-producer-result:/result",
+    "sha256:232f78b32cbbe364b2dd2dd85988780508d54bdc23c264af80f602209b528b1e",
+    "/bin/bash",
+    "/code/predict.sh"
+  ],
+  "exit_code": 0,
+  "seconds": 55.5,
+  "container_log": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-g1d-c720/final-build-v279/k5b-producer-result.container.log",
+  "input": 3,
+  "lines": 3,
+  "filled_by_safety_net": 3,
+  "errors": [],
+  "verdict": "PASS"
+}
+{"time": "2026-11-16T12:13:03.852669+07:00", "verdict": "PRODUCED", "scope": "Exact no-argument production entrypoint on sealed c720 with real train-derived ToolEnv fallbacks and split priority. CPU-only missing-CUDA startup is expected; GPU parity and archive C4 are separate.", "image_id": "sha256:232f78b32cbbe364b2dd2dd85988780508d54bdc23c264af80f602209b528b1e", "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4", "release_sha256": "f7cae88c038108b4d7fc8dccb78aace882f8f90743eede9852dd9b836536f46c", "checks": {"K5": {"verdict": "PASS", "report_sha256": "c331716d02e411974c0a53145e35995570c24a39a18a0597127b1fb8cb1cb8de", "prediction_sha256": "13f7427e6336130b9e0b145c5a52a9cbc944cf707fe86f8a4ed4e3f26bb3dd3e", "run_sha256": "a5f78aceb7585fda79c6d879c131e427073b439f82937d11f99d8540b727f636", "trace_sha256": "d62ec62778ce511f0f4734752312646c84602f876ed376a2a85663db87f51bf2", "actual_untouched_ToolEnv_hashes_verified": 3, "sealed_production_entrypoint_reached": true, "worker_restarts": [1, 2]}, "K5b": {"verdict": "PASS", "report_sha256": "d1f4c6fb4c52d6df30e76bc94f93f7995130c434bae50bbea976577266140a10", "prediction_sha256": "c5f3b673dbb882c2c167fb222ec8400ce1cdfb19fea269c5de0bbfba751f0e3e", "run_sha256": "a5f78aceb7585fda79c6d879c131e427073b439f82937d11f99d8540b727f636", "trace_sha256": "ec28e768014233b3ba9e3fa147777456046635a3a065e9f633241d6c8739f34d", "actual_untouched_ToolEnv_hashes_verified": 3, "sealed_production_entrypoint_reached": true, "worker_restarts": [1, 2]}}, "producer_metrics_read": false, "separate_checker": false, "archive_approved": false, "VK2_ready_after_both_steps": false, "archive_md5": null}

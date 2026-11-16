@@ -1,0 +1,1710 @@
+{
+  "session": "D",
+  "version": "v26",
+  "updated_at": "2026-11-15T09:48:17.886742+07:00",
+  "tool_cards_hook": {
+    "time": "2026-11-14T16:39:45.424357+07:00",
+    "status": "READY_DEFAULT_OFF_INTEGRATION",
+    "source_commit": "cba68cac0bf1af7145dbd704871e8c1ea86ee72c",
+    "hook_commits": [
+      "bce48919",
+      "b1a3bfc8",
+      "854a57e6"
+    ],
+    "patch": "/Users/bao/.codex/worktrees/lifemate-v25-d/zaic/outputs/handoff/v22/v25D-tool-cards-hook.patch",
+    "patch_sha256": "20a7efc2138c8663f8bc1064b6f2e84e0bc3475ac0e4423ab095990e61c5b111",
+    "files_sha256": {
+      "src/lifemate/tool_cards.py": "01a6d53ec1f33e7c85e5686576902e91d1f95436004c5e4de828cb84ff7974b1",
+      "src/lifemate/native_agent.py": "0cb0e58ec41c14195a8814ef07f011a7b6e12f6aee0602a66c5cf73347f0338b",
+      "src/lifemate/prompt_render.py": "e8a2240c738b028b77a12cab8049b75fda2e537a4cbc7fdfdda325d406b8519d",
+      "src/lifemate/backends.py": "cb3dc098c361733752be41f47d41935f70b64523cfe4aee1bafa227694b4f306",
+      "src/lifemate/pipeline.py": "19df6c412a03bc1888333d1a150bc9030aa546adca6fcd4378ed3760c3f51d32",
+      "scripts/submission_entrypoint.py": "d9f20b963850b2941341528800b702344aecc5d9e867cc3ed6782cb7a64ee3dd"
+    },
+    "function": "lifemate.tool_cards.apply_tool_cards(tools, cards)",
+    "agent_call_site": "src/lifemate/native_agent.py:514",
+    "training_call_site": "src/lifemate/prompt_render.py:35",
+    "overflow_call_site": "src/lifemate/backends.py",
+    "option": {
+      "tool_cards": {
+        "path": "cards-v1.json",
+        "sha256": "cd7fadf043e9296e051225d432a96583ae08f8965ad01194d0b298aa4d9c07a4"
+      }
+    },
+    "default": null,
+    "cards_path": "/Users/bao/.codex/worktrees/lifemate-v25-d/zaic/data/tool_cards/cards-v1.json",
+    "verification": "/Users/bao/.codex/worktrees/lifemate-v25-d/zaic/outputs/handoff/v22/v25D-hook-verification.json",
+    "C_cards_review": "pass",
+    "scope": "Optional inference hook only. No model selected; no S1 rebuild requested. Missing file, unknown tool or changed schema retains organisers text. Existing-file SHA mismatch errors. Drop largest cards before existing context reduction.",
+    "authoring_source": "Inference hook does not include the authoring script. C has adjudicated the3 phrase overlaps as nonexclusive allowed-source matches; strict source scan remains FAIL and no authoring-code packaging clearance is claimed."
+  },
+  "status": "Tool-cards hook will be default-off; S1 remains protected.",
+  "concurrency_patch": {
+    "commit": "c3345b91",
+    "status": "MEASURED_TWO_GPU_BATCH_SESSIONS",
+    "tests": 12,
+    "capacity_until_probe": 1,
+    "file": "scripts/kaggle_claims.py",
+    "inventory_contract": "Second own job needs inventory_verified=true and active_jobs exactly matching busy claim job names.",
+    "queue_reservation": "Full cap until first observed RUNNING; inventory and deadlines checked under shared target lock.",
+    "queue_diagnosis": "outputs/handoff/v22/v25D-acc7-queue-diagnosis-1825.json",
+    "time": "2026-11-14T20:40:35.739508+07:00",
+    "gpu_batch_concurrent": 2,
+    "gpu_overlap_seconds": 235.120258,
+    "receipt": "outputs/handoff/kaggle-concurrency.json",
+    "sha256": "de2a3c23a3cef419c86fbb978e345fb3a246e9993709d247c976465068a0549d",
+    "quota_rule": "Remaining caps of all busy owned claims plus new cap plus1.0h; fresh complete inventory under the shared claim lock. Queued claims reserve the entire cap.",
+    "quota_delta_hours": 0.1438422222222222,
+    "scope": "Verified on two owned acc7 GPU notebooks. Each notebook saw2T4 devices. No data used; no per-job quota allocation inferred.",
+    "result_commit": "36e3eafe"
+  },
+  "dependency_access_request": {
+    "time": "2026-11-14T19:35:20.294797+07:00",
+    "status": "ACC14_AND_ACC16_EXACT_PRIVATE_MIRRORS_READY",
+    "destination_accounts": [
+      "acc14",
+      "acc16"
+    ],
+    "resource": "doanemily/zaic26-wpl-all-inference-v23b",
+    "purpose": "Released acc14 cannot read pinned W-PL dataset (403), blocking K-P2. Acc7 read succeeds. If B can grant released D accounts read access while retaining private/group policy, confirm in B2D or B2A. D will not edit B resources.",
+    "last_checked": "2026-11-14T19:35:20.294797+07:00",
+    "transport_commit": "7c4b7ffd",
+    "source_policy_changed": false,
+    "local_weight_files_written": false,
+    "parent_access": "A restored exact F5 parent read; now verified by D on acc14",
+    "last_http_status": 403,
+    "additional_read_receipt": "outputs/handoff/v22/v25D-acc21-read/asr-receipt.json",
+    "loan_until": "2026-11-15T00:30:00+07:00",
+    "remaining": "No D ASR access block remains on acc14/acc16; parent alarm measurement awaits an idle released account. No B action required for these mirrors.",
+    "remaining_purpose": "K0/K-P2 closed after K-P1 failure. The same pinned W-PL dependency remains needed for cards-off F5 parent alarm baseline, KB segment2 and any R1. D acc14/acc16 fallback streaming is active with no local tensors.",
+    "baseline_launch": "outputs/kaggle/v25d-parent-off-02/launch",
+    "baseline_cap_hours": 1.5,
+    "next_deadline": "Before KB segment1 continuation; B S1 retains priority.",
+    "mirror_receipt": "outputs/handoff/v22/v25D-dependencies/acc14-asr/mirror.json",
+    "acc16_mirror": {
+      "time": "2026-11-14T20:14:47.487647+07:00",
+      "status": "READY_PRIVATE_SHARED_EXACT_PIN",
+      "receipt": {
+        "path": "outputs/handoff/v22/v25D-dependencies/acc16-asr/mirror.json",
+        "sha256": "efc0070b37b8005db28e5965f5c01f88cc84eef83e6876a6cb68292c68b76bac"
+      },
+      "files": 6,
+      "model_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+      "recovery": "Resumed successful dataset creation after transient owner-status403; retained six verified uploads. No retransmission or duplicate dataset.",
+      "local_weight_files_written": false,
+      "source_policy_changed": false
+    },
+    "baseline_status": "QUEUED; replacement inputs unchanged; no B action requested"
+  },
+  "KP1": {
+    "verdict": "fail",
+    "report": "outputs/kaggle/v25d-kp1-01/score/report.json",
+    "gain": -0.8536967418546375,
+    "KB_continues": true
+  },
+  "slot_policy": {
+    "version": "v25.1",
+    "applied_at": "2026-11-14T21:22:16.780834+07:00",
+    "source": "research/lifemate/codex-v25.1-D-slots.md",
+    "source_sha256": "70edf9995e95e4fd8d9975ce5053ee92288f14eb1f29010dbceb6e5be9842808",
+    "running_jobs_restarted": false,
+    "sunday_slots": "Closed to D; K0 and K1 remain closed after the failed K-P1 pilot.",
+    "KB": {
+      "slot": "T2-2",
+      "register_by": "2026-11-16T00:00:00+07:00",
+      "user_upload_by": "2026-11-16T07:30:00+07:00",
+      "late_slot": "T2-5",
+      "late_register_before": "2026-11-16T11:30:00+07:00",
+      "gates": "Existing final A152, empty-count, C review and complete-file gates remain."
+    },
+    "R1_and_wave": {
+      "slot": "T2-4",
+      "register_by": "2026-11-16T07:30:00+07:00",
+      "selection_owner": "A",
+      "selection": "Largest plausible gain and least identical to the other Monday files. Competes with A remaining candidates.",
+      "late_slot": "T2-5",
+      "late_before": "2026-11-16T12:30:00+07:00",
+      "K2_status": "Closed by K-P1 failure; this slot amendment does not reopen cards wave."
+    },
+    "tool_cards_shipping": {
+      "minimum_public_gain_over_best_no_cards": 1.0,
+      "public_score_required": true,
+      "no_cards_R1": "Competes on equal terms with A."
+    },
+    "final_llm_score_cutoff": "2026-11-16T09:00:00+07:00",
+    "docker_change_cutoff": "2026-11-16T12:30:00+07:00",
+    "late_challenger": "Separate final_llm_late route in the approved slot plan only: measured gain at least1.0 over final_llm before12:30 and B can seal and verify by18:00.",
+    "portal_owner": "A sends the upload list; D never asks the user to upload."
+  },
+  "acc9_intake": {
+    "time": "2026-11-14T21:44:48.106286+07:00",
+    "released_after_collection": true,
+    "dependencies": {
+      "parent": {
+        "status": "VERIFIED_PRIVATE_METADATA_AND_PINNED_FILE_READ",
+        "receipt": "outputs/handoff/v22/v25D-acc9-read/parent-receipt.json",
+        "sha256": "f9bfef44a7b9b3c10a82eb4852bf905880d6e7c1e40628dee1f39b297e547a59"
+      },
+      "asr": {
+        "status": "VERIFIED_PRIVATE_METADATA_AND_PINNED_FILE_READ",
+        "receipt": "outputs/handoff/v22/v25D-acc9-read/asr-receipt.json",
+        "sha256": "2c7e378a3c866d5103acb37ef697b06ddd6768dd3e5474b908763fbea3b28e75"
+      }
+    },
+    "scope": "Dependency read readiness only. Live inventory, quota and shared claim lock remain required before any launch. No GPU job or dataset created; existing jobs unchanged."
+  },
+  "parity_request": {
+    "status": "REQUESTED",
+    "scope": "F4-final all-flags-off source parity",
+    "request": "Please publish the existing P50 parity IDs, fixture/source pins and runner location in B2D.json. D is implementing default-off recovery flags from the exact F4-final public source."
+  },
+  "flag_schema": {
+    "time": "2026-11-15T00:59:53.877474+07:00",
+    "flags": {
+      "recover_empty_search": false,
+      "date_table": false,
+      "untranslated_fallback": false
+    },
+    "max_recovery_calls": {
+      "default": 3,
+      "allowed": [
+        1,
+        2,
+        3
+      ],
+      "scope": "Only applies with recover_empty_search"
+    },
+    "baseline_source_commit": "21628bbe",
+    "baseline_files_match": 429,
+    "scope": "No S1 timing change imported; D compares against byte-pinned F4 source. This is schema preparation, not the21:00 freeze."
+  },
+  "controller_schema": {
+    "status": "IMPLEMENTED_C_GO",
+    "commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "flags": {
+      "recover_empty_search": false,
+      "date_table": false,
+      "untranslated_fallback": false
+    },
+    "max_recovery_calls": {
+      "default": 3,
+      "allowed": [
+        1,
+        2,
+        3
+      ]
+    },
+    "validation": "outputs/handoff/v22/v26D-D1-validation.json",
+    "all_off_parity": "outputs/handoff/v22/v26D-all-off-parity.json",
+    "GPU_parity_proven": false,
+    "code_freeze": false,
+    "notes": "Default-off preserves F4 controller source behavior on the full317-row recorded-generation replay. B release packaging and GPU parity remain separate.",
+    "C_review": "outputs/handoff/v22/C/v26D-D1-independent-review.json",
+    "off_parity_samples": 634
+  },
+  "v26_A152_off_control": {
+    "time": "2026-11-15T02:15:29.550499+07:00",
+    "job": "v26d-f4-a152-off-01",
+    "value": 88.19444444444446,
+    "at_30": {
+      "value": 85.56286549707603,
+      "timeouts": 5,
+      "execution_errors": 0,
+      "samples": 152,
+      "watchdog": 30
+    },
+    "samples": 152,
+    "timeouts": 0,
+    "execution_errors": 0,
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "report": "outputs/kaggle/v26d-f4-a152-off-01/A152.score.json",
+    "report_sha256": "4c89155ca98612931c22bd87bbfca10abcaadd6352f78ff9b143838118b20a2f",
+    "scope": "Matched all-flags-off control for v26 D3; in-sample alarm metric, no public score inferred."
+  },
+  "v26_all_flags_A152_alarm": {
+    "session": "D",
+    "time": "2026-11-15T02:23:54.633316+07:00",
+    "checkpoint": "F4-c6188-alpha1",
+    "arm": "all-flags",
+    "job": "v26d-f4-a152-all-01",
+    "metric": "A152@50",
+    "value": 87.19098883572569,
+    "at_30": {
+      "value": 82.58572567783095,
+      "timeouts": 8,
+      "execution_errors": 0,
+      "samples": 152,
+      "watchdog": 30
+    },
+    "samples": 152,
+    "timeouts": 0,
+    "execution_errors": 0,
+    "asr": "W-PL all5036e4",
+    "watchdog": 50,
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "report": "outputs/kaggle/v26d-f4-a152-all-01/A152.score.json",
+    "report_sha256": "5dc6b684a47332e82ef73be6c727585eb121016ebde04a028d448f4104885977",
+    "control_job": "v26d-f4-a152-off-01",
+    "control_value": 88.19444444444446,
+    "delta": -1.0034556087187667,
+    "A152_gate_pass": false,
+    "threshold": -1.0,
+    "scope": "Matched A152 alarm gate only. Exact unrounded delta is below the user threshold; all-flags public delivery is blocked. No public score inferred."
+  },
+  "v26_all_flags_A152_diagnostic": {
+    "time": "2026-11-15T02:32:03.159932+07:00",
+    "report": "outputs/handoff/v22/v26D-D3-all-A152-diagnostic.json",
+    "report_sha256": "dfa1a6dd354b275c89ab14bbc0a43e0ebac152cd2df3fc9d77848b92a820ed36",
+    "A152_gate_pass": false,
+    "recovery_executed_samples": 2,
+    "max_recovery_executed_in_one_sample": 1,
+    "score_changes": 6,
+    "interpretation": "Recovery cap1 alone cannot remove any recovery already observed here: each firing sample used only one recovery. Separate recovery-only and A-owned date-only controls are needed for attribution.",
+    "unchanged_asr_text_and_audio": 152
+  },
+  "date_only_A152_crosscheck": {
+    "session": "D",
+    "time": "2026-11-15T02:34:37.510768+07:00",
+    "scope": "Read-only comparison with A-owned date-only parent measurement; no A files or jobs changed.",
+    "date_only_job": "v26a-f4-date-a152-01",
+    "date_only_report": "outputs/handoff/v22/A/g1/f4-date-a152-score.json",
+    "date_only_report_sha256": "fe57cb8507da58c3c1fea610802daece49b81ecb29a349fac94708ef5cb594f8",
+    "date_only_A152_at50": 86.95175438596492,
+    "off_A152_at50": 88.19444444444446,
+    "date_only_minus_off": -1.242690058479539,
+    "all_flags_A152_at50": 87.19098883572569,
+    "all_flags_minus_date_only": 0.23923444976077235,
+    "exact_weights_asr_and_nonflag_settings_match": true,
+    "source_overlay_match": true,
+    "collection_and_worker_provenance_checked": true,
+    "interpretation": "Date-only is below off by more than1.0 on A152. All flags improve on date-only but still fail the off-relative delivery gate. This supports testing recovery-only; it does not identify a public winner or authorize delivery.",
+    "report": "outputs/handoff/v22/v26D-D3-date-control-comparison.json",
+    "report_sha256": "93c42265159f98a61da060e6a3d08c823648f9bf25713da2625467fc8ea8c587"
+  },
+  "v26_operations_review_ack": {
+    "time": "2026-11-15T02:34:37.510768+07:00",
+    "status": "GO_RECEIVED",
+    "review": "outputs/handoff/v22/C/v26D-metadata-binding-review.json",
+    "review_sha256": "b68d345356220fc88f21cc9c0d04749a4fd3ce0f44802a205dcdfccef13707f0",
+    "scope": "Metadata rebinding and exact public-to-A152 configuration/source binding only; no measurement, public delivery, GPU, frozen-controller or Docker GO.",
+    "latest_public_recovery_job": "v26d-f4-public-recovery-03",
+    "candidate_A152_job": "v26d-f4-a152-recovery-03",
+    "note": "Both queued recovery predecessors02 were cancelled and terminally collected before their unchanged03 replacements. Current public recovery03 matches A152 recovery03 and off01 control; measured delivery remains pending."
+  },
+  "v26_D3_current_status": {
+    "time": "2026-11-15T09:48:17.886742+07:00",
+    "status": "D3_COMPLETE_CN4_RECOVERY_ONLY_USER_APPROVED",
+    "D3_done": true,
+    "done_file": "outputs/handoff/v22/v26D-D3.done",
+    "CN4_slot_assignment": "outputs/handoff/v22/v26D-CN4-recovery-user-handoff.json",
+    "CN4_file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+    "CN4_sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+    "CN5_status": "UNSELECTED_AFTER_CN4_REALLOCATION; await CN-4 public score and the authorized D4 decision",
+    "F4_all_caps": "NO-GO; original measurement verdicts unchanged",
+    "execution_scope": "Only the explicit CN-4 reassignment and delivery are resumed. The prior user pause remains for pending jobs and other D4/D5 work; no job is launched, polled or collected in this action.",
+    "last_known_submitted_jobs": [
+      "v26d-f5-public-recovery-01",
+      "v26d-f4-a152-token-off-01"
+    ],
+    "runtime_status_refreshed": false,
+    "prepared_unlaunched_jobs": [
+      "v26d-f4-a152-token-recovery-01",
+      "v26d-f4-a152-token-all-cap1-01"
+    ],
+    "refinement_commit": "33feae611e8a8a04bd5261b3e944b77dc88ac4f0",
+    "refinement_review": "C GO at05:55; CPU scope only",
+    "G1_flags_or_reference_selected": false,
+    "controller_freeze_selected": false,
+    "public_score": null
+  },
+  "controller_freeze_preparation_ack": {
+    "time": "2026-11-15T02:42:42.160804+07:00",
+    "B_status_time": "2026-11-15T02:36:29.812135+07:00",
+    "preliminary_controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "controller_code_changed": false,
+    "default_config_selected": false,
+    "freeze_handoff_due": "2026-11-15T20:30:00+07:00",
+    "code_freeze_due": "2026-11-15T21:00:00+07:00",
+    "note": "Retain default-off test preparation. All-flags A152 failed; recovery measurements remain running. D will publish measured supported defaults in controller_freeze."
+  },
+  "v26_F5_off_control": {
+    "time": "2026-11-15T03:56:40.709195+07:00",
+    "job": "v26d-f5-a152-off-01",
+    "status": "done",
+    "account": "acc6",
+    "submitted_at": "2026-11-15T03:12:49.280449+07:00",
+    "quota_at_admission": 24.430372808055555,
+    "quota_hours_budget": 1.5,
+    "admission": "Fresh locked live inventory and quota passed; zero preexisting GPU jobs; one-hour reserve and deadline retained.",
+    "private_and_organizer_shared": true,
+    "attachments_verified": true,
+    "plan_sha256": "76c53a0a2a167b89fa42b003922f214350dc0da9902f96d2a5598496fa4c5ebc",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "operations_commit": "79f4ce967c908fcaafbc0d3aaf8262995f2904fb",
+    "flags_selected": false,
+    "purpose": "Exact all-off F5 A152 control. The existing A-owned date-only control is preserved and is not duplicated.",
+    "next_status_after": "2026-11-15T04:02:55.284627+07:00",
+    "last_remote_status": "COMPLETE",
+    "last_verified_at": "2026-11-15T03:47:55.284627+07:00",
+    "first_running_observed_at": "2026-11-15T03:32:42.262144+07:00",
+    "expected_end": "2026-11-15T05:02:42.262144+07:00",
+    "collected_at": "2026-11-15T03:47:55.284627+07:00",
+    "measured_A152_at50": 89.2152255639098,
+    "score_report": "outputs/kaggle/v26d-f5-a152-off-01/A152.score.json"
+  },
+  "v26_recovery_A152_alarm": {
+    "session": "D",
+    "time": "2026-11-15T03:15:52.185307+07:00",
+    "checkpoint": "F4-c6188-alpha1",
+    "arm": "recovery-only",
+    "job": "v26d-f4-a152-recovery-03",
+    "metric": "A152@50",
+    "value": 88.4336788942052,
+    "at_30": {
+      "value": 86.45999468367889,
+      "timeouts": 3,
+      "execution_errors": 0,
+      "samples": 152,
+      "watchdog": 30
+    },
+    "samples": 152,
+    "timeouts": 0,
+    "execution_errors": 0,
+    "asr": "W-PL all5036e4",
+    "watchdog": 50,
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "report": "outputs/kaggle/v26d-f4-a152-recovery-03/A152.score.json",
+    "report_sha256": "84213fb801dae86f90e4c32292d2f0deb903d947d03eb5674281206e1b8084d2",
+    "collection_sha256": "efea1f974a51ef8ae70240d82c2cffd10df9f3348e4048468d2aa865b26b05ec",
+    "control_job": "v26d-f4-a152-off-01",
+    "control_value": 88.19444444444446,
+    "delta": 0.23923444976074393,
+    "A152_gate_pass": true,
+    "threshold": -1.0,
+    "scope": "Matched A152 alarm gate passes. Public validator, timing, timeout and exact binding gates remain pending; no public score inferred."
+  },
+  "v26_recovery_A152_diagnostic": {
+    "report": "outputs/handoff/v22/v26D-D3-recovery-A152-diagnostic.json",
+    "sha256": "66cd8ef62f88d8bf12eb7cfd1fbc449f7bbf3e1412ab21dce750754bf8ea6385",
+    "unchanged_asr_text_and_audio": 152,
+    "score_changes": 1,
+    "recovery_executed_samples": 1
+  },
+  "v26_D4_review_ack": {
+    "time": "2026-11-15T03:33:20.546254+07:00",
+    "status": "GO_ACKNOWLEDGED",
+    "review_time": "2026-11-15T03:21:35.335836+07:00",
+    "operations_commit": "79f4ce967c908fcaafbc0d3aaf8262995f2904fb",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "report": "outputs/handoff/v22/C/v26D-D4-measurement-authorization-review.json",
+    "report_sha256": "16b073b8ef33d1da581876038ece9bf1e1338da0271c05e1a4a424205b5255c5",
+    "scope": "D4 measurement-stage metadata and exact source/input binding only; no new controller-rule, public-delivery, GPU-admission, frozen-controller or Docker verdict.",
+    "source_files_verified": 7,
+    "independent_tests": {
+      "unittest": "PASS",
+      "tests": 15,
+      "modules": [
+        "tests.test_v26_measure",
+        "tests.test_v26_public_binding",
+        "tests.test_v26_kaggle"
+      ],
+      "ruff": "PASS on all seven changed Python files"
+    },
+    "all_flags_A152_failure_unchanged": true,
+    "shipping_flags_selected": false
+  },
+  "g1_public_contract_ack": {
+    "time": "2026-11-15T04:29:27.169929+07:00",
+    "request_time": "2026-11-15T03:39:51.851691+07:00",
+    "status": "ACKNOWLEDGED_PENDING_ALL_CAP1_MEASUREMENTS",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "C_rule_GO": true,
+    "frozen_format": "v26-grounding-1",
+    "schema_confirmed": {
+      "recover_empty_search": "boolean",
+      "date_table": "boolean",
+      "untranslated_fallback": "boolean",
+      "max_recovery_calls": "integer1..3; booleans rejected; default3"
+    },
+    "G1_date_table_required": true,
+    "training_configuration_unchanged": true,
+    "shipping_flags_selected": false,
+    "controller_freeze_published": false,
+    "decision": "Recovery-only F4 passes the specified delivery gates and is ready as the CN-5 reserve. Its date_table=false config is not a G1 flag contract. All-flags cap3 failed both A152 and timing; the exact matched cap1 pair is running. Preserve date_table=true for G1 and publish an explicit G1 contract with its exact F4+flags reference before the requested13:30 public run. No final F5/G1 flag selection or controller_freeze is implied.",
+    "A_public_run_due": "2026-11-15T13:30:00+07:00"
+  },
+  "v26_all_cap1_trigger": {
+    "time": "2026-11-15T03:50:50.668035+07:00",
+    "status": "TRIGGERED",
+    "jobs": [
+      {
+        "time": "2026-11-15T03:50:50.668035+07:00",
+        "job": "v26d-f4-a152-all-cap1-01",
+        "account": "acc17",
+        "panel": "A152",
+        "variant": "all",
+        "max_recovery_calls": 1,
+        "status": "TRIGGERED_NOT_SUBMITTED",
+        "authorization": "USER-APPROVED v26-D D3",
+        "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "operations_commit": "79f4ce967c908fcaafbc0d3aaf8262995f2904fb",
+        "quota_hours_budget": 1.5,
+        "physical_gpu_hours_budget": 3.0,
+        "finish_by": "2026-11-15T10:00:00+07:00",
+        "plan_sha256": "1129f3ac486a518c1118983b230e8e27382aee92a7b611d3f0ba773b50411fc1",
+        "trigger_job": "v26d-f4-public-all-02",
+        "trigger_gate": "samples_over_27_5s_on_t4=54, baseline=38, increase16>10",
+        "trigger_report": "work/v26d/public/v26d-f4-public-all-02/delivery-gates.json",
+        "trigger_sha256": "f836ef8e61e39d0f6fcd34bd5af56fd1685af6fb35a0ea1b61e536ec62be165e",
+        "scientific_changes": [
+          "max_recovery_calls:3->1"
+        ],
+        "A152_cap3_gate_failed": true,
+        "promotion": "Requires this cap1 A152 measurement, exact source/config binding, official validator, timeouts@50=0, slow<=48, A152 drop<=1.0 and C GO. Prior failed A152 is never rounded into a pass.",
+        "admission": "Fresh locked live inventory/quota before each push; running remainders plus new cap plus1.0h."
+      },
+      {
+        "time": "2026-11-15T03:50:50.668035+07:00",
+        "job": "v26d-f4-public-all-cap1-01",
+        "account": "acc17",
+        "panel": "public",
+        "variant": "all",
+        "max_recovery_calls": 1,
+        "status": "TRIGGERED_NOT_SUBMITTED",
+        "authorization": "USER-APPROVED v26-D D3",
+        "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "operations_commit": "79f4ce967c908fcaafbc0d3aaf8262995f2904fb",
+        "quota_hours_budget": 3.2,
+        "physical_gpu_hours_budget": 6.4,
+        "finish_by": "2026-11-15T10:00:00+07:00",
+        "plan_sha256": "8a93ded89fd351effb1c7ad69ae84fa6215b43b1d9e175dc45301799c1da9144",
+        "trigger_job": "v26d-f4-public-all-02",
+        "trigger_gate": "samples_over_27_5s_on_t4=54, baseline=38, increase16>10",
+        "trigger_report": "work/v26d/public/v26d-f4-public-all-02/delivery-gates.json",
+        "trigger_sha256": "f836ef8e61e39d0f6fcd34bd5af56fd1685af6fb35a0ea1b61e536ec62be165e",
+        "scientific_changes": [
+          "max_recovery_calls:3->1"
+        ],
+        "A152_cap3_gate_failed": true,
+        "promotion": "Requires this cap1 A152 measurement, exact source/config binding, official validator, timeouts@50=0, slow<=48, A152 drop<=1.0 and C GO. Prior failed A152 is never rounded into a pass.",
+        "admission": "Fresh locked live inventory/quota before each push; running remainders plus new cap plus1.0h."
+      }
+    ],
+    "only_scientific_change": "max_recovery_calls:3->1",
+    "matched_public_A152_configuration": true,
+    "reviewed_controller_source_unchanged": true,
+    "trigger_threshold_met": true,
+    "public_delivery_authorized": false
+  },
+  "v26_F5_off_A152_result": {
+    "session": "D",
+    "time": "2026-11-15T03:52:29.464294+07:00",
+    "checkpoint": "F5-c4554-alpha1",
+    "arm": "flags-off",
+    "job": "v26d-f5-a152-off-01",
+    "metric": "A152@50",
+    "value": 89.2152255639098,
+    "at_30": {
+      "value": 86.58364661654139,
+      "timeouts": 4,
+      "execution_errors": 0,
+      "samples": 152,
+      "watchdog": 30
+    },
+    "samples": 152,
+    "timeouts": 0,
+    "execution_errors": 0,
+    "asr": "W-PL all5036e4",
+    "watchdog": 50,
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "report": "outputs/kaggle/v26d-f5-a152-off-01/A152.score.json",
+    "report_sha256": "1f69ea31db05b23a35574ca94d8df8d2a1fb86ff95fdbe30ee9613228d6fa115",
+    "collection_sha256": "e975ae5c752da073f19235bbf5f82ac3f96ef85c8f2445e8eb129df2e98769b3",
+    "scope": "Exact all-off F5 control for the D4 measurement gate. In-sample alarm only; no public score or shipping flags selected."
+  },
+  "v26_F5_date_control_comparison": {
+    "time": "2026-11-15T03:52:29.464294+07:00",
+    "scope": "Read-only matched F5 parent comparison with A-owned date-only measurement. No A files or jobs changed; in-sample alarm only.",
+    "date_only_job": "v26a-f5-date-a152-01",
+    "date_only_report": "outputs/handoff/v22/A/g1/f5-date-a152-score.json",
+    "date_only_report_sha256": "787014a33620fe861a33e4e2bb8fdc65b9c407daeadc240c8fac85fcf5af048b",
+    "date_only_A152_at50": 88.77662907268171,
+    "off_job": "v26d-f5-a152-off-01",
+    "off_report": "outputs/kaggle/v26d-f5-a152-off-01/A152.score.json",
+    "off_report_sha256": "1f69ea31db05b23a35574ca94d8df8d2a1fb86ff95fdbe30ee9613228d6fa115",
+    "off_A152_at50": 89.2152255639098,
+    "date_only_minus_off": -0.43859649122808264,
+    "A152_drop_at_most_1": true,
+    "exact_weights_asr_nonflag_settings_match": true,
+    "source_overlay_match": true,
+    "collection_and_worker_provenance_checked": true,
+    "shipping_flags_selected": false,
+    "interpretation": "F5 date-only passes the off-relative A152 alarm gate, unlike the F4 date-only comparison. This does not choose G1 flags or a public winner."
+  },
+  "v26_all_flags_public_result": {
+    "session": "D",
+    "time": "2026-11-15T03:52:29.464294+07:00",
+    "checkpoint": "F4-c6188-alpha1",
+    "arm": "all-flags-cap3",
+    "job": "v26d-f4-public-all-02",
+    "metric": "public_label_free_counters",
+    "value": {
+      "samples": 634,
+      "empty_read_samples": 52,
+      "empty_read_calls": 75,
+      "empty_then_ask": 21,
+      "read_only_stops": 61,
+      "final_asks": 87,
+      "empty_predictions": 34,
+      "recovery_fired": 40,
+      "recovery_nonempty": 24,
+      "recovery_result_unknown": 0,
+      "write_calls": 702,
+      "write_app_unmentioned": 326,
+      "write_app_mention_unknown": 0,
+      "write_after_empty_read": 33,
+      "spurious_write_proxy": 342,
+      "spurious_write_proxy_samples": 272,
+      "translator_calls": 15,
+      "translator_unchanged": 10,
+      "translator_comparison_unknown": 0,
+      "samples_over_27_5s": 54,
+      "samples_without_50s_watchdog": 0,
+      "timeouts_at_50s_observed": 0,
+      "samples_missing_asr": 0,
+      "missing_asr_clips": 0,
+      "trace_event_gap_samples": 0,
+      "missing_result_events": 0,
+      "read_result_unknown": 0,
+      "write_after_empty_unknown": 0,
+      "spurious_write_proxy_unknown": 0,
+      "recovery_unobserved_samples": 0,
+      "timeouts_at_50s": 0,
+      "samples_over_27_5s_on_t4": 54,
+      "identity": {
+        "overall": {
+          "samples": 634,
+          "identical": 499,
+          "pct": 78.7066
+        },
+        "new_apps": {
+          "samples": 410,
+          "identical": 310,
+          "pct": 75.6098
+        },
+        "seen_apps": {
+          "samples": 224,
+          "identical": 189,
+          "pct": 84.375
+        }
+      }
+    },
+    "asr": "W-PL all5036e4",
+    "watchdog": 50,
+    "samples": 634,
+    "public_score": null,
+    "status": "NOT_READY",
+    "delivery_gate_pass": false,
+    "A152_delta": -1.0034556087187667,
+    "T4_over27_5_delta": 16,
+    "kit_validator_pass": true,
+    "prediction_sha256": "fabc198f074e57f999202b54a83bd23a3c6ba6bbe18b30521a8f1c770e876d5f",
+    "counters_report": "work/v26d/public/v26d-f4-public-all-02/counters.json",
+    "counters_sha256": "97d9932b069b210c8a05bd1bfa83b3e4e310e7aec016677792b7e3dc0fa747b9",
+    "baseline_counters_report": "work/v26d/public/v26d-f4-public-all-02/baseline-counters.json",
+    "baseline_counters_sha256": "3b39b94a45669f8f43eb24ca1a6edbe475a29ab3ba47e97c76e89192f0c2f562",
+    "delivery_report": "work/v26d/public/v26d-f4-public-all-02/delivery-gates.json",
+    "delivery_report_sha256": "f836ef8e61e39d0f6fcd34bd5af56fd1685af6fb35a0ea1b61e536ec62be165e",
+    "collection_sha256": "be299a72cdbefeac546f656f813e4e42d446a80ec98d58c01e4bc718b64f87ee",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "scope": "Complete634-row measurement retained privately. Validator and timeout gates pass; exact A152 and slow-count gates fail. No delivery file created; matched cap1 rerun is triggered."
+  },
+  "v26_all_public_diagnostic": {
+    "time": "2026-11-15T03:55:08.501897+07:00",
+    "report": "outputs/handoff/v22/v26D-D3-all-public-diagnostic.json",
+    "sha256": "791aba704217e5eb4ca83fc512bc31fe531dff5a5118c8ade4935a92717e64d7",
+    "ASR_unchanged_samples": 634,
+    "slow_with_recovery": 4,
+    "slow_without_recovery": 50,
+    "more_than_one_recovery_samples": 8,
+    "interpretation": "Only4 of54 slow samples executed recovery;50 slow samples did not.8 samples used two recoveries. The required cap1 rerun is a measurement, not evidence of a future pass: it cannot be assumed to resolve the slow cases without recovery or the already-failed A152 gate. The combined all-flags comparison cannot isolate date-table, fallback-note, generation and hardware timing effects."
+  },
+  "v26_all_cap1_submitted": {
+    "time": "2026-11-15T03:58:32.747476+07:00",
+    "status": "BOTH_SUBMITTED",
+    "authorization": "USER-APPROVED v26-D D3",
+    "trigger": "All-flags cap3 slow54 minus baseline38 =16 >10",
+    "jobs": [
+      {
+        "job": "v26d-f4-a152-all-cap1-01",
+        "account": "acc17",
+        "status": "running",
+        "last_remote_status": "QUEUED",
+        "last_verified_at": "2026-11-15T03:56:15.300342+07:00",
+        "submitted_at": "2026-11-15T03:53:05.800554+07:00",
+        "expected_end": "2026-11-15T05:23:03.948641+07:00",
+        "next_status_after": "2026-11-15T04:08:05.800609+07:00",
+        "private": true,
+        "organizer_group_shared": true,
+        "attachments_verified": true,
+        "admission_quota_hours": 17.751632415833335,
+        "concurrent_jobs_at_admission": [],
+        "inventory_sha256": "1a6f3d689a08f186ab7965b0f3d2efafa5ffe2bbb7caec77051fb9a1d6ab9369",
+        "plan_sha256": "1129f3ac486a518c1118983b230e8e27382aee92a7b611d3f0ba773b50411fc1"
+      },
+      {
+        "job": "v26d-f4-public-all-cap1-01",
+        "account": "acc17",
+        "status": "running",
+        "submitted_at": "2026-11-15T03:56:47.298485+07:00",
+        "expected_end": "2026-11-15T07:08:45.417463+07:00",
+        "next_status_after": "2026-11-15T04:11:47.298542+07:00",
+        "private": true,
+        "organizer_group_shared": true,
+        "attachments_verified": true,
+        "admission_quota_hours": 17.69010302138889,
+        "concurrent_jobs_at_admission": [
+          "v26d-f4-a152-all-cap1-01"
+        ],
+        "inventory_sha256": "dcce6cc20a32ef57c76b1a4c386fe3ca495fe39b64d83b05b12a21edfab25ff3",
+        "plan_sha256": "8a93ded89fd351effb1c7ad69ae84fa6215b43b1d9e175dc45301799c1da9144"
+      }
+    ],
+    "candidate_A152_job": "v26d-f4-a152-all-cap1-01",
+    "public_job": "v26d-f4-public-all-cap1-01",
+    "control_A152_job": "v26d-f4-a152-off-01",
+    "max_recovery_calls": 1,
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "scientific_change_from_cap3": "max_recovery_calls:3->1",
+    "all_other_weights_ASR_flags_source_unchanged": true,
+    "cap3_A152_failure_waived": false,
+    "cap1_A152_measured": false,
+    "cap1_public_gates_measured": false,
+    "delivered": false,
+    "finish_by": "2026-11-15T10:00:00+07:00"
+  },
+  "v26_public_hardware_receipts": {
+    "time": "2026-11-15T04:21:51.361732+07:00",
+    "status": "VERIFIED_T4_RAW_METADATA",
+    "scope": "Read-only Kaggle ApiGetKernel metadata, immutable version1 and sealed input attachments verified. Raw private receipts are retained locally; no account identities copied here. No job, sharing or remote setting changed.",
+    "jobs": [
+      {
+        "job": "v26d-f4-public-all-02",
+        "hardware": "t4",
+        "notebook_version": 1,
+        "machine_shape": "NvidiaTeslaT4",
+        "receipt": "outputs/kaggle/v26d-f4-public-all-02/launch/attachment.private.json",
+        "receipt_sha256": "3e32fea4e794eb7cd9e8ead302883b0fe30000840775b35f2ea5672de92b1181",
+        "private": true,
+        "attachments_match_sealed_launch": true,
+        "C_hardware_receipts_function": "PASS_FOR_BOTH_SHARDS"
+      },
+      {
+        "job": "v26d-f4-public-all-cap1-01",
+        "hardware": "t4",
+        "notebook_version": 1,
+        "machine_shape": "NvidiaTeslaT4",
+        "receipt": "outputs/kaggle/v26d-f4-public-all-cap1-01/launch/attachment.private.json",
+        "receipt_sha256": "e709cb980af09f8cd52194a82682b44d36d0b285d57d41a720b6e6a99dcd99ca",
+        "private": true,
+        "attachments_match_sealed_launch": true,
+        "C_hardware_receipts_function": "PASS_FOR_BOTH_SHARDS"
+      },
+      {
+        "job": "v26d-f4-public-recovery-03",
+        "hardware": "t4",
+        "notebook_version": 1,
+        "machine_shape": "NvidiaTeslaT4",
+        "receipt": "outputs/kaggle/v26d-f4-public-recovery-03/launch/attachment.private.json",
+        "receipt_sha256": "47b18ed501a7861a8ecb4f0c874a9854eddf9118a80fcd85a62bf3b67666fca7",
+        "private": true,
+        "attachments_match_sealed_launch": true,
+        "C_hardware_receipts_function": "PASS_FOR_BOTH_SHARDS"
+      }
+    ]
+  },
+  "v26_recovery_public_ready": {
+    "session": "D",
+    "time": "2026-11-15T04:21:51.361732+07:00",
+    "status": "READY_FOR_USER_UPLOAD",
+    "job": "v26d-f4-public-recovery-03",
+    "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+    "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+    "samples": 634,
+    "slot_intent": "CN-5 recovery-only reserve under v26-D; no portal upload performed and no slot reassignment made.",
+    "checkpoint": "F4-final c6188 alpha1",
+    "asr": "W-PL all5036 e4",
+    "flags": {
+      "recover_empty_search": true,
+      "date_table": false,
+      "untranslated_fallback": false
+    },
+    "max_recovery_calls": 3,
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "C_rule_GO": true,
+    "C_rule_review": "outputs/handoff/v22/C/v26D-D1-independent-review.json",
+    "C_rule_review_sha256": "9782d492b734515aaec688dfde388ffca230c6f2c429bd209956b2f972365570",
+    "counters": {
+      "samples": 634,
+      "empty_read_samples": 56,
+      "empty_read_calls": 83,
+      "empty_then_ask": 18,
+      "read_only_stops": 69,
+      "final_asks": 83,
+      "empty_predictions": 34,
+      "recovery_fired": 43,
+      "recovery_nonempty": 26,
+      "recovery_result_unknown": 0,
+      "write_calls": 700,
+      "write_app_unmentioned": 322,
+      "write_app_mention_unknown": 0,
+      "write_after_empty_read": 36,
+      "spurious_write_proxy": 338,
+      "spurious_write_proxy_samples": 267,
+      "translator_calls": 16,
+      "translator_unchanged": 10,
+      "translator_comparison_unknown": 0,
+      "samples_over_27_5s": 45,
+      "samples_without_50s_watchdog": 0,
+      "timeouts_at_50s_observed": 0,
+      "samples_missing_asr": 0,
+      "missing_asr_clips": 0,
+      "trace_event_gap_samples": 0,
+      "missing_result_events": 0,
+      "read_result_unknown": 0,
+      "write_after_empty_unknown": 0,
+      "spurious_write_proxy_unknown": 0,
+      "recovery_unobserved_samples": 0,
+      "timeouts_at_50s": 0,
+      "samples_over_27_5s_on_t4": 45,
+      "identity": {
+        "overall": {
+          "samples": 634,
+          "identical": 600,
+          "pct": 94.6372
+        },
+        "new_apps": {
+          "samples": 410,
+          "identical": 382,
+          "pct": 93.1707
+        },
+        "seen_apps": {
+          "samples": 224,
+          "identical": 218,
+          "pct": 97.3214
+        }
+      }
+    },
+    "baseline_counters": {
+      "samples": 634,
+      "empty_read_samples": 56,
+      "empty_read_calls": 66,
+      "empty_then_ask": 29,
+      "read_only_stops": 75,
+      "final_asks": 95,
+      "empty_predictions": 34,
+      "recovery_fired": 0,
+      "recovery_nonempty": 0,
+      "recovery_result_unknown": 0,
+      "write_calls": 671,
+      "write_app_unmentioned": 300,
+      "write_app_mention_unknown": 0,
+      "write_after_empty_read": 10,
+      "spurious_write_proxy": 310,
+      "spurious_write_proxy_samples": 250,
+      "translator_calls": 16,
+      "translator_unchanged": 10,
+      "translator_comparison_unknown": 0,
+      "samples_over_27_5s": 38,
+      "samples_without_50s_watchdog": 0,
+      "timeouts_at_50s_observed": 0,
+      "samples_missing_asr": 0,
+      "missing_asr_clips": 0,
+      "trace_event_gap_samples": 0,
+      "missing_result_events": 0,
+      "read_result_unknown": 0,
+      "write_after_empty_unknown": 0,
+      "spurious_write_proxy_unknown": 0,
+      "recovery_unobserved_samples": 0,
+      "timeouts_at_50s": 0,
+      "samples_over_27_5s_on_t4": 38,
+      "identity": {
+        "overall": {
+          "samples": 634,
+          "identical": null,
+          "pct": null
+        },
+        "new_apps": {
+          "samples": 410,
+          "identical": null,
+          "pct": null
+        },
+        "seen_apps": {
+          "samples": 224,
+          "identical": null,
+          "pct": null
+        }
+      }
+    },
+    "delivery_gates": {
+      "pass": true,
+      "gates": {
+        "C_rule_GO": true,
+        "timeouts_at_50_zero": true,
+        "T4_slow_increase_at_most_10": true,
+        "A152_drop_at_most_1": true
+      },
+      "A152_delta": 0.23923444976074393,
+      "T4_over27_5_delta": 7,
+      "required_recovery_cap_if_slow_gate_fails": null,
+      "measurement_binding": {
+        "public_job": "v26d-f4-public-recovery-03",
+        "candidate_job": "v26d-f4-a152-recovery-03",
+        "control_job": "v26d-f4-a152-off-01",
+        "public_plan_sha256": "3cb94ef3c2fd567e71a8485d13af753902b699b551b071eb5a2640454ad85db1",
+        "candidate_collection_sha256": "efea1f974a51ef8ae70240d82c2cffd10df9f3348e4048468d2aa865b26b05ec",
+        "control_collection_sha256": "6446b0a11a3242f038ef517ec8fdf55d57bacf0658bd9e171206d57f8106a614",
+        "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "source_overlay_sha256": {
+          "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+          "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+          "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+          "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+          "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+        }
+      },
+      "kit_validator_pass": true
+    },
+    "validation": "outputs/public/v26d-f4-public-recovery-03-public.validation.json",
+    "validation_sha256": "0c79a59544af7d076b2ab3e1b0fa6aa66086d5841fde78cac27d182aebd4f8bf",
+    "counters_report": "outputs/public/v26d-f4-public-recovery-03-public.counters.json",
+    "counters_report_sha256": "9e59f37422198d8f17b166f3bd6e3029be0c9a6f1a887409057171e572c04d9a",
+    "hardware_receipt": {
+      "job": "v26d-f4-public-recovery-03",
+      "hardware": "t4",
+      "notebook_version": 1,
+      "machine_shape": "NvidiaTeslaT4",
+      "receipt": "outputs/kaggle/v26d-f4-public-recovery-03/launch/attachment.private.json",
+      "receipt_sha256": "47b18ed501a7861a8ecb4f0c874a9854eddf9118a80fcd85a62bf3b67666fca7",
+      "private": true,
+      "attachments_match_sealed_launch": true,
+      "C_hardware_receipts_function": "PASS_FOR_BOTH_SHARDS"
+    },
+    "public_score": null,
+    "G1_flags_selected": false,
+    "F5_flags_selected": false,
+    "no_extra_proxy_gate": true,
+    "spurious_write_proxy_delta": 28,
+    "scope": "Exact source/config-bound recovery-only file passes the specified delivery gates. Lexical write proxy is an independent-review warning, not a measured error rate or public score. The all-flags cap3 NO-GO is preserved."
+  },
+  "v26_all_public_C_review_ack": {
+    "time": "2026-11-15T04:21:51.361732+07:00",
+    "status": "MEASUREMENT_BINDING_GO_DELIVERY_NO_GO_ACKNOWLEDGED",
+    "report": "outputs/handoff/v22/C/v26d-f4-public-all-02-independent-review.json",
+    "report_sha256": "a7c7baa60e57eb518830de4782d0bc10b2d1e9eee9c2bbb39d26b1dceeb6aa10",
+    "all_counters_match": true,
+    "A152_failure_unchanged": true,
+    "slow_failure_unchanged": true,
+    "hardware_receipt_now_available": true
+  },
+  "v26_recovery_public_user_handoff": {
+    "session": "D",
+    "recorded_at": "2026-11-15T04:33:51.568710+07:00",
+    "status": "PRESENTED_TO_USER",
+    "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+    "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+    "slot_intent": "CN-5 recovery-only reserve; not a CN-4 reassignment",
+    "evidence": "The preceding assistant final response before the04:32 VN heartbeat provided the file link, exact SHA256, required counters and pending-review scope.",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "C_rule_GO": true,
+    "C_measurement_review": "REQUESTED_PENDING_RESPONSE",
+    "portal_uploaded": false,
+    "public_score": null
+  },
+  "g1_public_reference_ack": {
+    "time": "2026-11-15T04:51:41.135689+07:00",
+    "request_time": "2026-11-15T03:39:51.851691+07:00",
+    "status": "CAP1_PARENT_ALARM_FAILED_REFERENCE_NOT_SELECTED",
+    "consumer_locations": [
+      "D2B.controller_freeze.public_reference",
+      "D2A.g1_public_reference"
+    ],
+    "required_fields": [
+      "job",
+      "file",
+      "sha256"
+    ],
+    "G1_date_table_required": true,
+    "reference_requires": "Complete collected F4-c6188 alpha1 + W-PL all5036e4 with the identical selected controller source and flags; assembled634-row file, exact SHA256 and both actual-call shard traces retained.",
+    "in_progress_reference_candidate": "v26d-f4-public-all-cap1-01",
+    "reference_selected": false,
+    "flags_selected": false,
+    "recovery_only_excluded_as_exact_G1_reference": "Its date_table=false differs from the mandatory G1 date_table=true. It remains the CN-5 reserve.",
+    "A_public_run_due": "2026-11-15T13:30:00+07:00",
+    "next_decision": "Collect the exact cap1 public counters and preserve the failed parent alarm. No passing date_table=true F4 public delivery has been established. G1 still requires date_table=true; recovery-only date=false is not its reference. No final configuration or CN-4 reassignment is inferred.",
+    "latest_evidence": "outputs/handoff/v22/v26D-D3-all-cap1-A152-gate.json",
+    "latest_A_ack_time": "2026-11-15T05:06:12.213238+07:00"
+  },
+  "v26_recovery_public_C_review_ack": {
+    "session": "D",
+    "time": "2026-11-15T04:51:41.135689+07:00",
+    "review_time": "2026-11-15T04:37:14.955642+07:00",
+    "status": "ACKNOWLEDGED_INDEPENDENT_DELIVERY_GO",
+    "job": "v26d-f4-public-recovery-03",
+    "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+    "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+    "C_review": "outputs/handoff/v22/C/v26d-f4-public-recovery-03-independent-review-r2.json",
+    "C_review_sha256": "1f7201a965343b0c42e6f4e72b671d5d57e38c7f947fd0e7a47ed852242666ac",
+    "C_binding_GO": true,
+    "C_delivery_GO": true,
+    "all_counters_match": true,
+    "A152_reexecuted_samples": 304,
+    "hardware_review": "outputs/handoff/v22/C/v26D-public-hardware-independent-review.json",
+    "hardware_review_sha256": "03d4d58015c5aaa7b0c3ee59fc8b1d418bd97003d35762c108afba2acedc2aee",
+    "scope": "Exact recovery-only file, measurement binding and specified delivery gates only; no frozen-controller, GPU, Docker, slot-selection or public-score approval.",
+    "proxy_warning_delta": 28,
+    "proxy_is_added_gate": false,
+    "all_flags_cap3_delivery_status": "NO-GO",
+    "slot_intent": "CN-5 recovery-only reserve",
+    "slot_reassigned": false,
+    "portal_uploaded": false,
+    "public_score": null
+  },
+  "v26_all_cap1_A152_alarm": {
+    "time": "2026-11-15T04:51:41.135689+07:00",
+    "status": "FAIL_UNROUNDED_A152_GATE",
+    "job": "v26d-f4-a152-all-cap1-01",
+    "value": 87.19098883572569,
+    "control_job": "v26d-f4-a152-off-01",
+    "control_value": 88.19444444444446,
+    "delta": -1.0034556087187667,
+    "gate": -1.0,
+    "gate_pass": false,
+    "at30": {
+      "value": 83.24362041467305,
+      "timeouts": 7,
+      "execution_errors": 0,
+      "samples": 152,
+      "watchdog": 30
+    },
+    "identical_cap3_predictions": 152,
+    "scope": "Cap1 cannot be delivered under the unchanged A152 gate. Public cap1 remains running for complete measurement; the CN-5 recovery reserve remains independently GO. No slot change, final F5/G1 flag choice or score is implied.",
+    "report": "outputs/handoff/v22/v26D-D3-all-cap1-A152-gate.json",
+    "report_sha256": "e415128451ced968809c60f8c3bc34605e81b3c6f4e7c2359824d2c8f1669a66",
+    "diagnostic": "outputs/handoff/v22/v26D-D3-all-cap1-A152-diagnostic.json",
+    "diagnostic_sha256": "ab0bbc191bd3b4c52e0fb3c663e18cac4e87b88bf31d7a402439b47cae21a52d"
+  },
+  "v26_F5_A152_candidates_submitted": {
+    "time": "2026-11-15T05:15:00.534589+07:00",
+    "status": "BOTH_SUBMITTED",
+    "authorization": "USER-APPROVED v26-D D4",
+    "jobs": [
+      {
+        "job": "v26d-f5-a152-recovery-01",
+        "account": "acc6",
+        "status": "running",
+        "last_remote_status": "RUNNING",
+        "last_verified_at": "2026-11-15T05:12:43.248103+07:00",
+        "submitted_at": "2026-11-15T05:10:44.447685+07:00",
+        "first_running_observed_at": "2026-11-15T05:12:43.248103+07:00",
+        "expected_end": "2026-11-15T06:42:43.248103+07:00",
+        "next_status_after": "2026-11-15T05:25:44.447729+07:00",
+        "submission_verified": true,
+        "remote_status_note": "Push created version1; no new terminal or runtime-status observation claimed.",
+        "variant": "recovery",
+        "max_recovery_calls": 3,
+        "quota_at_admission": 23.96842114138889,
+        "concurrent_jobs_at_admission": [],
+        "quota_hours_budget": 1.5,
+        "physical_gpu_hours_budget": 3.0,
+        "finish_by": "2026-11-15T09:00:00+07:00",
+        "plan_sha256": "ae457e23fc5ee429ab9b04afd7de2661df998daba46eb380a8dcaa225b4d0c25",
+        "inventory_sha256": "b7aaacf58de8c6a18a2aa80f769ff95a7c6f3c274caa3e1c00d2fb9819383359",
+        "private": true,
+        "organizer_group_shared": true,
+        "attachments_verified": true,
+        "input_file_pins_equal_to_off": 894,
+        "changed_pins_vs_off": [
+          "reference.json",
+          "spec.json"
+        ]
+      },
+      {
+        "job": "v26d-f5-a152-all-cap1-01",
+        "account": "acc6",
+        "status": "running",
+        "submitted_at": "2026-11-15T05:13:26.234226+07:00",
+        "expected_end": "2026-11-15T06:43:24.393759+07:00",
+        "next_status_after": "2026-11-15T05:28:26.234259+07:00",
+        "submission_verified": true,
+        "remote_status_note": "Push created version1; no new terminal or runtime-status observation claimed.",
+        "variant": "all",
+        "max_recovery_calls": 1,
+        "quota_at_admission": 23.924144261666665,
+        "concurrent_jobs_at_admission": [
+          "v26d-f5-a152-recovery-01"
+        ],
+        "quota_hours_budget": 1.5,
+        "physical_gpu_hours_budget": 3.0,
+        "finish_by": "2026-11-15T09:00:00+07:00",
+        "plan_sha256": "b59342f7e1a1d5dc012f16cdeaac2be96c5ac8b7612c5214751214a7529d2fb8",
+        "inventory_sha256": "fdadee656133374569866d02f292a7ebe2c88641781a6cd958972f9459d1e14a",
+        "private": true,
+        "organizer_group_shared": true,
+        "attachments_verified": true,
+        "input_file_pins_equal_to_off": 894,
+        "changed_pins_vs_off": [
+          "reference.json",
+          "spec.json"
+        ]
+      }
+    ],
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "operations_commit": "79f4ce967c908fcaafbc0d3aaf8262995f2904fb",
+    "control_job": "v26d-f5-a152-off-01",
+    "minimum_delta_vs_off": -1.0,
+    "preflight": "outputs/handoff/v22/v26D-D4-F5-candidates-preflight.json",
+    "preflight_sha256": "7d9a5cb1a0b8d3fca734ab6ed3d089b51ab2022be49df30e0621aef8ea1a22a9",
+    "scope": "A152 eligibility only for the authorized F5+best-flags work. All894 evaluation input pins and every non-config source pin match the exact F5 off control. Existing date-only control preserved. No F5 public job, final F5/G1 flag contract, controller freeze or Sunday slot change.",
+    "admission": "Both pushes used fresh complete live inventory/quota under the shared lock, running remainders plus new1.5h cap plus1.0h reserve; second push explicitly accounted for the first.",
+    "evaluation_labels_uploaded": false,
+    "final_states_uploaded": false,
+    "weights_downloaded": false,
+    "shipping_flags_selected": false
+  },
+  "v26_all_cap1_A152_C_review_ack": {
+    "time": "2026-11-15T05:15:00.534589+07:00",
+    "status": "ACKNOWLEDGED_C_BINDING_GO_A152_FAIL",
+    "review_time": "2026-11-15T05:06:16.580307+07:00",
+    "report": "outputs/handoff/v22/C/v26d-f4-a152-all-cap1-01-independent-review.json",
+    "report_sha256": "81478c3bb8e82771eb8c372504cb17ecf11247961ca471a4ac4cacdcddec958d",
+    "candidate_job": "v26d-f4-a152-all-cap1-01",
+    "unrounded_delta": -1.0034556087187667,
+    "A152_gate_pass": false,
+    "actual_calls_reexecuted_samples": 304,
+    "scope": "Exact completed cap1 A152 measurement and sealed public-plan binding only; public output remains pending. No public delivery approval, slot selection, controller refinement, training or public score.",
+    "recovery_only_GO_unchanged": true
+  },
+  "v26_CN4_slot_decision_pending": {
+    "time": "2026-11-15T05:15:00.534589+07:00",
+    "status": "RESOLVED_USER_APPROVED_CN4",
+    "requested_in_current_chat": true,
+    "reason": "The user v26-D D3 assignment fixes all-flags F4 as CN-4 and recovery-only as the CN-5 reserve. Both all-flags caps fail the unchanged A152 gate, so moving the ready recovery-only file to CN-4 changes the specified slot assignment.",
+    "options": [
+      "Move the already validated recovery-only file to CN-4",
+      "Keep CN-4 waiting for refinement"
+    ],
+    "recommended": "Move the already validated recovery-only file to CN-4",
+    "candidate_file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+    "candidate_sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+    "C_delivery_GO": true,
+    "current_slot_intent": "CN-5 recovery-only reserve",
+    "slot_reassigned": true,
+    "user_response_received": true,
+    "portal_upload_performed": false,
+    "independent_work_continues": false,
+    "resolved_at": "2026-11-15T09:48:17.886742+07:00",
+    "resolution_receipt": "outputs/handoff/v22/v26D-CN4-recovery-user-handoff.json"
+  },
+  "v26_refinement_probes": {
+    "time": "2026-11-15T05:38:51.378342+07:00",
+    "status": "TRAVEL_REJECTED_REQUIRED_TEXT_C_REVIEW_REQUESTED",
+    "travel": {
+      "report": "work/v26d/refinements/travel-schema/summary.json",
+      "extra_reads": 6,
+      "extra_nonempty": 0,
+      "decision": "Do not promote; no additional nonempty result."
+    },
+    "required_text": {
+      "report": "work/v26d/refinements/required-text-token/summary.json",
+      "extra_reads": 11,
+      "extra_nonempty": 2,
+      "commit": "33feae611e8a8a04bd5261b3e944b77dc88ac4f0",
+      "review_request": "outputs/handoff/v22/v26D-required-text-token-review-request.json"
+    },
+    "scope": "Read-only CPU replay on quarantined public analysis. No training inputs, public-specific rules, score claims or refined GPU launches."
+  },
+  "v26_token_A152_preflight": {
+    "time": "2026-11-15T05:41:07.347513+07:00",
+    "status": "CPU_PREPARED_AWAIT_C_GO",
+    "controller_commit": "33feae611e8a8a04bd5261b3e944b77dc88ac4f0",
+    "receipt": "outputs/handoff/v22/v26D-token-A152-preflight.json",
+    "jobs": [
+      "v26d-f4-a152-token-off-01",
+      "v26d-f4-a152-token-recovery-01",
+      "v26d-f4-a152-token-all-cap1-01"
+    ],
+    "GPU_jobs_started": 0,
+    "G1_reference_or_flags_selected": false
+  },
+  "v26_F5_candidate_A152_gates": {
+    "time": "2026-11-15T05:50:09.825821+07:00",
+    "status": "BOTH_A152_SCORE_GATES_PASS",
+    "results": [
+      {
+        "session": "D",
+        "time": "2026-11-15T05:50:09.825821+07:00",
+        "checkpoint": "F5-c4554-alpha1",
+        "arm": "recovery-only-cap3",
+        "job": "v26d-f5-a152-recovery-01",
+        "metric": "A152@50",
+        "value": 89.69369446343131,
+        "at_30": {
+          "value": 87.06211551606289,
+          "timeouts": 4,
+          "execution_errors": 0,
+          "samples": 152,
+          "watchdog": 30
+        },
+        "samples": 152,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "asr": "W-PL all5036e4",
+        "watchdog": 50,
+        "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "report": "outputs/kaggle/v26d-f5-a152-recovery-01/A152.score.json",
+        "report_sha256": "0df7643e75a912869f958546dba0cb5f129918f83d028b2c229699a631d5cfc1",
+        "collection_sha256": "ba5e285b8b2a1d3e3d664eee12e947044503e799b8b5cd515be18134fdb093f0",
+        "control_job": "v26d-f5-a152-off-01",
+        "control_value": 89.2152255639098,
+        "delta": 0.4784688995215163,
+        "A152_gate_pass": true,
+        "threshold": -1.0,
+        "scope": "Exact matched A152 in-sample alarm only. Public validator, timing, zero-timeout and source/config gates remain unmeasured; no public score or final flags inferred."
+      },
+      {
+        "session": "D",
+        "time": "2026-11-15T05:50:09.825821+07:00",
+        "checkpoint": "F5-c4554-alpha1",
+        "arm": "all-flags-cap1",
+        "job": "v26d-f5-a152-all-cap1-01",
+        "metric": "A152@50",
+        "value": 88.59720323536116,
+        "at_30": {
+          "value": 83.66299270904535,
+          "timeouts": 10,
+          "execution_errors": 0,
+          "samples": 152,
+          "watchdog": 30
+        },
+        "samples": 152,
+        "timeouts": 1,
+        "execution_errors": 0,
+        "asr": "W-PL all5036e4",
+        "watchdog": 50,
+        "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "report": "outputs/kaggle/v26d-f5-a152-all-cap1-01/A152.score.json",
+        "report_sha256": "f69e7a5ba33125ee628d9a42ecdd98a07a863b6b50968bfe894aa47f7b9b159e",
+        "collection_sha256": "cffd2c103f34a0f6baeca24dcb680a30c1877d5c572edc07a7e04f637380a2f9",
+        "control_job": "v26d-f5-a152-off-01",
+        "control_value": 89.2152255639098,
+        "delta": -0.6180223285486335,
+        "A152_gate_pass": true,
+        "threshold": -1.0,
+        "scope": "Exact matched A152 in-sample alarm only. Public validator, timing, zero-timeout and source/config gates remain unmeasured; no public score or final flags inferred."
+      }
+    ],
+    "F5_public_measurement_choice": "recovery-only-cap3",
+    "choice_reason": "The same flags have an independently eligible F4 public file and the exact F5 recovery A152 passes with no timeout. All-flags cap1 passes its score alarm but has one A152 timeout; this is reported, not a new gate. No public-score ranking is inferred.",
+    "shipping_flags_selected": false,
+    "CN4_slot_reassignment": false,
+    "refined_controller_GPU_started": false
+  },
+  "v26_F5_recovery_public_preflight": {
+    "time": "2026-11-15T05:50:09.825821+07:00",
+    "receipt": "outputs/handoff/v22/v26D-F5-recovery-public-preflight.json",
+    "job": "v26d-f5-public-recovery-01",
+    "status": "CPU_PREPARED_PREREGISTERED",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "refinement_commit_used": false
+  },
+  "v26_F5_recovery_public_submitted": {
+    "time": "2026-11-15T05:52:59.778511+07:00",
+    "status": "SUBMITTED",
+    "job": "v26d-f5-public-recovery-01",
+    "account": "acc6",
+    "submitted_at": "2026-11-15T05:52:15.654300+07:00",
+    "next_status_after": "2026-11-15T06:07:15.654341+07:00",
+    "expected_end": "2026-11-15T09:04:13.217901+07:00",
+    "cap_hours": 3.2,
+    "finish_by": "2026-11-15T10:00:00+07:00",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "refinement_commit_used": false,
+    "privacy": {
+      "private": true,
+      "group_editor_verified": true,
+      "attachments_verified": true
+    },
+    "quota_at_claim": 22.979776696944445,
+    "concurrent_job_ids": [],
+    "inventory_receipt": "outputs/kaggle/v26d-f5-public-recovery-01/launch/inventory.json",
+    "inventory_sha256": "aaec795990d8924e93ad480ef1327561524f2c708b29efbf7089b3d88f4897c8",
+    "preflight": "outputs/handoff/v22/v26D-F5-recovery-public-preflight.json",
+    "final_flags_selected": false,
+    "public_score": null,
+    "user_upload_performed": false
+  },
+  "v26_all_cap1_public_result": {
+    "session": "D",
+    "time": "2026-11-15T05:55:48.425636+07:00",
+    "checkpoint": "F4-c6188-alpha1",
+    "arm": "all-flags-cap1",
+    "job": "v26d-f4-public-all-cap1-01",
+    "metric": "public_label_free_counters",
+    "value": {
+      "samples": 634,
+      "empty_read_samples": 52,
+      "empty_read_calls": 75,
+      "empty_then_ask": 25,
+      "read_only_stops": 64,
+      "final_asks": 91,
+      "empty_predictions": 34,
+      "recovery_fired": 32,
+      "recovery_nonempty": 17,
+      "recovery_result_unknown": 0,
+      "write_calls": 691,
+      "write_app_unmentioned": 319,
+      "write_app_mention_unknown": 0,
+      "write_after_empty_read": 22,
+      "spurious_write_proxy": 331,
+      "spurious_write_proxy_samples": 265,
+      "translator_calls": 15,
+      "translator_unchanged": 10,
+      "translator_comparison_unknown": 0,
+      "samples_over_27_5s": 63,
+      "samples_without_50s_watchdog": 0,
+      "timeouts_at_50s_observed": 0,
+      "samples_missing_asr": 0,
+      "missing_asr_clips": 0,
+      "trace_event_gap_samples": 0,
+      "missing_result_events": 0,
+      "read_result_unknown": 0,
+      "write_after_empty_unknown": 0,
+      "spurious_write_proxy_unknown": 0,
+      "recovery_unobserved_samples": 0,
+      "timeouts_at_50s": 0,
+      "samples_over_27_5s_on_t4": 63,
+      "identity": {
+        "overall": {
+          "samples": 634,
+          "identical": 499,
+          "pct": 78.7066
+        },
+        "new_apps": {
+          "samples": 410,
+          "identical": 310,
+          "pct": 75.6098
+        },
+        "seen_apps": {
+          "samples": 224,
+          "identical": 189,
+          "pct": 84.375
+        }
+      }
+    },
+    "asr": "W-PL all5036e4",
+    "watchdog": 50,
+    "samples": 634,
+    "public_score": null,
+    "status": "NOT_READY",
+    "delivery_gate_pass": false,
+    "A152_delta": -1.0034556087187667,
+    "T4_over27_5_delta": 25,
+    "kit_validator_pass": true,
+    "file": "work/v26d/public/v26d-f4-public-all-cap1-01/public.jsonl",
+    "prediction_sha256": "d076cbe1eb0a97f7ac40016f642a7aead30deba22c7c4a7f8600d67d012feaa8",
+    "counters_report": "work/v26d/public/v26d-f4-public-all-cap1-01/counters.json",
+    "counters_sha256": "5229457515560b363724c1ff4219816ac810317b31962c9fce77f6fae18d5b0d",
+    "delivery_report": "work/v26d/public/v26d-f4-public-all-cap1-01/delivery-gates.json",
+    "delivery_report_sha256": "6ee1298c7ecda7bcc6c0b27f5fc499a28364c1210ade8152c559e25be964bd51",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "candidate_A152_job": "v26d-f4-a152-all-cap1-01",
+    "control_A152_job": "v26d-f4-a152-off-01",
+    "flags": {
+      "recover_empty_search": true,
+      "date_table": true,
+      "untranslated_fallback": true,
+      "max_recovery_calls": 1
+    },
+    "scope": "Complete matched cap1 measurement remains NO-GO on both A152 and slow count. No delivered public file, upload, slot reassignment, final flags or G1 contract selected. Exact staged bytes may be independently audited as a measurement only."
+  },
+  "v26_review_receipt_binding": {
+    "time": "2026-11-15T06:00:01.080196+07:00",
+    "status": "REQUESTED",
+    "review_due": "2026-11-15T06:30:01.080196+07:00",
+    "commit": "e50bbf5d26e655955db0fd2a6cf2ff490b0199fe",
+    "base_commit": "33feae611e8a8a04bd5261b3e944b77dc88ac4f0",
+    "diff": "outputs/handoff/v22/v26D-review-receipt-binding.diff",
+    "diff_sha256": "c6966072afdf60a3dac0bf346254b5a201b14cd4aeb115e5cfec565e1aafc78d",
+    "validation": "outputs/handoff/v22/v26D-review-receipt-binding-validation.json",
+    "validation_sha256": "9cdc7e29dd86dc70a47ef68492996bb95652bdf863112825f17b7d424c467f75",
+    "scope": "Results/receipt selection only; no runtime controller, worker, sample input, A152 value, timing gate or GPU plan change. The separate33feae61 rule request remains pending and has priority.",
+    "request": "Review exact archived C receipt binding so ongoing original-source F5 public measurements remain auditable after a newer controller review. Explicit --controller-review plus --controller-review-sha256 uses only a C-owned exact-commit receipt; same-commit current/history NO-GO remains fail-closed.17 tests and Ruff pass; actual D1 receipt read verified.",
+    "pending_rule_review_commit": "33feae611e8a8a04bd5261b3e944b77dc88ac4f0"
+  },
+  "v26_required_text_token_C_ack": {
+    "time": "2026-11-15T06:00:31.434879+07:00",
+    "status": "GO_ACKNOWLEDGED",
+    "controller_commit": "33feae611e8a8a04bd5261b3e944b77dc88ac4f0",
+    "C_review_time": "2026-11-15T05:55:06.938645+07:00",
+    "report": "outputs/handoff/v22/C/v26D-required-text-token-independent-review.json",
+    "report_sha256": "3d73b9464a20e5e742c81c1a50372d2d76650644b03f54ac8221cc6d0f22b4c0",
+    "diff_sha256": "6275c308e6174d21c69f3bcf0c1f0edadcc181eefe017848388d592af9065046",
+    "sealed_jobs_verified": [
+      "v26d-f4-a152-token-off-01",
+      "v26d-f4-a152-token-recovery-01",
+      "v26d-f4-a152-token-all-cap1-01"
+    ],
+    "runtime_overlay_pins_verified": 5,
+    "scope": "Exact controller-rule GO; prepared A152 jobs may proceed after fresh locked live quota/inventory and private sharing. No A152/public performance, delivery, final flags or Docker GO."
+  },
+  "v26_F5_candidate_A152_C_ack": {
+    "time": "2026-11-15T06:02:25.719394+07:00",
+    "status": "GO_BINDING_A152_SCORE_GATES_ACKNOWLEDGED",
+    "report": "outputs/handoff/v22/C/v26D-F5-candidate-A152-independent-review.json",
+    "report_sha256": "80ff12db6cbbc4321d7070b130c60dfaea31e626d0fca2d94cecf784fd3166f2",
+    "actual_calls_reexecuted_samples": 456,
+    "results": [
+      {
+        "job": "v26d-f5-a152-recovery-01",
+        "binding_status": "GO",
+        "A152_score_gate_status": "PASS",
+        "at_50": {
+          "value": 89.69369446343131,
+          "timeouts": 0,
+          "execution_errors": 0,
+          "samples": 152,
+          "watchdog": 50
+        },
+        "control_at_50": {
+          "value": 89.2152255639098,
+          "timeouts": 0,
+          "execution_errors": 0,
+          "samples": 152,
+          "watchdog": 50
+        },
+        "unrounded_delta": 0.4784688995215163,
+        "minimum_delta": -1.0,
+        "ASR_comparable_samples": 152,
+        "ASR_identical_to_off": 152,
+        "ASR_unobserved_watchdog_samples": 0,
+        "recovery_count_histogram": {
+          "0": 151,
+          "1": 1
+        }
+      },
+      {
+        "job": "v26d-f5-a152-all-cap1-01",
+        "binding_status": "GO",
+        "A152_score_gate_status": "PASS",
+        "at_50": {
+          "value": 88.59720323536116,
+          "timeouts": 1,
+          "execution_errors": 0,
+          "samples": 152,
+          "watchdog": 50
+        },
+        "control_at_50": {
+          "value": 89.2152255639098,
+          "timeouts": 0,
+          "execution_errors": 0,
+          "samples": 152,
+          "watchdog": 50
+        },
+        "unrounded_delta": -0.6180223285486335,
+        "minimum_delta": -1.0,
+        "ASR_comparable_samples": 151,
+        "ASR_identical_to_off": 151,
+        "ASR_unobserved_watchdog_samples": 1,
+        "recovery_count_histogram": {
+          "0": 150,
+          "unobserved_watchdog_trace": 1,
+          "1": 1
+        }
+      }
+    ],
+    "scope": "A152 alarm and sealed public-plan binding only; no public delivery, score ranking or final flag selection."
+  },
+  "v26_F5_trace_diagnostic_correction": "outputs/handoff/v22/v26D-F5-candidate-A152-recovery-counts-r2.json",
+  "v26_recorded_parity_template_clarification": {
+    "time": "2026-11-15T06:04:05.408561+07:00",
+    "status": "SCOPE_CLARIFIED",
+    "D_recorded_backend_template_file": "models/qwen3-4b-instruct-2507-mlx-4bit/chat_template.jinja",
+    "D_template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "F4_runtime_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "scope": "The D replay uses local MLX template bytes only to choose JSON protocol; RecordedBackend does not render tokens. C uses the exact retained runtime template and independently matches all634 prediction/conversation/trace hashes. No exact rendered-token or GPU parity is claimed by either CPU replay.",
+    "runtime_template_unchanged": true,
+    "prepared_jobs": [
+      "v26d-f4-a152-token-off-01",
+      "v26d-f4-a152-token-recovery-01",
+      "v26d-f4-a152-token-all-cap1-01",
+      "v26d-f5-public-recovery-01"
+    ]
+  },
+  "v26_D3_current_status_history": [
+    {
+      "time": "2026-11-15T06:00:01.080196+07:00",
+      "status": "D3_MEASUREMENTS_COMPLETE_CN4_DECISION_PENDING",
+      "D3_done": false,
+      "open_claims": [
+        {
+          "job": "v26d-f5-public-recovery-01",
+          "account": "acc6",
+          "submitted_at": "2026-11-15T05:52:15.654300+07:00",
+          "last_remote_status": null,
+          "last_verified_at": null,
+          "expected_end": "2026-11-15T09:04:13.217901+07:00",
+          "next_status_after": "2026-11-15T06:07:15.654341+07:00"
+        }
+      ],
+      "F4_all_cap1": "NO-GO:634 rows,validator PASS,timeouts0,slow63 versus38,A152 delta-1.0034556087187667",
+      "F4_recovery_only": "C-GO; already announced CN5 reserve",
+      "CN4_slot_decision": "PENDING_USER; no reassignment",
+      "F5_A152": "Recovery89.69369446343131 delta+0.4784688995215163/timeouts0; all-cap188.59720323536116 delta-0.6180223285486335/timeouts1; both score alarms pass",
+      "F5_public": "v26d-f5-public-recovery-01 submitted; exact original controller453ae9f1",
+      "refinement_commit": "33feae611e8a8a04bd5261b3e944b77dc88ac4f0",
+      "refinement_status": "AWAIT_C_GO; three token A152 jobs prepared, none launched",
+      "results_commit": "e50bbf5d26e655955db0fd2a6cf2ff490b0199fe",
+      "G1_flags_or_reference_selected": false,
+      "controller_freeze_selected": false
+    }
+  ],
+  "v26_CN4_slot_assignment": {
+    "schema_version": 1,
+    "session": "D",
+    "time": "2026-11-15T09:48:17.886742+07:00",
+    "status": "USER_APPROVED_CN4_READY_FOR_USER_UPLOAD",
+    "slot": "CN-4",
+    "previous_slot_intent": "CN-5 recovery-only reserve",
+    "slot_reassigned": true,
+    "authorization": {
+      "source": "Explicit user selection in the current chat",
+      "question_item_id": [
+        "request_user_input_async",
+        "call_01481dc0bba04978a3dbf2f00242e8a3",
+        0
+      ],
+      "selected_option": "Move recovery-only to CN-4 (recommended)"
+    },
+    "job": "v26d-f4-public-recovery-03",
+    "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+    "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+    "samples": 634,
+    "checkpoint": "F4-final c6188 alpha1",
+    "asr": "W-PL all5036 e4",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "flags": {
+      "recover_empty_search": true,
+      "date_table": false,
+      "untranslated_fallback": false
+    },
+    "max_recovery_calls": 3,
+    "C_delivery_status": "GO",
+    "C_review": "outputs/handoff/v22/C/v26d-f4-public-recovery-03-independent-review-r2.json",
+    "C_review_sha256": "1f7201a965343b0c42e6f4e72b671d5d57e38c7f947fd0e7a47ed852242666ac",
+    "delivery_gates": {
+      "pass": true,
+      "gates": {
+        "C_rule_GO": true,
+        "timeouts_at_50_zero": true,
+        "T4_slow_increase_at_most_10": true,
+        "A152_drop_at_most_1": true
+      },
+      "A152_delta": 0.23923444976074393,
+      "T4_over27_5_delta": 7,
+      "required_recovery_cap_if_slow_gate_fails": null,
+      "measurement_binding": {
+        "public_job": "v26d-f4-public-recovery-03",
+        "candidate_job": "v26d-f4-a152-recovery-03",
+        "control_job": "v26d-f4-a152-off-01",
+        "public_plan_sha256": "3cb94ef3c2fd567e71a8485d13af753902b699b551b071eb5a2640454ad85db1",
+        "candidate_collection_sha256": "efea1f974a51ef8ae70240d82c2cffd10df9f3348e4048468d2aa865b26b05ec",
+        "control_collection_sha256": "6446b0a11a3242f038ef517ec8fdf55d57bacf0658bd9e171206d57f8106a614",
+        "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "source_overlay_sha256": {
+          "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+          "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+          "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+          "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+          "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+        }
+      },
+      "kit_validator_pass": true
+    },
+    "A152_candidate_at_50": {
+      "value": 88.4336788942052,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "samples": 152,
+      "watchdog": 50
+    },
+    "A152_control_at_50": {
+      "value": 88.19444444444446,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "samples": 152,
+      "watchdog": 50
+    },
+    "counters": {
+      "samples": 634,
+      "empty_read_samples": 56,
+      "empty_read_calls": 83,
+      "empty_then_ask": 18,
+      "read_only_stops": 69,
+      "final_asks": 83,
+      "empty_predictions": 34,
+      "recovery_fired": 43,
+      "recovery_nonempty": 26,
+      "recovery_result_unknown": 0,
+      "write_calls": 700,
+      "write_app_unmentioned": 322,
+      "write_app_mention_unknown": 0,
+      "write_after_empty_read": 36,
+      "spurious_write_proxy": 338,
+      "spurious_write_proxy_samples": 267,
+      "translator_calls": 16,
+      "translator_unchanged": 10,
+      "translator_comparison_unknown": 0,
+      "samples_over_27_5s": 45,
+      "samples_without_50s_watchdog": 0,
+      "timeouts_at_50s_observed": 0,
+      "samples_missing_asr": 0,
+      "missing_asr_clips": 0,
+      "trace_event_gap_samples": 0,
+      "missing_result_events": 0,
+      "read_result_unknown": 0,
+      "write_after_empty_unknown": 0,
+      "spurious_write_proxy_unknown": 0,
+      "recovery_unobserved_samples": 0,
+      "timeouts_at_50s": 0,
+      "samples_over_27_5s_on_t4": 45,
+      "identity": {
+        "overall": {
+          "samples": 634,
+          "identical": 600,
+          "pct": 94.6372
+        },
+        "new_apps": {
+          "samples": 410,
+          "identical": 382,
+          "pct": 93.1707
+        },
+        "seen_apps": {
+          "samples": 224,
+          "identical": 218,
+          "pct": 97.3214
+        }
+      }
+    },
+    "baseline_counters": {
+      "samples": 634,
+      "empty_read_samples": 56,
+      "empty_read_calls": 66,
+      "empty_then_ask": 29,
+      "read_only_stops": 75,
+      "final_asks": 95,
+      "empty_predictions": 34,
+      "recovery_fired": 0,
+      "recovery_nonempty": 0,
+      "recovery_result_unknown": 0,
+      "write_calls": 671,
+      "write_app_unmentioned": 300,
+      "write_app_mention_unknown": 0,
+      "write_after_empty_read": 10,
+      "spurious_write_proxy": 310,
+      "spurious_write_proxy_samples": 250,
+      "translator_calls": 16,
+      "translator_unchanged": 10,
+      "translator_comparison_unknown": 0,
+      "samples_over_27_5s": 38,
+      "samples_without_50s_watchdog": 0,
+      "timeouts_at_50s_observed": 0,
+      "samples_missing_asr": 0,
+      "missing_asr_clips": 0,
+      "trace_event_gap_samples": 0,
+      "missing_result_events": 0,
+      "read_result_unknown": 0,
+      "write_after_empty_unknown": 0,
+      "spurious_write_proxy_unknown": 0,
+      "recovery_unobserved_samples": 0,
+      "timeouts_at_50s": 0,
+      "samples_over_27_5s_on_t4": 38,
+      "identity": {
+        "overall": {
+          "samples": 634,
+          "identical": null,
+          "pct": null
+        },
+        "new_apps": {
+          "samples": 410,
+          "identical": null,
+          "pct": null
+        },
+        "seen_apps": {
+          "samples": 224,
+          "identical": null,
+          "pct": null
+        }
+      }
+    },
+    "T4_latency": {
+      "candidate": {
+        "samples": 634,
+        "over_27_5s": 45,
+        "over_30s": 28
+      },
+      "baseline": {
+        "samples": 634,
+        "over_27_5s": 38,
+        "over_30s": 23
+      }
+    },
+    "verified_evidence": [
+      {
+        "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+        "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd"
+      },
+      {
+        "file": "outputs/public/v26d-f4-public-recovery-03-public.validation.json",
+        "sha256": "0c79a59544af7d076b2ab3e1b0fa6aa66086d5841fde78cac27d182aebd4f8bf"
+      },
+      {
+        "file": "outputs/public/v26d-f4-public-recovery-03-public.counters.json",
+        "sha256": "9e59f37422198d8f17b166f3bd6e3029be0c9a6f1a887409057171e572c04d9a"
+      },
+      {
+        "file": "outputs/handoff/v22/C/v26D-D1-independent-review.json",
+        "sha256": "9782d492b734515aaec688dfde388ffca230c6f2c429bd209956b2f972365570"
+      },
+      {
+        "file": "outputs/handoff/v22/C/v26d-f4-public-recovery-03-independent-review-r2.json",
+        "sha256": "1f7201a965343b0c42e6f4e72b671d5d57e38c7f947fd0e7a47ed852242666ac"
+      },
+      {
+        "file": "outputs/handoff/v22/C/v26d-f4-public-recovery-03-counters.json",
+        "sha256": "1835c7e5345ecc34c78f0dce4d18ada5fec729e4d73ec4f49d963b8953bd318e"
+      },
+      {
+        "file": "outputs/handoff/v22/C/v26D-public-hardware-independent-review.json",
+        "sha256": "03d4d58015c5aaa7b0c3ee59fc8b1d418bd97003d35762c108afba2acedc2aee"
+      }
+    ],
+    "historical_receipts_preserved": {
+      "v26D-recovery-public-ready.json": "c0e0e648b95c63204b0b942f609661f41b41fbb4705a5bbdf93c9ee48a9f844d",
+      "v26D-recovery-public-C-ack.json": "0d4b281c2d41cd7cb8b2bf92dcd9bdcfa69cea67d366dc50ecc969a40514c577",
+      "v26D-recovery-public-user-handoff.json": "dfcfee537fbfc3e76da0aa152569ff60b660e6785b29fd75f9930e5b2a1a8946",
+      "v26D-CN4-slot-decision-pending.json": "b1ec30062a87943d3f67b1b1a9dfbcf9fd769535896981a5655feb8a4a83811e"
+    },
+    "supersedes": "Earlier CN-5-only slot intent and pending CN-4 decision for this exact unchanged file",
+    "CN5_status": "UNSELECTED_AFTER_CN4_REALLOCATION; await CN-4 public score and the authorized D4 decision",
+    "handoff_channel": "Current-chat final response with file link, SHA256 and candidate-versus-baseline counters",
+    "portal_upload_performed": false,
+    "public_score": null,
+    "G1_flags_selected": false,
+    "F5_flags_selected": false,
+    "controller_freeze_selected": false,
+    "execution_scope": "Only the explicit CN-4 reassignment and delivery are resumed. The prior user pause remains for pending jobs and other D4/D5 work; no job is launched, polled or collected in this action.",
+    "receipt": "outputs/handoff/v22/v26D-CN4-recovery-user-handoff.json",
+    "receipt_sha256": "9778332b2f96925cb7408f6ce21b8524280702bd797f6e7ce4a3edca140e04ef"
+  }
+}

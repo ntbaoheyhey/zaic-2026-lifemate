@@ -1,0 +1,9 @@
+{
+  "policy": "USER-APPROVED v21 section2.2",
+  "checkpoints_every_sources": 240,
+  "evaluation_labels_uploaded": false,
+  "implementation": "Distinct resumable240-source Kaggle segments; H20 predictions scored locally before the next segment. Optimizer/RNG/cursor retained exactly. Treat segments as one arm and account for cumulative measured GPU time.",
+  "retention": "Each segment emits latest adapter only; arm selection retains best2 plus latest source references. Never download intermediate weights to Mac.",
+  "stop": ["two consecutive H20 scores below0.75best", "at least8H20timeouts", "nonfinite loss or loss above3times first-checkpoint loss", "arm time cap"],
+  "deliverable": "Full A152 on best probe checkpoint; second best when within3points. No text-score floor."
+}

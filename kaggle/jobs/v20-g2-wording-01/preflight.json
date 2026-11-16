@@ -1,0 +1,30 @@
+{
+  "job": "v20-g2-wording-01",
+  "variant": "G2-wording-01",
+  "estimate_hours": 1.0,
+  "hard_wall_seconds": 3600,
+  "slots": 50,
+  "train_app_slots": 25,
+  "unseen_app_slots": 25,
+  "overlap_previous_pilot_ids": 0,
+  "overlap_previous_requests": 0,
+  "source": "existing verified G2 manifest; frozen family exclusions preserved",
+  "evaluation_labels_uploaded": false,
+  "final_states_uploaded": false,
+  "reference_hashes_uploaded": false,
+  "notebook_sha256": "f3f707492e84a8146cc68e0152dc406204a323e624623f236cd0f58f68fe8e2d",
+  "notebook_bytes": 39730,
+  "files_sha256": {
+    "bundle/requests.json": "0cca468808db63c4430e4d4e563cde0439f2c338c436679fae0470ee1c8a664d",
+    "bundle/teacher.json": "7fefcd433829dd262261e61ef759273d98d2a841d664ee5e8ad80bb5dbe0b9a1",
+    "scripts/v20_wording.py": "7e80f04cf409af78918e1d0d41558328645ac08ab46a4aee4bdac804f92ac476",
+    "scripts/v20_teacher.py": "4051fdd906199f9df0288e6502b707bd81f34284030b56b02a6ae27fc7bea080",
+    "scripts/v19_synthetic.py": "ea34df7b9c83f03b712a344833e180f05faaab66a70bf8e5315405349ac26540",
+    "scripts/v19_paraphrase.py": "2767ba2d3d20453d5a5a197c51ad2eae181ca8858982c1ad2910cb966e3b1a12",
+    "scripts/v19_family_holdout.py": "03fdc0f0e5d188d93fbeff6d05a01a1c8695e85bdb000894832a99d4ea54a606"
+  },
+  "parent_gpu_hours_prior": 0.47957166666666673,
+  "aggregate_reserved": 1.4795716666666667,
+  "gate": "exact locks plus original hash-selected manual18/20; semantic review is candidate filter",
+  "status": "prepared"
+}

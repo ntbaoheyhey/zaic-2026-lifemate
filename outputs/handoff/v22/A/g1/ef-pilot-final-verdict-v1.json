@@ -1,0 +1,83 @@
+{
+  "time": "2026-11-15T08:53:54.252281+07:00",
+  "status": "BOTH_PASS",
+  "pilots_judged_before_0930": true,
+  "observations": [
+    {
+      "arm": "G1e",
+      "job": "v26a-g1e-pilot-04",
+      "state": {
+        "fingerprint": "099fd2677c47f357f50903bef81a0ea022ad0ac64fcd46bfd194ae2c49798823",
+        "epoch": 0,
+        "cursor": 360,
+        "updates": 90,
+        "attempted_updates": 90,
+        "skips": 0,
+        "sources_seen": 360,
+        "training_seconds": 5874.8287897029995,
+        "nonfinite_loss": false,
+        "nonfinite_gradient": false
+      },
+      "stop": "segment-source-limit",
+      "activation_cpu_offload": true,
+      "charged_seconds": 12730.76084147,
+      "remaining_seconds": 37669.23915853,
+      "score_report": "outputs/handoff/v22/A/g1/g1e-pilot04-a152-score.json",
+      "score_sha256": "74d3fd5cd6d3e937e3072e19ae97beeb51a576ce4befd1b72f6c6951fcf17e25",
+      "pilot_gate": {
+        "verdict": "PASS",
+        "score_pass": true,
+        "empty_pass": true,
+        "value": 87.52558479532163,
+        "empty": 11,
+        "parent_value": 86.95175438596492,
+        "parent_empty": 9,
+        "job": "v26a-g1e-pilot-04",
+        "parent_job": "v26a-f4-date-a152-01",
+        "plan_sha256": "15d5778dbdc2a1a6d42dd327c1a0f96ee63613577d1aa3dc849a2201bdccca71",
+        "parent_plan_sha256": "29b4abadd48e28213f9e90aa92cac4dffc79af832b48a2718bb8df0a12af8418",
+        "training_sha256": "6ed010594cdc82e0ca826eb36e28644d60558c909cac80eaa2a86f9c7e822673",
+        "sources_seen": 360
+      }
+    },
+    {
+      "arm": "G1f",
+      "job": "v26a-g1f-pilot-05",
+      "state": {
+        "fingerprint": "3aee7416e34a7095cefed8bb49b5b32229ef1451252133c07a05f2fa4f053bc4",
+        "epoch": 0,
+        "cursor": 352,
+        "updates": 88,
+        "attempted_updates": 88,
+        "skips": 0,
+        "sources_seen": 352,
+        "training_seconds": 5550.571565135,
+        "nonfinite_loss": false,
+        "nonfinite_gradient": false
+      },
+      "stop": "segment-time-cap",
+      "activation_cpu_offload": true,
+      "charged_seconds": 11712.838813293,
+      "remaining_seconds": 38687.161186707,
+      "score_report": "outputs/handoff/v22/A/g1/g1f-pilot05-a152-score.json",
+      "score_sha256": "53bfa94d162f2617ef11e4fd2f787aca1640d5f795c115bb53546ca838663436",
+      "pilot_gate": {
+        "verdict": "PASS",
+        "score_pass": true,
+        "empty_pass": true,
+        "value": 86.21776980329614,
+        "empty": 10,
+        "parent_value": 86.95175438596492,
+        "parent_empty": 9,
+        "job": "v26a-g1f-pilot-05",
+        "parent_job": "v26a-f4-date-a152-01",
+        "plan_sha256": "f0a21cfe677ee6259e35cada406b357f731e26a75a803926d2565b629ab1d0ad",
+        "parent_plan_sha256": "29b4abadd48e28213f9e90aa92cac4dffc79af832b48a2718bb8df0a12af8418",
+        "training_sha256": "989b3ca7c35229f7336073c7b20533b3d871b831b64d4ed9db67e8c3fea0eaea",
+        "sources_seen": 352
+      }
+    }
+  ],
+  "cuda_scope": "Both exact approved arms passed their former OOM positions and saved finite unskipped first checkpoints; longer-sequence future stability is not inferred.",
+  "weights_downloaded": false
+}

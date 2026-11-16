@@ -1,0 +1,486 @@
+[
+  {
+    "case": "layout-private",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case layout-private --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/layout-private/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "layout-public",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case layout-public --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/layout-public/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "data-readonly",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case data-readonly --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/data-readonly/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "result-missing",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case result-missing --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/result-missing/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "split-runtime",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case split-runtime --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/split-runtime/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "state-access",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case state-access --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/state-access/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "output-order",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case output-order --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/output-order/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "four-fields",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case four-fields --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/four-fields/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "kit-validator",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case kit-validator --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/kit-validator/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "duplicate-ids",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case duplicate-ids --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/duplicate-ids/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "zero-samples",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case zero-samples --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/zero-samples/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "history-none",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case history-none --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/history-none/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "history-large",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case history-large --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/history-large/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "history-missing-audio",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case history-missing-audio --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/history-missing-audio/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "audio-missing",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case audio-missing --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/audio-missing/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "audio-zero",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case audio-zero --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/audio-zero/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "audio-long",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case audio-long --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/audio-long/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "audio-rate",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case audio-rate --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/audio-rate/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "audio-stereo",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case audio-stereo --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/audio-stereo/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "audio-disguised",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case audio-disguised --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/audio-disguised/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "catalog-new",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case catalog-new --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/catalog-new/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "catalog-large",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case catalog-large --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/catalog-large/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "apps-fifteen",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case apps-fifteen --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/apps-fifteen/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "context-overflow",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case context-overflow --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/context-overflow/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "loop-malformed",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case loop-malformed --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/loop-malformed/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "loop-unknown",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case loop-unknown --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/loop-unknown/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "loop-wrong-type",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case loop-wrong-type --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/loop-wrong-type/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "loop-tool-raises",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case loop-tool-raises --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/loop-tool-raises/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "loop-fifty",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case loop-fifty --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/loop-fifty/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "loop-empty",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case loop-empty --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/loop-empty/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "loop-ask",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case loop-ask --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/loop-ask/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "llm-raises",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case llm-raises --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/llm-raises/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "asr-raises",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case asr-raises --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/asr-raises/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "time-llm",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case time-llm --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/time-llm/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "time-asr",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case time-asr --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/time-asr/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "network-blocked",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case network-blocked --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/network-blocked/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "write-boundary",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case write-boundary --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/write-boundary/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "offline-environment",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case offline-environment --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/offline-environment/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "determinism",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case determinism --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/determinism/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "notebook-parity",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case notebook-parity --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/notebook-parity/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "flush-kill",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case flush-kill --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/flush-kill/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "scale-2000",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case scale-2000 --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/scale-2000/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "scale-end-to-end",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case scale-end-to-end --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/scale-end-to-end/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "source-isolation",
+    "checks": {
+      "run_completed": false
+    },
+    "error": "Worker ended without receipt",
+    "log_tail": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 710, in <module>\n    main()\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 688, in main\n    result = worker(args)\n             ^^^^^^^^^^^^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in worker\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 167, in <dictcomp>\n    observations[\"tokenizer_files\"] = {\n                                      ^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py\", line 931, in iterdir\n    for name in os.listdir(self):\n                ^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/work/v24b/tokenizer-check'\n",
+    "repro": "bash work/c-rehearsal/rehearse.sh --case source-isolation --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../work/v24b/tokenizer-check --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/live-source-full-20261114-1525/source-isolation/fixture.json",
+    "pass": false
+  }
+]

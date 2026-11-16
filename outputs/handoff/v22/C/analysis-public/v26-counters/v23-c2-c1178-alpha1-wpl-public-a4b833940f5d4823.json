@@ -1,0 +1,299 @@
+{
+  "version": "v26-C0.2",
+  "time": "2026-11-15T03:45:35.680116+00:00",
+  "scope": "Label-free aggregate diagnostics only; not a training artifact or correctness score",
+  "file": "outputs/public/v23-c2-c1178-alpha1-wpl-public.jsonl",
+  "sha256": "99a58c8a97eb46003c799354140c51a60d9a5712f7027f57825e377120e94d2c",
+  "traces": [
+    {
+      "path": "outputs/kaggle/v23b-c1178-wpl-public-01/collected/p0/public.traces.jsonl",
+      "sha256": "8e68e87d8f91adc097fba241e2d0c8c1aa37689e914166acbdbd7316c7059069"
+    },
+    {
+      "path": "outputs/kaggle/v23b-c1178-wpl-public-01/collected/p1/public.traces.jsonl",
+      "sha256": "a4681944950b43e52ebac1dec09bc3dec7a9fe8d703b082c91bb2551c1d2e4df"
+    }
+  ],
+  "reference_traces": [
+    {
+      "path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/collected/p0/public.traces.jsonl",
+      "sha256": "85db5f4e3ce8b5a85ef6fc3250bd89e95d09e9a698cca35f81d79684dfdbb2f9"
+    },
+    {
+      "path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/collected/p1/public.traces.jsonl",
+      "sha256": "aaa175aa54d956fe78038a4540f318d56dd92178e64c456beebccf6da30ce63c"
+    }
+  ],
+  "catalog_sha256": "c8f46c278a7495d36905ac28fc5b85b67aad22bc2ac0b29ba9ac6455ad9daf5d",
+  "seen_catalog_sha256": "a994984bb580d7e0d60166641858901d428549682ba3614dbf9269037a33cce0",
+  "public_input_sha256": "6274f4ff32ab03c33350029a0672a67884209b7d97f66e80181e446dd955f604",
+  "script_sha256": "84e0ca73b4ae23d1e9f8bfb24a97ec2b07f6129dfdefcc38e88ddf0368c20651",
+  "hardware": "unknown",
+  "hardware_basis": "caller-declared; no local GPU benchmark",
+  "counters": {
+    "samples": 634,
+    "empty_read_samples": 64,
+    "empty_read_calls": 81,
+    "empty_then_ask": 37,
+    "read_only_stops": 76,
+    "final_asks": 101,
+    "empty_predictions": 59,
+    "recovery_fired": 0,
+    "recovery_nonempty": 0,
+    "recovery_result_unknown": 0,
+    "write_calls": 627,
+    "write_app_unmentioned": 290,
+    "write_app_mention_unknown": 0,
+    "write_after_empty_read": 7,
+    "spurious_write_proxy": 294,
+    "spurious_write_proxy_samples": 235,
+    "translator_calls": 14,
+    "translator_unchanged": 12,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 25,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 0,
+    "samples_missing_asr": 2,
+    "missing_asr_clips": 26,
+    "trace_event_gap_samples": 0,
+    "missing_result_events": 0,
+    "read_result_unknown": 0,
+    "write_after_empty_unknown": 0,
+    "spurious_write_proxy_unknown": 0,
+    "recovery_unobserved_samples": 0,
+    "timeouts_at_50s": 0,
+    "samples_over_27_5s_on_t4": null,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": 256,
+        "pct": 40.3785
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": 148,
+        "pct": 36.0976
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": 108,
+        "pct": 48.2143
+      }
+    }
+  },
+  "app_keywords": {
+    "smart_home": [
+      "den",
+      "dieu hoa",
+      "o cam",
+      "quat",
+      "rem",
+      "smart home"
+    ],
+    "alarm": [
+      "alarm",
+      "bao thuc"
+    ],
+    "reminders": [
+      "nhac",
+      "reminders"
+    ],
+    "calendar": [
+      "calendar",
+      "cuoc hen",
+      "lich hop",
+      "su kien"
+    ],
+    "notes": [
+      "ghi chu",
+      "notes"
+    ],
+    "tasks": [
+      "cong viec",
+      "tasks"
+    ],
+    "contacts": [
+      "contacts",
+      "nguoi",
+      "quan he",
+      "so dien thoai"
+    ],
+    "phone": [
+      "goi",
+      "lien he",
+      "phone",
+      "thoai"
+    ],
+    "sms": [
+      "nhan tin",
+      "sms"
+    ],
+    "chat_ott": [
+      "chat",
+      "chat ott",
+      "goi nhom",
+      "gui anh",
+      "nhan tin",
+      "vi tri"
+    ],
+    "email": [
+      "email"
+    ],
+    "banking": [
+      "banking",
+      "chuyen khoan",
+      "giao dich",
+      "so du",
+      "tiet kiem"
+    ],
+    "ewallet": [
+      "chuyen",
+      "ewallet",
+      "nap",
+      "thanh toan qr",
+      "vi dien tu"
+    ],
+    "bill_payment": [
+      "bill payment",
+      "dien",
+      "hoc phi",
+      "internet",
+      "nuoc",
+      "truyen hinh"
+    ],
+    "stocks": [
+      "co phieu",
+      "danh muc",
+      "dat lenh",
+      "stocks"
+    ],
+    "weather": [
+      "du bao",
+      "hien tai",
+      "weather"
+    ],
+    "gold_price": [
+      "gold price",
+      "nhan",
+      "sjc",
+      "vang"
+    ],
+    "fuel_price": [
+      "dau",
+      "fuel price",
+      "xang"
+    ],
+    "translator": [
+      "dich",
+      "ngon ngu",
+      "translator"
+    ],
+    "maps": [
+      "chi duong",
+      "di chuyen",
+      "dia diem",
+      "maps"
+    ],
+    "food_delivery": [
+      "food delivery",
+      "giao tan noi",
+      "mon",
+      "quan"
+    ],
+    "grocery": [
+      "grocery",
+      "sieu thi",
+      "thuc pham"
+    ],
+    "recipes": [
+      "cong thuc",
+      "nguyen lieu",
+      "recipes"
+    ],
+    "ride_hailing": [
+      "o to",
+      "ride hailing",
+      "xe may"
+    ],
+    "public_transit": [
+      "gio chay",
+      "nap the",
+      "public transit",
+      "tuyen"
+    ],
+    "parking": [
+      "cho do",
+      "parking"
+    ],
+    "flights": [
+      "flights",
+      "ve may bay"
+    ],
+    "train_bus_tickets": [
+      "tau hoa",
+      "train bus tickets",
+      "xe khach"
+    ],
+    "ecommerce": [
+      "ecommerce",
+      "thuong mai dien tu"
+    ],
+    "shopping_list": [
+      "danh sach",
+      "do can mua",
+      "shopping list"
+    ],
+    "music": [
+      "music",
+      "nhac",
+      "playlist"
+    ],
+    "tv": [
+      "ghi hinh",
+      "kenh",
+      "phat song",
+      "tv"
+    ],
+    "event_tickets": [
+      "ca nhac",
+      "event tickets",
+      "kich",
+      "phim",
+      "the thao",
+      "trien lam"
+    ],
+    "habit_tracker": [
+      "chuoi ngay",
+      "habit tracker",
+      "thoi quen"
+    ],
+    "pantry": [
+      "bep",
+      "da dung",
+      "do con",
+      "pantry"
+    ],
+    "sys": [
+      "luon co san du khong nam trong installed apps",
+      "sys",
+      "tool mac dinh cua he thong"
+    ]
+  },
+  "definitions": {
+    "empty_read": "Successful read whose returned arrays are all empty; errors/scalars do not qualify",
+    "empty_then_ask": "Sample with an executed ask after a successful empty read in the same trace",
+    "read_only_stops": "Nonempty actual call list consisting entirely of catalog read tools",
+    "spurious_write_proxy": "Union of app-unmentioned writes and writes after any earlier successful empty read in the sample",
+    "mention": "Token-boundary, case/accent-insensitive catalog phrases in current/history ASR or assistant history prose",
+    "missing_asr": "Absent transcript clips make unmentioned status unknown; known mentions and after-empty observations remain measured",
+    "trace_gaps": "Watchdog-retained prediction calls without result events are explicit gaps. Outcome-dependent counters are observed lower bounds; missing results and proxy unknown calls are reported separately",
+    "identity": "Exact ordered tool-call list, JSON object key order ignored; no state hashes or labels",
+    "new_apps": "Input installed_apps contains at least one app absent from the train catalog",
+    "translator_unchanged": "NFC and whitespace-normalized input text equals returned translation; case preserved",
+    "recovery": "One explicit fired controller_recovery record per recovery attempt; absent baseline events count zero",
+    "timing": "Trace elapsed_seconds including dispatch/cleanup; timeouts@50 needs recorded 50-second watchdog"
+  },
+  "report": "outputs/handoff/v22/C/analysis-public/v26-counters/v23-c2-c1178-alpha1-wpl-public-a4b833940f5d4823.json",
+  "trace_provenance": "validation receipt pins prediction and trace SHA256",
+  "hardware_receipts": []
+}

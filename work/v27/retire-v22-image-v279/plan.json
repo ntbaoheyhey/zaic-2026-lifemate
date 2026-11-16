@@ -1,0 +1,163 @@
+{
+  "time": "2026-11-16T04:08:20.660626+07:00",
+  "authority_sha256": "4ec118336ddb2482307569f73dc55831b933adc21336bdb7c59ac71fa96d1a9a",
+  "image_id": "sha256:ca40d2d9f190cf983ad9e6a30744d8d99a2d0c3065df07876cfca16999edee88",
+  "image_tag": "lifemate:v22-solution1-c1178-asr2",
+  "image_inspect": {
+    "Id": "sha256:ca40d2d9f190cf983ad9e6a30744d8d99a2d0c3065df07876cfca16999edee88",
+    "RepoTags": [
+      "lifemate:v22-solution1-c1178-asr2"
+    ],
+    "RepoDigests": [
+      "lifemate@sha256:ca40d2d9f190cf983ad9e6a30744d8d99a2d0c3065df07876cfca16999edee88"
+    ],
+    "Comment": "buildkit.dockerfile.v0",
+    "Created": "2026-11-13T07:16:05.492006596Z",
+    "Config": {
+      "ExposedPorts": {
+        "9777/tcp": {}
+      },
+      "Env": [
+        "PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NVARCH=x86_64",
+        "NVIDIA_REQUIRE_CUDA=cuda>=13.0 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566 brand=unknown,driver>=570,driver<571 brand=grid,driver>=570,driver<571 brand=tesla,driver>=570,driver<571 brand=nvidia,driver>=570,driver<571 brand=quadro,driver>=570,driver<571 brand=quadrortx,driver>=570,driver<571 brand=nvidiartx,driver>=570,driver<571 brand=vapps,driver>=570,driver<571 brand=vpc,driver>=570,driver<571 brand=vcs,driver>=570,driver<571 brand=vws,driver>=570,driver<571 brand=cloudgaming,driver>=570,driver<571 brand=unknown,driver>=575,driver<576 brand=grid,driver>=575,driver<576 brand=tesla,driver>=575,driver<576 brand=nvidia,driver>=575,driver<576 brand=quadro,driver>=575,driver<576 brand=quadrortx,driver>=575,driver<576 brand=nvidiartx,driver>=575,driver<576 brand=vapps,driver>=575,driver<576 brand=vpc,driver>=575,driver<576 brand=vcs,driver>=575,driver<576 brand=vws,driver>=575,driver<576 brand=cloudgaming,driver>=575,driver<576",
+        "NV_CUDA_CUDART_VERSION=13.0.96-1",
+        "CUDA_VERSION=13.0.2",
+        "LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
+        "NVIDIA_VISIBLE_DEVICES=all",
+        "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+        "NV_CUDA_LIB_VERSION=13.0.2-1",
+        "NV_NVTX_VERSION=13.0.85-1",
+        "NV_LIBNPP_VERSION=13.0.1.2-1",
+        "NV_LIBNPP_PACKAGE=libnpp-13-0=13.0.1.2-1",
+        "NV_LIBCUSPARSE_VERSION=12.6.3.3-1",
+        "NV_LIBCUBLAS_PACKAGE_NAME=libcublas-13-0",
+        "NV_LIBCUBLAS_VERSION=13.1.0.3-1",
+        "NV_LIBCUBLAS_PACKAGE=libcublas-13-0=13.1.0.3-1",
+        "NV_LIBNCCL_PACKAGE_NAME=libnccl2",
+        "NV_LIBNCCL_PACKAGE_VERSION=2.28.3-1",
+        "NCCL_VERSION=2.28.3-1",
+        "NV_LIBNCCL_PACKAGE=libnccl2=2.28.3-1+cuda13.0",
+        "NVIDIA_PRODUCT_NAME=CUDA",
+        "NV_CUDNN_VERSION=9.14.0.64-1",
+        "NV_CUDNN_PACKAGE_NAME=libcudnn9-cuda-13",
+        "NV_CUDNN_PACKAGE=libcudnn9-cuda-13=9.14.0.64-1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONUNBUFFERED=1",
+        "HF_HUB_OFFLINE=1",
+        "TRANSFORMERS_OFFLINE=1",
+        "TOKENIZERS_PARALLELISM=false",
+        "CUDA_VISIBLE_DEVICES=0",
+        "LIFEMATE_DATA_ROOT=/data",
+        "PYTHONHASHSEED=2026"
+      ],
+      "Cmd": [
+        "bash",
+        "/code/predict.sh"
+      ],
+      "WorkingDir": "/code",
+      "Labels": {
+        "com.nvidia.cudnn.version": "9.14.0.64-1",
+        "lifemate.release": "v22-solution1",
+        "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>",
+        "org.opencontainers.image.ref.name": "ubuntu",
+        "org.opencontainers.image.version": "24.04"
+      },
+      "ArgsEscaped": true
+    },
+    "Architecture": "amd64",
+    "Os": "linux",
+    "Size": 33178281228,
+    "RootFS": {
+      "Type": "layers",
+      "Layers": [
+        "sha256:073ec47a8c22dcaa4d6e5758799ccefe2f9bde943685830b1bf6fd2395f5eabc",
+        "sha256:18241330a2d180465d0b9868e4978456293d37da715de2f313ba08862da2aab1",
+        "sha256:b5c4de646bbad7dd50f917376023047d99ff9a1e806943dd86799e933b6a6294",
+        "sha256:dab2da33fe40a74d9faf939b829b701aa6cfc6b4502ff68fcf716fd2973697ac",
+        "sha256:b7ec8fd7c485bbedbe64cbc5a7a810ceabb9156e95c83ba60596ddb9b4955d48",
+        "sha256:22df1df9d58183ec065e0fa94fcd40cb766996112c4bab9cc71a31641b35e786",
+        "sha256:3c02fbcccafe1992dbe02745dc79732859f6a23ec5018ee0a25a3ca6b2bd7b74",
+        "sha256:48371d64208fb38d456b6b0ad8c40f72545e9bccacf0669bb84dbacb4f33951f",
+        "sha256:9bc297f160204a5b832f1ad00d94228b41ed65aeb7f12bab2ca35f0efdd0e05f",
+        "sha256:847478a678dcd635aadddf0e5219b5aa8d02ea99b1d681c44f6fc7064cc2f7fd",
+        "sha256:522c805f377b545f01455c030a2b860e95e81d339c5594beb0683aa8bd11eac1",
+        "sha256:82eedd3f1c0cd35295541df5f25cdd40823de10eadcfe4cb3351ec446a984355",
+        "sha256:6739674e5755071f4becf6a117364d2a5bca93bb774ad947df645a21540740f1",
+        "sha256:81fa117744f45752e6424af6304078fbdb00ac1032a719fb00631b981039155a",
+        "sha256:51b70c3dedbe6f156d5d90130358e98ccc193715493dcd4187e6bb0702d1dfda",
+        "sha256:aec3731734abd836f489e74ade5c83871db0a455233d0febabd34e385049b7e8",
+        "sha256:0cfaee875be9eeeee1d4bb633108369efdf0f8dcd3be0a8c6f466a342732a92b",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:25c3f2777101439e5ea4b1f37a94bbf683d532649bb795220984c0b48963fb3a",
+        "sha256:ee0192a713084ef3b66155dcb3057faa762dd3fd1c6485232dddd7921c3841c4",
+        "sha256:5c09b8b0eeb3195ca47e91ac64124624c9176602ac2be11f7e307dee1661af34",
+        "sha256:09f495e3f326fdfd53acefce4aaa328554a9115327b3ae73ccd1a27195acadbc",
+        "sha256:345d1075bc0e47b69f4ac9652b887054cf148abed752dae5cdeee5be7d8a009b",
+        "sha256:335a4b74f35263e72c61a7be5c57d1d2f23450fffa048ebfb3621df16d3558ab",
+        "sha256:1c944b1c05ebb1fce8eb2bae32cca0cbb5efff42d5e1801cbbcdcda6d8679789",
+        "sha256:664c2dcad54f669b2473088b777350c82b0163b4c981abd33b463c1b70e8e96e",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ]
+    },
+    "Metadata": {
+      "LastTagTime": "2026-11-13T08:21:23.519060761Z"
+    },
+    "Descriptor": {
+      "mediaType": "application/vnd.oci.image.index.v1+json",
+      "digest": "sha256:ca40d2d9f190cf983ad9e6a30744d8d99a2d0c3065df07876cfca16999edee88",
+      "size": 856,
+      "annotations": {
+        "io.containerd.image.name": "docker.io/library/lifemate:v22-solution1-c1178-asr2",
+        "org.opencontainers.image.ref.name": "v22-solution1-c1178-asr2"
+      }
+    },
+    "Identity": {
+      "Build": [
+        {
+          "Ref": "y24xknd8ht5d9y7mx552fttqo",
+          "CreatedAt": "2026-11-13T07:19:35.953065846Z"
+        }
+      ]
+    }
+  },
+  "remove_container_id": "380b85e4b6e924e23e1eb110c80bbbc74d61482e71c0c24f5f695287f98db3ea",
+  "container_inspect_sha256": "32f48c07cd31b858c62b81d1c8df5ebc9f1d13fefcb438580a8da10b45db1fe6",
+  "container_log_sha256": "3107e45e40a546ac14e74051fd1821759acfc476371f0a6618142b0f1cfeec59",
+  "protected_images": {
+    "lifemate:v27-s2pre-vk2-final": "sha256:59895c18a4a648bb5285d15b35ada03797b84218e4781e9c9b5a39729d607480",
+    "lifemate:v27-s3-vk2-staging-not-for-submission": "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb",
+    "lifemate:v27-s1b-real-code-f5c1646-wplall-e4": "sha256:b5be4d93125f037c4781fb4684222e27a3cd1bf6fd907e1ba8588855bc12f817",
+    "lifemate:v24-s1-c21-013-f5c1646-wplall-e4-payloadfix": "sha256:1e27c92631eecb347e286231973064621c15fab9a630959b3516bc541ab2c95e",
+    "lifemate:v24-s1-c21-013-f5c1646-wplall-e4": "sha256:01e1933416b5ee55688c72cb0bf7de186437252054e9cb6c0023770ef43f54cb",
+    "lifemate-runtime:v24-s1-c21-013-package-cache": "sha256:ef1bd80f0ef676ccbaee14b97a975bb7472a002c907f0e71b8484f06ce98a3ee",
+    "lifemate:v22-solution2-dry-run": "sha256:ee2a289628702794c3925fc3fadd8f37817640877b8c902265de889e383f0be8",
+    "lifemate:v24-s1-runtime-cache": "sha256:12e8ccff94a08d75271dd2bea388b675017f94a00b182b7501ebad4063908018",
+    "lifemate-runtime:v21-a035": "sha256:35f2ecd369e9bf2d1793ab2e8f91a8a8a39d331051de20da7b8c3b9b153e9a38",
+    "lifemate-runtime:v21-qwen3-2507": "sha256:57026284cce1d65140fb02e8bbf617a11bfd592c7031fc90244e9768f0ffca64",
+    "sc203-v16-parity:x86": "sha256:da980a146faf0e40b14957db52342fd7ae29a3b0252c1b20579e651c73bdd62d",
+    "postgres:17-alpine": "sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+    "cs201-lab:latest": "sha256:b655c2c5d2ba7df27522673902170ca54c538fc56aba88d3afa1f78b18f25f55",
+    "cs201-datalab:local": "sha256:5004869c00ab4df1a6b656f116160793e5517c316f3b4031a57e5b17a21c87dc",
+    "mcr.microsoft.com/playwright:v1.64.1-noble": "sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f",
+    "python:3.11.14-slim": "sha256:c8271b1f627d0068857dce5b53e14a9558603b527e46f1f901722f935b786a39"
+  },
+  "protected_archives": {
+    "outputs/release/v27-s1b/zac2026_lifemate_v27_s1b.tar.gz": [
+      16777231,
+      106614139,
+      15754351961,
+      1794735600926939724
+    ],
+    "outputs/release/v24-solution1-c21-013/zac2026_lifemate_v24_s1.tar.gz": [
+      16777231,
+      105203316,
+      15754351656,
+      1794701388096023220
+    ]
+  },
+  "old_release_sha256": "636ffb5494c1ede21fe23e7d6144fa462c35a89c6e871a7b4155e1697ed4d16f",
+  "restore": "Legacy c1178+ASR2 is superseded. Rebuild if needed from retained v22-solution1 context/training_code and pinned v22b-release-cuda20-s1-01-llm-export plus v7-b-asr2-export-fp16-01 sources; match model hashes in retained release.json. Exact retired image bytes are not promised.",
+  "script_sha256": "ba14f3a9ff3e473892faf2d558f630df26f855b752d0f624a2a0d1c2e1b036bd",
+  "image_approved": false
+}

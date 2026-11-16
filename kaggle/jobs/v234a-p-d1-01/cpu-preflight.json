@@ -1,0 +1,39 @@
+{
+  "job": "v234a-p-d1-01",
+  "authorization": "USER-APPROVED v23.4-AB",
+  "training": true,
+  "hard_wall_seconds": 5400,
+  "estimate_hours": 1.5,
+  "required_quota_hours": 1.5,
+  "plan_sha256": "2a47cd2e2f4ec50ea39d59b081d8e40d5150f3fa27dc76f41aa0d75dd6198605",
+  "worker_sha256": "fb37eeaa4849caa1103ca6dea1c1456d6c0157276c8c8fd0688dcfeec5150ec9",
+  "notebook_sha256": "aa9aa84efba0b0c12a77b14d174ea944e83437648bdf87abea61e83d3296b1f9",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1324,
+  "single_gpu_per_process": true,
+  "external_assets": [
+    {
+      "name": "v22-assets-GOLD_DEV-13f0b57ce061344d.zlib",
+      "sha256": "13f0b57ce061344d242a8dbd9c75069b14f60c5ac03930b44a58bb3ce79e34cd"
+    },
+    {
+      "name": "v22-assets-code-b81022e7d57e1870.zlib",
+      "sha256": "b81022e7d57e18705fa2653e27fb853a6519aae8e6372facde843f85e0c0fac4"
+    },
+    {
+      "name": "v22-assets-evaluation-f20b4c3b202d8f55.zlib",
+      "sha256": "f20b4c3b202d8f5565f1398f22b758f5d3dce52fccae5e96da5829fe981734e2"
+    }
+  ],
+  "passed": true,
+  "pilot": {
+    "max_sources": 120,
+    "resume_required_after_pass": true,
+    "variant": "P-D1"
+  },
+  "planned_updates": 885,
+  "resume": null,
+  "asr": "W-PL",
+  "exact_continuation_after_pass": true,
+  "weights_downloaded": false
+}

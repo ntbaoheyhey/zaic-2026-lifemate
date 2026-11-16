@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 7651, in kernels_status
+    return kaggle.kernels.kernels_api_client.get_kernel_session_status(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kernels/services/kernels_api_service.py", line 82, in get_kernel_session_status
+    return self._client.call("kernels.KernelsApiService", "GetKernelSessionStatus", request, ApiGetKernelSessionStatusResponse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/run-with-read-retry.py", line 53, in call
+    return retry_call(original, self, service_name, request_name, request, response_type,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/run-with-read-retry.py", line 19, in retry_call
+    return original(instance, service, method, request, response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 106, in call
+    response = self._prepare_response(response_type, http_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 134, in _prepare_response
+    http_response.raise_for_status()
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/reconcile-s3-push.py", line 21, in <module>
+    status = str(api.kernels_status(meta['id']).status).split('.')[-1]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 7654, in kernels_status
+    raise ValueError(
+ValueError: Cannot access kernel 'hoangnapham/zaic26-v27b-g1d-first-merge-01' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/run-with-read-retry.py", line 61, in <module>
+    runpy.run_path(str(target), run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/reconcile-s3-push.py", line 24, in <module>
+    assert code == 404, (type(error).__name__, code)
+           ^^^^^^^^^^^
+AssertionError: ('ValueError', None)

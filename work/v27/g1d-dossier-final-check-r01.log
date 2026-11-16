@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/checker/g1d-dossier-final.py", line 80, in <module>
+    assert sha(folder / name) == pin
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/checker/g1d-dossier-final.py", line 22, in sha
+    with Path(path).open('rb') as handle:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/g1d-dossier-complete-r03/stages/v22a-f5-seg02-r02/g1-evaluation/data/train/zaic_tools/__init__.py'

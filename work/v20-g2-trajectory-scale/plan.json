@@ -1,0 +1,20 @@
+{
+  "time": "2026-11-11T03:54:31.207172+07:00",
+  "decision": "This can change G2-c multi-step supervision using the already verified trajectory pilot,without another wording attempt.",
+  "job": "v20-g2-trajectories-01",
+  "account_candidate": "acc8",
+  "slots": 200,
+  "train_app_slots": 100,
+  "unseen_app_slots": 100,
+  "selection": "Fresh hash-ranked verified parents with at least2 reference calls;include accepted dependency tasks among train candidates;exclude original50 teacher-pilot IDs.",
+  "pilot_evidence": "23 accepted trajectories from38 attempted;15 distinct training rows after existing assembly",
+  "pilot_evidence_path": "outputs/handoff/v20/g2-teacher-pilot-02-verdict/verdict.json",
+  "gate": "Same local exact final-state hash,execution/replay and no-unrequested-write checks;only accepted rows enter training.",
+  "gpu_hours_cap": 2.0,
+  "budget_parent": "G2-c batch2 cap4h; no prior batch2 charges",
+  "projected_solver_seconds": 3685.0,
+  "projection_limitation": "Pilot average includes a different task mix;multi-call selection may be slower. Hard budget preserves partial evidence.",
+  "teacher_recipe": "Same pinned MoE,vLLM,grounded solve;omit rewrite generation entirely.",
+  "ceiling": "Multi-step variety may raise generalization;no measured agent-score gain.",
+  "g0_g1_g3_authorized": false
+}

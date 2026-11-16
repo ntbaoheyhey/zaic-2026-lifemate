@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v208-accounts-14-15/launch_smoke.py", line 22, in <module>
+    try:status=str(api.kernels_status(k.ref).status).split('.')[-1]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py", line 7642, in kernels_status
+    owner_slug, kernel_slug, version = self.parse_kernel_string(kernel)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py", line 9868, in parse_kernel_string
+    raise ValueError("A kernel must be specified")
+ValueError: A kernel must be specified

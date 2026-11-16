@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/prepare-c720-parity-v279.py", line 18, in <module>
+    exported, terminal, pins = evidence()
+                               ^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/c720_export_contract_v279.py", line 62, in evidence
+    assert source['checkpoint_spec_sha256'] == intake['spec_sha256'] == preflight['spec_sha256']
+                                                                        ~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'spec_sha256'

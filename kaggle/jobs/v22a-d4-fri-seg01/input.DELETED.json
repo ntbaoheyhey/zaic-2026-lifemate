@@ -1,0 +1,19 @@
+{
+  "path": "kaggle/jobs/v22a-d4-fri-seg01/input",
+  "bytes": 77563,
+  "sha256": {
+    "v22-worker.py": "b6bf1fc726447e6c157f698a79717a1a60000b01eb0edd85b4ddc523a7afbc8c",
+    "v22-plan.zlib": "40cf4259c8edc6100aaaf43a98ccf2e8a229f81eb4911fdf6250daeddecc6a95"
+  },
+  "deleted_at": "2026-11-13T20:14:03.811389+07:00",
+  "reason": "v23-A post-push input staging cleanup; private remote sources verified; plan and all receipts retained",
+  "restore": {
+    "commands": [
+      "kaggle datasets download nguynlthanhhuy/v22a-wave1-evaluation-a39277e67740",
+      "kaggle datasets download nguynlthanhhuy/v22a-wave1-code-6a3c3e2cd77e",
+      "kaggle datasets download nguynlthanhhuy/v22a-wave1-pools-7bbb356ab449",
+      "kaggle datasets download nguynlthanhhuy/v22a-friday-d4-control-23986bf4f9ab"
+    ],
+    "note": "Extract the retained private dataset input; public-input is reconstructible from the official kit shard and retained plan."
+  }
+}

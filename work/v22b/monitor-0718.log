@@ -1,0 +1,36 @@
+{"time": "2026-11-13T07:18:09.128435+07:00", "account": "acc17", "job": "v22b-asr-whisper-small-01", "status": "RUNNING"}
+{"W-PM progress": {"epoch": 2, "step": 410, "loss": 0.177519079297781, "elapsed": 3357.93534007, "skipped": 0, "gradient_coverage": {"encoder": true, "decoder": true}, "peak_gib": 8.106473445892334}, "W-T progress": {"epoch": 1, "step": 280, "loss": 0.3109626770019531, "elapsed": 3372.086106975, "skipped": 0, "gradient_coverage": {"encoder": true, "decoder": true}, "peak_gib": 8.918176651000977}, "W-PM smoke": {"passed": true, "epoch": 1, "step": 75, "loss": 0.558779876679182, "elapsed": 606.8425526849999, "skipped": 0, "gradient_coverage": {"encoder": true, "decoder": true}, "peak_gib": 8.035585403442383, "cer": 0.12631578947368421, "clips": 8, "sources": 5, "decode_seconds_per_clip": 0.7680044371249721, "decode_seconds_per_sample": 1.2288070993999554, "empty": 0}, "W-T smoke": {"passed": true, "epoch": 1, "step": 48, "loss": 0.49995359778404236, "elapsed": 606.024125712, "skipped": 0, "gradient_coverage": {"encoder": true, "decoder": true}, "peak_gib": 8.86019515991211, "cer": 0.15157894736842106, "clips": 8, "sources": 5, "decode_seconds_per_clip": 0.37379001524999467, "decode_seconds_per_sample": 0.5980640243999915, "empty": 0}, "W-PM best": {"candidate": "W-PM", "repo": "vinai/PhoWhisper-medium", "revision": "55a7e3eb6c906de891f8f06a107754427dd3be79", "mode": "screen", "fold": null, "epochs": 8, "learning_rate": 2e-05, "batch_size": 4, "effective_batch": 16, "optimizer": "Adafactor fixed LR; factored states fit full FP32 parameters on T4", "train_clips": 4502, "dev_clips": 534, "manifest_sha256": "a2a8a8e0bb1db0031ed1b3b9b00432c0a5f4ebc6acc41b17326f0ba026d42981", "params": 763857920, "trainable_params": 763857920, "gpu": "Tesla T4", "max_seconds": 10215.004235312, "cer": 0.08717868338557994, "clips": 534, "sources": 152, "decode_seconds_per_clip": 0.5109968014981257, "decode_seconds_per_sample": 1.7952124473684152, "empty": 0, "epoch": 1, "step": 282, "elapsed": 2410.050404601, "skipped": 0}}
+{"time": "2026-11-13T07:18:20.690269+07:00", "account": "acc20", "job": "v22b-release-cuda20-02", "status": "COMPLETE"}
+ 100%|██████████| 10/10 [00:31<00:00,  3.17s/it]
+{"status": "PASS", "samples": 20, "exact": 19, "timeout_prefixes": 1, "differences": [{"id": "public_0025", "allowed_timeout_prefix": true, "shorter_arm": "release", "calls": 3, "longer_calls": 4, "stop_reason": "soft_deadline"}], "release_sha256": "15dc6610fa91014f733609906f59431366b2e3158ecb5f4a8425e99755d0dfaa", "source_plan_sha256": "86e341f8e2c5aecd6f3204f9f7c905b9361f768a7e66a055de113bd8a346f024", "reference_asr_mode": "sample-batched", "reference_change": "Pinned I10 evaluation runner with generic batched ASR; historical sequential-ASR parity remains a separate failed measurement", "offline_socket_guard": true, "os_network_isolation": false, "physical_gpu_hour_cap": 1.0}
+{"status": "PASS", "samples": 20, "exact": 19, "timeout_prefixes": 1, "differences": [{"id": "public_0025", "allowed_timeout_prefix": true, "shorter_arm": "release", "calls": 3, "longer_calls": 4, "stop_reason": "soft_deadline"}], "release_sha256": "15dc6610fa91014f733609906f59431366b2e3158ecb5f4a8425e99755d0dfaa", "source_plan_sha256": "86e341f8e2c5aecd6f3204f9f7c905b9361f768a7e66a055de113bd8a346f024", "reference_asr_mode": "sample-batched", "reference_change": "Pinned I10 evaluation runner with generic batched ASR; historical sequential-ASR parity remains a separate failed measurement", "offline_socket_guard": true, "os_network_isolation": false, "physical_gpu_hour_cap": 1.0}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 4040 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 281116 bytes to __results__.html
+
+{"time": "2026-11-13T07:18:22.200769+07:00", "account": "acc18", "job": "v22b-asr-whisper-large-02", "status": "RUNNING"}
+en_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 1.10.1 which is incompatible.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 1.10.1 which is incompatible.
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 1.10.1 which is incompatible.
+

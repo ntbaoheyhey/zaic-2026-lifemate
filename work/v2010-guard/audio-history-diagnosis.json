@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-12T03:05:38.186335+07:00",
+  "error_samples": 110,
+  "missing_history_samples": 110,
+  "missing_clip_files": 382,
+  "all_error_ids_match_missing_history": true,
+  "all_errors_file_not_found": true,
+  "all_missing_clips_exist_in_original_input": true,
+  "cause": "G1 evaluation exporter copies only the current audio reference, omitting historical user audio references.",
+  "runtime_model_change": false,
+  "plan": "Copy all current/history user audio with the shared audio_references/audio_path helpers;validate reference coverage before GPU;retain old input01 and create corrected input02."
+}

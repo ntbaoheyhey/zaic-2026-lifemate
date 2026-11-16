@@ -1,0 +1,21 @@
+{
+  "time": "2026-11-11T08:57:16.710409+07:00",
+  "decision": "This can change immediate G1 launch readiness once B03 reaches its fixed pass and throughput gates.",
+  "status": "READY_GATE_REQUIRED",
+  "implementation": [
+    "G0 recipe preserved at100sources/15epochs/loss0.05",
+    "G1 full frozen manifest,2or3epochs and per-epoch adapters",
+    "G0 complete95%/85 plus11h projection enforced before private input preparation",
+    "G1 bootstrap hard12h process cap",
+    "Only aggregate gate evidence copied;no evaluation inputs/labels/final states in G1 bundle"
+  ],
+  "corpus_regenerated": false,
+  "input_upload": false,
+  "gpu_launch": false,
+  "final_full_suite": ".worktrees/train/work/v205-g1-full-tests-final.log",
+  "ruff": "PASS 627 tracked and added Python files;unrelated untracked v14 file excluded",
+  "code_commit": "2934abc",
+  "full_tests": 1637,
+  "skipped": 32,
+  "g1_prepare_command": "scripts/v20_prepare_g1_run.py --repo . --pilot-job kaggle/jobs/v20-g0-b-03 --verdict outputs/handoff/v20/g0-b-03-verdict/report.json --projection outputs/handoff/v20/g0-b-03-projection.json --manifest-dir outputs/handoff/v20/g1-manifest-01 --output kaggle/jobs/v20-g1-b-01"
+}

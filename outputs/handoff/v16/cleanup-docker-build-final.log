@@ -1,0 +1,39 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 773B done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/lifemate-runtime:v7-c-py313-02
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 91B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/lifemate-runtime:v7-c-py313-02@sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171
+#4 resolve docker.io/library/lifemate-runtime:v7-c-py313-02@sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 6.67kB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /opt/lifemate
+#6 CACHED
+
+#7 [3/6] RUN mkdir -p /result && ln -s /result result
+#7 CACHED
+
+#8 [4/6] COPY package/ package/
+#8 DONE 69.9s
+
+#9 [5/6] COPY release.json cuda_release_entrypoint.py ./
+#9 DONE 0.1s
+
+#10 [6/6] RUN python -c "import json; from cuda_release_entrypoint import verify_runtime; verify_runtime(json.load(open('release.json'))['runtime'], structural=True)"
+#10 DONE 9.8s
+
+#11 exporting to image
+#11 exporting layers

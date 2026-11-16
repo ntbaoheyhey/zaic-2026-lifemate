@@ -1,0 +1,39 @@
+{
+  "time": "2026-11-12T01:19:49.464920+07:00",
+  "initiative": "I14",
+  "status": "FAIL_CPU_DIVERSITY",
+  "sources": 100,
+  "attempts": 400,
+  "accepted_rollouts": 127,
+  "all_success_sources": 26,
+  "all_failure_sources": 64,
+  "mixed_outcome_sources_before_runtime_filter": 10,
+  "eligible_paired_sources": 10,
+  "minimum_paired_sources": 30,
+  "excluded_runtime_counts": {
+    "replay_evidence_missing": 14
+  },
+  "paired_source_ids": [
+    "train_1540",
+    "train_1264",
+    "train_1644",
+    "train_0853",
+    "train_1567",
+    "train_0301",
+    "train_1623",
+    "train_0495",
+    "train_0931",
+    "train_1405"
+  ],
+  "input_sha256": {
+    "outputs/handoff/v20/i12-rejection-b-01-verdict/attempts.json": "ba2db824b4c228d114a837a43832a08b4c1ea4634c29a5a293b9a3936b6fb40e",
+    "outputs/kaggle/v20-i12-rejection-b-01/collected/collection.json": "71e65b178706c1e511e434478f0bc797f6af0854780b95ffdee938722ec1a0f0",
+    "outputs/kaggle/v20-i12-rejection-b-01/collected/probe/trial-1.traces.jsonl": "15b5336fb9ebcf9b4e0f09755574115a090d573a4a8d8be5e45fd6ef71c813c3",
+    "outputs/kaggle/v20-i12-rejection-b-01/collected/probe/trial-2.traces.jsonl": "36750cbdbb92259d0a9f6a7605fd81d1b5f7f310e05bdc5c0fb7f5dc89dd3b3a",
+    "outputs/kaggle/v20-i12-rejection-b-01/collected/probe/trial-3.traces.jsonl": "81bf00987efa19133a0ba0a383240639e2c994a883ae1034dbfaebf52b3176ec",
+    "outputs/kaggle/v20-i12-rejection-b-01/collected/probe/trial-4.traces.jsonl": "b8bd6415de83f2c3832c449c7df0bc57b5dad3b17496ab60bb23426a8e8e865f"
+  },
+  "gpu_hours_used": 0,
+  "new_rollouts": 0,
+  "decision": "Do not scale existing I12-only same-policy preferences: insufficient distinct paired parents. Preserve G1/I13. Gold-versus-failure or fresh sampling is a different hypothesis and is not authorized by this feasibility result."
+}

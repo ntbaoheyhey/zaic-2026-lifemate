@@ -1,0 +1,68 @@
+{
+  "image": "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb",
+  "data_root": "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-mini",
+  "result_dir": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5-preseal-checker-result",
+  "available_splits": [
+    "private_test"
+  ],
+  "selected_split": "private_test",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-mini:/data:ro",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5-preseal-checker-result:/result",
+    "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb",
+    "/bin/bash",
+    "/code/predict.sh"
+  ],
+  "exit_code": 0,
+  "seconds": 1.3,
+  "container_log": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5-preseal-checker-result.container.log",
+  "input": 3,
+  "lines": 3,
+  "filled_by_safety_net": 3,
+  "errors": [],
+  "verdict": "PASS"
+}
+{
+  "image": "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb",
+  "data_root": "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-public-mini",
+  "result_dir": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5b-preseal-checker-result",
+  "available_splits": [
+    "private_test",
+    "public_test"
+  ],
+  "selected_split": "private_test",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-public-mini:/data:ro",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5b-preseal-checker-result:/result",
+    "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb",
+    "/bin/bash",
+    "/code/predict.sh"
+  ],
+  "exit_code": 0,
+  "seconds": 1.3,
+  "container_log": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5b-preseal-checker-result.container.log",
+  "input": 3,
+  "lines": 3,
+  "filled_by_safety_net": 3,
+  "errors": [],
+  "verdict": "PASS"
+}
+{"time": "2026-11-15T21:38:11.844882+07:00", "verdict": "GO", "scope": "Preseal no-argument shell safety net only. Entrypoint rejects the qualification manifest, then real ToolEnv fallbacks repair all rows. Repeat both checks on the sealed production image.", "image_id": "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb", "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4", "checks": {"K5": {"verdict": "PASS", "report_sha256": "a362ec663e3ae73a72d3d9a3fcf36055bdab9b85769be0f5c47cca07154445c0", "prediction_sha256": "4c62ab0b9f0d398d29d93dfaec8807a82d3e29b659b64e1aa478b21a0487079a", "actual_untouched_ToolEnv_hashes_verified": 3}, "K5b": {"verdict": "PASS", "report_sha256": "c9feded5254e6cec03fd7a0dd7284b7494d58d9333a91b5436fd2e314bf5e25c", "prediction_sha256": "4c62ab0b9f0d398d29d93dfaec8807a82d3e29b659b64e1aa478b21a0487079a", "actual_untouched_ToolEnv_hashes_verified": 3}}, "producer_metrics_read": false, "separate_checker": true, "final_image_approved": false, "VK2_done": false, "archive_md5": null}

@@ -1,0 +1,73 @@
+{"file": "fit/adapter/README.md", "bytes": 5222, "state": "streaming"}
+{"file": "fit/adapter/README.md", "bytes": 5222, "sha256": "fff6e92e7bc5c45dcb964eb2e24141955a50d84682ac84842b2673b9b193dd1c", "matches_parent_checkpoint": true, "upload_status": 200, "local_weight_file_written": false}
+{"file": "fit/adapter/adapter_config.json", "bytes": 1203, "state": "streaming"}
+{"file": "fit/adapter/adapter_config.json", "bytes": 1203, "sha256": "5c7622557ff78b02ba2c06b922e93d16f12bf1cfba4c90717d18aed3c426972a", "matches_parent_checkpoint": true, "upload_status": 200, "local_weight_file_written": false}
+{"file": "fit/adapter/adapter_model.safetensors", "bytes": 1346013976, "state": "streaming"}
+Traceback (most recent call last):
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/response.py", line 929, in _error_catcher
+    yield
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/response.py", line 1067, in _raw_read
+    raise IncompleteRead(self._fp_bytes_read, self.length_remaining)
+urllib3.exceptions.IncompleteRead: IncompleteRead(4083223 bytes read, 1341930753 more expected)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 499, in _make_request
+    conn.request(
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/connection.py", line 571, in request
+    for chunk in chunks:
+                 ^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/util/request.py", line 269, in chunk_readable
+    datablock = body.read(blocksize)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v21/stream-probe-only.py", line 103, in read
+    chunk = self.response.raw.read(amount)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/response.py", line 1134, in read
+    data = self._raw_read(amt)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/response.py", line 1045, in _raw_read
+    with self._error_catcher():
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/urllib3/response.py", line 949, in _error_catcher
+    raise ProtocolError(arg, e) from e
+urllib3.exceptions.ProtocolError: ('Connection broken: IncompleteRead(4083223 bytes read, 1341930753 more expected)', IncompleteRead(4083223 bytes read, 1341930753 more expected))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v21/stream-probe-only.py", line 132, in <module>
+    result = requests.put(upload.create_url, data=reader, headers={'Content-Length': str(length)}, timeout=(30, 300))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/requests/api.py", line 151, in put
+    return request("put", url, data=data, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.kaggle-venv/lib/python3.12/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection broken: IncompleteRead(4083223 bytes read, 1341930753 more expected)', IncompleteRead(4083223 bytes read, 1341930753 more expected))

@@ -1,0 +1,28 @@
+{
+  "time": "2026-11-11T00:12:55.132111+07:00",
+  "decision": "Use pinned Apache2.0 Qwen3-30B-A3B-2507 AWQ for requested G2 teacher pilot; source confirms AWQ dtype and MoE fallback, GPU load remains unverified.",
+  "repo_id": "ELVISIO/Qwen3-30B-A3B-Instruct-2507-AWQ",
+  "revision": "9f41ff709102dbe73e614f9365f8280170db268e",
+  "release_date": "2025-07-30T15:03:54.000Z",
+  "license": "apache-2.0",
+  "base_model": [
+    "Qwen/Qwen3-30B-A3B-Instruct-2507"
+  ],
+  "vllm_version": "0.33.0",
+  "dtype": "float16",
+  "quantization": "moe_wna16",
+  "tensor_parallel_size": 2,
+  "max_model_len": 8192,
+  "max_num_seqs": 8,
+  "enforce_eager": true,
+  "gpu_memory_utilization": 0.9,
+  "offline_inference": true,
+  "gpu_verified": false,
+  "planned_gpu_hours": 0.5,
+  "budget_parent": "G2-c batch1 cap4 GPU-h; pilot charges against this cap",
+  "sources": [
+    "https://huggingface.co/ELVISIO/Qwen3-30B-A3B-Instruct-2507-AWQ/tree/9f41ff709102dbe73e614f9365f8280170db268e",
+    "https://docs.vllm.ai/en/latest/features/quantization/",
+    "https://github.com/vllm-project/vllm/blob/v0.33.0/vllm/model_executor/layers/quantization/moe_wna16.py"
+  ]
+}

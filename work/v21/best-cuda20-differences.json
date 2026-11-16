@@ -1,0 +1,46 @@
+{
+  "time": "2026-11-12T21:36:23.487152+07:00",
+  "job": "v21-a035-best-cuda20-01",
+  "samples": 20,
+  "exact_matches": 18,
+  "differences": [
+    {
+      "id": "public_0012",
+      "reference_call_count": 7,
+      "qualification_call_count": 6,
+      "qualification_calls_exact_reference_prefix": true,
+      "missing_final_calls": 1,
+      "reference_elapsed_seconds": 28.478576066000187,
+      "qualification_elapsed_seconds": 30.268807108000033,
+      "qualification_hard_timeout": true,
+      "actual_calls_complete": true,
+      "state_hash_known": true,
+      "generation_trace_available": false,
+      "execution_error": false
+    },
+    {
+      "id": "public_0021",
+      "reference_call_count": 5,
+      "qualification_call_count": 4,
+      "qualification_calls_exact_reference_prefix": true,
+      "missing_final_calls": 1,
+      "reference_elapsed_seconds": 29.37123636100023,
+      "qualification_elapsed_seconds": 30.25976115399999,
+      "qualification_hard_timeout": true,
+      "actual_calls_complete": true,
+      "state_hash_known": true,
+      "generation_trace_available": false,
+      "execution_error": false
+    }
+  ],
+  "evidence_sha256": {
+    "outputs/submissions/v18-w1-a035-01/predictions.jsonl": "d2996efd720d4fc35a76b1ce64b255d097184b6537a200e61aec7b9b1a6ccdce",
+    "outputs/kaggle/v21-a035-best-cuda20-01/collected/public.jsonl": "0238cc8c5c6af4a95f8ee007624f9d6c1e18b610fbd93be2d50f50d294d51c26",
+    "outputs/submissions/v18-w1-a035-01/predictions.traces.jsonl": "861ce05df42341a92911fde25910902ed44871974a69ad9f2f356e874d98d523",
+    "outputs/kaggle/v21-a035-best-cuda20-01/collected/public.traces.jsonl": "22c87c8018503a6d828d6cdbac75dfce9230bd44dda227a31828daa1981bb11c"
+  },
+  "explanation": "Both differing outputs are exact executed-call prefixes of the retained reference,each missing its final call after a hard30second timeout. This supports timing truncation,not changed actions before the cutoff. Complete timed-out generation traces are unavailable;the precise slowdown cause is not established. No samples rerun or predictions changed.",
+  "strict_exact_match_pass": false,
+  "full_Docker_qualified": false,
+  "new_inference": false
+}

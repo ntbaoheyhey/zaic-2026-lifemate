@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-11T00:07:18.463872+07:00",
+  "decision": "This can change G0 gate verdicts: collect only terminal jobs, retain partial panels and technical failures, score complete panels against local labels.",
+  "jobs": {
+    "v20-g0-a-01": "acc9",
+    "v20-g0-b-01": "acc10",
+    "v20-g0-r-01": "acc4"
+  },
+  "download_pattern": "^(?!fit/adapter/).*(?:\\.json|\\.jsonl|\\.log)$",
+  "weights_downloaded": false,
+  "output": "outputs/handoff/v20/g0-scores/<job>/report.json",
+  "full_fit_gate": {
+    "teacher_forced_exact_action_percent": 95,
+    "train_rollout": 85
+  },
+  "H50": "descriptive; base choice then speed within2 points",
+  "speed": "A152 gold text only; audio speed pending",
+  "R2": "A152 audio alpha1/alpha0.35 and H50; existing promotion guard unchanged"
+}

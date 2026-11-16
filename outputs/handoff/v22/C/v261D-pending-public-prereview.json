@@ -1,0 +1,167 @@
+{
+  "time": "2026-11-15T11:19:12.834951+07:00",
+  "status": "PASS_THREE_PENDING_PUBLIC_SOURCE_INPUT_PREREVIEWS",
+  "rows": [
+    {
+      "job": "v26d-f4-public-recovery-date-01",
+      "status": "PASS_SEALED_SOURCE_AND_INPUT_PREREVIEW",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "checkpoint_job": "v22a-f4-seg02-r02",
+      "checkpoint_record_sha256": "e3802522fd441856392e90767d650b452fdaa7337df7ebb3b95d50d0a561fe27",
+      "plan_sha256": "f3cd6b6c316e26d130e5a276e01612b4d53369681357dfe796eddb19db68c4eb",
+      "preflight_sha256": "c05e1fc1692ca72733b77fd560231dc2c49f36a82ae98555d59a39f24646c39f",
+      "paired_A152_job": "v26d-f4-a152-recovery-date-01",
+      "paired_A152_plan_sha256": "0dabf354dd818f0d3e4778e381710bd9bdca66bf7d0949356880188bbbcb8a77",
+      "whole_spec_and_source_match_A152": true,
+      "source_files_rehashed": 437,
+      "only_approved_source_overlay_spec_reference_changed": true,
+      "model_packages_and_all_non_flag_spec_fields_unchanged": true,
+      "manifests": [
+        {
+          "shard": 0,
+          "original_manifest_sha256": "b8cea46b00f719fafa848e706a2f3878d880e7de2a448d52b9f122abd60cfea8",
+          "bound_manifest_sha256": "c97229b49952f535aa045e78ce4b0aec8bc5286dd08adf02ac31ff871658ed11",
+          "unchanged_input_file_pins": 1179,
+          "samples": 317
+        },
+        {
+          "shard": 1,
+          "original_manifest_sha256": "182d0dd9ae55a8c7352d6fe60bc994e642cb7a2d35a09159f12c98bcdc85753e",
+          "bound_manifest_sha256": "c628df211f88359fa8f12ae82f8bb6ce7c62aec36dc9be008d9ffe394e305e51",
+          "unchanged_input_file_pins": 1486,
+          "samples": 317
+        }
+      ],
+      "T4_launch_binding": {
+        "job": "v26d-f4-public-recovery-date-01",
+        "plan_sha256": "f3cd6b6c316e26d130e5a276e01612b4d53369681357dfe796eddb19db68c4eb",
+        "metadata_receipt_sha256": "5137fd35502cf2af883a9223303171617b9f247631c7d7de442fb2414ba65d41",
+        "notebook_version": 1,
+        "hardware": "NvidiaTeslaT4",
+        "private": true,
+        "attachments_match": true
+      },
+      "A152_gate": {
+        "status": "COMPLETED_A152_REVIEW_PENDING"
+      },
+      "public_collection_present": false,
+      "expected_public_file": "work/v26d/public/v26d-f4-public-recovery-date-01/public.jsonl",
+      "next": "Verify complete collection/source provenance, reexecute A152 if new, assemble exact public and run independent C counters; only then assess unchanged delivery gates."
+    },
+    {
+      "job": "v26d-f4-public-token-recovery-01",
+      "status": "PASS_SEALED_SOURCE_AND_INPUT_PREREVIEW",
+      "controller_commit": "33feae611e8a8a04bd5261b3e944b77dc88ac4f0",
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": false,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "checkpoint_job": "v22a-f4-seg02-r02",
+      "checkpoint_record_sha256": "e3802522fd441856392e90767d650b452fdaa7337df7ebb3b95d50d0a561fe27",
+      "plan_sha256": "2acc2b3fb89620ad38c6b389f10b4b8107d09db689a61d3762e9a322b6421816",
+      "preflight_sha256": "f10c28bfc8626c1430119f12cfc97a1d5e750ee3a873987aa31475b84b55389a",
+      "paired_A152_job": "v26d-f4-a152-token-recovery-01",
+      "paired_A152_plan_sha256": "0191cd78498bf10a088bfed18c347128ca96379f18559f1f2139112504d3b508",
+      "whole_spec_and_source_match_A152": true,
+      "source_files_rehashed": 437,
+      "only_approved_source_overlay_spec_reference_changed": true,
+      "model_packages_and_all_non_flag_spec_fields_unchanged": true,
+      "manifests": [
+        {
+          "shard": 0,
+          "original_manifest_sha256": "b8cea46b00f719fafa848e706a2f3878d880e7de2a448d52b9f122abd60cfea8",
+          "bound_manifest_sha256": "6e669ca19e1d98ded4e48c33f8311458683dd6053cdde84072188670f02e2184",
+          "unchanged_input_file_pins": 1179,
+          "samples": 317
+        },
+        {
+          "shard": 1,
+          "original_manifest_sha256": "182d0dd9ae55a8c7352d6fe60bc994e642cb7a2d35a09159f12c98bcdc85753e",
+          "bound_manifest_sha256": "494a03c0de61c3e7bdb59e02a7b924d44ab76cb5107723bd53d4c3d80464e712",
+          "unchanged_input_file_pins": 1486,
+          "samples": 317
+        }
+      ],
+      "T4_launch_binding": {
+        "job": "v26d-f4-public-token-recovery-01",
+        "plan_sha256": "2acc2b3fb89620ad38c6b389f10b4b8107d09db689a61d3762e9a322b6421816",
+        "metadata_receipt_sha256": "ffcd744ae46628fa8d50cbb5992969683e830b78f474c1fca59c7d040d40de16",
+        "notebook_version": 1,
+        "hardware": "NvidiaTeslaT4",
+        "private": true,
+        "attachments_match": true
+      },
+      "A152_gate": {
+        "status": "PASS_EXACT_COMPLETED_A152",
+        "review": "outputs/handoff/v22/C/v261D-token-recovery-A152-independent-review.json",
+        "review_sha256": "7b757d2ee9345c614c2a2237db4fb204eb0407733c6f79dc9a16824dd1547092",
+        "unrounded_delta": 0.23923444976074393
+      },
+      "public_collection_present": false,
+      "expected_public_file": "work/v26d/public/v26d-f4-public-token-recovery-01/public.jsonl",
+      "next": "Verify complete collection/source provenance, reexecute A152 if new, assemble exact public and run independent C counters; only then assess unchanged delivery gates."
+    },
+    {
+      "job": "v26d-f5-public-recovery-cap1-01",
+      "status": "PASS_SEALED_SOURCE_AND_INPUT_PREREVIEW",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": false,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 1,
+      "checkpoint_job": "v22a-f5-seg02-r02",
+      "checkpoint_record_sha256": "d39f5ba7ef2ffc6f93e827460e20dec45baa6bae052d8c193b443b89bc93b0ac",
+      "plan_sha256": "54054866b6a99d07dc7f049e646cc603e52d3c643ed0c0a1ef846acd55259fc7",
+      "preflight_sha256": "d1b78d8b9fff794869ad5c1cdd7e8219ff6a9c911eaf13188d3383592d312895",
+      "paired_A152_job": "v26d-f5-a152-recovery-cap1-01",
+      "paired_A152_plan_sha256": "8b233e462d7c35192f60f7ffffe9349f065247b9162ab9eb27b63e198a995010",
+      "whole_spec_and_source_match_A152": true,
+      "source_files_rehashed": 437,
+      "only_approved_source_overlay_spec_reference_changed": true,
+      "model_packages_and_all_non_flag_spec_fields_unchanged": true,
+      "manifests": [
+        {
+          "shard": 0,
+          "original_manifest_sha256": "853a5645f5821304e62ed0721f099a00775653e2322b4260fd76fcebceb60f13",
+          "bound_manifest_sha256": "aad32cb8162665d7afd805acdba4e29aadfac98e5dbc8cf2ce5bb34dee5cd1be",
+          "unchanged_input_file_pins": 1179,
+          "samples": 317
+        },
+        {
+          "shard": 1,
+          "original_manifest_sha256": "c1369583784e9c9691960157b1553fa8c58237a7079da862a674cc8e368ea025",
+          "bound_manifest_sha256": "c88c9ca1a717707129855aede60ab6c037ed53fcd6bae90863daef97c408792d",
+          "unchanged_input_file_pins": 1486,
+          "samples": 317
+        }
+      ],
+      "T4_launch_binding": {
+        "job": "v26d-f5-public-recovery-cap1-01",
+        "plan_sha256": "54054866b6a99d07dc7f049e646cc603e52d3c643ed0c0a1ef846acd55259fc7",
+        "metadata_receipt_sha256": "5ad0462ec12df5084bba72046bc198a7a18c38a968addbceb6ee5b005619839c",
+        "notebook_version": 1,
+        "hardware": "NvidiaTeslaT4",
+        "private": true,
+        "attachments_match": true
+      },
+      "A152_gate": {
+        "status": "COMPLETED_A152_REVIEW_PENDING"
+      },
+      "public_collection_present": false,
+      "expected_public_file": "work/v26d/public/v26d-f5-public-recovery-cap1-01/public.jsonl",
+      "next": "Verify complete collection/source provenance, reexecute A152 if new, assemble exact public and run independent C counters; only then assess unchanged delivery gates."
+    }
+  ],
+  "scope": "Proactive prereview of existing immutable plans only. No upload, launch, data rewrite, model load or inference. No completed public counters, timing, score, CN-5 delivery or final-flags approval inferred. Missing completed measurements remain required.",
+  "auditor_sha256": "2d3791aad518e83ae8b35470e00ebe60d1e64d567b4e11be64ac16c8f55851d1"
+}

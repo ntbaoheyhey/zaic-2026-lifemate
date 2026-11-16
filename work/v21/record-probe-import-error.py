@@ -1,0 +1,14 @@
+import datetime,json,subprocess,sys
+from pathlib import Path
+for job in sys.argv[1:]:
+ c=Path('outputs/kaggle')/job/'collected';receipt=json.loads((c/'collection.json').read_text());training=json.loads((c/'fit/training.json').read_text());log=(c/'probe.log').read_text()
+ assert receipt['remote_status']=='ERROR' and 'ModuleNotFoundError' in log and 'v20_score_g0' in log
+ assert not any(p.stat().st_size for p in (c/'probe').glob('*.jsonl'))
+ p=Path('outputs/handoff/v20/RESULTS.jsonl');assert not any(json.loads(line).get('run_id')==job and json.loads(line).get('status')=='ERROR_UNSTARTED_PROBE_IMPORT' for line in p.read_text().splitlines())
+ now=datetime.datetime.now().astimezone().isoformat();sources=training['guard']['sources_seen'];added=training['segment_sources'];e=str(c/'collection.json')
+ row={'time':now,'run_id':job,'status':'ERROR_UNSTARTED_PROBE_IMPORT','sources_seen':sources,'new_sources':added,'new_probe_samples':0,'gpu_hours_actual':receipt['gpu_hours_actual'],'training_repeated':False,'evidence':e};p.open('a').write(json.dumps(row)+'\n')
+ Path('research/lifemate/V20-FINDINGS.jsonl').open('a').write(json.dumps({'id':job+'-probe-import-error','time':now,'claim':f'{job} reached{sources}sources with{added}new sources and preserved exact adapter/optimizer/RNG/cursor;the already diagnosed local-only scorer import aborted probe startup before any sample. Charge{receipt["gpu_hours_actual"]:.9f}GPUh. Recover only untouched probes using tested fixed code;do not replay training.','evidence':e,'status':'confirmed'})+'\n')
+ p=Path('outputs/handoff/v20/BOARD.md');lines=p.read_text().splitlines();new=f'| {job} | ERROR at{sources}sources;{added}new/0probe;{receipt["gpu_hours_actual"]:.6f}GPUh;checkpoint retained;inference-only recovery next | {e} |';assert any(x.startswith('| '+job+' |') for x in lines);p.write_text('\n'.join(new if x.startswith('| '+job+' |') else x for x in lines)+'\n')
+ print(json.dumps(row),flush=True)
+p=Path('research/lifemate/V21-NOW.md');s=p.read_text().splitlines();claims=json.loads(Path('outputs/handoff/kaggle-claims.json').read_text())['claims'];s[1]='RUNNING '+','.join(c['account']+':'+c['job'] for c in claims if c['status'] in {'claimed','running'} and c.get('session')=='V21');s[4]='P2 C1closed;C2at480/C3at720 untouched probes require recovery;exact training checkpoints retained.';s[5]='P3 R1at448 untouched H20+ASR20 require recovery;R1@208 A15238.001775/publicrunning;C2@240 A15236.999269/publicqueued.';s[-1]='Updated '+datetime.datetime.now().astimezone().isoformat();p.write_text('\n'.join(s)+'\n')
+subprocess.run(['git','add','research/lifemate/V21-NOW.md','research/lifemate/V20-FINDINGS.jsonl'],check=True);subprocess.run(['git','add','-u','outputs/handoff/v20/BOARD.md','outputs/handoff/v20/RESULTS.jsonl'],check=True);subprocess.run(['git','commit','-m','v21: preserve C2 and R1 checkpoints after unstarted probe errors'],check=True)

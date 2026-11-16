@@ -1,0 +1,105 @@
+{
+  "samples": 634,
+  "identical_pct": 45.1104,
+  "empties": 49,
+  "asks": 68,
+  "reference_empties": 53,
+  "empty_to_nonempty": 14,
+  "nonempty_to_empty": 10,
+  "mean_calls": 2.178233,
+  "transitions": {
+    "act_to_act": 492,
+    "act_to_ask": 21,
+    "act_to_empty": 8,
+    "ask_to_act": 17,
+    "ask_to_ask": 41,
+    "ask_to_empty": 2,
+    "empty_to_act": 8,
+    "empty_to_ask": 6,
+    "empty_to_empty": 39
+  },
+  "by_group": {
+    "new_apps": {
+      "samples": 410,
+      "identical_pct": 42.439,
+      "empties": 29,
+      "asks": 29,
+      "reference_empties": 32,
+      "empty_to_nonempty": 10,
+      "nonempty_to_empty": 7,
+      "mean_calls": 1.95122,
+      "transitions": {
+        "act_to_act": 331,
+        "act_to_ask": 14,
+        "act_to_empty": 6,
+        "ask_to_act": 14,
+        "ask_to_ask": 12,
+        "ask_to_empty": 1,
+        "empty_to_act": 7,
+        "empty_to_ask": 3,
+        "empty_to_empty": 22
+      }
+    },
+    "old_apps_only": {
+      "samples": 224,
+      "identical_pct": 50.0,
+      "empties": 20,
+      "asks": 39,
+      "reference_empties": 21,
+      "empty_to_nonempty": 4,
+      "nonempty_to_empty": 3,
+      "mean_calls": 2.59375,
+      "transitions": {
+        "act_to_act": 161,
+        "act_to_ask": 7,
+        "act_to_empty": 2,
+        "ask_to_act": 3,
+        "ask_to_ask": 29,
+        "ask_to_empty": 1,
+        "empty_to_act": 1,
+        "empty_to_ask": 3,
+        "empty_to_empty": 17
+      }
+    }
+  },
+  "file": "outputs/public/v24-f4syn-c00006308-final-alpha1-wpl-e4-742ac441-public.jsonl",
+  "sha256": "01d9e81337ddf028f6473d177678c4a26db9ff97dca35e02fcd0aa1bbd274d7a",
+  "vs": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+  "time": "2026-11-14T15:02:20.895621+00:00",
+  "leak_check": "pass",
+  "scope": "Aggregate label-free analysis; not a training artifact",
+  "kit_validation": "634 lines checked, 0 schema errors",
+  "over_30s": 34,
+  "max_seconds": 50.80677464199971,
+  "timing_scope": "Source trace hardware, not RTX5090 measurement",
+  "scored_comparisons": [
+    {
+      "file": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+      "identical_pct": 45.1104
+    }
+  ],
+  "note": "No identity or empty-count flag; no score inferred.",
+  "trace_inputs": [
+    {
+      "file": "outputs/kaggle/v25a-f4syn-722885aa36-both-01/collected/p0/public.jsonl",
+      "sha256": "a14dba9b754c97df610f12648a424290428fef15eab532c79922c471b431cde3"
+    },
+    {
+      "file": "outputs/kaggle/v25a-f4syn-722885aa36-both-01/collected/p0/public.traces.jsonl",
+      "sha256": "0d5c8a8f0ad4053067b1d3f5d3feb180fbc658b81e955251bd750030aebe8b73"
+    },
+    {
+      "file": "outputs/kaggle/v25a-f4syn-722885aa36-both-01/collected/p1/public.jsonl",
+      "sha256": "74c6b29572279e156d2a903601c34d99d51735bd71caeec6432002d15064b69e"
+    },
+    {
+      "file": "outputs/kaggle/v25a-f4syn-722885aa36-both-01/collected/p1/public.traces.jsonl",
+      "sha256": "fe5a4091ff99d78f6ec83b15f988ad54f9a48c44c5c31a61ca912ca83c237fc5"
+    }
+  ],
+  "trace_submission_match": true,
+  "parent_status": "No public file for the immediate F4syn parent is registered in PUBLIC.md or the current local public inventory; no parent file was supplied by A. No substitute parent is assumed.",
+  "analysis_report": "outputs/handoff/v22/C/analysis-public/f4syn-c6308-final-diff.json",
+  "source_script_sha256": "5f3abb6415a1b3a2fcb7a769b4406ed4fe8bdaa0cd2e688911553c4d2c1ee44b",
+  "leak_receipt": "outputs/handoff/v22/C/f4syn-c6308-diff-leak.json"
+}

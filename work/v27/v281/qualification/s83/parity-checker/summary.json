@@ -1,0 +1,48 @@
+{
+  "time": "2026-11-16T20:15:43.425445+07:00",
+  "candidate": "s83",
+  "verdict": "NO-GO",
+  "identity_gate_pass": false,
+  "timing_ship_gate_pass": false,
+  "timing_ship_gate_authorized": false,
+  "timing_exception_user_approved": false,
+  "separate_checker": true,
+  "producer_metrics_read": false,
+  "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+  "qualified_release_sha256": "68abeb5c738987b26f53648037aabea6588bbe593788baecb8f61ca3da375af4",
+  "source_checker_sha256": "e2768ac3e80a055a949d4def27d51f6407a394ea8cd72e7588650d4318127369",
+  "raw_evidence": {
+    "v27b-s83-p50-p0-01": {
+      "raw_checker_sha256": "2f97dad8b1d481f1e7b3f1c9a051d48c998ceefe761f1c946741ab274b4abd09",
+      "collection_sha256": "0ac6d8843334833b64823f65f82494741e17d537d8a0541304ec3a9332832571"
+    },
+    "v27b-s83-p50-p1-01": {
+      "raw_checker_sha256": "f7a6170180429a8db2c9c5eedba8df801950e86e25a82b9ce88df37efc31b2ed",
+      "collection_sha256": "33c82c9b6f9daa2c9ddb6936db4ef4465981210ae6822ce2c23c04eee420c073"
+    },
+    "v27b-s83-p30-p0-01": {
+      "raw_checker_sha256": "1bf5d65b71d9a843c2db269caa490c8fc24b7ec25de1bb6cea18fdc1a18a04f0",
+      "collection_sha256": "39b484fc3e3ecdd6bb747cbca030e53e813fb7166513c47b32c3b6201c8c262a"
+    },
+    "v27b-s83-p30-p1-01": {
+      "raw_checker_sha256": "7213d3a496160df0ee139de60f36955fa07b05169d7fedd87130591d881328e9",
+      "collection_sha256": "0b31ea02021b38964454a9bab7d065178c7a21e4979d67a1cb9821d290de7dab"
+    },
+    "v27b-s83-notebook-p0-01": {
+      "raw_checker_sha256": "6c942d33a97d49966980ef3fd6e3c1b940a9accc17065fd8c671af1c3ca50d9c",
+      "collection_sha256": "ecfc8d0e8624ec7c6ea3164029c38c31f0c6cad87af0b0572ae27c5298eba07b"
+    }
+  },
+  "parity_report": "work/v27/v281/qualification/s83/parity-checker/parity.json",
+  "parity_sha256": "ba0ee9fa6479e6c98bd27ceac39c695c7ca98e2efaa89764ff14d40f0373880b",
+  "p50_identical": 633,
+  "p50_permitted_prefixes": 1,
+  "p30_unexpected": 3,
+  "notebook_identical": 317,
+  "timeouts_at_50s": 4,
+  "T4_over_27_5s": 58,
+  "prefix_states_reexecuted": 57,
+  "public_score": null,
+  "image_approved": false,
+  "scope": "Full raw parity only; exact score, image and C4 still required"
+}

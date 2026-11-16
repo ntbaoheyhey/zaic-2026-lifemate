@@ -1,0 +1,27 @@
+{
+  "time": "2026-11-12T04:56:14.542583+07:00",
+  "decision": "NO_GPU_PILOT_NOW",
+  "existing_code": {
+    "independent_gpu_processes": "scripts/v20_g0_worker.py:298-318 already uses two disjoint inference processes with CUDA_VISIBLE_DEVICES=0/1;no NCCL",
+    "current_public": "scripts/v208_public_worker.py:96 fixes visibility to0",
+    "billing_evidence": "S1 quota1.3531375h versus outer4853.0857s;allocatedT4pair is billed as one notebook interval in this receipt"
+  },
+  "optimistic_public_time_halving_saves_hours": 1.3990658579125317,
+  "forecast_with_ideal_public_halving_hours": [
+    13.776734590108786,
+    13.849862360433823
+  ],
+  "remaining_training_speedup_required": 1.2161435428560115,
+  "limitations": [
+    "No audio concurrency or 2x speedup measured.",
+    "G0 parallel inference is an existing implementation,not new CUDA evidence.",
+    "Forecast still exceeds12h even with ideal public scaling;overhead is omitted."
+  ],
+  "action": "Wait for actual passing G1 throughput before changing G3 recipe. No latency-only rerun,public data read,checkpoint replay or GPU launch.",
+  "gpu_hours": 0,
+  "source_pins": {
+    "work/v2010-g3-budget/forecast.json": "2ff5994291802870160101138722ace29952427f30f6a3d658d1c57d546e11ee",
+    "scripts/v20_g0_worker.py": "7257540008cfa5a741e379ac810bdc6f1523b0c24fccb1df354d1b5095783148",
+    "scripts/v208_public_worker.py": "2a9c88b96ecea3514c05c1af8b712731a06f04825ac17aab9096e6e2e62027ab"
+  }
+}

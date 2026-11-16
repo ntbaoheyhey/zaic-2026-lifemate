@@ -1,0 +1,27 @@
+{
+  "repo_id": "vinai/PhoWhisper-medium",
+  "revision": "55a7e3eb6c906de891f8f06a107754427dd3be79",
+  "files_sha256": {
+    "README.md": "736bfe608f0cf60fd942fbf734b10e0df70659ab5b9504f8bf2e194365e0c0a1",
+    "added_tokens.json": "ce949fe720c14311cb6c446e69cfe340dc669d7b006077a6feed6ae571dd7e88",
+    "config.json": "d2f99a745fa729268916e18bff4c3469598688ee60f9b71fceee9851c43fc7cd",
+    "generation_config.json": "65bbd2b708d4a13d4b38d3c94f46216aa8b0cab3d359d983aab32d6a45b9b89e",
+    "merges.txt": "78f27f801feb4283ae969d4cadacb28fc051b655647402b1a252c7079ea11c46",
+    "normalizer.json": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+    "preprocessor_config.json": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d",
+    "pytorch_model.bin": "699b8650035692ceb72db1d24c2879654e1cf9fa2d422a3bb14ac990b5141c59",
+    "special_tokens_map.json": "b0aac6950381c4ae2f60b3f0fab04bcfe399a6a320cb3e4c7aee2d52924d733e",
+    "tokenizer.json": "c218b12acbc2168cad951ae8a8c8d345df09dfa63b787214d4ac27762170fd7b",
+    "tokenizer_config.json": "14f84bdf4b9ecdbd4738ddc81c17a1baedfc02bb93c6e049c951e15a1b40b70d",
+    "vocab.json": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9",
+    "model.safetensors": "c6c2863b971d4e53d62c4e96cf6bb77083c088db96a51f43272abb0a54cf884e"
+  },
+  "source": "pinned upstream; LFS SHA-256 verified",
+  "conversion": {
+    "source": "pytorch_model.bin",
+    "source_sha256": "699b8650035692ceb72db1d24c2879654e1cf9fa2d422a3bb14ac990b5141c59",
+    "method": "torch.load(weights_only=True, map_location=cpu); assert equal tied output head; omit duplicate proj_out.weight; safetensors save contiguous tensors without dtype change",
+    "torch": "2.15.0",
+    "tensor_elements": 763857920
+  }
+}

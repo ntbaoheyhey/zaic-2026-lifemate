@@ -1,0 +1,175 @@
+{
+  "session": "A",
+  "time": "2026-11-14T20:24:21.586628+07:00",
+  "checkpoint": "F4-c6188",
+  "arm": "F4",
+  "sources_seen": 6188,
+  "metric": "public_file_validated",
+  "value": true,
+  "timeouts": 0,
+  "empty": 34,
+  "ask_missing_info_last": 95,
+  "asr": "W-PL",
+  "asr_epoch": 4,
+  "asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+  "watchdog": 50,
+  "job": "v25a-f4-0163eab2c0-both-01",
+  "samples": 634,
+  "file": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.jsonl",
+  "sha256": "739e6c3e5a6429e3451946691cee584a87aa0c8857b3c406b1b45983bcf9a3fb",
+  "kit_validation_exit": 0,
+  "batch_all_sample_clips": true,
+  "public_score": null,
+  "at_30": {
+    "watchdog": 30,
+    "timeouts_or_over_budget": 23,
+    "public_score": null,
+    "method": "Trace duration diagnostic; no public labels"
+  },
+  "C_diff_vs_BEST": {
+    "samples": 634,
+    "identical_pct": 45.8991,
+    "empties": 34,
+    "asks": 95,
+    "reference_empties": 53,
+    "empty_to_nonempty": 22,
+    "nonempty_to_empty": 3,
+    "mean_calls": 2.298107,
+    "by_group": {
+      "new_apps": {
+        "samples": 410,
+        "identical_pct": 43.6585,
+        "empties": 19,
+        "asks": 52,
+        "reference_empties": 32,
+        "empty_to_nonempty": 15,
+        "nonempty_to_empty": 2,
+        "mean_calls": 2.102439
+      },
+      "old_apps_only": {
+        "samples": 224,
+        "identical_pct": 50.0,
+        "empties": 15,
+        "asks": 43,
+        "reference_empties": 21,
+        "empty_to_nonempty": 7,
+        "nonempty_to_empty": 1,
+        "mean_calls": 2.65625
+      }
+    },
+    "file": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.jsonl",
+    "sha256": "739e6c3e5a6429e3451946691cee584a87aa0c8857b3c406b1b45983bcf9a3fb",
+    "vs": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+    "time": "2026-11-14T13:26:52.587887+00:00",
+    "leak_check": "pass",
+    "scope": "Aggregate label-free analysis; not a training artifact",
+    "kit_validation": "634 lines checked, 0 schema errors",
+    "parent": {
+      "file": "outputs/public/v23-f4-seg1-alpha1-wpm-e4-public.jsonl",
+      "sha256": "f2e9852bf9874af6e5ff643b30543c2a4f4685249efbaf819af9a8f0526ba7e7",
+      "samples": 634,
+      "identical_pct": 42.5868,
+      "empties": 34,
+      "asks": 95,
+      "reference_empties": 39,
+      "empty_to_nonempty": 8,
+      "nonempty_to_empty": 3,
+      "mean_calls": 2.298107,
+      "by_group": {
+        "new_apps": {
+          "samples": 410,
+          "identical_pct": 36.3415,
+          "empties": 19,
+          "asks": 52,
+          "reference_empties": 21,
+          "empty_to_nonempty": 5,
+          "nonempty_to_empty": 3,
+          "mean_calls": 2.102439
+        },
+        "old_apps_only": {
+          "samples": 224,
+          "identical_pct": 54.0179,
+          "empties": 15,
+          "asks": 43,
+          "reference_empties": 18,
+          "empty_to_nonempty": 3,
+          "nonempty_to_empty": 0,
+          "mean_calls": 2.65625
+        }
+      }
+    },
+    "over_30s": 23,
+    "timing_scope": "Pinned T4 source traces; not RTX5090 measurement",
+    "scored_comparisons": [
+      {
+        "file": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+        "identical_pct": 45.8991
+      },
+      {
+        "file": "outputs/public/v22-review/v22-r1-alpha1-public.jsonl",
+        "identical_pct": 26.0252
+      },
+      {
+        "file": "outputs/public/v22-review/v22-c2-c480-alpha1-public.jsonl",
+        "identical_pct": 26.0252
+      },
+      {
+        "file": "outputs/public/v22-review/v22-i22-alpha1-public.jsonl",
+        "identical_pct": 24.6057
+      },
+      {
+        "file": "outputs/public/v22-c2-c960-alpha1-public.jsonl",
+        "identical_pct": 29.1798
+      },
+      {
+        "file": "outputs/public/v22-c2-c720-alpha1-public.jsonl",
+        "identical_pct": 28.3912
+      },
+      {
+        "file": "outputs/public/v22-c2-c720-alpha0.7-public.jsonl",
+        "identical_pct": 25.5521
+      },
+      {
+        "file": "outputs/public/v22-c2-c1178-alpha1-public.jsonl",
+        "identical_pct": 29.3375
+      },
+      {
+        "file": "outputs/public/v23-c2-c1178-alpha1-wpm-e6-public.jsonl",
+        "identical_pct": 36.2776
+      },
+      {
+        "file": "outputs/public/v23-c2-c1178-alpha1-wpl-public.jsonl",
+        "identical_pct": 40.3785
+      },
+      {
+        "file": "outputs/public/v23-f5-seg1-alpha1-wpm-e4-public.jsonl",
+        "identical_pct": 36.5931
+      },
+      {
+        "file": "outputs/public/v22-c2-c1178-alpha1-wpm-public.jsonl",
+        "identical_pct": 34.0694
+      },
+      {
+        "file": "outputs/public/v23-c2-c1178-alpha1-wpl-all-public.jsonl",
+        "identical_pct": 49.3691
+      }
+    ],
+    "note": "No identity or empty-count flag; no score inferred.",
+    "max_seconds": 41.668216508000114,
+    "trace_sources": [
+      {
+        "file": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/collected/p0/public.traces.jsonl",
+        "sha256": "85db5f4e3ce8b5a85ef6fc3250bd89e95d09e9a698cca35f81d79684dfdbb2f9",
+        "rows": 317
+      },
+      {
+        "file": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/collected/p1/public.traces.jsonl",
+        "sha256": "aaa175aa54d956fe78038a4540f318d56dd92178e64c456beebccf6da30ce63c",
+        "rows": 317
+      }
+    ],
+    "parent_comparison_scope": "Prior F4-c3216 uses W-PM e4; this parent comparison combines continued LLM training and ASR/inference changes. It does not isolate their contributions.",
+    "scored_comparison_count": 13
+  },
+  "memory_fix_commit": "4166941fc487532b50f068b4171f808f44b58f11"
+}

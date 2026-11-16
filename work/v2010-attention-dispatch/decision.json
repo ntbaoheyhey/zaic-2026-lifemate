@@ -1,0 +1,15 @@
+{
+  "time": "2026-11-12T05:12:12.488129+07:00",
+  "hypothesis": "Unintended GQA math fallback makes current training exceed G3 budget",
+  "status": "REFUTED_FOR_CURRENT_CODE",
+  "evidence": [
+    "scripts/v20_g0_cuda.py:164",
+    "scripts/p2_training_runtime.py:efficient_attention",
+    "src/lifemate/cuda_attention.py:memory_efficient_sdpa",
+    "kaggle/jobs/v20-s3-seg01-r02/plan.local.json"
+  ],
+  "sealed_train_sha256": "81b61d6459cebca4335e4a0dd6666026ddb69e3b700f5f5f0990e64957408737",
+  "sealed_inference_sha256": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+  "decision": "Current training and inference explicitly repeat KV heads,disable native GQA,and permit only EFFICIENT_ATTENTION. No fallback repair or GPU pilot. Latest PyTorch2.15 docs additionally support GQA in memory-efficient attention. No speed gain measured.",
+  "new_gpu_hours": 0
+}

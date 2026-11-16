@@ -1,0 +1,69 @@
+{
+  "time": "2026-11-07T06:50:26+07:00",
+  "state": "active_wait_review",
+  "current_ticket": "T048 measured. ARCH reviewing terminal evidence after user wake.",
+  "remote_eng_jobs": 0,
+  "local_watch_pid": 21800,
+  "exec_session_id": 98196,
+  "watch_checkpoint_by": "2026-11-07T07:20:26+07:00",
+  "terminal_handoff": "outputs/v13-eng/t048-terminal-inspection-01/HANDOFF.md",
+  "terminal_commit": "f908604988f5586a35ccc0ca0142580b51f7f769",
+  "pr_verification": "outputs/v13-eng/t048-terminal-inspection-01/pr7-terminal-verified.json",
+  "user_notified_arch_needed": true,
+  "arch_wake_policy": "User alone may wake ARCH; no app/thread message or schedule activation by ENG",
+  "next": "Read independent T048 decision and execute the approved follow-up scope.",
+  "local_watch_state": "active",
+  "arch_heartbeat_older_than_3h": false,
+  "watch_script": "outputs/v13-eng/t048-terminal-inspection-01/watch-eng-inbox.py",
+  "last_monitor_receipt": "outputs/v13-eng/t048-terminal-inspection-01/monitor-check-20261107T033514.json",
+  "last_local_checkpoint": {
+    "time": "2026-11-07T05:32:19+07:00",
+    "inbox_pending": 0,
+    "open_tickets": {
+      "T-027": {
+        "stage": "running",
+        "owner": "ENG",
+        "launch_approved": false
+      },
+      "T-048": {
+        "stage": "measured",
+        "owner": "ENG",
+        "launch_approved": true
+      },
+      "T-028": {
+        "stage": "running",
+        "owner": "ENG",
+        "launch_approved": false
+      },
+      "T-014": {
+        "stage": "running",
+        "owner": "ENG",
+        "launch_approved": false
+      }
+    },
+    "open_claims": [
+      {
+        "account": "acc5",
+        "session": "unknown",
+        "job": "observed-notebook-zaic26-plannerfit",
+        "status": "running"
+      }
+    ],
+    "disk_free_gib": 192.67,
+    "watcher_alive": true,
+    "arch_state": "paused",
+    "arch_last_heartbeat": "2026-11-06T23:24:10+07:00",
+    "automations": {
+      "lifemate-v13-eng-hourly-work": "ACTIVE",
+      "lifemate-v13-arch-hourly": "PAUSED"
+    }
+  },
+  "last_hourly_check": "2026-11-07T05:34:22+07:00",
+  "last_hourly_result": "No new ENG inbox item or ticket approval. Existing local watcher active. ARCH remains paused by user.",
+  "last_watch_completed": {
+    "pid": 71399,
+    "exec_session_id": 36151,
+    "exit_code": 0,
+    "reason": "New ENG inbox message received"
+  }
+}

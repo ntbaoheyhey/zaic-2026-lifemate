@@ -1,0 +1,107 @@
+{
+  "time": "2026-11-11T13:36:44.018506+07:00",
+  "job": "v20-i04-ddp-b-01",
+  "exact_deadline_reproduction": {
+    "declared_seconds": 9000,
+    "expected_wait_seconds": 8960,
+    "recorded_wait_seconds": 4820,
+    "historical_preflight_false_positive": "Accepted any0<timeout<=9000 and the metadata label; did not require the effective deadline.",
+    "recorded_expression_failure": "Expected 8960, received 4820",
+    "future_in_memory_expression_pass": true,
+    "submitted_notebook_unchanged": true
+  },
+  "stall_boundary": {
+    "last_completed_attempt": 276,
+    "last_record_seconds_since_train_start": 4460.032016494,
+    "next_attempt": 277,
+    "next_rows": [
+      {
+        "rank": 0,
+        "source": "train_0422",
+        "tokens": 8601,
+        "assistant_tokens": 413,
+        "prior_completed_exposures": [
+          {
+            "attempt": 1,
+            "epoch": 1,
+            "skipped": true
+          },
+          {
+            "attempt": 56,
+            "epoch": 2,
+            "skipped": false
+          },
+          {
+            "attempt": 143,
+            "epoch": 3,
+            "skipped": false
+          },
+          {
+            "attempt": 163,
+            "epoch": 4,
+            "skipped": false
+          },
+          {
+            "attempt": 229,
+            "epoch": 5,
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "rank": 1,
+        "source": "train_1155",
+        "tokens": 5236,
+        "assistant_tokens": 394,
+        "prior_completed_exposures": [
+          {
+            "attempt": 36,
+            "epoch": 1,
+            "skipped": false
+          },
+          {
+            "attempt": 85,
+            "epoch": 2,
+            "skipped": false
+          },
+          {
+            "attempt": 110,
+            "epoch": 3,
+            "skipped": false
+          },
+          {
+            "attempt": 192,
+            "epoch": 4,
+            "skipped": false
+          },
+          {
+            "attempt": 235,
+            "epoch": 5,
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "rank0_last_enqueued": 6640,
+    "rank1_first_timed_out": 6641,
+    "rank1_last_enqueued": 6660,
+    "log_has_rank0_traceback": false,
+    "causality": "Unknown. Prior successful exposures weaken a deterministic malformed-row explanation; they do not exclude a state-dependent CUDA, backward, communication or host stall."
+  },
+  "budget": {
+    "original_cap_gpu_hours": 2.5,
+    "spent_gpu_hours": 1.3447666666666667,
+    "remaining_gpu_hours": 1.1552333333333333,
+    "remaining_seconds": 4158.84,
+    "existing_ddp_eval_reserve_seconds": 2400,
+    "existing_worker_margin_seconds": 100,
+    "optimistic_training_upper_seconds_before_setup": 1658.8400000000001,
+    "checkpoint_recoverable": false
+  },
+  "decision": "Do not relaunch I04 on the outer-timeout repair alone. Preserve all saved evidence and the original budget. A new causal repair and feasible full-panel plan are still required; G0/G1 remain blocked.",
+  "evidence_sha256": {
+    "kaggle/jobs/v20-i04-ddp-b-01/kernel/notebook.ipynb": "53cbfd33622cce416629ae7111aa0694a76015caa79b1161018522ac3fbb9e2b",
+    "outputs/kaggle/v20-i04-ddp-b-01/collected/training.log": "df0a29802447372e08b8684285add07c981f529111e29de9b158a4d0ee6feae3",
+    "outputs/kaggle/v20-i04-ddp-b-01/collected/fit/steps.jsonl": "de9f8187b3ba3d84c87e7c15d72a77482e3575c1192522af2c65a25804d01aff"
+  }
+}

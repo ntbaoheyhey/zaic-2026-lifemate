@@ -1,0 +1,24 @@
+/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps/peft/tuners/tuners_utils.py:693: UserWarning: Model with `tie_word_embeddings=True` and the tied_target_modules=['lm_head'] are part of the adapter. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. See for example https://github.com/huggingface/peft/issues/2018.
+  warnings.warn(
+/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps/peft/utils/save_and_load.py:270: UserWarning: Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.
+  warnings.warn("Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.")
+/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps/peft/tuners/tuners_utils.py:693: UserWarning: Model with `tie_word_embeddings=True` and the tied_target_modules=['lm_head', 'lm_head'] are part of the adapter. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. See for example https://github.com/huggingface/peft/issues/2018.
+  warnings.warn(
+base_model.model.model.layers.0.self_attn.q_proj base True True
+default A True B True delta True True torch.float32
+soup_1 A False B False delta False True torch.float32
+base_model.model.model.layers.0.self_attn.v_proj base True True
+default A True B True delta True True torch.float32
+soup_1 A False B False delta False True torch.float32
+base_model.model.lm_head base True True
+default A True B True delta True True torch.float32
+soup_1 A False B False delta False True torch.float32
+model.layers.0.self_attn.q_proj.weight default merged_diff 0 max 0.0
+model.layers.0.self_attn.q_proj.weight soup_1 merged_diff 375 max 0.000244140625
+model.layers.0.self_attn.q_proj.weight avg_diff 241
+model.layers.0.self_attn.v_proj.weight default merged_diff 0 max 0.0
+model.layers.0.self_attn.v_proj.weight soup_1 merged_diff 207 max 0.000244140625
+model.layers.0.self_attn.v_proj.weight avg_diff 157
+lm_head.weight default merged_diff 0 max 0.0
+lm_head.weight soup_1 merged_diff 819 max 0.000244140625
+lm_head.weight avg_diff 556

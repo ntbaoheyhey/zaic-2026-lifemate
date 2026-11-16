@@ -1,0 +1,130 @@
+{
+  "time": "2026-11-16T16:48:35.716698+07:00",
+  "status": "SOURCE_BOUND_AWAIT_CAP_ACCOUNT_AND_SEPARATE_CHECKER",
+  "candidate": "s81",
+  "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "source_release_sha256": "f8c8bba3b8c156d5f2026ae6c7c428acd7ea91d1dfb49ea8365f93f10662a76b",
+  "payload_sha256": "2cdcf8f06e8472f8060ae5e516670ccfc6a789831881c6d09ed75b666f186a7f",
+  "reference_public_sha256": "a612908970a594acb4a364d640ead77791c9fa578379ced2e411b7c72965cc54",
+  "public_delivery_checker_sha256": "c2f716bdbb1a82e9fcfb32970922c513ebc4856de056c2a48a9d702f437bf0e3",
+  "export_checker_sha256": "13dcf6a04ba4d319cb8ccb0900b6709225dca8ee27a8608dc8dcb47fb6dc28f7",
+  "export_release_sha256": "ca8631bb7d93837109002dccaa40e6693b5ba1161c202c48ab1e385816d8eb2e",
+  "jobs": [
+    {
+      "candidate": "s81",
+      "job": "v27b-s81-p50-p0-01",
+      "mode": "p50",
+      "shard": 0,
+      "seconds": 50,
+      "attempt": 1,
+      "account": null,
+      "launch_prerequisites": [
+        "actual checked public output",
+        "actual checked export metadata",
+        "independent source/plan checker",
+        "fresh private access, full inventory and quota admission"
+      ],
+      "reference_public_job": "v27b-s81-public-01",
+      "export_job": "v27b-s81-merge-01",
+      "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+      "selection": "First attempt; no output-similarity reselection",
+      "public_score_required_before_parity": false,
+      "template_sha256": "8827cfe3e3d30cb516e3320597c9467a658805ce61010110fe07b95dce24ce2a"
+    },
+    {
+      "candidate": "s81",
+      "job": "v27b-s81-p50-p1-01",
+      "mode": "p50",
+      "shard": 1,
+      "seconds": 50,
+      "attempt": 1,
+      "account": null,
+      "launch_prerequisites": [
+        "actual checked public output",
+        "actual checked export metadata",
+        "independent source/plan checker",
+        "fresh private access, full inventory and quota admission"
+      ],
+      "reference_public_job": "v27b-s81-public-01",
+      "export_job": "v27b-s81-merge-01",
+      "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+      "selection": "First attempt; no output-similarity reselection",
+      "public_score_required_before_parity": false,
+      "template_sha256": "81b92f3490a974dbf7ce800e8efae843b0518b4ea12001b472c142330a0acd74"
+    },
+    {
+      "candidate": "s81",
+      "job": "v27b-s81-p30-p0-01",
+      "mode": "p30",
+      "shard": 0,
+      "seconds": 30,
+      "attempt": 1,
+      "account": null,
+      "launch_prerequisites": [
+        "actual checked public output",
+        "actual checked export metadata",
+        "independent source/plan checker",
+        "fresh private access, full inventory and quota admission"
+      ],
+      "reference_public_job": "v27b-s81-public-01",
+      "export_job": "v27b-s81-merge-01",
+      "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+      "selection": "First attempt; no output-similarity reselection",
+      "public_score_required_before_parity": false,
+      "template_sha256": "239dabfbee157ca6e0d5b0246fe2a503b18e1ce66fdfac0b155bcf946f94740e"
+    },
+    {
+      "candidate": "s81",
+      "job": "v27b-s81-p30-p1-01",
+      "mode": "p30",
+      "shard": 1,
+      "seconds": 30,
+      "attempt": 1,
+      "account": null,
+      "launch_prerequisites": [
+        "actual checked public output",
+        "actual checked export metadata",
+        "independent source/plan checker",
+        "fresh private access, full inventory and quota admission"
+      ],
+      "reference_public_job": "v27b-s81-public-01",
+      "export_job": "v27b-s81-merge-01",
+      "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+      "selection": "First attempt; no output-similarity reselection",
+      "public_score_required_before_parity": false,
+      "template_sha256": "dfb0085f4cf0a5767215be1e7d2751cad4a37eff61f28d84fe459a66d8f44e22"
+    },
+    {
+      "candidate": "s81",
+      "job": "v27b-s81-notebook-p0-01",
+      "mode": "notebook",
+      "shard": 0,
+      "seconds": 50,
+      "attempt": 1,
+      "account": null,
+      "launch_prerequisites": [
+        "actual checked public output",
+        "actual checked export metadata",
+        "independent source/plan checker",
+        "fresh private access, full inventory and quota admission"
+      ],
+      "reference_public_job": "v27b-s81-public-01",
+      "export_job": "v27b-s81-merge-01",
+      "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+      "selection": "First attempt; no output-similarity reselection",
+      "public_score_required_before_parity": false,
+      "template_sha256": "a867dab4e29618a3852b437840b77ed6e3e2ca21e2b335405efd6ab2fff45d63"
+    }
+  ],
+  "datasets": [
+    "doanemily/v23b-f5-c1646-wpm-all-public-01-input",
+    "hangnguyen12345/v23a-f5-seg1-c00001646-first-742ac441-p0-01-input",
+    "hoangnapham/v23a-f5-seg1-c00001646-first-742ac441-p1-01-input"
+  ],
+  "kernels": [
+    "hoangnapham/zaic26-v27b-s81-merge-01"
+  ],
+  "GPU_started": false,
+  "models_downloaded": false
+}

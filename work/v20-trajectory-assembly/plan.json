@@ -1,0 +1,20 @@
+{
+  "time": "2026-11-11T05:44:18.696854+07:00",
+  "decision": "This can change G2 training eligibility and incorporation of the active trajectory200 output.",
+  "existing_script": "scripts/v20_assemble_g2.py supports repeated --teacher; no code change required.",
+  "requires": "Terminal collection plus immutable input pins and the unchanged state/replay/no-extra-write verifier; new verdict g2c_eligible must match accepted records.",
+  "programs": [
+    "outputs/handoff/v20/g2-manifest-01",
+    "outputs/handoff/v20/g2-dependency50-01"
+  ],
+  "wordings": [
+    "outputs/handoff/v20/g2-wording-01-verdict"
+  ],
+  "teachers": [
+    "outputs/handoff/v20/g2-teacher-pilot-02-verdict",
+    "outputs/handoff/v20/g2-trajectories-01-verdict"
+  ],
+  "output": "outputs/handoff/v20/g2-accepted-assembly-02",
+  "preserve": "All existing5197 rows and prior artifacts; do not rerun program generation,wording audits or old trajectory verification. New assembly deduplicates identical training rows.",
+  "launch_authorized": false
+}

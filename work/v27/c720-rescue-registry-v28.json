@@ -1,0 +1,41 @@
+{
+  "version": "v28",
+  "registered_at": "2026-11-16T10:09:13.360297+07:00",
+  "authority_md5": "2c5b6e8a1f5cf20bac7804c420bb052a",
+  "registered_before_new_c720_results_seen": true,
+  "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+  "selection_rule": "First attempt counts. Rescue replaces it only after separate checker infrastructure classification; never select by output similarity.",
+  "infrastructure_classes": [
+    "model_unavailable after restart-cap exhaustion",
+    "Kaggle ERROR/no output",
+    "kernel crash",
+    "more than 3 hard-timeout strict call prefixes at 50 seconds"
+  ],
+  "same_source_and_inputs_except_job_id": true,
+  "max_attempts_per_rescue": 1,
+  "launch_deadline": "2026-11-16T11:30:00+07:00",
+  "finish_by": "2026-11-16T14:30:00+07:00",
+  "physical_gpu_hours": 6.0,
+  "reserve_hours": 1.0,
+  "account_preference": [
+    "acc21",
+    "acc18",
+    "acc16",
+    "acc2"
+  ],
+  "pairs": [
+    {
+      "primary": "v27b-c720-p50-p0-01",
+      "rescue": "v27b-c720-p50-p0-02"
+    },
+    {
+      "primary": "v27b-c720-p50-p1-01",
+      "rescue": "v27b-c720-p50-p1-02"
+    },
+    {
+      "primary": "v27b-c720-notebook-p0-01",
+      "rescue": "v27b-c720-notebook-p0-02"
+    }
+  ],
+  "p30_rescues": []
+}

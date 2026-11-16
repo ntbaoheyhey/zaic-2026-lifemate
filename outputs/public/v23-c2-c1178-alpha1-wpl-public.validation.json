@@ -1,0 +1,30 @@
+{
+  "status": "READY_FOR_USER_UPLOAD",
+  "samples": 634,
+  "empty": 59,
+  "timeouts": 0,
+  "watchdog": 50,
+  "asr": "W-PL",
+  "asr_kind": "whisper",
+  "batch_all_sample_clips": true,
+  "sha256": "99a58c8a97eb46003c799354140c51a60d9a5712f7027f57825e377120e94d2c",
+  "kit_validation_exit": 0,
+  "source_evidence": [
+    {
+      "predictions_sha256": "9011ac816eebd2de06d6f340efd374492657d43ff64ff31d18923ecdf8fcc799",
+      "traces_sha256": "8e68e87d8f91adc097fba241e2d0c8c1aa37689e914166acbdbd7316c7059069"
+    },
+    {
+      "predictions_sha256": "3cc5f92c6a10bd06d1ded28d34c6e94625ad5d8a48329c73d7747b32fd2ce4a8",
+      "traces_sha256": "a4681944950b43e52ebac1dec09bc3dec7a9fe8d703b082c91bb2551c1d2e4df"
+    }
+  ],
+  "public_score": null,
+  "execution_error_samples": 2,
+  "cuda_oom_samples": 2,
+  "completed_samples": 632,
+  "timing_caveat": "Two T4 CUDA OOM samples did not complete LLM inference. Total T4/2.5 is a conditional estimate, not complete A30 compliance. ASR T4/2.5 plus same-sample unscaled LLM/tool time reaches 36.81127426 seconds including overhead.",
+  "runtime_status": "KIT_VALID_WITH_2_T4_OOM",
+  "user_notified_at": "2026-11-13T23:48:16.214763+07:00",
+  "score_requested_at": "2026-11-13T23:48:16.214763+07:00"
+}

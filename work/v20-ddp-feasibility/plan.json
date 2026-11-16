@@ -1,0 +1,7 @@
+{
+  "time": "2026-11-11T04:16:36.405278+07:00",
+  "decision": "This can change G1 training execution strategy if single-device memory permits data parallelism;the measured sequential layer-sharded A setup misses the11h target.",
+  "scope": "Read current placement,existing parameter/module inventory and official distributed-training documentation;no model loading or rerun.",
+  "output": "work/v20-ddp-feasibility/decision.json",
+  "gate_impact": "Keep G0/G1 gates and pendingB03 exception unchanged;do not infer T4 fit or speed from paper hardware."
+}

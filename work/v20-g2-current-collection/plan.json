@@ -1,0 +1,33 @@
+{
+  "time": "2026-11-11T04:29:41.831384+07:00",
+  "decision": "This can change eligibility of outputs from the two running G2 jobs.",
+  "records": [
+    {
+      "job": "v20-g2-wording-intent-01",
+      "fixed_slots": 50,
+      "local_input": "outputs/handoff/v20/g2-wording-intent-01/requests.json",
+      "local_input_sha256": "8709f33e602aad51140216ae0a3b84c6a2aac335b07462c1569f20d36db66d83",
+      "preflight": "outputs/handoff/v20/g2-wording-intent-01/preflight.json",
+      "remote_attempts": "outputs/kaggle/v20-g2-wording-intent-01/collected/pilot/attempts.jsonl",
+      "remote_provenance": "outputs/kaggle/v20-g2-wording-intent-01/collected/input-provenance.json",
+      "verification_output": "outputs/handoff/v20/g2-wording-intent-01-verdict",
+      "collector": "scripts/v20_wording.py collect",
+      "rule": "Exact locks and fixed hash-selected manual18/20;exclude known bad;otherwise quarantine all"
+    },
+    {
+      "job": "v20-g2-trajectories-01",
+      "fixed_slots": 200,
+      "local_input": "outputs/handoff/v20/g2-trajectories-01/reference.local.json",
+      "local_input_sha256": "bf62b7b6a1a3ba3223b9e8c40cfee7d68bea28bb8a23434fa4e109ab27c0e46e",
+      "preflight": "outputs/handoff/v20/g2-trajectories-01/preflight.json",
+      "remote_attempts": "outputs/kaggle/v20-g2-trajectories-01/collected/pilot/attempts.jsonl",
+      "remote_provenance": "outputs/kaggle/v20-g2-trajectories-01/collected/input-provenance.json",
+      "verification_output": "outputs/handoff/v20/g2-trajectories-01-verdict",
+      "collector": "scripts/v20_teacher.py collect",
+      "rule": "Existing exact state hash,replay and no unrequested writes;keep only accepted trajectories"
+    }
+  ],
+  "collection": "Use existing work/v20/collect.py only after terminal status and if no collection receipt;download no weights.",
+  "provenance": "Compare every remote input pin against the preregistered preflight before using outputs.",
+  "assembly": "Existing accepted5197rows remain intact;append through a new assembly only after accepted new results;no G3 freeze."
+}

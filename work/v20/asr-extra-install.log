@@ -1,0 +1,33 @@
+Collecting torch==2.15.0
+  Using cached torch-2.15.0-cp311-cp311-macosx_14_0_arm64.whl.metadata (36 kB)
+Collecting sherpa-onnx
+  Downloading sherpa_onnx-2.0.1-cp311-cp311-macosx_11_0_arm64.whl.metadata (59 kB)
+Requirement already satisfied: sentencepiece in ./work/v20/asr-venv/lib/python3.11/site-packages (0.2.2)
+Requirement already satisfied: filelock in ./work/v20/asr-venv/lib/python3.11/site-packages (from torch==2.15.0) (4.2.6)
+Requirement already satisfied: typing-extensions>=4.13.0 in ./work/v20/asr-venv/lib/python3.11/site-packages (from torch==2.15.0) (4.16.0)
+Requirement already satisfied: setuptools>=77.0.3 in ./work/v20/asr-venv/lib/python3.11/site-packages (from torch==2.15.0) (84.0.0)
+Collecting sympy>=1.13.3 (from torch==2.15.0)
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch==2.15.0)
+  Using cached networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Requirement already satisfied: jinja2 in ./work/v20/asr-venv/lib/python3.11/site-packages (from torch==2.15.0) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in ./work/v20/asr-venv/lib/python3.11/site-packages (from torch==2.15.0) (2026.9.0)
+Collecting sherpa-onnx-core==2.0.1 (from sherpa-onnx)
+  Downloading sherpa_onnx_core-2.0.1-py3-none-macosx_11_0_arm64.whl.metadata (517 bytes)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.15.0)
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in ./work/v20/asr-venv/lib/python3.11/site-packages (from jinja2->torch==2.15.0) (3.0.4)
+Using cached torch-2.15.0-cp311-cp311-macosx_14_0_arm64.whl (138.5 MB)
+Downloading sherpa_onnx-2.0.1-cp311-cp311-macosx_11_0_arm64.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 6.4 MB/s  0:00:00
+Downloading sherpa_onnx_core-2.0.1-py3-none-macosx_11_0_arm64.whl (9.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.5/9.5 MB 6.1 MB/s  0:00:01
+Using cached networkx-3.6.1-py3-none-any.whl (2.1 MB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Installing collected packages: sherpa-onnx-core, mpmath, sympy, sherpa-onnx, networkx, torch
+
+Successfully installed mpmath-1.3.0 networkx-3.6.1 sherpa-onnx-2.0.1 sherpa-onnx-core-2.0.1 sympy-1.14.0 torch-2.15.0
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: /Users/bao/Documents/ChatGPT/zaic/work/v20/asr-venv/bin/python -m pip install --upgrade pip

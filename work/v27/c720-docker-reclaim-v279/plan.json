@@ -1,0 +1,19 @@
+{
+  "time": "2026-11-16T08:21:35.016047+07:00",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--network",
+    "none",
+    "--privileged",
+    "--pid=host",
+    "docker/desktop-reclaim-space@sha256:8b26e45c51632fd78131f3bddca76122bebc1dd8376f16dd26f769c7f33121fd"
+  ],
+  "helper_digest": "sha256:8b26e45c51632fd78131f3bddca76122bebc1dd8376f16dd26f769c7f33121fd",
+  "before_sha256": "2f0c214c9d41bb21d25fac0029c19b129242a61c3e89f3d7f07e2076395b5e2f",
+  "helper_inspect_sha256": "292516ad35d602d53daf4c10e99887e585549611f6e0de8247254698381a1196",
+  "official_doc": "work/v27/docs/docker-mac-disk-c720.html",
+  "official_doc_sha256": "ec7e9a19caa70b20cd45b36aab6564897fbb362c62075b4e08442f544568d8db",
+  "purpose": "Discard already-unused Docker VM filesystem blocks; no files/images removed."
+}

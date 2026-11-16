@@ -1,0 +1,40 @@
+{
+  "time": "2026-11-12T07:00:23.575941+07:00",
+  "status": "NO_NEW_BASE_PILOT",
+  "decision": "Keep active S3/I18/I20. No comparable Vietnamese multi-turn evidence justifies another native runtime now. This is a priority decision,not a measured model failure.",
+  "sources": [
+    {
+      "id": "v2010-ministral3-report-v1",
+      "title": "Ministral3 report v1",
+      "url": "https://arxiv.org/html/2601.08584v1",
+      "year": 2026,
+      "what it measured": "Tables2/4;sections3.2.2/5.2",
+      "the number": "3B ArenaHard30.5 vs Qwen3-VL4B43.8;WildBench56.8 both;MMMLU65.2 vs Qwen3-4B67.7",
+      "how it transfers to us": "Executed-tool ODPO and reduced verbosity are plausible mechanisms only",
+      "counter-evidence": "No BFCL,Vietnamese,multi-turn state or T4 measurement;VL comparator is not our2507 model."
+    },
+    {
+      "id": "v2010-ministral3-bf16-card",
+      "title": "Official Ministral3-3B BF16 card/config",
+      "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16",
+      "year": 2025,
+      "what it measured": "Unnumbered model architecture table/config",
+      "the number": "Advertised3.4Blanguage+0.4Bvision;26layers;Apache2.0",
+      "how it transfers to us": "Requires distinct native loader/renderer/parser",
+      "counter-evidence": "Rounded count is not exact eligibility;no Vietnamese tool result."
+    },
+    {
+      "id": "v2010-ministral3-release",
+      "title": "Mistral3 official release",
+      "url": "https://mistral.ai/news/mistral-3/",
+      "year": 2025,
+      "what it measured": "Release and licence",
+      "the number": "2December2025;Apache2.0",
+      "how it transfers to us": "Release/licence only",
+      "counter-evidence": "No comparable local tool-use score."
+    }
+  ],
+  "weights_downloaded": false,
+  "exact_parameters_verified": false,
+  "gpu_hours": 0
+}

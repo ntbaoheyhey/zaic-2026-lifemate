@@ -1,0 +1,233 @@
+{
+  "session": "A",
+  "created_at": "2026-11-14T07:51:05.298637+07:00",
+  "authority": "codex-v23-A sectionsA3 andAS.2",
+  "eval_pool": [
+    "acc3",
+    "acc4",
+    "acc6",
+    "acc17"
+  ],
+  "asr": "Read B2A.asr_final at each launch; freeze an identical pair across both shards",
+  "watchdog_seconds": 50,
+  "shard_count": 2,
+  "samples": 634,
+  "jobs": [
+    {
+      "arm": "F4syn",
+      "job": "v23a-f4syn-pilot-continue-01",
+      "training_manifest": "outputs/kaggle/v23a-f4syn-pilot-continue-01/launch/plan.local.json",
+      "plan_sha256": "fae800ec1e3778dedf391e6331e3e68fbf0aeabbcb0b872134f3dd45aefe60a2",
+      "parent_sources": 3216,
+      "first_public_sources": 4656,
+      "also_measure_final": true,
+      "status": "WAITING_FOR_REMOTE_CHECKPOINT_METADATA",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    },
+    {
+      "arm": "F4",
+      "job": "v22a-f4-seg02-r02",
+      "training_manifest": "outputs/kaggle/v22a-f4-seg02-r02/launch/plan.local.json",
+      "plan_sha256": "964ddfb1e76a8837e0640e0cbe5b5052a8c59df5584df2cdd2f2a56e24e12182",
+      "segment2_start_sources": 3216,
+      "select": "first saved epoch_end checkpoint after segment2 start, or first saved checkpoint at least1440 sources after start; no A152/public gate",
+      "fallback_minimum_sources": 4656,
+      "configured_public_checkpoints": [],
+      "status": "WAITING_FOR_REMOTE_CHECKPOINT_METADATA",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    },
+    {
+      "arm": "F3",
+      "job": "v22a-f3-seg02-r02",
+      "training_manifest": "outputs/kaggle/v22a-f3-seg02-r02/launch/plan.local.json",
+      "plan_sha256": "08b0730871200faccc194ad8f8468ac9ae4bab7be4c9063735179eb0cda5667f",
+      "segment2_start_sources": 2328,
+      "select": "first saved epoch_end checkpoint after segment2 start, or first saved checkpoint at least1440 sources after start; no A152/public gate",
+      "fallback_minimum_sources": 3768,
+      "configured_public_checkpoints": [],
+      "status": "WAITING_FOR_REMOTE_CHECKPOINT_METADATA",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    },
+    {
+      "arm": "F5",
+      "job": "v22a-f5-seg02-r02",
+      "training_manifest": "outputs/kaggle/v22a-f5-seg02-r02/launch/plan.local.json",
+      "plan_sha256": "971dbfc30fb2d702bae2e38db3bdef5ef42b02a5d3a88d2ca74bb46634b73eaf",
+      "segment2_start_sources": 1646,
+      "select": "first saved epoch_end checkpoint after segment2 start, or first saved checkpoint at least1440 sources after start; no A152/public gate",
+      "fallback_minimum_sources": 3086,
+      "configured_public_checkpoints": [],
+      "status": "WAITING_FOR_REMOTE_CHECKPOINT_METADATA",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    },
+    {
+      "arm": "F5-seg1",
+      "job": "v22a-f5-fri-seg01-r02",
+      "training_manifest": "kaggle/jobs/v22a-f5-fri-seg01-r02/plan.local.json",
+      "plan_sha256": "0d869686a004c41cceecda6febb5e7de72137454869e5ce2a0fbaf17a539a198",
+      "first_public_sources": 1646,
+      "status": "SCORED_BEST",
+      "authority": "v23-A A1.2, A3 ASR change, section7 idle public queue; current BEST LLM with newly selected ASR",
+      "frozen_inference_source": "work/v23a/f5-seg1-wpl-public/inference-source",
+      "selected_checkpoint": {
+        "checkpoint": "c00001646",
+        "sources_seen": 1646,
+        "epoch_end": false,
+        "training_sha256": "5f75c9e13c4be9f72f58f70ab5a991c1b99e418da8c087ac16aa7e782c3d2121",
+        "resume_receipt_sha256": "1e27e6f56f918c43d258e20c0d7a0b44578c54b0c467585d53783a68b1ae713c",
+        "collection_sha256": "f96f92ae98282782955cbc6b7f93254fd5c3ae242ea04c09ed733b63dbbbd5d0",
+        "collection_status": "ERROR",
+        "selection_rule": "First authorized source-count or epoch-end checkpoint; no metric gate"
+      },
+      "public_file": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+      "public_sha256": "d0ea865071547f5da3501e29685c621901bc7247038d451107d3004a8ebcd2cc",
+      "recorded_at": "2026-11-14T11:02:18.155446+07:00",
+      "public_score": 52.35,
+      "score_receipt": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.score.json"
+    },
+    {
+      "arm": "D1",
+      "job": "v23a-d1-pilot-continue-01",
+      "training_manifest": "outputs/kaggle/v23a-d1-pilot-continue-01/launch/plan.local.json",
+      "plan_sha256": "6165646b46eeb11df9ccc9914a00b310a893ff98c265d111215194ece3030b01",
+      "epoch_end_only": true,
+      "status": "WAITING_FOR_REMOTE_EPOCH_END",
+      "authority": "User09:30 best-D public decision",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    },
+    {
+      "arm": "F5syn",
+      "job": "v23a-f5syn-pilot-continue-01",
+      "training_manifest": "outputs/kaggle/v23a-f5syn-pilot-continue-01/launch/plan.local.json",
+      "plan_sha256": "b9ddf1311635821ce17aab3fa65aa02311f747984e9c2b6ded92367a7b310e7f",
+      "parent_sources": 1646,
+      "first_public_sources": 3086,
+      "also_measure_final": true,
+      "status": "WAITING_FOR_REMOTE_CHECKPOINT_METADATA",
+      "authority": "User09:30 idle-rule F5+SYNTH passed matched pilot; unchanged registered first1440 and final checkpoints",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    }
+  ],
+  "soup": {
+    "parents": [
+      "F4",
+      "F4s"
+    ],
+    "minimum": "both at least one epoch_end checkpoint",
+    "method": "existing uniform interpolation path",
+    "status": "WAITING_FOR_PARENTS",
+    "parent_jobs": [
+      {
+        "arm": "F4",
+        "job": "v22a-f4-seg02-r02",
+        "training_manifest": "outputs/kaggle/v22a-f4-seg02-r02/launch/plan.local.json",
+        "plan_sha256": "964ddfb1e76a8837e0640e0cbe5b5052a8c59df5584df2cdd2f2a56e24e12182",
+        "epoch_end_only": true,
+        "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+      },
+      {
+        "arm": "F4s",
+        "job": "v22a-f4s-seg02-r02",
+        "training_manifest": "outputs/kaggle/v22a-f4s-seg02-r02/launch/plan.local.json",
+        "plan_sha256": "a024d39247a985ea87953c3832cd331e6a1f8bf574f9806c11068a8dfba61be6",
+        "epoch_end_only": true,
+        "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+      }
+    ]
+  },
+  "closed_after_failed_pilot": [
+    "F4w"
+  ],
+  "D_public_runs": {
+    "authorized": true,
+    "rule": "Best D continuation only after an epoch-end checkpoint; user09:30 revision",
+    "selected_arm": "D1"
+  },
+  "remote_output_probe": {
+    "time": "2026-11-14T11:29:10.250426+07:00",
+    "jobs": [
+      {
+        "job": "v23a-f4syn-pilot-continue-01",
+        "files_visible": 0,
+        "checkpoint_metadata": 0,
+        "next_page": false,
+        "weights_downloaded": false
+      },
+      {
+        "job": "v22a-f4-seg02-r02",
+        "files_visible": 0,
+        "checkpoint_metadata": 0,
+        "next_page": false,
+        "weights_downloaded": false
+      },
+      {
+        "job": "v22a-f3-seg02-r02",
+        "files_visible": 0,
+        "checkpoint_metadata": 0,
+        "next_page": false,
+        "weights_downloaded": false
+      },
+      {
+        "job": "v22a-f5-seg02-r02",
+        "files_visible": 0,
+        "checkpoint_metadata": 0,
+        "next_page": false,
+        "weights_downloaded": false
+      },
+      {
+        "job": "v22a-f4s-seg02-r02",
+        "files_visible": 0,
+        "checkpoint_metadata": 0,
+        "next_page": false,
+        "weights_downloaded": false
+      }
+    ],
+    "poll_on_next_scheduled_check": true
+  },
+  "ASR_changed_best_D_probe": {
+    "status": "MEASURED",
+    "arm": "D1",
+    "checkpoint": "D1-c120",
+    "job": "v23a-d1-c120-wplall-a152-01",
+    "selected_asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+    "reason": "Once-only A152 remeasurement after all5036 ASR selection; no ranking gate",
+    "A152_at50": 59.201649958228906,
+    "A152_at30": 56.71626984126983,
+    "empty": 9,
+    "timeouts_at50": 0,
+    "execution_errors": 0,
+    "asr_dev_in_sample": true,
+    "result": "outputs/handoff/v22/v23A-D-best-current-asr-a152-result.json"
+  },
+  "public_scores_required_for_ranking": true,
+  "no_packaging": true,
+  "updated_at": "2026-11-14T11:48:21.154177+07:00",
+  "eval_pairs": [
+    [
+      "acc3",
+      "acc4"
+    ],
+    [
+      "acc6",
+      "acc17"
+    ]
+  ],
+  "secondary_pair_rule": "Prioritize available checkpoints; use bounded pilots until remote checkpoint output exists, then return both accounts to public evaluation.",
+  "secondary_eval_pair": {
+    "accounts": [
+      "acc6",
+      "acc17"
+    ],
+    "temporary_use": "Bounded D2-seed2 and F5-control pilots; return to public evaluation after collection. F5syn exact continuation remains on its pilot account acc8 only after all registered gates pass."
+  },
+  "eval_pair_note": "Primary pair idle now; secondary pair available after bounded D2-seed2 and F5-control pilots. F5syn continues on its own acc8 only after passing.",
+  "future_public_memory_repair": {
+    "commit": "4166941fc487532b50f068b4171f808f44b58f11",
+    "code_sha256": "686c53804952432edce43541849fc700927eaf59b033a1faa2a930877bb7db11",
+    "source_receipt": "work/v23a/public-memoryfix/source-receipt.json",
+    "existing_measurements_preserved": true,
+    "targeted_tests": 4,
+    "targeted_tests_pass": true,
+    "ruff_pass": true
+  }
+}

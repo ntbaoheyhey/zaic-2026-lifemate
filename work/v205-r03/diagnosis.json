@@ -1,0 +1,57 @@
+{
+  "time": "2026-11-11T09:04:37.464617+07:00",
+  "job": "v20-g0-r-03",
+  "failure": "R2 adapter target inventory differs",
+  "expected_modules": 248,
+  "saved_target_modules_count": 12,
+  "saved_target_modules_type": "list",
+  "non_layer_targets": [
+    "up_proj",
+    "gate_proj",
+    "in_proj_b",
+    "v_proj",
+    "in_proj_a",
+    "q_proj",
+    "down_proj",
+    "out_proj",
+    "in_proj_z",
+    "k_proj",
+    "o_proj",
+    "in_proj_qkv"
+  ],
+  "covered_layers": [],
+  "config_keys": [
+    "linear_attn.in_proj_a",
+    "linear_attn.in_proj_b",
+    "linear_attn.in_proj_qkv",
+    "linear_attn.in_proj_z",
+    "linear_attn.out_proj",
+    "mlp.down_proj",
+    "mlp.gate_proj",
+    "mlp.up_proj",
+    "self_attn.k_proj",
+    "self_attn.o_proj",
+    "self_attn.q_proj",
+    "self_attn.v_proj"
+  ],
+  "saved_lora": {
+    "r": 64,
+    "lora_alpha": 128,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "peft_type": "LORA"
+  },
+  "adapter_config_sha256": "bcabe4a6a92896f4cdfaf1a322f2e5686a697b1583c971cdcb8a477125d0879d",
+  "prior_training_completed": "epoch-complete",
+  "optimizer_progress": {
+    "epoch": 1,
+    "cursor": 0,
+    "optimizer_updates": 60,
+    "attempts": 64,
+    "training_seconds": 8098.959685833001,
+    "last_checkpoint_seconds": 8098.959685833001
+  },
+  "remote_error_before_predictions": true,
+  "third_attempt_used": true,
+  "fourth_attempt_authorized": false
+}

@@ -1,0 +1,120 @@
+{
+  "time": "2026-11-12T03:42:49.063559+07:00",
+  "status": "FAIL_MANUAL_PREFERENCE_QUALITY",
+  "accepted": 16,
+  "total": 20,
+  "threshold": 18,
+  "ambiguous_negative_indices": [
+    3,
+    5,
+    10,
+    15
+  ],
+  "audit_sha256": "f4152419a082bdb7176188a283aafb2f5732badc44223860da68cb06c4fdd655",
+  "pairs_sha256": "4786485e2f59c996cee7e1396a5c2f21a070d8cbb1bf539ac636ebfc87eccf32",
+  "rows": [
+    {
+      "id": "i16-train_1372-k2",
+      "accepted": true,
+      "reason": "Incomplete requested locations: the second recipient is omitted."
+    },
+    {
+      "id": "i16-train_1169-k1",
+      "accepted": true,
+      "reason": "Unsupported workout type is invented instead of clarification."
+    },
+    {
+      "id": "i16-train_1331-k1",
+      "accepted": true,
+      "reason": "Savings term is two months instead of the history-grounded three."
+    },
+    {
+      "id": "i16-train_0751-k1",
+      "accepted": false,
+      "reason": "Ambiguous negative: notification wording differs but preserves the requested message and transfer."
+    },
+    {
+      "id": "i16-train_0654-k3",
+      "accepted": true,
+      "reason": "Transfer amount is invented instead of requesting the missing amount."
+    },
+    {
+      "id": "i16-train_0618-k4",
+      "accepted": false,
+      "reason": "Ambiguous negative: reminder wording differs; same requested activity and timestamp."
+    },
+    {
+      "id": "i16-train_0509-k1",
+      "accepted": true,
+      "reason": "Contact lookup returns empty and the requested phone call is omitted."
+    },
+    {
+      "id": "i16-train_0699-k1",
+      "accepted": true,
+      "reason": "Wrong phone digits are written; notification also changes speaker meaning."
+    },
+    {
+      "id": "i16-train_1372-k3",
+      "accepted": true,
+      "reason": "Both writes complete but an unnecessary forecast read is added; valid efficiency preference only."
+    },
+    {
+      "id": "i16-train_0654-k4",
+      "accepted": true,
+      "reason": "Transfer amount is invented instead of requesting the missing amount."
+    },
+    {
+      "id": "i16-train_1629-k1",
+      "accepted": false,
+      "reason": "Ambiguous negative: merchant alias and program name resolve to identical voucher and point balance; narrower read is valid."
+    },
+    {
+      "id": "i16-train_1533-k4",
+      "accepted": true,
+      "reason": "Rehearsal time is guessed without reading the interview schedule."
+    },
+    {
+      "id": "i16-train_1462-k1",
+      "accepted": true,
+      "reason": "Creates another note instead of appending the requested branch to the existing note."
+    },
+    {
+      "id": "i16-train_1264-k4",
+      "accepted": true,
+      "reason": "Logs the wrong medication schedule instead of the history-grounded calcium schedule."
+    },
+    {
+      "id": "i16-train_0428-k4",
+      "accepted": true,
+      "reason": "Unsupported train booking is replaced with an unrequested calendar write."
+    },
+    {
+      "id": "i16-train_1278-k1",
+      "accepted": false,
+      "reason": "Ambiguous negative: commutative multiplication has the same operands and numerical result."
+    },
+    {
+      "id": "i16-train_1408-k2",
+      "accepted": true,
+      "reason": "Invents medication identity and uses incorrect intake/reminder times."
+    },
+    {
+      "id": "i16-train_1686-k3",
+      "accepted": true,
+      "reason": "Executes a revoked and irrelevant contacts lookup after the request correction."
+    },
+    {
+      "id": "i16-train_1405-k3",
+      "accepted": true,
+      "reason": "Uses millimeters instead of the requested meters."
+    },
+    {
+      "id": "i16-train_0428-k3",
+      "accepted": true,
+      "reason": "Unsupported train booking is replaced with two unrequested calendar writes."
+    }
+  ],
+  "gpu_hours": 0,
+  "training_eligible": false,
+  "decision": "Quarantine all142 original pairs. Exact replay/score failure is insufficient to establish a meaningful behavior preference. Any structural-witness filter is a distinct preregistered pilot;do not resample this audit."
+}

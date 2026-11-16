@@ -1,0 +1,63 @@
+{
+  "time": "2026-11-15T20:39:05.507025+07:00",
+  "status": "PREPARED_AWAIT_SCHEDULED_FREEZE_AND_C2",
+  "commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "source_commit": "17eec84a224f483098595f5c8980c68b47afcb65",
+  "freeze_due": "2026-11-15T21:00:00+07:00",
+  "code_frozen": false,
+  "flag_names": [
+    "recover_empty_search",
+    "date_table",
+    "untranslated_fallback"
+  ],
+  "per_model_default_configs": {
+    "F4-final": {
+      "recover_empty_search": true,
+      "date_table": false,
+      "untranslated_fallback": false,
+      "max_recovery_calls": 3
+    },
+    "F5-final": {
+      "recover_empty_search": true,
+      "date_table": false,
+      "untranslated_fallback": false,
+      "max_recovery_calls": 3
+    },
+    "G1": {
+      "recover_empty_search": true,
+      "date_table": true,
+      "untranslated_fallback": false,
+      "max_recovery_calls": 3
+    }
+  },
+  "default_config": {
+    "recover_empty_search": true,
+    "date_table": true,
+    "untranslated_fallback": false,
+    "max_recovery_calls": 3
+  },
+  "controller_source_sha256": {
+    "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+    "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+    "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+    "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+    "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+  },
+  "packaging_source_sha256": {
+    "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+    "src/lifemate/native_agent.py": "b025690dd6d8e616d4c9479da632220018a75bc21c1e91659d1b22574449229b",
+    "src/lifemate/pipeline.py": "47ea449c20cc101a33e328f4ff20f57f6dcdace3d914a7a18839e6daae2eca77",
+    "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+    "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+  },
+  "packaging_diff_sha256": "142fc31bd3f756583e1f15a54e968e77b2f7a9d96a0a8ecace31d23ea2ca9dbd",
+  "packaging_difference": "Existing S1 production deadline handling and empty-ASR plumbing only; recovery rules unchanged. Proof1-pre uses this exact packaging source; G1 P50/P30 qualification remains required.",
+  "all_off_proof": "outputs/handoff/v22/C/v27C-Proof1-pre-result.json",
+  "all_off_proof_sha256": "b930f5cf18363c3a71368795a228fa2e1b7a9e84039fa5bb6fb87106c36791de",
+  "rule_review": "outputs/handoff/v22/C/v26D-D1-independent-review.json",
+  "rule_review_sha256": "9782d492b734515aaec688dfde388ffca230c6f2c429bd209956b2f972365570",
+  "reason": "Token recovery55.60 is below CN4 55.62; G1d57.65 uses453ae9f1 recovery/date cap3.",
+  "image_approved": false,
+  "final_llm_selected": false
+}

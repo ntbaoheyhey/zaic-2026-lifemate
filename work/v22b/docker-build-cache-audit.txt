@@ -1,0 +1,529 @@
+ID:           1qx7pbz8gjp64ay7mkmvwrb0v
+Created at:   2026-11-12 13:31:45.502533258 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         4.096kB
+Description:  local source for context
+Usage count:  1
+Last used:    15 hours ago
+Type:         source.local
+
+ID:           fy444g144j9w9yepzxhjhejpn
+Created at:   2026-11-12 07:30:06.516255584 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         4.096kB
+Description:  local source for context
+Usage count:  1
+Last used:    21 hours ago
+Type:         source.local
+
+ID:           jrxo37xslj2vzjehzrx3clr2t
+Parents:
+ - v110cz13i3fj44t87w7czrvw1
+Created at:   2026-11-12 13:32:03.320814252 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         4.128kB
+Description:  mount / from exec /bin/sh -c python -c "import importlib.metadata as m; assert m.version('flash-linear-attention') == m.version('fla-core') == '0.6.0'"
+Usage count:  1
+Last used:    15 hours ago
+Type:         regular
+
+ID:           j51mok69xn0e8wo0h2w62dp96
+Created at:   2026-11-12 13:31:45.220814257 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         8.192kB
+Description:  local source for dockerfile
+Usage count:  1
+Last used:    15 hours ago
+Type:         source.local
+
+ID:           jw8c72zobvkx1j5mblzikyab4
+Created at:   2026-11-12 07:30:03.277590138 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         8.192kB
+Description:  local source for dockerfile
+Usage count:  1
+Last used:    21 hours ago
+Type:         source.local
+
+ID:           uih4kzl0kdw35n2gmorao7vr2
+Created at:   2026-11-12 13:31:45.566975299 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         8.192kB
+Description:  local source for context
+Usage count:  1
+Last used:    15 hours ago
+Type:         source.local
+
+ID:           cl4x9o80pqexyvy4vdp35exri
+Parents:
+ - p3zk3h1ofzmbpw6qtmpuoek8z
+Created at:   2026-11-08 17:07:48.657156171 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         8.286kB
+Description:  [4/4] WORKDIR /work
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           dzaecx5pwhc6tzwpw8ya7dg8g
+Parents:
+ - v65iu1ypbwtc6j6gv47ui7rq3
+Created at:   2026-11-12 07:37:28.667700303 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         12.4kB
+Description:  [stage-1 2/8] WORKDIR /opt/lifemate
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           dhp6c4vf9r5le657nb8jjc1ji
+Parents:
+ - 0hiyoef7pfw59ozuq4z4n1t0l
+Created at:   2026-10-29 09:59:32.932762292 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         12.41kB
+Description:  [3/3] WORKDIR /lab/datalab-handout
+Usage count:  1
+Last used:    2 weeks ago
+Type:         regular
+
+ID:           j263bfrkr58drchsyctrz4sct
+Parents:
+ - uxcpzwrjjc4vri7an1zdlg03p
+Created at:   2026-10-29 09:08:54.151257375 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         12.41kB
+Description:  [3/3] WORKDIR /lab/datalab-handout
+Usage count:  3
+Last used:    2 weeks ago
+Type:         regular
+
+ID:           p1hc58ddvx5k6s41rw8rmtucv
+Parents:
+ - qn02gyqppdtmqivb1bss4q7az
+Created at:   2026-11-12 07:57:32.382323387 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         12.42kB
+Description:  mount / from exec /bin/sh -c python -c "import platform,torch,transformers,peft; from transformers import Qwen3ForCausalLM; assert platform.python_version()=='3.13.16'; assert torch.__version__=='2.11.0+cu130'; assert torch.version.cuda=='13.0'; assert transformers.__version__=='5.13.0'; assert peft.__version__=='0.21.2'; print('v21 runtime imports pass')"
+Usage count:  2
+Last used:    15 hours ago
+Type:         regular
+
+ID:           if2ooixmuluv2aonwty6irlyc
+Parents:
+ - p1hc58ddvx5k6s41rw8rmtucv
+Created at:   2026-11-12 13:31:45.627234841 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         12.55kB
+Description:  [2/4] COPY runtime-constraints.txt /tmp/v21-best-constraints.txt
+Usage count:  1
+Last used:    15 hours ago
+Type:         regular
+
+ID:           c9qw3pnqdpsr51gcqgwdlizjp
+Parents:
+ - jjiuh5g8r0xdglvjibrvnzzl4
+Created at:   2026-11-12 07:30:06.5860795 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         16.57kB
+Description:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           dyofmpjj4s6gl3a835557js7d
+Parents:
+ - v7jrgup233finv0vrehcf1k8l
+Created at:   2026-11-08 17:02:15.572727586 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         16.63kB
+Description:  pulled from docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           txvm8ibfoibrsl8ozey1rzq90
+Parents:
+ - r6c11gebkrej0s0m78ar420r4
+Created at:   2026-11-12 07:30:06.580153334 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         16.63kB
+Description:  pulled from docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           rpmg9urgy231kckb0xhjvv3sv
+Parents:
+ - wq115i9tu004np0o8l8doccq0
+Created at:   2026-11-12 07:30:06.632640417 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         17.91kB
+Description:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           h9317ncr1aidvhc3r5v9ulxgo
+Created at:   2026-11-12 07:30:06.5541055 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         24.58kB
+Description:  local source for context
+Usage count:  1
+Last used:    21 hours ago
+Type:         source.local
+
+ID:           dz0p3bi8mrvk55tit7nqewcrq
+Parents:
+ - c9qw3pnqdpsr51gcqgwdlizjp
+Created at:   2026-11-12 07:30:06.608488709 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         31.46kB
+Description:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           b6gnsryrid7t1pzsdg5lrnt0d
+Parents:
+ - dzaecx5pwhc6tzwpw8ya7dg8g
+Created at:   2026-11-12 07:37:28.701959844 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         44.31kB
+Description:  [stage-1 3/8] COPY gate-constraints.txt ./
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           wq115i9tu004np0o8l8doccq0
+Parents:
+ - mes3tt3ok4tz35hjfenpgmlst
+Created at:   2026-11-12 07:30:06.626027042 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         46.74kB
+Description:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           mes3tt3ok4tz35hjfenpgmlst
+Parents:
+ - au60tx7775r78visjq1hw654t
+Created at:   2026-11-12 07:30:06.620255959 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         325.9kB
+Description:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           lksvqfdvu6hxk8707u5hts058
+Parents:
+ - mfi0zhhaf4egpp0cxx450zm3x
+Created at:   2026-11-08 17:02:15.567032253 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         6.213MB
+Description:  pulled from docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           rw47rkd632639zckfdh00yuwz
+Parents:
+ - pyqwil83cu0n8fl46rz1vy8uk
+Created at:   2026-11-12 07:30:06.558799125 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         13.02MB
+Description:  pulled from docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           yq53hs40af7l8wgoie630bihl
+Parents:
+ - bgas84rq01n6sr1iep9cek34e
+Created at:   2026-11-12 07:30:06.563779417 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         16.57MB
+Description:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           v110cz13i3fj44t87w7czrvw1
+Parents:
+ - if2ooixmuluv2aonwty6irlyc
+Created at:   2026-11-12 13:32:02.533699793 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         21.62MB
+Description:  mount / from exec /bin/sh -c python -m pip install --no-cache-dir --only-binary=:all: -c /tmp/v21-best-constraints.txt flash-linear-attention==0.6.0 fla-core==0.6.0
+Usage count:  1
+Last used:    15 hours ago
+Type:         regular
+
+ID:           gvg7lsnxuv0c4lsjc6i9s3tts
+Parents:
+ - xbz1xt77gx1d5dvn8dt8w6jpf
+Created at:   2026-11-12 07:38:33.644213388 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         25.8MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends ca-certificates libexpat1 libffi8 libssl3t64 libbz2-1.0 liblzma5 zlib1g libsqlite3-0 libreadline8t64 libncursesw6 libuuid1 && rm -rf /var/lib/apt/lists/* && ldconfig
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           xbz1xt77gx1d5dvn8dt8w6jpf
+Parents:
+ - b6gnsryrid7t1pzsdg5lrnt0d
+Created at:   2026-11-12 07:37:29.117409969 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         47.82MB
+Description:  [stage-1 4/8] COPY --from=python-runtime /usr/local/ /usr/local/
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           v7jrgup233finv0vrehcf1k8l
+Parents:
+ - lksvqfdvu6hxk8707u5hts058
+Created at:   2026-11-08 17:02:15.570477211 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         52.4MB
+Description:  pulled from docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           r6c11gebkrej0s0m78ar420r4
+Parents:
+ - rw47rkd632639zckfdh00yuwz
+Created at:   2026-11-12 07:30:06.570615292 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         54.18MB
+Description:  pulled from docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           pyqwil83cu0n8fl46rz1vy8uk
+Created at:   2026-11-12 07:30:06.547274542 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         113.6MB
+Description:  pulled from docker.io/library/python:3.13.16-slim-bookworm@sha256:17cbbc787c42807b179b559a5356f87804f01812cbcabd57f2becd3605ce65cd
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           bgas84rq01n6sr1iep9cek34e
+Created at:   2026-11-12 07:30:06.552622959 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         117.3MB
+Description:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           j49gmevs1mbfka2whpurgojsm
+Created at:   2026-10-29 09:06:06.859416256 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         117.5MB
+Usage count:  1
+Last used:    2 weeks ago
+Type:         regular
+
+ID:           mfi0zhhaf4egpp0cxx450zm3x
+Created at:   2026-11-08 17:02:15.564654753 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         117.6MB
+Description:  pulled from docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           p3zk3h1ofzmbpw6qtmpuoek8z
+Parents:
+ - vznf8x88ii5d5ekfi12ee0y0v
+Created at:   2026-11-08 17:07:48.634572463 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         141.2MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           qn02gyqppdtmqivb1bss4q7az
+Parents:
+ - t33t9tccp8iw0v03zg71i9hzm
+Created at:   2026-11-12 07:57:17.268703255 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         323.7MB
+Description:  mount / from exec /bin/sh -c python -m pip uninstall -y causal-conv1d && python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt transformers==5.13.0 tokenizers==0.22.2 accelerate==1.12.0 numpy==2.1.3 huggingface-hub==1.10.1 peft==0.21.2 safetensors==0.8.0
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           jjiuh5g8r0xdglvjibrvnzzl4
+Parents:
+ - yq53hs40af7l8wgoie630bihl
+Created at:   2026-11-12 07:30:06.574994625 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         428.3MB
+Description:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           0hiyoef7pfw59ozuq4z4n1t0l
+Parents:
+ - j49gmevs1mbfka2whpurgojsm
+Created at:   2026-10-29 09:59:32.903777333 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         482.7MB
+Description:  mount / from exec /bin/sh -c test "$(dpkg --print-architecture)" = "amd64"     && apt-get update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         build-essential         gcc-multilib         libc6-i386         libc6-dev-i386         make         perl         file     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    2 weeks ago
+Type:         regular
+
+ID:           uxcpzwrjjc4vri7an1zdlg03p
+Parents:
+ - j49gmevs1mbfka2whpurgojsm
+Created at:   2026-10-29 09:08:54.125816334 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         487.8MB
+Description:  mount / from exec /bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         build-essential gcc-multilib libc6-dev-i386 perl         file binutils ca-certificates nano less     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    2 weeks ago
+Type:         regular
+
+ID:           v65iu1ypbwtc6j6gv47ui7rq3
+Parents:
+ - rpmg9urgy231kckb0xhjvv3sv
+Created at:   2026-11-12 07:30:06.640452459 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         815.1MB
+Description:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           vznf8x88ii5d5ekfi12ee0y0v
+Parents:
+ - dyofmpjj4s6gl3a835557js7d
+Created at:   2026-11-08 17:06:00.85293251 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         905.6MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy==2.1.3 scipy==1.16.3 librosa==0.11.0 soundfile==0.14.0 scikit-image==0.25.2 pandas==2.3.3 threadpoolctl
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           au60tx7775r78visjq1hw654t
+Parents:
+ - dz0p3bi8mrvk55tit7nqewcrq
+Created at:   2026-11-12 07:30:06.614589917 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         3.628GB
+Description:  pulled from docker.io/nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:4d242f206abc4b9588a6506cce2d88932cc879849395aae3785075179718cc49
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+ID:           t33t9tccp8iw0v03zg71i9hzm
+Parents:
+ - gvg7lsnxuv0c4lsjc6i9s3tts
+Created at:   2026-11-12 07:56:22.226425758 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         7.733GB
+Description:  mount / from exec /bin/sh -c python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch==2.11.0+cu130 --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple
+Usage count:  1
+Last used:    21 hours ago
+Type:         regular
+
+Shared:		15.47GB
+Private:	180.8MB
+Reclaimable:	15.65GB
+Total:		15.65GB

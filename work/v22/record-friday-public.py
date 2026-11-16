@@ -1,0 +1,109 @@
+"""Assemble and record the two measured Friday shards without score gates."""
+import argparse
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+sys.path[:0] = ['scripts', 'src']
+from autopilot_state import locked
+from lifemate.data import read_jsonl
+from lifemate.run_io import atomic_json
+from v22_public import assemble
+from v22_results import append_results
+from v22_training import sha
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('arm', choices=['F4', 'F3', 'F5'])
+    parser.add_argument('--manifest-arm', help='Separate manifest entry for the same LLM measured with another ASR')
+    parser.add_argument('--root', type=Path, default=Path.home() / 'Downloads/train+public_test')
+    args = parser.parse_args()
+    bus = Path('outputs/handoff/v22')
+    manifest_path = bus / 'A8-friday-public.json'
+    manifest = json.loads(manifest_path.read_text())
+    manifest_key = args.manifest_arm or args.arm
+    arm = manifest['arms'][manifest_key]
+    rows = sorted(arm['shards'], key=lambda row: row['index'])
+    assert [row['index'] for row in rows] == [0, 1]
+    shards, predictions, traces = [], [], []
+    for row in rows:
+        folder = Path('outputs/kaggle') / row['job'] / 'collected'
+        receipt = json.loads((folder / 'collection.json').read_text())
+        assert receipt['job'] == row['job'] and receipt['weights_downloaded'] is False
+        for filename in ('public.jsonl', 'public.traces.jsonl', 'public.run.json'):
+            assert receipt['files_sha256'][filename] == sha(folder / filename)
+        shards.append(folder)
+        predictions.extend(read_jsonl(folder / 'public.jsonl'))
+        traces.extend(read_jsonl(folder / 'public.traces.jsonl'))
+    assert len(predictions) == len(traces) == 634
+    selected = arm['asr_selected_record']
+    epoch = selected['epoch']
+    assert selected['name'] in {'W-PM', 'W-PL'}
+    assert manifest_key in {args.arm, args.arm + '-' + selected['name'].replace('-', '')}
+    asr_tag = selected['name'].lower().replace('-', '')
+    output = Path('outputs/public') / f'v23-{args.arm.lower()}-seg1-alpha1-{asr_tag}-e{epoch}-public.jsonl'
+    if output.exists():
+        validation = json.loads(output.with_suffix('.validation.json').read_text())
+        assert validation['sha256'] == sha(output)
+        assert validation['source_evidence'] == [
+            {'predictions_sha256': sha(folder / 'public.jsonl'),
+             'traces_sha256': sha(folder / 'public.traces.jsonl')} for folder in shards
+        ]
+    else:
+        validation = assemble(args.root, shards, output)
+    assert validation['status'] == 'READY_FOR_USER_UPLOAD'
+    assert validation['kit_validation_exit'] == 0 and validation['samples'] == 634
+    assert validation['asr'] == selected['name']
+    empty = sum(not row['tool_calls'] for row in predictions)
+    asks = sum(bool(row['tool_calls']) and row['tool_calls'][-1]['name'] == 'sys.ask_missing_info'
+               for row in predictions)
+    timeouts = sum(bool(row['timed_out']) for row in traces)
+    over30 = sum(bool(row['timed_out']) or row['elapsed_seconds'] is None
+                 or row['elapsed_seconds'] > 30 for row in traces)
+    assert empty == validation['empty'] and timeouts == validation['timeouts']
+    checkpoint = arm['checkpoint']
+    source = Path('outputs/kaggle') / arm['source_job'] / 'collected'
+    training = json.loads((source / 'fit/checkpoints' / checkpoint / 'training.json').read_text())
+    seen = training['state']['sources_seen']
+    assert int(checkpoint.removeprefix('c')) == seen
+    stamp = datetime.now().astimezone().isoformat()
+    record = {
+        'session': 'A', 'time': stamp, 'checkpoint': f'{args.arm}-c{seen}',
+        'arm': args.arm, 'sources_seen': seen, 'metric': 'public_file_validated',
+        'value': True, 'timeouts': timeouts, 'empty': empty,
+        'ask_missing_info_last': asks, 'asr': selected['name'], 'asr_epoch': epoch,
+        'asr_sha256': selected['files_sha256']['model.safetensors'],
+        'watchdog': 50, 'job': '+'.join(row['job'] for row in rows),
+        'samples': 634, 'file': str(output), 'sha256': sha(output),
+        'kit_validation_exit': 0, 'batch_all_sample_clips': True,
+        'public_score': None,
+        'at_30': {'watchdog': 30, 'timeouts_or_over_budget': over30,
+                  'public_score': None, 'method': 'Trace duration diagnostic; no public labels'},
+    }
+    added = append_results(bus / 'RESULTS.jsonl', [record])
+    public = bus / 'PUBLIC.md'
+    with locked(public):
+        previous = public.read_text()
+        if f'| {output} |' not in previous:
+            text = f'\n## A {args.arm} segment1 public handoff {stamp}\n\n'
+            text += f'Official kit validation passed for all634 samples. Measure the Friday final checkpoint with the recorded {selected["name"]} export. Empty reference65; last ask_missing_info reference101. The 30-second count is a trace diagnostic, not a public score.\n\n'
+            text += '| File | Checkpoint | ASR | Empty | Last ask_missing_info | Timeouts@50 | Over budget@30 | SHA256 | Public |\n'
+            text += '|---|---|---|---:|---:|---:|---:|---|---|\n'
+            text += f'| {output} | {args.arm}-c{seen} alpha1 | {selected["name"]} epoch{epoch} | {empty} | {asks} | {timeouts} | {over30} | {record["sha256"]} | awaiting user score |\n'
+            public.write_text(previous + text)
+    atomic_json(output.with_suffix('.handoff.json'), record)
+    with locked(manifest_path):
+        current = json.loads(manifest_path.read_text())
+        current['arms'][manifest_key].update(status='READY_FOR_USER_UPLOAD', public_file=str(output),
+                                        public_sha256=record['sha256'], empty=empty,
+                                        ask_missing_info_last=asks, timeouts=timeouts,
+                                        recorded_at=stamp)
+        atomic_json(manifest_path, current)
+    print(json.dumps({'file': str(output), 'empty': empty, 'ask_missing_info_last': asks,
+                      'timeouts': timeouts, 'over_budget_at30': over30, 'results_added': added}))
+
+
+if __name__ == '__main__':
+    main()

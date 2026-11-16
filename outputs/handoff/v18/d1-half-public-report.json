@@ -1,0 +1,104 @@
+{
+  "id": "v18-d1-half",
+  "time": "2026-11-09T04:53:02+00:00",
+  "samples": 634,
+  "s2": {
+    "samples": 160,
+    "ids_sha256": "ed1f376a7d995ac9b630e2d554400354f8e372aa9024b1de128b3c8888fc7f38",
+    "empty": 25,
+    "ask_samples": 9,
+    "unseen_app_inputs": 110,
+    "unseen_tool_call_samples": 65,
+    "unseen_tool_call_rate": 0.40625,
+    "unseen_input_tool_call_rate": 0.5909090909090909,
+    "schema_rejections": 0,
+    "schema_rejections_are_lower_bound": true,
+    "unavailable_generation_traces": 1,
+    "timeouts": 1,
+    "execution_errors": 0,
+    "uses_labels": false
+  },
+  "s2_gate": {
+    "passed": false,
+    "checks": {
+      "empty": false,
+      "schema_rejections": true,
+      "timeouts": true,
+      "execution_errors": true,
+      "candidate_schema_observation_complete": false
+    }
+  },
+  "a152": {
+    "samples": 152,
+    "score": 33.84711779448621,
+    "full_success": 40,
+    "timeouts": 2,
+    "execution_errors": 0,
+    "empty": 16,
+    "false_empty": 8,
+    "p95_seconds": 27.39132107349994,
+    "error_groups": {
+      "wrong_argument": 36,
+      "wrong_tool": 35,
+      "intent_or_incomplete": 12,
+      "correct": 40,
+      "extra_calls": 15,
+      "false_empty": 8,
+      "missing_read": 5,
+      "needs_clarification": 1
+    },
+    "lost_points_by_group": {
+      "wrong_argument": 20.526315789473696,
+      "wrong_tool": 22.763157894736864,
+      "intent_or_incomplete": 7.894736842105264,
+      "correct": 0.0,
+      "extra_calls": 6.898496240601505,
+      "false_empty": 5.2631578947368425,
+      "missing_read": 2.5877192982456143,
+      "needs_clarification": 0.2192982456140351
+    },
+    "artifacts_sha256": {
+      "outputs/kaggle/v18-d1-a152-01/results/measurements/group/a152/predictions.jsonl": "bb1274d9b93d09768060b533b27146ccf2693fcf56e3591bf97d085390ae1e71",
+      "outputs/kaggle/v18-d1-a152-01/results/measurements/group/a152/predictions.traces.jsonl": "f22ee06290f057771a917e5aa811d5abb9b03796ee2409aacd7d8d3b048d7c16",
+      "outputs/kaggle/v18-d1-a152-01/results/measurements/group/a152/predictions.run.json": "c65b460a2f8d73666dc46b0c488a444cb3c688a1c6d471d2f74e88f3879a0c36"
+    },
+    "id": "v18-d1-a152-01",
+    "provenance_verified": true,
+    "shared_guard": [
+      "group",
+      "half"
+    ],
+    "unseen_app_samples": 0
+  },
+  "empty": 75,
+  "timeouts": 5,
+  "execution_errors": 0,
+  "checks": {
+    "S2": false,
+    "a152_score": true,
+    "a152_empty": true,
+    "a152_timeouts": true,
+    "a152_errors": true,
+    "public_empty": true,
+    "public_timeouts": true,
+    "public_errors": true
+  },
+  "ready_for_user_upload": false,
+  "public_score": null,
+  "promotion_authorized": false,
+  "provenance_verified": true,
+  "shards": [
+    {
+      "job": "v18-d1-public-p0-01",
+      "prediction_sha256": "edb5618a54f54b0fc3b65c01ef24d6e6bd2544db90fe0c81709fa262a49a1d21",
+      "traces_sha256": "fa7ed1abb89ed540f5d6804b790c9ad006539a817aade4c6b7a51ac7f5d7d0ff",
+      "run_sha256": "946726978e49210b425bfcbba1e16a7cefc64aeebcd6016269a90a6598f39caf"
+    },
+    {
+      "job": "v18-d1-public-p1-01",
+      "prediction_sha256": "9aee646b48ef37473f8f68d5a1bca0e6adc44e6a46a9f1b60e5c41df09d8bbeb",
+      "traces_sha256": "838ef010b499992dc5f9a47773768ea79752c29ee257b50781af97f0679f2d6c",
+      "run_sha256": "1ba6429ff15e68d379fb5d208f5584e0624e1853013ac33ecf327e587ecf1298"
+    }
+  ]
+}

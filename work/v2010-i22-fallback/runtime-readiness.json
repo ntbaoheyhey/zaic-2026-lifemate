@@ -1,0 +1,28 @@
+{
+  "time": "2026-11-12T09:38:42.896901+07:00",
+  "training_commit": "5f63427",
+  "full_tests": 1818,
+  "optional_skips": 44,
+  "ruff_pass": true,
+  "public_shards": [
+    {
+      "job": "v20-i22-public-p0",
+      "samples": 317,
+      "cap_hours": 4
+    },
+    {
+      "job": "v20-i22-public-p1",
+      "samples": 317,
+      "cap_hours": 4
+    }
+  ],
+  "paired_gold_job": "v20-i22-paired-gold-01",
+  "paired_gold_samples": 152,
+  "paired_gold_cap_hours": 1.75,
+  "source_inference_unchanged": true,
+  "original_I22_status": "I22_FAIL",
+  "training_stop_preserved": true,
+  "g3_recipe_eligible": false,
+  "s2_control": "work/v2010-i22-fallback/s2-control.json",
+  "preflight_repair": "CPU fixture incorrectly imported the standalone public worker as an embedded script; removed that fixture import and retained the existing prepared shard. No product change or GPU retry."
+}

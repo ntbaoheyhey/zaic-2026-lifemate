@@ -1,0 +1,201 @@
+[
+  {
+    "case": "kit-validator",
+    "checks": {
+      "one_line_per_input": true,
+      "same_order": true,
+      "one_environment_each": true,
+      "state_hashes_present": true,
+      "kit_replay_hash_matches": true,
+      "kit_validator_accepts": true,
+      "official_cli_accepts": true
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory."
+    ],
+    "catalog_bytes": 113964,
+    "input_rows": 2,
+    "source_verified": true,
+    "runtime_from_split": true,
+    "wall_seconds": 0.6736155000107829,
+    "result": {
+      "status": "complete",
+      "samples": 2,
+      "cpu_smoke": false,
+      "watchdog_seconds": 30,
+      "model_load_seconds": [
+        0.5654285000055097
+      ]
+    },
+    "output_rows": 2,
+    "predictions": [
+      {
+        "id": "rehearsal_0000",
+        "tool_calls": [
+          {
+            "name": "notes.create",
+            "arguments": {
+              "content": "Rehearsal note."
+            }
+          }
+        ],
+        "state_hash": "5658751ad7c49346683c9d4c6e046d7c1beebb41cc572ff9b6d004dbf3fa124e"
+      },
+      {
+        "id": "rehearsal_0001",
+        "tool_calls": [
+          {
+            "name": "notes.create",
+            "arguments": {
+              "content": "Rehearsal note."
+            }
+          }
+        ],
+        "state_hash": "5658751ad7c49346683c9d4c6e046d7c1beebb41cc572ff9b6d004dbf3fa124e"
+      }
+    ],
+    "trace_summary": [
+      {
+        "id": "rehearsal_0000",
+        "elapsed_seconds": 0.01689116598572582,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "<tool_call>{\"name\": \"notes.create\", \"arguments\": {\"content\": \"Rehearsal note.\"}}</tool_call>",
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "proposal_index": 0,
+            "executed": {
+              "name": "notes.create",
+              "arguments": {
+                "content": "Rehearsal note."
+              }
+            },
+            "result": {
+              "ok": true,
+              "id": "note_01",
+              "item": {
+                "id": "note_01",
+                "title": "",
+                "content": "Rehearsal note."
+              }
+            }
+          },
+          {
+            "step": 1,
+            "model_output": "",
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        }
+      },
+      {
+        "id": "rehearsal_0001",
+        "elapsed_seconds": 0.0025240840041078627,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "<tool_call>{\"name\": \"notes.create\", \"arguments\": {\"content\": \"Rehearsal note.\"}}</tool_call>",
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "proposal_index": 0,
+            "executed": {
+              "name": "notes.create",
+              "arguments": {
+                "content": "Rehearsal note."
+              }
+            },
+            "result": {
+              "ok": true,
+              "id": "note_01",
+              "item": {
+                "id": "note_01",
+                "title": "",
+                "content": "Rehearsal note."
+              }
+            }
+          },
+          {
+            "step": 1,
+            "model_output": "",
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        }
+      }
+    ],
+    "kit_validation": [
+      {
+        "name": "notes.create",
+        "ok": true,
+        "error": null
+      },
+      {
+        "name": "notes.create",
+        "ok": true,
+        "error": null
+      }
+    ],
+    "official_cli_validation": "2 lines checked, 0 schema errors",
+    "parent_audit": {
+      "network_attempts": [],
+      "forbidden_writes": [],
+      "state_opens": [
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        }
+      ]
+    },
+    "peak_rss_bytes": 33701888,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case kit-validator --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/old-context-kit-03/kit-validator/fixture.json",
+    "pass": true
+  }
+]

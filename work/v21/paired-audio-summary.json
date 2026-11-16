@@ -1,0 +1,57 @@
+{
+  "time": "2026-11-12T19:43:01.727876+07:00",
+  "comparisons": [
+    {
+      "candidate": "v21-r1-selected-a152-01",
+      "control": "v21-c2-selected-a152-01",
+      "n": 152,
+      "delta_points": 1.0025062656641603,
+      "improved": 10,
+      "regressed": 9,
+      "ties": 133,
+      "paired_bootstrap_ci95": [
+        -4.00219298245614,
+        6.007205513784461
+      ],
+      "evidence": [
+        "outputs/handoff/v20/v21-r1-selected-a152-01-verdict/report.json",
+        "outputs/handoff/v20/v21-c2-selected-a152-01-verdict/report.json"
+      ]
+    },
+    {
+      "candidate": "v21-r1-selected-a152-01",
+      "control": "v21-r1-selected-a070-a152-01",
+      "n": 152,
+      "delta_points": 3.482142857142857,
+      "improved": 16,
+      "regressed": 10,
+      "ties": 126,
+      "paired_bootstrap_ci95": [
+        -2.092731829573935,
+        9.013157894736842
+      ],
+      "evidence": [
+        "outputs/handoff/v20/v21-r1-selected-a152-01-verdict/report.json",
+        "outputs/handoff/v20/v21-r1-selected-a070-a152-01-verdict/report.json"
+      ]
+    },
+    {
+      "candidate": "v21-c2-selected-a152-01",
+      "control": "v21-c2-selected-a070-a152-01",
+      "n": 152,
+      "delta_points": 2.503654970760234,
+      "improved": 13,
+      "regressed": 6,
+      "ties": 133,
+      "paired_bootstrap_ci95": [
+        -2.101608187134503,
+        7.12719298245614
+      ],
+      "evidence": [
+        "outputs/handoff/v20/v21-c2-selected-a152-01-verdict/report.json",
+        "outputs/handoff/v20/v21-c2-selected-a070-a152-01-verdict/report.json"
+      ]
+    }
+  ],
+  "scope": "Descriptive paired sample bootstrap, 10000 draws, fixed seed, official timeout-adjusted scores. No causality claim for cross-recipe comparison; no selection gate or repeated inference."
+}

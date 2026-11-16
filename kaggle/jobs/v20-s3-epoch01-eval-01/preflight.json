@@ -1,0 +1,24 @@
+{
+  "job": "v20-s3-epoch01-eval-01",
+  "parent_job": "v20-s3-seg02",
+  "authorization": "USER-APPROVED v20.10",
+  "training": false,
+  "panels": {
+    "H150": 130,
+    "A152": 152
+  },
+  "hard_wall_seconds": 10800,
+  "estimate_hours": 3.0,
+  "plan_sha256": "725bddd2c50a1a6490e110e293a2884629697ba6094fdac6d4ae6d7ab35c92b7",
+  "worker_sha256": "acef7908ece4d34709e7f8db621b4d565c17dbeaa72b17d034bb60f6d8bb7ac1",
+  "notebook_sha256": "cbeb336069f8c6f24697dc5aba7ddd756291dbf02a86171504fd9ed3c82552f3",
+  "file_pins": 975,
+  "single_gpu_per_process": true,
+  "evaluation_labels_uploaded": false,
+  "final_states_uploaded": false,
+  "state": "PREPARED_REQUIRES_PRIVATE_INPUT_ACCESS_AND_IDLE_ACCOUNT_CLAIM",
+  "arm": "S3-EPOCH1",
+  "worker_file": "eval-worker.py",
+  "required_quota_hours": 3.0,
+  "epoch_context_sha256": "f1036d749eb2a71d9189d739aaa500bc4d386db7dfb6433bf1e646d1fdce1608"
+}

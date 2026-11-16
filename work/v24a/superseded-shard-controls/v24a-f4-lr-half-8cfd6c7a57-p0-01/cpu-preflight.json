@@ -1,0 +1,37 @@
+{
+  "job": "v24a-f4-lr-half-8cfd6c7a57-p0-01",
+  "training": false,
+  "promotion": false,
+  "samples": 317,
+  "index": 0,
+  "hard_wall_seconds": 14400,
+  "estimate_hours": 4.0,
+  "plan_sha256": "fdd92eb758b430ccb53ba76bf700c2f4727991ab3f82e4788c3d498743fbd834",
+  "worker_sha256": "e934bd2a16a9e58918a6fd14a838eef4bc9b8c515eeed1639435f6e110b5b084",
+  "notebook_sha256": "581afffed1eb9e0f8bd110b68609f5b7bd8eba774626a29c23d1bf94518353f2",
+  "file_pins": 436,
+  "single_gpu_per_process": true,
+  "gpu_shards": 1,
+  "state": "PREPARED_REQUIRES_PRIVATE_ACCESS_QUOTA_AND_IDLE_ACCOUNT_CLAIM",
+  "passed": true,
+  "selection": [
+    {
+      "arm": "F4-lr-half",
+      "job": "v23a-f4-lr-half-pilot-continue-01",
+      "training_manifest": "outputs/kaggle/v23a-f4-lr-half-pilot-continue-01/launch/plan.local.json",
+      "plan_sha256": "a1a6e1502b4c9dd5756f33d09ef057bce1907173e96c3cc38df7c9f9dd3cd0ee",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source",
+      "checkpoint": "c00002752",
+      "sources_seen": 2752,
+      "training_sha256": "31a271c9e2b62a0f19638a07ab041b8e465b81777afedcd87a6b5c7ed7a03ac0",
+      "resume_receipt_sha256": "83a8a9df8befb0f474d6f471579f55f998d13ad5a878650aa72f8e3ea0954e3d",
+      "collection_sha256": "830cc610a641fea8558cd7d38a563095d2f3a0d9956a7d488a9c33874034d44c",
+      "collection_status": "COMPLETE",
+      "selection_rule": "Exact final checkpoint; no development-score ranking"
+    }
+  ],
+  "watchdog_seconds": 50,
+  "memory_fix_commit": "4166941fc487532b50f068b4171f808f44b58f11",
+  "actual_public_inputs": 317,
+  "no_training": true
+}

@@ -1,0 +1,128 @@
+{
+  "_id": "65d18f336130ef7be0d92227",
+  "id": "vinai/PhoWhisper-small",
+  "private": false,
+  "pipeline_tag": "automatic-speech-recognition",
+  "library_name": "transformers",
+  "tags": [
+    "transformers",
+    "pytorch",
+    "whisper",
+    "automatic-speech-recognition",
+    "vi",
+    "license:bsd-3-clause",
+    "endpoints_compatible",
+    "region:us"
+  ],
+  "downloads": 10361,
+  "likes": 14,
+  "modelId": "vinai/PhoWhisper-small",
+  "author": "vinai",
+  "sha": "a86b604c346caf7148c37512eafe783a16420adb",
+  "lastModified": "2024-11-12T07:47:33.000Z",
+  "gated": false,
+  "disabled": false,
+  "model-index": null,
+  "config": {
+    "architectures": [
+      "WhisperForConditionalGeneration"
+    ],
+    "model_type": "whisper",
+    "tokenizer_config": {
+      "bos_token": {
+        "__type": "AddedToken",
+        "content": "<|endoftext|>",
+        "lstrip": false,
+        "normalized": true,
+        "rstrip": false,
+        "single_word": false
+      },
+      "eos_token": {
+        "__type": "AddedToken",
+        "content": "<|endoftext|>",
+        "lstrip": false,
+        "normalized": true,
+        "rstrip": false,
+        "single_word": false
+      },
+      "unk_token": {
+        "__type": "AddedToken",
+        "content": "<|endoftext|>",
+        "lstrip": false,
+        "normalized": true,
+        "rstrip": false,
+        "single_word": false
+      },
+      "pad_token": null
+    }
+  },
+  "cardData": {
+    "license": "bsd-3-clause",
+    "language": [
+      "vi"
+    ]
+  },
+  "transformersInfo": {
+    "auto_model": "AutoModelForSpeechSeq2Seq",
+    "pipeline_tag": "automatic-speech-recognition",
+    "processor": "AutoProcessor"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "added_tokens.json"
+    },
+    {
+      "rfilename": "config.json"
+    },
+    {
+      "rfilename": "generation_config.json"
+    },
+    {
+      "rfilename": "merges.txt"
+    },
+    {
+      "rfilename": "normalizer.json"
+    },
+    {
+      "rfilename": "preprocessor_config.json"
+    },
+    {
+      "rfilename": "pytorch_model.bin"
+    },
+    {
+      "rfilename": "special_tokens_map.json"
+    },
+    {
+      "rfilename": "tokenizer.json"
+    },
+    {
+      "rfilename": "tokenizer_config.json"
+    },
+    {
+      "rfilename": "vocab.json"
+    }
+  ],
+  "spaces": [
+    "ZidanePMSE/speech_to_text",
+    "peterpanbk95/viet-speech-app",
+    "tut2710/pho-whisper-demo",
+    "Havyle/VSL-Translation-Demo",
+    "Thanh-Lam/vietnamese-speaker-profiling-v2",
+    "Andy010672/medivoice-ai",
+    "QuocTho/robot-milestones",
+    "phamluan/tourism-api",
+    "vinhnh/path2brain-asr",
+    "luannltce190980/esp32-s3-stt-api",
+    "tranth3truong/carepath-api",
+    "dienmoc/ivoice",
+    "shumi2011/review"
+  ],
+  "createdAt": "2024-02-18T05:01:39.000Z",
+  "usedStorage": 967102729
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v23a/prepare-pilots.py", line 26, in <module>
+    hold_files=hold_assets(hold,load(kit/'public_test/public_test_tools_catalog.json'),load_runtime(kit,'public_test'),kit/'public_test/zaic_tools')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v23_synth_hold.py", line 46, in hold_assets
+    raise ValueError("Invented hold final hash does not match gold rollout")
+ValueError: Invented hold final hash does not match gold rollout

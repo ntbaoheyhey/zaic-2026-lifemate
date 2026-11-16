@@ -1,0 +1,53 @@
+{
+  "status": "READY_FOR_USER_UPLOAD",
+  "samples": 634,
+  "empty": 34,
+  "timeouts": 0,
+  "watchdog": 50,
+  "asr": "W-PL",
+  "asr_kind": "whisper",
+  "batch_all_sample_clips": true,
+  "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+  "kit_validation_exit": 0,
+  "source_evidence": [
+    {
+      "predictions_sha256": "09709968571decee4bc0ccf7b944d0d8c6045eaf498e8b96b956c5ec9540d4b6",
+      "traces_sha256": "4ceffae469cd6950750364f1756b5d1cc40d1f0eb4df7fa7c2b296b30b6d2231"
+    },
+    {
+      "predictions_sha256": "e6d67278ee4c8e0bb90f157b0f34500cb592526782ff8bd400eaf33dbe1166a0",
+      "traces_sha256": "a51e8f2968f9be6e4d3a65805cd676795b26c89da75414ce6442d78d93654ad2"
+    }
+  ],
+  "public_score": null,
+  "D3_gates": {
+    "pass": true,
+    "gates": {
+      "C_rule_GO": true,
+      "timeouts_at_50_zero": true,
+      "T4_slow_increase_at_most_10": true,
+      "A152_drop_at_most_1": true
+    },
+    "A152_delta": 0.23923444976074393,
+    "T4_over27_5_delta": 7,
+    "required_recovery_cap_if_slow_gate_fails": null,
+    "measurement_binding": {
+      "public_job": "v26d-f4-public-recovery-03",
+      "candidate_job": "v26d-f4-a152-recovery-03",
+      "control_job": "v26d-f4-a152-off-01",
+      "public_plan_sha256": "3cb94ef3c2fd567e71a8485d13af753902b699b551b071eb5a2640454ad85db1",
+      "candidate_collection_sha256": "efea1f974a51ef8ae70240d82c2cffd10df9f3348e4048468d2aa865b26b05ec",
+      "control_collection_sha256": "6446b0a11a3242f038ef517ec8fdf55d57bacf0658bd9e171206d57f8106a614",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      }
+    },
+    "kit_validator_pass": true
+  },
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77"
+}

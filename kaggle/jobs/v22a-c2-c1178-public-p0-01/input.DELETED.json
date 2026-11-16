@@ -1,0 +1,18 @@
+{
+  "path": "kaggle/jobs/v22a-c2-c1178-public-p0-01/input",
+  "bytes": 113171168,
+  "sha256": {
+    "dataset-metadata.json": "8bf50a06770aea96c71e507b6dd228f4e7c7d16ba5e0429b9bfa9116b7ebaaed",
+    "public-worker.py": "acca6d7a80cfdf09d10a1380b6ff79d7e9adebcbf114c7a3692890ddcbacb779",
+    "public-plan.zlib": "426657246fc3e451fac263546e6fc52cd9ca299fb01f7340b5595f53af8396fe",
+    "public-input.tar.gz": "1dcd8ff98c87f36bb33e49235719181cfb80ea4ceb3dfbd9e212d725d4321e38"
+  },
+  "deleted_at": "2026-11-13T20:14:03.811389+07:00",
+  "reason": "v23-A post-push input staging cleanup; private remote sources verified; plan and all receipts retained",
+  "restore": {
+    "commands": [
+      "kaggle datasets download cementtttt/v22a-c2-c1178-public-p0-01-input"
+    ],
+    "note": "Extract the retained private dataset input; public-input is reconstructible from the official kit shard and retained plan."
+  }
+}

@@ -1,0 +1,17 @@
+Dataset URL: https://www.kaggle.com/datasets/nguynlthanhhuy/v22a-friday-f5-control-a30b884b0e0b
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v22/launch-friday.py", line 169, in <module>
+    share('kernels',actual)
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v22/launch-friday.py", line 66, in share
+    c.security.iam_client.set_iam_policy(SetIamPolicyRequest.from_dict({'resourceId':req.to_dict()['resourceId'],'policy':{'bindings':bindings}}))
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/security/services/iam_service.py", line 31, in set_iam_policy
+    return self._client.call("security.IamService", "SetIamPolicy", request, IamPolicy)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 106, in call
+    response = self._prepare_response(response_type, http_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 134, in _prepare_response
+    http_response.raise_for_status()
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/security.IamService/SetIamPolicy

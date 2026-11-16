@@ -1,0 +1,14 @@
+{
+  "time": "2026-11-12T04:42:23.761692+07:00",
+  "decision": "KEEP_NATIVE_INFERENCE_NO_GRAMMAR_PILOT",
+  "new_gpu_hours": 0,
+  "new_inference": false,
+  "old_results_recomputed": false,
+  "sources": [
+    "v2010-cd-small-v1",
+    "v2010-cd-abstention-v1"
+  ],
+  "existing_evidence": "work/v208-resume-2019/f1-train-residual.json",
+  "reason": "New primary sources do not establish semantic state-match gain on the current native stack. Existing train-only residual diagnosis does not identify syntax as the bottleneck;I10 already addressed measured timeouts. No current local structural-error ceiling is asserted.",
+  "next": "Prioritize actual S3/I15/I17 outcomes and conditional I18;preserve fixed gates."
+}

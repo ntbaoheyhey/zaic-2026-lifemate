@@ -1,0 +1,67 @@
+{
+  "id": "W1-a050",
+  "time": "2026-11-09T15:16:15.578084+07:00",
+  "samples": 634,
+  "provenance_verified": true,
+  "s2": {
+    "samples": 160,
+    "ids_sha256": "ed1f376a7d995ac9b630e2d554400354f8e372aa9024b1de128b3c8888fc7f38",
+    "empty": 18,
+    "ask_samples": 6,
+    "unseen_app_inputs": 110,
+    "unseen_tool_call_samples": 68,
+    "unseen_tool_call_rate": 0.425,
+    "unseen_input_tool_call_rate": 0.6181818181818182,
+    "schema_rejections": 2,
+    "schema_rejections_are_lower_bound": true,
+    "unavailable_generation_traces": 4,
+    "timeouts": 4,
+    "execution_errors": 0,
+    "uses_labels": false
+  },
+  "s2_gate": {
+    "passed": false,
+    "checks": {
+      "empty": true,
+      "schema_rejections": false,
+      "timeouts": false,
+      "execution_errors": true,
+      "candidate_schema_observation_complete": false
+    }
+  },
+  "full_label_free": {
+    "samples": 634,
+    "ids_sha256": "f2aa93b731816922c847729f42ca978bb9b4e9fe9b122c8f3da4a40dede7b243",
+    "empty": 62,
+    "ask_samples": 20,
+    "unseen_app_inputs": 410,
+    "unseen_tool_call_samples": 248,
+    "unseen_tool_call_rate": 0.3911671924290221,
+    "unseen_input_tool_call_rate": 0.6048780487804878,
+    "schema_rejections": 16,
+    "schema_rejections_are_lower_bound": true,
+    "unavailable_generation_traces": 6,
+    "timeouts": 6,
+    "execution_errors": 0,
+    "uses_labels": false
+  },
+  "evidence": [
+    {
+      "job": "v18-w1-batch-public-p0-02",
+      "predictions_sha256": "b7bdf5f3e57eaa1e832b83c2f83f317f8cd38b4ed19fcc7d613699de6098d47e",
+      "traces_sha256": "2688e1df500d04869d3d5f0997a9ea8618f9f22429b11ed7c8c3703a07ad1ac2",
+      "run_sha256": "df8635ccbd139871c807d8bc9ec75d9e30bf78fd48f9e3c6d253437ed7d4f2ef"
+    },
+    {
+      "job": "v18-w1-batch-public-p1-02",
+      "predictions_sha256": "cf80ddc6ea59a4445c2cbc9eda0d02f9fc77f7b4c64bae14007004897f07ae94",
+      "traces_sha256": "a438b245ee7a036851b6a4c4ac687367f29c215d1232382a45316e57464b3c8b",
+      "run_sha256": "8b5fd60ad79b224b2fcaebdc4696ac1323a442b0f47c6228d9260b6ec6bbcf5c"
+    }
+  ],
+  "a152": null,
+  "public_score": null,
+  "s1": "pending",
+  "ready_to_submit": false,
+  "note": "Existing pre-v18.1 inference only. Complete S1 still required; no public score or A152 quality claim."
+}

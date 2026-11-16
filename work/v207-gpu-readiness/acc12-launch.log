@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v15/share_exact.py", line 30, in <module>
+    target=[m['group'] for b in after['bindings'] if b['role']==EDITOR for m in b.get('members',[]) if m.get('group',{}).get('id')==GROUP];assert target and target[0]['avatar']['name']=='Zalo AI Challenge 2026' and target[0]['avatar']['slug']=='zalo-ai-challenge-2026'
+                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'name'
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v207-gpu-readiness/launch_smoke.py", line 70, in <module>
+    subprocess.run([sys.executable,'outputs/handoff/v15/share_exact.py','kernels',str(root)],check=True)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/bao/Documents/ChatGPT/zaic/.venv/bin/python', 'outputs/handoff/v15/share_exact.py', 'kernels', 'outputs/handoff/v20/v20-acc12-gpu-smoke-01-launch']' returned non-zero exit status 1.

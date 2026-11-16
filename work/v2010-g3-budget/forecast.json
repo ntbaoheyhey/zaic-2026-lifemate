@@ -1,0 +1,63 @@
+{
+  "time": "2026-11-12T04:22:44.910371+07:00",
+  "input_pins": {
+    "work/v208-g3-exposure/observed-projection.json": "8c67e437ad02fb9603e267422ef46009fd802716ed8bba36642518116bb33dcf",
+    "outputs/kaggle/v20-s1-seg01-r02/collected/fit/training.json": "ef7c4f2f26b8f40e0da8f621336edac114c935c46e57894d6c9636e2c49931a0",
+    "outputs/kaggle/v20-s1-seg01-r02/collected/wall-result.json": "2170868bb707b8e82fa7996ba3a86b23dcab51e1788b7e2ae63d262136bf8421",
+    "outputs/kaggle/v20-s1-seg01-r02/collected/collection.json": "7dd5ad9618ba61cef6656e3e61ab43f7d5219d09f9ac6fc9a322ab76c28ce38f",
+    "outputs/kaggle/v20-s1-seg01-r02/collected/probe/h20.traces.jsonl": "1ad07bf3cdda31dcb68f87f833c1287cd048844f4923c38018a38c40b3a645c7",
+    "outputs/kaggle/v20-s4-seg01-dlfix/collected/fit/training.json": "c99c4223134e61d2903c40c13fbc255480b8aa04e38134c41a893f060c81cbcf",
+    "outputs/kaggle/v20-s4-seg01-dlfix/collected/wall-result.json": "da4b2daf829b8e3b58f79c66ffda33e27ae71a4f2d61b9fec983cdb179637b71",
+    "outputs/kaggle/v20-s4-seg01-dlfix/collected/collection.json": "af98b653e7500601c0df66c7035b5650db272e3933f1aab2c34704f977f1effb",
+    "outputs/kaggle/v20-s4-seg01-dlfix/collected/probe/h20.traces.jsonl": "c75e1d795e0fb98df72c9187d91a01221ff6f907ec515224486b6d75ee51b38e",
+    "outputs/handoff/v20/f1-a152-02-verdict/report.json": "fc4562ea0c9b6899995cfba4b72f2a1f19b73f61eb92fefbd608c40471006d8d"
+  },
+  "training_forecast_hours": 9.996894982743765,
+  "guard_segments": 9,
+  "measured_guard_costs": [
+    {
+      "job": "v20-s1-seg01-r02",
+      "sources": 576,
+      "training_seconds": 3918.985500219,
+      "charged_seconds": 4871.294999999996,
+      "outside_training_seconds": 952.3094997809962,
+      "probe_sample_seconds": 425.38718610900014,
+      "other_outside_training_seconds": 526.9223136719961
+    },
+    {
+      "job": "v20-s4-seg01-dlfix",
+      "sources": 576,
+      "training_seconds": 4543.714392088999,
+      "charged_seconds": 5525.275000000011,
+      "outside_training_seconds": 981.5606079110112,
+      "probe_sample_seconds": 436.3500896120013,
+      "other_outside_training_seconds": 545.2105182990099
+    }
+  ],
+  "f1_audio_mean_seconds": 15.888445074085533,
+  "public634_sample_only_hours_if_same_mean": 2.7981317158250634,
+  "audio_model_load_seconds": [
+    51.308546018000015,
+    49.954741885999965,
+    50.120021440999835,
+    49.94545221699991,
+    50.59966389300007,
+    50.02778132399999,
+    49.88562840400027
+  ],
+  "total_hours_without_public_model_load_or_transfer": [
+    15.175800448021318,
+    15.248928218346355
+  ],
+  "required_training_speedup_if_nontraining_cost_constant": 1.465585168458678,
+  "status": "CURRENT_FORECAST_EXCEEDS_12H",
+  "limitations": [
+    "Forecast is not a measured G3 run or a guaranteed lower bound.",
+    "S1/S4 probes are poor checkpoints; a passing candidate can have different probe/public latency.",
+    "Original training forecast uses batch1; accumulation and source mix can alter throughput.",
+    "Nine repeated segment bootstraps are an extrapolation;training.seconds itself includes model initialization/save.",
+    "Public sample timing uses corrected F1 A152,not public inputs;no public data was inspected.",
+    "Public load/transfer overhead is omitted,so this is not an approval-ready budget."
+  ],
+  "decision": "Keep G3 conditional. Current segment design has no measured <=12h full-data-plus-public forecast. Reforecast from the passing G1 arm before launch;prioritize a measured G1 public candidate and preserve fallback. No budget waiver,data reduction,unmeasured speedup or GPU launch."
+}

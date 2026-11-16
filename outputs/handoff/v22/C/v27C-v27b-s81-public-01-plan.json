@@ -1,0 +1,37 @@
+{
+  "time": "2026-11-16T14:31:24.102091+07:00",
+  "verdict": "GO",
+  "job": "v27b-s81-public-01",
+  "plan_sha256": "b2403be2a0ebd421a860128618de204a55327ebe7b3ca07ce8f75b68971da6e2",
+  "preflight_sha256": "1ec81066011054360d00d2bded48f3556f2d905ab0f2ce24089648487f4f24ff",
+  "notebook_sha256": "01fdab8e870aae3339fe22cd655620afee5fa78ccfb864710737b9c04c54bc1f",
+  "worker_sha256": "5b1d6aad9f33c6e92617d58734c6cbb545da35e93a02d51e3207d8d5114e014d",
+  "tests_result_sha256": "7145805d00d2eca7d2816595f116f5d1e12590303469ed62599b6de58e081183",
+  "common_sha256": "65a520fd134d4c2fa2a71a38d2e5d336cd30de9d284421d31e5847cc2c877a6e",
+  "source_delta": [
+    "scripts/v23_soup.py",
+    "scripts/v20_g1_evaluate.py",
+    "spec.json",
+    "reference.json"
+  ],
+  "raw_parents": [
+    {
+      "count": 720,
+      "job": "v27lb-g1d-c720-public-01",
+      "launch": ".worktrees/lb/work/v27lb/evidence-view/outputs/kaggle/v27lb-g1d-c720-public-01/launch",
+      "plan_sha256": "0f76d99e4b80a00450bd0da9b92d7be1f9b16dac1de1a9a7ac9a80459ad45fa2",
+      "checker": "outputs/handoff/v22/C/v27C-v27lb-g1d-c720-checkpoint.json",
+      "checker_sha256": "28618dc6dc83cad52c5c0edaff0aebe62c9ac7a3b8f1e7c7a7ca207c7060b0b2"
+    },
+    {
+      "count": 1080,
+      "job": "v27lb-g1d-c1080-public-01",
+      "launch": ".worktrees/lb/work/v27lb/evidence-view/outputs/kaggle/v27lb-g1d-c1080-public-01/launch",
+      "plan_sha256": "7b82410220bdf51def4486640041a4845a3f998a159700cb41f8351d05fdb0f3",
+      "checker": "outputs/handoff/v22/C/v27C-v27lb-g1d-c1080-checkpoint.json",
+      "checker_sha256": "db15c738fb00b76bbca0fe8e1807b4e603e9b7962a3754ffbc61e40fc95d1c73"
+    }
+  ],
+  "scope": "Registered uniform soup public preparation only; no public output or GPU launch approval",
+  "producer_metrics_read": false
+}

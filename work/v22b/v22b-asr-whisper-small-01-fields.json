@@ -1,0 +1,122 @@
+{
+  "W-PM progress": {
+    "epoch": 5,
+    "step": 1230,
+    "loss": 0.015118490322493017,
+    "elapsed": 10183.930107206,
+    "skipped": 0,
+    "gradient_coverage": {
+      "encoder": true,
+      "decoder": true
+    },
+    "peak_gib": 8.106473445892334
+  },
+  "W-T progress": {
+    "epoch": 3,
+    "step": 830,
+    "loss": 0.11261754017323256,
+    "elapsed": 10166.355184671,
+    "skipped": 0,
+    "gradient_coverage": {
+      "encoder": true,
+      "decoder": true
+    },
+    "peak_gib": 8.942803382873535
+  },
+  "W-PM smoke": {
+    "passed": true,
+    "epoch": 1,
+    "step": 75,
+    "loss": 0.558779876679182,
+    "elapsed": 606.8425526849999,
+    "skipped": 0,
+    "gradient_coverage": {
+      "encoder": true,
+      "decoder": true
+    },
+    "peak_gib": 8.035585403442383,
+    "cer": 0.12631578947368421,
+    "clips": 8,
+    "sources": 5,
+    "decode_seconds_per_clip": 0.7680044371249721,
+    "decode_seconds_per_sample": 1.2288070993999554,
+    "empty": 0
+  },
+  "W-T smoke": {
+    "passed": true,
+    "epoch": 1,
+    "step": 48,
+    "loss": 0.49995359778404236,
+    "elapsed": 606.024125712,
+    "skipped": 0,
+    "gradient_coverage": {
+      "encoder": true,
+      "decoder": true
+    },
+    "peak_gib": 8.86019515991211,
+    "cer": 0.15157894736842106,
+    "clips": 8,
+    "sources": 5,
+    "decode_seconds_per_clip": 0.37379001524999467,
+    "decode_seconds_per_sample": 0.5980640243999915,
+    "empty": 0
+  },
+  "W-PM best": {
+    "candidate": "W-PM",
+    "repo": "vinai/PhoWhisper-medium",
+    "revision": "55a7e3eb6c906de891f8f06a107754427dd3be79",
+    "mode": "screen",
+    "fold": null,
+    "epochs": 8,
+    "learning_rate": 2e-05,
+    "batch_size": 4,
+    "effective_batch": 16,
+    "optimizer": "Adafactor fixed LR; factored states fit full FP32 parameters on T4",
+    "train_clips": 4502,
+    "dev_clips": 534,
+    "manifest_sha256": "a2a8a8e0bb1db0031ed1b3b9b00432c0a5f4ebc6acc41b17326f0ba026d42981",
+    "params": 763857920,
+    "trainable_params": 763857920,
+    "gpu": "Tesla T4",
+    "max_seconds": 10215.004235312,
+    "cer": 0.06630094043887147,
+    "clips": 534,
+    "sources": 152,
+    "decode_seconds_per_clip": 0.5304648519812658,
+    "decode_seconds_per_sample": 1.8636067826183942,
+    "empty": 0,
+    "epoch": 4,
+    "step": 1128,
+    "elapsed": 9426.743514811,
+    "skipped": 0
+  },
+  "W-T best": {
+    "candidate": "W-T",
+    "repo": "openai/whisper-large-v3-turbo",
+    "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+    "mode": "screen",
+    "fold": null,
+    "epochs": 8,
+    "learning_rate": 2e-05,
+    "batch_size": 4,
+    "effective_batch": 16,
+    "optimizer": "Adafactor fixed LR; factored states fit full FP32 parameters on T4",
+    "train_clips": 4502,
+    "dev_clips": 534,
+    "manifest_sha256": "a2a8a8e0bb1db0031ed1b3b9b00432c0a5f4ebc6acc41b17326f0ba026d42981",
+    "params": 808878080,
+    "trainable_params": 808878080,
+    "gpu": "Tesla T4",
+    "max_seconds": 10215.004235312,
+    "cer": 0.10084639498432602,
+    "clips": 534,
+    "sources": 152,
+    "decode_seconds_per_clip": 0.2892756448576831,
+    "decode_seconds_per_sample": 1.0162710154868604,
+    "empty": 0,
+    "epoch": 2,
+    "step": 564,
+    "elapsed": 7045.763399038,
+    "skipped": 0
+  }
+}

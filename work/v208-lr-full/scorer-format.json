@@ -1,0 +1,14 @@
+{
+  "time": "2026-11-12T00:44:26.327829+07:00",
+  "baseline_steps": 3267,
+  "rows_without_id": 3267,
+  "all_have_source": true,
+  "first_attempt": 1,
+  "last_attempt": 3267,
+  "steps_sha256": "ba05149522fbb319df902153bd1263bfdd50003f9ab874fa14935621fd7e074b",
+  "diagnosis": "sample JSONL reader requires id; training log schema uses source/epoch/attempt",
+  "fix": "dedicated training-log reader; unchanged order,loss,H50 and cap checks",
+  "focused_tests": 10,
+  "full_suite": "1725 tests,35 skips,0failures,0errors",
+  "gpu_rerun_required": false
+}

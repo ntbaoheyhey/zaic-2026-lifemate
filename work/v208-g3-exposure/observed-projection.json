@@ -1,0 +1,88 @@
+{
+  "time": "2026-11-12T01:10:54.484819+07:00",
+  "input_pins": {
+    "outputs/handoff/v20/g1-manifest-01/G0-B-lengths.jsonl": "2f4fba37640b4dac50ce074d5a5719b8d89f54e8337e82c9c8c7bbde71c97922",
+    "outputs/handoff/v20/g3-candidate-04/G0-B-lengths.jsonl": "5b2d7b84bcc12bbdea884477ae6afe6c529e2f3b8d902bf867d5f56ab25fc1ae",
+    "outputs/kaggle/v20-g1-b-02/collected/fit/steps.jsonl": "ba05149522fbb319df902153bd1263bfdd50003f9ab874fa14935621fd7e074b",
+    "outputs/kaggle/v20-g1-b-02/collected/fit/training.json": "7a648cc4ebfdde0ff52cddbded8299225bb97ceef892840b8a4c7b340b0f4709",
+    "outputs/kaggle/v20-g1-b-02/collected/collection.json": "997d43f9648a4e87318d219990a24b397d1a2c320e8c6086c203a32f496b06d1"
+  },
+  "measured_g1_training_hours": 5.965337305878333,
+  "g1_seconds_quantiles": {
+    "0": 1.6815104020001854,
+    "0.5": 3.205894548998913,
+    "0.9": 15.379846499799715,
+    "0.99": 23.233620756039855,
+    "1": 31.227010487998996
+  },
+  "g1_training_tokens": 9932600,
+  "g3_training_tokens": 17086468,
+  "g3_sources_outside_observed_length_range": 97,
+  "linear_token_scaling_hours": 10.261819159746326,
+  "models": [
+    {
+      "model": "linear_length",
+      "coefficients_seconds": [
+        0.0,
+        2.300290728639824
+      ],
+      "validation": [
+        {
+          "split": "source_hash_20pct",
+          "train_steps": 2600,
+          "held_back_steps": 657,
+          "held_back_total_relative_error": 0.053313930466870385,
+          "held_back_mae_seconds": 0.7836653214622185
+        },
+        {
+          "split": "last_20pct",
+          "train_steps": 2603,
+          "held_back_steps": 654,
+          "held_back_total_relative_error": 0.07861988688237465,
+          "held_back_mae_seconds": 0.754104733950773
+        }
+      ],
+      "g3_one_epoch_training_hours": 10.921055102475686,
+      "g3_two_epoch_training_hours": 21.83878952625375,
+      "remaining_of_12h_before_setup_eval": 1.0789448975243143
+    },
+    {
+      "model": "quadratic_length_target",
+      "coefficients_seconds": [
+        0.17218611268016945,
+        1.4977666940452807,
+        0.1288394744034431,
+        0.05394614587292244
+      ],
+      "validation": [
+        {
+          "split": "source_hash_20pct",
+          "train_steps": 2600,
+          "held_back_steps": 657,
+          "held_back_total_relative_error": -0.0009613602662829068,
+          "held_back_mae_seconds": 0.09737844711684149
+        },
+        {
+          "split": "last_20pct",
+          "train_steps": 2603,
+          "held_back_steps": 654,
+          "held_back_total_relative_error": 0.005018638654248342,
+          "held_back_mae_seconds": 0.07123829917617365
+        }
+      ],
+      "g3_one_epoch_training_hours": 9.996894982743765,
+      "g3_two_epoch_training_hours": 19.988489016772082,
+      "remaining_of_12h_before_setup_eval": 2.0031050172562352
+    }
+  ],
+  "selected_by_heldback_total_error": "quadratic_length_target",
+  "selected_training_hours": 9.996894982743765,
+  "limitations": [
+    "Single collected T4 run; timing validation is not model-quality validation.",
+    "Excludes bootstrap, input staging, evaluation and variable Kaggle service overhead.",
+    "Different length distribution, kernels and LR may change realized timing.",
+    "No full-data gate result or G3 launch authorization is inferred."
+  ],
+  "decision": "Use measured G1 length-aware forecast for scheduling. Two complete G3 epochs do not fit12h; reserve evaluation independently and keep G1 quality prerequisite. Do not freeze or launch G3 from this forecast.",
+  "gpu_hours_used": 0
+}

@@ -1,0 +1,41 @@
+{
+  "time": "2026-11-16T12:14:41.257364+07:00",
+  "verdict": "GO",
+  "scope": "Exact no-argument production entrypoint on sealed c720 with real train-derived ToolEnv fallbacks and split priority. CPU-only missing-CUDA startup is expected; GPU parity and archive C4 are separate.",
+  "image_id": "sha256:232f78b32cbbe364b2dd2dd85988780508d54bdc23c264af80f602209b528b1e",
+  "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+  "release_sha256": "f7cae88c038108b4d7fc8dccb78aace882f8f90743eede9852dd9b836536f46c",
+  "checks": {
+    "K5": {
+      "verdict": "PASS",
+      "report_sha256": "af4318b1cd726088da0f61abcc96aad6aded2fc485f36707f9e032f27d67b5f9",
+      "prediction_sha256": "6bbfc726ea3c12bb3e5e7f101a2debf8ed4fc138c4ace45f83c985dd2cdc3bac",
+      "run_sha256": "a5f78aceb7585fda79c6d879c131e427073b439f82937d11f99d8540b727f636",
+      "trace_sha256": "7d2298249cb54365ea7523f1c22d39a1b5dc96f2b240dde6db63af193d8296f4",
+      "actual_untouched_ToolEnv_hashes_verified": 3,
+      "sealed_production_entrypoint_reached": true,
+      "worker_restarts": [
+        1,
+        2
+      ]
+    },
+    "K5b": {
+      "verdict": "PASS",
+      "report_sha256": "09755b719193b4f31b7d260fed987e10eb28102187322e8e709f5b39a27c5d05",
+      "prediction_sha256": "75a928f3454a0a1027cb41dc459e1b2cc9b68a919c82c76753410a74f32ca66a",
+      "run_sha256": "a5f78aceb7585fda79c6d879c131e427073b439f82937d11f99d8540b727f636",
+      "trace_sha256": "73cac75ed3197f76d988c05a3e9a6bc7014ffeb662fc0f1d9f1838b79f2f23c2",
+      "actual_untouched_ToolEnv_hashes_verified": 3,
+      "sealed_production_entrypoint_reached": true,
+      "worker_restarts": [
+        1,
+        2
+      ]
+    }
+  },
+  "producer_metrics_read": false,
+  "separate_checker": true,
+  "archive_approved": false,
+  "VK2_ready_after_both_steps": false,
+  "archive_md5": null
+}

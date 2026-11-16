@@ -1,0 +1,13 @@
+{
+  "path": "docker-image:lifemate-c1l3:v4-01",
+  "bytes": 28852708607,
+  "sha256": "sha256:90ab108c59641444f458a02932d5932efac13d9f6c9cc3f1647f2a6de5566403",
+  "deleted_at": "2026-11-04T18:57:11.401141+07:00",
+  "reason": "Unused image; pipeline-01 and runtime explicitly retained",
+  "restore": "docker build --platform linux/amd64 -t lifemate-c1l3:v4-01 -f outputs/deployment-c1l3-v4-01/Dockerfile outputs/deployment-c1l3-v4-01; verify image_id sha256:90ab108c59641444f458a02932d5932efac13d9f6c9cc3f1647f2a6de5566403; restore weights first using adjacent tombstones",
+  "tags": [
+    "lifemate-c1l3:v4-01"
+  ],
+  "image_id": "sha256:90ab108c59641444f458a02932d5932efac13d9f6c9cc3f1647f2a6de5566403",
+  "group": "A"
+}

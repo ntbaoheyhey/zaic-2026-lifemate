@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-08T04:54:01.512872+07:00",
+  "sources": {
+    "outputs/handoff/v16/b3-public-asr-metadata-04.jsonl": "98294918fdcae5c388821f371900e28ba1c2bdf8e50eca4e25e96419eb689de7",
+    "outputs/submissions/sub-main-e5-01/predictions.traces.jsonl": "c9d5bbd1380f1369396282868e41456d8e4de01162ba46aaee811f1fd61c0031",
+    "outputs/submissions/pub-asr2-01/predictions.asr.json": "586314027fa1aa2910cd952aa6dc9a7afa11f31e6407fb7f297f14fc03c434a1"
+  },
+  "output": "outputs/handoff/v16/b3-public-asr-metadata-05.jsonl",
+  "output_sha256": "16c16f49cefbabd4c461062ef4c707f1bba94754224d714293dc1c1fcd11942c",
+  "samples": 634,
+  "available": 634,
+  "recovered_ids": [
+    "public_0113"
+  ],
+  "remaining_missing_ids": [],
+  "match": "Exact current-turn audio reference; text independently identical in prior ASR2 cache",
+  "purpose": "Local-only leakage exclusion preparation. Only missing ASR text is added from existing completed runs; no new inference, prediction edits, public tuning or training authorization. ASR is not gold."
+}

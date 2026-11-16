@@ -1,0 +1,89 @@
+{
+  "stages": [
+    {
+      "id": "v23b-wpl-all-pilot-01",
+      "seed": 2026,
+      "notebook_sha256": "63d1c14665dfbdd890206fb46f96dc0ab50ff63363a19eb804532933a2408ac0",
+      "original_kernel": "https://www.kaggle.com/code/doanemily/zaic26-v23b-wpl-all-pilot-01",
+      "kernel_version": 1,
+      "datasets": [
+        "khanhvyk/v22b-asr-whisper-small-01-input"
+      ],
+      "source_files_sha256": {
+        "scripts/v22_asr_train.py": "a53d78a4dc6e8268e63f36380fd7d5a43cad5c5d0932b41d46ccd89c0519711e",
+        "scripts/v22_asr_parallel.py": "d6d0443460b6f2e5f36f622a64be04ab545909761e42cfd694231ff5bba27fef",
+        "scripts/v22_asr_resume.py": "d2e65920322765d1cdefb7410b4175a3642c4974d1bf5275ec5d71be5ae5344e",
+        "scripts/v23_asr_wpl.py": "d1fcee12678bdec1fdd219db4a56aae8c1d8d530af534543dfaf27c1a44404a4",
+        "scripts/v23_asr_wpl_worker.py": "3778445622d2238437e18387819b0cc5746f00c3e4855e4a43b1da7cbe12ac4c",
+        "scripts/v23_asr_inputs.py": "f5bfd37db500a0183282cb6812cfd59e79d1c08d4c76c6664c1bef69b6ff8b3a",
+        "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+        "src/lifemate/asr.py": "236497bcb9345def73412c5b12eb1a8153dc0b44c33b23faa5c848443356a6a1",
+        "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+        "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be"
+      },
+      "input_dataset_versions": {
+        "khanhvyk/v22b-asr-whisper-small-01-input": 1
+      }
+    },
+    {
+      "id": "v23b-wpl-all-continue-01",
+      "seed": 2026,
+      "notebook_sha256": "735e09e6e659b4b702f87f3ce4e5bd7a72d95eb518bb83afeed6936c863e5c95",
+      "original_kernel": "https://www.kaggle.com/code/doanemily/zaic26-v23b-wpl-all-continue-01",
+      "kernel_version": 1,
+      "datasets": [
+        "khanhvyk/v22b-asr-whisper-small-01-input"
+      ],
+      "source_files_sha256": {
+        "scripts/v22_asr_train.py": "a53d78a4dc6e8268e63f36380fd7d5a43cad5c5d0932b41d46ccd89c0519711e",
+        "scripts/v22_asr_parallel.py": "d6d0443460b6f2e5f36f622a64be04ab545909761e42cfd694231ff5bba27fef",
+        "scripts/v22_asr_resume.py": "d2e65920322765d1cdefb7410b4175a3642c4974d1bf5275ec5d71be5ae5344e",
+        "scripts/v23_asr_wpl.py": "d1fcee12678bdec1fdd219db4a56aae8c1d8d530af534543dfaf27c1a44404a4",
+        "scripts/v23_asr_wpl_worker.py": "3778445622d2238437e18387819b0cc5746f00c3e4855e4a43b1da7cbe12ac4c",
+        "scripts/v23_asr_inputs.py": "f5bfd37db500a0183282cb6812cfd59e79d1c08d4c76c6664c1bef69b6ff8b3a",
+        "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+        "src/lifemate/asr.py": "236497bcb9345def73412c5b12eb1a8153dc0b44c33b23faa5c848443356a6a1",
+        "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+        "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be"
+      },
+      "input_dataset_versions": {
+        "khanhvyk/v22b-asr-whisper-small-01-input": 1
+      }
+    }
+  ],
+  "repo": "vinai/PhoWhisper-large",
+  "revision": "b9136a44b5f2ca664bd0b8f74baecf1715f6eeeb",
+  "licence": "bsd-3-clause",
+  "release_date": "2023-12-19",
+  "files_sha256": {
+    "config.json": "1abcc866a26e7c8621028e2226e56ecb8ad5cfcf63fd128b399de157971fdba9",
+    "generation_config.json": "4c4938cfb1d7cab7f8c128061cee952fd87fe1198d4fa58f8429aaf886ad5d61",
+    "model.safetensors": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+    "processor_config.json": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68",
+    "tokenizer.json": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a",
+    "tokenizer_config.json": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749"
+  },
+  "files_bytes": {
+    "config.json": 1253,
+    "generation_config.json": 4191,
+    "model.safetensors": 3086759768,
+    "processor_config.json": 409,
+    "tokenizer.json": 3654169,
+    "tokenizer_config.json": 2224
+  },
+  "train_clips": 5036,
+  "training_receipts_sha256": {
+    "identity": "096fe11592e09950ecbe7eb6f5f80c90c3592af15405566363b9bb0535397730",
+    "complete": "38a0e82ca379ece5a2505c6ae8269e8058a6139ce1c03a6163705396bd3cd2ad",
+    "best": "123dd4cd2e364ef5676ed508508d17dede632a3553ef2938a3e40f56a9f2c3b6"
+  },
+  "asr_supplement": {
+    "time": "2026-11-14T13:43:40.489930+07:00",
+    "manifest_sha256": "abdb903c6337b5681c8688e705280b0181fadac4e5f06b52fe01acba4cc2c659",
+    "resource_versions": "receipts/asr-resources.json",
+    "base_model_pins": "receipts/asr-base-model-manifest.json",
+    "measured_hours": "receipts/asr-measured-hours.json",
+    "export": "receipts/asr-export.json",
+    "source_scan": "All 45 source and metadata files passed the unchanged strict C checker"
+  }
+}

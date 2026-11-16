@@ -1,0 +1,154 @@
+{
+  "job_id": "v11-p-mmr-public-p1-01",
+  "best_id": "C1+L3+MMR+L5+ASR2+MAIN200",
+  "candidate_snapshot": {
+    "id": "C1+L3+MMR+L5+ASR2+MAIN200",
+    "commit": "2f650052862b85aa3edfc707a9899b3f0cf1df69",
+    "controller": "native",
+    "flags": [
+      "--block-repeated-calls",
+      "--fewshot-token-budget",
+      "2048",
+      "--min-generation-seconds",
+      "3"
+    ],
+    "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+    "asr": {
+      "model_key": "qwen3-asr",
+      "precision": "8bit",
+      "context": "none",
+      "postprocess": "none",
+      "language": "Vietnamese",
+      "max_tokens": 256,
+      "model_path": "models/v7-b-asr2-8bit-01",
+      "fp16_model_path": "models/v7-b-asr2-fp16-01",
+      "fine_tuned": true,
+      "base_model": "Qwen/Qwen3-ASR-0.6B",
+      "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+      "training_run": "v7-b-asr2-epoch-01",
+      "selected_checkpoint": "checkpoint-792",
+      "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+      "handoff_id": "asr-ft-epoch2-01"
+    },
+    "llm": {
+      "model_key": "qwen3.5-4b",
+      "precision": "float16",
+      "adapter": null,
+      "fine_tuned": true,
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "training_run": "v7-b-main-resume-01",
+      "training_run_sha256": "835f6d09084e8f769a20299c0829f98d631f2bff6b2dc9b541c9b8b33cffaec5",
+      "selected_checkpoint": "checkpoint-000200",
+      "handoff_id": "llm-ft-main-01",
+      "export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c"
+    },
+    "inference": {
+      "timeout": 30,
+      "max_steps": 10,
+      "max_tokens": 256,
+      "context_limit": 16384
+    },
+    "scores_mac": {
+      "gold_report": "outputs/v11-p/v11-p-main-mmrquota-gold152-01.score.json",
+      "audio_report": "outputs/v11-p/v11-p-main-mmrquota-audio152-01.score.json",
+      "note": "Existing paired Mac MLX4bit/diagnostic60s screens; not Kaggle/A30 latency."
+    },
+    "evidence": {
+      "kaggle_summary": "outputs/kaggle/v11-p-retrieval-a152-01/score-01.json",
+      "terminal_review": "outputs/kaggle/v11-p-retrieval-a152-01/terminal-review-01.json",
+      "reference_run": "outputs/kaggle/v11-p-retrieval-a152-01/results/paired-retrieval/audio152-main-mmr-quota.run.json",
+      "public_use": "No new public score or submission exists at promotion.",
+      "prior_best_id": "C1+L3+E5+L5+ASR2+MAIN200"
+    },
+    "training_render_needed": true,
+    "updated": "2026-11-05T18:14:27+07:00",
+    "retention": {
+      "policy": "codex-v11-P.md:P1/P3",
+      "checks": {
+        "gain_at_least_two": true,
+        "empty_regression_at_most_two": true,
+        "timeouts_do_not_increase": true,
+        "no_execution_errors": true
+      },
+      "passed": true,
+      "best_updated": true,
+      "delta_points": 3.152673350041771,
+      "ci95": [
+        -1.205252715121136,
+        7.747598162071844
+      ],
+      "control_best_id": "C1+L3+E5+L5+ASR2+MAIN200",
+      "final_candidate": false,
+      "dev_b_confirmation": "pending-scheduled-P6",
+      "caveat": "Kaggle paired retention only. No public/A30 claim."
+    },
+    "scores_kaggle": {
+      "samples": 152,
+      "score": 30.55764411027569,
+      "timeouts": 2,
+      "execution_errors": 0,
+      "zero_call_samples": 16,
+      "p50_seconds": 14.760109624000052,
+      "p95_seconds": 27.748319917000117,
+      "empty_full_score": 8,
+      "false_empty": 8,
+      "artifacts_sha256": {
+        "audio152-main-mmr-quota.jsonl": "971c618238bf60a39eb9168c89657a8b8229ac2bf4b957fd23478a8f5a523288",
+        "audio152-main-mmr-quota.traces.jsonl": "6026dc1fe1ff9724785dd4d2e7448c1c78092eb85c388bd5f2c636ed84cd5ab0",
+        "audio152-main-mmr-quota.run.json": "be4c3b9000968c67a1ca75c5e022a125fdcf22bb97edc4bee394d42115a4c8fd",
+        "audio152-main-mmr-quota.summary.json": "a03d21a97de7f92c13174162a3ee119bac0d03bade06c4c319085dd503a5fe65"
+      },
+      "provenance_verified": true,
+      "runtime": "T4x2/FP16/pip verified",
+      "summary": "outputs/kaggle/v11-p-retrieval-a152-01/score-01.json"
+    },
+    "final_candidate": false,
+    "retrieval": {
+      "arm": "main-mmr-quota",
+      "pin": {
+        "manifest_sha256": "fed372ff81ab388a609c2c9bafec639a0486f36a76ab64a2b4be49dac7acea38",
+        "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+        "original_manifest_sha256": "d40f9b0dced84478d28c38cdf71b4065eeabc2d1a1a39ea4270fda3564d7aacd",
+        "retrieval": "bm25_request_history_v1",
+        "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+        "bm25_k1": 1.2,
+        "bm25_b": 0.75,
+        "request_weight": 2,
+        "history_user_turns": 2,
+        "v11_policy": "mmr_quota",
+        "mmr_lambda": 0.7,
+        "quota_max_empty": 1,
+        "policy_source_sha256": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb"
+      },
+      "reference_job": "v11-p-retrieval-a152-01",
+      "reference_score": "outputs/kaggle/v11-p-retrieval-a152-01/score-01.json",
+      "gate_run_fingerprint": "16cd8904a53ef10c732910774876033a0f5b0d5a30308ae942aa0ab9a040239f"
+    },
+    "prior_training_bundle": "outputs/e5-training-bundle-v4-01"
+  },
+  "promotes_best": false,
+  "trial_authorization": null,
+  "quality_gate_passed": true,
+  "backend": {
+    "entrypoint": "scripts/retrieval_submission_entrypoint.py",
+    "cuda_attention": "memory-efficient",
+    "cuda_dtype": null,
+    "requirements": [
+      "flash-linear-attention==0.6.0",
+      "fla-core==0.6.0"
+    ],
+    "gate_run_fingerprint": "16cd8904a53ef10c732910774876033a0f5b0d5a30308ae942aa0ab9a040239f",
+    "retrieval_arm": "main-mmr-quota"
+  },
+  "selection": {
+    "index": 1,
+    "count": 2,
+    "samples": 317,
+    "selection_sha256": "46ccf3120e7f264fd65b7c5c93619c368082b38a2cd87474db2aeda62bfded0a",
+    "dataset_sha256": "7340e504ddd988f1dd73c69997150115473e0d4478160e8527d6c22bd51a5dd4",
+    "original_dataset_sha256": "6274f4ff32ab03c33350029a0672a67884209b7d97f66e80181e446dd955f604"
+  },
+  "smoke_only": false,
+  "smoke_samples": 5
+}

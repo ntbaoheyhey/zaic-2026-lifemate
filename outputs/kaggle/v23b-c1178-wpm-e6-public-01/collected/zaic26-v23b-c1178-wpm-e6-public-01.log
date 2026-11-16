@@ -1,0 +1,56 @@
+[{"stream_name":"stderr","time":10.616679442,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.616734234,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":12.052486134,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.052515958,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.052520781,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.052524882,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.785391269,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.785423699,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.785426983,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.785429486,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":129.918431627,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":129.919101835,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":129.919119216,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=14400)\n"}
+,{"stream_name":"stderr","time":129.919124853,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":129.919130053,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":129.919134537,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":129.919139206,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":129.919143687,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":129.91916516,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":129.919170448,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":129.919175492,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":129.919180572,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":129.919185641,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":129.9191904,"data":"FileNotFoundError                         Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":129.919194572,"data":"/tmp/ipykernel_23/2268938118.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":129.91919919,"data":"      8 worker_bytes=(source/'public-worker.py').read_bytes()\n"}
+,{"stream_name":"stderr","time":129.919213938,"data":"      9 assert hashlib.sha256(worker_bytes).hexdigest()=='70b1ae1b5bf10b606091addeb15477f80278ed27b4df458acf3c886360e63a32'\n"}
+,{"stream_name":"stderr","time":129.919217768,"data":"---\u003e 10 worker=Path('/kaggle/temp/v23b-public-worker.py');worker.write_bytes(worker_bytes)\n"}
+,{"stream_name":"stderr","time":129.919221305,"data":"     11 import importlib.util\n"}
+,{"stream_name":"stderr","time":129.919224677,"data":"     12 s=importlib.util.spec_from_file_location('frozen_public_worker',worker);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n"}
+,{"stream_name":"stderr","time":129.919228225,"data":"\n"}
+,{"stream_name":"stderr","time":129.919231721,"data":"/usr/lib/python3.13/pathlib/_abc.py in write_bytes(self, data)\n"}
+,{"stream_name":"stderr","time":129.91923559,"data":"    639         # type-check for the buffer interface before truncating the file\n"}
+,{"stream_name":"stderr","time":129.91923873,"data":"    640         view = memoryview(data)\n"}
+,{"stream_name":"stderr","time":129.919242385,"data":"--\u003e 641         with self.open(mode='wb') as f:\n"}
+,{"stream_name":"stderr","time":129.919245898,"data":"    642             return f.write(view)\n"}
+,{"stream_name":"stderr","time":129.919249201,"data":"    643 \n"}
+,{"stream_name":"stderr","time":129.91925233,"data":"\n"}
+,{"stream_name":"stderr","time":129.919255288,"data":"/usr/lib/python3.13/pathlib/_local.py in open(self, mode, buffering, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":129.919258858,"data":"    535         if \"b\" not in mode:\n"}
+,{"stream_name":"stderr","time":129.919262561,"data":"    536             encoding = io.text_encoding(encoding)\n"}
+,{"stream_name":"stderr","time":129.919265718,"data":"--\u003e 537         return io.open(self, mode, buffering, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":129.919269741,"data":"    538 \n"}
+,{"stream_name":"stderr","time":129.919273077,"data":"    539     def read_text(self, encoding=None, errors=None, newline=None):\n"}
+,{"stream_name":"stderr","time":129.91927682,"data":"\n"}
+,{"stream_name":"stderr","time":129.919280031,"data":"FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/temp/v23b-public-worker.py'\n"}
+,{"stream_name":"stderr","time":129.919283278,"data":"\n"}
+,{"stream_name":"stderr","time":132.339433,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":132.339477584,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":132.546772484,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":132.546817636,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":133.35303298,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":133.421609772,"data":"[NbConvertApp] Writing 13294 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":135.878423183,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":136.397876528,"data":"[NbConvertApp] Writing 310899 bytes to __results__.html\n"}
+]

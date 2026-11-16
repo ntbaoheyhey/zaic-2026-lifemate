@@ -1,0 +1,271 @@
+"""Evaluate a retained remote G1 checkpoint; never train or export weights."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+def sha(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def stage_files(plan, stage):
+    stage = Path(stage).resolve()
+    if set(plan["files"]) != set(plan["pins"]):
+        raise ValueError("Evaluation source inventory changed")
+    for name, encoded in plan["files"].items():
+        target = (stage / name).resolve()
+        if Path(name).is_absolute() or not target.is_relative_to(stage):
+            raise ValueError("Evaluation path escapes staging")
+        content = base64.b64decode(encoded, validate=True)
+        if hashlib.sha256(content).hexdigest() != plan["pins"][name]:
+            raise ValueError("Sealed evaluation input changed")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+
+
+def locate_training(input_root, spec, *, flat_destination=None):
+    """Verify one source, restoring flattened private datasets only when needed."""
+    if not {"adapter_config.json", "adapter_model.safetensors"} <= set(
+        spec["adapter_sha256"]
+    ):
+        raise ValueError("Missing complete adapter identity")
+    matches = []
+    for provenance in Path(input_root).rglob("input-provenance.json"):
+        if sha(provenance) != spec["training_provenance_sha256"]:
+            continue
+        root = provenance.parent.resolve()
+        record = (root / spec["checkpoint_record"]).resolve()
+        adapter = (root / spec["adapter_directory"]).resolve()
+        if not record.is_relative_to(root) or not adapter.is_relative_to(root):
+            raise ValueError("Checkpoint path escapes its retained source")
+        flattened = not record.is_file() and flat_destination is not None
+        if flattened:
+            record = (root / Path(spec["checkpoint_record"]).name).resolve()
+            if not record.is_relative_to(root):
+                raise ValueError("Checkpoint path escapes its retained source")
+            adapter = root
+        if not record.is_file() or sha(record) != spec["checkpoint_record_sha256"]:
+            continue
+        if json.loads(record.read_text())["adapter_sha256"] != spec["adapter_sha256"]:
+            continue
+        for name, expected in spec["adapter_sha256"].items():
+            if Path(name).is_absolute() or ".." in Path(name).parts:
+                raise ValueError("Adapter path escapes its retained directory")
+            path = (adapter / name).resolve()
+            if not path.is_relative_to(adapter):
+                raise ValueError("Adapter path escapes its retained directory")
+            if not path.is_file() or sha(path) != expected:
+                break
+        else:
+            matches.append((root, record, adapter, flattened))
+    if len(matches) != 1:
+        raise ValueError("Require one complete hash-pinned remote G1 checkpoint")
+    root, record, adapter, flattened = matches[0]
+    if not flattened:
+        return root
+    destination = Path(flat_destination).resolve()
+    if destination.is_relative_to(Path(input_root).resolve()):
+        raise ValueError("Checkpoint staging must be outside immutable inputs")
+    copies = {
+        "input-provenance.json": (
+            root / "input-provenance.json",
+            spec["training_provenance_sha256"],
+        ),
+        spec["checkpoint_record"]: (record, spec["checkpoint_record_sha256"]),
+    }
+    for name, expected in spec["adapter_sha256"].items():
+        target = str(Path(spec["adapter_directory"]) / name)
+        if target in copies:
+            raise ValueError("Checkpoint reconstruction paths collide")
+        copies[target] = (adapter / name, expected)
+    destination.mkdir(parents=True, exist_ok=False)
+    for name, (source, expected) in copies.items():
+        target = (destination / name).resolve()
+        if not target.is_relative_to(destination):
+            raise ValueError("Checkpoint reconstruction path escapes staging")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        # Copy only inside Kaggle temp; default strict containment stays intact.
+        shutil.copyfile(source, target)
+        if sha(target) != expected:
+            raise ValueError("Checkpoint changed during reconstruction")
+    return destination
+
+
+def stage_asr(input_root, destination, pins):
+    """Use immutable mounted tensors without copying or cross-device hardlinks."""
+    destination = Path(destination).resolve()
+    destination.mkdir(parents=True, exist_ok=True)
+    for name, expected in pins.items():
+        relative = Path(name)
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("ASR path escapes staging")
+        target = destination / relative
+        if target.is_file() and sha(target) == expected:
+            continue
+        if target.exists() or target.is_symlink():
+            raise ValueError("Prepared ASR artifact changed")
+        source = next(
+            (
+                path
+                for path in Path(input_root).rglob(relative.name)
+                if path.is_file() and sha(path) == expected
+            ),
+            None,
+        )
+        if source is None:
+            raise ValueError("Missing pinned ASR2 artifact")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.symlink_to(source.resolve())
+    return destination
+
+
+def validate_plan(plan):
+    if (
+        plan.get("authorization") != "USER-APPROVED v20.8"
+        or plan.get("training") is not False
+        or plan.get("evaluation_labels_uploaded") is not False
+        or plan.get("final_states_uploaded") is not False
+        or plan.get("panels") != {"H150": 150, "A152": 152}
+        or type(plan.get("hard_wall_seconds")) is not int
+        or not 0 < plan["hard_wall_seconds"] <= 14400
+    ):
+        raise ValueError("Require a bounded full-panel inference-only G1 plan")
+    if any(name.endswith("messages.jsonl") for name in plan["files"]):
+        raise ValueError("Training trajectories do not belong in this evaluation")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, required=True)
+    args = parser.parse_args()
+    plan = json.loads(args.plan.read_text())
+    validate_plan(plan)
+    os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+    deadline = time.monotonic() + plan["hard_wall_seconds"] - 100
+    stage = Path("/kaggle/temp") / plan["job"]
+    stage.mkdir(parents=True, exist_ok=False)
+    stage_files(plan, stage)
+    spec = json.loads((stage / "spec.json").read_text())
+    training = locate_training(
+        Path("/kaggle/input"), spec, flat_destination=stage / "retained-training"
+    )
+    asr = stage_asr(Path("/kaggle/input"), stage / "asr", spec["asr_sha256"])
+    work = Path("/kaggle/working")
+    with (work / "install.log").open("x") as log:
+        for command, cap in (
+            (
+                [
+                    sys.executable,
+                    "-m",
+                    "pip",
+                    "uninstall",
+                    "-y",
+                    "torchao",
+                    "causal-conv1d",
+                ],
+                120,
+            ),
+            (
+                [sys.executable, "-m", "pip", "install", "--only-binary=:all:"]
+                + [key + "==" + value for key, value in plan["packages"].items()],
+                900,
+            ),
+        ):
+            subprocess.run(
+                command,
+                check=True,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                timeout=min(cap, max(1, deadline - time.monotonic())),
+            )
+    from huggingface_hub import snapshot_download
+    from transformers import AutoTokenizer
+
+    base = stage / "base"
+    snapshot_download(
+        plan["model"]["base_model"],
+        revision=plan["model"]["base_revision"],
+        local_dir=base,
+        allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
+    )
+    tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
+    if (
+        hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()
+        != plan["template_sha256"]
+    ):
+        raise ValueError("Pinned native template changed")
+    sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
+    from v20_g1_evaluate import evaluation_rows, verify_files, verify_fit_checkpoint
+
+    verify_fit_checkpoint(training, base, spec)
+    verify_files(asr, spec["asr_sha256"], linked_root="/kaggle/input")
+    for mode in ("gold", "audio"):
+        evaluation_rows(stage / "g1-evaluation", mode, spec)
+    (work / "g1-spec.json").write_bytes((stage / "spec.json").read_bytes())
+    (work / "input-provenance.json").write_text(
+        json.dumps(
+            {
+                "job": plan["job"],
+                "parent_job": spec["job"],
+                "plan_sha256": sha(args.plan),
+                "file_pins": plan["pins"],
+                "spec_sha256": sha(stage / "spec.json"),
+                "training": False,
+                "evaluation_labels_uploaded": False,
+                "final_states_uploaded": False,
+                "single_gpu_per_process": True,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    env = dict(
+        os.environ,
+        PYTHONPATH=str(stage / "scripts") + os.pathsep + str(stage / "src"),
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        TOKENIZERS_PARALLELISM="false",
+        PYTHONDONTWRITEBYTECODE="1",
+    )
+    for mode, panel in (("gold", "H150"), ("audio", "A152")):
+        with (work / (panel + ".log")).open("x") as log:
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(stage / "scripts/v20_g1_evaluate.py"),
+                    "--bundle",
+                    str(stage / "g1-evaluation"),
+                    "--training",
+                    str(training),
+                    "--base",
+                    str(base),
+                    "--spec",
+                    str(stage / "spec.json"),
+                    "--asr-model",
+                    str(asr),
+                    "--mode",
+                    mode,
+                    "--output",
+                    str(work / (panel + ".jsonl")),
+                ],
+                env=env,
+                check=True,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                timeout=max(1, deadline - time.monotonic()),
+            )
+
+
+if __name__ == "__main__":
+    main()

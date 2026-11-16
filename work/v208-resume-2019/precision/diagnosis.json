@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-11T20:31:22.930694+07:00",
+  "sources_sha256": {
+    "work/v208-resume-2019/precision/modeling_qwen3.py": "fbdcfeeb1b54135ca67ba7df924da92f4b264e1252b517eea2de989289ebaeab",
+    "work/v208-liger/wheel/liger_kernel/ops/rms_norm.py": "d14c5b2269f2596ebd7ca0b16e6a41ac6390f207135314164b36df130b7accd9",
+    "work/v208-liger/wheel/liger_kernel/ops/swiglu.py": "7397029e8fefac0de42e5eeafcbbac147644a91c357bd30b9ba019fa5df3ce0a"
+  },
+  "confirmed": [
+    "Pinned Transformers5.13 Qwen3 RMSNorm uses fp32 variance/normalization then casts before weight multiplication;MLP uses separate SiLU and multiply autograd operations.",
+    "Liger0.8.5 SwiGLU backward recomputes SiLU in fp32 and combines products without the same intermediate fp16 roundings. RMSNorm combines the backward reduction;floating-point equivalence is not bit equality.",
+    "I11 wrapper retains parameter identity,all gradients,unmodified LoRA head and no optimizer update;the measured relative gradient drift cannot be labeled an objective bug from scalar loss alone."
+  ],
+  "not_established": [
+    "Which primitive dominates full-model gradient drift",
+    "Quality benefit from the10.72percent runtime gain"
+  ],
+  "decision": "Preserve numerical FAIL;no same-setup rerun or fused training adoption. Prioritize G1 standalone-evaluation recovery because the active embedded worker calls os.link before producing its continuation boundary."
+}

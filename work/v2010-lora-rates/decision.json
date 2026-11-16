@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-12T08:19:35.741420+07:00",
+  "initiative": "I25",
+  "status": "CPU_REGISTERED",
+  "control_job": "v20-i24-seg01",
+  "learning_rate_B": 5e-05,
+  "learning_rate_A": 1.25e-05,
+  "B_to_A_ratio": 4,
+  "pilot_sources": 800,
+  "pilot_cap_hours": 4,
+  "total_cap_hours_only_after_pass": 12,
+  "pilot_rule": "800complete;guardCONTINUE;H20>=40;zeroerrors;timeouts<=4",
+  "ceiling": "Speculative3-5points;not a measured LifeMate effect.",
+  "preserve": [
+    "data",
+    "order",
+    "initialization",
+    "trainable head",
+    "batch1",
+    "rank64/alpha128",
+    "all-turn",
+    "warmup/cosine",
+    "clip1",
+    "inference",
+    "guard"
+  ],
+  "source_ids": [
+    "v2010-loraplus-v2",
+    "v2010-loraplus-code",
+    "v2010-lora-rank-scaling"
+  ]
+}

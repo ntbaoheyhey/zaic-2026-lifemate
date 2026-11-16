@@ -1,0 +1,144 @@
+{
+  "time": "2026-11-15T10:43:07.185276+07:00",
+  "request_time": "2026-11-15T10:29:26.526262+07:00",
+  "deadline": "2026-11-15T10:44:26.526262+07:00",
+  "within_15_minutes": true,
+  "status": "GO_MEASUREMENT_BINDING_DELIVERY_NO_GO",
+  "binding_status": "GO",
+  "delivery_status": "NO-GO",
+  "job": "v26d-f5-public-recovery-01",
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "public_file": "work/v26d/public/v26d-f5-public-recovery-01/public.jsonl",
+  "public_sha256": "91c363ebbb8a189c814158e49eb768f43b19db127de355840f28fbafb3ed3013",
+  "counter_report": "outputs/handoff/v22/C/analysis-public/v26d-f5-public-recovery-01-counters-hardware-unverified.json",
+  "counter_report_sha256": "0394b72df8108e1c94daad71b2f0b93aee8b5af99cd3dbb3021d81bfa85c5c27",
+  "counters": {
+    "samples": 634,
+    "empty_read_samples": 47,
+    "empty_read_calls": 82,
+    "empty_then_ask": 7,
+    "read_only_stops": 57,
+    "final_asks": 86,
+    "empty_predictions": 32,
+    "recovery_fired": 37,
+    "recovery_nonempty": 22,
+    "recovery_result_unknown": 0,
+    "write_calls": 710,
+    "write_app_unmentioned": 327,
+    "write_app_mention_unknown": 1,
+    "write_after_empty_read": 45,
+    "spurious_write_proxy": 346,
+    "spurious_write_proxy_samples": 268,
+    "translator_calls": 16,
+    "translator_unchanged": 11,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 50,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 1,
+    "samples_missing_asr": 1,
+    "missing_asr_clips": 1,
+    "trace_event_gap_samples": 1,
+    "missing_result_events": 9,
+    "read_result_unknown": 8,
+    "write_after_empty_unknown": 1,
+    "spurious_write_proxy_unknown": 1,
+    "recovery_unobserved_samples": 1,
+    "timeouts_at_50s": 1,
+    "samples_over_27_5s_on_t4": null,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": 307,
+        "pct": 48.4227
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": 174,
+        "pct": 42.439
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": 133,
+        "pct": 59.375
+      }
+    }
+  },
+  "all_hardware_neutral_counter_fields_match_D": true,
+  "measurement_checks": {
+    "v26d-f5-public-recovery-01": {
+      "plan_sha256": "e68fd2892d667570bab5835ad835117ef41115e9c5dc9f2746a72e5c9a22d396",
+      "collection_sha256": "678bffa0ade846bbcb3e89ad232593de678b3f0ac741d3949d5e43885e0cd08d",
+      "preflight_sha256": "170ee023ce273f1769438f26521dd1329ebe5498ab49b31a416c909acb376ffa",
+      "collected_files_rehashed": 12,
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      },
+      "reviewed_source_matches": true
+    },
+    "v26d-f5-a152-recovery-01": {
+      "plan_sha256": "ae457e23fc5ee429ab9b04afd7de2661df998daba46eb380a8dcaa225b4d0c25",
+      "collection_sha256": "ba5e285b8b2a1d3e3d664eee12e947044503e799b8b5cd515be18134fdb093f0",
+      "preflight_sha256": "57f01f61c67ee6993d7be3be31e2bec15ab492c110f4477c30c7ae2bacd2ff0d",
+      "collected_files_rehashed": 12,
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      },
+      "reviewed_source_matches": true
+    },
+    "v26d-f5-a152-off-01": {
+      "plan_sha256": "76c53a0a2a167b89fa42b003922f214350dc0da9902f96d2a5598496fa4c5ebc",
+      "collection_sha256": "e975ae5c752da073f19235bbf5f82ac3f96ef85c8f2445e8eb129df2e98769b3",
+      "preflight_sha256": "639730086b51583b193fa7537a9bcc258e6a103c0abc5114e199c61cf765e100",
+      "collected_files_rehashed": 12,
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      },
+      "reviewed_source_matches": true
+    }
+  },
+  "prior_A152_review": {
+    "path": "outputs/handoff/v22/C/v26D-F5-candidate-A152-independent-review.json",
+    "sha256": "80ff12db6cbbc4321d7070b130c60dfaea31e626d0fca2d94cecf784fd3166f2",
+    "fresh_score_reexecution": false,
+    "previous_actual_call_sample_count": 456
+  },
+  "declared_T4_delivery_gates_reproduced": {
+    "pass": false,
+    "gates": {
+      "C_rule_GO": true,
+      "timeouts_at_50_zero": false,
+      "T4_slow_increase_at_most_10": false,
+      "A152_drop_at_most_1": true
+    },
+    "A152_delta": 0.4784688995215163,
+    "T4_over27_5_delta": 12,
+    "required_recovery_cap_if_slow_gate_fails": 1
+  },
+  "hardware": "UNVERIFIED_T4_ATTRIBUTION",
+  "T4_evidence_request": "D: publish immutable hardware metadata bound to the completed F5 public job version and launch attachments. No new inference requested.",
+  "decisive_NO_GO": "One observed timeout at the recorded 50-second watchdog; delivery NO-GO holds independently of GPU attribution.",
+  "elapsed_over27_5_count": 50,
+  "elapsed_over30_count": 30,
+  "lexical_proxy_delta_vs_F4": 36,
+  "proxy_is_not_correctness_or_delivery_gate": true,
+  "kit_validator": {
+    "exit_code": 0,
+    "samples": 634,
+    "log": "outputs/handoff/v22/C/analysis-public/v26d-f5-public-recovery-01-kit.log",
+    "sha256": "1fabe90c965eab0f539c70ce5befd2aaa156bdf2a8d0e68afe9bae481f18d01d"
+  },
+  "scope": "Completed exact original-source F5 recovery cap3 measurement only. No slot, public score, final flags, GPU launch or Docker approval. Preserve prior scored F4 recovery-only CN4 and all retained bytes.",
+  "auditor_sha256": "90f70023fa2b2e02ccc60c01bc4549e95453fa0c670a892cfa3f893baa01953f"
+}

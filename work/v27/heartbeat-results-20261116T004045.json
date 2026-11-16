@@ -1,0 +1,57 @@
+{
+  "time": "2026-11-16T00:40:45.166230+07:00",
+  "status": "OWNED_REFRESH_AND_CHECKED_STORAGE_OUTCOME",
+  "snapshot": "work/v27/live-v279-A/20261116T003835/summary.json",
+  "snapshot_sha256": "63379fb8f4d8195a2e786381caa4f283dab25d8b48db00204ef4fbbb99b10e6b",
+  "status_counts": {
+    "RUNNING": 10,
+    "QUEUED": 3
+  },
+  "selected_raw_progress": {
+    "S3": {
+      "checked": 2,
+      "total": 5,
+      "raw_checks": [
+        {
+          "job": "v27b-s3-p50-p1-02",
+          "receipt": "outputs/handoff/v22/C/v27C-v27b-s3-p50-p1-02.json",
+          "sha256": "5e67ddb89aed3e1862c184d92c171110f93b53bab0eb00401d5c6f6893ab15e4"
+        },
+        {
+          "job": "v27b-s3-p30-p0-02",
+          "receipt": "outputs/handoff/v22/C/v27C-v27b-s3-p30-p0-02.json",
+          "sha256": "02143bc820bda431776210bde24495654125cad7486b440cbf90937b7f5214ef"
+        }
+      ],
+      "registry_sha256": "91ee58d3d9c4d037ee1815371fa12508e602190dde74da024e8a52bb22c0b218"
+    },
+    "S2": {
+      "checked": 2,
+      "total": 5,
+      "raw_checks": [
+        {
+          "job": "v27b-s2pre-p30-p0-01",
+          "receipt": "outputs/handoff/v22/C/v27C-v27b-s2pre-p30-p0-01.json",
+          "sha256": "13ade351fed2d96a1f899f05b98c0ad24a0d5c5dc660298e01f5465dda031f5a"
+        },
+        {
+          "job": "v27b-s2pre-p30-p1-01",
+          "receipt": "outputs/handoff/v22/C/v27C-v27b-s2pre-p30-p1-01.json",
+          "sha256": "69e6bc61ffcef2c541e25c774cda370ea089f799745abef960782e6d2b08b531"
+        }
+      ],
+      "registry_sha256": "5f7a2be0917460112d9db205dec28785da7e43e736dec7d2153d062e6599e333"
+    }
+  },
+  "storage_checker": "outputs/handoff/v22/C/v27C-storage-outcomes-v279.json",
+  "storage_checker_sha256": "0b598d9172a2c57b81e02e5aff27fd9e0c854d4324279dfdc5b59f6e8e3bcfc6",
+  "disk_free_gib": 107.36307144165039,
+  "physical_gib_reclaimed": 0,
+  "source_inference_changed": false,
+  "model_loaded": false,
+  "Docker_mutated": false,
+  "public_files_modified": false,
+  "final_llm_selected": false,
+  "image_approved": false,
+  "NOW_sha256": "58681963dcea60625a30eccfb125546aff2df9614bea59b5bcecf83972661a20"
+}

@@ -1,0 +1,15 @@
+{
+  "time": "2026-11-12T08:38:25.259475+07:00",
+  "decision": "No sampler pilot; preserve all loss/H20 guards and prioritize actual active-arm outcomes.",
+  "evidence": "work/v2010-loss-order/analysis.json",
+  "facts": [
+    "All three stopped arms use exact deterministic shuffled source order,not a sorted domain block.",
+    "Minimum versus stop windows change source-kind/masking proportions; reweighting changes the descriptive S1/S2 loss rise from30.51/28.76percent to12.79/19.93percent. S4 remains28.20percent.",
+    "Group means compare different samples and checkpoints;reweighting is not a causal estimate or a revised guard.",
+    "All three actual H20 probes independently have6timeouts>4;S1/S4 scores also miss30."
+  ],
+  "limits": "Cannot infer loss increase uniquely means optimization collapse or that stratification fixes probe timeouts.",
+  "new_gpu_hours": 0,
+  "guard_changed": false,
+  "training_resume_authorized": false
+}

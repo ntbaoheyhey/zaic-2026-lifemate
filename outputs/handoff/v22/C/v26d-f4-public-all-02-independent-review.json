@@ -1,0 +1,349 @@
+{
+  "time": "2026-11-15T04:10:58.891236+07:00",
+  "request_time": "2026-11-15T03:52:29.464294+07:00",
+  "request_key": "v26_all_flags_public_counter_intake",
+  "status": "GO_MEASUREMENT_BINDING_DELIVERY_NO_GO",
+  "binding_status": "GO",
+  "delivery_status": "NO-GO",
+  "delivery_requested": false,
+  "scope": "Exact cap3 measurement audit only; no new controller, frozen-controller, GPU, Docker or public-score approval.",
+  "public_file": "work/v26d/public/v26d-f4-public-all-02/public.jsonl",
+  "public_sha256": "fabc198f074e57f999202b54a83bd23a3c6ba6bbe18b30521a8f1c770e876d5f",
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "counter_report": "outputs/handoff/v22/C/v26d-f4-public-all-02-counters.json",
+  "counter_report_sha256": "9e8c8d96f19582cb97c0f5efb31a9f88379fd4795884e124ba9cf3a8deff54b7",
+  "baseline_report": "outputs/handoff/v22/C/v26d-f4-public-all-02-baseline-counters.json",
+  "baseline_report_sha256": "c7a7b6eeb5abb9f88bff04f208ceea381fb1a12b97361463d66f92b320e5a1de",
+  "all_counter_fields_match_D": true,
+  "counters": {
+    "samples": 634,
+    "empty_read_samples": 52,
+    "empty_read_calls": 75,
+    "empty_then_ask": 21,
+    "read_only_stops": 61,
+    "final_asks": 87,
+    "empty_predictions": 34,
+    "recovery_fired": 40,
+    "recovery_nonempty": 24,
+    "recovery_result_unknown": 0,
+    "write_calls": 702,
+    "write_app_unmentioned": 326,
+    "write_app_mention_unknown": 0,
+    "write_after_empty_read": 33,
+    "spurious_write_proxy": 342,
+    "spurious_write_proxy_samples": 272,
+    "translator_calls": 15,
+    "translator_unchanged": 10,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 54,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 0,
+    "samples_missing_asr": 0,
+    "missing_asr_clips": 0,
+    "trace_event_gap_samples": 0,
+    "missing_result_events": 0,
+    "read_result_unknown": 0,
+    "write_after_empty_unknown": 0,
+    "spurious_write_proxy_unknown": 0,
+    "recovery_unobserved_samples": 0,
+    "timeouts_at_50s": 0,
+    "samples_over_27_5s_on_t4": 54,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": 499,
+        "pct": 78.7066
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": 310,
+        "pct": 75.6098
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": 189,
+        "pct": 84.375
+      }
+    }
+  },
+  "baseline_counters": {
+    "samples": 634,
+    "empty_read_samples": 56,
+    "empty_read_calls": 66,
+    "empty_then_ask": 29,
+    "read_only_stops": 75,
+    "final_asks": 95,
+    "empty_predictions": 34,
+    "recovery_fired": 0,
+    "recovery_nonempty": 0,
+    "recovery_result_unknown": 0,
+    "write_calls": 671,
+    "write_app_unmentioned": 300,
+    "write_app_mention_unknown": 0,
+    "write_after_empty_read": 10,
+    "spurious_write_proxy": 310,
+    "spurious_write_proxy_samples": 250,
+    "translator_calls": 16,
+    "translator_unchanged": 10,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 38,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 0,
+    "samples_missing_asr": 0,
+    "missing_asr_clips": 0,
+    "trace_event_gap_samples": 0,
+    "missing_result_events": 0,
+    "read_result_unknown": 0,
+    "write_after_empty_unknown": 0,
+    "spurious_write_proxy_unknown": 0,
+    "recovery_unobserved_samples": 0,
+    "timeouts_at_50s": 0,
+    "samples_over_27_5s_on_t4": 38,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": null,
+        "pct": null
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": null,
+        "pct": null
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": null,
+        "pct": null
+      }
+    }
+  },
+  "exact_measurement_checks": {
+    "v26d-f4-public-all-02": {
+      "plan_sha256": "0bd0ab72af5cf23d092c77668648fe4e85b9bcfb1b29971836654de1b3b17b69",
+      "collection_sha256": "be299a72cdbefeac546f656f813e4e42d446a80ec98d58c01e4bc718b64f87ee",
+      "preflight_sha256": "0034de2fb6a5127bf953eed7ccd5292499d9b456a8b9e2df1b797cd0352f20ec",
+      "collected_files_verified": 12,
+      "expanded_input_files_verified": 437,
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      },
+      "source_bytes_match_reviewed_commit": true,
+      "worker_provenance_verified": true,
+      "controller": {
+        "controller": "native",
+        "timeout": 30,
+        "max_steps": 10,
+        "max_tokens": 256,
+        "context_limit": 16384,
+        "soft_stop_seconds": 0,
+        "min_generation_seconds": 3.0,
+        "fewshot_token_budget": 0,
+        "ask_continues": false,
+        "recheck_empty_done": false,
+        "compact_tool_spec": false,
+        "normalize_arguments": false,
+        "ask_policy_fix": false,
+        "block_repeated_calls": true,
+        "asr_aware_prompt": false,
+        "batch_grounded_reads": false,
+        "contact_ambiguity_guard": true,
+        "partial_capability_prompt": true,
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": true,
+        "max_recovery_calls": 3
+      }
+    },
+    "v26d-f4-a152-all-01": {
+      "plan_sha256": "22851d431db877cf56329ae627390860637e4652faa37d47aa1165b943b6999c",
+      "collection_sha256": "1609fa96e83af32b1f03034ea7d9c64ebab1836ba6f77633ab7281034fceb2c8",
+      "preflight_sha256": "3bd9570fd0e2a15a509c57223738e2c2012b0e4af49f3df4aaca0a8106da39cc",
+      "collected_files_verified": 12,
+      "expanded_input_files_verified": 1332,
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      },
+      "source_bytes_match_reviewed_commit": true,
+      "worker_provenance_verified": true,
+      "controller": {
+        "controller": "native",
+        "timeout": 30,
+        "max_steps": 10,
+        "max_tokens": 256,
+        "context_limit": 16384,
+        "soft_stop_seconds": 0,
+        "min_generation_seconds": 3.0,
+        "fewshot_token_budget": 0,
+        "ask_continues": false,
+        "recheck_empty_done": false,
+        "compact_tool_spec": false,
+        "normalize_arguments": false,
+        "ask_policy_fix": false,
+        "block_repeated_calls": true,
+        "asr_aware_prompt": false,
+        "batch_grounded_reads": false,
+        "contact_ambiguity_guard": true,
+        "partial_capability_prompt": true,
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": true,
+        "max_recovery_calls": 3
+      }
+    },
+    "v26d-f4-a152-off-01": {
+      "plan_sha256": "744e8397941e3bb4e51b3c1c6bf44897abb701462817d7fea146113b5c305c45",
+      "collection_sha256": "6446b0a11a3242f038ef517ec8fdf55d57bacf0658bd9e171206d57f8106a614",
+      "preflight_sha256": "3952587a70113a22d606b9cc2694a1910f4a4b0f2bd2655a640b1fe90ef637c8",
+      "collected_files_verified": 12,
+      "expanded_input_files_verified": 1332,
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      },
+      "source_bytes_match_reviewed_commit": true,
+      "worker_provenance_verified": true,
+      "controller": {
+        "controller": "native",
+        "timeout": 30,
+        "max_steps": 10,
+        "max_tokens": 256,
+        "context_limit": 16384,
+        "soft_stop_seconds": 0,
+        "min_generation_seconds": 3.0,
+        "fewshot_token_budget": 0,
+        "ask_continues": false,
+        "recheck_empty_done": false,
+        "compact_tool_spec": false,
+        "normalize_arguments": false,
+        "ask_policy_fix": false,
+        "block_repeated_calls": true,
+        "asr_aware_prompt": false,
+        "batch_grounded_reads": false,
+        "contact_ambiguity_guard": true,
+        "partial_capability_prompt": true
+      }
+    }
+  },
+  "A152_independent_reexecution": {
+    "v26d-f4-a152-all-01": {
+      "score_report_sha256": "5dc6b684a47332e82ef73be6c727585eb121016ebde04a028d448f4104885977",
+      "actual_calls_reexecuted": 152,
+      "all_per_sample_train_scores_match": true,
+      "at_50": {
+        "value": 87.19098883572569,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "samples": 152,
+        "watchdog": 50
+      },
+      "at_30": {
+        "value": 82.58572567783095,
+        "timeouts": 8,
+        "execution_errors": 0,
+        "samples": 152,
+        "watchdog": 30
+      }
+    },
+    "v26d-f4-a152-off-01": {
+      "score_report_sha256": "4c89155ca98612931c22bd87bbfca10abcaadd6352f78ff9b143838118b20a2f",
+      "actual_calls_reexecuted": 152,
+      "all_per_sample_train_scores_match": true,
+      "at_50": {
+        "value": 88.19444444444446,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "samples": 152,
+        "watchdog": 50
+      },
+      "at_30": {
+        "value": 85.56286549707603,
+        "timeouts": 5,
+        "execution_errors": 0,
+        "samples": 152,
+        "watchdog": 30
+      }
+    }
+  },
+  "configuration_binding": "Exact public/candidate equality; candidate/control differ only in approved flags; all source overlays match reviewed commit.",
+  "delivery_gates": {
+    "pass": false,
+    "gates": {
+      "C_rule_GO": true,
+      "timeouts_at_50_zero": true,
+      "T4_slow_increase_at_most_10": false,
+      "A152_drop_at_most_1": false
+    },
+    "A152_delta": -1.0034556087187667,
+    "T4_over27_5_delta": 16,
+    "required_recovery_cap_if_slow_gate_fails": 1
+  },
+  "kit_validator": {
+    "exit_code": 0,
+    "samples": 634,
+    "log": "outputs/handoff/v22/C/analysis-public/v26d-f4-public-all-02-kit.log",
+    "log_sha256": "1fabe90c965eab0f539c70ce5befd2aaa156bdf2a8d0e68afe9bae481f18d01d"
+  },
+  "spurious_proxy_inspection": {
+    "counts": {
+      "candidate": {
+        "unmentioned_only": 309,
+        "proxy": 342,
+        "writes": 702,
+        "slow_with_recovery": 4,
+        "slow_without_recovery": 50,
+        "samples_with_more_than_one_recovery": 8,
+        "neither": 360,
+        "after_empty_only": 16,
+        "both": 17
+      },
+      "baseline": {
+        "unmentioned_only": 300,
+        "proxy": 310,
+        "writes": 671,
+        "slow_with_recovery": 0,
+        "slow_without_recovery": 38,
+        "samples_with_more_than_one_recovery": 0,
+        "neither": 361,
+        "after_empty_only": 10
+      }
+    },
+    "candidate_minus_baseline": {
+      "after_empty_only": 6,
+      "both": 17,
+      "neither": -1,
+      "proxy": 32,
+      "samples_with_more_than_one_recovery": 8,
+      "slow_with_recovery": 4,
+      "slow_without_recovery": 12,
+      "unmentioned_only": 9,
+      "writes": 31
+    },
+    "ASR_identical_samples": 634,
+    "row_evidence": "outputs/handoff/v22/C/analysis-public/v26d-f4-public-all-02-proxy-rows.json",
+    "row_evidence_sha256": "ac74f56148e0f42fe927f1b3560f5499503df574b2b35dcc2489998e1dab18b7",
+    "flag_to": [
+      "A",
+      "D"
+    ],
+    "is_delivery_gate": false,
+    "interpretation": "Lexical warning only. Correlated all-flags changes do not identify causal effects, incorrect actions, or a public score."
+  },
+  "format_status_caveat": "The staged validation status READY_FOR_USER_UPLOAD records format assembly only. The exact delivery-gates report remains false and no deliverable exists.",
+  "hardware_scope": "T4 attribution follows D measurement records; elapsed values are independently recounted from traces, not a new GPU benchmark.",
+  "cap1_scope": "Separate cap1 measurements require their own exact binding and all existing gates; no future pass assumed.",
+  "no_model_loaded": true,
+  "no_gpu_or_network": true,
+  "no_other_lane_files_changed": true,
+  "auditor_script_sha256": "8cb7386548ca15a5b9dde64bd16c105722bfc7d34628f508d014e802aac0fe8b"
+}

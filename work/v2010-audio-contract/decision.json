@@ -1,0 +1,53 @@
+{
+  "time": "2026-11-12T08:36:26.511402+07:00",
+  "decision": "Keep the pending I22/S3 audio gates; no distinct history-rendering defect found.",
+  "scope": "Exact sealed sources and local train-only A152 inputs; deterministic gold-ASR substitution, not ASR quality.",
+  "jobs": [
+    {
+      "job": "v20-i22-heldout-01",
+      "audio_rows": 152,
+      "rows_with_history": 110,
+      "historical_user_turns": 382,
+      "historical_tool_calls": 406,
+      "historical_gold_fields_present_but_overridden": 382,
+      "gold_substitution_item_and_message_parity": true,
+      "independent_current_and_history_substitution": true,
+      "chronological_audio_reference_dispatch": true,
+      "exact_running_source_pins": {
+        "src/lifemate/asr.py": "236497bcb9345def73412c5b12eb1a8153dc0b44c33b23faa5c848443356a6a1",
+        "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+        "src/lifemate/native_agent.py": "c9ea94094c54a218003fec3f22c0ec1da02b79ec0195aa87b7e3fa668c4f9ba9",
+        "src/lifemate/pipeline.py": "0d25a242a6ff27ff1cd58245f4df8cbd6e71ae78c2ff4dccfe474c8b5a6a6833",
+        "scripts/submission_runtime.py": "d200c76c1429d761d936edb9cd4fd13afa0752379d740b6c2be7f8488ed016c6",
+        "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+        "scripts/v20_g1_evaluate.py": "6d95827047f5e5d3c5c6cdbb55bb012eb71cf2f401f855852225aa6c7f2ac245"
+      }
+    },
+    {
+      "job": "v20-s3-epoch01-eval-01",
+      "audio_rows": 152,
+      "rows_with_history": 110,
+      "historical_user_turns": 382,
+      "historical_tool_calls": 406,
+      "historical_gold_fields_present_but_overridden": 382,
+      "gold_substitution_item_and_message_parity": true,
+      "independent_current_and_history_substitution": true,
+      "chronological_audio_reference_dispatch": true,
+      "exact_running_source_pins": {
+        "src/lifemate/asr.py": "236497bcb9345def73412c5b12eb1a8153dc0b44c33b23faa5c848443356a6a1",
+        "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+        "src/lifemate/native_agent.py": "c9ea94094c54a218003fec3f22c0ec1da02b79ec0195aa87b7e3fa668c4f9ba9",
+        "src/lifemate/pipeline.py": "0d25a242a6ff27ff1cd58245f4df8cbd6e71ae78c2ff4dccfe474c8b5a6a6833",
+        "scripts/submission_runtime.py": "d200c76c1429d761d936edb9cd4fd13afa0752379d740b6c2be7f8488ed016c6",
+        "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+        "scripts/v20_g1_evaluate.py": "6d95827047f5e5d3c5c6cdbb55bb012eb71cf2f401f855852225aa6c7f2ac245"
+      }
+    }
+  ],
+  "new_model_inference": false,
+  "public_inputs_read": false,
+  "training_or_controller_change": false,
+  "gpu_hours": 0,
+  "limits": "Does not establish actual ASR accuracy or attribute unmatched H150/A152 differences to ASR.",
+  "next": "Collect and score the running full panels under their existing gates."
+}

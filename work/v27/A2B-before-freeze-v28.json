@@ -1,0 +1,3655 @@
+{
+  "session": "A",
+  "updated_at": "2026-11-15T22:45:02.067906+07:00",
+  "provisional_llm": {
+    "checkpoint": "F4-c6188",
+    "arm": "F4",
+    "sources_seen": 6188,
+    "alpha": 1.0,
+    "source_type": "private_kernel_output",
+    "slug": "vientaifjs/zaic26-v22a-f4-seg02-r02",
+    "version": 1,
+    "kernel_slug": "vientaifjs/zaic26-v22a-f4-seg02-r02",
+    "notebook_version": 1,
+    "source_job": "v22a-f4-seg02-r02",
+    "source_kernel_slug": "vientaifjs/zaic26-v22a-f4-seg02-r02",
+    "source_notebook_version": 1,
+    "exact_state_path": "fit/checkpoints/c00006188",
+    "adapter_path": "fit/checkpoints/c00006188/adapter",
+    "optimizer_path": "fit/checkpoints/c00006188/optimizer.pt",
+    "training_state_path": "fit/checkpoints/c00006188/training.json",
+    "resume_receipt_path": "fit/checkpoints/c00006188/resume-receipt.json",
+    "adapter_sha256": {
+      "README.md": "b4c13e13a75ff6e3cca00bc2b286d3058ab8496af5fc71aa613bdff93f8ce50d",
+      "adapter_config.json": "7ab35b492d27769b1e884f9d01437c4e0348d371d15db1dd9dd09658de603b45",
+      "adapter_model.safetensors": "ac5154b1dd4355e95606e4525019235a06af068519a2fe1a949c0553e70c3296"
+    },
+    "sha256": "ac5154b1dd4355e95606e4525019235a06af068519a2fe1a949c0553e70c3296",
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "base_sha256": {
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+      "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+      "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+      "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+      "model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+    },
+    "public_file": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.jsonl",
+    "public_sha256": "739e6c3e5a6429e3451946691cee584a87aa0c8857b3c406b1b45983bcf9a3fb",
+    "public_score": 54.46,
+    "score": 54.46,
+    "public_watchdog": 50,
+    "asr": "W-PL all5036 epoch4",
+    "asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+    "empty": 34,
+    "ask_missing_info_last": 95,
+    "timeouts": 0,
+    "over_30_seconds_T4": 23,
+    "score_receipt": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.score.json",
+    "spec_path": "work/v24a/public/F4-c00006188-final-742ac441/spec.json",
+    "spec_sha256": "3739d4590c505b68f862b4adcb18d9d452b021b9f130349af0e6db419153bdde",
+    "frozen_inference_source": "work/v24a/public/F4-c00006188-final-742ac441/inference-source",
+    "memory_fix_commit": "4166941fc487532b50f068b4171f808f44b58f11",
+    "collection_receipt": "outputs/kaggle/v22a-f4-seg02-r02/collected/collection.json",
+    "collection_sha256": "f6bdf85079842aa38cdc1118c2eca2c9cdbc0bd1d4493d1382a1e8a9c8c53dac",
+    "training_sha256": "e3802522fd441856392e90767d650b452fdaa7337df7ebb3b95d50d0a561fe27",
+    "resume_receipt_sha256": "1e47d69d09a998673bf3f9f68ff8324b8c50cb547e956df2ffe1c2d51921af38",
+    "retained_traces": [
+      "outputs/kaggle/v25a-f4-0163eab2c0-both-01/collected/p0/public.traces.jsonl",
+      "outputs/kaggle/v25a-f4-0163eab2c0-both-01/collected/p1/public.traces.jsonl"
+    ],
+    "selected_at": "2026-11-15T00:06:27.710699+07:00",
+    "time": "2026-11-15T00:06:27.710699+07:00",
+    "selection_reason": "Top gain is below3.0 and both same-line cells exceed52.35; operational trust in the F4 line, not proof that F4 beats F5-final.",
+    "policy": "v25.1",
+    "final_selection": false,
+    "packaging_owner": "B",
+    "prebuild_allowed": true,
+    "solution1_unchanged": true,
+    "tool_cards": false,
+    "final_choice_deadline": "2026-11-16T09:00:00+07:00",
+    "S2_score_floor_met": true,
+    "source_manifest": "work/v24a/public/F4-c00006188-final-742ac441/inference-source-pins.json",
+    "source_manifest_sha256": "6ebcc5fdfffa9d94496cb1a9a5b92d355060e781f9ccbfed426e2de26087a721",
+    "source_file_count": 429,
+    "source_base_receipt": "work/v23a/public-memoryfix/source-receipt.json",
+    "source_layout_note": "Byte-authoritative frozen public source; base ad5f9136 plus validated ASR repair4166941f and separately pinned paired-worker orchestration. Use the manifest for exact reproduction.",
+    "source_pins_verified_at": "2026-11-15T00:10:35.495638+07:00",
+    "optimizer_sha256": "0d4b5aa954fde7014395936e89c8a4243341947ba08d389ef2eb7601d5a88bc8"
+  },
+  "updated": "2026-11-13T15:28:09.987014+07:00",
+  "rationale_support": {
+    "commit": "a29a5dd4",
+    "config_flag": "rationale",
+    "default": false,
+    "applies_to": "R6 or F6 only if selected; standard JSON calls after think block; max_tokens remains 256"
+  },
+  "wave1_preparation": {
+    "status": "ALL10_PRIVATE_INPUTS_UPLOADED_KERNELS_PREPARED",
+    "arms": 10,
+    "shared_compressed_bytes": 133119610,
+    "first_gpu_launch": "2026-11-14T07:05:00+07:00",
+    "training_inputs": "Zipformer pending crossfit READY; replace noisy pools before next launch",
+    "launcher": "work/v22/launch-wave1.py",
+    "checks": {
+      "tests": 1917,
+      "skipped": 46,
+      "ruff": "PASS"
+    },
+    "commit": "68210c467329ad0b8d5473277be3a356d1c3e22b"
+  },
+  "disk_response": {
+    "time": "2026-11-13T07:10:03.523858+07:00",
+    "free_gib": 98.81015396118164,
+    "retained_plan_bytes": 6956328618,
+    "eligible_terminal_input_gib": 0.475700493901968,
+    "note": "The current A staging size mostly contains plan.local.json files explicitly retained by v22-A section1; only0.476 GiB of aged terminal input directories remains above100 MiB each. No deletion in this audit."
+  },
+  "asr_eval_integration": {
+    "status": "CPU_PASS",
+    "source_commit": "388708ef0a2965823ad6fd74e71c246a957a0060",
+    "helper": "scripts/v22_asr_task_eval.py:PairedASRSample",
+    "applies_to": "Future A152 and public measurements; running smoke remains pinned",
+    "baseline_note": "Historical sequential A3 retained. B3 paired ASR2 control will supply batched comparison.",
+    "commit": "68210c467329ad0b8d5473277be3a356d1c3e22b",
+    "tests": 1917,
+    "targeted": 40,
+    "batch_all_sample_clips": true,
+    "public_runner_status": "CPU_PASS: v22 public shards use batched ASR, 50s controller/watchdog, and kit-only release policy",
+    "B6_parity_observed": {
+      "job": "v22b-release-cuda20-02",
+      "exact": 19,
+      "timeout_prefixes": 1,
+      "other_differences": 0,
+      "status": "PASS"
+    },
+    "B3_control": {
+      "job": "v22b-asr-pair-01",
+      "checkpoint": "C2-c1178",
+      "asr": "ASR2",
+      "batch_all_sample_clips": true,
+      "A152_at_50": 46.85672514619881,
+      "A152_at_30": 46.19883040935671,
+      "score_sha256": "9a0dbadb4f1e4eb320bf85c0e96f7ff5d52f9adfc94a3e8c14c25b436eb1d422",
+      "acknowledged_at": "2026-11-13T12:47:08.498746+07:00",
+      "note": "B did not promote a new ASR; use ASR2 for subsequent measurements. This batched control is retained separately from the historical sequential A3 baseline."
+    }
+  },
+  "A5_smoke": {
+    "status": "REQUIRED_CHECKS_PASS",
+    "receipt": "outputs/handoff/v22/A5.done",
+    "notebook_status": "ERROR",
+    "explanation": "H20/20, A152/12, H150/12 completed at checkpoint48; exact ordered48+24 resume verified; redundant c72 gold remeasurement cut9/12 by cap. No new smoke spend.",
+    "physical_gpu_hours_all_attempts": 1.41607,
+    "gpu1_evaluator_enabled": true
+  },
+  "public_runner": {
+    "status": "GPU_PUBLIC634_VALIDATED",
+    "commit": "bb035ae5c58fd2549f7c417545c2391bcc239458",
+    "receipt": "outputs/handoff/v22/public50-checks.json",
+    "script": "scripts/v22_public.py",
+    "tests": 1921,
+    "skipped": 46,
+    "targeted_tests": 19,
+    "real_input_samples": 317,
+    "gpu_run": "v22a-c2-c1178-public-p0-01+v22a-c2-c1178-public-p1-01"
+  },
+  "A_asr_selection_preparation": {
+    "status": "CPU_PASS",
+    "commit": "5c1439da5522ce601daa2de7cea33b533c5a47b4",
+    "prepare_script": "scripts/v22_prepare.py",
+    "arguments": [
+      "--asr-record",
+      "--asr-metadata"
+    ],
+    "record_fields": [
+      "name",
+      "kind",
+      "files_sha256"
+    ],
+    "request": "When promoting asr_for_eval, include the Kaggle model source, inference-ready file hashes and light tokenizer/config metadata. A preserves ASR2 until promotion; no weights are downloaded to the Mac.",
+    "public_script": "scripts/v22_public.py supports qwen/whisper and a selected pinned ASR spec."
+  },
+  "A_disk_notice": {
+    "time": "2026-11-13T08:11:34.253788+07:00",
+    "free_gib": 98.61176681518555,
+    "newly_removed_staging_gib": 0.6171903200447559,
+    "retained_staging_reason": "Most remaining old job size is protected plan.local.json receipts; current A6/A7 staging is recent or unlaunched. No model or release paths touched."
+  },
+  "v22_1": {
+    "active": true,
+    "C1": "DONE: both shards collected; 634-row kit validation passed; handed to user at11:41 VN",
+    "Friday_extra_order": [
+      "F4",
+      "D4",
+      "F3",
+      "D3"
+    ],
+    "B_accounts_untouched": [
+      "acc17",
+      "acc18",
+      "acc19",
+      "acc20"
+    ],
+    "rank": "F own public when known, otherwise D twin A152@50",
+    "asr": "ASR2 snapshot until new B promotion; C1 pair pinned together",
+    "Friday_account_plan": {
+      "F4": "acc15",
+      "D4": "acc16",
+      "F3": "acc12 after C1 p0",
+      "D3": "acc14 after C1 p1"
+    },
+    "Friday_plan": "Extra segment uses same Zipformer pools; 3-segment cosine and cap fixed before first push; same-account exact resume Sat07:05. Original fresh Saturday launch blocked for these four arms.",
+    "time": "2026-11-13T11:47:00.428164+07:00",
+    "Friday_running": [
+      {
+        "arm": "F4",
+        "account": "acc15",
+        "job": "v22a-f4-fri-seg01",
+        "status": "running",
+        "cap_hours": 11.0,
+        "submitted_at": "2026-11-13T09:34:26.867809+07:00",
+        "expected_end": "2026-11-13T20:34:14.271810+07:00",
+        "planned_updates": 3108
+      },
+      {
+        "arm": "D4",
+        "account": "acc16",
+        "job": "v22a-d4-fri-seg01",
+        "status": "running",
+        "cap_hours": 11.0,
+        "submitted_at": "2026-11-13T09:34:26.662604+07:00",
+        "expected_end": "2026-11-13T20:34:24.855742+07:00",
+        "planned_updates": 2268
+      },
+      {
+        "arm": "F3",
+        "account": "acc12",
+        "job": "v22a-f3-fri-seg01",
+        "status": "running",
+        "cap_hours": 9.016388888888889,
+        "submitted_at": "2026-11-13T11:43:34.821268+07:00",
+        "expected_end": "2026-11-13T20:44:31.951587+07:00",
+        "planned_updates": 2583
+      },
+      {
+        "arm": "D3",
+        "account": "acc14",
+        "job": "v22a-d3-fri-seg01",
+        "status": "running",
+        "cap_hours": 10.013055555555555,
+        "submitted_at": "2026-11-13T11:46:30.143881+07:00",
+        "expected_end": "2026-11-13T21:47:09.469118+07:00",
+        "planned_updates": 1743
+      }
+    ],
+    "public_file": "outputs/public/v22-c2-c1178-alpha1-public.jsonl",
+    "empty": 100,
+    "timeouts": 1,
+    "public_sha256": "47dcbdf31ebacdba3bf2463f4080afe3322d327687fcd1b97271f50d3a42e6aa",
+    "public_score": 35.5,
+    "Friday_next": "All four launched. Collect terminal segments, retain optimizer/RNG remotely, prepare exact continuation for Sat07:05.",
+    "exact_resume_preparation": "CPU fixture PASS for segment2/3 and duplicate prevention; work/v22/prepare-friday-resume.py plus launch-friday.py; training arm/pool pins and planned_updates preserved",
+    "Friday_receipt": "outputs/handoff/v22/C2-friday.done",
+    "public_score_reported_at": "2026-11-13T12:35:46.115669+07:00"
+  },
+  "A_asr_continuation_preparation": {
+    "time": "2026-11-13T11:55:49.397021+07:00",
+    "status": "CPU_PASS",
+    "commit": "86372ed5",
+    "full_tests": 1928,
+    "skipped": 46,
+    "targeted_tests": 51,
+    "ruff": "PASS",
+    "full_log": "work/v22/continue-asr-full.log",
+    "targeted_log": "work/v22/continue-asr-unittest.log",
+    "ruff_log": "work/v22/continue-asr-ruff.log",
+    "script": "scripts/v22_continue.py",
+    "options": [
+      "--asr-record",
+      "--asr-metadata",
+      "--shared-inputs"
+    ],
+    "same_training_cursor": true,
+    "same_training_data": true,
+    "same_optimizer_rng_receipt": true,
+    "same_planned_updates": true,
+    "same_training_worker_and_code": true,
+    "tensor_downloaded": false,
+    "gpu_run_pending_selected_asr": true
+  },
+  "A_training_reproduction": {
+    "status": "ORIGINAL_SOURCE_AND_RESOURCE_PINS_VERIFIED",
+    "time": "2026-11-13T12:30:05.730750+07:00",
+    "snapshot": "outputs/handoff/v22/training-reproduction-A",
+    "manifest": "outputs/handoff/v22/training-reproduction-A/llm-fragment.json",
+    "checkpoint": "C2-c1178",
+    "stages": [
+      "v20-i13-lr-b-01",
+      "v21-c2-seg01-r02",
+      "v21-c2-seg02-r02",
+      "v21-c2-seg03",
+      "v21-c2-seg04",
+      "v21-c2-seg05"
+    ],
+    "original_code_and_config_files": 478,
+    "source_bytes": 3964963,
+    "private_input_dataset_versions_verified": 7,
+    "model_weights_downloaded": false,
+    "final_selection_pending": true,
+    "request_response": "All six executed LLM stages, including original worker and notebook bytes, match execution/preflight SHA256. Fixed seeds, package versions, ordered checkpoint dependencies, versioned private training inputs and base-model file hashes retained. Dynamic final --seconds argv was not separately logged; exact original argument builders are preserved. B adds selected ASR and merged-export bindings when models freeze.",
+    "inflight_snapshots": "outputs/handoff/v22/training-reproduction-A/inflight-snapshots.json",
+    "inflight_arm_count": 6,
+    "manifest_sha256": "1fe99c719c01fe1d5965755bf80892292e4f789acc16468d70a4c40335651644",
+    "inflight_snapshots_sha256": "fca2bdaaf88343dd1bd5d4e601d10f58b8f76fa80a7db8615b292b2eb7cd544a"
+  },
+  "best_known_public": {
+    "session": "D",
+    "time": "2026-11-15T09:51:38.243291+07:00",
+    "policy": "v26-D",
+    "slot": "CN-4",
+    "metric": "public",
+    "value": 55.62,
+    "public_score": 55.62,
+    "reported_score_text": "55.62000",
+    "source": "user_report",
+    "association_basis": "The user replied 55.62000 immediately after the current-chat CN-4 handoff of this exact recovery-only file.",
+    "portal_independently_verified": false,
+    "assistant_portal_upload_performed": false,
+    "job": "v26d-f4-public-recovery-03",
+    "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+    "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+    "checkpoint": "F4-c6188",
+    "arm": "F4-recovery-only",
+    "sources_seen": 6188,
+    "alpha": 1.0,
+    "asr": "W-PL all5036 e4",
+    "asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+    "samples": 634,
+    "watchdog": 50,
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "flags": {
+      "recover_empty_search": true,
+      "date_table": false,
+      "untranslated_fallback": false
+    },
+    "max_recovery_calls": 3,
+    "handoff_receipt": "outputs/handoff/v22/v26D-CN4-recovery-user-handoff.json",
+    "handoff_receipt_sha256": "9778332b2f96925cb7408f6ce21b8524280702bd797f6e7ce4a3edca140e04ef",
+    "C_review": "outputs/handoff/v22/C/v26d-f4-public-recovery-03-independent-review-r2.json",
+    "C_review_sha256": "1f7201a965343b0c42e6f4e72b671d5d57e38c7f947fd0e7a47ed852242666ac",
+    "delivery_gate_pass": true,
+    "same_parent_flags_off_score": 54.46,
+    "same_parent_flags_off_receipt": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.score.json",
+    "gain_over_same_parent_flags_off": 1.16,
+    "previous_highest_recorded_public_score": 54.46,
+    "gain_over_previous_highest_recorded": 1.16,
+    "is_highest_recorded_public_score": true,
+    "timeouts": 0,
+    "empty": 34,
+    "ask_missing_info_last": 83,
+    "T4_samples_over_27_5s": 45,
+    "at_30": {
+      "timeouts_or_over_budget": 28,
+      "public_score": null,
+      "method": "Trace duration diagnostic; no public labels"
+    },
+    "CN5_decision": {
+      "time": "2026-11-15T09:51:38.243291+07:00",
+      "status": "BEST_ELIGIBLE_REFINEMENT_REQUIRED",
+      "policy": "v26-D D4 CN-4 >=55.5 branch",
+      "CN4_public_score": 55.62,
+      "threshold": 55.5,
+      "threshold_margin": 0.12,
+      "required_candidate": "Best refinement that passes the unchanged delivery gates and exact C review",
+      "candidate_file": null,
+      "candidate_selected": false,
+      "refined_public_due": "2026-11-15T14:30:00+07:00",
+      "CN5_delivery_due": "2026-11-15T15:00:00+07:00",
+      "execution_state": "Prior user pause remains for pending jobs and other D4/D5 work; recording this score does not resume those actions"
+    },
+    "used_for_training": false,
+    "used_for_per_sample_tuning": false,
+    "G1_flags_selected": false,
+    "F5_flags_selected": false,
+    "controller_freeze_selected": false,
+    "score_receipt": "outputs/public/v26d-f4-public-recovery-03-public.score.json",
+    "score_receipt_sha256": "d7eb938794d1badc9faf77928d4971c83ba2add017bd4c8bb62176adc354dbd4",
+    "final_selection": false,
+    "selection_baseline_only": true,
+    "A_acknowledgement": "outputs/handoff/v22/A/g1/cn4-score-ack-v1.json"
+  },
+  "A6_rationale": {
+    "session": "A",
+    "time": "2026-11-13T12:47:08.498746+07:00",
+    "job": "v22a-rationale-01",
+    "status": "DROPPED",
+    "report": "outputs/handoff/v22/datasets-rationale-01/report.json",
+    "report_sha256": "cf837159096ef057c357fa631b15fdf942cbed7ef374208dffe8f478e86fcdb3",
+    "collection": "outputs/kaggle/v22a-rationale-01/collected/collection.json",
+    "physical_gpu_hours": 11.626144444444444,
+    "physical_gpu_hour_cap": 12,
+    "remaining_physical_gpu_hours": 0.37385555555555605,
+    "teacher_requests": 10824,
+    "attempted": 728,
+    "accepted": 370,
+    "rejected": {
+      "empty_or_over_60_tokens": 241,
+      "truncated": 67,
+      "current_result_value": 47,
+      "protocol_or_multiline": 3
+    },
+    "coverage": {
+      "RATIONALE_DEV": {
+        "sources": 1143,
+        "complete_sources": 0,
+        "fraction": 0.0,
+        "rows": 2321,
+        "complete_rows": 41
+      },
+      "RATIONALE_ALL": {
+        "sources": 1545,
+        "complete_sources": 0,
+        "fraction": 0.0,
+        "rows": 3444,
+        "complete_rows": 41
+      }
+    },
+    "ready": false,
+    "reason": "Bounded teacher subprocess reached its wall deadline. Automatic filtering retained41 rows but no source has both required clean/noisy views complete. R6 is not eligible.",
+    "next_action": "A6 closed; no further teacher or R6 work under v22.2-A.",
+    "weights_downloaded": false,
+    "manual_audit": false,
+    "decision_at": "2026-11-13T12:56:51.046975+07:00",
+    "drop_receipt": "outputs/handoff/v22/A6.dropped",
+    "rule": "research/lifemate/codex-v22.2-A.md section2: DEV coverage below60% means drop now; no Saturday quota.",
+    "topup_allowed": false,
+    "further_A6_work": false,
+    "not_generated_requests": 10096,
+    "filter_rejected_requests": 358
+  },
+  "crossfit_acknowledgement": {
+    "time": "2026-11-13T15:28:09.987014+07:00",
+    "status": "POOLS_BUILT_INPUTS_PRIVATE_KERNELS_PREPARED",
+    "source_job": "v22b-asr-crossfit-01",
+    "transcripts_sha256": "f0e3d78a9c526e27ead088d4feb4d4bb6584ccfb442ceae9116925256c0890dc",
+    "NOISY_DEV_sources": 1143,
+    "NOISY_ALL_sources": 1545,
+    "fresh_arms": [
+      "D5",
+      "D4i",
+      "F5",
+      "F4s"
+    ],
+    "exact_resume_arms": [
+      "F4",
+      "D4",
+      "F3",
+      "D3"
+    ],
+    "action": "Rebuilt once from READY crossfit; fresh noisy arms prepared. Friday training data, cursor and schedule remain pinned for exact resume.",
+    "validation": "A7-crossfit-checks.json and crossfit-schema-checks.json; 1930 tests green, 46 skipped, Ruff PASS",
+    "rationale_dataset_ready": false,
+    "gpu_jobs_launched": 0
+  },
+  "solution1_llm": {
+    "checkpoint": "F5-c1646",
+    "arm": "F5",
+    "sources_seen": 1646,
+    "alpha": 1.0,
+    "source_type": "private_dataset",
+    "dataset_slug": "tnpham1710/zaic26-v22a-f5-fri-seg01-r02-c00001646-resume",
+    "kaggle_slug": "tnpham1710/zaic26-v22a-f5-fri-seg01-r02-c00001646-resume",
+    "dataset_version": 1,
+    "adapter_path": ".",
+    "adapter_storage_layout": "flat_basename",
+    "original_adapter_path": "checkpoints/c00001646/adapter",
+    "adapter_sha256": {
+      "adapter_config.json": "fc5c66c67015be6c153be2810931cfba5a4dbbbeacc6e33d595f7dad282b4d8a",
+      "adapter_model.safetensors": "9e92fccba5a5b1c2576a033e6eb79c053bddabad3f673f0ac3e86df29d71e1d7",
+      "README.md": "2d00ebbd61f4b7cd1c645073185cead5ff8edc65870959e2da6ea81a78d37d49"
+    },
+    "sha256": "9e92fccba5a5b1c2576a033e6eb79c053bddabad3f673f0ac3e86df29d71e1d7",
+    "source_job": "v22a-f5-fri-seg01-r02",
+    "source_kernel_slug": "tnpham1710/zaic26-v22a-f5-fri-seg01-r02",
+    "source_notebook_version": 1,
+    "transport_receipt": "work/v23a/v22a-f5-fri-seg01-r02-checkpoint-transfer/transfer.json",
+    "transport_receipt_sha256": "16f3e23a20318a9559066646b577cb5529bdbce9561b88ccc8dc60fd7a40525c",
+    "source_checkpoint_record_sha256": "5f75c9e13c4be9f72f58f70ab5a991c1b99e418da8c087ac16aa7e782c3d2121",
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "base_sha256": {
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+      "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+      "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+      "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+      "model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+    },
+    "license": "Apache-2.0",
+    "public_file": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+    "public_sha256": "d0ea865071547f5da3501e29685c621901bc7247038d451107d3004a8ebcd2cc",
+    "public_score": 52.35,
+    "public_watchdog": 50,
+    "asr": "W-PL all5036 epoch4",
+    "asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+    "selected_at": "2026-11-14T12:44:04.623937+07:00",
+    "final_selection": false,
+    "packaging_allowed_now": true,
+    "packaging_owner": "B",
+    "authorization": "USER-APPROVED codex-v24-A V0; safety Docker S1 now",
+    "inference_contract": "A2B.json:inference_contract",
+    "inference_contract_path": "outputs/handoff/v22/v24A-solution1-inference-contract.json",
+    "inference_contract_sha256": "9742cbaa872172489f6efc11dc3a505f6678ed72723f2e60a25903b6fcac1ee7"
+  },
+  "v22_2": {
+    "active": true,
+    "time": "2026-11-13T12:56:51.046975+07:00",
+    "solution1_selected_now": true,
+    "A6_decision": "DROPPED",
+    "Saturday_launch_time": "2026-11-14T07:05:00+07:00",
+    "Saturday_order": [
+      {
+        "mode": "exact_resume_same_accounts",
+        "arms": [
+          "F4",
+          "D4",
+          "F3",
+          "D3",
+          "F5",
+          "F4s"
+        ]
+      },
+      {
+        "mode": "fresh_wave1",
+        "arms": [
+          "D1",
+          "D2",
+          "D5",
+          "D4i"
+        ]
+      }
+    ],
+    "eval_pool_accounts": 2,
+    "B_reserved_accounts_after_reset": 3,
+    "topup_allowed": false,
+    "fresh_arms_ready": [
+      {
+        "arm": "D1",
+        "account": "acc1",
+        "job": "v22a-d1-seg01",
+        "ready": true,
+        "remote_access_verified_at": "2026-11-13T07:32:13.784450+07:00"
+      },
+      {
+        "arm": "D2",
+        "account": "acc2",
+        "job": "v22a-d2-seg01",
+        "ready": true,
+        "remote_access_verified_at": "2026-11-13T07:32:28.660991+07:00"
+      },
+      {
+        "arm": "D5",
+        "account": "acc5",
+        "job": "v22a-d5-seg01",
+        "ready": true,
+        "remote_access_verified_at": "2026-11-13T15:26:07.657003+07:00"
+      },
+      {
+        "arm": "D4i",
+        "account": "acc6",
+        "job": "v22a-d4i-seg01",
+        "ready": true,
+        "remote_access_verified_at": "2026-11-13T15:26:35.955465+07:00"
+      }
+    ],
+    "eval_pool_account_plan": [
+      "acc3",
+      "acc4"
+    ],
+    "B_account_plan_after_reset": [
+      "acc18",
+      "acc19",
+      "acc20"
+    ],
+    "account_plan_note": "User excluded acc13; F5 Friday replacement and Saturday exact continuation use acc11. Preserve B reservations and two eval accounts; recheck live inventory/quota at every push.",
+    "Friday_collection_next": "Collect terminal segments within30min; prepare and upload exact segment2 controls from real resume receipts. No continuation push before2026-11-14T07:05:00+07:00."
+  },
+  "v22_3": {
+    "active": true,
+    "time": "2026-11-13T16:13:50.172615+07:00",
+    "quota_receipt": "outputs/handoff/v22/quota-fri-1540.json",
+    "Friday_extra_order": [
+      "F4",
+      "D4",
+      "F3",
+      "D3",
+      "F5",
+      "F4s"
+    ],
+    "F5": "acc11",
+    "F4s": "acc21",
+    "Saturday_resume_order": [
+      "F4",
+      "D4",
+      "F3",
+      "D3",
+      "F5",
+      "F4s"
+    ],
+    "Saturday_fresh_order": [
+      "D1",
+      "D2",
+      "D5",
+      "D4i"
+    ],
+    "public_tonight": {
+      "F4": [
+        "acc15",
+        "acc16"
+      ],
+      "F3": "two B-released accounts; otherwise reset eval pool"
+    },
+    "B_release_request": "Please record any Friday releases in B2A.released_to_A; B retains three accounts after reset. All B claims remain untouched.",
+    "only_extra_arm": "F4-lr-half if accounts remain after prescribed allocation",
+    "selector_commit": "10dfde88",
+    "validation": {
+      "targeted": 7,
+      "full_suite": 1930,
+      "skipped": 46,
+      "ruff": "PASS"
+    },
+    "A6": "DROPPED",
+    "F5_status": "RUNNING_PRIVATE_GROUP_VERIFIED on acc11 attempt02; acc13 excluded",
+    "phone_verification_user_notified_at": "2026-11-13T16:15:41.768909+07:00",
+    "Friday_running": [
+      {
+        "arm": "F4",
+        "job": "v22a-f4-fri-seg01",
+        "account": "acc15",
+        "status": "RUNNING",
+        "expected_end": "2026-11-13T20:34:14.271810+07:00",
+        "submitted_at": "2026-11-13T09:34:26.867809+07:00"
+      },
+      {
+        "arm": "D4",
+        "job": "v22a-d4-fri-seg01",
+        "account": "acc16",
+        "status": "RUNNING",
+        "expected_end": "2026-11-13T20:34:24.855742+07:00",
+        "submitted_at": "2026-11-13T09:34:26.662604+07:00"
+      },
+      {
+        "arm": "F3",
+        "job": "v22a-f3-fri-seg01",
+        "account": "acc12",
+        "status": "RUNNING",
+        "expected_end": "2026-11-13T20:44:31.951587+07:00",
+        "submitted_at": "2026-11-13T11:43:40.240157+07:00"
+      },
+      {
+        "arm": "D3",
+        "job": "v22a-d3-fri-seg01",
+        "account": "acc14",
+        "status": "RUNNING",
+        "expected_end": "2026-11-13T21:47:09.469118+07:00",
+        "submitted_at": "2026-11-13T11:46:35.233913+07:00"
+      },
+      {
+        "arm": "F5",
+        "job": "v22a-f5-fri-seg01-r02",
+        "account": "acc11",
+        "status": "RUNNING",
+        "expected_end": "2026-11-13T22:06:42.792502+07:00",
+        "submitted_at": "2026-11-13T16:34:26.955678+07:00"
+      },
+      {
+        "arm": "F4s",
+        "job": "v22a-f4s-fri-seg01",
+        "account": "acc21",
+        "status": "RUNNING",
+        "expected_end": "2026-11-14T03:16:43.528848+07:00",
+        "submitted_at": "2026-11-13T16:16:49.998357+07:00"
+      }
+    ],
+    "extra_arm": {
+      "arm": "F4-lr-half",
+      "account": "acc7",
+      "status": "KERNEL_PREPARED_PRIVATE_SOURCE_READ_VERIFIED",
+      "learning_rate": 1.25e-05,
+      "init": "C2-c1178",
+      "launch_not_before": "2026-11-14T07:05:00+07:00"
+    },
+    "night_runbook": "outputs/handoff/v22/A8-night-runbook.md",
+    "updated_at": "2026-11-13T16:36:30.167416+07:00",
+    "F5_account": "acc11",
+    "F5_startup_receipt": "outputs/handoff/v22/F5-replacement-startup.json",
+    "acc13_excluded_by_user": true,
+    "released_accounts_acknowledgement": {
+      "time": "2026-11-13T17:56:01.830287+07:00",
+      "accounts": [
+        "acc17"
+      ],
+      "planned_use": "F3 p0, then p1 on first free acc17/acc20 after B crossfit; finish before06:30; acc20 returned to B under v22.5"
+    },
+    "public_asr_controls": {
+      "time": "2026-11-13T17:56:01.830287+07:00",
+      "status": "CPU_PASS",
+      "receipt": "outputs/handoff/v22/A8-selected-asr-controls.json",
+      "selection": "asr_final when present, otherwise asr_for_eval; metadata and private source pins verified",
+      "training_eval": "Keep current asr_for_eval; preserve running jobs and exact training state"
+    }
+  },
+  "account_exclusions": {
+    "acc13": {
+      "time": "2026-11-13T16:32:24.957519+07:00",
+      "reason": "Explicit user instruction: skip acc13",
+      "replacement_for_F5": "acc11"
+    }
+  },
+  "v22_5": {
+    "instruction": "research/lifemate/codex-v22.5.md",
+    "revision": "18:20",
+    "packaging": "PROHIBITED until separate explicit user instruction",
+    "acc20": "B W-PM crossfit",
+    "acc17": "A F3 public p0",
+    "acc13": "EXCLUDED_BY_USER",
+    "training_noise_state": "CURRENT_POOLS_UNTIL_WPM_READY",
+    "ready_workflow": [
+      "work/v22/rebuild-wpm.py",
+      "work/v22/refresh-unstarted-wpm.py",
+      "work/v22/upload-current-inputs.py"
+    ],
+    "continuation_code_commit": "d2101176",
+    "validation": "1935 tests,46 skips,Ruff passed",
+    "prepared_eval_controls": [
+      "D1",
+      "D2",
+      "D5",
+      "D4i",
+      "F4-lr-half"
+    ],
+    "time": "2026-11-13T18:23:33.419978+07:00"
+  },
+  "v23": {
+    "active": true,
+    "time": "2026-11-13T19:30:53.306367+07:00",
+    "current_step": "A1",
+    "no_packaging": true,
+    "resume_policy": "v23A-resume-policy.json",
+    "new_claim_session": "V23A",
+    "Friday_exact_resumes_keep_original_pools": true,
+    "fresh_WPM_arm": "F4w seed3; prepare after W-PM READY; planned account acc8 subject to live quota",
+    "eval_pool_after_reset": [
+      "acc3",
+      "acc4"
+    ],
+    "C_release_after_A2": "One account with live quota; candidate acc9, not released yet",
+    "Friday_public_intent": "F4 p0 acc15/p1 acc16; F3 p0 acc17/p1 first free authorized account after B public; live asr_final.",
+    "Friday_account_coordination": {
+      "time": "2026-11-13T19:34:40.073834+07:00",
+      "F3_p1_needed_around": "2026-11-13T20:45:00+07:00",
+      "acc12_expected_quota_too_small": true,
+      "request": "Keep acc19 for B epoch6 public first; re-release it in live B2A afterward if available for F3 p1. A will use another authorized free account if one becomes available."
+    },
+    "night_runbook": "outputs/handoff/v22/v23A-runbook.md",
+    "resume_decision_confirmed": "2026-11-13T19:49:03.121078+07:00",
+    "wpm_noise_switch": {
+      "status": "PRIVATE_INPUTS_AND_KERNELS_READY",
+      "time": "2026-11-13T20:08:17.396812+07:00",
+      "transcripts_sha256": "f51654051dfb61f02122fed43cd564fb2a1defbaf4639a4e9994b730de1217b1",
+      "NOISY_DEV": 1143,
+      "NOISY_ALL": 1545,
+      "dropped_empty_sources": 0,
+      "unstarted_arms": [
+        "D5",
+        "D4i",
+        "F4-lr-half",
+        "F4w"
+      ],
+      "Friday_exact_resumes_keep_original_pools": true,
+      "completed_at": "2026-11-13T20:14:33.638867+07:00",
+      "all_four_access_checks_pass": true
+    },
+    "authority": "research/lifemate/codex-v23-A.md",
+    "merged_addenda": "v23.1-v23.4",
+    "packaging_allowed": false,
+    "latest_public_score": {
+      "checkpoint": "F5-c1646",
+      "arm": "F5",
+      "sources_seen": 1646,
+      "value": 52.35,
+      "time": "2026-11-14T11:21:02.702632+07:00",
+      "file": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+      "sha256": "d0ea865071547f5da3501e29685c621901bc7247038d451107d3004a8ebcd2cc",
+      "asr": "W-PL",
+      "asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+      "watchdog": 50,
+      "empty": 53,
+      "ask_missing_info_last": 60,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "previous_best": 49.68,
+      "gain_over_previous_best": 2.67,
+      "same_asr_baseline": 49.06,
+      "gain_same_asr": 3.29,
+      "same_llm_baseline": 49.68,
+      "gain_same_llm": 2.67,
+      "source": "user_report",
+      "alpha": 1.0,
+      "epoch": 4,
+      "asr_variant": "W-PL all5036 epoch4",
+      "score_receipt": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.score.json",
+      "final_selection": false,
+      "packaging_allowed": false,
+      "future_asr_policy": "Read live B2A.asr_final at launch; F5-c1646 plus W-PL all5036 epoch4 is the measured public best."
+    }
+  },
+  "v23_1": {
+    "time": "2026-11-13T22:04:41.786594+07:00",
+    "authority": "research/lifemate/codex-v23.1.md",
+    "F3_public_p1": "RUNNING on acc18; private/group/actual inputs verified; W-PM e4/50s matches p0.",
+    "account_request": "One of idle acc18/acc20 until06:30; B chooses after live quota for W-PL. A will perform live quota/inventory and claim checks before push.",
+    "no_packaging": true,
+    "account_received": "acc18",
+    "hours_at_release": 20.128973333333334,
+    "received_at": "2026-11-13T22:08:25.156325+07:00",
+    "submitted_at": "2026-11-13T22:11:39.927712+07:00",
+    "job": "v22a-f3-fri-public-p1-01"
+  },
+  "v23_4": {
+    "active": false,
+    "read_after_R": "research/lifemate/codex-v23-A.md",
+    "fresh_long_runs_require_passed_pilot": true,
+    "pilot_cutoff": "2026-11-14T06:45:00+07:00",
+    "updated_at": "2026-11-14T00:11:01.704574+07:00",
+    "superseded_by": "research/lifemate/codex-v23-A.md"
+  },
+  "A2_prepared": {
+    "time": "2026-11-14T05:50:39.791908+07:00",
+    "arms": [
+      "F4",
+      "D4",
+      "F3",
+      "D3",
+      "F5",
+      "F4s",
+      "D1",
+      "D2",
+      "D5",
+      "F4-lr-half"
+    ],
+    "launch_not_before": "2026-11-14T07:05:00+07:00",
+    "eval_pool_accounts": [
+      "acc3",
+      "acc4"
+    ],
+    "C_release_candidate": "acc9",
+    "full_suite_passed": true,
+    "ruff_passed": true,
+    "F4syn": "Passing retry exact continuation KERNEL_PREPARED; acc10 after quota reset;17-batch pilot snapshot frozen"
+  },
+  "loan_status": {
+    "time": "2026-11-14T05:50:39.791908+07:00",
+    "acc18": "A p0 finished and collected; no active A claim, available back to B",
+    "acc19": "F4syn retry COMPLETE and collected; no active A claim, returned to B",
+    "acc17": "F5 W-PL p1 complete and collected; account idle, remains A after reset"
+  },
+  "F5_current_asr_public": {
+    "status": "RETIRED_BY_0930_USER_POLICY",
+    "file": "outputs/public/v23-f5-seg1-alpha1-wpl-e4-public.jsonl",
+    "checkpoint": "F5-c1646",
+    "asr": "W-PL epoch4",
+    "empty": 56,
+    "ask_missing_info_last": 69,
+    "timeouts": 0,
+    "public_score": null,
+    "handed_to_user_at": "2026-11-14T05:24:41.778545+07:00"
+  },
+  "B8_public_intake": {
+    "sha256": "d7f31e2273ff3ad14ee9510e56470850f3bfa69642f3419bf8847f0c7f7ea679",
+    "samples": 634,
+    "empty": 55,
+    "ask_missing_info_last": 88,
+    "timeouts": 0,
+    "over_budget_at_30": 13,
+    "execution_errors": 3,
+    "asr": "W-PL all-clips epoch4",
+    "checkpoint": "C2-c1178 alpha1",
+    "status": "SCORED_ASR_ADOPTED",
+    "intake_at": "2026-11-14T08:55:17.154659+07:00",
+    "validation": "outputs/public/v23-c2-c1178-alpha1-wpl-all-public.validation.json",
+    "kit_log": "outputs/public/v23-c2-c1178-alpha1-wpl-all-public.kit.log",
+    "kit_validation_exit": 0,
+    "source_shards_hash_match": true,
+    "maker": "B",
+    "job": "v23b-c1178-wpl-all-public-01",
+    "public_score": 49.06,
+    "asr_adoption_threshold": 47.84,
+    "upload_priority": 2,
+    "action": "Listed in PUBLIC.md and ready queue. Await user score; current BEST and asr_final remain unchanged.",
+    "overall_best_public": 49.68
+  },
+  "F5_allclips_asr_public": {
+    "session": "A",
+    "time": "2026-11-14T10:59:48.555938+07:00",
+    "authority": "v23-A A1.2/A3/section7; B2A ASR selection09:04",
+    "arm": "F5-seg1",
+    "source_job": "v22a-f5-fri-seg01-r02",
+    "checkpoint": "F5-seg1-c1646",
+    "asr": "W-PL",
+    "asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+    "baseline_public": 49.68,
+    "baseline_asr": "W-PM epoch4",
+    "watchdog": 50,
+    "shards": 2,
+    "eval_pool": [
+      "acc3",
+      "acc4"
+    ],
+    "status": "SCORED_BEST",
+    "portal_slots_remaining": 0,
+    "no_training": true,
+    "no_packaging": true,
+    "sources_seen": 1646,
+    "metric": "public_file_validated",
+    "value": true,
+    "timeouts": 0,
+    "empty": 53,
+    "ask_missing_info_last": 60,
+    "asr_epoch": 4,
+    "job": "v23a-f5-seg1-c00001646-first-742ac441-p0-01+v23a-f5-seg1-c00001646-first-742ac441-p1-01",
+    "samples": 634,
+    "file": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+    "sha256": "d0ea865071547f5da3501e29685c621901bc7247038d451107d3004a8ebcd2cc",
+    "kit_validation_exit": 0,
+    "batch_all_sample_clips": true,
+    "public_score": 52.35,
+    "at_30": {
+      "watchdog": 30,
+      "timeouts_or_over_budget": 14,
+      "public_score": null,
+      "method": "Trace duration diagnostic; no public labels"
+    },
+    "maker": "A",
+    "execution_errors": 0,
+    "cuda_oom": 0,
+    "validation": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.validation.json",
+    "handed_to_user_at": "2026-11-14T11:01:10.286426+07:00",
+    "intake_at": "2026-11-14T11:01:10.286426+07:00",
+    "reason": "F5 unchanged; replace W-PM e4 with selected W-PL all5036 e4 to measure the ASR gain on BEST LLM; one remaining Saturday slot.",
+    "score_receipt": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.score.json",
+    "score_reported_at": "2026-11-14T11:21:02.702632+07:00"
+  },
+  "portal_budget": {
+    "date": "2026-11-14",
+    "remaining_today": 0,
+    "remaining_total_through_2026_11_16": 10,
+    "basis": "User stated one today and eleven total before this confirmed scored submission; subtract one used slot",
+    "updated_at": "2026-11-14T11:21:02.702632+07:00"
+  },
+  "asr_memory_repair_ack": {
+    "time": "2026-11-14T11:48:21.154177+07:00",
+    "status": "FROZEN_FOR_FUTURE_PUBLIC_WORKERS",
+    "commit": "4166941fc487532b50f068b4171f808f44b58f11",
+    "code_sha256": "686c53804952432edce43541849fc700927eaf59b033a1faa2a930877bb7db11",
+    "source_receipt": "work/v23a/public-memoryfix/source-receipt.json",
+    "targeted_tests": 4,
+    "ruff": "PASS",
+    "existing_jobs_preserved": true,
+    "root_source_unchanged": true,
+    "no_packaging": true
+  },
+  "inference_contract": {
+    "authority": "USER-APPROVED codex-v24-A V0",
+    "recorded_at": "2026-11-14T12:44:04.623937+07:00",
+    "commit": "742a8687d4b2b1f1660642c68120d5ae9f385636",
+    "commit_note": "All 427 tracked source files match this commit. One unrelated untracked scoring helper is additionally pinned; the retained source manifest is byte-authoritative.",
+    "source_root": "work/v23a/a3-public/F5-seg1-c00001646-first-742ac441/inference-source",
+    "source_manifest": "work/v23a/a3-public/F5-seg1-c00001646-first-742ac441/inference-source-pins.json",
+    "source_manifest_sha256": "1ac9ad9d14fcff404e4a260f6bde101a3c2833b6e244b680e1d61d4dc41df6d4",
+    "source_file_count": 428,
+    "additional_untracked_files": {
+      "scripts/score_repeat_best_audio.py": "dab0e304fad19a088735d9ac94769f34798d2c2506f04890d7c48bf2a9e7a740"
+    },
+    "spec": "work/v23a/a3-public/F5-seg1-c00001646-first-742ac441/spec.json",
+    "spec_sha256": "b472e715286bff721717d0cfec626cbabb738f4939ad522a2b458b8f71990a37",
+    "prompt_renderer": {
+      "path": "src/lifemate/prompt_render.py",
+      "sha256": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "version_commit": "ac8c8c6c9c40ba4707bf2e52b249c36135e69ef2",
+      "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "enable_thinking": false,
+      "native_agent_sha256": "fe3a38814f14c0a2783065ddcfa5b1efbaf594293d7e5e4b03d0fc54c30503e4"
+    },
+    "generation": {
+      "do_sample": false,
+      "seed": 2026,
+      "max_new_tokens_per_turn": 256,
+      "max_turns": 10,
+      "context_limit": 16384,
+      "dtype": "float16",
+      "cuda_attention": "memory-efficient",
+      "fewshot": null,
+      "inference_transform": "untied-merge-cache-i10",
+      "alpha": 1.0,
+      "eos": "TransformersBackend.completion_eos_ids from the pinned model and tokenizer",
+      "logits_processor": "FiniteLogits",
+      "prefix_cache": "CudaPrefixCache(exact_boundary=True), reset per sample"
+    },
+    "controller": {
+      "controller": "native",
+      "timeout": 50,
+      "max_steps": 10,
+      "max_tokens": 256,
+      "context_limit": 16384,
+      "soft_stop_seconds": 0,
+      "min_generation_seconds": 3.0,
+      "fewshot_token_budget": 0,
+      "ask_continues": false,
+      "recheck_empty_done": false,
+      "compact_tool_spec": false,
+      "normalize_arguments": false,
+      "ask_policy_fix": false,
+      "block_repeated_calls": true,
+      "asr_aware_prompt": false,
+      "batch_grounded_reads": false,
+      "contact_ambiguity_guard": true,
+      "partial_capability_prompt": true
+    },
+    "controller_spec_timeout_before_public_override": 30,
+    "watchdog": {
+      "public_seconds": 50,
+      "grader_seconds": 30,
+      "kind": "spawn-process-sigkill",
+      "startup_seconds": 1200,
+      "model_loading_outside_sample_budget": true,
+      "sample_boundary": "ToolEnv construction, ASR for current/history audio, LLM, actual tool calls, state hash and CUDA synchronization",
+      "timeout_behavior": "Kill worker; retain exactly journaled calls and latest known state; an in-flight call has unknown completion/state; do not retry the sample."
+    },
+    "tool_execution_path": [
+      "scripts/v208_public.py:run",
+      "scripts/v22_asr_task_eval.py:PairedASRSample",
+      "scripts/v20_g1_evaluate.py:G1AudioSample",
+      "scripts/cuda_audio.py:CudaAudioSample",
+      "scripts/submission_runtime.py:CudaSubmissionSample.sample_environment",
+      "scripts/submission_runtime.py:RecordedEnvironment.call",
+      "src/lifemate/pipeline.py:run_sample",
+      "src/lifemate/native_agent.py"
+    ],
+    "environment": "One original kit ToolEnv per sample; no replay or repaired calls",
+    "offline_guard": "scripts/v21_offline_guard.py:install",
+    "asr": {
+      "name": "W-PL all5036 epoch4",
+      "dataset_slug": "doanemily/zaic26-wpl-all-inference-v23b",
+      "dataset_version": 1,
+      "model_subdirectory": ".",
+      "files_sha256": {
+        "config.json": "1abcc866a26e7c8621028e2226e56ecb8ad5cfcf63fd128b399de157971fdba9",
+        "generation_config.json": "4c4938cfb1d7cab7f8c128061cee952fd87fe1198d4fa58f8429aaf886ad5d61",
+        "model.safetensors": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+        "processor_config.json": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68",
+        "tokenizer.json": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a",
+        "tokenizer_config.json": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749"
+      },
+      "batch_all_sample_clips": true,
+      "source_sha256": "044116e9ae1d681d625652b9f75af30fe6ca915dc5e7e895c3586a7696613b62"
+    },
+    "packages": {
+      "torch": "2.11.0",
+      "transformers": "5.13.0",
+      "peft": "0.21.2",
+      "accelerate": "1.12.0",
+      "safetensors": "0.8.0",
+      "huggingface-hub": "1.10.1",
+      "flash-linear-attention": "0.6.0",
+      "fla-core": "0.6.0",
+      "tokenizers": "0.22.2",
+      "numpy": "2.1.3"
+    },
+    "retained_traces": [
+      {
+        "index": 0,
+        "traces": "outputs/kaggle/v23a-f5-seg1-c00001646-first-742ac441-p0-01/collected/public.traces.jsonl",
+        "traces_sha256": "a3e7623045df6c669b2def67b219592a92fc827b667908ff5cdf694bd07e2658",
+        "predictions": "outputs/kaggle/v23a-f5-seg1-c00001646-first-742ac441-p0-01/collected/public.jsonl",
+        "predictions_sha256": "cd46ab3c1a698d2f21a93708c5c98dc5310d3f364bf48f8f6902236ec5026c7c",
+        "run": "outputs/kaggle/v23a-f5-seg1-c00001646-first-742ac441-p0-01/collected/public.run.json",
+        "run_sha256": "72d5670d8095e1e918846047f83f0c74fec3664147c2da66d54f72e322ad1bd3"
+      },
+      {
+        "index": 1,
+        "traces": "outputs/kaggle/v23a-f5-seg1-c00001646-first-742ac441-p1-01/collected/public.traces.jsonl",
+        "traces_sha256": "04a635a66c8a8b4684ad9176b92a0c52873fb486edf467ad425477a22325d650",
+        "predictions": "outputs/kaggle/v23a-f5-seg1-c00001646-first-742ac441-p1-01/collected/public.jsonl",
+        "predictions_sha256": "5cc776a10c02b7892eb5456494499332db8163330280f78861d840c0062d9233",
+        "run": "outputs/kaggle/v23a-f5-seg1-c00001646-first-742ac441-p1-01/collected/public.run.json",
+        "run_sha256": "47f7030fda07243d4683feb048a3a7c74ba37866746abb1e0b8cf09aeb2c5207"
+      }
+    ],
+    "public_result": {
+      "samples": 634,
+      "empty": 53,
+      "final_asks": 60,
+      "timeouts_at_50": 0,
+      "execution_errors": 0,
+      "over_30_seconds_T4": 14,
+      "public_file": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+      "public_sha256": "d0ea865071547f5da3501e29685c621901bc7247038d451107d3004a8ebcd2cc",
+      "public_score": 52.35
+    },
+    "memory_fix": {
+      "commit": "4166941fc487532b50f068b4171f808f44b58f11",
+      "present_in_scored_file": false,
+      "required_for_new_public_files": true,
+      "note": "The 52.35 file predates the ASR memory fix and had zero execution errors. Preserve these reference traces; B verifies the memory-fixed Docker sample by sample."
+    }
+  },
+  "v24": {
+    "active": true,
+    "time": "2026-11-14T12:44:04.623937+07:00",
+    "packaging_owner": "B",
+    "solution1_llm_ready": true,
+    "final_llm_due": "2026-11-16T09:00:00+07:00",
+    "final_llm_latest": "2026-11-16T10:00:00+07:00",
+    "acc18_return_to_B": "2026-11-14T21:40:00+07:00",
+    "supersedes": "All historical no-packaging notes in this bus record; lane A still creates no package."
+  },
+  "released_to_B": [
+    {
+      "account": "acc20",
+      "status": "RETURNED_UNUSED",
+      "released_at": "2026-11-14T13:50:51.002026+07:00",
+      "reason": "A declines the short loan; no eligible public final is available early enough to finish by17:40.",
+      "A_job_started": false,
+      "live_check_required_before_push": true
+    },
+    {
+      "account": "acc18",
+      "status": "RETURNED_TO_B",
+      "released_at": "2026-11-14T21:56:35.397758+07:00",
+      "after_collection_of": "v23a-d5-seed2-pilot-continue-01",
+      "collection_receipt": "outputs/kaggle/v23a-d5-seed2-pilot-continue-01/collected/collection.json",
+      "gpu_hours_remaining": 19.016504444444443,
+      "reason": "D5-seed2 terminal metadata and measurements collected; no further A use.",
+      "live_check_required_before_push": true
+    },
+    {
+      "account": "acc1",
+      "status": "LOANED_TO_B",
+      "released_at": "2026-11-15T00:11:05.185197+07:00",
+      "available_until": "2026-11-15T07:30:00+07:00",
+      "gpu_hours_remaining": 20.345721944444445,
+      "runtime_cap_hours": 4,
+      "reason": "B requested an idle account for corrected frozen S1 paired shard1. Live inventory is idle; original A S50 duplicate was cancelled and collected. A retains acc3/6/10 and other completed eval accounts for F4-c and remaining final files. Preserve all active A/B jobs.",
+      "inventory_receipt": "outputs/handoff/v22/v251A-acc1-S1-loan-inventory.json",
+      "live_check_required_before_push": true,
+      "return_condition": "B collects its own terminal job and explicitly returns the account; no A reuse while a B job is active.",
+      "B_request_time": "2026-11-15T00:01:09.346532+07:00"
+    }
+  ],
+  "parity_request_response": {
+    "time": "2026-11-15T00:11:05.185197+07:00",
+    "status": "IDLE_ACCOUNT_LOAN_GRANTED",
+    "account": "acc1",
+    "max_runtime_hours": 4,
+    "available_until": "2026-11-15T07:30:00+07:00",
+    "policy": "No interruption or duplicate. B follows its own exact-session retry condition and fresh claim admission.",
+    "best_llm_now": "F4-c6188 public54.46; S1 safety stack unchanged."
+  },
+  "parity_loan_queue_response": {
+    "time": "2026-11-14T19:03:48.368946+07:00",
+    "status": "EXTENDED_TO_0030_VN",
+    "available_until": "2026-11-15T00:30:00+07:00",
+    "review_at": "2026-11-14T21:00:00+07:00",
+    "return_condition": "B collects its terminal S1 parity job and explicitly returns acc1; A will not reuse an active B account.",
+    "no_new_job_authorized": true
+  },
+  "solution1_reproduction_response": {
+    "time": "2026-11-14T19:29:11.145441+07:00",
+    "status": "F5_VERSIONS_AND_SIX_I13_C2_INPUTS_VERIFIED_SOURCE_SCAN_OPEN",
+    "request_id": "C24-A-INPUT-PINS",
+    "f5_versions": "outputs/handoff/v22/A-source-provenance/f5-input-versions.json",
+    "f5_versions_sha256": "4a864a54bfdd4e6d9f23666b01a40e84cf5544abf6732c5040fbf360c19efb81",
+    "input_receipts": "outputs/handoff/v22/A-source-provenance/i13-c2-input-reverification.json",
+    "input_receipts_sha256": "c1e139a966fe839b1e8d8d7b36e52d39f5f352e2774aad8e27ee76a347a45859",
+    "stages": 6,
+    "expanded_files_verified": 964,
+    "method": "Rehashed every decoded input against original launch and executed file pins; all 1600 I13 rows exactly match original G1; all 1178 C2 rows in each segment exactly match original G1 after existing deterministic unmasking. Original synthetic/augmentation assets and review receipts remain linked. No test source IDs or heldout ancestry. Original source snapshots rehashed unchanged.",
+    "remaining": "C24-A-SOURCE-SCAN remains open: the unchanged lexical guard rejects pre-existing train/catalog words in historical source. This input proof does not claim source-scan clearance. C should inspect the exact original receipts and retain its source policy.",
+    "historical_source_git_ancestry": {
+      "time": "2026-11-14T19:29:11.145441+07:00",
+      "status": "EXACT_GIT_BYTES_BOUND_SOURCE_SCAN_STILL_OPEN",
+      "receipt": "outputs/handoff/v22/A-source-provenance/historical-source-git-ancestry.json",
+      "sha256": "fce6031939611287b878290ed250bd1e67f6b13c7170ab688190e9933778bb2e",
+      "stage_files": 70,
+      "unique_source_versions": 11,
+      "matched_versions": 11,
+      "sources_unchanged": true,
+      "source_scan_clearance": false,
+      "scope": "Every flagged historical file matches its immutable original source bytes and a local Git commit. This establishes source ancestry only, not source-policy clearance."
+    }
+  },
+  "D_additional_account_asr_access_request": {
+    "time": "2026-11-14T19:27:57.913976+07:00",
+    "status": "REQUESTED",
+    "destination_account": "acc21",
+    "resource": "doanemily/zaic26-wpl-all-inference-v23b",
+    "purpose": "A has lent its genuinely idle collected F4s account to D in response to D2A19:19; K-P2/K0 need the unchanged W-PL export. Target metadata read403; please grant only this team account viewer read while preserving private/group policy. A does not edit B-owned source policy.",
+    "inventory_receipt": "outputs/handoff/v22/v25A-acc21-D-loan-inventory.json",
+    "respond_via": "B2A and D2B/D2A dependency channel"
+  },
+  "asr_closeout_ack": {
+    "time": "2026-11-14T19:55:59.669962+07:00",
+    "candidate_file": "outputs/public/v24-f5-c1646-alpha1-wpl-low-lr-e6-public.jsonl",
+    "public_sha256": "ec917e5606c5f9ef40ec52ed3f5cfd4de70a76694012401981f2e729c7288753",
+    "empty": 55,
+    "slot_eligible": false,
+    "asr_final_changed": false,
+    "decision": "B10 remains outside the ranked upload list; W-PL all5036e4 remains the shared ASR. C comparison and >30-second count recorded in PUBLIC.md."
+  },
+  "original_source_context": {
+    "time": "2026-11-14T19:57:12.541121+07:00",
+    "status": "ORIGINAL_COMMIT_CONTEXT_SUPPLIED_REVIEW_PENDING",
+    "path": "outputs/handoff/v22/A-source-provenance/original-source-context.json",
+    "sha256": "4b013ff26837fede66fef7bb3531d3a367a2c3f61fdc6c1d4abdd4f4d1583bed",
+    "source_versions": 11,
+    "source_scan_clearance": false,
+    "scope": "Original Git references, hashes, contemporaneous tests and audits supplement the exact-byte proof. These establish recorded implementation history and evaluation context; they do not prove complete manual authorship or grant lexical exceptions. The original train-loader audit and V17 train-panel notes are available at the referenced commits. C retains review ownership."
+  },
+  "source_provenance_closure_ack": {
+    "time": "2026-11-14T20:26:24.844831+07:00",
+    "status": "C_SOURCE_DOSSIER_COMPLETE_ACKNOWLEDGED",
+    "solution_scope": "S1 F5-c1646 alpha1 + W-PL all5036 epoch4",
+    "dossier": "outputs/handoff/v22/C/reproduction-dossier",
+    "manifest_sha256": "b04dd0c7bbb11e7edeb75e500aa38c766c4052e59d087a95f080090248fe0324",
+    "source_origin_review": "outputs/handoff/v22/C/reproduction-dossier/receipts/source-origin-review.json",
+    "source_origin_review_sha256": "cd2caf42b4f2465c4b4bfd34aca0b2c2399d529b089d8066c9f147a34033c6aa",
+    "stage_dag": "outputs/handoff/v22/C/reproduction-dossier/reproduction.json",
+    "stage_dag_sha256": "11149b1c991b76387e719427c8f1eeb71ff43ca0dda996b1f8fce95659b37e0a",
+    "source_closure": "C independently passed original allowed-source origin review; unchanged strict lexical FAIL retained. A verified the delivered receipt hashes.",
+    "gpu_parity_qualified": false,
+    "tar_qualified": false,
+    "source_or_scanner_changed_by_A": false
+  },
+  "best_llm_now": {
+    "checkpoint": "G1d-c360",
+    "arm": "G1d",
+    "sources_seen": 360,
+    "alpha": 1.0,
+    "source_type": "private_kernel_output",
+    "source_job": "v26a-g1d-pilot-03",
+    "kernel_slug": "gianghuongtruong/zaic26-v26a-g1d-pilot-03",
+    "source_kernel_slug": "gianghuongtruong/zaic26-v26a-g1d-pilot-03",
+    "notebook_version": 1,
+    "source_notebook_version": 1,
+    "exact_state_path": "fit/checkpoints/c00000360",
+    "adapter_path": "fit/checkpoints/c00000360/adapter",
+    "training_state_path": "fit/checkpoints/c00000360/training.json",
+    "adapter_sha256": {
+      "adapter_config.json": "29acf581b7d245e76d30cb3f8b00d093c3769f3c4a5e77131090b2912002ae9e",
+      "README.md": "a07b258ad6e3420db5afa404c384038a0682c2ed9345ac1230fc681044b447f8",
+      "adapter_model.safetensors": "2d06a9d78c51b5178cb9eecb2d35ce4a670cca7383cb6bb5d43123e17b2c26c5"
+    },
+    "sha256": "2d06a9d78c51b5178cb9eecb2d35ce4a670cca7383cb6bb5d43123e17b2c26c5",
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_sha256": {
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+      "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+      "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+      "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+      "model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+    },
+    "asr": "W-PL all5036 e4",
+    "asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+    "public_file": "work/v27/public/v26a-g1d-first-public-01/public.jsonl",
+    "public_sha256": "daef9c3fddc2e085b37c000dc8613ac548b63dd4008f23f28fde99da9be1a5e0",
+    "public_score": 57.65,
+    "score": 57.65,
+    "public_watchdog": 50,
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "flags": {
+      "recover_empty_search": true,
+      "date_table": true,
+      "untranslated_fallback": false
+    },
+    "max_recovery_calls": 3,
+    "timeouts": 1,
+    "T4_samples_over_27_5s": 69,
+    "score_receipt": "outputs/public/v26a-g1d-first-public-01.score.json",
+    "score_receipt_sha256": "5712b7f7406a068c5b363cda8a6bd030366e48382b496e55b63f22f8ac6fa4b3",
+    "spec_path": "work/v27/score-bindings/G1d-first-scored-spec.json",
+    "spec_sha256": "6bbe0cb8a96703cbe0bda881e733754b5f974dfef430be4f1cb5f1f96c7dddea",
+    "public_plan": "outputs/kaggle/v26a-g1d-first-public-01/launch/plan.local.json",
+    "collection_receipt": "outputs/kaggle/v26a-g1d-pilot-03/collected/collection.json",
+    "collection_sha256": "c1d82f68ed4c3251a06112849f0b3de0ca73305b6e81c3e7da98cb96c160a5d6",
+    "source_sha256": {
+      "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+      "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+      "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+      "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+      "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+    },
+    "selected_at": "2026-11-15T18:26:02.094070+07:00",
+    "policy": "v27.5",
+    "prebuild_allowed": true,
+    "final_selection": false,
+    "selection_reason": "User-reported57.65 exact stack independently bound; first G1 file above56.12. Replacement threshold58.15. Docker parity/C4 remain required.",
+    "binding_checker": "outputs/handoff/v22/C/v27C-public-score-bindings.json",
+    "binding_checker_sha256": "7ba07ab80d6e9064db063370f3633aea5dfc93e57b84275524929d904bba9c9d",
+    "initializer": "F5-final c4554",
+    "ship_timing_public_pass": true
+  },
+  "v251_public_effects": {
+    "time": "2026-11-15T00:20:15.687705+07:00",
+    "policy": "v25.1",
+    "scores": {
+      "F4": 54.46,
+      "F4syn": 53.99,
+      "F5": 54.26,
+      "F5syn": null
+    },
+    "scored_finals": 3,
+    "finals_above_52_35": 3,
+    "F4_mean": 54.225,
+    "F4_SYNTH_pair_delta": -0.47,
+    "line_main_effect": null,
+    "SYNTH_main_effect": null,
+    "more_training_F5_vs_52_35": 1.91,
+    "trusted_line_now": "F4",
+    "top_cell_now": "F4",
+    "top_public_score": 54.46,
+    "evidence_rule": "Top gain is below3.0 and both same-line cells exceed52.35; operational trust in the F4 line, not proof that F4 beats F5-final.",
+    "SYNTH_conclusion": "Unresolved: the only complete SYNTH pair is F4, at -0.47; the two-line main effect requires F5syn.",
+    "CN5_priority_now": "F4-c after terminal collection and verified pilot pass; re-rank if remaining final scores change TOP.",
+    "W2b": "Highest-scored F4-line candidate remains TOP. Prepare one SYNTH arm, one no-SYNTH arm and seed2 for a soup; revise SYNTH use only after the complete pair evidence.",
+    "final_selection": false,
+    "F4_vs_F5_no_SYNTH": 0.2,
+    "recipe_conclusion": "F4-final54.46 versus F5-final54.26 differs by0.20, inside the1.0 selection tie band; no reliable recipe winner.",
+    "training_conclusion": "F5-final54.26 exceeds the same-line, same-ASR baseline52.35 by1.91. Supports continuation as an operational choice; no private-test guarantee.",
+    "CN4": "F5syn-final: F5-final54.26 meets the v25.2 threshold53.46. Await a validated file by10:30."
+  },
+  "portal_budget_v251": {
+    "time": "2026-11-15T00:20:15.687705+07:00",
+    "Sunday_scored": 3,
+    "Sunday_remaining": 2,
+    "Monday_remaining": 5,
+    "total_remaining": 7,
+    "basis": "Three user-reported Sunday scores; assumes no additional unreported uploads."
+  },
+  "v26_A_status": {
+    "time": "2026-11-15T10:09:11.556777+07:00",
+    "plan": "research/lifemate/codex-v26-A.md",
+    "final_llm_selected": false,
+    "selection_deadline": "2026-11-16T14:00:00+07:00",
+    "acc1": "Returned by B after sealed S1; exact guarded G1e-final-01 continuation is RUNNING",
+    "parity_slot": "T2-4",
+    "steps_done": [
+      "A0",
+      "A1",
+      "A2"
+    ],
+    "steps_open": [
+      "A3",
+      "A4",
+      "A5"
+    ]
+  },
+  "G1_additional_account_asr_access_request": {
+    "time": "2026-11-15T04:01:56.129441+07:00",
+    "status": "REQUESTED",
+    "dataset": "doanemily/zaic26-wpl-all-inference-v23b",
+    "accounts": [
+      "acc11",
+      "acc12",
+      "acc15",
+      "acc21"
+    ],
+    "requested_access": "Viewer only; preserve private resource, existing principals and organizer group editor. No resource-version or file changes.",
+    "reason": "G1 parent metadata now reads on the planned accounts but the pinned W-PL inference dataset returns403. c/f are rerouted to readable acc9/acc5 so no launch waits on this request. Additional readable owned accounts preserve continuation/public flexibility.",
+    "A_did_not_mutate_B_resources": true,
+    "evidence": "outputs/handoff/v22/A/g1/alternate-account-source-preflight.json"
+  },
+  "last_update": "2026-11-15T10:26:34.042648+07:00",
+  "G1_capacity_plan": {
+    "time": "2026-11-15T04:36:44.433273+07:00",
+    "status": "PLANNING_NOT_ADMISSION",
+    "pilot_accounts": {
+      "G1a": "acc3",
+      "G1b": "acc7",
+      "G1c": "acc9",
+      "G1d": "acc8",
+      "G1e": "acc2",
+      "G1f": "acc5"
+    },
+    "spare_continuation_account": "acc10",
+    "spare_frozen_asr_read": "PASS",
+    "spare_remaining_gpu_hours_at_check": 16.31103611111111,
+    "reason": "G1f account has less quota than a conservative maximum pilot-plus-continuation reservation. Acc10 can host an exact-resume continuation after pilot PASS if live quota requires relocation. All GPU admissions repeat complete inventory/quota under the shared claim lock. No duplicate training or extra arm.",
+    "B_loans_used": [],
+    "acc1_retained_for_B_S1": true,
+    "receipt": "outputs/handoff/v22/A/g1/acc10-continuation-capacity.json"
+  },
+  "G1_training_status": {
+    "time": "2026-11-15T10:09:11.556777+07:00",
+    "status": "SIX_CONTINUATIONS_RUNNING",
+    "receipt": "outputs/handoff/v22/A/g1/claims-status-1007.json",
+    "final_llm_selected": false,
+    "public_files_ready": 0,
+    "original_data_and_C_GO_unchanged": true,
+    "allocator_repair_committed": "ceb793fc",
+    "public_results_committed": "5c77b7a4",
+    "next": "Collect terminal continuation evidence once; preserve cumulative 14-hour arm budgets. Await D date-enabled public freeze/reference for G1a mid public.",
+    "training_complete": false
+  },
+  "G1_pilot_live_status": {
+    "time": "2026-11-15T10:09:11.556777+07:00",
+    "status": "ALL_SIX_PILOTS_PASS",
+    "pilot_scores": 6,
+    "checkpoint_success_observed": true,
+    "all_pilots_deadline_met": true,
+    "scores_location": "G1_pilot_progress.scores",
+    "ef_pilot_verdict": "outputs/handoff/v22/A/g1/ef-pilot-final-verdict-v1.json",
+    "active_continuation_receipt": "outputs/handoff/v22/A/g1/claims-status-1007.json",
+    "final_llm_selected": false
+  },
+  "G1_additional_account_asr_access_ack": {
+    "time": "2026-11-15T05:16:20.021862+07:00",
+    "status": "FOUR_PINNED_PRIVATE_READS_PASS",
+    "accounts": [
+      "acc11",
+      "acc12",
+      "acc15",
+      "acc21"
+    ],
+    "receipts": "outputs/handoff/v22/A/g1/asr-access-0514",
+    "weights_downloaded": false,
+    "new_gpu_launches": false,
+    "live_admission_still_required": true
+  },
+  "G1_memory_repair_cpu_wait": {
+    "time": "2026-11-15T06:32:31.305977+07:00",
+    "status": "GPU_RETRIES_SUBMITTED_AFTER_DUAL_CPU_PARITY_PASS",
+    "reason": "B released the Mac naturally; the bounded local waiter also passed3/3 and released its own lock. Exact numerical parity passed both locally and on CPU Kaggle. Source merged; e04 live admission/push is in progress, f05 follows sequentially.",
+    "pending_job": "v26a-g1f-pilot-04",
+    "GPU_launch_requires_cpu_parity": true,
+    "full_tests": 2112,
+    "skipped": 50,
+    "ruff_sources": 850,
+    "waiting_pid": 73183,
+    "waiting_exec_session": 58254,
+    "wait_expires_approximately": "2026-11-15T06:35:43+07:00",
+    "parity_receipt": "outputs/handoff/v22/A/g1/cpu-offload-parity-v1.json",
+    "pending_jobs": [
+      "v26a-g1e-pilot-04",
+      "v26a-g1f-pilot-05"
+    ],
+    "private_inputs_staged": true,
+    "GPU_launches": 2,
+    "parity_status": "WAITING_FOR_MAC_MODEL_LOCK",
+    "staging_receipt": "outputs/handoff/v22/A/g1/oom-retry-staged-0610.json",
+    "remote_cpu_job": "v26a-offload-cpu-parity-02",
+    "remote_account": "acc10",
+    "remote_cpu_cap_seconds": 900,
+    "first_cpu_failure": "Optional stock torchao0.10.0 incompatible with PEFT; failed before the arithmetic comparison. CPU02 removes it just like the actual training worker.",
+    "both_retry_inputs_private_staged": true,
+    "local_parity": {
+      "receipt": "outputs/handoff/v22/A/g1/cpu-offload-parity-v1.json",
+      "tests": 3,
+      "skipped": 0,
+      "status": "PASS"
+    },
+    "remote_parity": {
+      "job": "v26a-offload-cpu-parity-02",
+      "status": "PASS"
+    },
+    "training_commit": "bf7f7731fe13065915345fbd18eeaf4167e233c6",
+    "autopilot_merge": "8c675433415b7bdb67b633546f9068378e6eb212",
+    "Mac_lock_released": true,
+    "CUDA_memory_reduction_verified": false,
+    "jobs": [
+      {
+        "job": "v26a-g1e-pilot-04",
+        "account": "acc2",
+        "cap_hours": 3.0,
+        "quota_hours_at_admission": 16.94515638888889,
+        "inventory_idle": true,
+        "observed_at": "2026-11-15T06:29:53.424939+07:00",
+        "private": true,
+        "organizer_shared": true,
+        "attachments_verified": true,
+        "GPU_submitted": true,
+        "push_result_sha256": "dadfa28f56e517078f963a91d78aa01a35e987c67d88d6ebe9041d878f8652de"
+      },
+      {
+        "job": "v26a-g1f-pilot-05",
+        "account": "acc5",
+        "cap_hours": 2.75,
+        "quota_hours_at_admission": 11.767296554444444,
+        "inventory_idle": true,
+        "observed_at": "2026-11-15T06:31:40.485022+07:00",
+        "private": true,
+        "organizer_shared": true,
+        "attachments_verified": true,
+        "GPU_submitted": true,
+        "push_result_sha256": "4765d99d717081dd96c14d92dbb71e70039556be4c8cb9f18d4ea1eeafef5767"
+      }
+    ],
+    "receipt": "outputs/handoff/v22/A/g1/cpu-offload-gpu-retries-submitted-v1.json"
+  },
+  "G1_pilot_progress": {
+    "time": "2026-11-15T10:26:34.042648+07:00",
+    "status": "SIX_PILOTS_PASS_SIX_CONTINUATIONS_CONFIRMED_RUNNING",
+    "scores": [
+      {
+        "session": "A",
+        "time": "2026-11-15T06:35:32.125848+07:00",
+        "job": "v26a-g1a-pilot-03",
+        "arm": "G1a",
+        "metric": "G1_pilot_A152",
+        "value": 89.7494683678894,
+        "empty": 9,
+        "timeouts": 0,
+        "sources_seen": 360,
+        "pilot_gate": "PASS",
+        "parent_value": 86.95175438596492,
+        "parent_empty": 9,
+        "score_report": "outputs/handoff/v22/A/g1/g1a-pilot03-a152-score.json",
+        "score_sha256": "251fa98e0cfcbd95bbc7b12f508d1c4d683f5d6d801093f798488f0dbfb48f7a",
+        "public_score": null
+      },
+      {
+        "session": "A",
+        "time": "2026-11-15T06:35:32.125848+07:00",
+        "job": "v26a-g1c-pilot-03",
+        "arm": "G1c",
+        "metric": "G1_pilot_A152",
+        "value": 88.51608187134504,
+        "empty": 11,
+        "timeouts": 0,
+        "sources_seen": 360,
+        "pilot_gate": "PASS",
+        "parent_value": 86.95175438596492,
+        "parent_empty": 9,
+        "score_report": "outputs/handoff/v22/A/g1/g1c-pilot03-a152-score.json",
+        "score_sha256": "6f7e2ccd0c755bf1797127d5ae69e3f79b7561c4361f45d39bb5f0677efe9739",
+        "public_score": null
+      },
+      {
+        "session": "A",
+        "time": "2026-11-15T06:52:14.257415+07:00",
+        "job": "v26a-g1b-pilot-03",
+        "arm": "G1b",
+        "metric": "G1_pilot_A152",
+        "value": 88.95268474215843,
+        "empty": 10,
+        "timeouts": 0,
+        "sources_seen": 360,
+        "pilot_gate": "PASS",
+        "parent_value": 86.95175438596492,
+        "parent_empty": 9,
+        "score_report": "outputs/handoff/v22/A/g1/g1b-pilot03-a152-score.json",
+        "score_sha256": "e2c061b612d1d092737f3a79ad85e7a387473fb61776efbd67eaa0974ce5bcbb",
+        "public_score": null
+      },
+      {
+        "session": "A",
+        "time": "2026-11-15T06:52:14.257415+07:00",
+        "job": "v26a-g1d-pilot-03",
+        "arm": "G1d",
+        "metric": "G1_pilot_A152",
+        "value": 90.13157894736842,
+        "empty": 11,
+        "timeouts": 0,
+        "sources_seen": 360,
+        "pilot_gate": "PASS",
+        "parent_value": 88.77662907268171,
+        "parent_empty": 10,
+        "score_report": "outputs/handoff/v22/A/g1/g1d-pilot03-a152-score.json",
+        "score_sha256": "680ec4a9145a2a36e57bdc1ec64ed228fb902c463b04c92fd5508fbb2f26dde5",
+        "public_score": null
+      },
+      {
+        "session": "A",
+        "time": "2026-11-15T08:53:54.252281+07:00",
+        "job": "v26a-g1e-pilot-04",
+        "arm": "G1e",
+        "metric": "G1_pilot_A152",
+        "value": 87.52558479532163,
+        "empty": 11,
+        "timeouts": 0,
+        "sources_seen": 360,
+        "pilot_gate": "PASS",
+        "parent_value": 86.95175438596492,
+        "parent_empty": 9,
+        "score_report": "outputs/handoff/v22/A/g1/g1e-pilot04-a152-score.json",
+        "score_sha256": "74d3fd5cd6d3e937e3072e19ae97beeb51a576ce4befd1b72f6c6951fcf17e25",
+        "public_score": null
+      },
+      {
+        "session": "A",
+        "time": "2026-11-15T08:53:54.252281+07:00",
+        "job": "v26a-g1f-pilot-05",
+        "arm": "G1f",
+        "metric": "G1_pilot_A152",
+        "value": 86.21776980329614,
+        "empty": 10,
+        "timeouts": 0,
+        "sources_seen": 352,
+        "pilot_gate": "PASS",
+        "parent_value": 86.95175438596492,
+        "parent_empty": 9,
+        "score_report": "outputs/handoff/v22/A/g1/g1f-pilot05-a152-score.json",
+        "score_sha256": "53bfa94d162f2617ef11e4fd2f787aca1640d5f795c115bb53546ca838663436",
+        "public_score": null
+      }
+    ],
+    "G1a_mid_target_sources": 1440,
+    "G1a_mid_public_due": "2026-11-15T13:30:00+07:00",
+    "G1_date_table_required": true,
+    "public_reference_and_controller_freeze_still_needed": true,
+    "final_llm_selected": false,
+    "G1a_mid": {
+      "job": "v26a-g1a-mid-01",
+      "status": "RUNNING",
+      "launch": "outputs/kaggle/v26a-g1a-mid-01/launch",
+      "cap_hours": 6,
+      "observed_at": "2026-11-15T10:23:26.530988+07:00",
+      "next_status_after": "2026-11-15T10:38:26.530988+07:00",
+      "expected_end": "2026-11-15T12:55:10.363690+07:00",
+      "account": "acc3"
+    },
+    "G1c_final": {
+      "job": "v26a-g1c-final-02",
+      "account": "acc9",
+      "status": "RUNNING",
+      "cap_hours": 11.8725,
+      "next_status_after": "2026-11-15T10:38:31.001889+07:00",
+      "replaces_unpushed": "v26a-g1c-final-01",
+      "observed_at": "2026-11-15T10:23:31.001889+07:00",
+      "expected_end": "2026-11-15T19:13:20.246512+07:00"
+    },
+    "G1b_final": {
+      "job": "v26a-g1b-final-01",
+      "account": "acc7",
+      "status": "RUNNING",
+      "cap_hours": 11.6775,
+      "next_status_after": "2026-11-15T10:38:28.855059+07:00",
+      "observed_at": "2026-11-15T10:23:28.855059+07:00",
+      "expected_end": "2026-11-15T19:01:40.502026+07:00"
+    },
+    "G1d_final": {
+      "job": "v26a-g1d-final-01",
+      "account": "acc8",
+      "status": "RUNNING",
+      "cap_hours": 11.817777777777778,
+      "next_status_after": "2026-11-15T10:38:34.749200+07:00",
+      "observed_at": "2026-11-15T10:23:34.749200+07:00",
+      "expected_end": "2026-11-15T19:10:07.136724+07:00"
+    },
+    "G1e_retry": {
+      "job": "v26a-g1e-pilot-04",
+      "status": "COMPLETE",
+      "observed_at": "2026-11-15T08:51:12.377416+07:00",
+      "next_status_after": "2026-11-15T09:06:12.377416+07:00",
+      "expected_end": "2026-11-15T09:30:00+07:00",
+      "account": "acc2"
+    },
+    "G1f_retry": {
+      "job": "v26a-g1f-pilot-05",
+      "status": "COMPLETE",
+      "observed_at": "2026-11-15T08:51:37.623465+07:00",
+      "next_status_after": "2026-11-15T09:06:37.623465+07:00",
+      "expected_end": "2026-11-15T09:30:00+07:00",
+      "account": "acc5"
+    },
+    "continuation_budget": {
+      "validation": "outputs/handoff/v22/A/g1/continuation-cap-validation-v1.json",
+      "train_commit": "1d665ae360a061414cd1f1b27201e4fb0a1768eb",
+      "merge_commit": "8b92237d3a4b4b38a2460bf4cd1e95704f7790ca",
+      "full_tests": 2117,
+      "skipped": 50,
+      "ruff_tracked_files": 850,
+      "cumulative_arm_cap_hours": 14,
+      "finish_by": "2026-11-15T22:00:00+07:00",
+      "prepared_caps_hours": {
+        "v26a-g1c-final-02": 11.8725,
+        "v26a-g1b-final-01": 11.6775,
+        "v26a-g1d-final-01": 11.817777777777778
+      }
+    },
+    "seven_am_launch_milestone": {
+      "status": "MET",
+      "arms_launched": 6,
+      "C_GO_before_launch": true,
+      "data_rows_per_arm": 2600,
+      "evidence": [
+        {
+          "arm": "G1a",
+          "first_submitted_at": "2026-11-15T03:08:27.861860+07:00",
+          "first_job": "v26a-g1a-pilot-01"
+        },
+        {
+          "arm": "G1b",
+          "first_submitted_at": "2026-11-15T03:28:56.983134+07:00",
+          "first_job": "v26a-g1b-pilot-01"
+        },
+        {
+          "arm": "G1c",
+          "first_submitted_at": "2026-11-15T04:02:48.873516+07:00",
+          "first_job": "v26a-g1c-pilot-02"
+        },
+        {
+          "arm": "G1d",
+          "first_submitted_at": "2026-11-15T03:56:12.790531+07:00",
+          "first_job": "v26a-g1d-pilot-02"
+        },
+        {
+          "arm": "G1e",
+          "first_submitted_at": "2026-11-15T03:59:41.870823+07:00",
+          "first_job": "v26a-g1e-pilot-02"
+        },
+        {
+          "arm": "G1f",
+          "first_submitted_at": "2026-11-15T04:28:15.280480+07:00",
+          "first_job": "v26a-g1f-pilot-03"
+        }
+      ],
+      "A3_DONE": false
+    },
+    "active_claims": [
+      {
+        "job": "v26a-g1a-mid-01",
+        "account": "acc3",
+        "status": "running",
+        "last_remote_status": "RUNNING",
+        "last_verified_at": "2026-11-15T10:23:26.530988+07:00",
+        "next_status_after": "2026-11-15T10:38:26.530988+07:00",
+        "expected_end": "2026-11-15T12:55:10.363690+07:00",
+        "submitted_at": "2026-11-15T06:39:42.793543+07:00",
+        "gpu_hours_estimate": 6.0
+      },
+      {
+        "job": "v26a-g1c-final-02",
+        "account": "acc9",
+        "status": "running",
+        "last_remote_status": "RUNNING",
+        "last_verified_at": "2026-11-15T10:23:31.001889+07:00",
+        "next_status_after": "2026-11-15T10:38:31.001889+07:00",
+        "expected_end": "2026-11-15T19:13:20.246512+07:00",
+        "submitted_at": "2026-11-15T06:56:30.930104+07:00",
+        "gpu_hours_estimate": 11.8725
+      },
+      {
+        "job": "v26a-g1b-final-01",
+        "account": "acc7",
+        "status": "running",
+        "last_remote_status": "RUNNING",
+        "last_verified_at": "2026-11-15T10:23:28.855059+07:00",
+        "next_status_after": "2026-11-15T10:38:28.855059+07:00",
+        "expected_end": "2026-11-15T19:01:40.502026+07:00",
+        "submitted_at": "2026-11-15T07:00:51.763042+07:00",
+        "gpu_hours_estimate": 11.6775
+      },
+      {
+        "job": "v26a-g1d-final-01",
+        "account": "acc8",
+        "status": "running",
+        "last_remote_status": "RUNNING",
+        "last_verified_at": "2026-11-15T10:23:34.749200+07:00",
+        "next_status_after": "2026-11-15T10:38:34.749200+07:00",
+        "expected_end": "2026-11-15T19:10:07.136724+07:00",
+        "submitted_at": "2026-11-15T07:03:15.620428+07:00",
+        "gpu_hours_estimate": 11.817777777777778
+      },
+      {
+        "job": "v26a-g1e-final-01",
+        "account": "acc1",
+        "status": "running",
+        "last_remote_status": "RUNNING",
+        "last_verified_at": "2026-11-15T10:23:37.135592+07:00",
+        "next_status_after": "2026-11-15T10:38:37.135592+07:00",
+        "expected_end": "2026-11-15T19:28:30.295781+07:00",
+        "submitted_at": "2026-11-15T08:59:55.032885+07:00",
+        "gpu_hours_estimate": 10.463611111111112
+      },
+      {
+        "job": "v26a-g1f-final-01",
+        "account": "acc10",
+        "status": "running",
+        "last_remote_status": "RUNNING",
+        "last_verified_at": "2026-11-15T10:23:38.669341+07:00",
+        "next_status_after": "2026-11-15T10:38:38.669341+07:00",
+        "expected_end": "2026-11-15T19:48:42.210070+07:00",
+        "submitted_at": "2026-11-15T09:03:00.905695+07:00",
+        "gpu_hours_estimate": 10.74638888888889
+      }
+    ],
+    "status_receipt": "outputs/handoff/v22/A/g1/claims-status-1023.json",
+    "all_six_pilots_judged": true,
+    "all_six_pilot_gates": "PASS",
+    "all_pilots_deadline_met": true,
+    "ef_pilot_verdict": "outputs/handoff/v22/A/g1/ef-pilot-final-verdict-v1.json",
+    "ef_continuations": "BOTH_RUNNING",
+    "G1e_final": {
+      "job": "v26a-g1e-final-01",
+      "account": "acc1",
+      "status": "RUNNING",
+      "launch": "outputs/kaggle/v26a-g1e-final-01/launch",
+      "cap_hours": 10.463611111111112,
+      "charged_seconds": 12730.76084147,
+      "resume_sources": 360,
+      "submitted_receipt": "outputs/kaggle/v26a-g1e-final-01/launch/push-result.json",
+      "privacy_verified": true,
+      "observed_at": "2026-11-15T10:23:37.135592+07:00",
+      "next_status_after": "2026-11-15T10:38:37.135592+07:00",
+      "expected_end": "2026-11-15T19:28:30.295781+07:00"
+    },
+    "G1f_final": {
+      "job": "v26a-g1f-final-01",
+      "account": "acc10",
+      "status": "RUNNING",
+      "launch": "outputs/kaggle/v26a-g1f-final-01/launch",
+      "cap_hours": 10.74638888888889,
+      "charged_seconds": 11712.838813293,
+      "resume_sources": 352,
+      "submitted_receipt": "outputs/kaggle/v26a-g1f-final-01/launch/push-result.json",
+      "privacy_verified": true,
+      "observed_at": "2026-11-15T10:23:38.669341+07:00",
+      "next_status_after": "2026-11-15T10:38:38.669341+07:00",
+      "expected_end": "2026-11-15T19:48:42.210070+07:00"
+    },
+    "ef_final_launch_receipt": "outputs/handoff/v22/A/g1/ef-final-launches-v1.json",
+    "training_complete": false,
+    "training_progress_not_inferred_from_running": true
+  },
+  "acc1_return_ack": {
+    "time": "2026-11-15T08:07:29.582279+07:00",
+    "status": "RETURN_ACCEPTED_LAUNCHER_MERGED_VALIDATED",
+    "B_released_at": "2026-11-15T07:17:42.666062+07:00",
+    "sealed_s1_sha256": "f361d255cace1e2d87a03b041c6eafd4045d06c3e922248e1f7cb79a0400097f",
+    "s1_ready_receipt": "outputs/release/v24-solution1-c21-013/s1-ready-receipt.json",
+    "live_inventory_quota_claim_required": true,
+    "new_job_launched": false,
+    "validation_receipt": "outputs/handoff/v22/A/g1/acc1-return-validation-v1.json",
+    "validation_sha256": "fddb9fd7212b1412b6876a1b8492f99e6cb6a345481730548c9187544d79094f",
+    "code_commit": "729e879b754e3a6ba013f0d1e48ad8a625d7fd75",
+    "merge_commit": "444657c22378edddabd0cc4c43f8ba0cacc75ef2",
+    "full_tests": 2119,
+    "full_tests_skipped": 50,
+    "targeted_tests": 23,
+    "ruff": "PASS"
+  },
+  "v26_CN4_public_score_ack": {
+    "time": "2026-11-15T10:09:11.556777+07:00",
+    "status": "CANONICAL_USER_REPORTED_CN4_SCORE_ACKNOWLEDGED",
+    "canonical_bus_field": "D2A.v26_CN4_public_score",
+    "canonical_score_time": "2026-11-15T09:51:38.243291+07:00",
+    "job": "v26d-f4-public-recovery-03",
+    "public_file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+    "public_sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+    "score_receipt": "outputs/public/v26d-f4-public-recovery-03-public.score.json",
+    "score_receipt_sha256": "d7eb938794d1badc9faf77928d4971c83ba2add017bd4c8bb62176adc354dbd4",
+    "local_file_and_score_receipt_hashes_verified": true,
+    "public_score": 55.62,
+    "source": "user_report",
+    "portal_independently_verified": false,
+    "checkpoint": "F4-c6188",
+    "alpha": 1.0,
+    "asr": "W-PL all5036 e4",
+    "asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "flags": {
+      "recover_empty_search": true,
+      "date_table": false,
+      "untranslated_fallback": false
+    },
+    "max_recovery_calls": 3,
+    "best_recorded_public_score": 55.62,
+    "G1_minimum_public_score_if_baseline_unchanged": 56.12,
+    "G1_selection_margin_required": 0.5,
+    "baseline_can_increase_with_later_scored_F4_flags": true,
+    "selection_baseline_only": true,
+    "is_exact_G1_runtime_reference": false,
+    "G1_date_table_required": true,
+    "controller_freeze_available": false,
+    "G1_public_reference_available": false,
+    "D_pending_jobs_D4_D5_remain_paused": true,
+    "D_resume_requested": false,
+    "G1_public_due": "2026-11-15T13:30:00+07:00",
+    "public_dependency": "D must publish the explicit G1 date_table=true controller freeze and its exact matched F4 public reference. The scored date_table=false CN-4 file is a selection baseline only.",
+    "duplicate_measurement_appended": false,
+    "BEST_promoted": false,
+    "final_llm_selected": false,
+    "final_flags_selected": false,
+    "used_for_training": false,
+    "used_for_per_sample_tuning": false,
+    "receipt": "outputs/handoff/v22/A/g1/cn4-score-ack-v1.json",
+    "receipt_sha256": "204d9a1e06a77fcdfacec4c00bddb6fab3f0f8f1efe5fe5dc56e81f302e8188e"
+  },
+  "v26_public_selection_baseline": {
+    "time": "2026-11-15T10:09:11.556777+07:00",
+    "public_score": 55.62,
+    "source": "user_report",
+    "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+    "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+    "score_receipt": "outputs/public/v26d-f4-public-recovery-03-public.score.json",
+    "G1_minimum_public_score_if_baseline_unchanged": 56.12,
+    "exact_G1_runtime_reference": false,
+    "G1_date_table_required": true,
+    "final_selection": false
+  },
+  "best_known_public_history": [
+    {
+      "session": "A",
+      "checkpoint": "F4-c6188",
+      "arm": "F4",
+      "sources_seen": 6188,
+      "timeouts": 0,
+      "empty": 34,
+      "ask_missing_info_last": 95,
+      "asr": "W-PL",
+      "asr_epoch": 4,
+      "asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+      "watchdog": 50,
+      "job": "v25a-f4-0163eab2c0-both-01",
+      "samples": 634,
+      "file": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.jsonl",
+      "sha256": "739e6c3e5a6429e3451946691cee584a87aa0c8857b3c406b1b45983bcf9a3fb",
+      "at_30": {
+        "watchdog": 30,
+        "timeouts_or_over_budget": 23,
+        "public_score": null,
+        "method": "Trace duration diagnostic; no public labels"
+      },
+      "memory_fix_commit": "4166941fc487532b50f068b4171f808f44b58f11",
+      "time": "2026-11-15T00:06:27.710699+07:00",
+      "metric": "public",
+      "value": 54.46,
+      "public_score": 54.46,
+      "source": "user_report",
+      "association_basis": "User reported 54.46,53.99 in the order of the two delivered Sunday files: CN-1 F4-final, CN-2 F4syn-final.",
+      "previous_best": 52.35,
+      "gain_over_previous_best": 2.11,
+      "alpha": 1.0,
+      "used_for_per_sample_tuning": false,
+      "policy": "v25.1",
+      "final_selection": false,
+      "score_receipt": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.score.json"
+    }
+  ],
+  "G1_pilot_live_status_history": [
+    {
+      "time": "2026-11-15T05:55:23.106587+07:00",
+      "status": "FIVE_RUNNING_G1F_OOM_COLLECTED",
+      "observation": "outputs/handoff/v22/A/g1/pilots-status-0544.json",
+      "arms": [
+        "G1a",
+        "G1b",
+        "G1c",
+        "G1d",
+        "G1e",
+        "G1f"
+      ],
+      "pilot_scores": 0,
+      "checkpoint_success_observed": false,
+      "next_status_window": "2026-11-15T05:59:33+07:00 through2026-11-15T05:59:43+07:00",
+      "final_llm_unchanged": true,
+      "scope": "Live status only. Two bounded notebook log streams expose no child training metrics; allocator success and pilot gates remain unmeasured.",
+      "running_arms": [
+        "G1a",
+        "G1b",
+        "G1c",
+        "G1d",
+        "G1e"
+      ],
+      "failed_arm": "G1f",
+      "failed_sources": 272,
+      "repair": "CPU activation offload exact-arithmetic check in progress; no retry pushed"
+    }
+  ],
+  "v261_progress": {
+    "time": "2026-11-15T11:52:00.535328+07:00",
+    "policy": "v26.1 R5-9",
+    "status": "SIX_TRAINING_AND_SEVEN_PUBLIC_OBSERVED_RUNNING",
+    "code_receipt": "outputs/handoff/v22/A/g1/first-checkpoint-code-v261.json",
+    "code": {
+      "time": "2026-11-15T10:25:21.853495+07:00",
+      "policy": "v26.1 R9b",
+      "train_commit": "55ceef1614e1ce7734ab718f4f87a084617643aa",
+      "merge_commit": "0d71d90555ebec944d4576f3a9ee5191048a790c",
+      "targeted_tests": 25,
+      "full_tests": 2122,
+      "full_skipped": 50,
+      "full_runtime_seconds": 135.047,
+      "ruff_tracked_files": 850,
+      "ruff": "PASS",
+      "actual_checkpoint_bindings": 6,
+      "readiness_receipt": "outputs/handoff/v22/A/g1/first-checkpoint-readiness-v261.json",
+      "counters_receipt": "outputs/handoff/v22/A/g1/pilot-counters-v261.json",
+      "freeze_guard_unchanged": true,
+      "training_jobs_relaunched": false,
+      "weights_downloaded": false
+    },
+    "readiness_receipt": "outputs/handoff/v22/A/g1/first-checkpoint-readiness-v261.json",
+    "counter_receipt": "outputs/handoff/v22/A/g1/pilot-counters-v261.json",
+    "six_passing_first_checkpoints": true,
+    "no_duplicate_pilot_inference": true,
+    "training_status_receipt": "outputs/handoff/v22/A/g1/heartbeat-1150-status-v261.json",
+    "idle_owned_from_claims": [],
+    "live_inventory_status": "Fresh quota and complete inventory retained for every GPU push; 12 owned accounts have observed running jobs; acc21 has two sessions.",
+    "offered_to_D": "D declined acc15 offer; all A accounts retained",
+    "D_pause_lifted_at": "2026-11-15T10:17:58.737874+07:00",
+    "A_pause": null,
+    "controller_freeze_pending": false,
+    "matched_reference_pending": true,
+    "proposed_flags": {
+      "recover_empty_search": true,
+      "date_table": true,
+      "untranslated_fallback": false,
+      "max_recovery_calls": 3
+    },
+    "public_launched": 7,
+    "G1_public_score": null,
+    "final_selection": false,
+    "heartbeat_gap": false,
+    "prior_NOW": "2026-11-15T11:41:54.287224+07:00",
+    "turn_started": "2026-11-15T11:47:29.963314+07:00",
+    "controller_freeze_sha256": "4a498d529e6a301685f64b907dedea0475b906cab62f9558490c1b21d41b2057",
+    "controller_contract": {
+      "time": "2026-11-15T10:29:26.526262+07:00",
+      "status": "G1_EARLY_MEASUREMENT_ONLY",
+      "commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "default_config": null,
+      "final_image_selected": false,
+      "code_frozen": false,
+      "scope": "Explicit D configuration for early G1 public measurements only. B final image flags and21:00 freeze remain unselected. Original controller matches G1 training source.",
+      "reference_job": "v26d-f4-public-recovery-date-01",
+      "reference_status": "CPU_SEALED_NOT_YET_MEASURED",
+      "reference_due": "2026-11-15T13:30:00+07:00",
+      "A152_job": "v26d-f4-a152-recovery-date-01",
+      "C_rule_review": "outputs/handoff/v22/C/v26D-D1-independent-review.json",
+      "C_rule_review_sha256": "9782d492b734515aaec688dfde388ffca230c6f2c429bd209956b2f972365570",
+      "public_reference": null
+    },
+    "public_status": "Six first-checkpoint jobs plus the exact G1a mid public job observed RUNNING.",
+    "D_dependency_access_receipt": "outputs/handoff/v22/A/g1/D-final-dependency-access-v261.json",
+    "D_dependency_access_status": "F4/F5 pinned config reads verified on both acc14/16; scoped viewers added; private versions unchanged",
+    "skip_metadata_correction": "outputs/handoff/v22/A/g1/skipped-steps-correction-v261.json",
+    "source_checkpoint_access_status": "All four remaining first checkpoint reads now verified; originals/private versions unchanged",
+    "public_input_access_blocker": null,
+    "metadata_code_receipt": "outputs/handoff/v22/A/g1/skipped-steps-code-v261.json",
+    "public_input_grant": "D2A.v261_public_input_access_response; actual original input read passed for G1c; each remaining push rechecks.",
+    "matched_reference_status": "D public submitted10:39 and paired A152 submitted10:59; exact measured reference output pending.",
+    "D_contract_preserved_ack": "D2A.v261_early_contract_lock_ack",
+    "public_copy_status": "Completed private spare; all6 target reads verified; original dataset retained in actual early public plans.",
+    "public_running_observed": 7,
+    "training_running_observed": 6,
+    "owned_accounts_with_zero_running_sessions": [],
+    "public_launch_receipt": "outputs/handoff/v22/A/g1/early-public-launch-status-v261.json",
+    "public_hardware_receipt": "outputs/handoff/v22/A/g1/early-public-hardware-v261.json",
+    "public_outputs_collected": 0,
+    "free_disk_GiB": 96.76470565795898,
+    "next_status_after": "2026-11-15T11:49:33.011223+07:00",
+    "metadata_C_review_ack": "outputs/handoff/v22/A/g1/skipped-steps-C-review-intake-v261.json",
+    "heartbeat_automation": {
+      "id": "lifemate-v26-a-m-i-15-ph-t",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15"
+    },
+    "last_advancement": "Collected G1a mid c1440; final continuation and mid public now observed RUNNING. Fixed local admission of externalized mid-A152 spec; full validation ongoing.",
+    "mid_A152_support_receipt": "outputs/handoff/v22/A/g1/mid-a152-code-v261.json",
+    "mid_A152_status": "Production sealed-plan CPU review now PASS; full-suite/merge and acc2 source access pending.",
+    "mid_public_receipt": "outputs/handoff/v22/A/g1/g1a-mid-public-running-v261.json"
+  },
+  "v27_final_wave": {
+    "time": "2026-11-15T19:19:48.863969+07:00",
+    "arms": {
+      "G1a": {
+        "checkpoint": "outputs/handoff/v22/C/v27C-g1a-final-checkpoint.json",
+        "sources_seen": 2600,
+        "public_score": null,
+        "delivery_GO": false,
+        "public": {
+          "job": "v26a-g1a-final-public-01",
+          "account": "acc2",
+          "status": "running",
+          "submitted_at": "2026-11-15T17:33:15.319586+07:00",
+          "expected_end": "2026-11-15T21:53:59.547726+07:00",
+          "last_remote_status": "RUNNING"
+        },
+        "a152": {
+          "job": "v26a-g1a-final-a152-01",
+          "account": "acc18",
+          "status": "done",
+          "submitted_at": "2026-11-15T17:35:09.509668+07:00",
+          "expected_end": "2026-11-15T19:16:49.133688+07:00",
+          "last_remote_status": "COMPLETE",
+          "measurement": {
+            "time": "2026-11-15T19:19:48.863969+07:00",
+            "session": "V27",
+            "job": "v26a-g1a-final-a152-01",
+            "arm": "G1a",
+            "metric": "matched-A152-final-independent",
+            "value": 92.28601807549174,
+            "parent_value": 87.19098883572569,
+            "delta_unrounded": 5.095029239766049,
+            "parent_job": "v26d-f4-a152-recovery-date-01",
+            "samples": 152,
+            "collection_sha256": "a41c656bfbae63d1097356e1c93211d24a7d16a20955ae7ec2401cf62242831f",
+            "plan_sha256": "828e190aea744fa47d176ddbfa0da4da7568d57b70c1d1179b145ab1bc59b8f1",
+            "g1_matched_public": {
+              "job": "v26a-g1a-final-public-01",
+              "plan_sha256": "e70ae87a65f94ff8c3a31c3e178e0d2d88e277ab943d1f9ff8b82708888cfb36"
+            },
+            "verdict": "GO",
+            "checker": "outputs/handoff/v22/C/v27C-v26a-g1a-final-a152-01.json",
+            "checker_sha256": "fdbdcf2a2abdd484ae3b9b4aacae31809706ece07a3bf1c94e7d1b921f4c2b44",
+            "final_selection": false
+          }
+        }
+      },
+      "G1b": {
+        "checkpoint": "outputs/handoff/v22/C/v27C-g1b-final-checkpoint.json",
+        "sources_seen": 2600,
+        "public_score": null,
+        "delivery_GO": false,
+        "public": {
+          "job": "v26a-g1b-final-public-01",
+          "account": "acc5",
+          "status": "running",
+          "submitted_at": "2026-11-15T17:28:49.463409+07:00",
+          "expected_end": "2026-11-15T20:46:32.248171+07:00",
+          "last_remote_status": "RUNNING"
+        },
+        "a152": {
+          "job": "v26a-g1b-final-a152-01",
+          "account": "acc18",
+          "status": "done",
+          "submitted_at": "2026-11-15T17:30:43.868824+07:00",
+          "expected_end": "2026-11-15T19:04:56.463295+07:00",
+          "last_remote_status": "COMPLETE",
+          "measurement": {
+            "time": "2026-11-15T19:19:48.863969+07:00",
+            "session": "V27",
+            "job": "v26a-g1b-final-a152-01",
+            "arm": "G1b",
+            "metric": "matched-A152-final-independent",
+            "value": 91.68294790005314,
+            "parent_value": 87.19098883572569,
+            "delta_unrounded": 4.491959064327446,
+            "parent_job": "v26d-f4-a152-recovery-date-01",
+            "samples": 152,
+            "collection_sha256": "c5d15cca6ba3646a4a0c42159154443bc42ecf0ad0213c102f81684eb04ca8d0",
+            "plan_sha256": "43f4daec394819b6abaa6b690d67d6e13ed6d964fe800bff337d9ae91ba9a847",
+            "g1_matched_public": {
+              "job": "v26a-g1b-final-public-01",
+              "plan_sha256": "a0e561dbe42705159db4be3813a929c709ad7db9daf2f8320a21957dcf1b516c"
+            },
+            "verdict": "GO",
+            "checker": "outputs/handoff/v22/C/v27C-v26a-g1b-final-a152-01.json",
+            "checker_sha256": "230253d3048907c8e5875b7f5b73cc054ad1748ed02ede97ca93854599a5d791",
+            "final_selection": false
+          }
+        }
+      },
+      "G1d": {
+        "checkpoint": "outputs/handoff/v22/C/v27C-g1d-final-checkpoint.json",
+        "sources_seen": 2600,
+        "public_score": null,
+        "delivery_GO": false,
+        "public": {
+          "job": "v26a-g1d-final-public-01",
+          "account": "acc12",
+          "status": "running",
+          "submitted_at": "2026-11-15T17:40:53.702307+07:00",
+          "expected_end": "2026-11-15T21:54:28.989524+07:00",
+          "last_remote_status": "RUNNING"
+        },
+        "a152": {
+          "job": "v26a-g1d-final-a152-01",
+          "account": "acc21",
+          "status": "done",
+          "submitted_at": "2026-11-15T17:41:50.824649+07:00",
+          "expected_end": "2026-11-15T19:16:55.360075+07:00",
+          "last_remote_status": "COMPLETE",
+          "measurement": {
+            "time": "2026-11-15T19:19:48.863969+07:00",
+            "session": "V27",
+            "job": "v26a-g1d-final-a152-01",
+            "arm": "G1d",
+            "metric": "matched-A152-final-independent",
+            "value": 92.60964912280703,
+            "parent_value": 89.25509797220326,
+            "delta_unrounded": 3.3545511506037684,
+            "parent_job": "v26d-f5-a152-recovery-date-v27-01",
+            "samples": 152,
+            "collection_sha256": "ed3a68c098fa118609b9893559d1a06e86caea404a83ddea1a5ca1ef39b640b8",
+            "plan_sha256": "e2285e0e6891f3f96493b522d51056d974df82beaa84ff40bea0338219d1e30f",
+            "g1_matched_public": {
+              "job": "v26a-g1d-final-public-01",
+              "plan_sha256": "bb10898aa33b98310ad4af6de0bc0fc4f339d6396d2af0734e953cbc545c8420"
+            },
+            "verdict": "GO",
+            "checker": "outputs/handoff/v22/C/v27C-v26a-g1d-final-a152-01.json",
+            "checker_sha256": "d4cc92537418c8302e3f0a7467bec654bab0e332cea3eb4347b270f3e6dd0980",
+            "final_selection": false
+          }
+        }
+      },
+      "G1c": {
+        "checkpoint": "outputs/handoff/v22/C/v27C-g1c-final-checkpoint.json",
+        "sources_seen": 2600,
+        "public": {
+          "job": "v26a-g1c-final-public-01",
+          "account": "acc11",
+          "status": "running",
+          "submitted_at": "2026-11-15T18:14:50.329597+07:00",
+          "expected_end": "2026-11-15T21:54:23.316799+07:00",
+          "last_remote_status": "RUNNING"
+        },
+        "a152": {
+          "job": "v26a-g1c-final-a152-01",
+          "account": "acc21",
+          "status": "running",
+          "submitted_at": "2026-11-15T18:11:12.800870+07:00",
+          "expected_end": "2026-11-15T19:41:10.956554+07:00",
+          "last_remote_status": "QUEUED"
+        }
+      },
+      "G1f": {
+        "checkpoint": "outputs/handoff/v22/C/v27C-g1f-final-checkpoint.json",
+        "sources_seen": 2600,
+        "public": {
+          "job": "v26a-g1f-final-public-01",
+          "account": "acc17",
+          "status": "running",
+          "submitted_at": "2026-11-15T19:14:39.590911+07:00",
+          "expected_end": "2026-11-15T22:26:37.800224+07:00",
+          "last_remote_status": null
+        },
+        "a152": {
+          "job": "v26a-g1f-final-a152-01",
+          "status": "NOT_YET_CLAIMED"
+        }
+      }
+    },
+    "final_llm_selected": false,
+    "public_results_available": false,
+    "outstanding": "G1e finite time-cap recovery analysis; G1f/G1g finals; final public/soup checks",
+    "soups": [
+      {
+        "job": "v26a-soup-g1a-g1b-public-02",
+        "account": "acc3",
+        "status": "running",
+        "submitted_at": "2026-11-15T18:25:17.388252+07:00",
+        "last_remote_status": "RUNNING"
+      },
+      {
+        "job": "v26a-soup-g1a-g1b-a152-02",
+        "account": "acc7",
+        "status": "done",
+        "submitted_at": "2026-11-15T18:28:12.232177+07:00",
+        "last_remote_status": "COMPLETE"
+      },
+      {
+        "job": "v26a-soup-g1a-g1c-public-02",
+        "account": "acc9",
+        "status": "running",
+        "submitted_at": "2026-11-15T18:30:17.595538+07:00",
+        "last_remote_status": "QUEUED"
+      },
+      {
+        "job": "v26a-soup-g1a-g1c-a152-02",
+        "account": "acc8",
+        "status": "done",
+        "submitted_at": "2026-11-15T18:32:58.678137+07:00",
+        "last_remote_status": "COMPLETE"
+      },
+      {
+        "job": "v26a-soup-g1d-first-final-public-01",
+        "account": "acc18",
+        "status": "running",
+        "submitted_at": "2026-11-15T18:53:49.302046+07:00",
+        "last_remote_status": "QUEUED"
+      },
+      {
+        "job": "v26a-soup-g1d-first-final-a152-01",
+        "account": "acc15",
+        "status": "running",
+        "submitted_at": "2026-11-15T18:56:41.483796+07:00",
+        "last_remote_status": "RUNNING"
+      }
+    ],
+    "retained_G1d_c1440": {
+      "checkpoint_checker": "outputs/handoff/v22/C/v27C-g1d-c1440-checkpoint.json",
+      "plan_checker": "outputs/handoff/v22/C/v27C-g1d-c1440-plans.json",
+      "checker_sha256": "cad4579b16da65d8b06f511dac9bf794ca077151763b6a6ffaa9f30f7451ca0b",
+      "public_job": "v26a-g1d-c1440-public-01",
+      "a152_job": "v26a-g1d-c1440-a152-01",
+      "selection": "Nearest retained midpoint of c360 and c2600; fixed before its evaluation",
+      "claims": [
+        {
+          "job": "v26a-g1d-c1440-public-01",
+          "account": "acc14",
+          "status": "running",
+          "submitted_at": "2026-11-15T18:59:07.758223+07:00",
+          "last_remote_status": "RUNNING"
+        },
+        {
+          "job": "v26a-g1d-c1440-a152-01",
+          "account": "acc6",
+          "status": "running",
+          "submitted_at": "2026-11-15T19:01:40.234849+07:00",
+          "last_remote_status": "RUNNING"
+        }
+      ]
+    },
+    "G1e_recovery_analysis": {
+      "time": "2026-11-15T18:55:58.217268+07:00",
+      "job": "v26a-g1e-final-01",
+      "verdict": "DIAGNOSIS_VERIFIED",
+      "scope": "Finite time-cap checkpoint and original14h budget only; not a recovery launch or final GO.",
+      "sources_seen": 2472,
+      "sources_remaining": 128,
+      "updates": 618,
+      "skips": 0,
+      "nonfinite": false,
+      "total_charged_seconds_recomputed": 46286.577303342,
+      "remaining_seconds": 4113.422696658003,
+      "history": [
+        {
+          "job": "v26a-g1e-pilot-02",
+          "elapsed_seconds": 678.92582422,
+          "prior_seconds": 0.0,
+          "plan_sha256": "88588570ac8d4eec7b7096ef4a348adbe8bf340ac549f23c87129bdc9348ef35",
+          "collection_sha256": "5c45dc0b0a4c23194e1d38dc01375b78ea78ae1bc627350f51322cb696d1eac0"
+        },
+        {
+          "job": "v26a-g1e-pilot-03",
+          "elapsed_seconds": 4354.242300573,
+          "prior_seconds": 678.92582422,
+          "plan_sha256": "3f2aa1eaadc71d78f31de1aeea42176b1cbe9ef6c36262ec9dab56ef7166393e",
+          "collection_sha256": "f430600f302961e3efda44129e93e579cdad4305b7618edee00932c3ee180021"
+        },
+        {
+          "job": "v26a-g1e-pilot-04",
+          "elapsed_seconds": 7697.592716677,
+          "prior_seconds": 5033.168124793,
+          "plan_sha256": "15d5778dbdc2a1a6d42dd327c1a0f96ee63613577d1aa3dc849a2201bdccca71",
+          "collection_sha256": "5717612adc016cf4a1e4ea8aea4ebeff695ed9991dfb7a3191a49736bd5795b0"
+        },
+        {
+          "job": "v26a-g1e-final-01",
+          "elapsed_seconds": 33555.816461872,
+          "prior_seconds": 12730.76084147,
+          "plan_sha256": "23393c122b046478c3c09ac23f8cb9152d7994e3f14cbbac00a850fd812a1767",
+          "collection_sha256": "3c3053a67885b7625f9eb7668d8d241dbd41075d347f3328b4d6d18c27880531"
+        }
+      ],
+      "recovery_code_exists": false,
+      "training_started": false,
+      "claim_relabelled": false,
+      "unchanged_worker_blockers": [
+        "resume_plan rejects nonzero exit",
+        "resume admission requires COMPLETE",
+        "4000s in-worker A152 reserve leaves insufficient training time"
+      ],
+      "separate_checker": true,
+      "producer_numbers_read": false,
+      "checker": "outputs/handoff/v22/C/v27C-g1e-timecap-diagnosis.json",
+      "checker_sha256": "ba4d1522fe011852c0448114e16c0660c6eb3526df75db080129860d88db4aea"
+    },
+    "checked_matched_a152": {
+      "v26a-g1a-final-a152-01": {
+        "time": "2026-11-15T20:39:15.228808+07:00",
+        "session": "V27",
+        "metric": "matched-A152-final-independent",
+        "job": "v26a-g1a-final-a152-01",
+        "value": 92.28601807549174,
+        "parent_value": 87.19098883572569,
+        "delta_unrounded": 5.095029239766049,
+        "parent_job": "v26d-f4-a152-recovery-date-01",
+        "samples": 152,
+        "collection_sha256": "a41c656bfbae63d1097356e1c93211d24a7d16a20955ae7ec2401cf62242831f",
+        "plan_sha256": "828e190aea744fa47d176ddbfa0da4da7568d57b70c1d1179b145ab1bc59b8f1",
+        "g1_matched_public": {
+          "job": "v26a-g1a-final-public-01",
+          "plan_sha256": "e70ae87a65f94ff8c3a31c3e178e0d2d88e277ab943d1f9ff8b82708888cfb36"
+        },
+        "verdict": "GO",
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1a-final-a152-01.json",
+        "checker_sha256": "fdbdcf2a2abdd484ae3b9b4aacae31809706ece07a3bf1c94e7d1b921f4c2b44",
+        "final_selection": false
+      },
+      "v26a-g1b-final-a152-01": {
+        "time": "2026-11-15T20:39:15.229834+07:00",
+        "session": "V27",
+        "metric": "matched-A152-final-independent",
+        "job": "v26a-g1b-final-a152-01",
+        "value": 91.68294790005314,
+        "parent_value": 87.19098883572569,
+        "delta_unrounded": 4.491959064327446,
+        "parent_job": "v26d-f4-a152-recovery-date-01",
+        "samples": 152,
+        "collection_sha256": "c5d15cca6ba3646a4a0c42159154443bc42ecf0ad0213c102f81684eb04ca8d0",
+        "plan_sha256": "43f4daec394819b6abaa6b690d67d6e13ed6d964fe800bff337d9ae91ba9a847",
+        "g1_matched_public": {
+          "job": "v26a-g1b-final-public-01",
+          "plan_sha256": "a0e561dbe42705159db4be3813a929c709ad7db9daf2f8320a21957dcf1b516c"
+        },
+        "verdict": "GO",
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1b-final-a152-01.json",
+        "checker_sha256": "230253d3048907c8e5875b7f5b73cc054ad1748ed02ede97ca93854599a5d791",
+        "final_selection": false
+      },
+      "v26a-g1c-final-a152-01": {
+        "time": "2026-11-15T20:39:15.230034+07:00",
+        "session": "V27",
+        "metric": "matched-A152-final-independent",
+        "job": "v26a-g1c-final-a152-01",
+        "value": 91.82083997873471,
+        "parent_value": 87.19098883572569,
+        "delta_unrounded": 4.62985114300902,
+        "parent_job": "v26d-f4-a152-recovery-date-01",
+        "samples": 152,
+        "collection_sha256": "daec9b63ed92021719814f8a4d3dd29dd25bded736fd6eb42f296bb6df576dbf",
+        "plan_sha256": "a2ba3abdeb6b3982f578b890438ee4a5a0955148fd9ed5d63a4bf5bea35a9b97",
+        "g1_matched_public": {
+          "job": "v26a-g1c-final-public-01",
+          "plan_sha256": "66ebceac2ce502ba0f3124360b43c501c368f443bdb692142383c2d15797e46a"
+        },
+        "verdict": "GO",
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1c-final-a152-01.json",
+        "checker_sha256": "729ed1e129c1c9b6b1538c2610bd1b1915955cce02fd3eb88434cb0614845997",
+        "final_selection": false
+      },
+      "v26a-g1d-c1440-a152-01": {
+        "time": "2026-11-15T20:39:15.231188+07:00",
+        "session": "V27",
+        "metric": "matched-A152-final-independent",
+        "job": "v26a-g1d-c1440-a152-01",
+        "value": 92.30960925039872,
+        "parent_value": 89.25509797220326,
+        "delta_unrounded": 3.054511278195463,
+        "parent_job": "v26d-f5-a152-recovery-date-v27-01",
+        "samples": 152,
+        "collection_sha256": "cf0b9ccc0c3f5b679f10e512aa6f6ce800da1fee5caa6095359a1dfdc81d6cdc",
+        "plan_sha256": "cc5cd79096ed54b11ceb89ab798c4ba79ea1889a83ec9ee8cc0bb98a7bd8fd87",
+        "g1_matched_public": {
+          "job": "v26a-g1d-c1440-public-01",
+          "plan_sha256": "5951f9da50a476478125ea69b793d2cbac76d87d2712b18034440570ffa00750"
+        },
+        "verdict": "GO",
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1d-c1440-a152-01.json",
+        "checker_sha256": "9f10749ee08f5024c214c470eac874d953db743928f4ece8c2bf740cfe204588",
+        "final_selection": false
+      },
+      "v26a-g1d-final-a152-01": {
+        "time": "2026-11-15T20:39:15.231590+07:00",
+        "session": "V27",
+        "metric": "matched-A152-final-independent",
+        "job": "v26a-g1d-final-a152-01",
+        "value": 92.60964912280703,
+        "parent_value": 89.25509797220326,
+        "delta_unrounded": 3.3545511506037684,
+        "parent_job": "v26d-f5-a152-recovery-date-v27-01",
+        "samples": 152,
+        "collection_sha256": "ed3a68c098fa118609b9893559d1a06e86caea404a83ddea1a5ca1ef39b640b8",
+        "plan_sha256": "e2285e0e6891f3f96493b522d51056d974df82beaa84ff40bea0338219d1e30f",
+        "g1_matched_public": {
+          "job": "v26a-g1d-final-public-01",
+          "plan_sha256": "bb10898aa33b98310ad4af6de0bc0fc4f339d6396d2af0734e953cbc545c8420"
+        },
+        "verdict": "GO",
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1d-final-a152-01.json",
+        "checker_sha256": "d4cc92537418c8302e3f0a7467bec654bab0e332cea3eb4347b270f3e6dd0980",
+        "final_selection": false
+      },
+      "v26a-g1f-final-a152-01": {
+        "time": "2026-11-15T20:39:15.232302+07:00",
+        "session": "V27",
+        "metric": "matched-A152-final-independent",
+        "job": "v26a-g1f-final-a152-01",
+        "value": 91.0532961190856,
+        "parent_value": 87.19098883572569,
+        "delta_unrounded": 3.862307283359911,
+        "parent_job": "v26d-f4-a152-recovery-date-01",
+        "samples": 152,
+        "collection_sha256": "4ce031fdb25ed391fa10e4bdebb7f6ff51582bfaed5dafcfb94b7b5302b7ca2e",
+        "plan_sha256": "1a28564274ebfbe148e6db3b49a6cd05f9fe35a88021494f0435e58533e59c4d",
+        "g1_matched_public": {
+          "job": "v26a-g1f-final-public-01",
+          "plan_sha256": "aaf36527a4a494138a811715d89f5834f8acefbedab25ba892eadd2120fe0a14"
+        },
+        "verdict": "GO",
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1f-final-a152-01.json",
+        "checker_sha256": "6ecc7b283b8e4f3582d5bfa2df86a091b12ebcb42f9feaee2b12641526ec2846",
+        "final_selection": false
+      },
+      "v26a-soup-g1a-g1b-a152-02": {
+        "time": "2026-11-15T20:39:15.233030+07:00",
+        "session": "V27",
+        "metric": "matched-A152-final-independent",
+        "job": "v26a-soup-g1a-g1b-a152-02",
+        "value": 92.72461456671982,
+        "parent_value": 87.19098883572569,
+        "delta_unrounded": 5.533625730994132,
+        "parent_job": "v26d-f4-a152-recovery-date-01",
+        "samples": 152,
+        "collection_sha256": "178bc0c270253302f475ea82898cba7c070c5a2137e2aa047d1e28138f269479",
+        "plan_sha256": "51ad9bd4e3f81c009d56bf226e93c499d2fffe6ec114759240f85ab25dde6c3a",
+        "g1_matched_public": {
+          "job": "v26a-soup-g1a-g1b-public-02",
+          "plan_sha256": "804f88ad469757176137224941dfcaea58cdc22a9cbc97afa9e8373e307873d1"
+        },
+        "verdict": "GO",
+        "checker": "outputs/handoff/v22/C/v27C-v26a-soup-g1a-g1b-a152-02.json",
+        "checker_sha256": "66a6ea666f1fb751790cc03383f73d221221bd4c45c8d1fee1edc02a28fe797c",
+        "final_selection": false
+      },
+      "v26a-soup-g1a-g1c-a152-02": {
+        "time": "2026-11-15T20:39:15.233756+07:00",
+        "session": "V27",
+        "metric": "matched-A152-final-independent",
+        "job": "v26a-soup-g1a-g1c-a152-02",
+        "value": 92.68806485911749,
+        "parent_value": 87.19098883572569,
+        "delta_unrounded": 5.497076023391799,
+        "parent_job": "v26d-f4-a152-recovery-date-01",
+        "samples": 152,
+        "collection_sha256": "919815ddeef49fa338d7585643ab99eb7e74afb53fe1e7506f167eb10f59a8e6",
+        "plan_sha256": "7bddf4721a188916745dc1076704f20e7bf8f1b80cb7e9ab9a303be5ec57c58e",
+        "g1_matched_public": {
+          "job": "v26a-soup-g1a-g1c-public-02",
+          "plan_sha256": "55bbc1d49edbd5e3cad888ea30c8dfa87c2e6357a811905bf42b96059a38b87d"
+        },
+        "verdict": "GO",
+        "checker": "outputs/handoff/v22/C/v27C-v26a-soup-g1a-g1c-a152-02.json",
+        "checker_sha256": "648a605e0fe0ab14f783a5134a393d81da63df2e26154ff91cfc4aab7bf7ceb1",
+        "final_selection": false
+      },
+      "v26a-soup-g1d-first-final-a152-01": {
+        "time": "2026-11-15T20:39:15.234541+07:00",
+        "session": "V27",
+        "metric": "matched-A152-final-independent",
+        "job": "v26a-soup-g1d-first-final-a152-01",
+        "value": 92.47408293460926,
+        "parent_value": 89.25509797220326,
+        "delta_unrounded": 3.2189849624059974,
+        "parent_job": "v26d-f5-a152-recovery-date-v27-01",
+        "samples": 152,
+        "collection_sha256": "a81c0ecdabe07996b837d4b074a89992f7cf44436a92f6ae9c7784a553d0e895",
+        "plan_sha256": "e07d4a5f8e5b094a164c92a8d8c7c953ec7d504d24bf2313cad01326a89816d5",
+        "g1_matched_public": {
+          "job": "v26a-soup-g1d-first-final-public-01",
+          "plan_sha256": "3aebe33d5a0c72d3ab9307298968f3d33492c02997a0e6cf6712e23a38979b30"
+        },
+        "verdict": "GO",
+        "checker": "outputs/handoff/v22/C/v27C-v26a-soup-g1d-first-final-a152-01.json",
+        "checker_sha256": "4fa8486a874fe84ff1f4b1f384cc05a18cb38298aef8503d454adb1d20cc8eee",
+        "final_selection": false
+      }
+    },
+    "checked_public": {
+      "v26a-g1b-final-public-01": {
+        "time": "2026-11-15T21:48:13.313605+07:00",
+        "session": "V27",
+        "job": "v26a-g1b-final-public-01",
+        "metric": "public-final-measurement-independent",
+        "file": "work/v27/public/v26a-g1b-final-public-01/public.jsonl",
+        "sha256": "a4caa566939ede63b54abb554ee08f44a0bb35e542b26f88732bcdb6036dfba1",
+        "verdict": "GO",
+        "delivery_verdict": "NO-GO",
+        "delivery_reasons": [
+          "Final-state identity is >=85% to a scored file"
+        ],
+        "source_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "counters": {
+          "samples": 634,
+          "empty_read_samples": 54,
+          "empty_read_calls": 114,
+          "empty_then_ask": 7,
+          "read_only_stops": 63,
+          "final_asks": 71,
+          "empty_predictions": 38,
+          "recovery_fired": 41,
+          "recovery_nonempty": 27,
+          "recovery_result_unknown": 0,
+          "write_calls": 721,
+          "write_app_unmentioned": 336,
+          "write_app_mention_unknown": 0,
+          "write_after_empty_read": 39,
+          "spurious_write_proxy": 355,
+          "spurious_write_proxy_samples": 278,
+          "translator_calls": 15,
+          "translator_unchanged": 11,
+          "translator_comparison_unknown": 0,
+          "samples_over_27_5s": 62,
+          "samples_without_50s_watchdog": 0,
+          "timeouts_at_50s_observed": 0,
+          "samples_missing_asr": 0,
+          "missing_asr_clips": 0,
+          "trace_event_gap_samples": 0,
+          "missing_result_events": 0,
+          "read_result_unknown": 0,
+          "write_after_empty_unknown": 0,
+          "spurious_write_proxy_unknown": 0,
+          "recovery_unobserved_samples": 0,
+          "timeouts_at_50s": 0,
+          "samples_over_27_5s_on_t4": 62,
+          "identity": {
+            "overall": {
+              "samples": 634,
+              "identical": 634,
+              "pct": 100.0
+            },
+            "new_apps": {
+              "samples": 410,
+              "identical": 410,
+              "pct": 100.0
+            },
+            "seen_apps": {
+              "samples": 224,
+              "identical": 224,
+              "pct": 100.0
+            }
+          }
+        },
+        "A152": {
+          "status": "MEASURED",
+          "job": "v26a-g1b-final-a152-01",
+          "parent_job": "v26d-f4-a152-recovery-date-01",
+          "value": 91.68294790005314,
+          "parent_value": 87.19098883572569,
+          "delta": 4.491959064327446,
+          "raw_child_and_parent_reexecuted": true,
+          "child_report_sha256": "d69acbbd8c67e1192f8eae0d68aa2dd36e55fff3484c832f9cebeee15773ebe8",
+          "parent_report_sha256": "8c59b46e978ade1064c5004f14b8d2e32264043f4b37a7ae9959039bd453c587",
+          "collection_sha256": "c5d15cca6ba3646a4a0c42159154443bc42ecf0ad0213c102f81684eb04ca8d0",
+          "plan_sha256": "43f4daec394819b6abaa6b690d67d6e13ed6d964fe800bff337d9ae91ba9a847"
+        },
+        "max_scored_identity_pct": 87.69716088328076,
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1b-final-public-01-delivery-v277.json",
+        "checker_sha256": "616288ff89ccf94a966c90fa10c7f521d9f98f37795ffb1a5d6509f0c167bd7c",
+        "public_score": null,
+        "public_submission": false,
+        "public_budget_used": 0
+      },
+      "v26a-g1d-final-public-01": {
+        "time": "2026-11-15T21:48:13.315176+07:00",
+        "session": "V27",
+        "job": "v26a-g1d-final-public-01",
+        "metric": "public-final-measurement-independent",
+        "file": "work/v27/public/v26a-g1d-final-public-01/public.jsonl",
+        "sha256": "904a3506471bd490169584c6bed48fae6506fa5f0f51818eab6860a1add664bf",
+        "verdict": "GO",
+        "delivery_verdict": "NO-GO",
+        "delivery_reasons": [
+          "empty_then_ask 4 > best scored same-init line 2",
+          "Final-state identity is >=85% to a scored file"
+        ],
+        "source_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "counters": {
+          "samples": 634,
+          "empty_read_samples": 41,
+          "empty_read_calls": 99,
+          "empty_then_ask": 4,
+          "read_only_stops": 65,
+          "final_asks": 64,
+          "empty_predictions": 36,
+          "recovery_fired": 28,
+          "recovery_nonempty": 16,
+          "recovery_result_unknown": 0,
+          "write_calls": 729,
+          "write_app_unmentioned": 344,
+          "write_app_mention_unknown": 0,
+          "write_after_empty_read": 31,
+          "spurious_write_proxy": 357,
+          "spurious_write_proxy_samples": 276,
+          "translator_calls": 14,
+          "translator_unchanged": 10,
+          "translator_comparison_unknown": 0,
+          "samples_over_27_5s": 64,
+          "samples_without_50s_watchdog": 0,
+          "timeouts_at_50s_observed": 0,
+          "samples_missing_asr": 0,
+          "missing_asr_clips": 0,
+          "trace_event_gap_samples": 0,
+          "missing_result_events": 0,
+          "read_result_unknown": 0,
+          "write_after_empty_unknown": 0,
+          "spurious_write_proxy_unknown": 0,
+          "recovery_unobserved_samples": 0,
+          "timeouts_at_50s": 0,
+          "samples_over_27_5s_on_t4": 64,
+          "identity": {
+            "overall": {
+              "samples": 634,
+              "identical": 634,
+              "pct": 100.0
+            },
+            "new_apps": {
+              "samples": 410,
+              "identical": 410,
+              "pct": 100.0
+            },
+            "seen_apps": {
+              "samples": 224,
+              "identical": 224,
+              "pct": 100.0
+            }
+          }
+        },
+        "A152": {
+          "status": "MEASURED",
+          "job": "v26a-g1d-final-a152-01",
+          "parent_job": "v26d-f5-a152-recovery-date-v27-01",
+          "value": 92.60964912280703,
+          "parent_value": 89.25509797220326,
+          "delta": 3.3545511506037684,
+          "raw_child_and_parent_reexecuted": true,
+          "child_report_sha256": "e0a66b2e84c0991394db6c16c2f15a524f640619a698577d51294c7ded00268b",
+          "parent_report_sha256": "42a7c65c362efedb826f1f80d4e98cb8eebb606ae9873d85a54b1741c924d2b2",
+          "collection_sha256": "ed3a68c098fa118609b9893559d1a06e86caea404a83ddea1a5ca1ef39b640b8",
+          "plan_sha256": "e2285e0e6891f3f96493b522d51056d974df82beaa84ff40bea0338219d1e30f"
+        },
+        "max_scored_identity_pct": 88.32807570977918,
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1d-final-public-01-delivery-v277.json",
+        "checker_sha256": "4161ecfa977f808bf50d514d586be336d1eabd82156634cd1f5e3c6c785bce6a",
+        "public_score": null,
+        "public_submission": false,
+        "public_budget_used": 0
+      },
+      "v26a-g1a-final-public-01": {
+        "time": "2026-11-15T21:48:13.312901+07:00",
+        "session": "V27",
+        "job": "v26a-g1a-final-public-01",
+        "metric": "public-final-measurement-independent",
+        "file": "work/v27/public/v26a-g1a-final-public-01/public.jsonl",
+        "sha256": "50d0874c8ed6bd10b5c21dd43cff18ebaff0cba987444b87224ca0dceff7728a",
+        "verdict": "GO",
+        "delivery_verdict": "NO-GO",
+        "delivery_reasons": [
+          "empty_then_ask 8 > best scored same-init line 7",
+          "Final-state identity is >=85% to a scored file"
+        ],
+        "source_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "counters": {
+          "samples": 634,
+          "empty_read_samples": 46,
+          "empty_read_calls": 74,
+          "empty_then_ask": 8,
+          "read_only_stops": 61,
+          "final_asks": 68,
+          "empty_predictions": 38,
+          "recovery_fired": 31,
+          "recovery_nonempty": 24,
+          "recovery_result_unknown": 0,
+          "write_calls": 719,
+          "write_app_unmentioned": 334,
+          "write_app_mention_unknown": 0,
+          "write_after_empty_read": 37,
+          "spurious_write_proxy": 351,
+          "spurious_write_proxy_samples": 274,
+          "translator_calls": 14,
+          "translator_unchanged": 10,
+          "translator_comparison_unknown": 0,
+          "samples_over_27_5s": 66,
+          "samples_without_50s_watchdog": 0,
+          "timeouts_at_50s_observed": 3,
+          "samples_missing_asr": 3,
+          "missing_asr_clips": 3,
+          "trace_event_gap_samples": 3,
+          "missing_result_events": 10,
+          "read_result_unknown": 10,
+          "write_after_empty_unknown": 0,
+          "spurious_write_proxy_unknown": 0,
+          "recovery_unobserved_samples": 3,
+          "timeouts_at_50s": 3,
+          "samples_over_27_5s_on_t4": 66,
+          "identity": {
+            "overall": {
+              "samples": 634,
+              "identical": 634,
+              "pct": 100.0
+            },
+            "new_apps": {
+              "samples": 410,
+              "identical": 410,
+              "pct": 100.0
+            },
+            "seen_apps": {
+              "samples": 224,
+              "identical": 224,
+              "pct": 100.0
+            }
+          }
+        },
+        "A152": {
+          "status": "MEASURED",
+          "job": "v26a-g1a-final-a152-01",
+          "parent_job": "v26d-f4-a152-recovery-date-01",
+          "value": 92.28601807549174,
+          "parent_value": 87.19098883572569,
+          "delta": 5.095029239766049,
+          "raw_child_and_parent_reexecuted": true,
+          "child_report_sha256": "d35c0764eb872eeeddf30f7817159597813625f4032b86b04ab6943e0151b46f",
+          "parent_report_sha256": "8c59b46e978ade1064c5004f14b8d2e32264043f4b37a7ae9959039bd453c587",
+          "collection_sha256": "a41c656bfbae63d1097356e1c93211d24a7d16a20955ae7ec2401cf62242831f",
+          "plan_sha256": "828e190aea744fa47d176ddbfa0da4da7568d57b70c1d1179b145ab1bc59b8f1"
+        },
+        "max_scored_identity_pct": 94.4794952681388,
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1a-final-public-01-delivery-v277.json",
+        "checker_sha256": "8688208659c5e3411d8c2d2805ca190b8dad5096111126ad3e0af3b0bd126369",
+        "public_score": null,
+        "public_submission": false,
+        "public_budget_used": 0
+      },
+      "v26a-g1c-final-public-01": {
+        "time": "2026-11-15T21:48:13.314160+07:00",
+        "session": "V27",
+        "job": "v26a-g1c-final-public-01",
+        "metric": "public-final-measurement-independent",
+        "file": "work/v27/public/v26a-g1c-final-public-01/public.jsonl",
+        "sha256": "5003db4d8905b6cfce026291c73df3040c193c19638f1a40858b7fce0c382b02",
+        "verdict": "GO",
+        "delivery_verdict": "NO-GO",
+        "delivery_reasons": [
+          "Final-state identity is >=85% to a scored file"
+        ],
+        "source_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "counters": {
+          "samples": 634,
+          "empty_read_samples": 49,
+          "empty_read_calls": 86,
+          "empty_then_ask": 5,
+          "read_only_stops": 58,
+          "final_asks": 58,
+          "empty_predictions": 37,
+          "recovery_fired": 40,
+          "recovery_nonempty": 26,
+          "recovery_result_unknown": 0,
+          "write_calls": 739,
+          "write_app_unmentioned": 348,
+          "write_app_mention_unknown": 0,
+          "write_after_empty_read": 43,
+          "spurious_write_proxy": 369,
+          "spurious_write_proxy_samples": 288,
+          "translator_calls": 13,
+          "translator_unchanged": 9,
+          "translator_comparison_unknown": 0,
+          "samples_over_27_5s": 59,
+          "samples_without_50s_watchdog": 0,
+          "timeouts_at_50s_observed": 0,
+          "samples_missing_asr": 0,
+          "missing_asr_clips": 0,
+          "trace_event_gap_samples": 0,
+          "missing_result_events": 0,
+          "read_result_unknown": 0,
+          "write_after_empty_unknown": 0,
+          "spurious_write_proxy_unknown": 0,
+          "recovery_unobserved_samples": 0,
+          "timeouts_at_50s": 0,
+          "samples_over_27_5s_on_t4": 59,
+          "identity": {
+            "overall": {
+              "samples": 634,
+              "identical": 634,
+              "pct": 100.0
+            },
+            "new_apps": {
+              "samples": 410,
+              "identical": 410,
+              "pct": 100.0
+            },
+            "seen_apps": {
+              "samples": 224,
+              "identical": 224,
+              "pct": 100.0
+            }
+          }
+        },
+        "A152": {
+          "status": "MEASURED",
+          "job": "v26a-g1c-final-a152-01",
+          "parent_job": "v26d-f4-a152-recovery-date-01",
+          "value": 91.82083997873471,
+          "parent_value": 87.19098883572569,
+          "delta": 4.62985114300902,
+          "raw_child_and_parent_reexecuted": true,
+          "child_report_sha256": "ea13575f16ed19bb7525c99a912fee188c2949a84f18609608fd09383ec4653d",
+          "parent_report_sha256": "8c59b46e978ade1064c5004f14b8d2e32264043f4b37a7ae9959039bd453c587",
+          "collection_sha256": "daec9b63ed92021719814f8a4d3dd29dd25bded736fd6eb42f296bb6df576dbf",
+          "plan_sha256": "a2ba3abdeb6b3982f578b890438ee4a5a0955148fd9ed5d63a4bf5bea35a9b97"
+        },
+        "max_scored_identity_pct": 89.27444794952682,
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1c-final-public-01-delivery-v277.json",
+        "checker_sha256": "eccd44daffbab2cfb9ccf7b0b5255cb37269bf31ff875557affa48c08c1d1693",
+        "public_score": null,
+        "public_submission": false,
+        "public_budget_used": 0
+      },
+      "v26a-soup-g1a-g1b-public-02": {
+        "time": "2026-11-15T21:48:13.316214+07:00",
+        "session": "V27",
+        "job": "v26a-soup-g1a-g1b-public-02",
+        "metric": "public-final-measurement-independent",
+        "file": "work/v27/public/v26a-soup-g1a-g1b-public-02/public.jsonl",
+        "sha256": "916b19f386d7082a4ee6f47a12e0456a509e10488697c0120a2f0a5741cfba2a",
+        "verdict": "GO",
+        "delivery_verdict": "NO-GO",
+        "delivery_reasons": [
+          "empty_then_ask 8 > best scored same-init line 7",
+          "Final-state identity is >=85% to a scored file"
+        ],
+        "source_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "counters": {
+          "samples": 634,
+          "empty_read_samples": 46,
+          "empty_read_calls": 84,
+          "empty_then_ask": 8,
+          "read_only_stops": 57,
+          "final_asks": 72,
+          "empty_predictions": 38,
+          "recovery_fired": 33,
+          "recovery_nonempty": 24,
+          "recovery_result_unknown": 0,
+          "write_calls": 724,
+          "write_app_unmentioned": 339,
+          "write_app_mention_unknown": 0,
+          "write_after_empty_read": 35,
+          "spurious_write_proxy": 356,
+          "spurious_write_proxy_samples": 278,
+          "translator_calls": 15,
+          "translator_unchanged": 11,
+          "translator_comparison_unknown": 0,
+          "samples_over_27_5s": 60,
+          "samples_without_50s_watchdog": 0,
+          "timeouts_at_50s_observed": 0,
+          "samples_missing_asr": 0,
+          "missing_asr_clips": 0,
+          "trace_event_gap_samples": 0,
+          "missing_result_events": 0,
+          "read_result_unknown": 0,
+          "write_after_empty_unknown": 0,
+          "spurious_write_proxy_unknown": 0,
+          "recovery_unobserved_samples": 0,
+          "timeouts_at_50s": 0,
+          "samples_over_27_5s_on_t4": 60,
+          "identity": {
+            "overall": {
+              "samples": 634,
+              "identical": 634,
+              "pct": 100.0
+            },
+            "new_apps": {
+              "samples": 410,
+              "identical": 410,
+              "pct": 100.0
+            },
+            "seen_apps": {
+              "samples": 224,
+              "identical": 224,
+              "pct": 100.0
+            }
+          }
+        },
+        "A152": {
+          "status": "MEASURED",
+          "job": "v26a-soup-g1a-g1b-a152-02",
+          "parent_job": "v26d-f4-a152-recovery-date-01",
+          "value": 92.72461456671982,
+          "parent_value": 87.19098883572569,
+          "delta": 5.533625730994132,
+          "raw_child_and_parent_reexecuted": true,
+          "child_report_sha256": "00c5e5ba2683c1a3f9822be5070cc90988ebfa7d94f0672f7c2c08f207acbdca",
+          "parent_report_sha256": "8c59b46e978ade1064c5004f14b8d2e32264043f4b37a7ae9959039bd453c587",
+          "collection_sha256": "178bc0c270253302f475ea82898cba7c070c5a2137e2aa047d1e28138f269479",
+          "plan_sha256": "51ad9bd4e3f81c009d56bf226e93c499d2fffe6ec114759240f85ab25dde6c3a"
+        },
+        "max_scored_identity_pct": 91.7981072555205,
+        "checker": "outputs/handoff/v22/C/v27C-v26a-soup-g1a-g1b-public-02-delivery-v277.json",
+        "checker_sha256": "4a682b5477145f519f2018e2a62b6ba235765950729b4b38caad6a96b5a799d1",
+        "public_score": null,
+        "public_submission": false,
+        "public_budget_used": 0
+      },
+      "v26a-g1d-c1440-public-01": {
+        "time": "2026-11-15T21:48:13.314675+07:00",
+        "session": "V27",
+        "job": "v26a-g1d-c1440-public-01",
+        "metric": "public-final-measurement-independent",
+        "file": "work/v27/public/v26a-g1d-c1440-public-01/public.jsonl",
+        "sha256": "b046c68f9a8a97a7b8792bc2471ff24b44b6c39fa2a08a69aa42d984e0473db8",
+        "verdict": "GO",
+        "delivery_verdict": "NO-GO",
+        "delivery_reasons": [
+          "empty_then_ask 3 > best scored same-init line 2",
+          "read_only_stops 69 > best scored same-init line 67",
+          "Final-state identity is >=85% to a scored file"
+        ],
+        "source_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "counters": {
+          "samples": 634,
+          "empty_read_samples": 40,
+          "empty_read_calls": 89,
+          "empty_then_ask": 3,
+          "read_only_stops": 69,
+          "final_asks": 57,
+          "empty_predictions": 38,
+          "recovery_fired": 27,
+          "recovery_nonempty": 16,
+          "recovery_result_unknown": 0,
+          "write_calls": 723,
+          "write_app_unmentioned": 336,
+          "write_app_mention_unknown": 1,
+          "write_after_empty_read": 30,
+          "spurious_write_proxy": 350,
+          "spurious_write_proxy_samples": 274,
+          "translator_calls": 14,
+          "translator_unchanged": 10,
+          "translator_comparison_unknown": 0,
+          "samples_over_27_5s": 64,
+          "samples_without_50s_watchdog": 0,
+          "timeouts_at_50s_observed": 1,
+          "samples_missing_asr": 1,
+          "missing_asr_clips": 1,
+          "trace_event_gap_samples": 1,
+          "missing_result_events": 9,
+          "read_result_unknown": 8,
+          "write_after_empty_unknown": 1,
+          "spurious_write_proxy_unknown": 1,
+          "recovery_unobserved_samples": 1,
+          "timeouts_at_50s": 1,
+          "samples_over_27_5s_on_t4": 64,
+          "identity": {
+            "overall": {
+              "samples": 634,
+              "identical": 634,
+              "pct": 100.0
+            },
+            "new_apps": {
+              "samples": 410,
+              "identical": 410,
+              "pct": 100.0
+            },
+            "seen_apps": {
+              "samples": 224,
+              "identical": 224,
+              "pct": 100.0
+            }
+          }
+        },
+        "A152": {
+          "status": "MEASURED",
+          "job": "v26a-g1d-c1440-a152-01",
+          "parent_job": "v26d-f5-a152-recovery-date-v27-01",
+          "value": 92.30960925039872,
+          "parent_value": 89.25509797220326,
+          "delta": 3.054511278195463,
+          "raw_child_and_parent_reexecuted": true,
+          "child_report_sha256": "92085d6fa078e22179f3b9dadb842e2fe1b3b477273b284406bf1a0f4127d4e3",
+          "parent_report_sha256": "42a7c65c362efedb826f1f80d4e98cb8eebb606ae9873d85a54b1741c924d2b2",
+          "collection_sha256": "cf0b9ccc0c3f5b679f10e512aa6f6ce800da1fee5caa6095359a1dfdc81d6cdc",
+          "plan_sha256": "cc5cd79096ed54b11ceb89ab798c4ba79ea1889a83ec9ee8cc0bb98a7bd8fd87"
+        },
+        "max_scored_identity_pct": 89.27444794952682,
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1d-c1440-public-01-delivery-v277.json",
+        "checker_sha256": "87538efac0064284f0eace526f053a039635a5d66967648d222bec749b4a550a",
+        "public_score": null,
+        "public_submission": false,
+        "public_budget_used": 0
+      },
+      "v26a-g1f-final-public-01": {
+        "time": "2026-11-15T21:48:13.315684+07:00",
+        "session": "V27",
+        "job": "v26a-g1f-final-public-01",
+        "metric": "public-final-measurement-independent",
+        "file": "work/v27/public/v26a-g1f-final-public-01/public.jsonl",
+        "sha256": "ebbc9a650eda77a2534980e9b197f3010d329ad5214cc8b3b67d31c6b96fef9f",
+        "verdict": "GO",
+        "delivery_verdict": "NO-GO",
+        "delivery_reasons": [
+          "Final-state identity is >=85% to a scored file"
+        ],
+        "source_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "counters": {
+          "samples": 634,
+          "empty_read_samples": 45,
+          "empty_read_calls": 85,
+          "empty_then_ask": 5,
+          "read_only_stops": 63,
+          "final_asks": 61,
+          "empty_predictions": 36,
+          "recovery_fired": 37,
+          "recovery_nonempty": 24,
+          "recovery_result_unknown": 0,
+          "write_calls": 739,
+          "write_app_unmentioned": 345,
+          "write_app_mention_unknown": 0,
+          "write_after_empty_read": 37,
+          "spurious_write_proxy": 365,
+          "spurious_write_proxy_samples": 281,
+          "translator_calls": 14,
+          "translator_unchanged": 10,
+          "translator_comparison_unknown": 0,
+          "samples_over_27_5s": 69,
+          "samples_without_50s_watchdog": 0,
+          "timeouts_at_50s_observed": 2,
+          "samples_missing_asr": 2,
+          "missing_asr_clips": 2,
+          "trace_event_gap_samples": 2,
+          "missing_result_events": 10,
+          "read_result_unknown": 10,
+          "write_after_empty_unknown": 0,
+          "spurious_write_proxy_unknown": 0,
+          "recovery_unobserved_samples": 2,
+          "timeouts_at_50s": 2,
+          "samples_over_27_5s_on_t4": 69,
+          "identity": {
+            "overall": {
+              "samples": 634,
+              "identical": 634,
+              "pct": 100.0
+            },
+            "new_apps": {
+              "samples": 410,
+              "identical": 410,
+              "pct": 100.0
+            },
+            "seen_apps": {
+              "samples": 224,
+              "identical": 224,
+              "pct": 100.0
+            }
+          }
+        },
+        "A152": {
+          "status": "MEASURED",
+          "job": "v26a-g1f-final-a152-01",
+          "parent_job": "v26d-f4-a152-recovery-date-01",
+          "value": 91.0532961190856,
+          "parent_value": 87.19098883572569,
+          "delta": 3.862307283359911,
+          "raw_child_and_parent_reexecuted": true,
+          "child_report_sha256": "a572eb2a6f512ba1f377bdb984b6363110d2eafde35c9363af9f6ecf400db33c",
+          "parent_report_sha256": "8c59b46e978ade1064c5004f14b8d2e32264043f4b37a7ae9959039bd453c587",
+          "collection_sha256": "4ce031fdb25ed391fa10e4bdebb7f6ff51582bfaed5dafcfb94b7b5302b7ca2e",
+          "plan_sha256": "1a28564274ebfbe148e6db3b49a6cd05f9fe35a88021494f0435e58533e59c4d"
+        },
+        "max_scored_identity_pct": 86.75078864353313,
+        "checker": "outputs/handoff/v22/C/v27C-v26a-g1f-final-public-01-delivery-v277.json",
+        "checker_sha256": "063bcddfe0dae629de2ec686485f63f303b7cae539bee16dcf7fcde2286176a8",
+        "public_score": null,
+        "public_submission": false,
+        "public_budget_used": 0
+      },
+      "v26a-soup-g1a-g1c-public-02": {
+        "time": "2026-11-15T21:48:13.316555+07:00",
+        "session": "V27",
+        "job": "v26a-soup-g1a-g1c-public-02",
+        "metric": "public-final-measurement-independent",
+        "file": "work/v27/public/v26a-soup-g1a-g1c-public-02/public.jsonl",
+        "sha256": "786d71965bd0a4e61381ec3e64604cbdc74bc801aafb78058524207d5f156422",
+        "verdict": "GO",
+        "delivery_verdict": "NO-GO",
+        "delivery_reasons": [
+          "Final-state identity is >=85% to a scored file"
+        ],
+        "source_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+        "counters": {
+          "samples": 634,
+          "empty_read_samples": 44,
+          "empty_read_calls": 75,
+          "empty_then_ask": 5,
+          "read_only_stops": 59,
+          "final_asks": 65,
+          "empty_predictions": 37,
+          "recovery_fired": 32,
+          "recovery_nonempty": 23,
+          "recovery_result_unknown": 0,
+          "write_calls": 735,
+          "write_app_unmentioned": 341,
+          "write_app_mention_unknown": 0,
+          "write_after_empty_read": 36,
+          "spurious_write_proxy": 359,
+          "spurious_write_proxy_samples": 279,
+          "translator_calls": 14,
+          "translator_unchanged": 10,
+          "translator_comparison_unknown": 0,
+          "samples_over_27_5s": 60,
+          "samples_without_50s_watchdog": 0,
+          "timeouts_at_50s_observed": 1,
+          "samples_missing_asr": 1,
+          "missing_asr_clips": 1,
+          "trace_event_gap_samples": 1,
+          "missing_result_events": 1,
+          "read_result_unknown": 1,
+          "write_after_empty_unknown": 0,
+          "spurious_write_proxy_unknown": 0,
+          "recovery_unobserved_samples": 1,
+          "timeouts_at_50s": 1,
+          "samples_over_27_5s_on_t4": 60,
+          "identity": {
+            "overall": {
+              "samples": 634,
+              "identical": 634,
+              "pct": 100.0
+            },
+            "new_apps": {
+              "samples": 410,
+              "identical": 410,
+              "pct": 100.0
+            },
+            "seen_apps": {
+              "samples": 224,
+              "identical": 224,
+              "pct": 100.0
+            }
+          }
+        },
+        "A152": {
+          "status": "MEASURED",
+          "job": "v26a-soup-g1a-g1c-a152-02",
+          "parent_job": "v26d-f4-a152-recovery-date-01",
+          "value": 92.68806485911749,
+          "parent_value": 87.19098883572569,
+          "delta": 5.497076023391799,
+          "raw_child_and_parent_reexecuted": true,
+          "child_report_sha256": "f7bb4372a7ef7b6c7f83a98c0e85ea99bbf7b80a2ed7c150963b460d5d7a76e2",
+          "parent_report_sha256": "8c59b46e978ade1064c5004f14b8d2e32264043f4b37a7ae9959039bd453c587",
+          "collection_sha256": "919815ddeef49fa338d7585643ab99eb7e74afb53fe1e7506f167eb10f59a8e6",
+          "plan_sha256": "7bddf4721a188916745dc1076704f20e7bf8f1b80cb7e9ab9a303be5ec57c58e"
+        },
+        "max_scored_identity_pct": 92.90220820189275,
+        "checker": "outputs/handoff/v22/C/v27C-v26a-soup-g1a-g1c-public-02-delivery-v277.json",
+        "checker_sha256": "5c9b01facc58a2adf1ebaff37f25c13a7cf6adf540f125e7f0556dacbe256bed",
+        "public_score": null,
+        "public_submission": false,
+        "public_budget_used": 0
+      }
+    },
+    "g1e02_diagnosis": {
+      "time": "2026-11-15T21:55:58.223736+07:00",
+      "session": "V27",
+      "job": "v26a-g1e-final-02",
+      "metric": "terminal-setup-diagnosis-independent",
+      "verdict": "DIAGNOSIS_VERIFIED",
+      "checker": "outputs/handoff/v22/C/v27C-g1e02-diagnosis-v278-r02.json",
+      "checker_sha256": "3fb5f9e1a54f9731d083fbb0e7e109f01eebb8ca5f596dbf78d38b571bbb7869",
+      "terminal_exception": "TimeoutError: Pinned model download exhausted its setup budget",
+      "remaining_original_14h_seconds": 3991.126965776006,
+      "training_started": false,
+      "recovery_launch_GO": false,
+      "recovery_user_scope": "Already authorized if exact transport and original-budget completion are independently proven."
+    }
+  },
+  "v27_prior_best_llm_now": {
+    "checkpoint": "F4-c6188",
+    "arm": "F4",
+    "sources_seen": 6188,
+    "alpha": 1.0,
+    "source_type": "private_kernel_output",
+    "slug": "vientaifjs/zaic26-v22a-f4-seg02-r02",
+    "version": 1,
+    "kernel_slug": "vientaifjs/zaic26-v22a-f4-seg02-r02",
+    "notebook_version": 1,
+    "source_job": "v22a-f4-seg02-r02",
+    "source_kernel_slug": "vientaifjs/zaic26-v22a-f4-seg02-r02",
+    "source_notebook_version": 1,
+    "exact_state_path": "fit/checkpoints/c00006188",
+    "adapter_path": "fit/checkpoints/c00006188/adapter",
+    "optimizer_path": "fit/checkpoints/c00006188/optimizer.pt",
+    "training_state_path": "fit/checkpoints/c00006188/training.json",
+    "resume_receipt_path": "fit/checkpoints/c00006188/resume-receipt.json",
+    "adapter_sha256": {
+      "README.md": "b4c13e13a75ff6e3cca00bc2b286d3058ab8496af5fc71aa613bdff93f8ce50d",
+      "adapter_config.json": "7ab35b492d27769b1e884f9d01437c4e0348d371d15db1dd9dd09658de603b45",
+      "adapter_model.safetensors": "ac5154b1dd4355e95606e4525019235a06af068519a2fe1a949c0553e70c3296"
+    },
+    "sha256": "ac5154b1dd4355e95606e4525019235a06af068519a2fe1a949c0553e70c3296",
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "base_sha256": {
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+      "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+      "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+      "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+      "model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+    },
+    "public_file": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.jsonl",
+    "public_sha256": "739e6c3e5a6429e3451946691cee584a87aa0c8857b3c406b1b45983bcf9a3fb",
+    "public_score": 54.46,
+    "score": 54.46,
+    "public_watchdog": 50,
+    "asr": "W-PL all5036 epoch4",
+    "asr_sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+    "empty": 34,
+    "ask_missing_info_last": 95,
+    "timeouts": 0,
+    "over_30_seconds_T4": 23,
+    "score_receipt": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.score.json",
+    "spec_path": "work/v24a/public/F4-c00006188-final-742ac441/spec.json",
+    "spec_sha256": "3739d4590c505b68f862b4adcb18d9d452b021b9f130349af0e6db419153bdde",
+    "frozen_inference_source": "work/v24a/public/F4-c00006188-final-742ac441/inference-source",
+    "memory_fix_commit": "4166941fc487532b50f068b4171f808f44b58f11",
+    "collection_receipt": "outputs/kaggle/v22a-f4-seg02-r02/collected/collection.json",
+    "collection_sha256": "f6bdf85079842aa38cdc1118c2eca2c9cdbc0bd1d4493d1382a1e8a9c8c53dac",
+    "training_sha256": "e3802522fd441856392e90767d650b452fdaa7337df7ebb3b95d50d0a561fe27",
+    "resume_receipt_sha256": "1e47d69d09a998673bf3f9f68ff8324b8c50cb547e956df2ffe1c2d51921af38",
+    "retained_traces": [
+      "outputs/kaggle/v25a-f4-0163eab2c0-both-01/collected/p0/public.traces.jsonl",
+      "outputs/kaggle/v25a-f4-0163eab2c0-both-01/collected/p1/public.traces.jsonl"
+    ],
+    "selected_at": "2026-11-15T00:06:27.710699+07:00",
+    "time": "2026-11-15T00:06:27.710699+07:00",
+    "selection_reason": "Top gain is below3.0 and both same-line cells exceed52.35; operational trust in the F4 line, not proof that F4 beats F5-final.",
+    "policy": "v25.1",
+    "final_selection": false,
+    "packaging_owner": "B",
+    "prebuild_allowed": true,
+    "solution1_unchanged": true,
+    "tool_cards": false,
+    "final_choice_deadline": "2026-11-16T09:00:00+07:00",
+    "S2_score_floor_met": true,
+    "source_manifest": "work/v24a/public/F4-c00006188-final-742ac441/inference-source-pins.json",
+    "source_manifest_sha256": "6ebcc5fdfffa9d94496cb1a9a5b92d355060e781f9ccbfed426e2de26087a721",
+    "source_file_count": 429,
+    "source_base_receipt": "work/v23a/public-memoryfix/source-receipt.json",
+    "source_layout_note": "Byte-authoritative frozen public source; base ad5f9136 plus validated ASR repair4166941f and separately pinned paired-worker orchestration. Use the manifest for exact reproduction.",
+    "source_pins_verified_at": "2026-11-15T00:10:35.495638+07:00",
+    "optimizer_sha256": "0d4b5aa954fde7014395936e89c8a4243341947ba08d389ef2eb7601d5a88bc8"
+  },
+  "v27_shipping_plan": {
+    "version": "v27.9",
+    "time": "2026-11-15T22:45:02.067906+07:00",
+    "authority": "research/lifemate/codex-v27-single.md top v27.9 and section T",
+    "primary": "S3 G1d-first c360",
+    "second_spare": "S2-pre F4 CN4",
+    "hard_cutoff_fallback": "Last fully sealed parity-checked C4-GO leader, otherwise S3",
+    "replacement_public_threshold": 58.15,
+    "rolling_leader_improvement": 0.5,
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "public_owner": "B",
+    "public_budget_source": "outputs/handoff/v22/PUBLIC-BUDGET.md",
+    "S3_seal_due": "2026-11-16T04:00:00+07:00",
+    "S3_handoff_due": "2026-11-16T06:00:00+07:00",
+    "S2_pre_seal_due": "2026-11-16T10:00:00+07:00",
+    "S2_pre_handoff_due": "2026-11-16T11:00:00+07:00",
+    "scoring_ends": "2026-11-16T17:30:00+07:00",
+    "model_freeze": "2026-11-16T18:00:00+07:00",
+    "tar_target_prebuilt": "2026-11-16T18:30:00+07:00",
+    "tar_target_new_build": "2026-11-16T21:30:00+07:00",
+    "hard_tar_deadline": "2026-11-16T22:00:00+07:00",
+    "build_cutoff": "2026-11-16T22:00:00+07:00",
+    "ship_timing": {
+      "timeouts50_max": 1,
+      "t4_slow_max": 70
+    },
+    "final_selection_written": false,
+    "portal_container_logs_available": false,
+    "sealed_image_K5_K5b_required": true
+  },
+  "v27_F5_matched_public_reference": {
+    "time": "2026-11-15T18:48:36.507624+07:00",
+    "session": "V27",
+    "job": "v26d-f5-public-recovery-date-v27-01",
+    "metric": "matched-F5-public-reference",
+    "verdict": "GO_REFERENCE_ONLY",
+    "sha256": "7abf64b0b067625cff05eec4e6eb6e51e0fee0d25ad8fe0cf436afbbe3253ed8",
+    "file": "work/v27/public/v26d-f5-public-recovery-date-v27-01/public.jsonl",
+    "counters": {
+      "samples": 634,
+      "empty_read_samples": 46,
+      "empty_read_calls": 92,
+      "empty_then_ask": 9,
+      "read_only_stops": 60,
+      "final_asks": 91,
+      "empty_predictions": 33,
+      "recovery_fired": 36,
+      "recovery_nonempty": 20,
+      "recovery_result_unknown": 0,
+      "write_calls": 704,
+      "write_app_unmentioned": 326,
+      "write_app_mention_unknown": 0,
+      "write_after_empty_read": 41,
+      "spurious_write_proxy": 344,
+      "spurious_write_proxy_samples": 265,
+      "translator_calls": 15,
+      "translator_unchanged": 10,
+      "translator_comparison_unknown": 0,
+      "samples_over_27_5s": 63,
+      "samples_without_50s_watchdog": 0,
+      "timeouts_at_50s_observed": 0,
+      "samples_missing_asr": 0,
+      "missing_asr_clips": 0,
+      "trace_event_gap_samples": 0,
+      "missing_result_events": 0,
+      "read_result_unknown": 0,
+      "write_after_empty_unknown": 0,
+      "spurious_write_proxy_unknown": 0,
+      "recovery_unobserved_samples": 0,
+      "timeouts_at_50s": 0,
+      "samples_over_27_5s_on_t4": 63,
+      "identity": {
+        "overall": {
+          "samples": 634,
+          "identical": 634,
+          "pct": 100.0
+        },
+        "new_apps": {
+          "samples": 410,
+          "identical": 410,
+          "pct": 100.0
+        },
+        "seen_apps": {
+          "samples": 224,
+          "identical": 224,
+          "pct": 100.0
+        }
+      }
+    },
+    "checker": "outputs/handoff/v22/C/v27C-F5-matched-reference-public.json",
+    "checker_sha256": "325380540d6ee32ac222b4ec3f8e8a8e8232b34daaaa74d461f6a7f7ff29fcf5",
+    "public_submission": false,
+    "public_budget_used": 0
+  },
+  "shipping_qualification": {
+    "time": "2026-11-16T08:10:56.396548+07:00",
+    "S3": {
+      "verdict": "NO-GO",
+      "p50_identical": 580,
+      "p30_unexpected": 58,
+      "notebook_identical": 316,
+      "timeouts_at_50s": 5,
+      "T4_over_27_5s": 60,
+      "timing_ship_gate_pass": false,
+      "checker": "outputs/handoff/v22/C/v27C-S3-full-parity-v278.json",
+      "checker_sha256": "cdceab61a03d815c7a340f0e38aaa99286cfdfafda8890cbf9545f27af79323f",
+      "diagnosis": "outputs/handoff/v22/C/v27C-selected-S3-diagnosis-v279.json",
+      "diagnosis_sha256": "a90312280e7cfc8bc1db406531ad3fa3f4d4bf5885e5eda3cc01d3a921cfca51"
+    },
+    "S2": {
+      "verdict": "GO",
+      "p50_identical": 634,
+      "p30_unexpected": 0,
+      "notebook_identical": 317,
+      "timeouts_at_50s": 0,
+      "T4_over_27_5s": 48,
+      "timing_ship_gate_pass": true,
+      "checker": "outputs/handoff/v22/C/v27C-S2-full-parity-v278.json",
+      "checker_sha256": "6ab3ce6f63d350abca0fe95e9c591aca0612823a82391e009e49212d315c98f6",
+      "seal_checker": "outputs/handoff/v22/C/v27C-S2-seal-v279.json",
+      "seal_checker_sha256": "359909e5dfbb109a2f1f34c9b91496142bf38c03d89d039c7e37f5b178ffeebd",
+      "release_sha256": "56e942e86c65597d7c17524eab9db64bb7ff8adca94e32c7541d6d0a83abe37c",
+      "image_id": "sha256:59895c18a4a648bb5285d15b35ada03797b84218e4781e9c9b5a39729d607480",
+      "CPU3_started_at": "2026-11-16T04:12:24.064676+07:00",
+      "CPU3_container": "lifemate-v27-s2pre-cpu3",
+      "CPU3_checker": "outputs/handoff/v22/C/v27C-S2-cpu3-independent-review.json",
+      "CPU3_checker_sha256": "54f5bbcd0e89ac52901335d37009b608bd6784d4b5dc7561699b60947e85eca8",
+      "archive": {
+        "archive": "outputs/release/v26-s2-pre/final-build-v279/zac2026_lifemate_v27_s2pre.tar.gz",
+        "bytes": 15755159447,
+        "md5": "374c4b8ef4fe2916f11e34e97844b8cc",
+        "sha256": "944dc00c82256c406fc0b35331df48a6c3acd1174a1628347b705d4225bba75c"
+      },
+      "C4_GO": true,
+      "uploadable": true,
+      "scope": "S2 fallback only; final_llm selection remains18:00",
+      "C4_checker": "outputs/handoff/v22/C/v27C-S2-final-v279.json",
+      "C4_checker_sha256": "91c798a45f6b7e4ac87d8f0b2d277b8414b0b11345573711c3bc3acb3fbc3b34",
+      "chat_handoff": "outputs/release/v26-s2-pre/final-build-v279/fallback-chat-handoff-v279.json",
+      "chat_handoff_sha256": "1c19773d099b24899ddec067acb04bea6b9581a96ac9111e2f2903d13e56e644",
+      "stage": "S2_FALLBACK_LINK_HANDED_C4_GO"
+    }
+  },
+  "S2_fallback_handoff": {
+    "recorded_at": "2026-11-16T05:32:31.361234+07:00",
+    "status": "FALLBACK_TAR_LINK_HANDED_IN_CHAT",
+    "scope": "S2 spare only; not final model selection or user upload confirmation",
+    "chat": "01a1dfb8-d4c7-7f11-8dfb-151eb12f7e5c",
+    "observed_message": "Immediately preceding assistant final answer before the05:30 heartbeat; contains the absolute tar link, bytes, MD5, C4/K3/parity, stack/score limitations and portal reservation.",
+    "message_after": "2026-11-16T05:29:30+07:00",
+    "message_before": "2026-11-16T05:30:38.943+07:00",
+    "exact_message_timestamp_not_measured": true,
+    "archive": "outputs/release/v26-s2-pre/final-build-v279/zac2026_lifemate_v27_s2pre.tar.gz",
+    "bytes": 15755159447,
+    "md5": "374c4b8ef4fe2916f11e34e97844b8cc",
+    "sha256": "944dc00c82256c406fc0b35331df48a6c3acd1174a1628347b705d4225bba75c",
+    "image_id": "sha256:59895c18a4a648bb5285d15b35ada03797b84218e4781e9c9b5a39729d607480",
+    "release_sha256": "56e942e86c65597d7c17524eab9db64bb7ff8adca94e32c7541d6d0a83abe37c",
+    "C4": "outputs/handoff/v22/C/v27C-S2-final-v279.json",
+    "C4_sha256": "91c798a45f6b7e4ac87d8f0b2d277b8414b0b11345573711c3bc3acb3fbc3b34",
+    "handoff_checker": "outputs/handoff/v22/C/v27C-S2-handoff-v279.json",
+    "handoff_checker_sha256": "986e756b4c7a3589c7f2f0ff524458a9f3764f58ad75e0ce5eab69f0a1249383",
+    "SUBMIT_sha256": "e308338f3bcec2604e4b4cabf599f9cd7ef9497eacc95a410c7a78898e669d94",
+    "user_delivery_recorded": true,
+    "user_download_confirmed": false,
+    "Drive_upload_confirmed": false,
+    "portal_submission_confirmed": false,
+    "final_llm_selected": false,
+    "receipt": "outputs/release/v26-s2-pre/final-build-v279/fallback-chat-handoff-v279.json",
+    "receipt_sha256": "1c19773d099b24899ddec067acb04bea6b9581a96ac9111e2f2903d13e56e644"
+  },
+  "calendar_events": {
+    "S3_hand_0600": {
+      "receipt": "outputs/handoff/v22/v27-S3-0600-missed-v279.json",
+      "sha256": "ffee00d336930ea3a03b614b0f79e1a69d432faa9e939c28bbbad792eb4237fa",
+      "due": "2026-11-16T06:00:00+07:00",
+      "status": "MISSED_BLOCKED_BY_FULL_PARITY_NO_GO",
+      "notice_receipt": "outputs/handoff/v22/v27-S3-0600-notice-v279.json",
+      "notice_sha256": "4b99e5619daac1ccba9f8f2b604d16d81c173efe9f443ce6bc4191e2dee3185a",
+      "repeat_notice_required": false
+    }
+  },
+  "rolling_candidate": {
+    "time": "2026-11-16T09:17:45.360692+07:00",
+    "candidate_job": "v27lb-g1d-c720-public-01",
+    "public_score": 58.33,
+    "public_sha256": "599446b34353a7a5a9941e9ddd232b9e497baad6d548b01a33637f4c50c6718a",
+    "checkpoint": "v26a-g1d-final-01/fit/checkpoints/c00000720",
+    "stage": "C720_CONTEXT_GO_FIXED_GPU_QUALIFICATION_RUNNING",
+    "export_status_reported_by_B": "GO",
+    "export_pins": {
+      "export_checker_sha256": "1edb5fe7bb8650461825e8835159789df27bcbab097dee9dd9909fed40aa0fbe",
+      "terminal_sha256": "d1bdeb11c4a051fe800c37973d828ea8b46e80b5e07aa43519fa929391b32a0a",
+      "release_sha256": "3ac25655af76fe5e609c5e30da6f90e217547fba53a555575b3ec0986a2087ce",
+      "plan_sha256": "ef18f2a833090c0239cff14b65a2127dc7f1ba1cbc9b29d32780c8770b5aa69d",
+      "model_bytes": 11924776957,
+      "public_sha256": "599446b34353a7a5a9941e9ddd232b9e497baad6d548b01a33637f4c50c6718a"
+    },
+    "proofs": {
+      "intake": {
+        "path": "outputs/handoff/v22/C/v27C-c720-intake-v279.json",
+        "sha256": "68f89f74b70b73af9d4976582cc002336c17cefa05a8cba62b5426125ba3e136"
+      },
+      "source": {
+        "path": "outputs/handoff/v22/C/v27C-c720-source-v279.json",
+        "sha256": "047a1383866a2cf3a451877c15a5ecbe4da36753b570a314b7e1e17ff7e15b6a"
+      },
+      "dossier": {
+        "path": "outputs/handoff/v22/C/v27C-c720-dossier-v279.json",
+        "sha256": "faf3af3b9355bd3e482422b733bd925ffaacf4e681cd85c2ae5fb3b4b24d22b0"
+      },
+      "parity-plans": {
+        "path": "outputs/handoff/v22/C/v27C-c720-parity-plans-v279.json",
+        "sha256": "c5d7ee7ea438da38b9fe24f798e2e875a44aba4ac19b38b105312546be6c74ce"
+      },
+      "completion-preparation": {
+        "path": "outputs/handoff/v22/C/v27C-c720-completion-preparation-v279.json",
+        "sha256": "16df63b85fc72650734e5ec38e78612ae17c7f4dc15e1fe121c84b2b76a63f13"
+      },
+      "build-preparation": {
+        "path": "outputs/handoff/v22/C/v27C-c720-build-preparation-v279.json",
+        "sha256": "ad97a5280e383360501d66a831791cb32223016a6c0133a01e01eb2bc199daf4"
+      },
+      "finishing-preparation": {
+        "path": "outputs/handoff/v22/C/v27C-c720-finishing-preparation-v279.json",
+        "sha256": "18316d613002f86de5a4c3d6cfcdb1670e86ea1fccb05662458b41e784728442"
+      },
+      "scored-reference": {
+        "path": "outputs/handoff/v22/C/v27C-c720-scored-reference-v279.json",
+        "sha256": "5cddd4542409855154a74767a33bd0ab14c478ecf766add30bb4abc6e69877f0"
+      },
+      "local-weights": {
+        "path": "outputs/handoff/v22/C/v27C-c720-local-weights-v279.json",
+        "sha256": "25c8f130c0341c9511cbb84181dbfb9d780dd84245205b02c6f9860bab72fb7b"
+      },
+      "context": {
+        "path": "outputs/handoff/v22/C/v27C-c720-context-v279.json",
+        "sha256": "8f49a3c42066aeb51f1a92a3320cff9cd51e2598903fa806578c090b74505a33"
+      }
+    },
+    "qualification_launches": [
+      {
+        "job": "v27b-c720-p50-p0-01",
+        "account": "acc4",
+        "checker": "outputs/handoff/v22/C/v27C-v27b-c720-p50-p0-01-launch-v279.json",
+        "sha256": "0975b4cce2315a41ee1fbb6e4d0bf953762381a7808814e3474d83fcc5f631b5"
+      },
+      {
+        "job": "v27b-c720-p50-p1-01",
+        "account": "acc12",
+        "checker": "outputs/handoff/v22/C/v27C-v27b-c720-p50-p1-01-launch-v279.json",
+        "sha256": "b08c6e5259e27770fac31c12f88fbfb72451103f320a8bc0ad80153382b83139"
+      },
+      {
+        "job": "v27b-c720-p30-p0-01",
+        "account": "acc6",
+        "checker": "outputs/handoff/v22/C/v27C-v27b-c720-p30-p0-01-launch-v279.json",
+        "sha256": "b965d9519fd6cf12495eea042ec8ad2c3fb9bf1dfee8ae9ff49164b0175213e6"
+      },
+      {
+        "job": "v27b-c720-p30-p1-01",
+        "account": "acc19",
+        "checker": "outputs/handoff/v22/C/v27C-v27b-c720-p30-p1-01-launch-v279.json",
+        "sha256": "e41b410e38c14386ffb2313e49ce2404027438f94453ca12ad1933e1b95ad510"
+      },
+      {
+        "job": "v27b-c720-notebook-p0-01",
+        "account": "acc14",
+        "checker": "outputs/handoff/v22/C/v27C-v27b-c720-notebook-p0-01-launch-v279.json",
+        "sha256": "3afe169464cc233d6936697724d77ec2b4a89b43d8071115901215ae89dd4105"
+      }
+    ],
+    "download_started": true,
+    "models_downloaded": true,
+    "local_tensor_GO": true,
+    "materialized_context_GO": true,
+    "parity_approved": false,
+    "image_approved": false,
+    "final_llm_selected": false,
+    "storage_exception": {
+      "completed": true,
+      "checker": "work/v27/c720-approved-tar-cleanup-v279/result-check.json",
+      "sha256": "6f58522f310e6aaed15e921bee646fb8fc783bde05fb986d8f1895f167a8d8d9",
+      "deleted_tar_count": 2,
+      "remaining_archives_and_images_protected": true
+    },
+    "next": "Collect fixed five jobs at terminal using checked c720 tools, raw/full parity; then seal/build, K1-K5/K5b, CPU3 and C4. See work/v27/README-c720-v279.md. No repeated launch/download."
+  },
+  "time": "2026-11-16T09:17:45.360692+07:00",
+  "storage_exception": {
+    "time": "2026-11-16T09:17:45.360692+07:00",
+    "status": "USER_APPROVED_EXACT_TWO_TARS_REMOVED_CAPACITY_RECLAIMED",
+    "approved_paths": [
+      "outputs/release/v24-solution1-c21-013/zac2026_lifemate_v24_s1.tar.gz",
+      "outputs/release/v27-s1b/zac2026_lifemate_v27_s1b.tar.gz"
+    ],
+    "approval": "work/v27/c720-approved-tar-cleanup-v279/approval.json",
+    "approval_sha256": "e640ab2b1c8cd3253e85b1653c2a5e4a3955c4c57e68682ab207df766a312d6f",
+    "checker": "work/v27/c720-approved-tar-cleanup-v279/result-check.json",
+    "checker_sha256": "6f58522f310e6aaed15e921bee646fb8fc783bde05fb986d8f1895f167a8d8d9",
+    "free_gib_observed": 119.97528457641602,
+    "storage_admission": "TRANSFER_ADMITTED_0851; fresh95GiB required before build/export/import",
+    "blocker": null,
+    "B_action": "Export GO received; A is downloading and qualifying c720.",
+    "handle_release": "User closed Claude; PID67408 gone08:50; free128.48GiB08:51"
+  }
+}

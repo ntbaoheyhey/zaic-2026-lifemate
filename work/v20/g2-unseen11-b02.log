@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v20_program_tasks.py", line 778, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v20_program_tasks.py", line 757, in main
+    result = build(
+             ^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v20_program_tasks.py", line 702, in build
+    outcome = execute(current, catalog, runtime)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v20_program_tasks.py", line 590, in execute
+    raise ValueError(
+ValueError: {"action":{"arguments":{"query":"ngũ cốc hạt sen"},"name":"grocery.search"},"id":"v20-g2-unseen11-b02-0000","result":{"error":"tool 'grocery.search' chưa được simulator hỗ trợ","ok":false}}

@@ -1,0 +1,37 @@
+{
+  "job": "v22a-rationale-01",
+  "authorization": "USER-APPROVED v22-A",
+  "training": false,
+  "hard_wall_seconds": 21000,
+  "estimate_hours": 5.833333333333333,
+  "required_quota_hours": 5.833333333333333,
+  "plan_sha256": "76f187d3a842d5ab5b0247031790b4d52792a72c29903a8ac20728b215427e70",
+  "worker_sha256": "5274341865856f31e00c68c8414ca201b7444e03a724339994c69543ef69b6a0",
+  "notebook_sha256": "88a543b5d43ecf33983bae445e149ed71a3fe0378e9a20fad189dd403b8aa67f",
+  "worker_file": "v22-worker.py",
+  "file_pins": 3,
+  "single_gpu_per_process": false,
+  "teacher_tensor_parallel_size": 2,
+  "teacher_path": "previously GPU-verified G2 teacher; no student training",
+  "passed": true,
+  "source_rows": 3444,
+  "requests": 10824,
+  "pools": {
+    "GOLD_DEV": 1178,
+    "NOISY_DEV": 1143,
+    "GOLD_ALL": 1899,
+    "NOISY_ALL": 1545
+  },
+  "pool_sha256": {
+    "GOLD_DEV": "b921669e31fed3ab2d7394c9111d32731fba207aed5afd86ac67bba23bdf7438",
+    "NOISY_DEV": "503714b5d4f8666b4c8eb33bf27444fbf8766535f0bae6540ec258437d633e7a",
+    "GOLD_ALL": "78f7b296fe169b77e010c60b7694ef24ddfd51e107419e21cc05274b5196dcd4",
+    "NOISY_ALL": "8588bc63bfa66114bc518136a9291b180ce253eb8f0b328bb1178bc23ada1c2e"
+  },
+  "final_all_data": true,
+  "training_test_rows": 0,
+  "final_states_uploaded": false,
+  "physical_gpu_hour_cap": 12,
+  "dev_rows_prioritized": true,
+  "automatic_filter_only": true
+}

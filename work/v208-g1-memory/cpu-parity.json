@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-11T15:15:01.339327+07:00",
+  "status": "PASS_CPU_AUTOCAST_PARITY",
+  "torch": "2.15.0",
+  "peft": "0.21.2",
+  "transformers": "5.22.1",
+  "checkpointing": true,
+  "autocast": "CPU float16",
+  "max_logit_error": 0.0,
+  "loss_error": 0.0,
+  "max_gradient_error": 0.0,
+  "rows": [
+    {
+      "disable_redundant_cast": false,
+      "loss": 4.178966045379639,
+      "input_cast_bytes": 261888,
+      "input_cast_count": 29,
+      "FP32_adapter_gradients": true,
+      "context_restored": true
+    },
+    {
+      "disable_redundant_cast": true,
+      "loss": 4.178966045379639,
+      "input_cast_bytes": 0,
+      "input_cast_count": 0,
+      "FP32_adapter_gradients": true,
+      "context_restored": true
+    }
+  ],
+  "gpu_memory_reduction_measured": false
+}

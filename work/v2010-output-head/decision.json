@@ -1,0 +1,33 @@
+{
+  "time": "2026-11-12T07:39:17.753147+07:00",
+  "decision": "Prepare I23 from base using the sealed S1 recipe and order;freeze only zero-initialized lm_head LoRA factors. Do not reset a trained head or continue stopped S1/I18.",
+  "evidence": [
+    {
+      "id": "v2010-head-peft-lora",
+      "url": "https://huggingface.co/docs/peft/main/package_reference/lora",
+      "section": "LoraConfig.target_modules",
+      "claim": "Standard all-linear excludes the output layer;our explicit module_names includes lm_head. This is a recipe difference,not proof of a defect."
+    },
+    {
+      "id": "v2010-head-han2026",
+      "url": "https://arxiv.org/html/2610.09835v1",
+      "section": "Table A17; Table7; Appendix A.9",
+      "claim": "Full-head release increases forgetting in small-model rank16 adapter experiments;post-hoc drift edits recover under5percent. A full trainable head differs from our rank64 head adapter."
+    },
+    {
+      "id": "v2010-head-adaptive2026",
+      "url": "https://arxiv.org/html/2610.34756v1",
+      "section": "Table1; section5.1",
+      "claim": "Qwen2.5-1.5B selective QKV adaptation reaches59.1 versus56.9 commonsense at rank16;it does not isolate output-head effects."
+    }
+  ],
+  "local_code": "scripts/v20_g0_cuda.py:module_names and train",
+  "pilot": "First800sources,cap4h;complete800/guardCONTINUE/H20>=40/0errors/<=4timeouts before further development.",
+  "limitations": [
+    "No S1 matched800checkpoint;no unique causal attribution.",
+    "Literature uses full released heads and different models/domains.",
+    "Our F1 fitPASS refutes universal harm from head adaptation."
+  ],
+  "gpu_launched": false,
+  "g1_gate_unchanged": true
+}

@@ -1,0 +1,17 @@
+Dataset URL: https://www.kaggle.com/datasets/khanhvyk/v25a-f4-0163eab2c0-both-01-input
+Dataset URL: https://www.kaggle.com/datasets/doanemily/zaic26-wpl-all-inference-v23b
+Dataset URL: https://www.kaggle.com/datasets/tietietie/zaic26-v27b-s81-public-01-input
+Dataset URL: https://www.kaggle.com/datasets/tietietie/zaic26-v27b-s81-public-01-input
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/push.py", line 11, in <module>
+    if kind=='public':module.main(key,'push')
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/launch_public.py", line 185, in main
+    observed = live_admission(api, metadata, admission_doc, 'V27', account, local['physical_gpu_hour_cap'],
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/admission.py", line 11, in live_admission
+    evidence=kaggle_claims.live_admission(api,metadata,document,session,account,hours/2,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/kaggle_claims.py", line 313, in live_admission
+    raise ValueError("Live GPU session has no unique active claim")
+ValueError: Live GPU session has no unique active claim

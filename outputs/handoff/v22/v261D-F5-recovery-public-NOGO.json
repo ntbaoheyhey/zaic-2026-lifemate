@@ -1,0 +1,89 @@
+{
+  "session": "D",
+  "time": "2026-11-15T10:29:26.526262+07:00",
+  "job": "v26d-f5-public-recovery-01",
+  "metric": "public-measurement",
+  "status": "NO-GO",
+  "public_file": "work/v26d/public/v26d-f5-public-recovery-01/public.jsonl",
+  "public_sha256": "91c363ebbb8a189c814158e49eb768f43b19db127de355840f28fbafb3ed3013",
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "flags": {
+    "recover_empty_search": true,
+    "date_table": false,
+    "untranslated_fallback": false
+  },
+  "max_recovery_calls": 3,
+  "counter_report": "work/v26d/public/v26d-f5-public-recovery-01/counters.json",
+  "counter_report_sha256": "3b5c9e762c3124f60ab46fa04f26d803ba37539caef71e692f5fdf8f93875d75",
+  "counters": {
+    "samples": 634,
+    "empty_read_samples": 47,
+    "empty_read_calls": 82,
+    "empty_then_ask": 7,
+    "read_only_stops": 57,
+    "final_asks": 86,
+    "empty_predictions": 32,
+    "recovery_fired": 37,
+    "recovery_nonempty": 22,
+    "recovery_result_unknown": 0,
+    "write_calls": 710,
+    "write_app_unmentioned": 327,
+    "write_app_mention_unknown": 1,
+    "write_after_empty_read": 45,
+    "spurious_write_proxy": 346,
+    "spurious_write_proxy_samples": 268,
+    "translator_calls": 16,
+    "translator_unchanged": 11,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 50,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 1,
+    "samples_missing_asr": 1,
+    "missing_asr_clips": 1,
+    "trace_event_gap_samples": 1,
+    "missing_result_events": 9,
+    "read_result_unknown": 8,
+    "write_after_empty_unknown": 1,
+    "spurious_write_proxy_unknown": 1,
+    "recovery_unobserved_samples": 1,
+    "timeouts_at_50s": 1,
+    "samples_over_27_5s_on_t4": 50,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": 307,
+        "pct": 48.4227
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": 174,
+        "pct": 42.439
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": 133,
+        "pct": 59.375
+      }
+    }
+  },
+  "delivery_gates": {
+    "pass": false,
+    "gates": {
+      "C_rule_GO": true,
+      "timeouts_at_50_zero": false,
+      "T4_slow_increase_at_most_10": false,
+      "A152_drop_at_most_1": true
+    },
+    "A152_delta": 0.4784688995215163,
+    "T4_over27_5_delta": 12,
+    "kit_validator_pass": true
+  },
+  "gate_receipt": "work/v26d/public/v26d-f5-public-recovery-01/delivery-gates.json",
+  "gate_receipt_sha256": "5b3c33b4272b2d855474b57244dd90d26473306f09f7a876fd184bf58fb92979",
+  "candidate_A152_job": "v26d-f5-a152-recovery-01",
+  "control_A152_job": "v26d-f5-a152-off-01",
+  "next": "Run exact original-source recovery cap1 A152/public contingency; this cap3 file is not eligible for CN5 or user delivery.",
+  "request": "C: independently verify completed exact source/config/A152 binding and public counters; preserve delivery NO-GO.",
+  "review_due": "2026-11-15T10:59:26.526262+07:00",
+  "T4_over30_samples": 30
+}

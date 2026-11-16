@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "session": "D",
+  "time": "2026-11-15T09:48:17.886742+07:00",
+  "status": "USER_APPROVED_CN4_READY_FOR_USER_UPLOAD",
+  "slot": "CN-4",
+  "previous_slot_intent": "CN-5 recovery-only reserve",
+  "slot_reassigned": true,
+  "authorization": {
+    "source": "Explicit user selection in the current chat",
+    "question_item_id": [
+      "request_user_input_async",
+      "call_01481dc0bba04978a3dbf2f00242e8a3",
+      0
+    ],
+    "selected_option": "Move recovery-only to CN-4 (recommended)"
+  },
+  "job": "v26d-f4-public-recovery-03",
+  "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+  "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+  "samples": 634,
+  "checkpoint": "F4-final c6188 alpha1",
+  "asr": "W-PL all5036 e4",
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "flags": {
+    "recover_empty_search": true,
+    "date_table": false,
+    "untranslated_fallback": false
+  },
+  "max_recovery_calls": 3,
+  "C_delivery_status": "GO",
+  "C_review": "outputs/handoff/v22/C/v26d-f4-public-recovery-03-independent-review-r2.json",
+  "C_review_sha256": "1f7201a965343b0c42e6f4e72b671d5d57e38c7f947fd0e7a47ed852242666ac",
+  "delivery_gates": {
+    "pass": true,
+    "gates": {
+      "C_rule_GO": true,
+      "timeouts_at_50_zero": true,
+      "T4_slow_increase_at_most_10": true,
+      "A152_drop_at_most_1": true
+    },
+    "A152_delta": 0.23923444976074393,
+    "T4_over27_5_delta": 7,
+    "required_recovery_cap_if_slow_gate_fails": null,
+    "measurement_binding": {
+      "public_job": "v26d-f4-public-recovery-03",
+      "candidate_job": "v26d-f4-a152-recovery-03",
+      "control_job": "v26d-f4-a152-off-01",
+      "public_plan_sha256": "3cb94ef3c2fd567e71a8485d13af753902b699b551b071eb5a2640454ad85db1",
+      "candidate_collection_sha256": "efea1f974a51ef8ae70240d82c2cffd10df9f3348e4048468d2aa865b26b05ec",
+      "control_collection_sha256": "6446b0a11a3242f038ef517ec8fdf55d57bacf0658bd9e171206d57f8106a614",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      }
+    },
+    "kit_validator_pass": true
+  },
+  "A152_candidate_at_50": {
+    "value": 88.4336788942052,
+    "timeouts": 0,
+    "execution_errors": 0,
+    "samples": 152,
+    "watchdog": 50
+  },
+  "A152_control_at_50": {
+    "value": 88.19444444444446,
+    "timeouts": 0,
+    "execution_errors": 0,
+    "samples": 152,
+    "watchdog": 50
+  },
+  "counters": {
+    "samples": 634,
+    "empty_read_samples": 56,
+    "empty_read_calls": 83,
+    "empty_then_ask": 18,
+    "read_only_stops": 69,
+    "final_asks": 83,
+    "empty_predictions": 34,
+    "recovery_fired": 43,
+    "recovery_nonempty": 26,
+    "recovery_result_unknown": 0,
+    "write_calls": 700,
+    "write_app_unmentioned": 322,
+    "write_app_mention_unknown": 0,
+    "write_after_empty_read": 36,
+    "spurious_write_proxy": 338,
+    "spurious_write_proxy_samples": 267,
+    "translator_calls": 16,
+    "translator_unchanged": 10,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 45,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 0,
+    "samples_missing_asr": 0,
+    "missing_asr_clips": 0,
+    "trace_event_gap_samples": 0,
+    "missing_result_events": 0,
+    "read_result_unknown": 0,
+    "write_after_empty_unknown": 0,
+    "spurious_write_proxy_unknown": 0,
+    "recovery_unobserved_samples": 0,
+    "timeouts_at_50s": 0,
+    "samples_over_27_5s_on_t4": 45,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": 600,
+        "pct": 94.6372
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": 382,
+        "pct": 93.1707
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": 218,
+        "pct": 97.3214
+      }
+    }
+  },
+  "baseline_counters": {
+    "samples": 634,
+    "empty_read_samples": 56,
+    "empty_read_calls": 66,
+    "empty_then_ask": 29,
+    "read_only_stops": 75,
+    "final_asks": 95,
+    "empty_predictions": 34,
+    "recovery_fired": 0,
+    "recovery_nonempty": 0,
+    "recovery_result_unknown": 0,
+    "write_calls": 671,
+    "write_app_unmentioned": 300,
+    "write_app_mention_unknown": 0,
+    "write_after_empty_read": 10,
+    "spurious_write_proxy": 310,
+    "spurious_write_proxy_samples": 250,
+    "translator_calls": 16,
+    "translator_unchanged": 10,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 38,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 0,
+    "samples_missing_asr": 0,
+    "missing_asr_clips": 0,
+    "trace_event_gap_samples": 0,
+    "missing_result_events": 0,
+    "read_result_unknown": 0,
+    "write_after_empty_unknown": 0,
+    "spurious_write_proxy_unknown": 0,
+    "recovery_unobserved_samples": 0,
+    "timeouts_at_50s": 0,
+    "samples_over_27_5s_on_t4": 38,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": null,
+        "pct": null
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": null,
+        "pct": null
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": null,
+        "pct": null
+      }
+    }
+  },
+  "T4_latency": {
+    "candidate": {
+      "samples": 634,
+      "over_27_5s": 45,
+      "over_30s": 28
+    },
+    "baseline": {
+      "samples": 634,
+      "over_27_5s": 38,
+      "over_30s": 23
+    }
+  },
+  "verified_evidence": [
+    {
+      "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+      "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd"
+    },
+    {
+      "file": "outputs/public/v26d-f4-public-recovery-03-public.validation.json",
+      "sha256": "0c79a59544af7d076b2ab3e1b0fa6aa66086d5841fde78cac27d182aebd4f8bf"
+    },
+    {
+      "file": "outputs/public/v26d-f4-public-recovery-03-public.counters.json",
+      "sha256": "9e59f37422198d8f17b166f3bd6e3029be0c9a6f1a887409057171e572c04d9a"
+    },
+    {
+      "file": "outputs/handoff/v22/C/v26D-D1-independent-review.json",
+      "sha256": "9782d492b734515aaec688dfde388ffca230c6f2c429bd209956b2f972365570"
+    },
+    {
+      "file": "outputs/handoff/v22/C/v26d-f4-public-recovery-03-independent-review-r2.json",
+      "sha256": "1f7201a965343b0c42e6f4e72b671d5d57e38c7f947fd0e7a47ed852242666ac"
+    },
+    {
+      "file": "outputs/handoff/v22/C/v26d-f4-public-recovery-03-counters.json",
+      "sha256": "1835c7e5345ecc34c78f0dce4d18ada5fec729e4d73ec4f49d963b8953bd318e"
+    },
+    {
+      "file": "outputs/handoff/v22/C/v26D-public-hardware-independent-review.json",
+      "sha256": "03d4d58015c5aaa7b0c3ee59fc8b1d418bd97003d35762c108afba2acedc2aee"
+    }
+  ],
+  "historical_receipts_preserved": {
+    "v26D-recovery-public-ready.json": "c0e0e648b95c63204b0b942f609661f41b41fbb4705a5bbdf93c9ee48a9f844d",
+    "v26D-recovery-public-C-ack.json": "0d4b281c2d41cd7cb8b2bf92dcd9bdcfa69cea67d366dc50ecc969a40514c577",
+    "v26D-recovery-public-user-handoff.json": "dfcfee537fbfc3e76da0aa152569ff60b660e6785b29fd75f9930e5b2a1a8946",
+    "v26D-CN4-slot-decision-pending.json": "b1ec30062a87943d3f67b1b1a9dfbcf9fd769535896981a5655feb8a4a83811e"
+  },
+  "supersedes": "Earlier CN-5-only slot intent and pending CN-4 decision for this exact unchanged file",
+  "CN5_status": "UNSELECTED_AFTER_CN4_REALLOCATION; await CN-4 public score and the authorized D4 decision",
+  "handoff_channel": "Current-chat final response with file link, SHA256 and candidate-versus-baseline counters",
+  "portal_upload_performed": false,
+  "public_score": null,
+  "G1_flags_selected": false,
+  "F5_flags_selected": false,
+  "controller_freeze_selected": false,
+  "execution_scope": "Only the explicit CN-4 reassignment and delivery are resumed. The prior user pause remains for pending jobs and other D4/D5 work; no job is launched, polled or collected in this action."
+}

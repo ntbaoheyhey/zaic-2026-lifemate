@@ -1,0 +1,65 @@
+{
+  "active_prompt_matches_attachment": true,
+  "existing_cpu_objective_reused": true,
+  "both_sealed_imports_passed": true,
+  "previous_status_check": "work/v2010-guard/status-040152.json",
+  "schedule": "one active v20 heartbeat every15minutes;14older LifeMate schedules paused",
+  "history_edits": "Existing ENG/V16/V18 changes include substantive historical results,not only banners;preserved uncommitted and excluded from new code commit",
+  "reports": [
+    {
+      "file": "kaggle/jobs/v20-i17-p-01/cpu-preflight.json",
+      "result": {
+        "passed": true,
+        "job": "v20-i17-p-01",
+        "pins": 231,
+        "sources": 88,
+        "h50": 50,
+        "train45": 45,
+        "accumulation": 4,
+        "learning_rate": 2e-05,
+        "heldout_overlap": 0,
+        "sealed_source_imports": true,
+        "exact_bootstrap_bound": true,
+        "notebook_sha256": "c60e27ce9c8d21e24c416fc398b61b0b62e1dc174c493706c9ad04ce0dbfe267"
+      }
+    },
+    {
+      "file": "kaggle/jobs/v20-i17-s-01/cpu-preflight.json",
+      "result": {
+        "passed": true,
+        "job": "v20-i17-s-01",
+        "pins": 231,
+        "sources": 88,
+        "h50": 50,
+        "train45": 45,
+        "accumulation": 4,
+        "learning_rate": 2e-05,
+        "heldout_overlap": 0,
+        "sealed_source_imports": true,
+        "exact_bootstrap_bound": true,
+        "notebook_sha256": "408dd56b9c597fa1a9d1c64966b6fff1b54aded35caa90a14f95716a4cf01014"
+      }
+    },
+    {
+      "file": "work/v2010-i17/objective-readiness.json",
+      "result": {
+        "time": "2026-11-12T03:58:33.370487+07:00",
+        "status": "PASS_CPU_OBJECTIVE",
+        "pairs": 88,
+        "parents": 45,
+        "maximum_tokens": 9336,
+        "full_positive_assistant_tokens": 24569,
+        "current_positive_preference_tokens": 7383,
+        "joint_sequential_gradient_atol": 1e-12,
+        "joint_sequential_gradient_rtol": 1e-12,
+        "torch_focused_tests": 5,
+        "new_model_loaded": false,
+        "gpu_launch": false,
+        "evidence": [
+          "work/v2010-i17/objective-data.json",
+          "tests/test_v2010_preference.py"
+        ]
+      }
+    }
+  ]
+}

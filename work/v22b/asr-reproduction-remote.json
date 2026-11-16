@@ -1,0 +1,1107 @@
+[
+  {
+    "job": "v7-b-asr2-s5-01",
+    "dataset": "thanhthanh0217/dataset-zaic26-v7-b-asr2-s5-01",
+    "metadata": {
+      "id": 13069608,
+      "ref": "thanhthanh0217/dataset-zaic26-v7-b-asr2-s5-01",
+      "subtitle": "",
+      "creatorName": "ThanhThanh0217",
+      "creatorUrl": null,
+      "totalBytes": 548770976,
+      "url": null,
+      "lastUpdated": "2026-11-03T19:34:54.547Z",
+      "downloadCount": 0,
+      "isPrivate": true,
+      "isFeatured": false,
+      "licenseName": "Other (specified in description)",
+      "description": "",
+      "ownerName": "ThanhThanh0217",
+      "ownerRef": "thanhthanh0217",
+      "kernelCount": 0,
+      "title": "[Dataset]ZAIC26_v7_b_asr2_s5_01",
+      "topicCount": 0,
+      "viewCount": 0,
+      "voteCount": 0,
+      "currentVersionNumber": 1,
+      "usabilityRating": 0.25,
+      "tags": [],
+      "files": [],
+      "versions": [
+        {
+          "versionNumber": 1,
+          "creationDate": "2026-11-03T19:34:54.547Z",
+          "creatorName": "ThanhThanh0217",
+          "creatorRef": "dataset-zaic26-v7-b-asr2-s5-01",
+          "versionNotes": "Initial release",
+          "status": "Ready"
+        }
+      ],
+      "thumbnailImageUrl": "https://storage.googleapis.com/kaggle-datasets-images/new-version-temp-images/default-backgrounds-51.png-35813250/dataset-thumbnail.png"
+    },
+    "files": {
+      "datasetFiles": [
+        {
+          "name": "payload/bundle-manifest.json",
+          "creationDate": "2026-11-03T19:35:02.888Z",
+          "totalBytes": 578363
+        },
+        {
+          "name": "payload/models.json",
+          "creationDate": "2026-11-03T19:35:02.998Z",
+          "totalBytes": 1123
+        },
+        {
+          "name": "payload/requirements.txt",
+          "creationDate": "2026-11-03T19:35:02.918Z",
+          "totalBytes": 126
+        },
+        {
+          "name": "payload/scripts/count_model_tensors.py",
+          "creationDate": "2026-11-03T19:35:02.891Z",
+          "totalBytes": 6536
+        },
+        {
+          "name": "payload/scripts/export_completed_asr_lora.py",
+          "creationDate": "2026-11-03T19:35:02.992Z",
+          "totalBytes": 6965
+        },
+        {
+          "name": "payload/scripts/prepare_asr_hf.py",
+          "creationDate": "2026-11-03T19:35:02.962Z",
+          "totalBytes": 8414
+        },
+        {
+          "name": "payload/scripts/train_asr_lora_cuda.py",
+          "creationDate": "2026-11-03T19:35:03.022Z",
+          "totalBytes": 16249
+        },
+        {
+          "name": "payload/scripts/verify_hf_snapshot.py",
+          "creationDate": "2026-11-03T19:35:03.072Z",
+          "totalBytes": 1846
+        },
+        {
+          "name": "payload/src/lifemate/__init__.py",
+          "creationDate": "2026-11-03T19:35:02.981Z",
+          "totalBytes": 102
+        },
+        {
+          "name": "payload/src/lifemate/data.py",
+          "creationDate": "2026-11-03T19:35:03.005Z",
+          "totalBytes": 6523
+        },
+        {
+          "name": "payload/src/lifemate/run_io.py",
+          "creationDate": "2026-11-03T19:35:03.039Z",
+          "totalBytes": 7870
+        },
+        {
+          "name": "payload/training-config.json",
+          "creationDate": "2026-11-03T19:35:03.031Z",
+          "totalBytes": 129
+        },
+        {
+          "name": "payload/training-data/audio/002adff16648f8c9d8569c0232f205194aa34fe699a943dd537d2e423b5691f6.wav",
+          "creationDate": "2026-11-03T19:35:03.047Z",
+          "totalBytes": 55828
+        },
+        {
+          "name": "payload/training-data/audio/00332567a559105bc05c888c2e7091d2bdc74932c964187852ae142e8570fecd.wav",
+          "creationDate": "2026-11-03T19:35:03.112Z",
+          "totalBytes": 142094
+        },
+        {
+          "name": "payload/training-data/audio/00433fa1ea20f853f2f15d4d4b72f5b98339a50523cb72f441c06eb7a695d94a.wav",
+          "creationDate": "2026-11-03T19:35:03.072Z",
+          "totalBytes": 189090
+        },
+        {
+          "name": "payload/training-data/audio/004a6f815d908acd6627c29011951c9cd15f91ba2a4b811efbb7eaeb575dd74b.wav",
+          "creationDate": "2026-11-03T19:35:03.104Z",
+          "totalBytes": 182584
+        },
+        {
+          "name": "payload/training-data/audio/004b5d0840d04cb2feeb094f788ab85c2b394988e21dcd4ea106c6c8fee38921.wav",
+          "creationDate": "2026-11-03T19:35:03.093Z",
+          "totalBytes": 155846
+        },
+        {
+          "name": "payload/training-data/audio/004cb81ca7be73a977d7816d357cedee8c6d72efcb83c8be113a05d1e1af8e80.wav",
+          "creationDate": "2026-11-03T19:35:03.091Z",
+          "totalBytes": 76628
+        },
+        {
+          "name": "payload/training-data/audio/004d62e1decd824ff54027b3c00e78af303d2449f6b88f9133bfa699f31b5e69.wav",
+          "creationDate": "2026-11-03T19:35:03.090Z",
+          "totalBytes": 164554
+        },
+        {
+          "name": "payload/training-data/audio/005ae5de0dcd2d350dcf7e42bfff01b3c08137267b3fb486e12359f9051e2159.wav",
+          "creationDate": "2026-11-03T19:35:03.096Z",
+          "totalBytes": 107796
+        },
+        {
+          "name": "payload/training-data/audio/00655065159eb1dd87d70f81707a996530a009b0969b2bbbfa7cf001b43a0929.wav",
+          "creationDate": "2026-11-03T19:35:03.131Z",
+          "totalBytes": 83344
+        },
+        {
+          "name": "payload/training-data/audio/007e9881f110a3afb04451d01b7c03bb5a9e5c7ab9538890a4ca503c39112f0a.wav",
+          "creationDate": "2026-11-03T19:35:03.134Z",
+          "totalBytes": 173068
+        },
+        {
+          "name": "payload/training-data/audio/0084bb89250b612297ce0fd5ea390cf7d0d9e3b51484924037aec70058f50267.wav",
+          "creationDate": "2026-11-03T19:35:03.116Z",
+          "totalBytes": 232356
+        },
+        {
+          "name": "payload/training-data/audio/009fdf093107a726f1641eb37eeacddf27d2cc2614256cd14e4b683daa964c34.wav",
+          "creationDate": "2026-11-03T19:35:03.150Z",
+          "totalBytes": 489760
+        },
+        {
+          "name": "payload/training-data/audio/00be8c804b22fe56cc42a2db57ba3f0df0ef75734d8e6f13db937d70bc74b46b.wav",
+          "creationDate": "2026-11-03T19:35:03.121Z",
+          "totalBytes": 96982
+        },
+        {
+          "name": "payload/training-data/audio/00e4cb9858fe15ccfc502093bbd494c1e6988515314c95270081783e70d5bade.wav",
+          "creationDate": "2026-11-03T19:35:03.137Z",
+          "totalBytes": 292268
+        },
+        {
+          "name": "payload/training-data/audio/00eb09fea51ee56b86cfbc80e52ecb8361eebd8642487c621276a169e86c5073.wav",
+          "creationDate": "2026-11-03T19:35:03.112Z",
+          "totalBytes": 163652
+        },
+        {
+          "name": "payload/training-data/audio/0142929848a5fc1cfed1fe9ae9f2bdbe787bc68337c042d6cc18ba60e9c01800.wav",
+          "creationDate": "2026-11-03T19:35:03.163Z",
+          "totalBytes": 144454
+        },
+        {
+          "name": "payload/training-data/audio/0164b83df3335d5c4666dd8415bfef9ea60eb175f4a1146d0495f62169b75ecf.wav",
+          "creationDate": "2026-11-03T19:35:03.122Z",
+          "totalBytes": 147496
+        },
+        {
+          "name": "payload/training-data/audio/017714bd029e8eb1473bd0f721d04aed8dc5b7ffb0507ec832156b9ffd42f6eb.wav",
+          "creationDate": "2026-11-03T19:35:03.164Z",
+          "totalBytes": 358056
+        },
+        {
+          "name": "payload/training-data/audio/01849d6362d146784a056c84f33ad57eb2978daf30fe37d75a8eccc39519f4d4.wav",
+          "creationDate": "2026-11-03T19:35:03.151Z",
+          "totalBytes": 106600
+        },
+        {
+          "name": "payload/training-data/audio/018f7c68a7f892c86cefc81cc2d805b9b74a38fb170bed2cedbad0f5f609cf36.wav",
+          "creationDate": "2026-11-03T19:35:03.159Z",
+          "totalBytes": 160358
+        },
+        {
+          "name": "payload/training-data/audio/01b4ef345b9317b18ddda818e59572bf444e703b9da74387a17389806de8fb2f.wav",
+          "creationDate": "2026-11-03T19:35:03.209Z",
+          "totalBytes": 125366
+        },
+        {
+          "name": "payload/training-data/audio/01d03f16b335b6dac3052bf2737884765e20b83e4a9434458593b25d662d768e.wav",
+          "creationDate": "2026-11-03T19:35:03.259Z",
+          "totalBytes": 146688
+        },
+        {
+          "name": "payload/training-data/audio/01e25b1e3f66661225e65856ab01344629e65cde9df1d9e18f8e09fa263cc706.wav",
+          "creationDate": "2026-11-03T19:35:03.180Z",
+          "totalBytes": 130376
+        },
+        {
+          "name": "payload/training-data/audio/01ff83baa4bb98b18cac90940d8f15cff623de4b9f1be64ae849a725afb48f8b.wav",
+          "creationDate": "2026-11-03T19:35:03.167Z",
+          "totalBytes": 128952
+        },
+        {
+          "name": "payload/training-data/audio/02094b439b99414dd484b68b4f9fc40e7286f169571e54d4abcfac18498f9fd7.wav",
+          "creationDate": "2026-11-03T19:35:03.205Z",
+          "totalBytes": 217306
+        },
+        {
+          "name": "payload/training-data/audio/021cbdbf699074076fb68bef122ab955b48b33ef551dab31cbba431e59a5c2e2.wav",
+          "creationDate": "2026-11-03T19:35:03.195Z",
+          "totalBytes": 133628
+        },
+        {
+          "name": "payload/training-data/audio/022712b387aa8b30220797d1ca07508063e4dc6714064b53a8f9ccfd69e5b036.wav",
+          "creationDate": "2026-11-03T19:35:03.256Z",
+          "totalBytes": 134614
+        },
+        {
+          "name": "payload/training-data/audio/0233e4cc4dfc28c6299e9a5b2689a17012af5d7ab5aab0626a0774d3b06fe82d.wav",
+          "creationDate": "2026-11-03T19:35:03.202Z",
+          "totalBytes": 262792
+        },
+        {
+          "name": "payload/training-data/audio/0237231cc34de2f5ea0d493df8e3b57bde48756234c98279607ef963e7e33315.wav",
+          "creationDate": "2026-11-03T19:35:03.199Z",
+          "totalBytes": 202092
+        },
+        {
+          "name": "payload/training-data/audio/025329cefdc85b2182e46bc4840d46848415bbbbe25b3a245af5e21ac2d90f9e.wav",
+          "creationDate": "2026-11-03T19:35:03.200Z",
+          "totalBytes": 131272
+        },
+        {
+          "name": "payload/training-data/audio/026d97891ca842ff999683df32af82d46ec429cb50ec746d7342ccf2fd080e9e.wav",
+          "creationDate": "2026-11-03T19:35:03.213Z",
+          "totalBytes": 146216
+        },
+        {
+          "name": "payload/training-data/audio/02b55e7f627dc8f97fae95f1b8449f1aefe4939c17c30580b0f15009f3a86c66.wav",
+          "creationDate": "2026-11-03T19:35:03.206Z",
+          "totalBytes": 238200
+        },
+        {
+          "name": "payload/training-data/audio/02eaeae48baa5c773eeda63caea5a1f5f4fccc02ac56a579c9b719d4d7bf1d9c.wav",
+          "creationDate": "2026-11-03T19:35:03.250Z",
+          "totalBytes": 98910
+        },
+        {
+          "name": "payload/training-data/audio/02f0c49315ba0242d735db035a0b2fe228c8fa780cdbada082b22786dd28c822.wav",
+          "creationDate": "2026-11-03T19:35:03.223Z",
+          "totalBytes": 203414
+        },
+        {
+          "name": "payload/training-data/audio/02f1480bd2a922f1696c7ecd140fbd386032834953516a1792319ed82708b54e.wav",
+          "creationDate": "2026-11-03T19:35:03.230Z",
+          "totalBytes": 269130
+        },
+        {
+          "name": "payload/training-data/audio/031f7804f58e874572a0395165e12a9e42c4f4528bfbf4f41c58055b0afd66e5.wav",
+          "creationDate": "2026-11-03T19:35:03.307Z",
+          "totalBytes": 235612
+        },
+        {
+          "name": "payload/training-data/audio/0351d6523613741b263f9fdd41ad8f40280a59c60bd2e0af94b65b6126c42e30.wav",
+          "creationDate": "2026-11-03T19:35:03.236Z",
+          "totalBytes": 135258
+        },
+        {
+          "name": "payload/training-data/audio/03662a42b6e8e723ef756d211254f62675a21c2c5ac0bc9e04aac349fe301c69.wav",
+          "creationDate": "2026-11-03T19:35:03.244Z",
+          "totalBytes": 109892
+        },
+        {
+          "name": "payload/training-data/audio/036a06093c8b033529119b3da439f12d41dc54ffab385cbd8f530c7fa1dc6890.wav",
+          "creationDate": "2026-11-03T19:35:03.341Z",
+          "totalBytes": 252006
+        },
+        {
+          "name": "payload/training-data/audio/0370f13b6c851550aeee289c0431ffdc8ebdda32ec7c05bd106f33715149c684.wav",
+          "creationDate": "2026-11-03T19:35:03.244Z",
+          "totalBytes": 157714
+        },
+        {
+          "name": "payload/training-data/audio/038dea1343615af6c3841b79e47b358be85060506b16d83a999d59d20121a832.wav",
+          "creationDate": "2026-11-03T19:35:03.253Z",
+          "totalBytes": 81710
+        },
+        {
+          "name": "payload/training-data/audio/03976402610c90858c4d127cb185e2c35c599ffb8077fa39a9371df79922f17a.wav",
+          "creationDate": "2026-11-03T19:35:03.244Z",
+          "totalBytes": 151782
+        },
+        {
+          "name": "payload/training-data/audio/03a56c579eb59a04fdac0f5bd032b53f42e066a4a0811b9bc8b682d5c9a9da35.wav",
+          "creationDate": "2026-11-03T19:35:03.285Z",
+          "totalBytes": 173222
+        },
+        {
+          "name": "payload/training-data/audio/03afa693433c966e92fe2976ff67e3df0ef7a8f4a68431d6b7b8f615fb2235fd.wav",
+          "creationDate": "2026-11-03T19:35:03.256Z",
+          "totalBytes": 130964
+        },
+        {
+          "name": "payload/training-data/audio/03bf0bfd959055fd624548a9378c7a113a1686933e79fd2c16c291122efae115.wav",
+          "creationDate": "2026-11-03T19:35:03.271Z",
+          "totalBytes": 285980
+        },
+        {
+          "name": "payload/training-data/audio/03bf9aba6472500708d43da12efcd31cd468255b69f847e52f01fd4e58e94012.wav",
+          "creationDate": "2026-11-03T19:35:03.314Z",
+          "totalBytes": 101336
+        },
+        {
+          "name": "payload/training-data/audio/03d48eb069ebe2d0a45ff6f4a9c40908282b764fa378cc6843b3a2a4dab91572.wav",
+          "creationDate": "2026-11-03T19:35:03.322Z",
+          "totalBytes": 257670
+        },
+        {
+          "name": "payload/training-data/audio/03e709e85c2bbbdd81f213b1f170b8431641b6935422858a194c89a853659332.wav",
+          "creationDate": "2026-11-03T19:35:03.281Z",
+          "totalBytes": 67168
+        },
+        {
+          "name": "payload/training-data/audio/0422233ba87ba96699575e432155b42dcb386582385633f68a89be5fb6c15d94.wav",
+          "creationDate": "2026-11-03T19:35:03.294Z",
+          "totalBytes": 211276
+        },
+        {
+          "name": "payload/training-data/audio/043b2cd88096de4ac5b06c7c00c1d1cfe9d1c17ccccc4506a6313266100ecafe.wav",
+          "creationDate": "2026-11-03T19:35:03.376Z",
+          "totalBytes": 170154
+        },
+        {
+          "name": "payload/training-data/audio/044a7467a1e56a996dc2729eed9d12aae806f81c01cf1237755711a1ec3771bb.wav",
+          "creationDate": "2026-11-03T19:35:03.292Z",
+          "totalBytes": 85244
+        },
+        {
+          "name": "payload/training-data/audio/046a5f2f20abbc71d76829fbfac2843baefd66bf5077fc4683113c55415fd435.wav",
+          "creationDate": "2026-11-03T19:35:03.340Z",
+          "totalBytes": 126218
+        },
+        {
+          "name": "payload/training-data/audio/048e0bafe5f5cb5739f9b78e9be5b90b33480206bfca187b320d38a37f3fcf21.wav",
+          "creationDate": "2026-11-03T19:35:03.335Z",
+          "totalBytes": 220014
+        },
+        {
+          "name": "payload/training-data/audio/049fa333db0ec44d05cf7050b38f906c58655b6bc389f7152f32527bdd873be6.wav",
+          "creationDate": "2026-11-03T19:35:03.372Z",
+          "totalBytes": 182456
+        },
+        {
+          "name": "payload/training-data/audio/04dc630f0eb1b79ebb6f595b381d36280e0d6fd709eaf040e3fbfaded20c8b92.wav",
+          "creationDate": "2026-11-03T19:35:03.331Z",
+          "totalBytes": 163654
+        },
+        {
+          "name": "payload/training-data/audio/04de12eec14cc79dbc3651119be65d7c1471449c707906bc37e424cb112a2986.wav",
+          "creationDate": "2026-11-03T19:35:03.381Z",
+          "totalBytes": 279530
+        },
+        {
+          "name": "payload/training-data/audio/04ed529325c959d6b5fca88db936f3444828cc51c103033c42d76bef29bf81c3.wav",
+          "creationDate": "2026-11-03T19:35:03.358Z",
+          "totalBytes": 135128
+        },
+        {
+          "name": "payload/training-data/audio/0523fa1c69299c898b9109c722a3decf610b12c85094d239bb846450b4c697e1.wav",
+          "creationDate": "2026-11-03T19:35:03.376Z",
+          "totalBytes": 162970
+        },
+        {
+          "name": "payload/training-data/audio/05560e02f04c51646c0e0764c5f7844bc1d08c002dd3891d66d6da1389322721.wav",
+          "creationDate": "2026-11-03T19:35:03.434Z",
+          "totalBytes": 122758
+        },
+        {
+          "name": "payload/training-data/audio/0574f32bddf109b6f8f93fc37bb5d695bea28c103148c0a4b82feee6399b36e4.wav",
+          "creationDate": "2026-11-03T19:35:03.375Z",
+          "totalBytes": 101432
+        },
+        {
+          "name": "payload/training-data/audio/058c8592e1a3bed8de3a5d4359174d03ef00cdbd5950570aae01e5b4bb3fa5dc.wav",
+          "creationDate": "2026-11-03T19:35:03.376Z",
+          "totalBytes": 122024
+        },
+        {
+          "name": "payload/training-data/audio/05ba012d5db76daea6ea05ee1a19b30adde1ca1aa9072544cfdd8de3d4026e6b.wav",
+          "creationDate": "2026-11-03T19:35:03.400Z",
+          "totalBytes": 258966
+        },
+        {
+          "name": "payload/training-data/audio/05c92365033562f7c9c8ea649c8a64ae5929d8fc102478d815ec7839cac5008d.wav",
+          "creationDate": "2026-11-03T19:35:03.480Z",
+          "totalBytes": 298038
+        },
+        {
+          "name": "payload/training-data/audio/05e9d68c802ab7b256fc00c3088ac78f77a902604508b169e09009b8df0fa273.wav",
+          "creationDate": "2026-11-03T19:35:03.389Z",
+          "totalBytes": 110052
+        },
+        {
+          "name": "payload/training-data/audio/05eafc6e275386a2b2a19e09925c329b1946fa7f01a116d254307512cdf33848.wav",
+          "creationDate": "2026-11-03T19:35:03.409Z",
+          "totalBytes": 142998
+        },
+        {
+          "name": "payload/training-data/audio/05f1377d5294d80e43e8b4a65ed64e9492a580db7789a71a9d5b49254a7096b7.wav",
+          "creationDate": "2026-11-03T19:35:03.464Z",
+          "totalBytes": 128980
+        },
+        {
+          "name": "payload/training-data/audio/062b08aac8c14d039e14a55c4b4a9b9d0d3b9d477cd3304e4be270d7f7151957.wav",
+          "creationDate": "2026-11-03T19:35:03.469Z",
+          "totalBytes": 188168
+        },
+        {
+          "name": "payload/training-data/audio/0630fd8cd9d04fd49f90d5be608a58c990ee830ce43c295c387b44b3144729f6.wav",
+          "creationDate": "2026-11-03T19:35:03.419Z",
+          "totalBytes": 87542
+        },
+        {
+          "name": "payload/training-data/audio/0644d1841885e6c910ef8bfc1dad472f1c2b92c30d05d08c10869fe191331f48.wav",
+          "creationDate": "2026-11-03T19:35:03.469Z",
+          "totalBytes": 81890
+        },
+        {
+          "name": "payload/training-data/audio/064bfede7e9226de8669d39b4781a7338ff94d20f7b44c2ed1981f0a4ca0272c.wav",
+          "creationDate": "2026-11-03T19:35:03.414Z",
+          "totalBytes": 348302
+        },
+        {
+          "name": "payload/training-data/audio/0665803ed87048dba114f15e2cd4c78244f74fb241aa728121db9a68b607debb.wav",
+          "creationDate": "2026-11-03T19:35:03.418Z",
+          "totalBytes": 163138
+        },
+        {
+          "name": "payload/training-data/audio/067c510e600ad5972a89a5b208fca0f8e8de7c4467646800ea07f8fab138791d.wav",
+          "creationDate": "2026-11-03T19:35:03.479Z",
+          "totalBytes": 135274
+        },
+        {
+          "name": "payload/training-data/audio/069a73b5d1da86583f7ffada32cfe762d3fc879bb32919d2a1afb39dea87582b.wav",
+          "creationDate": "2026-11-03T19:35:03.504Z",
+          "totalBytes": 277050
+        },
+        {
+          "name": "payload/training-data/audio/06c177d9502ce3147b02a009e3de9c93366809912fc6fcbc67d314a300b9100f.wav",
+          "creationDate": "2026-11-03T19:35:03.454Z",
+          "totalBytes": 82800
+        },
+        {
+          "name": "payload/training-data/audio/06c6f7f72d40b703592631b77f03ddb03eb5596fd9730d35fe5a7c9fe4a8b56e.wav",
+          "creationDate": "2026-11-03T19:35:03.656Z",
+          "totalBytes": 134074
+        },
+        {
+          "name": "payload/training-data/audio/06c6fb6c89ae0470971f57c115407e7e9d80036714814e10c92e21d8bfc86b15.wav",
+          "creationDate": "2026-11-03T19:35:03.494Z",
+          "totalBytes": 232866
+        },
+        {
+          "name": "payload/training-data/audio/06c70f8d54def99726f174f71de290c97cbaed89024bee2eb13ce4cd6ebb046b.wav",
+          "creationDate": "2026-11-03T19:35:03.437Z",
+          "totalBytes": 121778
+        },
+        {
+          "name": "payload/training-data/audio/06dadb64eb0bb422651a71b3e786f27dfec53e52608598228e46f6ba2bea72e6.wav",
+          "creationDate": "2026-11-03T19:35:03.465Z",
+          "totalBytes": 110060
+        },
+        {
+          "name": "payload/training-data/audio/06f1797bdc665d2b81677b0dfeac12b7cc277e51b35ae4da0be47479b2923be1.wav",
+          "creationDate": "2026-11-03T19:35:03.472Z",
+          "totalBytes": 123430
+        },
+        {
+          "name": "payload/training-data/audio/070e715ff0731fe3341a18008a9a0b9aac411995a6ad47b93199c8235171890d.wav",
+          "creationDate": "2026-11-03T19:35:03.468Z",
+          "totalBytes": 190388
+        },
+        {
+          "name": "payload/training-data/audio/07212b3e587fc02e57858dcb140929d34c8d5b2ed37ec04befaae54d8bcd7ee8.wav",
+          "creationDate": "2026-11-03T19:35:03.456Z",
+          "totalBytes": 101558
+        },
+        {
+          "name": "payload/training-data/audio/0729c059183df26446c322934c6c343a1f1817e7868e910c9e9de5e987872744.wav",
+          "creationDate": "2026-11-03T19:35:03.574Z",
+          "totalBytes": 117904
+        },
+        {
+          "name": "payload/training-data/audio/074bbe5db3d528ddd77b2db93921188b8fdf60d15fc84e9803dfc530ed8dbaa2.wav",
+          "creationDate": "2026-11-03T19:35:03.455Z",
+          "totalBytes": 324040
+        },
+        {
+          "name": "payload/training-data/audio/077a00b77054c5b819326e5f18bc542a900b53f85cfcd6f031a76d3b0c199de2.wav",
+          "creationDate": "2026-11-03T19:35:03.449Z",
+          "totalBytes": 108152
+        },
+        {
+          "name": "payload/training-data/audio/077eea47c3f5a1fff8d05eb1317de1ccef2320ac22c374c332c7b438411f71d6.wav",
+          "creationDate": "2026-11-03T19:35:03.483Z",
+          "totalBytes": 131522
+        },
+        {
+          "name": "payload/training-data/audio/077f183d53731c94c0ae39c5bfb3dc356f9dd70d8777617f4700d90e83dbbf76.wav",
+          "creationDate": "2026-11-03T19:35:03.500Z",
+          "totalBytes": 130120
+        },
+        {
+          "name": "payload/training-data/audio/07818688a8d63efd0790e5dc88edd76a419f743e98d438a8868077ed4838de8f.wav",
+          "creationDate": "2026-11-03T19:35:03.477Z",
+          "totalBytes": 118884
+        },
+        {
+          "name": "payload/training-data/audio/07873454ee7164142488e4e13bd423e3a18f4b7c5c072c69f414f70ab2731917.wav",
+          "creationDate": "2026-11-03T19:35:03.483Z",
+          "totalBytes": 225746
+        }
+      ],
+      "nextPageToken": "CfDJ8CXkJvnxKG5Ktgac76JjV5HvDjLHV66gMopXzcUUUEMlGcX0r89JQUeOfmVD9hKKlX5j0kJgZ9E0iVp-sW9HlrlMTlUEA_OTZMnulIPM4jquopw4kssH_o9_uHH9IW-0oKmib-mOA6q7jKtFa5OppMRApbMzP6PdBpRP52QR52wrZ8btgYGsTsrMjeneGDCkOEH1RHP4CalmkP8ptRRugQMYvMuQNAY08PP0GQNFkbaK8EJM7MAprlVU"
+    },
+    "verified_manifest_sha256": "ecc41142bb4665cbfed18dc1cc3d1ca5682fd75e40b7105d35aaf7bdb42fc422"
+  },
+  {
+    "job": "v7-b-asr2-epoch-01",
+    "dataset": "thanhthanh0217/dataset-zaic26-v7-b-asr2-epoch-01",
+    "metadata": {
+      "id": 13069930,
+      "ref": "thanhthanh0217/dataset-zaic26-v7-b-asr2-epoch-01",
+      "subtitle": "",
+      "creatorName": "ThanhThanh0217",
+      "creatorUrl": null,
+      "totalBytes": 609753780,
+      "url": null,
+      "lastUpdated": "2026-11-03T19:55:13.740Z",
+      "downloadCount": 6,
+      "isPrivate": true,
+      "isFeatured": false,
+      "licenseName": "Other (specified in description)",
+      "description": "",
+      "ownerName": "ThanhThanh0217",
+      "ownerRef": "thanhthanh0217",
+      "kernelCount": 0,
+      "title": "[Dataset]ZAIC26_v7_b_asr2_epoch_01",
+      "topicCount": 0,
+      "viewCount": 1,
+      "voteCount": 0,
+      "currentVersionNumber": 1,
+      "usabilityRating": 0.375,
+      "tags": [
+        {
+          "ref": "pre-trained model",
+          "name": "pre-trained model",
+          "description": "",
+          "fullPath": "admin > pre-trained model",
+          "competitionCount": 2,
+          "datasetCount": 648779,
+          "scriptCount": 301,
+          "totalCount": 649082
+        }
+      ],
+      "files": [],
+      "versions": [
+        {
+          "versionNumber": 1,
+          "creationDate": "2026-11-03T19:55:13.740Z",
+          "creatorName": "ThanhThanh0217",
+          "creatorRef": "dataset-zaic26-v7-b-asr2-epoch-01",
+          "versionNotes": "Initial release",
+          "status": "Ready"
+        }
+      ],
+      "thumbnailImageUrl": "https://storage.googleapis.com/kaggle-datasets-images/new-version-temp-images/default-backgrounds-58.png-35813250/dataset-thumbnail.png"
+    },
+    "files": {
+      "datasetFiles": [
+        {
+          "name": "payload/bundle-manifest.json",
+          "creationDate": "2026-11-03T19:55:24.821Z",
+          "totalBytes": 579461
+        },
+        {
+          "name": "payload/models.json",
+          "creationDate": "2026-11-03T19:55:24.808Z",
+          "totalBytes": 1123
+        },
+        {
+          "name": "payload/requirements.txt",
+          "creationDate": "2026-11-03T19:55:24.797Z",
+          "totalBytes": 126
+        },
+        {
+          "name": "payload/resume-checkpoint/README.md",
+          "creationDate": "2026-11-03T19:55:24.826Z",
+          "totalBytes": 5232
+        },
+        {
+          "name": "payload/resume-checkpoint/adapter_config.json",
+          "creationDate": "2026-11-03T19:55:24.816Z",
+          "totalBytes": 4453
+        },
+        {
+          "name": "payload/resume-checkpoint/adapter_model.safetensors",
+          "creationDate": "2026-11-03T19:55:25.473Z",
+          "totalBytes": 20242352
+        },
+        {
+          "name": "payload/resume-checkpoint/lifemate-provenance.json",
+          "creationDate": "2026-11-03T19:55:25.176Z",
+          "totalBytes": 642
+        },
+        {
+          "name": "payload/resume-checkpoint/optimizer.pt",
+          "creationDate": "2026-11-03T19:55:27.208Z",
+          "totalBytes": 40705339
+        },
+        {
+          "name": "payload/resume-checkpoint/rng_state.pth",
+          "creationDate": "2026-11-03T19:55:25.995Z",
+          "totalBytes": 14645
+        },
+        {
+          "name": "payload/resume-checkpoint/scaler.pt",
+          "creationDate": "2026-11-03T19:55:26.107Z",
+          "totalBytes": 1383
+        },
+        {
+          "name": "payload/resume-checkpoint/scheduler.pt",
+          "creationDate": "2026-11-03T19:55:26.055Z",
+          "totalBytes": 1465
+        },
+        {
+          "name": "payload/resume-checkpoint/trainer_state.json",
+          "creationDate": "2026-11-03T19:55:25.978Z",
+          "totalBytes": 994
+        },
+        {
+          "name": "payload/resume-checkpoint/training_args.bin",
+          "creationDate": "2026-11-03T19:55:26.098Z",
+          "totalBytes": 5201
+        },
+        {
+          "name": "payload/scripts/count_model_tensors.py",
+          "creationDate": "2026-11-03T19:55:26.012Z",
+          "totalBytes": 6536
+        },
+        {
+          "name": "payload/scripts/export_completed_asr_lora.py",
+          "creationDate": "2026-11-03T19:55:26.028Z",
+          "totalBytes": 6965
+        },
+        {
+          "name": "payload/scripts/prepare_asr_hf.py",
+          "creationDate": "2026-11-03T19:55:26.040Z",
+          "totalBytes": 8414
+        },
+        {
+          "name": "payload/scripts/train_asr_lora_cuda.py",
+          "creationDate": "2026-11-03T19:55:26.074Z",
+          "totalBytes": 16249
+        },
+        {
+          "name": "payload/scripts/verify_hf_snapshot.py",
+          "creationDate": "2026-11-03T19:55:26.095Z",
+          "totalBytes": 1846
+        },
+        {
+          "name": "payload/src/lifemate/__init__.py",
+          "creationDate": "2026-11-03T19:55:26.097Z",
+          "totalBytes": 102
+        },
+        {
+          "name": "payload/src/lifemate/data.py",
+          "creationDate": "2026-11-03T19:55:26.067Z",
+          "totalBytes": 6523
+        },
+        {
+          "name": "payload/src/lifemate/run_io.py",
+          "creationDate": "2026-11-03T19:55:26.151Z",
+          "totalBytes": 7870
+        },
+        {
+          "name": "payload/training-config.json",
+          "creationDate": "2026-11-03T19:55:26.074Z",
+          "totalBytes": 129
+        },
+        {
+          "name": "payload/training-data/audio/002adff16648f8c9d8569c0232f205194aa34fe699a943dd537d2e423b5691f6.wav",
+          "creationDate": "2026-11-03T19:55:26.097Z",
+          "totalBytes": 55828
+        },
+        {
+          "name": "payload/training-data/audio/00332567a559105bc05c888c2e7091d2bdc74932c964187852ae142e8570fecd.wav",
+          "creationDate": "2026-11-03T19:55:26.083Z",
+          "totalBytes": 142094
+        },
+        {
+          "name": "payload/training-data/audio/00433fa1ea20f853f2f15d4d4b72f5b98339a50523cb72f441c06eb7a695d94a.wav",
+          "creationDate": "2026-11-03T19:55:26.119Z",
+          "totalBytes": 189090
+        },
+        {
+          "name": "payload/training-data/audio/004a6f815d908acd6627c29011951c9cd15f91ba2a4b811efbb7eaeb575dd74b.wav",
+          "creationDate": "2026-11-03T19:55:26.210Z",
+          "totalBytes": 182584
+        },
+        {
+          "name": "payload/training-data/audio/004b5d0840d04cb2feeb094f788ab85c2b394988e21dcd4ea106c6c8fee38921.wav",
+          "creationDate": "2026-11-03T19:55:26.164Z",
+          "totalBytes": 155846
+        },
+        {
+          "name": "payload/training-data/audio/004cb81ca7be73a977d7816d357cedee8c6d72efcb83c8be113a05d1e1af8e80.wav",
+          "creationDate": "2026-11-03T19:55:26.275Z",
+          "totalBytes": 76628
+        },
+        {
+          "name": "payload/training-data/audio/004d62e1decd824ff54027b3c00e78af303d2449f6b88f9133bfa699f31b5e69.wav",
+          "creationDate": "2026-11-03T19:55:26.138Z",
+          "totalBytes": 164554
+        },
+        {
+          "name": "payload/training-data/audio/005ae5de0dcd2d350dcf7e42bfff01b3c08137267b3fb486e12359f9051e2159.wav",
+          "creationDate": "2026-11-03T19:55:26.167Z",
+          "totalBytes": 107796
+        },
+        {
+          "name": "payload/training-data/audio/00655065159eb1dd87d70f81707a996530a009b0969b2bbbfa7cf001b43a0929.wav",
+          "creationDate": "2026-11-03T19:55:26.155Z",
+          "totalBytes": 83344
+        },
+        {
+          "name": "payload/training-data/audio/007e9881f110a3afb04451d01b7c03bb5a9e5c7ab9538890a4ca503c39112f0a.wav",
+          "creationDate": "2026-11-03T19:55:26.174Z",
+          "totalBytes": 173068
+        },
+        {
+          "name": "payload/training-data/audio/0084bb89250b612297ce0fd5ea390cf7d0d9e3b51484924037aec70058f50267.wav",
+          "creationDate": "2026-11-03T19:55:26.189Z",
+          "totalBytes": 232356
+        },
+        {
+          "name": "payload/training-data/audio/009fdf093107a726f1641eb37eeacddf27d2cc2614256cd14e4b683daa964c34.wav",
+          "creationDate": "2026-11-03T19:55:26.198Z",
+          "totalBytes": 489760
+        },
+        {
+          "name": "payload/training-data/audio/00be8c804b22fe56cc42a2db57ba3f0df0ef75734d8e6f13db937d70bc74b46b.wav",
+          "creationDate": "2026-11-03T19:55:26.189Z",
+          "totalBytes": 96982
+        },
+        {
+          "name": "payload/training-data/audio/00e4cb9858fe15ccfc502093bbd494c1e6988515314c95270081783e70d5bade.wav",
+          "creationDate": "2026-11-03T19:55:26.198Z",
+          "totalBytes": 292268
+        },
+        {
+          "name": "payload/training-data/audio/00eb09fea51ee56b86cfbc80e52ecb8361eebd8642487c621276a169e86c5073.wav",
+          "creationDate": "2026-11-03T19:55:26.206Z",
+          "totalBytes": 163652
+        },
+        {
+          "name": "payload/training-data/audio/0142929848a5fc1cfed1fe9ae9f2bdbe787bc68337c042d6cc18ba60e9c01800.wav",
+          "creationDate": "2026-11-03T19:55:26.233Z",
+          "totalBytes": 144454
+        },
+        {
+          "name": "payload/training-data/audio/0164b83df3335d5c4666dd8415bfef9ea60eb175f4a1146d0495f62169b75ecf.wav",
+          "creationDate": "2026-11-03T19:55:26.236Z",
+          "totalBytes": 147496
+        },
+        {
+          "name": "payload/training-data/audio/017714bd029e8eb1473bd0f721d04aed8dc5b7ffb0507ec832156b9ffd42f6eb.wav",
+          "creationDate": "2026-11-03T19:55:26.290Z",
+          "totalBytes": 358056
+        },
+        {
+          "name": "payload/training-data/audio/01849d6362d146784a056c84f33ad57eb2978daf30fe37d75a8eccc39519f4d4.wav",
+          "creationDate": "2026-11-03T19:55:26.262Z",
+          "totalBytes": 106600
+        },
+        {
+          "name": "payload/training-data/audio/018f7c68a7f892c86cefc81cc2d805b9b74a38fb170bed2cedbad0f5f609cf36.wav",
+          "creationDate": "2026-11-03T19:55:26.386Z",
+          "totalBytes": 160358
+        },
+        {
+          "name": "payload/training-data/audio/01b4ef345b9317b18ddda818e59572bf444e703b9da74387a17389806de8fb2f.wav",
+          "creationDate": "2026-11-03T19:55:26.272Z",
+          "totalBytes": 125366
+        },
+        {
+          "name": "payload/training-data/audio/01d03f16b335b6dac3052bf2737884765e20b83e4a9434458593b25d662d768e.wav",
+          "creationDate": "2026-11-03T19:55:26.262Z",
+          "totalBytes": 146688
+        },
+        {
+          "name": "payload/training-data/audio/01e25b1e3f66661225e65856ab01344629e65cde9df1d9e18f8e09fa263cc706.wav",
+          "creationDate": "2026-11-03T19:55:26.268Z",
+          "totalBytes": 130376
+        },
+        {
+          "name": "payload/training-data/audio/01ff83baa4bb98b18cac90940d8f15cff623de4b9f1be64ae849a725afb48f8b.wav",
+          "creationDate": "2026-11-03T19:55:26.263Z",
+          "totalBytes": 128952
+        },
+        {
+          "name": "payload/training-data/audio/02094b439b99414dd484b68b4f9fc40e7286f169571e54d4abcfac18498f9fd7.wav",
+          "creationDate": "2026-11-03T19:55:26.281Z",
+          "totalBytes": 217306
+        },
+        {
+          "name": "payload/training-data/audio/021cbdbf699074076fb68bef122ab955b48b33ef551dab31cbba431e59a5c2e2.wav",
+          "creationDate": "2026-11-03T19:55:26.380Z",
+          "totalBytes": 133628
+        },
+        {
+          "name": "payload/training-data/audio/022712b387aa8b30220797d1ca07508063e4dc6714064b53a8f9ccfd69e5b036.wav",
+          "creationDate": "2026-11-03T19:55:26.289Z",
+          "totalBytes": 134614
+        },
+        {
+          "name": "payload/training-data/audio/0233e4cc4dfc28c6299e9a5b2689a17012af5d7ab5aab0626a0774d3b06fe82d.wav",
+          "creationDate": "2026-11-03T19:55:26.287Z",
+          "totalBytes": 262792
+        },
+        {
+          "name": "payload/training-data/audio/0237231cc34de2f5ea0d493df8e3b57bde48756234c98279607ef963e7e33315.wav",
+          "creationDate": "2026-11-03T19:55:26.292Z",
+          "totalBytes": 202092
+        },
+        {
+          "name": "payload/training-data/audio/025329cefdc85b2182e46bc4840d46848415bbbbe25b3a245af5e21ac2d90f9e.wav",
+          "creationDate": "2026-11-03T19:55:26.325Z",
+          "totalBytes": 131272
+        },
+        {
+          "name": "payload/training-data/audio/026d97891ca842ff999683df32af82d46ec429cb50ec746d7342ccf2fd080e9e.wav",
+          "creationDate": "2026-11-03T19:55:26.364Z",
+          "totalBytes": 146216
+        },
+        {
+          "name": "payload/training-data/audio/02b55e7f627dc8f97fae95f1b8449f1aefe4939c17c30580b0f15009f3a86c66.wav",
+          "creationDate": "2026-11-03T19:55:26.314Z",
+          "totalBytes": 238200
+        },
+        {
+          "name": "payload/training-data/audio/02eaeae48baa5c773eeda63caea5a1f5f4fccc02ac56a579c9b719d4d7bf1d9c.wav",
+          "creationDate": "2026-11-03T19:55:26.317Z",
+          "totalBytes": 98910
+        },
+        {
+          "name": "payload/training-data/audio/02f0c49315ba0242d735db035a0b2fe228c8fa780cdbada082b22786dd28c822.wav",
+          "creationDate": "2026-11-03T19:55:26.316Z",
+          "totalBytes": 203414
+        },
+        {
+          "name": "payload/training-data/audio/02f1480bd2a922f1696c7ecd140fbd386032834953516a1792319ed82708b54e.wav",
+          "creationDate": "2026-11-03T19:55:26.316Z",
+          "totalBytes": 269130
+        },
+        {
+          "name": "payload/training-data/audio/031f7804f58e874572a0395165e12a9e42c4f4528bfbf4f41c58055b0afd66e5.wav",
+          "creationDate": "2026-11-03T19:55:26.371Z",
+          "totalBytes": 235612
+        },
+        {
+          "name": "payload/training-data/audio/0351d6523613741b263f9fdd41ad8f40280a59c60bd2e0af94b65b6126c42e30.wav",
+          "creationDate": "2026-11-03T19:55:26.324Z",
+          "totalBytes": 135258
+        },
+        {
+          "name": "payload/training-data/audio/03662a42b6e8e723ef756d211254f62675a21c2c5ac0bc9e04aac349fe301c69.wav",
+          "creationDate": "2026-11-03T19:55:26.319Z",
+          "totalBytes": 109892
+        },
+        {
+          "name": "payload/training-data/audio/036a06093c8b033529119b3da439f12d41dc54ffab385cbd8f530c7fa1dc6890.wav",
+          "creationDate": "2026-11-03T19:55:26.348Z",
+          "totalBytes": 252006
+        },
+        {
+          "name": "payload/training-data/audio/0370f13b6c851550aeee289c0431ffdc8ebdda32ec7c05bd106f33715149c684.wav",
+          "creationDate": "2026-11-03T19:55:26.367Z",
+          "totalBytes": 157714
+        },
+        {
+          "name": "payload/training-data/audio/038dea1343615af6c3841b79e47b358be85060506b16d83a999d59d20121a832.wav",
+          "creationDate": "2026-11-03T19:55:26.351Z",
+          "totalBytes": 81710
+        },
+        {
+          "name": "payload/training-data/audio/03976402610c90858c4d127cb185e2c35c599ffb8077fa39a9371df79922f17a.wav",
+          "creationDate": "2026-11-03T19:55:26.343Z",
+          "totalBytes": 151782
+        },
+        {
+          "name": "payload/training-data/audio/03a56c579eb59a04fdac0f5bd032b53f42e066a4a0811b9bc8b682d5c9a9da35.wav",
+          "creationDate": "2026-11-03T19:55:26.385Z",
+          "totalBytes": 173222
+        },
+        {
+          "name": "payload/training-data/audio/03afa693433c966e92fe2976ff67e3df0ef7a8f4a68431d6b7b8f615fb2235fd.wav",
+          "creationDate": "2026-11-03T19:55:26.370Z",
+          "totalBytes": 130964
+        },
+        {
+          "name": "payload/training-data/audio/03bf0bfd959055fd624548a9378c7a113a1686933e79fd2c16c291122efae115.wav",
+          "creationDate": "2026-11-03T19:55:26.364Z",
+          "totalBytes": 285980
+        },
+        {
+          "name": "payload/training-data/audio/03bf9aba6472500708d43da12efcd31cd468255b69f847e52f01fd4e58e94012.wav",
+          "creationDate": "2026-11-03T19:55:26.359Z",
+          "totalBytes": 101336
+        },
+        {
+          "name": "payload/training-data/audio/03d48eb069ebe2d0a45ff6f4a9c40908282b764fa378cc6843b3a2a4dab91572.wav",
+          "creationDate": "2026-11-03T19:55:26.469Z",
+          "totalBytes": 257670
+        },
+        {
+          "name": "payload/training-data/audio/03e709e85c2bbbdd81f213b1f170b8431641b6935422858a194c89a853659332.wav",
+          "creationDate": "2026-11-03T19:55:26.377Z",
+          "totalBytes": 67168
+        },
+        {
+          "name": "payload/training-data/audio/0422233ba87ba96699575e432155b42dcb386582385633f68a89be5fb6c15d94.wav",
+          "creationDate": "2026-11-03T19:55:26.380Z",
+          "totalBytes": 211276
+        },
+        {
+          "name": "payload/training-data/audio/043b2cd88096de4ac5b06c7c00c1d1cfe9d1c17ccccc4506a6313266100ecafe.wav",
+          "creationDate": "2026-11-03T19:55:26.363Z",
+          "totalBytes": 170154
+        },
+        {
+          "name": "payload/training-data/audio/044a7467a1e56a996dc2729eed9d12aae806f81c01cf1237755711a1ec3771bb.wav",
+          "creationDate": "2026-11-03T19:55:26.380Z",
+          "totalBytes": 85244
+        },
+        {
+          "name": "payload/training-data/audio/046a5f2f20abbc71d76829fbfac2843baefd66bf5077fc4683113c55415fd435.wav",
+          "creationDate": "2026-11-03T19:55:26.365Z",
+          "totalBytes": 126218
+        },
+        {
+          "name": "payload/training-data/audio/048e0bafe5f5cb5739f9b78e9be5b90b33480206bfca187b320d38a37f3fcf21.wav",
+          "creationDate": "2026-11-03T19:55:26.385Z",
+          "totalBytes": 220014
+        },
+        {
+          "name": "payload/training-data/audio/049fa333db0ec44d05cf7050b38f906c58655b6bc389f7152f32527bdd873be6.wav",
+          "creationDate": "2026-11-03T19:55:26.385Z",
+          "totalBytes": 182456
+        },
+        {
+          "name": "payload/training-data/audio/04dc630f0eb1b79ebb6f595b381d36280e0d6fd709eaf040e3fbfaded20c8b92.wav",
+          "creationDate": "2026-11-03T19:55:26.388Z",
+          "totalBytes": 163654
+        },
+        {
+          "name": "payload/training-data/audio/04de12eec14cc79dbc3651119be65d7c1471449c707906bc37e424cb112a2986.wav",
+          "creationDate": "2026-11-03T19:55:26.391Z",
+          "totalBytes": 279530
+        },
+        {
+          "name": "payload/training-data/audio/04ed529325c959d6b5fca88db936f3444828cc51c103033c42d76bef29bf81c3.wav",
+          "creationDate": "2026-11-03T19:55:26.397Z",
+          "totalBytes": 135128
+        },
+        {
+          "name": "payload/training-data/audio/0523fa1c69299c898b9109c722a3decf610b12c85094d239bb846450b4c697e1.wav",
+          "creationDate": "2026-11-03T19:55:26.433Z",
+          "totalBytes": 162970
+        },
+        {
+          "name": "payload/training-data/audio/05560e02f04c51646c0e0764c5f7844bc1d08c002dd3891d66d6da1389322721.wav",
+          "creationDate": "2026-11-03T19:55:26.405Z",
+          "totalBytes": 122758
+        },
+        {
+          "name": "payload/training-data/audio/0574f32bddf109b6f8f93fc37bb5d695bea28c103148c0a4b82feee6399b36e4.wav",
+          "creationDate": "2026-11-03T19:55:26.405Z",
+          "totalBytes": 101432
+        },
+        {
+          "name": "payload/training-data/audio/058c8592e1a3bed8de3a5d4359174d03ef00cdbd5950570aae01e5b4bb3fa5dc.wav",
+          "creationDate": "2026-11-03T19:55:26.409Z",
+          "totalBytes": 122024
+        },
+        {
+          "name": "payload/training-data/audio/05ba012d5db76daea6ea05ee1a19b30adde1ca1aa9072544cfdd8de3d4026e6b.wav",
+          "creationDate": "2026-11-03T19:55:26.420Z",
+          "totalBytes": 258966
+        },
+        {
+          "name": "payload/training-data/audio/05c92365033562f7c9c8ea649c8a64ae5929d8fc102478d815ec7839cac5008d.wav",
+          "creationDate": "2026-11-03T19:55:26.445Z",
+          "totalBytes": 298038
+        },
+        {
+          "name": "payload/training-data/audio/05e9d68c802ab7b256fc00c3088ac78f77a902604508b169e09009b8df0fa273.wav",
+          "creationDate": "2026-11-03T19:55:26.457Z",
+          "totalBytes": 110052
+        },
+        {
+          "name": "payload/training-data/audio/05eafc6e275386a2b2a19e09925c329b1946fa7f01a116d254307512cdf33848.wav",
+          "creationDate": "2026-11-03T19:55:26.435Z",
+          "totalBytes": 142998
+        },
+        {
+          "name": "payload/training-data/audio/05f1377d5294d80e43e8b4a65ed64e9492a580db7789a71a9d5b49254a7096b7.wav",
+          "creationDate": "2026-11-03T19:55:26.458Z",
+          "totalBytes": 128980
+        },
+        {
+          "name": "payload/training-data/audio/062b08aac8c14d039e14a55c4b4a9b9d0d3b9d477cd3304e4be270d7f7151957.wav",
+          "creationDate": "2026-11-03T19:55:26.442Z",
+          "totalBytes": 188168
+        },
+        {
+          "name": "payload/training-data/audio/0630fd8cd9d04fd49f90d5be608a58c990ee830ce43c295c387b44b3144729f6.wav",
+          "creationDate": "2026-11-03T19:55:26.477Z",
+          "totalBytes": 87542
+        },
+        {
+          "name": "payload/training-data/audio/0644d1841885e6c910ef8bfc1dad472f1c2b92c30d05d08c10869fe191331f48.wav",
+          "creationDate": "2026-11-03T19:55:26.460Z",
+          "totalBytes": 81890
+        },
+        {
+          "name": "payload/training-data/audio/064bfede7e9226de8669d39b4781a7338ff94d20f7b44c2ed1981f0a4ca0272c.wav",
+          "creationDate": "2026-11-03T19:55:26.457Z",
+          "totalBytes": 348302
+        },
+        {
+          "name": "payload/training-data/audio/0665803ed87048dba114f15e2cd4c78244f74fb241aa728121db9a68b607debb.wav",
+          "creationDate": "2026-11-03T19:55:26.453Z",
+          "totalBytes": 163138
+        },
+        {
+          "name": "payload/training-data/audio/067c510e600ad5972a89a5b208fca0f8e8de7c4467646800ea07f8fab138791d.wav",
+          "creationDate": "2026-11-03T19:55:26.461Z",
+          "totalBytes": 135274
+        },
+        {
+          "name": "payload/training-data/audio/069a73b5d1da86583f7ffada32cfe762d3fc879bb32919d2a1afb39dea87582b.wav",
+          "creationDate": "2026-11-03T19:55:26.534Z",
+          "totalBytes": 277050
+        },
+        {
+          "name": "payload/training-data/audio/06c177d9502ce3147b02a009e3de9c93366809912fc6fcbc67d314a300b9100f.wav",
+          "creationDate": "2026-11-03T19:55:26.550Z",
+          "totalBytes": 82800
+        },
+        {
+          "name": "payload/training-data/audio/06c6f7f72d40b703592631b77f03ddb03eb5596fd9730d35fe5a7c9fe4a8b56e.wav",
+          "creationDate": "2026-11-03T19:55:26.519Z",
+          "totalBytes": 134074
+        },
+        {
+          "name": "payload/training-data/audio/06c6fb6c89ae0470971f57c115407e7e9d80036714814e10c92e21d8bfc86b15.wav",
+          "creationDate": "2026-11-03T19:55:26.518Z",
+          "totalBytes": 232866
+        },
+        {
+          "name": "payload/training-data/audio/06c70f8d54def99726f174f71de290c97cbaed89024bee2eb13ce4cd6ebb046b.wav",
+          "creationDate": "2026-11-03T19:55:26.499Z",
+          "totalBytes": 121778
+        },
+        {
+          "name": "payload/training-data/audio/06dadb64eb0bb422651a71b3e786f27dfec53e52608598228e46f6ba2bea72e6.wav",
+          "creationDate": "2026-11-03T19:55:26.502Z",
+          "totalBytes": 110060
+        }
+      ],
+      "nextPageToken": "CfDJ8CXkJvnxKG5Ktgac76JjV5EhwaAbpOglcfXIza-Omv7PF3a6Ee_EE26A8hK1TV_RLXd9lktCxtqpfbEKkoDDCSn3a4_oCCKz924oo-8Jiv-dMWhhMVlkEwrdtgFL_gI4pGpjrkEZxtutEHM-ABkKsKGQZR9xDTti93PzBJy_ksw0_lIDSE789aW0y0T990allSKxcKLdh1-XEttNaWAbMF2wbj8546S3yxLB9mJeaboncGdp4ELVAUMb"
+    },
+    "verified_manifest_sha256": "ae6e8aa11709ec0ce02bfb627a4e8afa10cbfe9a4ce6f219c7fbceb866b7fa10"
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "time": "2026-11-15T21:20:14.037099+07:00",
+  "job": "v26a-g1d-pilot-03",
+  "kernel": {
+    "id": 145075076,
+    "ref": "gianghuongtruong/zaic26-v26a-g1d-pilot-03",
+    "title": "ZAIC26 v26a-g1d-pilot-03",
+    "author": "GH",
+    "slug": "zaic26-v26a-g1d-pilot-03",
+    "lastRunTime": "2026-11-12T14:20:11.254Z",
+    "language": "python",
+    "kernelType": "notebook",
+    "isPrivate": true,
+    "enableGpu": true,
+    "enableInternet": true,
+    "categoryIds": [
+      "gpu"
+    ],
+    "datasetDataSources": [
+      "doanemily/zaic26-wpl-all-inference-v23b",
+      "gianghuongtruong/zaic26-v26a-g1d-pilot-03-input"
+    ],
+    "kernelDataSources": [
+      "tnpham1710/zaic26-v22a-f5-seg02-r02"
+    ],
+    "competitionDataSources": [],
+    "totalVotes": 0,
+    "modelDataSources": [],
+    "enableTpu": false,
+    "currentVersionNumber": 1,
+    "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+    "machineShape": "NvidiaTeslaT4"
+  },
+  "resources": [
+    {
+      "kind": "datasets",
+      "ref": "doanemily/zaic26-wpl-all-inference-v23b",
+      "metadata": {
+        "id": 13325672,
+        "ref": "doanemily/zaic26-wpl-all-inference-v23b",
+        "subtitle": "",
+        "creatorName": "Doan Emily",
+        "creatorUrl": null,
+        "totalBytes": 3090422014,
+        "url": null,
+        "lastUpdated": "2026-11-14T00:13:19.567Z",
+        "downloadCount": 153,
+        "isPrivate": true,
+        "isFeatured": false,
+        "licenseName": "Other (specified in description)",
+        "description": "Private inference-ready final ASR for Zalo AI Challenge 2026. Original model licence: bsd-3-clause. Frozen export SHA256: 6801e80309af69fdbd0e5ce4afc2b6968f4dceb9e94928904bde8b4111f39e6e.",
+        "ownerName": "Doan Emily",
+        "ownerRef": "doanemily",
+        "kernelCount": 0,
+        "title": "ZAIC26 final ASR W-PL",
+        "topicCount": 0,
+        "viewCount": 0,
+        "voteCount": 0,
+        "currentVersionNumber": 1,
+        "usabilityRating": 0.4375,
+        "tags": [],
+        "files": [],
+        "versions": [
+          {
+            "versionNumber": 1,
+            "creationDate": "2026-11-14T00:13:19.567Z",
+            "creatorName": "Doan Emily",
+            "creatorRef": "zaic26-wpl-all-inference-v23b",
+            "versionNotes": "Initial release",
+            "status": "Ready"
+          }
+        ],
+        "thumbnailImageUrl": "https://storage.googleapis.com/kaggle-datasets-images/new-version-temp-images/default-backgrounds-2.png-37900018/dataset-thumbnail.png"
+      }
+    },
+    {
+      "kind": "datasets",
+      "ref": "gianghuongtruong/zaic26-v26a-g1d-pilot-03-input",
+      "metadata": {
+        "id": 13351467,
+        "ref": "gianghuongtruong/zaic26-v26a-g1d-pilot-03-input",
+        "subtitle": "",
+        "creatorName": "GH",
+        "creatorUrl": null,
+        "totalBytes": 98653944,
+        "url": null,
+        "lastUpdated": "2026-11-14T21:37:18.923Z",
+        "downloadCount": 2,
+        "isPrivate": true,
+        "isFeatured": false,
+        "licenseName": "Other (specified in description)",
+        "description": "",
+        "ownerName": "GH",
+        "ownerRef": "gianghuongtruong",
+        "kernelCount": 0,
+        "title": "ZAIC26 v26a-g1d-pilot-03 private input",
+        "topicCount": 0,
+        "viewCount": 0,
+        "voteCount": 0,
+        "currentVersionNumber": 1,
+        "usabilityRating": 0.25,
+        "tags": [],
+        "files": [],
+        "versions": [
+          {
+            "versionNumber": 1,
+            "creationDate": "2026-11-14T21:37:18.923Z",
+            "creatorName": "GH",
+            "creatorRef": "zaic26-v26a-g1d-pilot-03-input",
+            "versionNotes": "Initial release",
+            "status": "Ready"
+          }
+        ],
+        "thumbnailImageUrl": "https://storage.googleapis.com/kaggle-datasets-images/new-version-temp-images/default-backgrounds-21.png-37732118/dataset-thumbnail.png"
+      }
+    },
+    {
+      "kind": "kernels",
+      "ref": "tnpham1710/zaic26-v22a-f5-seg02-r02",
+      "metadata": {
+        "id": 144891923,
+        "ref": "tnpham1710/zaic26-v22a-f5-seg02-r02",
+        "title": "ZAIC26 v22a-f5-seg02-r02",
+        "author": "Tín Pham 1710",
+        "slug": "zaic26-v22a-f5-seg02-r02",
+        "lastRunTime": "2026-11-12T14:20:13.497Z",
+        "language": "python",
+        "kernelType": "notebook",
+        "isPrivate": true,
+        "enableGpu": true,
+        "enableInternet": true,
+        "categoryIds": [
+          "gpu"
+        ],
+        "datasetDataSources": [
+          "nguynlthanhhuy/v22a-crossfit-noisy-pools-45e847a81e94",
+          "nguynlthanhhuy/v22a-v225-assets-f720fafac0f4",
+          "nguynlthanhhuy/v22a-v225-assets-85c08d0985e5",
+          "nguynlthanhhuy/v22a-v225-f5-s2-240d949761c2",
+          "nguynlthanhhuy/v22a-wave1-pools-7bbb356ab449",
+          "tnpham1710/zaic26-v22a-f5-fri-seg01-r02-c00001646-resume"
+        ],
+        "kernelDataSources": [
+          "nguyenanhthupham/zaic26-v21-c2-seg05",
+          "vyonle/zaic26-v23b-wpl-export-01"
+        ],
+        "competitionDataSources": [],
+        "totalVotes": 0,
+        "modelDataSources": [],
+        "enableTpu": false,
+        "currentVersionNumber": 1,
+        "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+        "machineShape": "NvidiaTeslaT4"
+      }
+    }
+  ]
+}

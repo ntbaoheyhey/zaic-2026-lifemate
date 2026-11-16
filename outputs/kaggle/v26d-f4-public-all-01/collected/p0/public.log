@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/kaggle/temp/v26d-f4-public-all-01/scripts/v208_public.py", line 554, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/temp/v26d-f4-public-all-01/scripts/v208_public.py", line 540, in main
+    run(
+    ~~~^
+        args.bundle,
+        ^^^^^^^^^^^^
+    ...<7 lines>...
+        soup_training=args.soup_training,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/kaggle/temp/v26d-f4-public-all-01/scripts/v208_public.py", line 415, in run
+    raise ValueError("Public input differs from its gated preparation")
+ValueError: Public input differs from its gated preparation

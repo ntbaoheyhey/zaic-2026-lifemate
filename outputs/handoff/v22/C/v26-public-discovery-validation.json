@@ -1,0 +1,50 @@
+{
+  "time": "2026-11-15T04:16:24.879349+07:00",
+  "status": "PASS",
+  "branch": "c-asr",
+  "commit": "df148c81d286af7a39850961a50923e5e063cd7b",
+  "changed_files": [
+    "scripts/v26_refresh_counters.py",
+    "tests/test_v26_refresh_counters.py"
+  ],
+  "targeted_unittest": {
+    "tests": 25,
+    "status": "PASS",
+    "modules": [
+      "tests.test_v26_refresh_counters",
+      "tests.test_v26_counters"
+    ]
+  },
+  "ruff": "PASS",
+  "diff_check": "PASS",
+  "cause": "The scanner reduced staged and nested paths to basenames, so a privately staged public measurement could be skipped. Preserve complete repository-relative paths and reject escaping paths.",
+  "refresh": {
+    "time": "2026-11-14T21:14:41.060506+00:00",
+    "reports": 24,
+    "pending": [
+      {
+        "file": "outputs/public/v22-c2-c480-alpha1-public.jsonl",
+        "status": "UNMEASURED",
+        "reason": "Historical table entry has no local public file"
+      },
+      {
+        "file": "outputs/public/v22-i22-alpha1-public.jsonl",
+        "status": "UNMEASURED",
+        "reason": "Historical table entry has no local public file"
+      },
+      {
+        "file": "outputs/public/v22-r1-alpha1-public.jsonl",
+        "status": "UNMEASURED",
+        "reason": "Historical table entry has no local public file"
+      }
+    ],
+    "table": "outputs/handoff/v22/C/v26-counters.md",
+    "public_md_sha256": "f09ef04ced311729c1c82f24d625138e6a98aeee5467e613f5a11bee098973b0"
+  },
+  "latest_cap3_counter_report": "outputs/handoff/v22/C/analysis-public/v26-counters/public-8a0adb64a92551bf.json",
+  "latest_cap3_counter_sha256": "810602a783c7d11dce3a72259d801e332fd4f6c3a22e1f2421af0ec82787babf",
+  "latest_cap3_hardware": "unknown pending raw executed machine-shape evidence",
+  "elapsed_over27_5s": 54,
+  "spurious_proxy_delta": 32,
+  "scope": "C counter-discovery fix only; no training, controller, delivery or Docker approval."
+}

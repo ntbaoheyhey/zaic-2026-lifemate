@@ -1,0 +1,20 @@
+{
+  "time": "2026-11-11T04:09:51.107627+07:00",
+  "decision": "Retain G0 verdict and current recovery proposal; no demonstrated shift/parser bug and no new launch.",
+  "source_run": "v20-g0-a-03",
+  "findings": {
+    "causal_alignment": "Every labeled position i is predicted at i-1; selected labels and logits match; full forward input omits only final token.",
+    "metric": "Native parser compares normalized calls and requires im_end; noncall text is compared exactly. All assistant spans are included as prescribed; historical spans separately marked.",
+    "schedule": "cosine_lr uses successful updates and1500-step horizon,45 warmup updates. A03 used102 updates;last LR0.000199269886 remains99.63percent of peak.",
+    "fit": "Epoch1 mean0.802137543;12rows of epoch2 mean0.275399712;last training step0.191377863. These are online training losses,not fixed-panel validation and not evidence of convergence."
+  },
+  "decision_implication": "The bounded run remains far from its prescribed15epochs/loss<0.05 stopping condition. Do not relabel it as a converged architecture failure or change95/85 gates. B03 preparation remains the available measured-recipe comparison pending the already requested retry exception.",
+  "evidence": [
+    "scripts/v20_g0_cuda.py",
+    "scripts/v20_train_core.py",
+    "scripts/v20_score_g0.py",
+    "tests/test_v20_train_core.py",
+    "outputs/kaggle/v20-g0-a-03/collected/fit/training.json",
+    "outputs/kaggle/v20-g0-a-03/collected/fit/steps.jsonl"
+  ]
+}

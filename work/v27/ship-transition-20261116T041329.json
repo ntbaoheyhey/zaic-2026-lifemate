@@ -1,0 +1,47 @@
+{
+  "time": "2026-11-16T04:13:29.662230+07:00",
+  "shipping_qualification": {
+    "S3": {
+      "verdict": "NO-GO",
+      "p50_identical": 580,
+      "p30_unexpected": 58,
+      "notebook_identical": 316,
+      "timeouts_at_50s": 5,
+      "T4_over_27_5s": 60,
+      "timing_ship_gate_pass": false,
+      "checker": "outputs/handoff/v22/C/v27C-S3-full-parity-v278.json",
+      "checker_sha256": "cdceab61a03d815c7a340f0e38aaa99286cfdfafda8890cbf9545f27af79323f",
+      "diagnosis": "outputs/handoff/v22/C/v27C-selected-S3-diagnosis-v279.json",
+      "diagnosis_sha256": "a90312280e7cfc8bc1db406531ad3fa3f4d4bf5885e5eda3cc01d3a921cfca51"
+    },
+    "S2": {
+      "verdict": "GO",
+      "p50_identical": 634,
+      "p30_unexpected": 0,
+      "notebook_identical": 317,
+      "timeouts_at_50s": 0,
+      "T4_over_27_5s": 48,
+      "timing_ship_gate_pass": true,
+      "checker": "outputs/handoff/v22/C/v27C-S2-full-parity-v278.json",
+      "checker_sha256": "6ab3ce6f63d350abca0fe95e9c591aca0612823a82391e009e49212d315c98f6",
+      "seal_checker": "outputs/handoff/v22/C/v27C-S2-seal-v279.json",
+      "seal_checker_sha256": "359909e5dfbb109a2f1f34c9b91496142bf38c03d89d039c7e37f5b178ffeebd",
+      "release_sha256": "56e942e86c65597d7c17524eab9db64bb7ff8adca94e32c7541d6d0a83abe37c",
+      "image_id": "sha256:59895c18a4a648bb5285d15b35ada03797b84218e4781e9c9b5a39729d607480",
+      "CPU3_started_at": "2026-11-16T04:12:24.064676+07:00",
+      "CPU3_container": "lifemate-v27-s2pre-cpu3",
+      "stage": "CPU3_RUNNING_INDEPENDENT_REVIEW_REQUIRED",
+      "C4_GO": false,
+      "uploadable": false
+    }
+  },
+  "disk_free_gib": 105.7906723022461,
+  "final_llm_selected": false,
+  "B_files_changed": false,
+  "image_approved": false,
+  "interface_sha256": {
+    "A2LB.json": "9ee5c86f875af06602504afd098e4631465622535aa1452889c03a63b145c40f",
+    "A2B.json": "079fc206e8bc16fa6b682f1a5562f34c3b5ac95c5546d9536bb50f89bfe793ec",
+    "V27-NOW.md": "5af87a027d299d224c35fbd8e061508492483f1053707423305cf68c2f1a8f88"
+  }
+}

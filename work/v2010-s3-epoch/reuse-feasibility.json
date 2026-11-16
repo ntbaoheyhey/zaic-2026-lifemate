@@ -1,0 +1,29 @@
+{
+  "visible_rows_identical": true,
+  "initial_states_identical": true,
+  "reused_ids": 20,
+  "changed_inference_sources": [
+    "scripts/v20_g0_cuda.py"
+  ],
+  "controller": {
+    "controller": "native",
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384,
+    "soft_stop_seconds": 0,
+    "min_generation_seconds": 3.0,
+    "fewshot_token_budget": 0,
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "block_repeated_calls": true,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": false,
+    "contact_ambiguity_guard": true,
+    "partial_capability_prompt": true
+  },
+  "collection_yet_available": false
+}

@@ -1,0 +1,95 @@
+{
+  "role": "Frozen BEST reference ASR surface diagnostic;no threshold or model selection",
+  "traces_sha256": "6026dc1fe1ff9724785dd4d2e7448c1c78092eb85c388bd5f2c636ed84cd5ab0",
+  "panel_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+  "samples": 152,
+  "measurement": {
+    "surface": {
+      "current": {
+        "turns": 150,
+        "words": 3467,
+        "chars": 14605,
+        "word_errors": 698,
+        "char_errors": 1824,
+        "wer": 0.20132679550043264,
+        "cer": 0.12488873673399521
+      },
+      "all_occurrences": {
+        "turns": 525,
+        "words": 7513,
+        "chars": 31399,
+        "word_errors": 1596,
+        "char_errors": 4107,
+        "wer": 0.21243178490616266,
+        "cer": 0.13080034395999873
+      },
+      "unique_audio": {
+        "turns": 525,
+        "words": 7513,
+        "chars": 31399,
+        "word_errors": 1596,
+        "char_errors": 4107,
+        "wer": 0.21243178490616266,
+        "cer": 0.13080034395999873
+      },
+      "history": {
+        "turns": 375,
+        "words": 4046,
+        "chars": 16794,
+        "word_errors": 898,
+        "char_errors": 2283,
+        "wer": 0.22194760257043994,
+        "cer": 0.1359414076455877
+      }
+    },
+    "normalization": "NFC, lowercase, word characters; punctuation removed; written numbers remain different from digits.",
+    "slots": {
+      "number": {
+        "total": 28,
+        "gold_present": 17,
+        "gold_absent": 11,
+        "asr_lost": 3,
+        "recall_gold_present": 0.8235294117647058
+      },
+      "name-or-other-text": {
+        "total": 254,
+        "gold_present": 25,
+        "gold_absent": 229,
+        "asr_lost": 9,
+        "recall_gold_present": 0.64
+      },
+      "currency": {
+        "total": 18,
+        "gold_present": 3,
+        "gold_absent": 15,
+        "asr_lost": 0,
+        "recall_gold_present": 1.0
+      },
+      "date-time": {
+        "total": 65,
+        "gold_present": 0,
+        "gold_absent": 65,
+        "asr_lost": 0,
+        "recall_gold_present": null
+      }
+    },
+    "missing_turns": {
+      "history": 7,
+      "current": 2
+    },
+    "timing": {
+      "samples": 152,
+      "transcribed_segments": 525,
+      "expected_unique_per_sample": 534,
+      "unique_files": 525,
+      "duplicate_calls_within_sample": 0,
+      "segments_per_sample_p50": 3.0,
+      "segments_per_sample_p95": 11.0,
+      "per_segment_p50_seconds": 0.7967,
+      "per_segment_p95_seconds": 1.6992599999999995,
+      "per_sample_p50_seconds": 2.8121,
+      "per_sample_p95_seconds": 8.492499999999994
+    },
+    "limitations": "Surface error and exact scalar presence are heuristics. Gold-absent slots are not ASR losses; name-or-other-text includes non-name strings. Missing turns are excluded and counted explicitly."
+  }
+}

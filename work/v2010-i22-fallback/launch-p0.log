@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v2010-i22-fallback/launch.py", line 47, in <module>
+    from v208_public import FALLBACK_POLICY, require_public_fallback
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v208_public.py", line 12, in <module>
+    from submission_entrypoint import runtime_config
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/submission_entrypoint.py", line 19, in <module>
+    from cuda_audio import CudaAudioSample, summarize_audio, verify_checkpoint
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/cuda_audio.py", line 12, in <module>
+    from count_model_tensors import read_headers
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/count_model_tensors.py", line 11, in <module>
+    from lifemate.data import declared_budget
+ModuleNotFoundError: No module named 'lifemate'

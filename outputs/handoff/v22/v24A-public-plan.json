@@ -1,0 +1,173 @@
+{
+  "session": "A",
+  "authority": "codex-v24-A with user v25 follow-up",
+  "selection": "Exact collected final checkpoint; no dev-score ranking",
+  "jobs": [
+    {
+      "arm": "F4syn",
+      "job": "v23a-f4syn-pilot-continue-01",
+      "training_manifest": "outputs/kaggle/v23a-f4syn-pilot-continue-01/launch/plan.local.json",
+      "plan_sha256": "fae800ec1e3778dedf391e6331e3e68fbf0aeabbcb0b872134f3dd45aefe60a2",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    },
+    {
+      "arm": "F5",
+      "job": "v22a-f5-seg02-r02",
+      "training_manifest": "outputs/kaggle/v22a-f5-seg02-r02/launch/plan.local.json",
+      "plan_sha256": "971dbfc30fb2d702bae2e38db3bdef5ef42b02a5d3a88d2ca74bb46634b73eaf",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    },
+    {
+      "arm": "F4",
+      "job": "v22a-f4-seg02-r02",
+      "training_manifest": "outputs/kaggle/v22a-f4-seg02-r02/launch/plan.local.json",
+      "plan_sha256": "964ddfb1e76a8837e0640e0cbe5b5052a8c59df5584df2cdd2f2a56e24e12182",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    },
+    {
+      "arm": "F5syn",
+      "job": "v23a-f5syn-pilot-continue-01",
+      "training_manifest": "outputs/kaggle/v23a-f5syn-pilot-continue-01/launch/plan.local.json",
+      "plan_sha256": "b9ddf1311635821ce17aab3fa65aa02311f747984e9c2b6ded92367a7b310e7f",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    },
+    {
+      "arm": "F4-lr-half",
+      "job": "v23a-f4-lr-half-pilot-continue-01",
+      "training_manifest": "outputs/kaggle/v23a-f4-lr-half-pilot-continue-01/launch/plan.local.json",
+      "plan_sha256": "a1a6e1502b4c9dd5756f33d09ef057bce1907173e96c3cc38df7c9f9dd3cd0ee",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+    },
+    {
+      "arm": "F4syn-c",
+      "job": "v24a-f4syn-c-01",
+      "training_manifest": "outputs/kaggle/v24a-f4syn-c-01/launch/plan.local.json",
+      "plan_sha256": "dec9d686948132ef7339f7151f46a132af0e9451f08b5745c9d4e2c4b5895ac4",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source",
+      "prerequisite": "Terminal collection and independently verified first-checkpoint pilot pass",
+      "queue_rule": "Winning line first; other passing children when an owned eval slot is free; no public score inferred from development metrics"
+    },
+    {
+      "arm": "F4-c",
+      "job": "v24a-f4-c-01",
+      "training_manifest": "outputs/kaggle/v24a-f4-c-01/launch/plan.local.json",
+      "plan_sha256": "ab03b55684210cba84abf58a46007f006286c27a9ec26e03a68d69536f9cda28",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source",
+      "prerequisite": "Terminal collection and independently verified first-checkpoint pilot pass",
+      "queue_rule": "Winning line first; other passing children when an owned eval slot is free; no public score inferred from development metrics"
+    },
+    {
+      "arm": "F5-c",
+      "job": "v24a-f5-c-01",
+      "training_manifest": "outputs/kaggle/v24a-f5-c-01/launch/plan.local.json",
+      "plan_sha256": "52da04d4d5e84944fe208153b7ac33b0671f6a73ee36a4b272f9c42932cfad99",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source",
+      "prerequisite": "Terminal collection and independently verified first-checkpoint pilot pass",
+      "queue_rule": "Winning line first; other passing children when an owned eval slot is free; no public score inferred from development metrics"
+    },
+    {
+      "arm": "F5-S50",
+      "job": "v24a-f5-s50-01",
+      "training_manifest": "outputs/kaggle/v24a-f5-s50-01/launch/plan.local.json",
+      "plan_sha256": "5b513d8c5b3420888e1e273cc5b5df5a8ddc31daed50f7bc280c4c0c3cd641e1",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source",
+      "prerequisite": "Terminal collection and independently verified first-checkpoint pilot pass",
+      "queue_rule": "Winning line first; other passing children when an owned eval slot is free; no public score inferred from development metrics"
+    },
+    {
+      "arm": "F5syn-c",
+      "job": "v24a-f5syn-c-01",
+      "training_manifest": "outputs/kaggle/v24a-f5syn-c-01/launch/plan.local.json",
+      "plan_sha256": "ca5d13b923b0cdf65b019121d2f7ed1d9fc9f4def83d401802b49a2bf64d39ea",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source",
+      "prerequisite": "Terminal collection and independently verified first-checkpoint pilot pass",
+      "queue_rule": "Winning line first; absent scores by08:30 prioritize F5syn-c then F5-c; other passing children use owned free eval slots."
+    }
+  ],
+  "soup": {
+    "method": "uniform-merged-weights",
+    "parent_jobs": [
+      {
+        "arm": "F4",
+        "job": "v22a-f4-seg02-r02",
+        "training_manifest": "outputs/kaggle/v22a-f4-seg02-r02/launch/plan.local.json",
+        "plan_sha256": "964ddfb1e76a8837e0640e0cbe5b5052a8c59df5584df2cdd2f2a56e24e12182",
+        "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+      },
+      {
+        "arm": "F4s",
+        "job": "v22a-f4s-seg02-r02",
+        "training_manifest": "outputs/kaggle/v22a-f4s-seg02-r02/launch/plan.local.json",
+        "plan_sha256": "a024d39247a985ea87953c3832cd331e6a1f8bf574f9806c11068a8dfba61be6",
+        "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+      }
+    ]
+  },
+  "eval_pairs": [
+    [
+      "acc3",
+      "acc4"
+    ],
+    [
+      "acc6",
+      "acc17"
+    ],
+    [
+      "acc1",
+      "acc2"
+    ]
+  ],
+  "eval_pool": [
+    "acc3",
+    "acc4",
+    "acc6",
+    "acc17",
+    "acc1",
+    "acc2"
+  ],
+  "F4_lr_half_rule": "Only if an eval pair would otherwise idle for at least one hour",
+  "asr": "Read B2A.asr_final at first shard launch; pin the same ASR across the pair",
+  "memory_fix_commit": "4166941fc487532b50f068b4171f808f44b58f11",
+  "created_at": "2026-11-14T13:37:56.897352+07:00",
+  "v25_account_policy": "One paired-shard job uses both T4s; second GPU session only after D concurrency receipt and aggregate-quota/deadline admission. Accounts promised or released to D cannot be reused.",
+  "updated_at": "2026-11-15T00:08:49.617559+07:00",
+  "soups": {
+    "soup-F4-F4syn": {
+      "method": "uniform-merged-weights",
+      "coefficients": [
+        0.5,
+        0.5
+      ],
+      "parent_jobs": [
+        {
+          "arm": "F4",
+          "job": "v22a-f4-seg02-r02",
+          "training_manifest": "outputs/kaggle/v22a-f4-seg02-r02/launch/plan.local.json",
+          "plan_sha256": "964ddfb1e76a8837e0640e0cbe5b5052a8c59df5584df2cdd2f2a56e24e12182",
+          "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+        },
+        {
+          "arm": "F4syn",
+          "job": "v23a-f4syn-pilot-continue-01",
+          "training_manifest": "outputs/kaggle/v23a-f4syn-pilot-continue-01/launch/plan.local.json",
+          "plan_sha256": "fae800ec1e3778dedf391e6331e3e68fbf0aeabbcb0b872134f3dd45aefe60a2",
+          "frozen_inference_source": "work/v23a/public-memoryfix/inference-source"
+        }
+      ],
+      "public_scores": [
+        54.46,
+        53.99
+      ],
+      "score_gap": 0.47,
+      "line": "F4",
+      "authority": "User-approved codex-v24-A V5: make uniform soup when two scored same-line checkpoints are within1.0 public.",
+      "hypothesis": "Uniform averaging of the two scored F4 finals may reduce checkpoint variance; evaluate a complete public file before any promotion.",
+      "no_training": true,
+      "created_at": "2026-11-15T00:08:49.617559+07:00",
+      "candidate_slot": "T2-3 best-soup candidate; Sunday reserve only under v25.1; CN-5 priority remains passing F4-c",
+      "watchdog": 50,
+      "cap_hours": 4,
+      "account": "acc3"
+    }
+  }
+}

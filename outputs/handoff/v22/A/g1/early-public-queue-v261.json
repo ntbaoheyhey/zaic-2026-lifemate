@@ -1,0 +1,259 @@
+{
+  "time": "2026-11-15T10:27:50.276922+07:00",
+  "status": "SIX_CPU_BOUND_FIRST_CHECKPOINT_PROPOSALS",
+  "source_pins": {
+    "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+    "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+    "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+    "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+    "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198",
+    "scripts/v208_public_worker.py": "5b1d6aad9f33c6e92617d58734c6cbb545da35e93a02d51e3207d8d5114e014d"
+  },
+  "source_path": "outputs/handoff/v22/A/g1/public-source-v261",
+  "original_controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "D_freeze_selected": false,
+  "remote_jobs_submitted": 0,
+  "evaluation_labels_or_final_states_uploaded": false,
+  "rows": [
+    {
+      "arm": "G1a",
+      "job": "v26a-g1a-first-public-01",
+      "plan": "outputs/handoff/v22/A/g1/early-public-drafts-v261/v26a-g1a-first-public-01/plan.proposed.json",
+      "plan_sha256": "7ef7c0fa40c6efbd9541a74e304e90d6e3ad149542ab7f93c89c2c75114f72c4",
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "training_launch": "outputs/kaggle/v26a-g1a-pilot-03/launch",
+      "pilot_score": "outputs/handoff/v22/A/g1/g1a-pilot03-a152-score.json",
+      "parent_score": "outputs/handoff/v22/A/g1/f4-date-a152-score.json",
+      "sources_seen": 360,
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "input_bindings": [
+        {
+          "index": 0,
+          "original_manifest_sha256": "b8cea46b00f719fafa848e706a2f3878d880e7de2a448d52b9f122abd60cfea8",
+          "bound_manifest_sha256": "14f1a72bbf7a5bcebeb2edbf36a740b2d8f2d37765a3c199ab459081d2fdb904",
+          "input_file_pins_unchanged": true
+        },
+        {
+          "index": 1,
+          "original_manifest_sha256": "182d0dd9ae55a8c7352d6fe60bc994e642cb7a2d35a09159f12c98bcdc85753e",
+          "bound_manifest_sha256": "7834547dca111d98fa3cc8bc17145f732a724bd4de7004c2945a77d51f03d27e",
+          "input_file_pins_unchanged": true
+        }
+      ],
+      "cap_hours": 3.2,
+      "status": "CPU_BOUND_PROPOSAL_NOT_SEALED_NOT_AUTHORIZED_FOR_PUSH",
+      "requires": "D explicit date-enabled controller_freeze, fresh private dependency checks and shared-lock live admission",
+      "original_launch": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch",
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "outputs/handoff/v22/A/public-input-manifests-v1/p0-manifest.json",
+        "outputs/handoff/v22/A/public-input-manifests-v1/p1-public-input/manifest.json"
+      ]
+    },
+    {
+      "arm": "G1b",
+      "job": "v26a-g1b-first-public-01",
+      "plan": "outputs/handoff/v22/A/g1/early-public-drafts-v261/v26a-g1b-first-public-01/plan.proposed.json",
+      "plan_sha256": "71b271f9fbee3a81758d62ede57e5b28edf2edc5a943353f6d8c8acc9a37abac",
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "training_launch": "outputs/kaggle/v26a-g1b-pilot-03/launch",
+      "pilot_score": "outputs/handoff/v22/A/g1/g1b-pilot03-a152-score.json",
+      "parent_score": "outputs/handoff/v22/A/g1/f4-date-a152-score.json",
+      "sources_seen": 360,
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "input_bindings": [
+        {
+          "index": 0,
+          "original_manifest_sha256": "b8cea46b00f719fafa848e706a2f3878d880e7de2a448d52b9f122abd60cfea8",
+          "bound_manifest_sha256": "638843232cda4e508d9689cfd7553c9b5d773cb1b587f31e002b18c31be66067",
+          "input_file_pins_unchanged": true
+        },
+        {
+          "index": 1,
+          "original_manifest_sha256": "182d0dd9ae55a8c7352d6fe60bc994e642cb7a2d35a09159f12c98bcdc85753e",
+          "bound_manifest_sha256": "df567f60f1c457318d4106269e52e48ac5d7f3776613c4b311715e4cc13e1801",
+          "input_file_pins_unchanged": true
+        }
+      ],
+      "cap_hours": 3.2,
+      "status": "CPU_BOUND_PROPOSAL_NOT_SEALED_NOT_AUTHORIZED_FOR_PUSH",
+      "requires": "D explicit date-enabled controller_freeze, fresh private dependency checks and shared-lock live admission",
+      "original_launch": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch",
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "outputs/handoff/v22/A/public-input-manifests-v1/p0-manifest.json",
+        "outputs/handoff/v22/A/public-input-manifests-v1/p1-public-input/manifest.json"
+      ]
+    },
+    {
+      "arm": "G1c",
+      "job": "v26a-g1c-first-public-01",
+      "plan": "outputs/handoff/v22/A/g1/early-public-drafts-v261/v26a-g1c-first-public-01/plan.proposed.json",
+      "plan_sha256": "ae4839774577c5483ed99aead428ba33cbe1fa953089e599c8f40f1a3c375632",
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "training_launch": "outputs/kaggle/v26a-g1c-pilot-03/launch",
+      "pilot_score": "outputs/handoff/v22/A/g1/g1c-pilot03-a152-score.json",
+      "parent_score": "outputs/handoff/v22/A/g1/f4-date-a152-score.json",
+      "sources_seen": 360,
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "input_bindings": [
+        {
+          "index": 0,
+          "original_manifest_sha256": "b8cea46b00f719fafa848e706a2f3878d880e7de2a448d52b9f122abd60cfea8",
+          "bound_manifest_sha256": "4a55754072df3a23cea77c27a59972f1b071e5073a5c243b1862394c8b821f81",
+          "input_file_pins_unchanged": true
+        },
+        {
+          "index": 1,
+          "original_manifest_sha256": "182d0dd9ae55a8c7352d6fe60bc994e642cb7a2d35a09159f12c98bcdc85753e",
+          "bound_manifest_sha256": "b71cb9d6e0d9d8e7af28ed4ae932b3255427eda475185d47eb5d08ee94816a6d",
+          "input_file_pins_unchanged": true
+        }
+      ],
+      "cap_hours": 3.2,
+      "status": "CPU_BOUND_PROPOSAL_NOT_SEALED_NOT_AUTHORIZED_FOR_PUSH",
+      "requires": "D explicit date-enabled controller_freeze, fresh private dependency checks and shared-lock live admission",
+      "original_launch": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch",
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "outputs/handoff/v22/A/public-input-manifests-v1/p0-manifest.json",
+        "outputs/handoff/v22/A/public-input-manifests-v1/p1-public-input/manifest.json"
+      ]
+    },
+    {
+      "arm": "G1d",
+      "job": "v26a-g1d-first-public-01",
+      "plan": "outputs/handoff/v22/A/g1/early-public-drafts-v261/v26a-g1d-first-public-01/plan.proposed.json",
+      "plan_sha256": "2da0413248529bbc15b0d2794c01443ab51dfa96a96e7313cae2311bd9305673",
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "training_launch": "outputs/kaggle/v26a-g1d-pilot-03/launch",
+      "pilot_score": "outputs/handoff/v22/A/g1/g1d-pilot03-a152-score.json",
+      "parent_score": "outputs/handoff/v22/A/g1/f5-date-a152-score.json",
+      "sources_seen": 360,
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "input_bindings": [
+        {
+          "index": 0,
+          "original_manifest_sha256": "b8cea46b00f719fafa848e706a2f3878d880e7de2a448d52b9f122abd60cfea8",
+          "bound_manifest_sha256": "6d16fc72c59f443f07de3edf325a3303c3969cb4f2a699c1b2fe9d92e0fcdffa",
+          "input_file_pins_unchanged": true
+        },
+        {
+          "index": 1,
+          "original_manifest_sha256": "182d0dd9ae55a8c7352d6fe60bc994e642cb7a2d35a09159f12c98bcdc85753e",
+          "bound_manifest_sha256": "a9a357353edfcdec9eebad1baa6183035b19a496567fe6a6240a5e84f3432574",
+          "input_file_pins_unchanged": true
+        }
+      ],
+      "cap_hours": 3.2,
+      "status": "CPU_BOUND_PROPOSAL_NOT_SEALED_NOT_AUTHORIZED_FOR_PUSH",
+      "requires": "D explicit date-enabled controller_freeze, fresh private dependency checks and shared-lock live admission",
+      "original_launch": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch",
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "outputs/handoff/v22/A/public-input-manifests-v1/p0-manifest.json",
+        "outputs/handoff/v22/A/public-input-manifests-v1/p1-public-input/manifest.json"
+      ]
+    },
+    {
+      "arm": "G1e",
+      "job": "v26a-g1e-first-public-01",
+      "plan": "outputs/handoff/v22/A/g1/early-public-drafts-v261/v26a-g1e-first-public-01/plan.proposed.json",
+      "plan_sha256": "ba46afe1c46be77ed515bd933d84c76b04e6c040b043ff06fc45f94289a4037a",
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "training_launch": "outputs/kaggle/v26a-g1e-pilot-04/launch",
+      "pilot_score": "outputs/handoff/v22/A/g1/g1e-pilot04-a152-score.json",
+      "parent_score": "outputs/handoff/v22/A/g1/f4-date-a152-score.json",
+      "sources_seen": 360,
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "input_bindings": [
+        {
+          "index": 0,
+          "original_manifest_sha256": "b8cea46b00f719fafa848e706a2f3878d880e7de2a448d52b9f122abd60cfea8",
+          "bound_manifest_sha256": "d9217d805a7aaea646470c74a0533c96735f4e7cd0d416e79ca2ca4506e0627a",
+          "input_file_pins_unchanged": true
+        },
+        {
+          "index": 1,
+          "original_manifest_sha256": "182d0dd9ae55a8c7352d6fe60bc994e642cb7a2d35a09159f12c98bcdc85753e",
+          "bound_manifest_sha256": "a1f1a68d4944da445d02090e949178ede4d86ad8bd31339031837b863f3a2f44",
+          "input_file_pins_unchanged": true
+        }
+      ],
+      "cap_hours": 3.2,
+      "status": "CPU_BOUND_PROPOSAL_NOT_SEALED_NOT_AUTHORIZED_FOR_PUSH",
+      "requires": "D explicit date-enabled controller_freeze, fresh private dependency checks and shared-lock live admission",
+      "original_launch": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch",
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "outputs/handoff/v22/A/public-input-manifests-v1/p0-manifest.json",
+        "outputs/handoff/v22/A/public-input-manifests-v1/p1-public-input/manifest.json"
+      ]
+    },
+    {
+      "arm": "G1f",
+      "job": "v26a-g1f-first-public-01",
+      "plan": "outputs/handoff/v22/A/g1/early-public-drafts-v261/v26a-g1f-first-public-01/plan.proposed.json",
+      "plan_sha256": "0605f060daecb7fe6c92b3a5f4ccba6d089bc66779c577db26a1b29c3977fcec",
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "training_launch": "outputs/kaggle/v26a-g1f-pilot-05/launch",
+      "pilot_score": "outputs/handoff/v22/A/g1/g1f-pilot05-a152-score.json",
+      "parent_score": "outputs/handoff/v22/A/g1/f4-date-a152-score.json",
+      "sources_seen": 352,
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "input_bindings": [
+        {
+          "index": 0,
+          "original_manifest_sha256": "b8cea46b00f719fafa848e706a2f3878d880e7de2a448d52b9f122abd60cfea8",
+          "bound_manifest_sha256": "807049a63c537e614122a30f8c1dadc3492dd5ac5edc63b2e0aba344698e1e7a",
+          "input_file_pins_unchanged": true
+        },
+        {
+          "index": 1,
+          "original_manifest_sha256": "182d0dd9ae55a8c7352d6fe60bc994e642cb7a2d35a09159f12c98bcdc85753e",
+          "bound_manifest_sha256": "724b3e316469c7b9e77588be7cde29adee4cc1d5de48c5df0d4427a961d291ae",
+          "input_file_pins_unchanged": true
+        }
+      ],
+      "cap_hours": 3.2,
+      "status": "CPU_BOUND_PROPOSAL_NOT_SEALED_NOT_AUTHORIZED_FOR_PUSH",
+      "requires": "D explicit date-enabled controller_freeze, fresh private dependency checks and shared-lock live admission",
+      "original_launch": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch",
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "outputs/handoff/v22/A/public-input-manifests-v1/p0-manifest.json",
+        "outputs/handoff/v22/A/public-input-manifests-v1/p1-public-input/manifest.json"
+      ]
+    }
+  ]
+}

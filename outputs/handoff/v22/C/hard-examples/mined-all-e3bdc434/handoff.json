@@ -1,0 +1,36 @@
+{
+  "path": "outputs/handoff/v22/C/hard-examples/mined-all-e3bdc434/hard-examples.jsonl",
+  "rows": 1339,
+  "sha256": "5d1d978cd76880e9494869a1bb80e4879df09b04c5e6a8ca36c7bb26270156b3",
+  "leak_check": "pass",
+  "time": "2026-11-14T16:15:36.880208+07:00",
+  "status": "READY_MEASURED_PARTIAL_FOUR_SHARDS",
+  "measurements": {
+    "expected": 5000,
+    "measured": 4867,
+    "failed": 1339,
+    "passed": 3528,
+    "unobserved": 133
+  },
+  "original_label_validation": {
+    "rows": 1339,
+    "accepted": 1339,
+    "rejected": 0
+  },
+  "manual_audit": "outputs/handoff/v22/C/hard-examples/mined-all-e3bdc434/manual-audit.json",
+  "manual_audit_sha256": "ceaf18bb7446e7b43a17626dcd720c71a65b168ec5a6524a40d4c027e11779a1",
+  "holdout_check": "outputs/handoff/v22/C/hard-examples/mined-all-e3bdc434/holdout-check.json",
+  "leak_receipt": "outputs/handoff/v22/C/hard-examples/mined-all-e3bdc434/leak-check.json",
+  "staging_receipt": "outputs/handoff/v22/C/hard-examples/mined-all-e3bdc434/receipt.json",
+  "manifest_sha256": "514f39a080921118c7bdfeebd6f847c3938df1839dbf4996c83abbc74e1f347c",
+  "outcomes_sha256": "e3bdc4344352ed9b1592120422d586c71cad979c93fd7cbcd32d2bf166fda8f4",
+  "supersedes": {
+    "path": "outputs/handoff/v22/C/hard-examples/mined-p01-328c603b/hard-examples.jsonl",
+    "rows": 669,
+    "sha256": "b2b6a497aabea09e81bda4eef8f56d1fafb4e9be9459d30ff9ab7e491306788c",
+    "previous_rows_preserved": true,
+    "new_rows": 670,
+    "combine_policy": "Replace the previous pack; do not concatenate overlapping packs."
+  },
+  "scope": "Original clean labels from pinned accepted synthetic training rows only. No predicted calls or unobserved rows are labels. All four shards have measured rows; 133 unobserved sources remain excluded. All 11 apps and 9 families retained. May be superseded by a later pinned result before the deadline."
+}

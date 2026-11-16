@@ -1,0 +1,37 @@
+{
+  "time": "2026-11-12T19:04:57.201249+07:00",
+  "method": "read-only source and retained spec inspection",
+  "inference_repeated": false,
+  "weights_loaded": false,
+  "source_sha256": {
+    "scripts/v20_g1_evaluate.py": "01d8129989539568e62ab7dfaeb4008391dd5d95f824dcfdde2400f842bb4949",
+    "scripts/v208_merge_probe.py": "743f75189b8b7ec320ceb37b133f40eaa4f991b0f393581d9a90cf40364d3b4d",
+    "scripts/wiseft_audio.py": "8b1703d589636b21d8008dec0995372dd485d81e372a30e91e2cd48943542ce8",
+    "scripts/v20_g0_cuda.py": "cd5cd48fb0453ce9926c71de75f8e209ed7950f184a60a257bfe7580f21dcea1",
+    "tests/test_v20_g1_transform.py": "abf7109159ef4ee4fa838f5de483d9db4402a863eb0ec7141a1bc086bc4ffa9e"
+  },
+  "specs": [
+    {
+      "job": "v21-i22-a050-a152-01",
+      "alpha": 0.5,
+      "inference_transform": "untied-merge-cache-i10"
+    },
+    {
+      "job": "v21-i22-a070-a152-01",
+      "alpha": 0.7,
+      "inference_transform": "untied-merge-cache-i10"
+    },
+    {
+      "job": "v21-c2-selected-a070-a152-01",
+      "alpha": 0.7,
+      "inference_transform": "untied-merge-cache-i10"
+    },
+    {
+      "job": "v21-r1-selected-a070-a152-01",
+      "alpha": 0.7,
+      "inference_transform": "untied-merge-cache-i10"
+    }
+  ],
+  "finding": "The Qwen3-2507 path sets PEFT LoRA scale to alpha before safe merge. The LoRA-only recipe has no saved full-rank trainable modules or biases. Thus the intended real-arithmetic weight is W_base+alpha*(lora_alpha/r)*B*A, the same delta interpolation as (1-alpha)*W_base+alpha*W_fitted. The head is explicitly untied before merging and input embeddings are hash checked.",
+  "limits": "Static audit; does not assert bitwise equality to interpolation of already rounded FP16 endpoints. The existing toy merged/unmerged parity test is retained, not rerun. No new accuracy measurement or gate."
+}

@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-11T01:24:56.391488+07:00",
+  "decision": "This can change whether the single G0-BUG post-fix A rerun can proceed.",
+  "status": "READY_FOR_SINGLE_POST_FIX_A_RERUN",
+  "regression": "Unfixed LoRA raises on an MPS-to-CPU shard boundary; enclosing alignment reproduces reference outputs and input/A/B gradients.",
+  "targeted_tests": 8,
+  "targeted_skips": 0,
+  "test_fixture_repair": "Use public get_peft_model; PEFT0.21 requires a config for its private Linear constructor.",
+  "evidence": [
+    ".worktrees/train/work/v20-g0-lora-device-targeted-fixed.log",
+    ".worktrees/train/work/v20-g0-lora-ruff.log"
+  ],
+  "two_T4_validation": "pending",
+  "full_tests": 1611,
+  "full_skipped": 32,
+  "ruff_files": 619,
+  "training_commit": "30a6dae"
+}

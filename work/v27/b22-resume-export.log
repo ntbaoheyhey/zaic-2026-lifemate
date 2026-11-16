@@ -1,0 +1,12 @@
+{"phase": "resume-start.json", "time": "2026-11-15T17:50:31.288846+07:00", "status": "RESUME_ARCHIVE_ONLY", "free_gib": 134.40157318115234}
+{"phase": "duplicate-reclamation.json", "time": "2026-11-15T17:50:31.289689+07:00", "status": "PASS", "free_gib": 130.400146484375}
+{"phase": "K1.json", "time": "2026-11-15T17:50:31.626536+07:00"}
+{"phase": "resume-failure.json", "time": "2026-11-15T17:52:43.477466+07:00", "status": "DIAGNOSIS_REQUIRED", "free_gib": 132.32011795043945}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/../../work/v27/resume-b22-export.py", line 128, in <module>
+    try: main()
+         ^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/../../work/v27/resume-b22-export.py", line 74, in main
+    assert save.wait() == 0 and check.returncode == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

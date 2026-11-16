@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/measure-final-public.py", line 189, in <module>
+    measure(args.job, args.checker, args.attempt)
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/measure-final-public.py", line 99, in measure
+    metadata_path = next(p for p in [launch / 'remote-metadata-v1.json', launch / 'attachment.private.json'] if p.exists())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

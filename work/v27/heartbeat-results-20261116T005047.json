@@ -1,0 +1,54 @@
+{
+  "time": "2026-11-16T00:50:47.561962+07:00",
+  "status": "CHECKED_METADATA_PRESERVING_STORAGE_AND_OWNED_REFRESH",
+  "snapshot": "work/v27/live-v279-A/20261116T004307/summary.json",
+  "snapshot_sha256": "85a8e4743b8b1cc6a33d2b2bd170cdd34bc34c9e1156347dc7e6385f4e8d8050",
+  "status_counts": {
+    "RUNNING": 10,
+    "QUEUED": 3
+  },
+  "selected_raw_progress": {
+    "S3": {
+      "checked": 2,
+      "total": 5,
+      "receipts": [
+        {
+          "job": "v27b-s3-p50-p1-02",
+          "receipt_sha256": "5e67ddb89aed3e1862c184d92c171110f93b53bab0eb00401d5c6f6893ab15e4"
+        },
+        {
+          "job": "v27b-s3-p30-p0-02",
+          "receipt_sha256": "02143bc820bda431776210bde24495654125cad7486b440cbf90937b7f5214ef"
+        }
+      ],
+      "registry_sha256": "91ee58d3d9c4d037ee1815371fa12508e602190dde74da024e8a52bb22c0b218"
+    },
+    "S2": {
+      "checked": 2,
+      "total": 5,
+      "receipts": [
+        {
+          "job": "v27b-s2pre-p30-p0-01",
+          "receipt_sha256": "13ade351fed2d96a1f899f05b98c0ad24a0d5c5dc660298e01f5465dda031f5a"
+        },
+        {
+          "job": "v27b-s2pre-p30-p1-01",
+          "receipt_sha256": "69e6bc61ffcef2c541e25c774cda370ea089f799745abef960782e6d2b08b531"
+        }
+      ],
+      "registry_sha256": "5f7a2be0917460112d9db205dec28785da7e43e736dec7d2153d062e6599e333"
+    }
+  },
+  "storage_checker": "outputs/handoff/v22/C/v27C-S2-ASR-storage-clone-v279.json",
+  "storage_checker_sha256": "f1baf7d7eaea7be6875db7f88b7042aa3ef0341960b35d270ffda0c6078bfff0",
+  "execution_sha256": "16f394c65489629b174a5cb87150322a9dd84780173b503a992e05313792eb99",
+  "observed_free_delta_gib": 2.876922607421875,
+  "disk_free_gib": 110.08333206176758,
+  "source_inference_changed": false,
+  "model_loaded": false,
+  "Docker_mutated": false,
+  "public_files_modified": false,
+  "final_llm_selected": false,
+  "image_approved": false,
+  "NOW_sha256": "3a54de3bc73ea34a2982e186d2a20f2bf2446e40a7804495ac6d057636421926"
+}

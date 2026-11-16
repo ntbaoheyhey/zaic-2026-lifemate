@@ -1,0 +1,97 @@
+[{"stream_name":"stderr","time":8.125752563,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.125852833,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.125863751,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.125866897,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.799149991,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.799185044,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.799191491,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.799196444,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":67.433147598,"data":"\rFetching 10 files:   0%|          | 0/10 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":67.527729403,"data":"\rFetching 10 files:   0%|          | 0/10 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":67.527780787,"data":"\n"}
+,{"stream_name":"stderr","time":67.527787146,"data":"\rFetching 10 files:   0%|          | 0/10 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":67.742317302,"data":"\rFetching 10 files:  10%|█         | 1/10 [00:00\u003c00:01,  4.63it/s]\rFetching 10 files:  10%|█         | 1/10 [00:00\u003c00:01,  4.63it/s]\n"}
+,{"stream_name":"stderr","time":96.450435453,"data":"\rFetching 10 files:  10%|█         | 1/10 [00:00\u003c00:01,  4.63it/s]\rFetching 10 files:  40%|████      | 4/10 [00:28\u003c00:46,  7.80s/it]\rFetching 10 files:  40%|████      | 4/10 [00:28\u003c00:46,  7.80s/it]\n"}
+,{"stream_name":"stderr","time":98.719414601,"data":"\rFetching 10 files:  40%|████      | 4/10 [00:28\u003c00:46,  7.80s/it]\rFetching 10 files:  50%|█████     | 5/10 [00:31\u003c00:31,  6.32s/it]\rFetching 10 files: 100%|██████████| 10/10 [00:31\u003c00:00,  3.14s/it]\n"}
+,{"stream_name":"stderr","time":98.923382108,"data":"\rFetching 10 files:  50%|█████     | 5/10 [00:31\u003c00:31,  6.32s/it]\rFetching 10 files: 100%|██████████| 10/10 [00:31\u003c00:00,  3.14s/it]\n"}
+,{"stream_name":"stderr","time":98.923404664,"data":"\n"}
+,{"stream_name":"stderr","time":98.923408724,"data":"\rFetching 10 files:  50%|█████     | 5/10 [00:31\u003c00:31,  6.32s/it]\rFetching 10 files: 100%|██████████| 10/10 [00:31\u003c00:00,  3.14s/it]\n"}
+,{"stream_name":"stderr","time":19874.305650063,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":19874.306811363,"data":"  File \"/kaggle/working/v22-worker.py\", line 228, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":19874.306847604,"data":"    main()\n"}
+,{"stream_name":"stderr","time":19874.306854341,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":19874.306859223,"data":"  File \"/kaggle/working/v22-worker.py\", line 224, in main\n"}
+,{"stream_name":"stderr","time":19874.306864064,"data":"    run(json.loads(args.plan.read_text()))\n"}
+,{"stream_name":"stderr","time":19874.30688115,"data":"    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.306884959,"data":"  File \"/kaggle/working/v22-worker.py\", line 177, in run\n"}
+,{"stream_name":"stderr","time":19874.306889942,"data":"    evaluator.wait(timeout=max(1, deadline - time.monotonic()))\n"}
+,{"stream_name":"stderr","time":19874.306911186,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.306914821,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1281, in wait\n"}
+,{"stream_name":"stderr","time":19874.306918274,"data":"    return self._wait(timeout=timeout)\n"}
+,{"stream_name":"stderr","time":19874.306921498,"data":"           ~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.306924724,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 2078, in _wait\n"}
+,{"stream_name":"stderr","time":19874.306928504,"data":"    raise TimeoutExpired(self.args, timeout)\n"}
+,{"stream_name":"stderr","time":19874.306933636,"data":"subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/kaggle/temp/v22a-f5-fri-seg01-r02/scripts/v22_evaluate.py', 'monitor', '--config', '/kaggle/temp/v22a-f5-fri-seg01-r02/config.json', '--work', '/kaggle/working/fit', '--seconds', '19738.662428139']' timed out after 395.35005353900124 seconds\n"}
+,{"stream_name":"stderr","time":19874.45429175,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":19874.454336316,"data":"  File \"/kaggle/working/v22-worker.py\", line 228, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":19874.454345062,"data":"    main()\n"}
+,{"stream_name":"stderr","time":19874.454348884,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":19874.454353476,"data":"  File \"/kaggle/working/v22-worker.py\", line 224, in main\n"}
+,{"stream_name":"stderr","time":19874.454358031,"data":"    run(json.loads(args.plan.read_text()))\n"}
+,{"stream_name":"stderr","time":19874.454362906,"data":"    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.454367306,"data":"  File \"/kaggle/working/v22-worker.py\", line 177, in run\n"}
+,{"stream_name":"stderr","time":19874.454371652,"data":"    evaluator.wait(timeout=max(1, deadline - time.monotonic()))\n"}
+,{"stream_name":"stderr","time":19874.454376543,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.454380424,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1281, in wait\n"}
+,{"stream_name":"stderr","time":19874.454384047,"data":"    return self._wait(timeout=timeout)\n"}
+,{"stream_name":"stderr","time":19874.45438751,"data":"           ~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.454391261,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 2078, in _wait\n"}
+,{"stream_name":"stderr","time":19874.454395137,"data":"    raise TimeoutExpired(self.args, timeout)\n"}
+,{"stream_name":"stderr","time":19874.454399969,"data":"subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/kaggle/temp/v22a-f5-fri-seg01-r02/scripts/v22_evaluate.py', 'monitor', '--config', '/kaggle/temp/v22a-f5-fri-seg01-r02/config.json', '--work', '/kaggle/working/fit', '--seconds', '19738.662428139']' timed out after 395.35005353900124 seconds\n"}
+,{"stream_name":"stderr","time":19874.454406666,"data":"\n"}
+,{"stream_name":"stderr","time":19874.454410344,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":19874.454414812,"data":"  File \"/kaggle/working/v22-worker.py\", line 228, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":19874.454418614,"data":"    main()\n"}
+,{"stream_name":"stderr","time":19874.454422353,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":19874.454437689,"data":"  File \"/kaggle/working/v22-worker.py\", line 224, in main\n"}
+,{"stream_name":"stderr","time":19874.454442268,"data":"    run(json.loads(args.plan.read_text()))\n"}
+,{"stream_name":"stderr","time":19874.454445933,"data":"    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.454450347,"data":"  File \"/kaggle/working/v22-worker.py\", line 177, in run\n"}
+,{"stream_name":"stderr","time":19874.45445428,"data":"    evaluator.wait(timeout=max(1, deadline - time.monotonic()))\n"}
+,{"stream_name":"stderr","time":19874.454458289,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.454462339,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1281, in wait\n"}
+,{"stream_name":"stderr","time":19874.454466489,"data":"    return self._wait(timeout=timeout)\n"}
+,{"stream_name":"stderr","time":19874.454470494,"data":"           ~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.45448017,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 2078, in _wait\n"}
+,{"stream_name":"stderr","time":19874.454484823,"data":"    raise TimeoutExpired(self.args, timeout)\n"}
+,{"stream_name":"stderr","time":19874.454489076,"data":"subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/kaggle/temp/v22a-f5-fri-seg01-r02/scripts/v22_evaluate.py', 'monitor', '--config', '/kaggle/temp/v22a-f5-fri-seg01-r02/config.json', '--work', '/kaggle/working/fit', '--seconds', '19738.662428139']' timed out after 395.35005353900124 seconds\n"}
+,{"stream_name":"stderr","time":19874.784415754,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":19874.785285479,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":19874.785313008,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=19942)\n"}
+,{"stream_name":"stderr","time":19874.785320328,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.785325226,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":19874.785329154,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":19874.785332559,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":19874.78533592,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":19874.785339771,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":19874.785343607,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":19874.785347635,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":19874.785351191,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":19874.785355087,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":19874.785358291,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":19874.785362003,"data":"/tmp/ipykernel_22/3491590716.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":19874.785365679,"data":"     54  code=124\n"}
+,{"stream_name":"stderr","time":19874.785379247,"data":"     55 Path('/kaggle/working/wall-result.json').write_text(json.dumps({'exit_code':code,'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':19942}))\n"}
+,{"stream_name":"stderr","time":19874.785383489,"data":"---\u003e 56 if code:raise RuntimeError('Preserve partial v22 evidence')\n"}
+,{"stream_name":"stderr","time":19874.785387253,"data":"\n"}
+,{"stream_name":"stderr","time":19874.785390593,"data":"RuntimeError: Preserve partial v22 evidence\n"}
+,{"stream_name":"stderr","time":19874.785396834,"data":"\n"}
+,{"stream_name":"stderr","time":19877.48144759,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":19877.481491758,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":19877.708044791,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":19877.708097715,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":19878.554792901,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":19878.641342418,"data":"[NbConvertApp] Writing 8531 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":19881.440458295,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":19882.238032268,"data":"[NbConvertApp] Writing 292397 bytes to __results__.html\n"}
+]

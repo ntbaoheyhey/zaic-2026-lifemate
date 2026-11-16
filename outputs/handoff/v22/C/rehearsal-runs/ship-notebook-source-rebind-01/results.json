@@ -1,0 +1,246 @@
+[
+  {
+    "case": "notebook-parity",
+    "checks": {
+      "one_line_per_input": true,
+      "same_order": true,
+      "one_environment_each": true,
+      "state_hashes_present": true,
+      "kit_replay_hash_matches": true,
+      "scripted_action_preserved": true,
+      "semantic_byte_equality": true,
+      "source_unchanged_during_case": true
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory.",
+      "Source override is an unsealed CPU check, not frozen-source qualification."
+    ],
+    "catalog_bytes": 113964,
+    "input_rows": 2,
+    "source_verified": false,
+    "source_mode": "live_source_with_verified_old_context_settings",
+    "runtime_from_split": true,
+    "wall_seconds": 0.9279506249877159,
+    "result": {
+      "status": "complete",
+      "samples": 2,
+      "cpu_smoke": false,
+      "watchdog_seconds": 30,
+      "model_load_seconds": [
+        0.4766511670022737
+      ]
+    },
+    "output_rows": 2,
+    "predictions": [
+      {
+        "id": "rehearsal_0000",
+        "tool_calls": [
+          {
+            "name": "notes.create",
+            "arguments": {
+              "content": "Rehearsal note."
+            }
+          }
+        ],
+        "state_hash": "5658751ad7c49346683c9d4c6e046d7c1beebb41cc572ff9b6d004dbf3fa124e",
+        "time": 373
+      },
+      {
+        "id": "rehearsal_0001",
+        "tool_calls": [
+          {
+            "name": "notes.create",
+            "arguments": {
+              "content": "Rehearsal note."
+            }
+          }
+        ],
+        "state_hash": "5658751ad7c49346683c9d4c6e046d7c1beebb41cc572ff9b6d004dbf3fa124e",
+        "time": 3
+      }
+    ],
+    "trace_summary": [
+      {
+        "id": "rehearsal_0000",
+        "elapsed_seconds": 0.37329983297968283,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "<tool_call>{\"name\": \"notes.create\", \"arguments\": {\"content\": \"Rehearsal note.\"}}</tool_call>",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "proposal_index": 0,
+            "executed": {
+              "name": "notes.create",
+              "arguments": {
+                "content": "Rehearsal note."
+              }
+            },
+            "result": {
+              "ok": true,
+              "id": "note_01",
+              "item": {
+                "id": "note_01",
+                "title": "",
+                "content": "Rehearsal note."
+              }
+            }
+          },
+          {
+            "step": 1,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": null,
+        "c_context_truncations": null
+      },
+      {
+        "id": "rehearsal_0001",
+        "elapsed_seconds": 0.0035108340089209378,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "<tool_call>{\"name\": \"notes.create\", \"arguments\": {\"content\": \"Rehearsal note.\"}}</tool_call>",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "proposal_index": 0,
+            "executed": {
+              "name": "notes.create",
+              "arguments": {
+                "content": "Rehearsal note."
+              }
+            },
+            "result": {
+              "ok": true,
+              "id": "note_01",
+              "item": {
+                "id": "note_01",
+                "title": "",
+                "content": "Rehearsal note."
+              }
+            }
+          },
+          {
+            "step": 1,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": null,
+        "c_context_truncations": null
+      }
+    ],
+    "shell_dispatch": "#!/bin/sh\nset -eu\nexec python /code/package/scripts/v22_release_entrypoint.py \"$@\"",
+    "parent_audit": {
+      "network_attempts": [],
+      "forbidden_writes": [],
+      "state_opens": [
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        }
+      ]
+    },
+    "imported_source_sha256": {
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+      "scripts/submission_runtime.py": "4ebf3493eccc671e66b967b0808d6a66d95110e23a82431de7cead582de58c5f",
+      "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+      "scripts/submission_entrypoint.py": "40e8ba0bfcc937f6a8d1d6f666f57abcdb0bc6573b237040740ac3fad949c07b",
+      "scripts/v20_train_core.py": "fd5c35fad5493af9628ca0a6824fb3f7b486bcc18e4c6d79ba0313282bb5ec44",
+      "scripts/v20_g0_cuda.py": "cd5cd48fb0453ce9926c71de75f8e209ed7950f184a60a257bfe7580f21dcea1",
+      "scripts/v20_g1_evaluate.py": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scripts/v21_release.py": "4f981d42f9d9e79adfd73dcebcb81694fcc258c5bd5387a3db13fb32e3fed1fe",
+      "scripts/v22_release_runtime.py": "670250c14623281db433dd22974a30f8f403ab361b947aad2eb68449bc80a6ca",
+      "scripts/v22_release_entrypoint.py": "7c032abbc6027bf83840e8db48cc151add237b16022c8630a2af3428dbe574ab",
+      "scripts/v21_offline_guard.py": "0f1292879b0435daf3c053f2863e5120367b8f275003ed53a2ccb401c4db903d"
+    },
+    "peak_rss_bytes": 213827584,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case notebook-parity --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/ship-notebook-source-rebind-01/notebook-parity/fixture.json",
+    "pass": true
+  }
+]

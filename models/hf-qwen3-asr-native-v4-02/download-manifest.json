@@ -1,0 +1,39 @@
+{
+  "repo_id": "Qwen/Qwen3-ASR-0.6B",
+  "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+  "base_parameter_count": 938008576,
+  "license": "Apache-2.0",
+  "conversion": "original-ASR-to-native-Transformers-v1",
+  "converter_sha256": "7e941879c62b5d391f8af953fb1fac211ac464d6abb8429f7a7afbe0e0127da7",
+  "source_sha256": {
+    "model.safetensors": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea",
+    "download-manifest.json": "bf1b544d3a71d77b83255d0a3a3ccc22ca04d476eabc2507fe12a114f53fc77a",
+    "tokenizer_config.json": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c",
+    "chat_template.json": "75a8cfca24f00de72d796fbfed6858fc9614ef3dabd8696684cc3bc03a9c58ff",
+    "config.json": "76d3ae4601ce939830b2517f4a6cadb86cc51316c3900af6b020b051c21a478c",
+    "generation_config.json": "1da527824d81e07118facff437e03f2e24a23311e3bdeb2368973fe77e5f275c",
+    "README.md": "5058416891bc47a2051557765997e8c42f8eb78a0e33c3e775bd17d4b0ba4d50",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "preprocessor_config.json": "45e120a4eda2c20c5d7f2ea9354e63536bf35e27aa573fb7cdf78017b378770d"
+  },
+  "files_sha256": {
+    "model.safetensors": "8188b109fdfafa2801bebe4910bd1dd48c5dc094b140ca360077f923fec0fcb3",
+    "tokenizer_config.json": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c",
+    "chat_template.json": "75a8cfca24f00de72d796fbfed6858fc9614ef3dabd8696684cc3bc03a9c58ff",
+    "config.json": "36be3d4034657fa1071b1d25f20c8e23c13c0e78043aa9ccc942b4b4d252f06d",
+    "generation_config.json": "1da527824d81e07118facff437e03f2e24a23311e3bdeb2368973fe77e5f275c",
+    "README.md": "5058416891bc47a2051557765997e8c42f8eb78a0e33c3e775bd17d4b0ba4d50",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "preprocessor_config.json": "294249a1496e518fd28186dfab41a6d868e3bb2ac47e799bb72fd60b79ea791d"
+  },
+  "tensor_elements_conservative": 938008576,
+  "byte_preservation": {
+    "payload_sha256": "57e9b6e4fa35eb9729b8f95f4afe1b8bdcfd5dd398ca5eca284d5cdf70dca260",
+    "tensor_count": 612,
+    "tied_values_equal": true
+  },
+  "cuda_verified": false,
+  "note": "Names/config only; no retraining, dtype change or tensor deletion. Audio CUDA parity remains required."
+}

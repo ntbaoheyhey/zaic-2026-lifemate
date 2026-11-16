@@ -1,0 +1,14 @@
+# v25 follow-up for lane C (paste into the running C session)
+
+From the user, Sat 14/11/2026 ≈ 16:00 VN. The same changes are already edited into `research/lifemate/codex-v24-C.md` (header "v25 merged"); re-read that file once now. Your current steps continue unchanged. Reasoning: `research/lifemate/kiem-chung-huong-rl-v25.md`.
+
+1. **A fourth lane D exists** (`research/lifemate/codex-v25-D.md`): per-tool documentation in the prompt ("tool cards": a JSON file merged into tool descriptions, option `tool_cards`, default off) and self-training on ToolEnv rewards. D reads your generator, fixtures and banks (read only) and answers through `D2C.json`; you answer in `C2D.json`.
+2. **New step C26: leak and quality review for D (each request ≤ 45 min, ahead of everything except a `crash` finding).**
+   - `D2C.json → cards_review_request` (cards file + sha256): run `scripts/c_check_no_public_leak.py` on it; confirm no card text, example or word comes from public/private requests, transcripts, audio, environment states, our public predictions or anything under `C/analysis-public/` (allowed sources: the two tool catalogs, ToolEnv behaviour on invented fixtures, train labels); every example call passes the kit validator; spot-read 20 cards for statements that contradict the schema or the tool's real behaviour on your fixtures. Verdict `C2D.json → cards_review` = `{file, sha256, verdict: "pass" | "fail", reasons[], time}`.
+   - `D2C.json → data_review_request` (a training pack built from sampled trajectories): same leak checks as a synthetic batch, 20-row audit; verdict in `C2D.json → data_review`.
+   - A cards file or pack without your "pass" gets no portal slot (A enforces it), so answer fast.
+3. **Hard examples:** when you deliver the hard-example pack to A, write the same entry to `C2D.json → hard_examples`.
+4. **Rehearsal cases added to C21** (run on D's function now via your harness, and again on B's source once B integrates the hook, expected Sunday afternoon): (a) cards file absent or option off → output identical to the no-cards run; (b) a tool whose name has a card but whose schema differs → the organisers' description is used, no crash; (c) a tool with no card → unchanged behaviour; (d) cards push a sample beyond 16,384 tokens → cards are dropped first, nothing else lost, no crash.
+5. **C22 diffs:** for D's public files compare against the BEST file **and** against the no-cards twin D names in `PUBLIC.md`; report the split "installs a new app" vs "old apps only" (cards are aimed at the first group).
+6. **Dossier (C24):** if `final_llm` uses cards or D's data, add how the cards were written and the sampling/filtering recipe from `D2C.json → dossier_inputs`, with their leak receipts in `NO-TEST-DATA.md`.
+7. **Priority.** The target stays > 90. When polish and a chance of a higher score conflict, take the chance; your floors are the leak rule and the GO / NO-GO honesty on each tar.

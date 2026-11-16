@@ -1,0 +1,47 @@
+{
+  "repo_id": "Qwen/Qwen3-ASR-0.6B",
+  "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+  "base_parameter_count": 938008576,
+  "license": "Apache-2.0",
+  "conversion": {
+    "kind": "fine-tuned-ASR-conversion",
+    "status": "completed",
+    "created": "2026-11-04T04:23:28+07:00",
+    "commit": "35b922a745e7c39399c93cf18024aa6f696f8fe5",
+    "source": "models/v7-b-asr2-fp16-01",
+    "output": "models/v7-b-asr2-8bit-01",
+    "base_model": "Qwen/Qwen3-ASR-0.6B",
+    "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+    "license": "Apache-2.0",
+    "release_date": "2026-01-28",
+    "source_run_sha256": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+    "source_sha256": {
+      "model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+      "tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+      "config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+      "tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+      "processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+      "generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+      "chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d"
+    },
+    "source_tensor_elements": 782426112,
+    "adapter_sha256": "838c22821796db8ae1b28a3408be05b70b71aa8a5d26e43189e932beec883e63",
+    "method": "Restore original tensor names without changing payload; mlx_audio.convert, bf16, standard sanitize; optional control-matched affine 8-bit.",
+    "quality_measured": false,
+    "restored_payload_sha256": "d970370d838e711c0465dfa297968dee47c670e9ab718598667029ee23a71b5b",
+    "completed": "2026-11-04T04:23:33+07:00",
+    "output_tensor_elements": 782426112,
+    "conservative_total": 5471715840,
+    "output_sha256": {
+      "model.safetensors": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+      "tokenizer_config.json": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c",
+      "chat_template.json": "75a8cfca24f00de72d796fbfed6858fc9614ef3dabd8696684cc3bc03a9c58ff",
+      "config.json": "5d104a945fed08728ab010f12bf3ce5ab4d0794bba276d81bff5bd83ae9d2be0",
+      "generation_config.json": "1da527824d81e07118facff437e03f2e24a23311e3bdeb2368973fe77e5f275c",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "model.safetensors.index.json": "d6c53daf260d68b8f901044bbc331ed884d43cb01ee8efed330be74350f5fbfc",
+      "preprocessor_config.json": "45e120a4eda2c20c5d7f2ea9354e63536bf35e27aa573fb7cdf78017b378770d"
+    }
+  }
+}

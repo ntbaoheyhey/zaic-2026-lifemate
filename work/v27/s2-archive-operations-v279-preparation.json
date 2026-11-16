@@ -1,0 +1,143 @@
+{
+  "time": "2026-11-16T00:01:09.383454+07:00",
+  "status": "PREPARED_REQUIRE_SEPARATE_REVIEW",
+  "scripts": [
+    {
+      "source": "s3-vm-v279.py",
+      "source_sha256": "ce1f5b35334bd0ec2102de26807cd565d60b852f9ebc9356ae4de94f0051dda2",
+      "target": "s2-vm-v279.py",
+      "target_sha256": "94e19a13ad7cd59a1599bbf5722017a11ccbfb4f010c0b77694ddd542058cc01",
+      "common_changes_applied": [
+        "outputs/release/v27-s3",
+        "final-build-v278",
+        "lifemate-v27-s3-cpu3",
+        "S3"
+      ]
+    },
+    {
+      "source": "s3-cpu3-v279m.py",
+      "source_sha256": "184265baa8feb8f8d7b680f213db4bc13a8bfff67d2022dbb68c0c51c150613a",
+      "target": "s2-cpu3-v279.py",
+      "target_sha256": "d9c03a02876d56f78f03dda20aef12a01a485da1b62ed5c8c0110f448c054ef9",
+      "common_changes_applied": [
+        "outputs/release/v27-s3",
+        "context-v278",
+        "final-build-v278",
+        "lifemate-v27-s3-cpu3"
+      ]
+    },
+    {
+      "source": "s3-smoke-driver-v279m.py",
+      "source_sha256": "8674be91243764edfad38c3e2e9c9962866947c3a2f026d350ab26017d614780",
+      "target": "s2-smoke-driver-v279.py",
+      "target_sha256": "c253504222953e18bcc62b42ab258027de541cc2d5d340d3d3bb3d5f9acdfe06",
+      "common_changes_applied": [
+        "outputs/release/v27-s3",
+        "v27C-S3",
+        "final-build-v278",
+        "final-output-contract-v278",
+        "s3-vm-v279.py",
+        "s3-cpu3-v279m.py"
+      ]
+    },
+    {
+      "source": "checker/s3-cpu3-v279.py",
+      "source_sha256": "478e34919969af1c83182ac85c616750129759037b1d1c595c1e718102be7b3f",
+      "target": "checker/s2-cpu3-v279.py",
+      "target_sha256": "632487998517b9412a6f0ebb4850358b5acfa60a516e8d2e0dec468b7882f4be",
+      "common_changes_applied": [
+        "outputs/release/v27-s3",
+        "v27C-S3",
+        "context-v278",
+        "final-build-v278",
+        "seal-v278",
+        "S3"
+      ]
+    },
+    {
+      "source": "export-s3-v279m.py",
+      "source_sha256": "da3aea64e37055217a7e9c256ca5807561f2c6b357650bc220f99fee77d64b5a",
+      "target": "export-s2-v279.py",
+      "target_sha256": "e6bab69481031cedcc607a1a878ff8c7d41ea1beb629d9fa9c9106a1ab47ad3c",
+      "common_changes_applied": [
+        "outputs/release/v27-s3",
+        "v27C-S3",
+        "context-v278",
+        "final-build-v278",
+        "final-output-contract-v278",
+        "zac2026_lifemate_v27_s3"
+      ]
+    },
+    {
+      "source": "checker/s3-tar-scan-v279.py",
+      "source_sha256": "665588b714f8117630b9e2c66ede87a56f57e873f737b892cee3e50a64c5c380",
+      "target": "checker/s2-tar-scan-v279.py",
+      "target_sha256": "2476a11013d7e86914f7e09565bfba085336a67fae8c6488230e98f48e6d6a84",
+      "common_changes_applied": [
+        "outputs/release/v27-s3",
+        "v27C-S3",
+        "context-v278",
+        "final-build-v278",
+        "seal-v278",
+        "S3"
+      ]
+    },
+    {
+      "source": "checker/s3-k3-import-v279.py",
+      "source_sha256": "7d7c3ee1d13671f521c8a62f1ccbd216f3bea976c57135ba890a746bfdf8be42",
+      "target": "checker/s2-k3-import-v279.py",
+      "target_sha256": "08fad498e18d11d50addca3b53827f1178d0dea4b886c312cb5a1675af54be58",
+      "common_changes_applied": [
+        "outputs/release/v27-s3",
+        "v27C-S3",
+        "final-build-v278",
+        "final-output-contract-v278",
+        "S3"
+      ]
+    },
+    {
+      "source": "checker/s3-static-v279.py",
+      "source_sha256": "06e6cd375508a6c8222dee5462c6a7a4e153b4abdab862b9d8cdae7b9fa1edef",
+      "target": "checker/s2-static-v279.py",
+      "target_sha256": "5a650f50b4fd03567078cf6cdf297c618dd50f87c1e64190ce796bf386357f6b",
+      "common_changes_applied": [
+        "outputs/release/v27-s3",
+        "v27C-S3",
+        "context-v278",
+        "final-build-v278",
+        "seal-v278",
+        "S3"
+      ]
+    },
+    {
+      "source": "checker/s3-content-v279.py",
+      "source_sha256": "51b29c95d107b457a3ea9e5cb8030abc958b880ee98422e9244864f21689f636",
+      "target": "checker/s2-content-v279.py",
+      "target_sha256": "9dacb6d921285e49d6169390334bfc20b085adfe2c440da3c4bb199d10acf6b0",
+      "common_changes_applied": [
+        "outputs/release/v27-s3",
+        "v27C-S3",
+        "context-v278",
+        "S3"
+      ]
+    },
+    {
+      "source": "checker/s3-final-v279r.py",
+      "source_sha256": "969b48baf2a902e42051474891e9be6b926134393011717b8cb738de08c11fdc",
+      "target": "checker/s2-final-v279.py",
+      "target_sha256": "18021f37078040f2d258a13ed3862aededb189b8e9b9350387edef6a03c3adaf",
+      "common_changes_applied": [
+        "outputs/release/v27-s3",
+        "v27C-S3",
+        "context-v278",
+        "final-build-v278",
+        "seal-v278",
+        "final-output-contract-v278",
+        "S3"
+      ]
+    }
+  ],
+  "image_approved": false,
+  "model_loaded": false,
+  "source_changed": false
+}

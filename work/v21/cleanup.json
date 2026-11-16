@@ -1,0 +1,39 @@
+{
+  "time": "2026-11-12T14:27:48.463600+07:00",
+  "free_before_gib": 115.16993713378906,
+  "free_after_gib": 122.36845016479492,
+  "removed_logical_gib": 7.198307768441737,
+  "items": [
+    {
+      "path": "outputs/model-research/PhoWhisper-medium/model.safetensors",
+      "bytes": 3055544280,
+      "sha256": "c6c2863b971d4e53d62c4e96cf6bb77083c088db96a51f43272abb0a54cf884e",
+      "deleted_at": "2026-11-12T14:27:45.526692+07:00",
+      "session": "V21",
+      "reason": "Closed v20 ASR screen; pinned recovery preserved; keep ASR2 and Zipformer noise source",
+      "restore": "hf download vinai/PhoWhisper-medium pytorch_model.bin --revision 55a7e3eb6c906de891f8f06a107754427dd3be79 --local-dir outputs/model-research/PhoWhisper-medium; outputs/handoff/v17/phoasr-venv/bin/python outputs/handoff/v17/restore_phowhisper_format.py"
+    },
+    {
+      "path": "outputs/model-research/PhoWhisper-medium/pytorch_model.bin",
+      "bytes": 3055754969,
+      "sha256": "699b8650035692ceb72db1d24c2879654e1cf9fa2d422a3bb14ac990b5141c59",
+      "deleted_at": "2026-11-12T14:27:47.410005+07:00",
+      "session": "V21",
+      "reason": "Closed v20 ASR screen; pinned recovery preserved; keep ASR2 and Zipformer noise source",
+      "restore": "hf download vinai/PhoWhisper-medium pytorch_model.bin --revision 55a7e3eb6c906de891f8f06a107754427dd3be79 --local-dir outputs/model-research/PhoWhisper-medium"
+    },
+    {
+      "path": "outputs/model-research/whisper-large-v3-turbo/model.safetensors",
+      "bytes": 1617824864,
+      "sha256": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+      "deleted_at": "2026-11-12T14:27:48.443188+07:00",
+      "session": "V21",
+      "reason": "Closed v20 ASR screen; pinned recovery preserved; keep ASR2 and Zipformer noise source",
+      "restore": "hf download openai/whisper-large-v3-turbo --revision 41f01f3fe87f28c78e2fbf8b568835947dd65ed9 --local-dir outputs/model-research/whisper-large-v3-turbo; required sha256 542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1"
+    }
+  ],
+  "canonical_models_touched": false,
+  "zipformer_retained": true,
+  "solution1_touched": false,
+  "freed_gib": 7.198513031005859
+}

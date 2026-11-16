@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/s1b-smoke-driver.py", line 9, in <module>
+    run('cpu-vm-prepare.log',[sys.executable,'work/v27/s1b-vm.py','prepare'])
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/s1b-smoke-driver.py", line 6, in run
+    with (out/name).open('x') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,env=env,check=True)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/bao/Documents/ChatGPT/zaic/.venv/bin/python', 'work/v27/s1b-vm.py', 'prepare']' returned non-zero exit status 1.

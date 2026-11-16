@@ -1,0 +1,28 @@
+{
+  "archive": "outputs/release/v24-solution1-c21-013/zac2026_lifemate_v24_s1.tar.gz",
+  "os": "linux",
+  "architecture": "amd64",
+  "cmd": [
+    "bash",
+    "/code/predict.sh"
+  ],
+  "entrypoint": null,
+  "workdir": "/code",
+  "layers": 28,
+  "code_entry": [
+    "symlink",
+    "/opt/lifemate"
+  ],
+  "fs_entries": 55584,
+  "errors": [
+    "/code is not a real directory: ('symlink', '/opt/lifemate')",
+    "/code is a symlink -> /opt/lifemate (portal does not resolve it)",
+    "/code is a symlink -> /opt/lifemate (portal does not resolve it)",
+    "/code is a symlink -> /opt/lifemate (portal does not resolve it)",
+    "/code is a symlink -> /opt/lifemate (portal does not resolve it)",
+    "absolute symlink /code -> /opt/lifemate"
+  ],
+  "warnings": [],
+  "seconds": 43.9,
+  "verdict": "FAIL"
+}

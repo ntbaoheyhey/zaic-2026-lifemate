@@ -1,0 +1,54 @@
+{
+  "time": "2026-11-15T03:58:32.747476+07:00",
+  "status": "BOTH_SUBMITTED",
+  "authorization": "USER-APPROVED v26-D D3",
+  "trigger": "All-flags cap3 slow54 minus baseline38 =16 >10",
+  "jobs": [
+    {
+      "job": "v26d-f4-a152-all-cap1-01",
+      "account": "acc17",
+      "status": "running",
+      "last_remote_status": "QUEUED",
+      "last_verified_at": "2026-11-15T03:56:15.300342+07:00",
+      "submitted_at": "2026-11-15T03:53:05.800554+07:00",
+      "expected_end": "2026-11-15T05:23:03.948641+07:00",
+      "next_status_after": "2026-11-15T04:08:05.800609+07:00",
+      "private": true,
+      "organizer_group_shared": true,
+      "attachments_verified": true,
+      "admission_quota_hours": 17.751632415833335,
+      "concurrent_jobs_at_admission": [],
+      "inventory_sha256": "1a6f3d689a08f186ab7965b0f3d2efafa5ffe2bbb7caec77051fb9a1d6ab9369",
+      "plan_sha256": "1129f3ac486a518c1118983b230e8e27382aee92a7b611d3f0ba773b50411fc1"
+    },
+    {
+      "job": "v26d-f4-public-all-cap1-01",
+      "account": "acc17",
+      "status": "running",
+      "submitted_at": "2026-11-15T03:56:47.298485+07:00",
+      "expected_end": "2026-11-15T07:08:45.417463+07:00",
+      "next_status_after": "2026-11-15T04:11:47.298542+07:00",
+      "private": true,
+      "organizer_group_shared": true,
+      "attachments_verified": true,
+      "admission_quota_hours": 17.69010302138889,
+      "concurrent_jobs_at_admission": [
+        "v26d-f4-a152-all-cap1-01"
+      ],
+      "inventory_sha256": "dcce6cc20a32ef57c76b1a4c386fe3ca495fe39b64d83b05b12a21edfab25ff3",
+      "plan_sha256": "8a93ded89fd351effb1c7ad69ae84fa6215b43b1d9e175dc45301799c1da9144"
+    }
+  ],
+  "candidate_A152_job": "v26d-f4-a152-all-cap1-01",
+  "public_job": "v26d-f4-public-all-cap1-01",
+  "control_A152_job": "v26d-f4-a152-off-01",
+  "max_recovery_calls": 1,
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "scientific_change_from_cap3": "max_recovery_calls:3->1",
+  "all_other_weights_ASR_flags_source_unchanged": true,
+  "cap3_A152_failure_waived": false,
+  "cap1_A152_measured": false,
+  "cap1_public_gates_measured": false,
+  "delivered": false,
+  "finish_by": "2026-11-15T10:00:00+07:00"
+}

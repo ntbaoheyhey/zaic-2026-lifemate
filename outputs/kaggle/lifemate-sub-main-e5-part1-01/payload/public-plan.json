@@ -1,0 +1,33 @@
+{
+  "job_id": "lifemate-sub-main-e5-part1-01",
+  "best_id": "sub-main-e5-01-user-request-not-BEST",
+  "trial_authorization": {
+    "user_approved": true,
+    "request_id": "user-main-ft-submission-01",
+    "scope": "public5-then-three-shards",
+    "promote_best": false
+  },
+  "quality_gate_passed": false,
+  "backend": {
+    "entrypoint": "scripts/cuda_exact_cache.py",
+    "cuda_attention": "memory-efficient",
+    "cuda_dtype": null,
+    "requirements": [
+      "flash-linear-attention==0.6.0",
+      "fla-core==0.6.0"
+    ],
+    "gate_run_fingerprint": "b7d096f01075e5d9b532eaab9a597a6b1ab41617463a8d267e0b4192dce8e138"
+  },
+  "selection": {
+    "part": "0",
+    "index": 0,
+    "count": 3,
+    "samples": 211,
+    "selection_sha256": "19127e66852e3d44e1b2e617ff682dc2bd7ae6d148f46b5e5aabb0948cad489f",
+    "dataset_sha256": "2c78b2cdf700f51f1266800102858fd4583553e00faf278fe6cd73017f92b040",
+    "original_dataset_sha256": "6274f4ff32ab03c33350029a0672a67884209b7d97f66e80181e446dd955f604"
+  },
+  "smoke_only": false,
+  "smoke_samples": 5,
+  "disclaimer": "Main checkpoint000200 + ASR2 + E5: chưa được đánh giá trên dev-A Kaggle; submission theo yêu cầu trực tiếp người dùng, không phải BEST."
+}

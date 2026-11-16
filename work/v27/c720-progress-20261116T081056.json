@@ -1,0 +1,30 @@
+{
+  "time": "2026-11-16T08:10:56.431682+07:00",
+  "candidate_job": "v27lb-g1d-c720-public-01",
+  "public_score": 58.33,
+  "public_sha256": "599446b34353a7a5a9941e9ddd232b9e497baad6d548b01a33637f4c50c6718a",
+  "checkpoint": "v26a-g1d-final-01/fit/checkpoints/c00000720",
+  "stage": "C720_INTAKE_SOURCE_GO_DOSSIER_AND_EXPORT_PENDING",
+  "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+  "source_release_sha256": "6099bf54c6e58f6e5738a39274e74398e0b7b74d3106fa06900818d83dfdbd73",
+  "proofs": {
+    "intake": {
+      "path": "outputs/handoff/v22/C/v27C-c720-intake-v279.json",
+      "sha256": "68f89f74b70b73af9d4976582cc002336c17cefa05a8cba62b5426125ba3e136",
+      "scope": "Rolling c720 candidate binding and lightweight preparation only; no export-result, local tensor, GPU-launch, parity, image or final-selection approval."
+    },
+    "source": {
+      "path": "outputs/handoff/v22/C/v27C-c720-source-v279.json",
+      "sha256": "047a1383866a2cf3a451877c15a5ecbe4da36753b570a314b7e1e17ff7e15b6a",
+      "scope": "Unchanged VK2 source/config and candidate transport only; no bound exported models, launch plans, parity or image approval."
+    }
+  },
+  "export_job": "v27lb-g1d-c720-merge-01",
+  "export_status_reported_by_B": "RUNNING",
+  "export_status_observed_at": "2026-11-16T07:59:44.168350+07:00",
+  "models_downloaded": false,
+  "parity_approved": false,
+  "image_approved": false,
+  "final_llm_selected": false,
+  "next": "Complete c720 reproduction; await B export GO, verify local weights and storage, prepare and check new parity jobs before one launch."
+}

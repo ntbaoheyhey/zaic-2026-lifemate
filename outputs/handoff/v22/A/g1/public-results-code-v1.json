@@ -1,0 +1,24 @@
+{
+  "time": "2026-11-15T04:32:48.820128+07:00",
+  "status": "CPU_VERIFIED_MERGED_AWAIT_G1_CHECKPOINT_AND_D_REFERENCE",
+  "training_commit": "5c77b7a4",
+  "merge_commit": "9e459795a9fab539a0cc1d579523120d8cfb8868",
+  "source_sha256": {
+    "scripts/v26a_public_results.py": "328a0da31e01c9a4eadf07727d12d55d979238395b1ff6f9787da6f617e3a26a",
+    "tests/test_v26a_public_results.py": "218073e4efdfe382d85b99a3c1ba70344bfddb1b974223fa08d3173986e506f3"
+  },
+  "targeted_tests": 8,
+  "full_suite_tests": 2105,
+  "skipped": 49,
+  "full_suite_seconds": 121.811,
+  "ruff_files": 848,
+  "full_suite_log": "outputs/handoff/v22/A/g1/public-results-full-tests.log",
+  "real_receipt_smoke": "PASS: read-only complete public_evidence check on retained v26d-f4-public-all-02; no new predictions or score",
+  "rank_order": [
+    "empty_then_ask ascending",
+    "read_only_stops ascending",
+    "exact final A152 descending; mid explicitly uses its passed pilot"
+  ],
+  "reference_requirement": "D explicitly selects F4-c6188+matching flags/code/ASR job and exact assembled file/hash",
+  "actual_G1_public_files": 0
+}

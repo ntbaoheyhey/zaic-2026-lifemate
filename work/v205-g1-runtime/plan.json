@@ -1,0 +1,13 @@
+{
+  "time": "2026-11-11T08:47:24.202967+07:00",
+  "decision": "This can change immediate G1 launch readiness once B03 passes and measured throughput fits.",
+  "cause": "Existing v20_g0_cuda.train hardcodes100 sources and15epochs and saves only final adapter.",
+  "action": "Reuse tested optimizer/device code with explicit phase/recipe validation;G1 full frozen3267-row input,2or3epochs,epoch checkpoints.",
+  "authorization": "DECIDED v20.5",
+  "training_launch_authorized": false,
+  "requires": "Fixed G0 pass;throughput <=11h;long run <=12h;private inputs;clean H150/A152 ancestry",
+  "evidence": [
+    "scripts/v20_g0_cuda.py",
+    "outputs/handoff/v20/g1-manifest-01/manifest.json"
+  ]
+}

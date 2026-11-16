@@ -1,0 +1,41 @@
+{
+  "time": "2026-11-12T04:06:30.044472+07:00",
+  "decision": "Retain S1 STOP and all guard thresholds;do not infer a unique numerical-collapse cause from this loss rise. A separately registered warm-start/smaller-batch pilot may be justified after current arms are measured.",
+  "same_prefix_sources": 576,
+  "windows": [
+    {
+      "source_end": 200,
+      "s1_mean_loss": 0.6840221145029863,
+      "i13_mean_loss": 0.5130144421708064,
+      "s1_updates": 13,
+      "i13_updates": 195
+    },
+    {
+      "source_end": 400,
+      "s1_mean_loss": 0.21673352527956014,
+      "i13_mean_loss": 0.20364087656673746,
+      "s1_updates": 25,
+      "i13_updates": 395
+    },
+    {
+      "source_end": 576,
+      "s1_mean_loss": 0.2828552533284892,
+      "i13_mean_loss": 0.2689773452598001,
+      "s1_updates": 36,
+      "i13_updates": 571
+    }
+  ],
+  "retrospective_i13_loss_guard_in_batches16": {
+    "sources": 416,
+    "loss200": 0.2555372729255441,
+    "running_minimum": 0.20364087656673746,
+    "rise_percent": 25.484272722524402
+  },
+  "s1_stop_h20": 25.25,
+  "s1_stop_timeouts": 6,
+  "i13_terminal_h50": 61.86666666666668,
+  "i13_training_gate": "INCOMPLETE1546/1600",
+  "f1_fitted_updates": 595,
+  "caveat": "The retrospective loss rule does not estimate I13 H20 at that boundary;no saved checkpoint was re-evaluated and no current arm is authorized to ignore the guard. Different LR/batch prevent causal attribution.",
+  "gpu_hours": 0
+}

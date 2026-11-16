@@ -1,0 +1,51 @@
+{
+  "id": "v21-a035-best",
+  "status": "prepared-not-validated",
+  "best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19+W1-A035",
+  "best_snapshot_sha256": "74356141043fc5670c33ce5db094758b454974d296d433ff21efc6e149e10576",
+  "source_package_sha256": "e410cecb880ef033bcdaec1ce2504fb831ad96a77d36e249527639d1a4bb321e",
+  "package_sha256": "d38db7bda5aeafc2b8fdbc3bd94a7cf10d417a590f20025158b7eccb76c06121",
+  "backend": {
+    "entrypoint": "scripts/retrieval_submission_entrypoint.py",
+    "cuda_attention": "memory-efficient",
+    "cuda_dtype": "float16",
+    "requirements": [
+      "flash-linear-attention==0.6.0",
+      "fla-core==0.6.0"
+    ],
+    "gate_run_fingerprint": "16cd8904a53ef10c732910774876033a0f5b0d5a30308ae942aa0ab9a040239f",
+    "retrieval_arm": "main-mmr-quota"
+  },
+  "runtime": {
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "dtype": "float16",
+    "python_version": "3.13.16",
+    "packages": {
+      "transformers": "5.13.0",
+      "tokenizers": "0.22.2",
+      "accelerate": "1.12.0",
+      "numpy": "2.1.3",
+      "huggingface-hub": "1.10.1",
+      "flash-linear-attention": "0.6.0",
+      "fla-core": "0.6.0"
+    },
+    "seed": 2026,
+    "attention_backend": "memory-efficient",
+    "dtype_policy": "float16"
+  },
+  "runtime_parent_image": "lifemate-runtime:v21-qwen3-2507",
+  "runtime_parent_image_id": "sha256:57026284cce1d65140fb02e8bbf617a11bfd592c7031fc90244e9768f0ffca64",
+  "architecture": "linux/amd64",
+  "watchdog_seconds": 30,
+  "gpu_smoke_passed": false,
+  "gpu_docker_gate_passed": false,
+  "structural_smoke_passed": false,
+  "final_candidate": false,
+  "public_score": 32.65,
+  "a152_score": 35.093462823725964,
+  "bake_sha256": "62747183975ab35498352da4876bbe2e32ad03aa823c8fdb5abe74a205842405",
+  "created_at": "2026-11-12T20:27:36.814023+07:00",
+  "entrypoint_sha256": "53fbe434346c04ca0413a34ea7cf912052a0fbcc57225f9db37fe53b734af4e8"
+}

@@ -1,0 +1,37 @@
+{
+  "job_id": "v7-a-pub-asr2-trial-01",
+  "best_id": "C1+L3+E5+L5+ASR2",
+  "trial_authorization": {
+    "user_approved": true,
+    "scope": "single-ungated-public-trial",
+    "approved_at": "2026-11-04T06:54:47+07:00",
+    "job_id": "v7-a-pub-asr2-trial-01",
+    "reference_id": "v7-c-asr2-s20-01",
+    "reference_fingerprint": "b7d096f01075e5d9b532eaab9a597a6b1ab41617463a8d267e0b4192dce8e138",
+    "reference_report": "research/lifemate/v7-c-asr2-s20-01-summary.json",
+    "user_instruction": "T\u1ea1o b\u1ea3n submission th\u1eed tr\u00ean Kaggle, cho ph\u00e9p b\u1ecf gate hi\u1ec7n t\u1ea1i",
+    "quality_gate_waived": true,
+    "scope_note": "Only this private634 trial on acc3; retain exact ASR2/model/runtime/source and hard30s watchdog. No BEST or held-out changes."
+  },
+  "quality_gate_passed": false,
+  "backend": {
+    "entrypoint": "scripts/cuda_exact_cache.py",
+    "cuda_attention": "memory-efficient",
+    "cuda_dtype": null,
+    "requirements": [
+      "flash-linear-attention==0.6.0",
+      "fla-core==0.6.0"
+    ],
+    "gate_run_fingerprint": "b7d096f01075e5d9b532eaab9a597a6b1ab41617463a8d267e0b4192dce8e138"
+  },
+  "selection": {
+    "index": 0,
+    "count": 1,
+    "samples": 634,
+    "selection_sha256": "f2aa93b731816922c847729f42ca978bb9b4e9fe9b122c8f3da4a40dede7b243",
+    "dataset_sha256": "6274f4ff32ab03c33350029a0672a67884209b7d97f66e80181e446dd955f604",
+    "original_dataset_sha256": "6274f4ff32ab03c33350029a0672a67884209b7d97f66e80181e446dd955f604"
+  },
+  "smoke_only": false,
+  "smoke_samples": 5
+}

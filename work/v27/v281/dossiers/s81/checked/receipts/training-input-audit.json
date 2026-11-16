@@ -1,0 +1,462 @@
+{
+  "f5_pools": [
+    {
+      "pool": "GOLD_ALL",
+      "path": "outputs/handoff/v22/datasets-zipformer-01/GOLD_ALL/training.jsonl",
+      "sha256": "284f594cf04e347e4fb788ebc6e16b9bf16054a5f7df0cc63380e2cbc72fd5ed",
+      "rows": 1899,
+      "test_id_occurrences": 0,
+      "kinds": {
+        "gold": 1545,
+        "B1": 91,
+        "B6": 263
+      },
+      "provenance": "datasets-crossfit-01/datasets.json"
+    },
+    {
+      "pool": "NOISY_ALL",
+      "path": "outputs/handoff/v22/datasets-crossfit-01/NOISY_ALL/training.jsonl",
+      "sha256": "de39420bc81a3a70155cb1954b016e21a61690b6e7a4221838213353d97f182f",
+      "rows": 1545,
+      "test_id_occurrences": 0,
+      "kinds": {
+        "noisy": 1545
+      },
+      "provenance": "datasets-crossfit-01/datasets.json"
+    },
+    {
+      "pool": "REPLAY_PUBLIC",
+      "path": "outputs/handoff/v22/datasets-zipformer-01/REPLAY_PUBLIC/training.jsonl",
+      "sha256": "622a76b72175f6bb7aa084ec73469ab76eca6fb3b8cb2f53c0e942a16d6f5268",
+      "rows": 1854,
+      "test_id_occurrences": 0,
+      "kinds": {
+        "program": 1854
+      },
+      "provenance": "datasets-crossfit-01/datasets.json"
+    },
+    {
+      "pool": "REPLAY_MASKED",
+      "path": "outputs/handoff/v22/datasets-zipformer-01/REPLAY_MASKED/training.jsonl",
+      "sha256": "4d3013b9443336f7a6620a9b5a69634ea4030f4bb144dd31b36c7bd196d63e7a",
+      "rows": 349,
+      "test_id_occurrences": 0,
+      "kinds": {
+        "gold": 349
+      },
+      "provenance": "datasets-crossfit-01/datasets.json"
+    }
+  ],
+  "synthetic_batches_not_in_S1": [
+    {
+      "batch": "c01",
+      "rows": 1542,
+      "sha256": "970ce4538e7e80093be20ae5657ec614a1b72d65cb4f3a1e917a5b06662c9f83",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-13T23:53:43.778776+07:00"
+    },
+    {
+      "batch": "c02",
+      "rows": 2374,
+      "sha256": "70473a000f7908b4cc428085adecd51fab7576b3b7039d527a82ad420be68827",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-13T23:57:39.048385+07:00"
+    },
+    {
+      "batch": "c03",
+      "rows": 2379,
+      "sha256": "5dc9aedc7171316e4e877f99195626fdec220e57279e01cd828d135d5688f6e1",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T00:02:12.092045+07:00"
+    },
+    {
+      "batch": "c04",
+      "rows": 2087,
+      "sha256": "517aecb98cb743144731f774d200f685e7ebfda94a7dc8596d246d880a095f88",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T00:19:09.848652+07:00"
+    },
+    {
+      "batch": "c05",
+      "rows": 2937,
+      "sha256": "614cb814452a042752365339caa5435b1403983e06936d857ec05e1adf10dd15",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T00:35:41.401818+07:00"
+    },
+    {
+      "batch": "c06",
+      "rows": 2662,
+      "sha256": "a11a33585cf7c8b7a351c161886ec68145e3748c9814202c1e60b86a5707fd7d",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T00:44:27.662984+07:00"
+    },
+    {
+      "batch": "c07",
+      "rows": 2940,
+      "sha256": "0133600a2bbdb73ab3380c8e5f40f905ddc2574badee186bddc4a0bf511b055f",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T00:53:40.836375+07:00"
+    },
+    {
+      "batch": "c08",
+      "rows": 3218,
+      "sha256": "fbce8c6be8c2369389e37b3174847687f51826c234b97e7b43ae30406b0f9b6e",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T01:03:01.791661+07:00"
+    },
+    {
+      "batch": "c09",
+      "rows": 2840,
+      "sha256": "999d0ee77324679c05dede6118d35d0ab42350708efc54b65797bb702b21e0bb",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T01:08:22.307901+07:00"
+    },
+    {
+      "batch": "c10",
+      "rows": 2931,
+      "sha256": "3aaf043730e903c66dced5f6585b4c3216ef73968dfc730b66c0f66ea7465812",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T01:43:03.848962+07:00"
+    },
+    {
+      "batch": "c11",
+      "rows": 3226,
+      "sha256": "8f4333dfcc50ed378a9af28872679ff3255f3b9f3a2eafb625a42b0f02fd6871",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T02:06:20.378302+07:00"
+    },
+    {
+      "batch": "c12",
+      "rows": 3214,
+      "sha256": "738d37bab1a1d5bc9898dec0098f6346e32a30b7daccf775b52977017eb692a9",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T02:18:10.142445+07:00"
+    },
+    {
+      "batch": "c13",
+      "rows": 3213,
+      "sha256": "eaa9339b43fb9543d8b7637e33cd727d00953e5578f343ef756aae2542525ea2",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T02:32:26.509340+07:00"
+    },
+    {
+      "batch": "c14",
+      "rows": 3205,
+      "sha256": "7d130e18c551d0009fc901bbb6c80cbc9749cefdd7b8b3e91f5a681f72a9adc1",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T02:44:16.332076+07:00"
+    },
+    {
+      "batch": "c15",
+      "rows": 3223,
+      "sha256": "9f9fe1c2b709096b5a815670755a58728416ddd57299fb6ebb60576aa654e205",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T03:03:51.364284+07:00"
+    },
+    {
+      "batch": "c16",
+      "rows": 3217,
+      "sha256": "b8734d6e2ab8c77ad651decc03edfa90b88efea27332b1309be606368da8da99",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T03:16:06.836064+07:00"
+    },
+    {
+      "batch": "c17",
+      "rows": 3211,
+      "sha256": "22c753f9d498e75213ab5efe32e340f86d134eb6e78df0bf4906b39335982633",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T03:41:26.492155+07:00"
+    },
+    {
+      "batch": "c18",
+      "rows": 3206,
+      "sha256": "d7be363aa563bede8230347cb5acec39056631e5d4d1cf7e6a6643db959579cf",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T03:46:05.895993+07:00"
+    },
+    {
+      "batch": "c19",
+      "rows": 3628,
+      "sha256": "79ac6f63082eab889b60901d5dec644265da2b3443ae0e68715a1ee5ac492456",
+      "leak_check": "pass",
+      "audit": "19/20",
+      "time": "2026-11-14T04:05:42.056693+07:00"
+    },
+    {
+      "batch": "c20",
+      "rows": 3191,
+      "sha256": "f1a2da3c82038cbb688dbab5fb34c51a525a44fdf50da57ca8e0cd2ff0b6b24e",
+      "leak_check": "pass",
+      "audit": "19/20",
+      "time": "2026-11-14T04:23:55.016963+07:00"
+    },
+    {
+      "batch": "c21",
+      "rows": 3134,
+      "sha256": "3d90a4ea86261bb3502ac3c8dc6f30c7a0ddd2083d7ec180ca8a3bdc4279ee80",
+      "leak_check": "pass",
+      "audit": "19/20",
+      "time": "2026-11-14T04:40:04.066167+07:00"
+    },
+    {
+      "batch": "c22",
+      "rows": 3192,
+      "sha256": "76db475b5e1f17f6a9de034151f5ed9d279ba29475f2ddd58a857466f629af27",
+      "leak_check": "pass",
+      "audit": "19/20",
+      "time": "2026-11-14T05:00:08.971546+07:00"
+    },
+    {
+      "batch": "c23",
+      "rows": 3198,
+      "sha256": "074d72c33066404f4eabf6bf7b6a5ef61f260ce9a43319f8ebcef90423b01437",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T05:14:28.989937+07:00"
+    },
+    {
+      "batch": "c24",
+      "rows": 3200,
+      "sha256": "823a9013e8881632a5898ad68cdfa35c7d213e1ad3f20407ccab18e80207b5dd",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T05:25:17.027735+07:00"
+    },
+    {
+      "batch": "c25",
+      "rows": 3189,
+      "sha256": "5d5136fb9017e2408977f7b6b0b019c5ebb68d7f25b8063c1ad35335e6549196",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T05:32:15.158297+07:00"
+    },
+    {
+      "batch": "c26",
+      "rows": 3187,
+      "sha256": "66533c383bcaa69111efa837372b2f92a93c28203e955112e8444f55e2c8837f",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T05:44:31.868195+07:00"
+    },
+    {
+      "batch": "c27",
+      "rows": 1541,
+      "sha256": "5862946da79fc26743ca9fc4b360e083c276b2e6a61783573bce73a42a555dec",
+      "leak_check": "pass",
+      "audit": "19/20",
+      "time": "2026-11-14T05:59:19.951377+07:00"
+    },
+    {
+      "batch": "c28",
+      "rows": 1541,
+      "sha256": "6e2807bc3ba75469e3fc222b536cc785796c954e3ac5bb7baea4a7f719445c77",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T06:08:46.929404+07:00"
+    },
+    {
+      "batch": "c29",
+      "rows": 2647,
+      "sha256": "b5e971d0ebafc415db3396620b2b60f86142c052b85a8c44a4bc7286562210a8",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T06:23:27.287979+07:00"
+    },
+    {
+      "batch": "c30",
+      "rows": 1516,
+      "sha256": "cc665895415b1da4ca6b111de23ed7452804ad7ea541decbfbc9292726b134fc",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T06:35:53.876209+07:00"
+    },
+    {
+      "batch": "c31",
+      "rows": 1519,
+      "sha256": "352403ceb12c6a3f92a2fa6db6a884f5e9746bf8206fc9c44cf71a79219e498e",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T06:50:02.873120+07:00"
+    },
+    {
+      "batch": "c32",
+      "rows": 1529,
+      "sha256": "17b18564ea3a12acafa963177e2f330cb9f4267b0e14214efb38ac7d6f1a6ba6",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T07:05:27.866212+07:00"
+    },
+    {
+      "batch": "c33",
+      "rows": 1524,
+      "sha256": "13ab61c6e76889f0137900a1846032d8e257ac6abdd576ee4306f4068e938747",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T07:15:11.469162+07:00"
+    },
+    {
+      "batch": "c34",
+      "rows": 1515,
+      "sha256": "1666832eaa5db63e56fe2e56c920d8f4cce6adc799f8103909f5e0179b46913c",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T07:32:48.221346+07:00"
+    },
+    {
+      "batch": "c35",
+      "rows": 1516,
+      "sha256": "34e38767e96b54441998e41abee65efe1b06a4d7de35e7f535cb9bdf7465dc96",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T07:42:46.226565+07:00"
+    },
+    {
+      "batch": "c36",
+      "rows": 1519,
+      "sha256": "df347e516f8cf8455bdadfe163d0b3e2d62097cd841503967ff3385434cfdf9d",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T07:54:24.979936+07:00"
+    },
+    {
+      "batch": "c37",
+      "rows": 1237,
+      "sha256": "913905f970240cd72f46435d88f71271f0a24d7ff087e27e5668e2d63ebb3478",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T08:05:21.533617+07:00"
+    },
+    {
+      "batch": "c39",
+      "rows": 1262,
+      "sha256": "a64e515fd9c4f2eaf21b721019e99b2b9654d02df06f14c9735a4f4aaf3694ac",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T08:25:05.600514+07:00"
+    },
+    {
+      "batch": "c40",
+      "rows": 1525,
+      "sha256": "3f2cacb091a65f65982c72153f4fc40754ea4c27a4ef84230c9bf83940ec81db",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T08:32:43.105641+07:00"
+    },
+    {
+      "batch": "c41",
+      "rows": 1532,
+      "sha256": "1e0a0ab35fadde15f0e34e599dd13f1828e37c8da338c401c827c9290a922106",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T08:45:41.602876+07:00"
+    },
+    {
+      "batch": "c42",
+      "rows": 1533,
+      "sha256": "30c1ad8c005d201dac72edfea4b276835407e9de290295871671b3e4a2912cf1",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T08:59:35.653379+07:00"
+    },
+    {
+      "batch": "c43",
+      "rows": 1538,
+      "sha256": "ce33d97df23cc0b25182be536c0ea2afda5e429db383439024bcd2ecb28439f6",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T09:16:25.947187+07:00"
+    },
+    {
+      "batch": "c44",
+      "rows": 1537,
+      "sha256": "007ace18858d31721f3c093184105b369c00704621eca295ce731476d49ea13a",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T09:26:28.276981+07:00"
+    },
+    {
+      "batch": "c45",
+      "rows": 1542,
+      "sha256": "6fec888a443b65caebb3088fda7f6a7ae16916194245896f76c8f579a9fbeb78",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T09:36:54.572973+07:00"
+    },
+    {
+      "batch": "c46",
+      "rows": 1537,
+      "sha256": "491e2853612b5c7f5a090f0d88feee5dcefc4ca328252ab2098731b1c06737a3",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T10:06:37.901651+07:00"
+    },
+    {
+      "batch": "c47",
+      "rows": 1530,
+      "sha256": "ea40b9f28df526b675e923eadfb535f266ab226d4d58c9f3549d4e3d280de584",
+      "leak_check": "pass",
+      "audit": "19/20",
+      "time": "2026-11-14T10:29:17.788606+07:00"
+    },
+    {
+      "batch": "c48",
+      "rows": 1539,
+      "sha256": "e21a0bd7ec787f408368d2440bf0bcd5333cfdc7f3b69b9f823f6f6a0289e32b",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T10:47:43.007550+07:00"
+    },
+    {
+      "batch": "c49",
+      "rows": 1520,
+      "sha256": "5fe3bfde09e17a1edaf8c3b9543e92e146ba825eaec5ceba2371f88096da71aa",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T11:06:56.202291+07:00"
+    },
+    {
+      "batch": "c50",
+      "rows": 1527,
+      "sha256": "ff1cb0caa4ee124933ba9bac7e0a6c710e9e695bb37b562ba4c1493ba14f45ce",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T11:32:30.423812+07:00"
+    },
+    {
+      "batch": "c51",
+      "rows": 1524,
+      "sha256": "355ae7c6b50e20f2c69029cc1d11255228c58c800deb54f31735bd4a0302ca24",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T11:47:43.544938+07:00"
+    },
+    {
+      "batch": "c52",
+      "rows": 1533,
+      "sha256": "eaa0bccb4e565092caad57a39c4d3d1633ff462380b851d7b026b4921bf4c058",
+      "leak_check": "pass",
+      "audit": "20/20",
+      "time": "2026-11-14T13:05:36.692995+07:00"
+    }
+  ],
+  "hard_examples_in_S1": false,
+  "C_synthetic_batches_in_S1": 0
+}

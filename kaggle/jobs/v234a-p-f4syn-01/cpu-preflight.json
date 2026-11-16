@@ -1,0 +1,63 @@
+{
+  "job": "v234a-p-f4syn-01",
+  "authorization": "USER-APPROVED v23.4-AB",
+  "training": true,
+  "hard_wall_seconds": 5400,
+  "estimate_hours": 1.5,
+  "required_quota_hours": 1.5,
+  "plan_sha256": "b059d96167b88b99dc90505acbe0e57707aa88eafadf789a059a582187dc63d8",
+  "worker_sha256": "fb37eeaa4849caa1103ca6dea1c1456d6c0157276c8c8fd0688dcfeec5150ec9",
+  "notebook_sha256": "9a5ad3097fe44bf09279f9312111bd06c1b0ca65ac322aacb0e23c4d15597967",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1498,
+  "single_gpu_per_process": true,
+  "external_assets": [
+    {
+      "name": "v22-assets-GOLD_ALL-2a4c15b96f2aa019.zlib",
+      "sha256": "2a4c15b96f2aa019e82b3b45fe0984ef05c1174ba2ce99035d80733d628cd57f"
+    },
+    {
+      "name": "v22-assets-NOISY_ALL-a0867462d1c07af0.zlib",
+      "sha256": "a0867462d1c07af0c81960ebf000b3cbede4173eecfd3dc2d1eeb6f8c16f3312"
+    },
+    {
+      "name": "v22-assets-REPLAY_MASKED-ed5da6a7ac74c538.zlib",
+      "sha256": "ed5da6a7ac74c538671e0313b9737575376135a1aa308fdadab90dcbbd0861c8"
+    },
+    {
+      "name": "v22-assets-REPLAY_PUBLIC-f46a5263aa64767e.zlib",
+      "sha256": "f46a5263aa64767eb0c5fddf51f82068f6e32d410d0e1fb482880cdfc015813e"
+    },
+    {
+      "name": "v22-assets-SYNTH-b2ec1e233c292867.zlib",
+      "sha256": "b2ec1e233c2928673c06a4242e5bd86565dcce5a83687461615c47eeac72d67d"
+    },
+    {
+      "name": "v22-assets-code-b81022e7d57e1870.zlib",
+      "sha256": "b81022e7d57e18705fa2653e27fb853a6519aae8e6372facde843f85e0c0fac4"
+    },
+    {
+      "name": "v22-assets-evaluation-65e8be4b02c140f9.zlib",
+      "sha256": "65e8be4b02c140f9976628d7fa0931bd4e3363a22a64bb926db51942e6c2610c"
+    }
+  ],
+  "passed": true,
+  "pilot": {
+    "max_sources": 120,
+    "resume_required_after_pass": true,
+    "variant": "P-F4syn"
+  },
+  "planned_updates": 3108,
+  "resume": {
+    "parent_job": "v22a-f4-fri-seg01",
+    "receipt_sha256": "4a8f2e1d6863d2a4005c29e0d6dbc4408809a5821c5a23daff5d1e1ef80241e9",
+    "next_position": {
+      "epoch": 0,
+      "cursor": 3216,
+      "sources_seen": 3216
+    }
+  },
+  "asr": "W-PL",
+  "exact_continuation_after_pass": true,
+  "weights_downloaded": false
+}

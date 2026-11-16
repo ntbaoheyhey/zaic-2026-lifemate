@@ -1,0 +1,3 @@
+| File | Samples | Empty read | Empty→ask | Read only | Final ask | Empty pred | Recovery fired | Recovery nonempty | Write app absent | Write after empty | Spurious union | Translator unchanged | T4 >27.5s | Timeouts@50 | Trace gaps | Proxy unknown | Identity % | New % | Seen % | Report |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| work/v26d/public/v26d-f4-public-all-02/public.jsonl | 634 | 52 | 21 | 61 | 87 | 34 | 40 | 24 | 326 | 33 | 342 | 10 | 54 | 0 | 0 | 0 | 78.7066 | 75.6098 | 84.375 | outputs/handoff/v22/C/v26d-f4-public-all-02-counters.json |

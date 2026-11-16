@@ -1,0 +1,192 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 1.10.1 which is incompatible.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 1.10.1 which is incompatible.
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 1.10.1 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 1.10.1 which is incompatible.
+Q-X exit 1 
+Loading weights:   0%|          | 0/611 [00:00<?, ?it/s]
+Loading weights:  43%|████▎     | 260/611 [00:00<00:00, 2594.47it/s]
+Loading weights:  85%|████████▌ | 520/611 [00:00<00:00, 2440.24it/s]
+Loading weights: 100%|██████████| 611/611 [00:00<00:00, 2494.18it/s]
+Traceback (most recent call last):
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_train.py", line 559, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_train.py", line 555, in main
+    train(args)
+    ~~~~~^^^^^^
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_train.py", line 321, in train
+    model = get_peft_model(
+        model,
+    ...<4 lines>...
+        ),
+    )
+  File "/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py", line 190, in get_peft_model
+    return PeftModel(
+        model,
+    ...<3 lines>...
+        low_cpu_mem_usage=low_cpu_mem_usage,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 177, in __init__
+    self.base_model = cls(model, {adapter_name: peft_config}, adapter_name)
+                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 344, in __init__
+    self.inject_adapter(self.model, adapter_name, low_cpu_mem_usage=low_cpu_mem_usage, state_dict=state_dict)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 978, in inject_adapter
+    self._create_and_replace(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        peft_config, adapter_name, target, target_name, parent, current_key=key
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 389, in _create_and_replace
+    new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 552, in _create_new_module
+    new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py", line 160, in dispatch_torchao
+    if not is_torchao_available():
+           ~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/peft/import_utils.py", line 162, in is_torchao_available
+    raise ImportError(
+    ...<2 lines>...
+    )
+ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported
+
+Traceback (most recent call last):
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_notebook.py", line 134, in <module>
+    run(args.root, args.candidate, args.max_seconds)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_notebook.py", line 123, in run
+    raise RuntimeError(
+        "One or more ASR candidates failed; inspect per-candidate log"
+    )
+RuntimeError: One or more ASR candidates failed; inspect per-candidate log
+Q-X exit 1 
+Loading weights:   0%|          | 0/611 [00:00<?, ?it/s]
+Loading weights:  43%|████▎     | 260/611 [00:00<00:00, 2594.47it/s]
+Loading weights:  85%|████████▌ | 520/611 [00:00<00:00, 2440.24it/s]
+Loading weights: 100%|██████████| 611/611 [00:00<00:00, 2494.18it/s]
+Traceback (most recent call last):
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_train.py", line 559, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_train.py", line 555, in main
+    train(args)
+    ~~~~~^^^^^^
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_train.py", line 321, in train
+    model = get_peft_model(
+        model,
+    ...<4 lines>...
+        ),
+    )
+  File "/usr/local/lib/python3.13/dist-packages/peft/mapping_func.py", line 190, in get_peft_model
+    return PeftModel(
+        model,
+    ...<3 lines>...
+        low_cpu_mem_usage=low_cpu_mem_usage,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/peft/peft_model.py", line 177, in __init__
+    self.base_model = cls(model, {adapter_name: peft_config}, adapter_name)
+                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 344, in __init__
+    self.inject_adapter(self.model, adapter_name, low_cpu_mem_usage=low_cpu_mem_usage, state_dict=state_dict)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py", line 978, in inject_adapter
+    self._create_and_replace(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        peft_config, adapter_name, target, target_name, parent, current_key=key
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 389, in _create_and_replace
+    new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py", line 552, in _create_new_module
+    new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py", line 160, in dispatch_torchao
+    if not is_torchao_available():
+           ~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/peft/import_utils.py", line 162, in is_torchao_available
+    raise ImportError(
+    ...<2 lines>...
+    )
+ImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported
+
+Traceback (most recent call last):
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_notebook.py", line 134, in <module>
+    run(args.root, args.candidate, args.max_seconds)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_notebook.py", line 123, in run
+    raise RuntimeError(
+        "One or more ASR candidates failed; inspect per-candidate log"
+    )
+RuntimeError: One or more ASR candidates failed; inspect per-candidate log
+
+Traceback (most recent call last):
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_notebook.py", line 134, in <module>
+    run(args.root, args.candidate, args.max_seconds)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/v22-asr-source/scripts/v22_asr_notebook.py", line 123, in run
+    raise RuntimeError(
+        "One or more ASR candidates failed; inspect per-candidate log"
+    )
+RuntimeError: One or more ASR candidates failed; inspect per-candidate log
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=10800)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+/tmp/ipykernel_23/3882970507.py in <cell line: 0>()
+     54 os.environ['PYTHONPATH']=str(root/'src')+os.pathsep+str(root/'scripts')
+     55 remaining=max(1,deadline-time.monotonic()-10)
+---> 56 bounded([sys.executable,'-u',str(root/'scripts/v22_asr_notebook.py'),'--root',str(root),
+     57     '--max-seconds',str(remaining)]+[x for c in ['Q-X'] for x in ['--candidate',c]])
+     58 Path('/kaggle/working/wall-result.json').write_text(json.dumps({'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':10800}))
+
+/tmp/ipykernel_23/3882970507.py in bounded(command)
+      9     except subprocess.TimeoutExpired:
+     10         os.killpg(process.pid,signal.SIGKILL);process.wait();code=124
+---> 11     if code: raise RuntimeError("Bounded command failed: "+str(code))
+     12 roots=list(Path('/kaggle/input').rglob('v22-asr-root.json'))
+     13 if not roots:
+
+RuntimeError: Bounded command failed: 1
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 86180 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 375113 bytes to __results__.html

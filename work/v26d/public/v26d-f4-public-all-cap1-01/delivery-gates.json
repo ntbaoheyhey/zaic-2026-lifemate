@@ -1,0 +1,29 @@
+{
+  "pass": false,
+  "gates": {
+    "C_rule_GO": true,
+    "timeouts_at_50_zero": true,
+    "T4_slow_increase_at_most_10": false,
+    "A152_drop_at_most_1": false
+  },
+  "A152_delta": -1.0034556087187667,
+  "T4_over27_5_delta": 25,
+  "required_recovery_cap_if_slow_gate_fails": 1,
+  "measurement_binding": {
+    "public_job": "v26d-f4-public-all-cap1-01",
+    "candidate_job": "v26d-f4-a152-all-cap1-01",
+    "control_job": "v26d-f4-a152-off-01",
+    "public_plan_sha256": "8a93ded89fd351effb1c7ad69ae84fa6215b43b1d9e175dc45301799c1da9144",
+    "candidate_collection_sha256": "2ec95d9743d2a5cca2afd6fddb7a142fd0dd4fcbd911f80d6267d05c6fc2b330",
+    "control_collection_sha256": "6446b0a11a3242f038ef517ec8fdf55d57bacf0658bd9e171206d57f8106a614",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "source_overlay_sha256": {
+      "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+      "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+      "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+      "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+      "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+    }
+  },
+  "kit_validator_pass": true
+}

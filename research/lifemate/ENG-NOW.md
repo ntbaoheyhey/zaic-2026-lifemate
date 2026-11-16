@@ -3,21 +3,21 @@
 - T053 CPU01 cd4fafc2 measured; all1345files/15refs/19current sourcepins reverified after cleanup.
 - T0531314full-data tests/23skips,33CPython3.13tests,Ruff PASS;8CPU matrix rows documented.
 - ARCH fresh replay:23tests/8sourcepairs/5worker origins/2cold-warm pairs PASS;339negative records refuse.
-- Next: check acc7 hoangan269/notebook-zaic26-v13-eng-t053-combined-01 at10:28:51; status intervals>=10min.
+- Next: check acc7 hoangan269/notebook-zaic26-v13-eng-t053-combined-01 at10:48:56; status intervals>=10min.
 - CPU01 source e49b93aa pushed after fresh1314tests/23skips andRuff;all19pins exact;draftPR7 head verified.
 - T048 pair-reader02 baseline preserved;32ordinary collector files must stay exact.
 - T049CPU03/T050CPU02/T051CPU05/T052CPU01 independently KEEP; combined GPU proof still pending.
 - T048 DIAGNOSTIC_ONLY: strict20/20exact, default12/20; overall runtime provenance unresolved.
-- T014/T027 CPU preparations complete; training/target transfer gated. T028 corrected occurrence9cfe08d1 accepted.
+- T014/T027 training launch awaits full9000 readiness+runtime package; T028 needs separate12000 readiness;TRAIN-only authority resolved.
 - TRAIN-only private Kaggle authorization recorded; auto ZAICgroup5572999Editor sharing required after publication.
 - BEST main200+MMR+ASR2: Kaggle30.557644;5,321,691,648params. No new quality claim.
-- acc7 ENG running; notebook/dataset private+ZAIC Editor verified; acc5 external claim preserved.
-- Disk379.5GiB; floor60GiB. One Mac model lock,CPU2,preflight4; no helpers/browser.
+- acc7 Kaggle RUNNING observed10:38:56; notebook/dataset private+ZAIC Editor verified; acc5 external claim preserved.
+- Disk376.9GiB; floor60GiB. One Mac model lock,CPU2,preflight4; no helpers/browser.
 - Exactly one ENG hourly schedule ACTIVE. ARCH schedule observed ACTIVE, not changed or awakened by ENG.
-- ARCH10:02 CPU01 KEEP; collector d4f23835 copied77files+freeze;32baseline exact.22tests/339refusals/14joins reviewed.
-- Shared bus atomic under.lockdir; ENG-FINDINGS append-only; acknowledged ARCH pause note.
+- Live telemetry10:41: setup children exit0; default active1140s;164events/153progress records; terminal acceptance still pending.
+- ARCH10:22 independently accepted private publication/preflight/sharing receipts; active for terminal review.
 - Phase0 complete; Phase2 active; Phase3/4 locked pipeline and team handoff pending.
-- last_seen T001-013decided;T014running;T015-026decided;T027/028runningCPUaccepted;T029-052decided;T053running.
+- last_seen T001-013decided;T014running;T015-026decided;T027/028runningCPUaccepted;T029-052decided;T053running;T054ARCHdecided-designonly;T055rejected1/12.
 - Components published6719034; handoff2b0812d/pausee2b4418 pushed; draftPR7 remains open.
 - Cleanup receipts: outputs/handoff/cleanup-2026-11-07.md and cleanup-2026-11-07-docker.md; protected artifacts retained.
 - Resume integrity receipt: outputs/v13-eng/t053-resume-20261107-094823/integrity.json.

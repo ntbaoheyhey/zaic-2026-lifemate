@@ -1,0 +1,9 @@
+{"phase": "resume-failure.json", "time": "2026-11-15T18:03:44.231641+07:00", "status": "DIAGNOSIS_REQUIRED", "free_gib": 135.174560546875}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/resume-b22-export.py", line 128, in <module>
+    try: main()
+         ^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/resume-b22-export.py", line 21, in main
+    assert not (root / 'resume-start.json').exists(), 'Diagnose a failed resume before another attempt'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Diagnose a failed resume before another attempt

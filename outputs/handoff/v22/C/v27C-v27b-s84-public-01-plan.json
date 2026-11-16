@@ -1,0 +1,61 @@
+{
+  "time": "2026-11-16T14:35:11.423464+07:00",
+  "verdict": "GO",
+  "job": "v27b-s84-public-01",
+  "plan_sha256": "9442032f271a7f0c8714c33456bf458b6ec62d1ec07b67b41541b1b20684c3b7",
+  "preflight_sha256": "13258db4ffab25620980990ae9ec68469024bfd857149e818e33928c4023c680",
+  "notebook_sha256": "527571407b0b25de15e073e8bcbcc684e19e35ec845b1c3430c2b86896735cf2",
+  "worker_sha256": "5b1d6aad9f33c6e92617d58734c6cbb545da35e93a02d51e3207d8d5114e014d",
+  "tests_result_sha256": "7145805d00d2eca7d2816595f116f5d1e12590303469ed62599b6de58e081183",
+  "common_sha256": "65a520fd134d4c2fa2a71a38d2e5d336cd30de9d284421d31e5847cc2c877a6e",
+  "source_delta": [
+    "scripts/v23_soup.py",
+    "scripts/v20_g1_evaluate.py",
+    "spec.json",
+    "reference.json"
+  ],
+  "raw_parents": [
+    {
+      "count": 360,
+      "job": "v26a-g1d-first-public-01",
+      "launch": "outputs/kaggle/v26a-g1d-first-public-01/launch",
+      "plan_sha256": "b3b1401b2fc013ed35f4b11ac3889558cabe5278f777f04f41b21f5179f462ce",
+      "checker": "outputs/handoff/v22/C/v27C-g1d-first-checkpoint.json",
+      "checker_sha256": "34d13576f3a7137f431bbe646a791e6b289a348cdfca72bbd0bd5320ea3baa10"
+    },
+    {
+      "count": 720,
+      "job": "v27lb-g1d-c720-public-01",
+      "launch": ".worktrees/lb/work/v27lb/evidence-view/outputs/kaggle/v27lb-g1d-c720-public-01/launch",
+      "plan_sha256": "0f76d99e4b80a00450bd0da9b92d7be1f9b16dac1de1a9a7ac9a80459ad45fa2",
+      "checker": "outputs/handoff/v22/C/v27C-v27lb-g1d-c720-checkpoint.json",
+      "checker_sha256": "28618dc6dc83cad52c5c0edaff0aebe62c9ac7a3b8f1e7c7a7ca207c7060b0b2"
+    },
+    {
+      "count": 1080,
+      "job": "v27lb-g1d-c1080-public-01",
+      "launch": ".worktrees/lb/work/v27lb/evidence-view/outputs/kaggle/v27lb-g1d-c1080-public-01/launch",
+      "plan_sha256": "7b82410220bdf51def4486640041a4845a3f998a159700cb41f8351d05fdb0f3",
+      "checker": "outputs/handoff/v22/C/v27C-v27lb-g1d-c1080-checkpoint.json",
+      "checker_sha256": "db15c738fb00b76bbca0fe8e1807b4e603e9b7962a3754ffbc61e40fc95d1c73"
+    },
+    {
+      "count": 1440,
+      "job": "v26a-g1d-c1440-public-01",
+      "launch": "outputs/kaggle/v26a-g1d-c1440-public-01/launch",
+      "plan_sha256": "5951f9da50a476478125ea69b793d2cbac76d87d2712b18034440570ffa00750",
+      "checker": "outputs/handoff/v22/C/v27C-g1d-c1440-checkpoint.json",
+      "checker_sha256": "a4b9aaa703b3da7cc21fc8de0cf21e19cd8918bfecc9643d2035698db81ae023"
+    },
+    {
+      "count": 2600,
+      "job": "v26a-g1d-final-public-01",
+      "launch": "outputs/kaggle/v26a-g1d-final-public-01/launch",
+      "plan_sha256": "bb10898aa33b98310ad4af6de0bc0fc4f339d6396d2af0734e953cbc545c8420",
+      "checker": "outputs/handoff/v22/C/v27C-g1d-final-checkpoint.json",
+      "checker_sha256": "01eb572990abb433450fc4888ee5e59789da18c63b336a934caf6222cf83bacf"
+    }
+  ],
+  "scope": "Registered uniform soup public preparation only; no public output or GPU launch approval",
+  "producer_metrics_read": false
+}

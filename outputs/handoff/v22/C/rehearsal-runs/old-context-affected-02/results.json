@@ -1,0 +1,15 @@
+[
+  {
+    "case": "flush-kill",
+    "checks": {
+      "completed_prefix_survives_sigkill": true,
+      "first_sample_calls_survive": true
+    },
+    "input_rows": 2,
+    "output_rows": 1,
+    "expected_interrupt": true,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case flush-kill --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/old-context-affected-02/flush-kill/fixture.json",
+    "pass": true
+  }
+]

@@ -1,0 +1,71 @@
+[
+  {
+    "case": "layout-private",
+    "checks": {
+      "run_completed": false
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory."
+    ],
+    "catalog_bytes": 113964,
+    "input_rows": 2,
+    "source_verified": true,
+    "runtime_from_split": true,
+    "error_type": "RuntimeError",
+    "error": "Release model startup failed: ModuleNotFoundError",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 145, in worker\n    result = entry.run(context, fixture[\"root\"], output)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_entrypoint.py\", line 269, in run\n    return session.predict()\n           ^^^^^^^^^^^^^^^^^\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_entrypoint.py\", line 145, in predict\n    self.load()\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_entrypoint.py\", line 123, in load\n    self.watchdog.start()\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_runtime.py\", line 117, in start\n    raise RuntimeError(\nRuntimeError: Release model startup failed: ModuleNotFoundError\n",
+    "output_rows": 0,
+    "peak_rss_bytes": 32817152,
+    "repro": "nice -n 10 .venv/bin/python work/c-rehearsal/run.py --case layout-private --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/old-smoke-01/layout-private/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "four-fields",
+    "checks": {
+      "run_completed": false
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory."
+    ],
+    "catalog_bytes": 113964,
+    "input_rows": 2,
+    "source_verified": true,
+    "runtime_from_split": true,
+    "error_type": "RuntimeError",
+    "error": "Release model startup failed: ModuleNotFoundError",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 145, in worker\n    result = entry.run(context, fixture[\"root\"], output)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_entrypoint.py\", line 269, in run\n    return session.predict()\n           ^^^^^^^^^^^^^^^^^\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_entrypoint.py\", line 145, in predict\n    self.load()\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_entrypoint.py\", line 123, in load\n    self.watchdog.start()\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_runtime.py\", line 117, in start\n    raise RuntimeError(\nRuntimeError: Release model startup failed: ModuleNotFoundError\n",
+    "output_rows": 0,
+    "peak_rss_bytes": 32866304,
+    "repro": "nice -n 10 .venv/bin/python work/c-rehearsal/run.py --case four-fields --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/old-smoke-01/four-fields/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "audio-missing",
+    "checks": {
+      "run_completed": false
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory."
+    ],
+    "catalog_bytes": 113964,
+    "input_rows": 2,
+    "source_verified": true,
+    "runtime_from_split": true,
+    "error_type": "FileNotFoundError",
+    "error": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/old-smoke-01/audio-missing/data/private_test/audio/rehearsal_0000/rehearsal_0000.wav",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/bao/.codex/worktrees/c-asr/zaic/work/c-rehearsal/run.py\", line 145, in worker\n    result = entry.run(context, fixture[\"root\"], output)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_entrypoint.py\", line 269, in run\n    return session.predict()\n           ^^^^^^^^^^^^^^^^^\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_entrypoint.py\", line 137, in predict\n    self.read_samples()\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_entrypoint.py\", line 129, in read_samples\n    rows, ids_hash = select_rows(**self.selection)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v22_release_entrypoint.py\", line 98, in select_rows\n    rows = visible_rows(layout, root, limit=limit)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/scripts/v21_release.py\", line 125, in visible_rows\n    audio_path(root, layout[\"split\"], reference)\n  File \"/Users/bao/Documents/ChatGPT/zaic/outputs/release/v22-solution1/context/package/src/lifemate/asr.py\", line 28, in audio_path\n    raise FileNotFoundError(path)\nFileNotFoundError: /Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/old-smoke-01/audio-missing/data/private_test/audio/rehearsal_0000/rehearsal_0000.wav\n",
+    "output_rows": 0,
+    "peak_rss_bytes": 32145408,
+    "repro": "nice -n 10 .venv/bin/python work/c-rehearsal/run.py --case audio-missing --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/old-smoke-01/audio-missing/fixture.json",
+    "pass": false
+  }
+]

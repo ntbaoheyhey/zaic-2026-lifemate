@@ -1,0 +1,85 @@
+"""Independently verify exact job/source identity and single-shard raw outputs."""
+import argparse
+import hashlib
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+from common import ROOT as root, HERE
+from parity_contract import registered, checked_plan, plan_check_path
+sys.path[:0] = [str(root / '.worktrees/ship/scripts'), str(root / '.worktrees/ship/src')]
+from v24_release_parity import read_rows, run_binding, p50_comparison, timing, notebook_execution
+from lifemate.run_io import atomic_json
+load = lambda p: json.loads(Path(p).read_text())
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('candidate', choices=['s81','s82','s83'])
+parser.add_argument('job')
+args = parser.parse_args()
+key, job = args.candidate, args.job
+registered(key, job)
+work, dest, prepared, plan, checked = checked_plan(key, job)
+review = load(work/'source-receipt.json')
+out = root / 'outputs/kaggle' / job / 'collected'
+launch = out.parent / 'launch'
+record = load(out / 'collection.json')
+for name, pin in record['files_sha256'].items():
+    path = (out / name).resolve()
+    assert path.is_relative_to(out) and sha(path) == pin
+assert sha(launch / 'plan.local.json') == checked['plan_sha256']
+assert sha(launch / 'kernel/notebook.ipynb') == checked['notebook_sha256']
+assert record['notebook_version'] == 1 and record['job'] == job
+launch_review = load(root / f'outputs/handoff/v22/C/v27C-{job}-launch-v281.json')
+assert launch_review['verdict'] == 'GO' and launch_review['separate_checker']
+target = root / f'outputs/handoff/v22/C/v27C-{job}-raw-v281.json'
+assert not target.exists(), 'Preserve the prior checker verdict'
+report = {'time': datetime.now().astimezone().isoformat(), 'job': job,
+    'collection_sha256': sha(out / 'collection.json'), 'separate_checker': True,
+    'producer_metrics_read': False, 'full_parity_approved': False, 'image_approved': False}
+if record['remote_status'] != 'COMPLETE' or not (out / 'wall-result.json').exists() or load(out / 'wall-result.json')['exit_code'] != 0:
+    report.update(verdict='NO-GO', reason='Terminal run failed; retained logs require diagnosis', remote_status=record['remote_status'])
+    atomic_json(target, report)
+    print(json.dumps(report))
+    raise SystemExit
+plan = load(launch / 'plan.local.json')
+wall = load(out / 'wall-result.json')
+assert wall['hard_wall_seconds']==plan['hard_wall_seconds'] and wall['physical_gpu_hour_cap']==plan['physical_gpu_hour_cap']
+result = load(out / 'qualification-result.json')
+release = load(out / 'qualified-release.json')
+assert release == load(work / 'source/release.json')
+assert sha(out / 'qualified-release.json') == plan['qualified_release_sha256'] == result['release_sha256']
+assert result['status'] == 'COMPLETE_PARITY_REVIEW_PENDING' and not result['gpu_parity_pass']
+assert result['source_commit'] == plan['source_commit'] == review['source_commit']
+for name in ('mode', 'shard', 'seconds'):
+    assert result[name] == plan[name]
+runtime = load(out / 'runtime.json')
+assert runtime['visible_devices'] == 1 and 'T4' in runtime['gpu']
+prediction = out / ('result/jupyter_submission.jsonl' if plan['mode'] == 'notebook' else 'submission.jsonl')
+rows = read_rows(prediction, timed=True)
+binding = run_binding(prediction.with_suffix('.run.json'), rows, sha(out / 'qualified-release.json'), seconds=plan['seconds'], shard=plan['shard'])
+traces = [json.loads(s) for s in prediction.with_suffix('.traces.jsonl').read_text().splitlines()]
+assert len(traces) == 317 and [r['id'] for r in rows] == [r['id'] for r in traces]
+for row, trace in zip(rows, traces, strict=True):
+    assert int(trace['elapsed_seconds'] * 1000) == row['time']
+    assert trace['watchdog_seconds'] == plan['seconds']
+report.update(verdict='GO', scope='Raw single-shard identity; full634 comparison, validator and ship gates remain.',
+    mode=plan['mode'], shard=plan['shard'], samples=len(rows), prediction_sha256=sha(prediction),
+    qualified_release_sha256=sha(out / 'qualified-release.json'), source_commit=plan['source_commit'],
+    latency=timing(rows), runtime_binding=binding)
+if plan['mode'] == 'p50':
+    public = load(root / ('outputs/handoff/v22/C/v27C-v27b-' + key + '-public-01-delivery-v281.json'))
+    assert public['verdict']=='GO' and public['separate_checker']
+    reference = root / public['file']
+    assert sha(reference) == public['sha256']
+    assert sha(reference) == release['reference_public_sha256']
+    all_rows = read_rows(reference, timed=False)
+    assert len(all_rows) == 634
+    start = 317 * plan['shard']
+    report['p50'] = p50_comparison(all_rows[start:start+317], rows, expected=317)
+    report['timeouts_at_50s'] = sum(bool(t.get('watchdog_fired') or t.get('timed_out')) for t in traces)
+    report['over_27_5s'] = sum(row['time'] > 27500 for row in rows)
+if plan['mode'] == 'notebook':
+    report['notebook_execution'] = notebook_execution(work / 'source/predict_notebook.ipynb', out / 'executed-notebook.ipynb', release['source_sha256']['predict_notebook.ipynb'])
+atomic_json(target, report)
+print(json.dumps({k: v for k, v in report.items() if k not in {'runtime_binding', 'p50'}}))

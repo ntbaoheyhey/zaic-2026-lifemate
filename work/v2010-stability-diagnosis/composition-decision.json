@@ -1,0 +1,27 @@
+{
+  "time": "2026-11-12T04:17:35.898167+07:00",
+  "metrics": [
+    {
+      "window": [
+        201,
+        400
+      ],
+      "gold_sources": 67,
+      "U2_sources": 128,
+      "native_gold_loss": 0.6175932003544611,
+      "masked_gold_loss": 0.37126984670758245
+    },
+    {
+      "window": [
+        377,
+        576
+      ],
+      "gold_sources": 79,
+      "U2_sources": 117,
+      "native_gold_loss": 0.7018711609624526,
+      "masked_gold_loss": 0.6154713449270829
+    }
+  ],
+  "decision": "Retained S1 loss windows201-400 and377-576 contain67then79gold rows and128then117U2 rows. Native-gold mean loss also rises0.617593to0.701871;masked-gold0.371270to0.615471. Category composition alone does not establish the cause of the loss guard. Do not prescribe stratification as a measured repair;retain guard thresholds and wait for S2/S3/I15 before selecting a full-fit continuation. Existing I17 tests a distinct bounded warm start.",
+  "source": "work/v2010-stability-diagnosis/composition.json"
+}

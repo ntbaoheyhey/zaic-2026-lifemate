@@ -1,0 +1,44 @@
+{
+  "job": "v22a-f3-seg01",
+  "authorization": "USER-APPROVED v22-A",
+  "training": true,
+  "hard_wall_seconds": 39600,
+  "estimate_hours": 11.0,
+  "required_quota_hours": 11.0,
+  "plan_sha256": "0bcfd9548aad3a955225a9f8f08849cab6504f5170adfc7d69c7b901416f0211",
+  "worker_sha256": "b6bf1fc726447e6c157f698a79717a1a60000b01eb0edd85b4ddc523a7afbc8c",
+  "notebook_sha256": "f5560fc31c5c55d887370ac28bcdd03d6e5d888d000a94cae226135917edd3d6",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1320,
+  "single_gpu_per_process": true,
+  "external_assets": [
+    {
+      "name": "v22-assets-GOLD_ALL-2a4c15b96f2aa019.zlib",
+      "sha256": "2a4c15b96f2aa019e82b3b45fe0984ef05c1174ba2ce99035d80733d628cd57f"
+    },
+    {
+      "name": "v22-assets-NOISY_ALL-c03e49175de29e74.zlib",
+      "sha256": "c03e49175de29e74878dccdf1dfe71f0b80ca1e951d429dbdfdaff01ee1e3d2c"
+    },
+    {
+      "name": "v22-assets-code-8904d8a73b303de4.zlib",
+      "sha256": "8904d8a73b303de417290f0fb345ffc263019cc852b337df30fdcb60a4cd862e"
+    },
+    {
+      "name": "v22-assets-evaluation-f639c276f84ae4f9.zlib",
+      "sha256": "f639c276f84ae4f9756d34ccd5b52a5a074ee4bc2e73371aab20781f0144dd91"
+    }
+  ],
+  "passed": true,
+  "training_rows_per_epoch": 3444,
+  "training_sources_sha256": "456679a1d0b029da1d9fe22c0ea40ccf5200b7fc268325c2f9cf42c7198d57df",
+  "training_pool_pins": {
+    "GOLD_ALL": "284f594cf04e347e4fb788ebc6e16b9bf16054a5f7df0cc63380e2cbc72fd5ed",
+    "NOISY_ALL": "9e10e77e37b3bc2fb1e3825370c2b47d916fcf00c54c64a4e15fc376395222fe"
+  },
+  "heldout_ancestry_excluded": false,
+  "evaluation_labels_private_scoring_only": true,
+  "training_reads_only_pools": true,
+  "public_or_private_test_rows": 0,
+  "smoke": false
+}

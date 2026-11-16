@@ -1,0 +1,140 @@
+[
+  {
+    "original": "launch-c720-parity-v279.py",
+    "derived": "launch-c720-rescue-v28.py",
+    "replacements": [
+      [
+        "['lanes']['A']",
+        "['lanes']['M']"
+      ],
+      [
+        "c720-parity-plans-v279.json",
+        "c720-rescue-plans-v28.json"
+      ],
+      [
+        "c720-dependency-access-v279",
+        "c720-rescue-access-v28"
+      ],
+      [
+        "outputs/release/v27-g1d-c720/qualification-v279",
+        "outputs/release/v27-g1d-c720/qualification-rescue-v28"
+      ],
+      [
+        "work/'source/release.json'",
+        "root/'outputs/release/v27-g1d-c720/qualification-v279/source/release.json'"
+      ],
+      [
+        "2026-11-16T12:30:00+07:00",
+        "2026-11-16T14:30:00+07:00"
+      ],
+      [
+        "USER-APPROVED v27.9 sectionT c720 qualification",
+        "USER-APPROVED v28 W1.0 preregistered infrastructure rescue"
+      ],
+      [
+        "job,account=item['job'],item['account']",
+        "job,account=item['job'],item['account']\nassert now() < datetime.fromisoformat('2026-11-16T11:30:00+07:00')"
+      ]
+    ],
+    "sha256": "05c2d13d22367bd88b6fd782b5104429094bb740e5dd9da47e8ae4676c94a8a1"
+  },
+  {
+    "original": "checker/c720-launch-v279.py",
+    "derived": "checker/c720-rescue-launch-v28.py",
+    "replacements": [
+      [
+        "['lanes']['A']",
+        "['lanes']['M']"
+      ],
+      [
+        "c720-parity-plans-v279.json",
+        "c720-rescue-plans-v28.json"
+      ],
+      [
+        "c720-dependency-access-v279",
+        "c720-rescue-access-v28"
+      ],
+      [
+        "qualification-v279/receipt.json",
+        "qualification-rescue-v28/receipt.json"
+      ]
+    ],
+    "sha256": "41d76a965464e4b29bbfa1d2bd422e7a1fe8ba3e2e6b7b27afb25de1a9821524"
+  },
+  {
+    "original": "c720-dependency-access-v279.py",
+    "derived": "c720-rescue-access-v28.py",
+    "replacements": [
+      [
+        "['lanes']['A']",
+        "['lanes']['M']"
+      ],
+      [
+        "'qualification-v279'",
+        "'qualification-rescue-v28'"
+      ],
+      [
+        "c720-dependency-access-v279",
+        "c720-rescue-access-v28"
+      ]
+    ],
+    "sha256": "5e518deb526654a69fc517a6acfdc21831a6e1b8cf27b59476387de92e7c1f0a"
+  },
+  {
+    "original": "checker/c720-access-v279.py",
+    "derived": "checker/c720-rescue-access-v28.py",
+    "replacements": [
+      [
+        "['lanes']['A']",
+        "['lanes']['M']"
+      ],
+      [
+        "'qualification-v279'",
+        "'qualification-rescue-v28'"
+      ],
+      [
+        "c720-dependency-access-v279",
+        "c720-rescue-access-v28"
+      ]
+    ],
+    "sha256": "9bc452e2969b358cd1602d6a7e30d7cbe4c2bfc2bc96ce99db5b6046b42fa7c3"
+  },
+  {
+    "original": "collect-c720-v279.py",
+    "derived": "collect-c720-v28.py",
+    "replacements": [
+      [
+        "{'v27b-c720-p50-p0-01', 'v27b-c720-p50-p1-01', 'v27b-c720-p30-p0-01', 'v27b-c720-p30-p1-01', 'v27b-c720-notebook-p0-01'}",
+        "{'v27b-c720-p50-p0-01', 'v27b-c720-p50-p1-01', 'v27b-c720-p30-p0-01', 'v27b-c720-p30-p1-01', 'v27b-c720-notebook-p0-01', 'v27b-c720-p50-p0-02', 'v27b-c720-p50-p1-02', 'v27b-c720-notebook-p0-02'}"
+      ],
+      [
+        "['lanes']['A']",
+        "['lanes']['M']"
+      ],
+      [
+        "review = load(root / 'outputs/handoff/v22/C/v27C-c720-parity-plans-v279.json')",
+        "review = load(root / ('outputs/handoff/v22/C/v27C-c720-rescue-plans-v28.json' if job.endswith('-02') else 'outputs/handoff/v22/C/v27C-c720-parity-plans-v279.json'))"
+      ]
+    ],
+    "sha256": "45e791cadc7386adfef7a8405b784b80a79a4836ec67a1135365c524b429356c"
+  },
+  {
+    "original": "checker/c720-qualification-v279.py",
+    "derived": "checker/c720-qualification-v28.py",
+    "replacements": [
+      [
+        "{'v27b-c720-p50-p0-01', 'v27b-c720-p50-p1-01', 'v27b-c720-p30-p0-01', 'v27b-c720-p30-p1-01', 'v27b-c720-notebook-p0-01'}",
+        "{'v27b-c720-p50-p0-01', 'v27b-c720-p50-p1-01', 'v27b-c720-p30-p0-01', 'v27b-c720-p30-p1-01', 'v27b-c720-notebook-p0-01', 'v27b-c720-p50-p0-02', 'v27b-c720-p50-p1-02', 'v27b-c720-notebook-p0-02'}"
+      ],
+      [
+        "review_path = root / 'outputs/handoff/v22/C/v27C-c720-parity-plans-v279.json'",
+        "review_path = root / ('outputs/handoff/v22/C/v27C-c720-rescue-plans-v28.json' if job.endswith('-02') else 'outputs/handoff/v22/C/v27C-c720-parity-plans-v279.json')"
+      ],
+      [
+        "sha(work / 'receipt.json')",
+        "sha(root / 'outputs/release/v27-g1d-c720/qualification-rescue-v28/receipt.json') if job.endswith('-02') else review['preparation_receipt_sha256'] == sha(work / 'receipt.json')"
+      ]
+    ],
+    "sha256": "a64a5f1d2ce8b363ab4071ac9525fef1e3f66a1ee33de9ca999e4dc11353a140"
+  }
+]

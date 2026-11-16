@@ -1,0 +1,70 @@
+{
+  "time": "2026-11-11T23:53:37.145800+07:00",
+  "training_log_sha256": "ba05149522fbb319df902153bd1263bfdd50003f9ab874fa14935621fd7e074b",
+  "default_adam_betas": [
+    0.9,
+    0.999
+  ],
+  "default_second_moment_half_life_updates": 692.8005491785002,
+  "windows": [
+    {
+      "attempt_range": [
+        1001,
+        1200
+      ],
+      "sources": 200,
+      "mean_loss": 0.26338699464169624,
+      "median_finite_preclip_norm": 0.9942745566368103,
+      "finite_norms_over_one": 99,
+      "nonfinite_norms": 0,
+      "skipped": 0,
+      "scale_min": 2048.0,
+      "scale_max": 2048.0
+    },
+    {
+      "attempt_range": [
+        1201,
+        1400
+      ],
+      "sources": 200,
+      "mean_loss": 0.9064872899345937,
+      "median_finite_preclip_norm": 1.122983157634735,
+      "finite_norms_over_one": 104,
+      "nonfinite_norms": 2,
+      "skipped": 2,
+      "scale_min": 512.0,
+      "scale_max": 2048.0
+    },
+    {
+      "attempt_range": [
+        1401,
+        1600
+      ],
+      "sources": 200,
+      "mean_loss": 4.639104559421539,
+      "median_finite_preclip_norm": 11.050846576690674,
+      "finite_norms_over_one": 200,
+      "nonfinite_norms": 0,
+      "skipped": 0,
+      "scale_min": 512.0,
+      "scale_max": 512.0
+    },
+    {
+      "attempt_range": [
+        1601,
+        2000
+      ],
+      "sources": 400,
+      "mean_loss": 2.90575003772974,
+      "median_finite_preclip_norm": 7.3146679401397705,
+      "finite_norms_over_one": 400,
+      "nonfinite_norms": 0,
+      "skipped": 0,
+      "scale_min": 512.0,
+      "scale_max": 512.0
+    }
+  ],
+  "causal_claim": false,
+  "decision": "Retain I13 single-variable LR pilot;do not add accumulation,beta2 or full-parameter training before pending quality provides a distinct measured case.",
+  "gpu_hours": 0
+}

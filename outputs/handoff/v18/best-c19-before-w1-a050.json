@@ -1,0 +1,192 @@
+{
+  "id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19",
+  "commit": "16dc3db5123f0168b35abf8315fffb80469c1917",
+  "controller": "native",
+  "flags": [
+    "--block-repeated-calls",
+    "--fewshot-token-budget",
+    "2048",
+    "--min-generation-seconds",
+    "3"
+  ],
+  "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+  "asr": {
+    "model_key": "qwen3-asr",
+    "precision": "8bit",
+    "context": "none",
+    "postprocess": "none",
+    "language": "Vietnamese",
+    "max_tokens": 256,
+    "model_path": "models/v7-b-asr2-8bit-01",
+    "fp16_model_path": "models/v7-b-asr2-fp16-01",
+    "fine_tuned": true,
+    "base_model": "Qwen/Qwen3-ASR-0.6B",
+    "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+    "training_run": "v7-b-asr2-epoch-01",
+    "selected_checkpoint": "checkpoint-792",
+    "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+    "handoff_id": "asr-ft-epoch2-01"
+  },
+  "llm": {
+    "model_key": "qwen3.5-4b",
+    "precision": "float16",
+    "adapter": null,
+    "fine_tuned": true,
+    "base_model": "Qwen/Qwen3.5-4B",
+    "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "training_run": "v7-b-main-resume-01",
+    "training_run_sha256": "835f6d09084e8f769a20299c0829f98d631f2bff6b2dc9b541c9b8b33cffaec5",
+    "selected_checkpoint": "checkpoint-000200",
+    "handoff_id": "llm-ft-main-01",
+    "export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c"
+  },
+  "inference": {
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "scores_mac": {
+    "note": "Not measured for v17 C19; historical controls are retained separately."
+  },
+  "evidence": {
+    "kaggle_summary": "outputs/kaggle/v17-c19-partial-capability-a152-01/results/a152-gate.json",
+    "terminal_review": "outputs/kaggle/v17-c19-partial-capability-a152-01/results/collection.json",
+    "reference_run": "outputs/kaggle/v17-c19-partial-capability-a152-01/results/predictions.run.json",
+    "public_use": "C19 public634 preparation; C1 file ready but user score pending. Prior baseline public29.68 is not C1 or C19 confirmation.",
+    "prior_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1"
+  },
+  "training_render_needed": true,
+  "updated": "2026-11-09T04:22:29.876993+07:00",
+  "retention": {
+    "policy": "codex-v17.md section 4",
+    "checks": {
+      "a152_delta_at_least_one": true,
+      "paired_ci_upper_positive": true,
+      "empty_at_most_best_plus_two": true,
+      "timeouts_at_most_three": true,
+      "zero_execution_errors": true,
+      "offline_replay_or_prompt_exception": true
+    },
+    "passed": true,
+    "best_updated": true,
+    "delta_points": 1.3157894736842106,
+    "ci95": [
+      -0.06578947368421051,
+      3.026315789473684
+    ],
+    "control_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1",
+    "final_candidate": false,
+    "public_confirmation": "pending",
+    "caveat": "A152 T4 measurement only; no new public score or A30 latency claim."
+  },
+  "scores_kaggle": {
+    "samples": 152,
+    "score": 33.84711779448621,
+    "timeouts": 2,
+    "execution_errors": 0,
+    "p50_seconds": 14.629699126000105,
+    "p95_seconds": 27.849367454999992,
+    "runtime": {
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "dtype": "float16",
+      "dtype_policy": "float16",
+      "python_version": "3.13.16",
+      "packages": {
+        "transformers": "5.13.0",
+        "tokenizers": "0.22.2",
+        "accelerate": "1.12.0",
+        "numpy": "2.1.3"
+      },
+      "seed": 2026,
+      "attention_backend": "memory-efficient"
+    },
+    "provenance_verified": true,
+    "zero_call_samples": 16,
+    "summary": "outputs/kaggle/v17-c19-partial-capability-a152-01/results/a152-gate.json",
+    "artifacts_sha256": {
+      "predictions.jsonl": "bb1274d9b93d09768060b533b27146ccf2693fcf56e3591bf97d085390ae1e71",
+      "predictions.traces.jsonl": "ac53fc25dc5ece1ea71a617840d039fd9c5cd1a30831f27f59e5943752877fab",
+      "predictions.run.json": "e660069cff92af6e7728e1d8b342ca42878997c49b979a78fca2cf8caa7de65d",
+      "predictions.summary.json": "ae0ed847e4da9e70fa28ad015bc30ea79a8f9073e6c5dafdecde9363f58182fd",
+      "a152-gate.json": "b04bb5a4847cb073147f51e1343a316aed1413126085156992a9bd8450c8f855",
+      "a152-metrics.json": "a5ea7272a9f7b1b0331f98c3b29da488ca7e461bb4da9cad7a98e40f43553195",
+      "package.json": "4954ca313bdc4d83ecb64f7e0adc3f17df7badf53489ba465f4ea1b29eccada1",
+      "release.json": "905c389074a44b153198d9b9d94dab605252bacfbffbf5160f2611a05bc0f9d3"
+    }
+  },
+  "final_candidate": false,
+  "retrieval": {
+    "arm": "main-mmr-quota",
+    "pin": {
+      "manifest_sha256": "fed372ff81ab388a609c2c9bafec639a0486f36a76ab64a2b4be49dac7acea38",
+      "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+      "original_manifest_sha256": "d40f9b0dced84478d28c38cdf71b4065eeabc2d1a1a39ea4270fda3564d7aacd",
+      "retrieval": "bm25_request_history_v1",
+      "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+      "bm25_k1": 1.2,
+      "bm25_b": 0.75,
+      "request_weight": 2,
+      "history_user_turns": 2,
+      "v11_policy": "mmr_quota",
+      "mmr_lambda": 0.7,
+      "quota_max_empty": 1,
+      "policy_source_sha256": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb"
+    },
+    "reference_job": "v17-c19-partial-capability-a152-01",
+    "reference_score": "outputs/kaggle/v17-c19-partial-capability-a152-01/results/a152-gate.json",
+    "gate_run_fingerprint": "beb4c08fd4207a1f0de39a0d47a9d902f59d9ed9e218e4e66cbc1fdf7db4ed4a"
+  },
+  "prior_training_bundle": "outputs/e5-training-bundle-v4-01",
+  "user_reported_public_observation": {
+    "public_score": 29.81,
+    "reported_text": "29.81000 \u0111i\u1ec3m",
+    "reported_at": "2026-11-09T06:39:34.145698+07:00",
+    "prior_best_public_score": 29.68,
+    "delta_points": 0.13,
+    "submission_id": "v17-c19-partial-capability-01",
+    "submission_sha256": "8d788f1ee4f7366d5238eded324591e6465459c87555aa6438c069a1bd6e35e8",
+    "association_basis": "User reply immediately after C19 public-file delivery; portal upload bytes not independently observed.",
+    "applies_to_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19",
+    "confirmation": "improved; retain current BEST under v17 section4",
+    "used_for_per_sample_tuning": false,
+    "evidence": "outputs/submissions/v17-c19-partial-capability-01/public-score.json",
+    "not_current_variant_public_confirmation": false
+  },
+  "controller_options": {
+    "controller": "native",
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384,
+    "soft_stop_seconds": 0,
+    "min_generation_seconds": 3.0,
+    "fewshot_token_budget": 2048,
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "block_repeated_calls": true,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": false,
+    "contact_ambiguity_guard": true,
+    "partial_capability_prompt": true
+  },
+  "release_package": "outputs/handoff/v17/c19-release",
+  "previous_public_observations": [
+    {
+      "public_score": 29.68,
+      "prior_E5_public_score": 26.44,
+      "delta_points": 3.24,
+      "portal_displayed_time": "2026-11-05T21:02:41+07:00",
+      "association_basis": "Immediate conversation context; screenshot does not expose uploaded file bytes/hash.",
+      "used_for_tuning_or_selection": false,
+      "evidence": "outputs/v11-p/public-mmr-user-score-01.json",
+      "applies_to_best_id": "C1+L3+MMR+L5+ASR2+MAIN200",
+      "not_current_variant_public_confirmation": true
+    }
+  ]
+}

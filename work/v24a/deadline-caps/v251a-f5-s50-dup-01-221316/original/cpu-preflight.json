@@ -1,0 +1,78 @@
+{
+  "job": "v251a-f5-s50-dup-01",
+  "authorization": "USER-APPROVED v24-A W2a",
+  "training": true,
+  "hard_wall_seconds": 21600,
+  "finish_by": "2026-11-15T04:15:00+07:00",
+  "estimate_hours": 6.0,
+  "required_quota_hours": 6.0,
+  "plan_sha256": "a202f7991ade99c7ee37c8d41bb504346f864d3416f69de54f10784065e7220f",
+  "worker_sha256": "001d5eb06fc3ebc93e16a222846c36c4a1e65c146694a799b261fb6a5774e8bd",
+  "notebook_sha256": "19bc468f8824e162a4978a63e89f5c625ad850fc098a5bd38709eb6f61f45d1e",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1498,
+  "single_gpu_per_process": true,
+  "external_assets": [
+    {
+      "name": "v22-assets-GOLD_ALL-2a4c15b96f2aa019.zlib",
+      "sha256": "2a4c15b96f2aa019e82b3b45fe0984ef05c1174ba2ce99035d80733d628cd57f"
+    },
+    {
+      "name": "v22-assets-NOISY_ALL-0f62009cb3aca28b.zlib",
+      "sha256": "0f62009cb3aca28b4f1883eedd00cd158efc9a3701de0a72aa1e4c82a0f97a27"
+    },
+    {
+      "name": "v22-assets-REPLAY_MASKED-ed5da6a7ac74c538.zlib",
+      "sha256": "ed5da6a7ac74c538671e0313b9737575376135a1aa308fdadab90dcbbd0861c8"
+    },
+    {
+      "name": "v22-assets-REPLAY_PUBLIC-f46a5263aa64767e.zlib",
+      "sha256": "f46a5263aa64767eb0c5fddf51f82068f6e32d410d0e1fb482880cdfc015813e"
+    },
+    {
+      "name": "v22-assets-SYNTH-27137a3e5e3b45ee.zlib",
+      "sha256": "27137a3e5e3b45ee5483e006d0152e3662d0c2833f77aaf2fcc614028f08e069"
+    },
+    {
+      "name": "v22-assets-code-32235facdb868bb9.zlib",
+      "sha256": "32235facdb868bb90de746da56b2ecd7dcd6a20d1e029f0de5722e071a07c648"
+    },
+    {
+      "name": "v22-assets-evaluation-65e8be4b02c140f9.zlib",
+      "sha256": "65e8be4b02c140f9976628d7fa0931bd4e3363a22a64bb926db51942e6c2610c"
+    }
+  ],
+  "passed": true,
+  "parent_job": "v22a-f5-seg02-r02",
+  "parent_plan_sha256": "971dbfc30fb2d702bae2e38db3bdef5ef42b02a5d3a88d2ca74bb46634b73eaf",
+  "resume": {
+    "parent_job": "v22a-f5-seg02-r02",
+    "receipt_sha256": "cf28b9afd1ce25105d17b9e010c1e932bc09994ef4ed478dbc476623cf5907bf",
+    "next_position": {
+      "epoch": 1,
+      "cursor": 410,
+      "sources_seen": 4554
+    }
+  },
+  "wave_pilot": {
+    "sources": 720,
+    "total_sources": 3600,
+    "parent_sources": 4554,
+    "synth": true
+  },
+  "natural_pools_unchanged": true,
+  "evaluation_asr_unchanged": true,
+  "weights_downloaded": false,
+  "duplicate_verification": {
+    "original_job": "v24a-f5-s50-01",
+    "same_data_pins": true,
+    "same_parent_and_resume": true,
+    "same_hyperparameters_and_pilot": true,
+    "changed_fields": [
+      "job",
+      "config.job",
+      "hard_wall_seconds"
+    ],
+    "calendar_deadline_unchanged": true
+  }
+}

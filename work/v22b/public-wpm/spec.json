@@ -1,0 +1,58 @@
+{
+  "job": "v21-c2-seg05",
+  "adapter_directory": "fit/adapter",
+  "checkpoint_record": "fit/training.json",
+  "checkpoint_record_sha256": "c14d6cb4c353722210f52321a83c0ce0565817eb7e350542444decc402aeffcf",
+  "adapter_sha256": {
+    "README.md": "05df723172172899bedb6ba342a0008a5567ad6dc4931187953101f80f836f60",
+    "adapter_model.safetensors": "78790c5341c29e246e68dae5accb8b3e04b1a7d91b20dd1b17db4c3695b54ac4",
+    "adapter_config.json": "9fc39fcc110b04c4fc818fc533c50f4e25116f44f3e37e05135ae977ea53728d"
+  },
+  "training_provenance_sha256": "d99ad9e62e3989a39db5f6e002c6085f14cb6c55b1db5832647627e4aeb1dc46",
+  "base_sha256": {
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+    "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+    "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+    "model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+  },
+  "asr_sha256": {
+    "config.json": "6004f5c89d6e17afe418fea4b69d4b7aa6127355c4d74dd695173498d6517127",
+    "generation_config.json": "c52ab4e18f994d909d8c3f67d341fd083517ac0bd1ab910e4221bbf9bdd7854b",
+    "model.safetensors": "025c87b4f71eee8608eec1fa80867c7cf186279329ee13c31069917e3acfb35c",
+    "processor_config.json": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68",
+    "tokenizer.json": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a",
+    "tokenizer_config.json": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749"
+  },
+  "asr_manifest_sha256": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+  "evaluation_manifest_sha256": "67a124023962e0181b9f9e3aa32be9ed5d6700028215ff460b313853223e3a44",
+  "controller": {
+    "controller": "native",
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384,
+    "soft_stop_seconds": 0,
+    "min_generation_seconds": 3.0,
+    "fewshot_token_budget": 0,
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "block_repeated_calls": true,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": false,
+    "contact_ambiguity_guard": true,
+    "partial_capability_prompt": true
+  },
+  "alpha": 1.0,
+  "checkpoint_complete": true,
+  "skipped_steps": 3,
+  "inference_transform": "untied-merge-cache-i10"
+}

@@ -1,0 +1,316 @@
+{
+  "time": "2026-11-15T16:52:53.843917+07:00",
+  "status": "SEVEN_FINAL_WAVES_CPU_PRESTAGED_NOT_LAUNCHABLE",
+  "common_source_input_template_sha256": "9430381fb1b426366ed14ab15cc2db3c78e89018b08951004b840e664ed4fb63",
+  "source_overlay_sha256": {
+    "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+    "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+    "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+    "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+    "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+  },
+  "original_plan_sha256": "6d81d85e5c04c771a7915effab0d872dfde2d2f9f158d24732760b2cdf727c91",
+  "input_manifest_sha256": [
+    "b8cea46b00f719fafa848e706a2f3878d880e7de2a448d52b9f122abd60cfea8",
+    "182d0dd9ae55a8c7352d6fe60bc994e642cb7a2d35a09159f12c98bcdc85753e"
+  ],
+  "jobs": [
+    {
+      "arm": "G1a",
+      "training_job": "v26a-g1a-final-01",
+      "training_launch": "outputs/kaggle/v26a-g1a-final-01/launch",
+      "training_plan_sha256": "8c41f01d22890a1a425e45454a2b014049806207c6308250f6287acde0e17317",
+      "expected_terminal": "2026-11-15T18:55:41.369148+07:00",
+      "public_job": "v26a-g1a-final-public-01",
+      "public_account_preferred": "acc2",
+      "public_cap_h": 3.2,
+      "a152_job": "v26a-g1a-final-a152-01",
+      "a152_account_preferred": "acc18",
+      "a152_cap_h": 1.5,
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "requested_flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "work/v26a/public-input-copy-v261/input/public-input/manifest.json",
+        "work/v26a/public-input-copy-v261/input/p1-public-input/manifest.json"
+      ],
+      "evaluation_plan": "outputs/kaggle/v26a-g1a-final-01/launch/plan.local.json",
+      "evaluation_asset": "outputs/kaggle/v26a-g1a-final-01/shared-assets/v22-assets-evaluation-b696a50ccaccd956.zlib",
+      "evaluation_asset_sha256": "b696a50ccaccd9562b10f816875ab078dbc54097d2abaadbd93214cc709bee9e",
+      "matched_parent_job": "v26d-f4-a152-recovery-date-01",
+      "expected_sources": 2600,
+      "status": "PRESTAGED_AWAIT_TERMINAL_AND_CHECKER",
+      "required_before_materialization": [
+        "terminal collection and C checkpoint GO",
+        "epoch-complete2600; finite/no skipped arithmetic",
+        "current exact controller/source contract"
+      ],
+      "required_before_push": [
+        "separate sealed-plan GO",
+        "live inventory/quota under V27 shared claim"
+      ],
+      "launch_sla_minutes": 15
+    },
+    {
+      "arm": "G1b",
+      "training_job": "v26a-g1b-final-01",
+      "training_launch": "outputs/kaggle/v26a-g1b-final-01/launch",
+      "training_plan_sha256": "22ed10e8f6a926e83999f273dee9512a4af7802ae2faf75b94ef8236640b8031",
+      "expected_terminal": "2026-11-15T19:01:40.502026+07:00",
+      "public_job": "v26a-g1b-final-public-01",
+      "public_account_preferred": "acc5",
+      "public_cap_h": 3.2,
+      "a152_job": "v26a-g1b-final-a152-01",
+      "a152_account_preferred": "acc18",
+      "a152_cap_h": 1.5,
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "requested_flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "work/v26a/public-input-copy-v261/input/public-input/manifest.json",
+        "work/v26a/public-input-copy-v261/input/p1-public-input/manifest.json"
+      ],
+      "evaluation_plan": "outputs/kaggle/v26a-g1b-final-01/launch/plan.local.json",
+      "evaluation_asset": "outputs/kaggle/v26a-g1b-final-01/shared-assets/v22-assets-evaluation-b696a50ccaccd956.zlib",
+      "evaluation_asset_sha256": "b696a50ccaccd9562b10f816875ab078dbc54097d2abaadbd93214cc709bee9e",
+      "matched_parent_job": "v26d-f4-a152-recovery-date-01",
+      "expected_sources": 2600,
+      "status": "PRESTAGED_AWAIT_TERMINAL_AND_CHECKER",
+      "required_before_materialization": [
+        "terminal collection and C checkpoint GO",
+        "epoch-complete2600; finite/no skipped arithmetic",
+        "current exact controller/source contract"
+      ],
+      "required_before_push": [
+        "separate sealed-plan GO",
+        "live inventory/quota under V27 shared claim"
+      ],
+      "launch_sla_minutes": 15
+    },
+    {
+      "arm": "G1c",
+      "training_job": "v26a-g1c-final-02",
+      "training_launch": "outputs/kaggle/v26a-g1c-final-02/launch",
+      "training_plan_sha256": "7f714134517fe0da40f29a93f3d5ab089231ef5fe094283c8da7bc613f99f70b",
+      "expected_terminal": "2026-11-15T19:13:20.246512+07:00",
+      "public_job": "v26a-g1c-final-public-01",
+      "public_account_preferred": "acc11",
+      "public_cap_h": 3.2,
+      "a152_job": "v26a-g1c-final-a152-01",
+      "a152_account_preferred": "acc21",
+      "a152_cap_h": 1.5,
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "requested_flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "work/v26a/public-input-copy-v261/input/public-input/manifest.json",
+        "work/v26a/public-input-copy-v261/input/p1-public-input/manifest.json"
+      ],
+      "evaluation_plan": "outputs/kaggle/v26a-g1c-final-02/launch/plan.local.json",
+      "evaluation_asset": "outputs/kaggle/v26a-g1c-final-02/shared-assets/v22-assets-evaluation-b696a50ccaccd956.zlib",
+      "evaluation_asset_sha256": "b696a50ccaccd9562b10f816875ab078dbc54097d2abaadbd93214cc709bee9e",
+      "matched_parent_job": "v26d-f4-a152-recovery-date-01",
+      "expected_sources": 2600,
+      "status": "PRESTAGED_AWAIT_TERMINAL_AND_CHECKER",
+      "required_before_materialization": [
+        "terminal collection and C checkpoint GO",
+        "epoch-complete2600; finite/no skipped arithmetic",
+        "current exact controller/source contract"
+      ],
+      "required_before_push": [
+        "separate sealed-plan GO",
+        "live inventory/quota under V27 shared claim"
+      ],
+      "launch_sla_minutes": 15
+    },
+    {
+      "arm": "G1d",
+      "training_job": "v26a-g1d-final-01",
+      "training_launch": "outputs/kaggle/v26a-g1d-final-01/launch",
+      "training_plan_sha256": "b644250afc81588b0da3c4fd096606c6063afbfb812b4215ffde84415647de9a",
+      "expected_terminal": "2026-11-15T19:10:07.136724+07:00",
+      "public_job": "v26a-g1d-final-public-01",
+      "public_account_preferred": "acc12",
+      "public_cap_h": 3.2,
+      "a152_job": "v26a-g1d-final-a152-01",
+      "a152_account_preferred": "acc21",
+      "a152_cap_h": 1.5,
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "requested_flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "work/v26a/public-input-copy-v261/input/public-input/manifest.json",
+        "work/v26a/public-input-copy-v261/input/p1-public-input/manifest.json"
+      ],
+      "evaluation_plan": "outputs/kaggle/v26a-g1d-final-01/launch/plan.local.json",
+      "evaluation_asset": "outputs/kaggle/v26a-g1d-final-01/shared-assets/v22-assets-evaluation-80ed65052a8b8167.zlib",
+      "evaluation_asset_sha256": "80ed65052a8b816777d5b1883c1d44891a23df97d14614838b5115094e1c6364",
+      "matched_parent_job": "v26d-f5-a152-recovery-date-v27-01",
+      "expected_sources": 2600,
+      "status": "PRESTAGED_AWAIT_TERMINAL_AND_CHECKER",
+      "required_before_materialization": [
+        "terminal collection and C checkpoint GO",
+        "epoch-complete2600; finite/no skipped arithmetic",
+        "current exact controller/source contract"
+      ],
+      "required_before_push": [
+        "separate sealed-plan GO",
+        "live inventory/quota under V27 shared claim"
+      ],
+      "launch_sla_minutes": 15
+    },
+    {
+      "arm": "G1e",
+      "training_job": "v26a-g1e-final-01",
+      "training_launch": "outputs/kaggle/v26a-g1e-final-01/launch",
+      "training_plan_sha256": "23393c122b046478c3c09ac23f8cb9152d7994e3f14cbbac00a850fd812a1767",
+      "expected_terminal": "2026-11-15T19:28:30.295781+07:00",
+      "public_job": "v26a-g1e-final-public-01",
+      "public_account_preferred": "acc15",
+      "public_cap_h": 3.2,
+      "a152_job": "v26a-g1e-final-a152-01",
+      "a152_account_preferred": "acc16",
+      "a152_cap_h": 1.5,
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "requested_flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "work/v26a/public-input-copy-v261/input/public-input/manifest.json",
+        "work/v26a/public-input-copy-v261/input/p1-public-input/manifest.json"
+      ],
+      "evaluation_plan": "outputs/kaggle/v26a-g1e-final-01/launch/plan.local.json",
+      "evaluation_asset": "outputs/kaggle/v26a-g1e-final-01/shared-assets/v22-assets-evaluation-b696a50ccaccd956.zlib",
+      "evaluation_asset_sha256": "b696a50ccaccd9562b10f816875ab078dbc54097d2abaadbd93214cc709bee9e",
+      "matched_parent_job": "v26d-f4-a152-recovery-date-01",
+      "expected_sources": 2600,
+      "status": "PRESTAGED_AWAIT_TERMINAL_AND_CHECKER",
+      "required_before_materialization": [
+        "terminal collection and C checkpoint GO",
+        "epoch-complete2600; finite/no skipped arithmetic",
+        "current exact controller/source contract"
+      ],
+      "required_before_push": [
+        "separate sealed-plan GO",
+        "live inventory/quota under V27 shared claim"
+      ],
+      "launch_sla_minutes": 15
+    },
+    {
+      "arm": "G1f",
+      "training_job": "v26a-g1f-final-01",
+      "training_launch": "outputs/kaggle/v26a-g1f-final-01/launch",
+      "training_plan_sha256": "f4ef88f5d166b1988c8657453a160b88466d49b9f33b496cbbef3cb1fcca6df9",
+      "expected_terminal": "2026-11-15T19:48:42.210070+07:00",
+      "public_job": "v26a-g1f-final-public-01",
+      "public_account_preferred": "acc17",
+      "public_cap_h": 3.2,
+      "a152_job": "v26a-g1f-final-a152-01",
+      "a152_account_preferred": "acc4",
+      "a152_cap_h": 1.5,
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "requested_flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "work/v26a/public-input-copy-v261/input/public-input/manifest.json",
+        "work/v26a/public-input-copy-v261/input/p1-public-input/manifest.json"
+      ],
+      "evaluation_plan": "outputs/kaggle/v26a-g1f-final-01/launch/plan.local.json",
+      "evaluation_asset": "outputs/kaggle/v26a-g1f-final-01/shared-assets/v22-assets-evaluation-b696a50ccaccd956.zlib",
+      "evaluation_asset_sha256": "b696a50ccaccd9562b10f816875ab078dbc54097d2abaadbd93214cc709bee9e",
+      "matched_parent_job": "v26d-f4-a152-recovery-date-01",
+      "expected_sources": 2600,
+      "status": "PRESTAGED_AWAIT_TERMINAL_AND_CHECKER",
+      "required_before_materialization": [
+        "terminal collection and C checkpoint GO",
+        "epoch-complete2600; finite/no skipped arithmetic",
+        "current exact controller/source contract"
+      ],
+      "required_before_push": [
+        "separate sealed-plan GO",
+        "live inventory/quota under V27 shared claim"
+      ],
+      "launch_sla_minutes": 15
+    },
+    {
+      "arm": "G1g",
+      "training_job": "v26a-g1g-final-01",
+      "training_launch": "outputs/kaggle/v26a-g1g-final-01/launch",
+      "training_plan_sha256": "0a04f8063704f2dcaa09574e6ed6655e963caa4449a3c4ecddccb14a67f7f356",
+      "expected_terminal": "2026-11-16T01:29:01.289619+07:00",
+      "public_job": "v26a-g1g-final-public-01",
+      "public_account_preferred": "acc20",
+      "public_cap_h": 3.2,
+      "a152_job": "v26a-g1g-final-a152-01",
+      "a152_account_preferred": "acc18",
+      "a152_cap_h": 1.5,
+      "source": "outputs/handoff/v22/A/g1/public-source-v261",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "requested_flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "original_path": "outputs/kaggle/v25a-f4-0163eab2c0-both-01/launch/plan.local.json",
+      "input_manifests": [
+        "work/v26a/public-input-copy-v261/input/public-input/manifest.json",
+        "work/v26a/public-input-copy-v261/input/p1-public-input/manifest.json"
+      ],
+      "evaluation_plan": "outputs/kaggle/v26a-g1g-final-01/launch/plan.local.json",
+      "evaluation_asset": "outputs/kaggle/v26a-g1g-final-01/shared-assets/v22-assets-evaluation-80ed65052a8b8167.zlib",
+      "evaluation_asset_sha256": "80ed65052a8b816777d5b1883c1d44891a23df97d14614838b5115094e1c6364",
+      "matched_parent_job": "v26d-f5-a152-recovery-date-v27-01",
+      "expected_sources": 2600,
+      "status": "PRESTAGED_AWAIT_TERMINAL_AND_CHECKER",
+      "required_before_materialization": [
+        "terminal collection and C checkpoint GO",
+        "epoch-complete2600; finite/no skipped arithmetic",
+        "current exact controller/source contract"
+      ],
+      "required_before_push": [
+        "separate sealed-plan GO",
+        "live inventory/quota under V27 shared claim"
+      ],
+      "launch_sla_minutes": 15
+    }
+  ],
+  "new_GPU_jobs": 0,
+  "checkpoint_values_fabricated": false,
+  "note": "Actual public and A152 notebooks must be sealed from the complete collected checkpoint; drafts cannot authorize any GPU launch."
+}

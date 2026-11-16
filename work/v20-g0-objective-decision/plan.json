@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-11T04:08:21.207951+07:00",
+  "decision": "This can change decision G0 fit-recovery recipe and whether the reported teacher-forced gate is correctly computed.",
+  "scope": "Read current trainer/evaluator and existing A03 evidence only;no frozen data census,no rerun,no GPU launch.",
+  "questions": [
+    "Does assistant-only loss use the intended token shift and all targets?",
+    "Does G0 exact action compare predicted token sequence, normalized calls or something inconsistent with inference?",
+    "Does LR scheduling consume its entire schedule under the bounded partial epoch or preserve an intended multi-epoch horizon?"
+  ],
+  "output": "work/v20-g0-objective-decision/decision.json"
+}

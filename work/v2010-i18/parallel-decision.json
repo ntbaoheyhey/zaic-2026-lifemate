@@ -1,0 +1,23 @@
+{
+  "time": "2026-11-12T06:23:17.807228+07:00",
+  "decision": "Permit a distinct I18 pilot in parallel after the actual passing S3 first guard,using the released acc16. Preserve S3 continuation and every numerical gate.",
+  "reason": "The old waiting condition was an agent scheduling choice. S3 retained H20=35.666667/1timeout and I13 retained subset=63.166667/1timeout test different learned initializations. S2 has stopped,I19 has completed,acc16 last measured24.684h remaining;live checks still required. Starting a bounded complementary-coverage pilot now gives more time to evaluate before20:00 without delaying S3. No quality gain inferred.",
+  "pilot_cap_hours": 4,
+  "total_cap_hours": 12,
+  "source_coverage": [
+    1546,
+    1721,
+    3267
+  ],
+  "sources_repeated": 0,
+  "guard_unchanged": true,
+  "S3_status": "CONTINUE",
+  "I13_status": "INCOMPLETE",
+  "evidence": [
+    "outputs/handoff/v20/s3-seg01-r02-verdict/report.json",
+    "outputs/handoff/v20/s2-seg01-verdict/report.json",
+    "work/v2010-i18/coverage.json",
+    "outputs/kaggle/v20-i19-demo-h50-01/collected/collection.json"
+  ],
+  "authorization": "v20.5 operational autonomy and v20.6 initiative preapproval"
+}

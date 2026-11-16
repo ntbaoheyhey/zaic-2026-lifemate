@@ -1,0 +1,16 @@
+{"phase": "plan.json", "time": "2026-11-15T17:20:45.943469+07:00", "status": "PREREGISTERED_TRANSPORT_REHEARSAL", "free_gib": 134.80136108398438}
+{"phase": "timer-start.json", "time": "2026-11-15T17:20:45.946108+07:00", "status": "DOWNLOADING_FRESH_WEIGHTS"}
+{"phase": "download.json", "time": "2026-11-15T17:37:48.562827+07:00", "status": "FRESH_WEIGHTS_VERIFIED", "elapsed_seconds": 1022.6146764579989, "free_gib": 126.24633407592773}
+{"phase": "source-invariance.json", "time": "2026-11-15T17:37:49.307882+07:00", "status": "PASS"}
+{"phase": "image.json", "time": "2026-11-15T17:42:22.438452+07:00", "status": "BUILT", "elapsed_seconds": 1296.4902905419985, "free_gib": 93.8175163269043}
+{"phase": "failure.json", "time": "2026-11-15T17:43:52.234941+07:00", "status": "DIAGNOSIS_REQUIRED", "free_gib": 90.93617248535156}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/../../work/v27/run-b22-real-code.py", line 292, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/../../work/v27/run-b22-real-code.py", line 225, in main
+    'canonical_files_unchanged': True, 'free_gib': space('before archive')})
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/../../work/v27/run-b22-real-code.py", line 51, in space
+    assert free >= needed, f'{phase}: {free:.3f}GiB below {needed}GiB'
+           ^^^^^^^^^^^^^^
+AssertionError: before archive: 90.936GiB below 95GiB

@@ -1,0 +1,28 @@
+{
+  "time": "2026-11-14T08:37:09.512747+07:00",
+  "source": "Existing A3 public preparation, sharing, launch and recording path",
+  "files_sha256": {
+    "work/v23a/prepare-a3-public.py": "e52efcc0387170914dc3b3931f4863ddb6667223a0e0e6a06acf40e0b70303c8",
+    "work/v23a/grant-a3-public-sources.py": "f8aa5620a04f5ad403f3ae7a83fe22a52310e83ddcac0ca6bbfba068b62e3a86",
+    "work/v23a/launch-a3-public.py": "524ac7159b07ea004dd7bb989d4d3fb14779d81417e6567b43381aef30c86d32",
+    "work/v23a/record-a3-public.py": "9859895c3fca3fdd7cc1cbba4abf1a68e9ced9ccfbe6868138fe8ee5979ce94a",
+    "work/v23a/select-a3-checkpoints.py": "1166649fdb535ba134964f467dfb5cd2a24a7586d20ee0270e3a9dc9408110cc"
+  },
+  "soup": {
+    "parents": [
+      "F4",
+      "F4s"
+    ],
+    "selector": "First collected epoch_end per parent",
+    "coefficients": [
+      0.5,
+      0.5
+    ],
+    "method": "uniform-merged-weights",
+    "requires_both_pinned_sources": true
+  },
+  "launch_guards": "Two eval accounts; live quota/inventory/claim; private/group sharing; current ASR frozen for both shards",
+  "gpu_jobs_launched": 0,
+  "no_packaging": true,
+  "dataset_slug_bound": 50
+}

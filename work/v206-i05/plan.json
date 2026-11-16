@@ -1,0 +1,26 @@
+{
+  "time": "2026-11-11T11:17:39.519824+07:00",
+  "decision": "This can change whether to select a pretrained specialist for bounded G0 fitting after four local fit failures.",
+  "model": "Bingguang/FunReason-MT",
+  "revision": "785b1c8cfdfe230a79cc4c4ade9bf2e7e70ef821",
+  "reuse": [
+    "work/v20-r29/funreason-model.json",
+    "work/v20-r29/funreason-card.md",
+    "work/v20-r29/decision.json"
+  ],
+  "missing_inputs": [
+    "config.json",
+    "tokenizer_config.json",
+    "tokenizer.json",
+    "special_tokens_map.json",
+    "added_tokens.json"
+  ],
+  "no_weights_download": true,
+  "fixed_runtime": {
+    "watchdog_seconds": 30,
+    "context_limit": 16384,
+    "max_output_tokens": 256
+  },
+  "pilot_gpu_hours_cap": 0.75,
+  "long_training_authorized": false
+}

@@ -1,0 +1,40 @@
+{
+  "time": "2026-11-15T17:49:26.339133+07:00",
+  "scope": "only obsolete duplicate package image and identified cache records",
+  "image": "sha256:feb0eb78f97de9c642a2b73a434cfdc6946343178385db9063af10408f6fa55c",
+  "tag": "lifemate:v24-s1-package-cache",
+  "caches": {
+    "uwp8uy3bkg2ab8ekwaixq00hh": "ID:           uwp8uy3bkg2ab8ekwaixq00hh\nParents:\n - hi758gay008zcxtptqcf1gwxl\nCreated at:   2026-11-14 11:55:26.168171338 +0000 UTC\nMutable:      false\nReclaimable:  true\nShared:       true\nSize:         22.79GB\nDescription:  [5/5] COPY package/ package/\nUsage count:  1\nLast used:    23 hours ago\nType:         regular\n\n",
+    "t6r0ed2318msxx89nql5penpz": "ID:           t6r0ed2318msxx89nql5penpz\nCreated at:   2026-11-15 10:37:51.702433625 +0000 UTC\nMutable:      true\nReclaimable:  true\nShared:       false\nSize:         11.95GB\nDescription:  local source for context\nUsage count:  1\nLast used:    7 minutes ago\nType:         source.local\n\n"
+  },
+  "protected_images": {
+    "lifemate:v27-b22-real-code-f4-rehearsal": "sha256:587a72cb47e7ae4969c3a5336143b70fa817c929c9d9e09efb72d3b4645cdf03",
+    "lifemate:v27-s1b-real-code-f5c1646-wplall-e4": "sha256:b5be4d93125f037c4781fb4684222e27a3cd1bf6fd907e1ba8588855bc12f817",
+    "lifemate:v24-s1-c21-013-f5c1646-wplall-e4-payloadfix": "sha256:1e27c92631eecb347e286231973064621c15fab9a630959b3516bc541ab2c95e",
+    "lifemate:v24-s1-c21-013-f5c1646-wplall-e4": "sha256:01e1933416b5ee55688c72cb0bf7de186437252054e9cb6c0023770ef43f54cb",
+    "lifemate-runtime:v24-s1-c21-013-package-cache": "sha256:ef1bd80f0ef676ccbaee14b97a975bb7472a002c907f0e71b8484f06ce98a3ee",
+    "lifemate:v22-solution2-dry-run": "sha256:ee2a289628702794c3925fc3fadd8f37817640877b8c902265de889e383f0be8",
+    "lifemate:v22-solution1-c1178-asr2": "sha256:ca40d2d9f190cf983ad9e6a30744d8d99a2d0c3065df07876cfca16999edee88",
+    "lifemate:v24-s1-runtime-cache": "sha256:12e8ccff94a08d75271dd2bea388b675017f94a00b182b7501ebad4063908018",
+    "lifemate-runtime:v21-a035": "sha256:35f2ecd369e9bf2d1793ab2e8f91a8a8a39d331051de20da7b8c3b9b153e9a38",
+    "lifemate-runtime:v21-qwen3-2507": "sha256:57026284cce1d65140fb02e8bbf617a11bfd592c7031fc90244e9768f0ffca64",
+    "sc203-v16-parity:x86": "sha256:da980a146faf0e40b14957db52342fd7ae29a3b0252c1b20579e651c73bdd62d",
+    "postgres:17-alpine": "sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0",
+    "cs201-lab:latest": "sha256:b655c2c5d2ba7df27522673902170ca54c538fc56aba88d3afa1f78b18f25f55",
+    "cs201-datalab:local": "sha256:5004869c00ab4df1a6b656f116160793e5517c316f3b4031a57e5b17a21c87dc",
+    "mcr.microsoft.com/playwright:v1.64.1-noble": "sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f",
+    "python:3.11.14-slim": "sha256:c8271b1f627d0068857dce5b53e14a9558603b527e46f1f901722f935b786a39"
+  },
+  "protected_archive_stats": {
+    "outputs/release/v24-solution1-c21-013/zac2026_lifemate_v24_s1.tar.gz": [
+      15754351656,
+      1794701388096023220
+    ],
+    "outputs/release/v27-s1b/zac2026_lifemate_v27_s1b.tar.gz": [
+      15754351961,
+      1794735600926939724
+    ]
+  },
+  "model_verification_sha256": "f855f565237e3dcf37cb8275e0e94ad626fadd8339191db9574edc3806ba71bd",
+  "restore": "Rebuild intermediate COPY package from retained S1 context; B22 source.local regenerated from unchanged context; sealed S1/S1b images and archives are not removed."
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PLANNING_ONLY_NOT_ADMISSION_OR_ACCOUNT_ASSIGNMENT",
+  "basis": "15:03 quota-only snapshot and fixed r02 physical caps; fresh exhaustive inventory/quota still required before each launch",
+  "excluded_accounts": ["acc14", "acc15", "acc21"],
+  "pair_rule": "Launch both same-account jobs consecutively. Never shorten caps if remaining quota becomes insufficient.",
+  "candidates": {
+    "s81": [
+      {"job": "v27b-s81-p50-p1-01", "account": "acc2", "physical_cap": 4},
+      {"job": "v27b-s81-p30-p1-01", "account": "acc2", "physical_cap": 4},
+      {"job": "v27b-s81-p50-p0-01", "account": "acc4", "physical_cap": 5},
+      {"job": "v27b-s81-notebook-p0-01", "account": "acc4", "physical_cap": 5},
+      {"job": "v27b-s81-p30-p0-01", "account": "acc1", "physical_cap": 5}
+    ],
+    "s82": [
+      {"job": "v27b-s82-p50-p0-01", "account": "acc6", "physical_cap": 5},
+      {"job": "v27b-s82-p30-p0-01", "account": "acc6", "physical_cap": 5},
+      {"job": "v27b-s82-notebook-p0-01", "account": "acc3", "physical_cap": 5},
+      {"job": "v27b-s82-p50-p1-01", "account": "acc10", "physical_cap": 4},
+      {"job": "v27b-s82-p30-p1-01", "account": "acc11", "physical_cap": 4}
+    ],
+    "s83": [
+      {"job": "v27b-s83-p50-p0-01", "account": "acc12", "physical_cap": 5},
+      {"job": "v27b-s83-p30-p0-01", "account": "acc18", "physical_cap": 5},
+      {"job": "v27b-s83-notebook-p0-01", "account": "acc20", "physical_cap": 5},
+      {"job": "v27b-s83-p50-p1-01", "account": "acc16", "physical_cap": 4},
+      {"job": "v27b-s83-p30-p1-01", "account": "acc19", "physical_cap": 4}
+    ]
+  },
+  "GPU_started": false,
+  "claims_created": 0,
+  "approved_allocation": false
+}

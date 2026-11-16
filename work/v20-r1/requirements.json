@@ -1,0 +1,74 @@
+{
+  "decision": "This can change R-1 G2 length/composition priorities; summarize existing recorded outcomes without new model calls or data audits.",
+  "scorer": "For nonempty gold calls, score=state_match*call_F1; empty gold scores1 iff prediction has no calls.",
+  "balanced_nonempty_target": 0.9486832980505138,
+  "audio_retention_if_gold95": 0.9473684210526315,
+  "independent_five_call_success90": 0.9791483623609768,
+  "independent_five_call_success95": 0.9897937816869885,
+  "panels": {
+    "T100": {
+      "score": 56.15909090909091,
+      "by_gold_calls": {
+        "0": {
+          "n": 10,
+          "score": 0.5
+        },
+        "1": {
+          "n": 34,
+          "score": 0.7058823529411765
+        },
+        "2": {
+          "n": 26,
+          "score": 0.41025641025641024
+        },
+        "3": {
+          "n": 19,
+          "score": 0.4385964912280702
+        },
+        "4": {
+          "n": 9,
+          "score": 0.6944444444444444
+        },
+        "5": {
+          "n": 2,
+          "score": 0.9545454545454546
+        }
+      },
+      "no_call_share": 0.1
+    },
+    "H150": {
+      "score": 43.73169793169793,
+      "by_gold_calls": {
+        "0": {
+          "n": 4,
+          "score": 0.5
+        },
+        "1": {
+          "n": 19,
+          "score": 0.2982456140350877
+        },
+        "2": {
+          "n": 34,
+          "score": 0.45588235294117646
+        },
+        "3": {
+          "n": 45,
+          "score": 0.4516402116402116
+        },
+        "4": {
+          "n": 19,
+          "score": 0.5730994152046783
+        },
+        "5": {
+          "n": 29,
+          "score": 0.386833855799373
+        }
+      },
+      "no_call_share": 0.02666666666666667
+    }
+  },
+  "claim_0_53_to_0_09": "Not reproduced in named gold panels. Canonical prompt gives no provenance for this pair. T100 and H150 call-count buckets have different composition and do not show monotonic decay; do not infer a causal per-call failure probability.",
+  "score_exact_decomposition": "S=q*z+(1-q)*p*f, where q=no-gold-call share, z=no-call accuracy, p=state-match on nonempty gold, f=mean call-F1 given matching state and nonempty gold.",
+  "H150_nonempty_required_if_no_call_perfect": 0.8972602739726028,
+  "H150_nonempty_balanced_target": 0.9472382350668721
+}

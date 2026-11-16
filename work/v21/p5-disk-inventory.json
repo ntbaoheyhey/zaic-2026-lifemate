@@ -1,0 +1,225 @@
+{
+  "mode": "dry-run",
+  "free_gib": 90.46,
+  "disk_policy": "NO_NEW_MAC_JOB_BUILD_OR_LARGE_DOWNLOAD",
+  "violations": [
+    {
+      "kind": "post-push-staging",
+      "job": "v181-s1-t1-cuda-01",
+      "files": 2
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v182-s1v2-reference-t1-02",
+      "files": 3
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v7-c-asr2-flaconv-s20-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v182-s1v2-reference-t1-01",
+      "files": 3
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v181-s1-t1-cuda-02",
+      "files": 2
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v181-t1-pilot-01",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v7-c-asr2-flaconv-s20-02",
+      "files": 1
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "k5-asr-resume-v51-01",
+      "files": 2
+    },
+    {
+      "kind": "post-push-staging",
+      "job": "v181-s1-w1-soup-cuda-04",
+      "files": 1
+    }
+  ],
+  "files": [
+    {
+      "path": "outputs/kaggle/v181-s1-t1-cuda-01/payload/adapters/step-30/adapter_model.safetensors",
+      "bytes": 64967160,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v181-s1-t1-cuda-01/payload/adapters/step-30/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v181-s1-t1-cuda-01/payload/adapters/step-44/adapter_model.safetensors",
+      "bytes": 64967160,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v181-s1-t1-cuda-01/payload/adapters/step-44/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v182-s1v2-reference-t1-02/payload/adapters/step-30/adapter_model.safetensors",
+      "bytes": 64967160,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v182-s1v2-reference-t1-02/payload/adapters/step-30/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v182-s1v2-reference-t1-02/payload/adapters/step-44/adapter_model.safetensors",
+      "bytes": 64967160,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v182-s1v2-reference-t1-02/payload/adapters/step-44/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v182-s1v2-reference-t1-02/upload/bundle.tar.gz",
+      "bytes": 131898655,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v182-s1v2-reference-t1-02/upload/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v7-c-asr2-flaconv-s20-01/dataset/bundle.tar.gz",
+      "bytes": 68175286,
+      "owner": "P",
+      "reason": "post-push-staging-copy",
+      "blocked": [],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v7-c-asr2-flaconv-s20-01/dataset/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v182-s1v2-reference-t1-01/payload/adapters/step-30/adapter_model.safetensors",
+      "bytes": 64967160,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v182-s1v2-reference-t1-01/payload/adapters/step-30/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v182-s1v2-reference-t1-01/payload/adapters/step-44/adapter_model.safetensors",
+      "bytes": 64967160,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v182-s1v2-reference-t1-01/payload/adapters/step-44/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v182-s1v2-reference-t1-01/upload/bundle.tar.gz",
+      "bytes": 131898469,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v182-s1v2-reference-t1-01/upload/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v181-s1-t1-cuda-02/payload/adapters/step-30/adapter_model.safetensors",
+      "bytes": 64967160,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v181-s1-t1-cuda-02/payload/adapters/step-30/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v181-s1-t1-cuda-02/payload/adapters/step-44/adapter_model.safetensors",
+      "bytes": 64967160,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v181-s1-t1-cuda-02/payload/adapters/step-44/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v181-t1-pilot-01/upload/bundle.tar.gz",
+      "bytes": 6708094,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v181-t1-pilot-01/upload/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v7-c-asr2-flaconv-s20-02/dataset/bundle.tar.gz",
+      "bytes": 68175619,
+      "owner": "P",
+      "reason": "post-push-staging-copy",
+      "blocked": [],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v7-c-asr2-flaconv-s20-02/dataset/bundle.tar.gz --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-resume-v51-01/payload/resume-checkpoint/adapter_model.safetensors",
+      "bytes": 20242352,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k5-asr-resume-v51-01/payload/resume-checkpoint/adapter_model.safetensors --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/k5-asr-resume-v51-01/payload/resume-checkpoint/optimizer.pt",
+      "bytes": 40705339,
+      "owner": null,
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/k5-asr-resume-v51-01/payload/resume-checkpoint/optimizer.pt --restore-from <retained-identical-copy>"
+    },
+    {
+      "path": "outputs/kaggle/v181-s1-w1-soup-cuda-04/upload/bundle.tar.gz",
+      "bytes": 22959713,
+      "owner": "V18",
+      "reason": "post-push-staging-copy",
+      "blocked": [
+        "other-session-or-unknown-owner"
+      ],
+      "suggested_command": ".venv/bin/python scripts/disk_guard.py --session P --apply --path outputs/kaggle/v181-s1-w1-soup-cuda-04/upload/bundle.tar.gz --restore-from <retained-identical-copy>"
+    }
+  ],
+  "docker_commands": [
+    "docker system df",
+    "docker image ls --filter reference=*lifemate*",
+    "docker builder prune -f --keep-storage 15GB",
+    "docker image prune -f"
+  ],
+  "docker_note": "P only; inspect BEST and candidate before pruning; maximum two LifeMate images.",
+  "recovery_note": "Apply requires a retained identical copy; unique/remote-only artifacts require verified backup first.",
+  "docker": {
+    "status": "checked",
+    "lifemate_images": 1,
+    "limit": 2,
+    "violation": false
+  },
+  "df": "Filesystem   1G-blocks Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s1       926  797        90    90% 5375823 948532160    1%   /System/Volumes/Data"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "W1-soup",
+  "time": "2026-11-10T05:04:47.445304+07:00",
+  "samples": 634,
+  "provenance_verified": true,
+  "s2": {
+    "samples": 160,
+    "ids_sha256": "ed1f376a7d995ac9b630e2d554400354f8e372aa9024b1de128b3c8888fc7f38",
+    "empty": 36,
+    "ask_samples": 7,
+    "unseen_app_inputs": 110,
+    "unseen_tool_call_samples": 52,
+    "unseen_tool_call_rate": 0.325,
+    "unseen_input_tool_call_rate": 0.4727272727272727,
+    "schema_rejections": 3,
+    "schema_rejections_are_lower_bound": true,
+    "unavailable_generation_traces": 3,
+    "timeouts": 3,
+    "execution_errors": 0,
+    "uses_labels": false
+  },
+  "s2_gate": {
+    "passed": false,
+    "checks": {
+      "empty": false,
+      "timeouts": true,
+      "schema_rejections": true,
+      "execution_errors": true
+    },
+    "schema_observation_complete": false,
+    "rule_version": "v18.2"
+  },
+  "full_label_free": {
+    "samples": 634,
+    "ids_sha256": "f2aa93b731816922c847729f42ca978bb9b4e9fe9b122c8f3da4a40dede7b243",
+    "empty": 125,
+    "ask_samples": 26,
+    "unseen_app_inputs": 410,
+    "unseen_tool_call_samples": 193,
+    "unseen_tool_call_rate": 0.30441640378548895,
+    "unseen_input_tool_call_rate": 0.47073170731707314,
+    "schema_rejections": 7,
+    "schema_rejections_are_lower_bound": true,
+    "unavailable_generation_traces": 7,
+    "timeouts": 7,
+    "execution_errors": 0,
+    "uses_labels": false
+  },
+  "evidence": [
+    {
+      "job": "v182-w1-next-public-p0-01",
+      "predictions_sha256": "e9804cd224085cd56a3f4d345f3f57c15aa696abf929bce0c1ddebc019a518ad",
+      "traces_sha256": "2e2aa30eb4f1ac77de20f73c714ebd195cb47feacf4209de451af6ec90275162",
+      "run_sha256": "5ade78089fec82b1cf33afa47ee66210cbf6cfddcf4c39485a2f78491a2be5f4"
+    },
+    {
+      "job": "v182-w1-next-public-p1-01",
+      "predictions_sha256": "62da08c59d5fe1395ae880517b56143c47c54ac2f71d861a16ca23b48bb3955b",
+      "traces_sha256": "4ba20a0c162f3ab1ab3ee78ae5300d5436fba44f30603a72f5b39e0e2e3e9c65",
+      "run_sha256": "88b8fc5d28a2500cc9b1e24e7017b2c6c7c6431cb8bddd17ce8343e76b3a102a"
+    }
+  ],
+  "a152": "pending",
+  "public_score": null,
+  "s1": "not-required-v18.2",
+  "ready_to_submit": false,
+  "note": "v18.2 public probe; A152 guard determines promotion, public score pending.",
+  "decision": "REJECTED disaster empty:36/160 versus22 reference,125/634 total. Do not upload."
+}

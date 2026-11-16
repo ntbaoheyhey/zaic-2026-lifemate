@@ -1,0 +1,118 @@
+[
+  {
+    "source": ".worktrees/ship/scripts/v24_release_seal.py",
+    "target": "work/v27/v28_release_seal.py",
+    "source_sha256": "ad51a57d48dd9481e3920a8f84c529af1c5b6995b24df31cded15501e01bc71c",
+    "target_sha256": "21cd87054163de1325b240abd6eeb53d4c722a6f9e83954ba21f3d9854daa5b1",
+    "replacements": [
+      [
+        "from lifemate.run_io import atomic_bytes, atomic_json",
+        "from lifemate.run_io import atomic_bytes, atomic_json\nfrom v28_parity_contract import valid_p50"
+      ],
+      [
+        "\"v24-full634-parity\"",
+        "\"v28-full634-parity\""
+      ],
+      [
+        "p50.get(\"samples\") != 634 or p50.get(\"identical\") != 634\n            or p50.get(\"all_identical\") is not True or p50.get(\"differences\") != []",
+        "not valid_p50(parity)"
+      ],
+      [
+        "\"v24-full634-parity-aggregate\"",
+        "\"v28-full634-parity-aggregate\""
+      ],
+      [
+        "\"samples\": 634, \"p50_identical\": 634,",
+        "\"samples\": 634, \"p50_identical\": parity[\"p50\"][\"identical\"],\n        \"p50_permitted_prefixes\": parity[\"p50\"][\"permitted_hard_timeout_prefixes\"],"
+      ]
+    ]
+  },
+  {
+    "source": "work/v27/seal-c720-v279.py",
+    "target": "work/v27/seal-c720-v28.py",
+    "source_sha256": "5ea6aea816448642a3c3849180293f2a4edb2221779969da40e3844e128aba22",
+    "target_sha256": "feea403236762762b9686feaefc57cda8666bdf319bb34a560a6d3a01d8faea7",
+    "replacements": [
+      [
+        "from v24_release_seal import qualification, seal",
+        "from v28_release_seal import qualification, seal"
+      ],
+      [
+        "v27C-c720-full-parity-v279.json",
+        "v27C-c720-full-parity-v28.json"
+      ],
+      [
+        "parity-evidence-v279/summary.json",
+        "parity-evidence-v28/summary.json"
+      ],
+      [
+        "review['timing_ship_gate_pass']",
+        "review['timing_ship_gate_authorized']"
+      ]
+    ]
+  },
+  {
+    "source": "work/v27/checker/c720-seal-v279.py",
+    "target": "work/v27/checker/c720-seal-v28.py",
+    "source_sha256": "f5f32c871aab3366a3a7e502e827627c8a8d8d460158b016d3bf8dd84a08e09e",
+    "target_sha256": "8941a045e8cec0af948366ea4c2c8c8bb3676a7be588d7fed94433337d06d154",
+    "replacements": [
+      [
+        "sys.path[:0] = [str(root / '.worktrees/ship/scripts'), str(root / '.worktrees/ship/src')]",
+        "sys.path[:0] = [str(root / 'work/v27'), str(root / '.worktrees/ship/scripts'), str(root / '.worktrees/ship/src')]"
+      ],
+      [
+        "from v24_release_seal import aggregate, qualification",
+        "from v28_release_seal import aggregate, qualification"
+      ],
+      [
+        "v27C-c720-full-parity-v279.json",
+        "v27C-c720-full-parity-v28.json"
+      ],
+      [
+        "review['timing_ship_gate_pass']",
+        "review['timing_ship_gate_authorized']"
+      ],
+      [
+        "'samples': 634, 'p50_identical': 634,",
+        "'samples': 634, 'p50_identical': parity['p50']['identical'],\n    'p50_permitted_prefixes': parity['p50']['permitted_hard_timeout_prefixes'],"
+      ]
+    ]
+  },
+  {
+    "source": "work/v27/checker/c720-final-v279.py",
+    "target": "work/v27/checker/c720-final-v28.py",
+    "source_sha256": "dc1a5a3ba313e5475152e1e46f821cf71d788245d0ddc1450dcc945208f5abf2",
+    "target_sha256": "2d310a1e96913927876cb6ab19fb2bc6e3d6f476a648bc4b7d6b9dd341db453a",
+    "replacements": [
+      [
+        "v27C-c720-full-parity-v279.json",
+        "v27C-c720-full-parity-v28.json"
+      ],
+      [
+        "sys.path[:0] = [str(REPO / '.worktrees/ship/scripts'), str(REPO / '.worktrees/ship/src')]",
+        "sys.path[:0] = [str(REPO / 'work/v27'), str(REPO / '.worktrees/ship/scripts'), str(REPO / '.worktrees/ship/src')]\n    from v28_parity_contract import p50_v28, timing_authority"
+      ],
+      [
+        "comparison = p50_comparison(read_rows(reference_path, timed=False), p50)",
+        "comparison = p50_v28(read_rows(reference_path, timed=False), p50, [json.loads(s) for s in (parity_path.parent / 'p50.traces.jsonl').read_text().splitlines()])"
+      ],
+      [
+        "assert comparison['all_identical'] and comparison['identical'] == 634",
+        "assert comparison['v28_identity_pass'] and comparison == parity['p50']\n    assert comparison['identical'] == records['parity']['p50_identical']"
+      ],
+      [
+        "assert timeouts == records['parity']['timeouts_at_50s'] <= 1",
+        "assert timeouts == records['parity']['timeouts_at_50s']"
+      ],
+      [
+        "assert slow == records['parity']['T4_over_27_5s'] <= 70",
+        "assert slow == records['parity']['T4_over_27_5s']\n    authority = timing_authority(timeouts, slow)\n    assert authority['user_approved'] and records['parity']['timing_ship_gate_authorized']\n    assert authority['decision_sha256'] == records['parity']['timing_decision_sha256']"
+      ],
+      [
+        "'P50_identical': 634,",
+        "'P50_identical': comparison['identical'], 'P50_permitted_prefixes': comparison['permitted_hard_timeout_prefixes'],\n              'timing_exception_user_approved': True,"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "time": "2026-11-11T21:42:22.632576+07:00",
+  "input_pins": {
+    "outputs/handoff/v20/g0-data-03/report.json": "26ddda89588c1eedca0d1631d270e4d970fce893e05e634c29f704f105d1d042",
+    "outputs/handoff/v20/g1-manifest-01/report.json": "5ad7b7a6c87361541d448b4502b9984a27b18ad60950d223ffed85a9d7072691",
+    "outputs/handoff/v20/g3-candidate-04/report.json": "ed80932051631843c633242c11eb3e7024cd5c197bb54191b0da9e2997c6f7ec",
+    "outputs/kaggle/v20-f1-b-01/collected/fit-curve.json": "4d2d6cc0338bf75987a5c1e66df9b28a19d8cdf9889624f467208667c6685820",
+    "outputs/kaggle/v20-f2-b-01/collected/fit-curve.json": "20f56470c8c72271d2f79c2b69b8f4093b35ad378e530311e383dc42e07d1fb7"
+  },
+  "g1_tokens": 9932600,
+  "g3_tokens": 17086468,
+  "g3_sources": 6980,
+  "g3_tokens_for_two_epochs": 34172936,
+  "measured_fit_projections": [
+    {
+      "job": "v20-f1-b-01",
+      "epochs": 6,
+      "tokens_per_epoch": 507598,
+      "tokens_per_second_range": [
+        399.86137775992194,
+        402.9039634511903
+      ],
+      "projected_single_epoch_hours": {
+        "g1": [
+          6.8479235893389285,
+          6.9000301329729865
+        ],
+        "g3": [
+          11.780080469935841,
+          11.869716294432342
+        ]
+      },
+      "g3_complete_epochs_in_12h_ignoring_every_overhead": 1,
+      "last_teacher_exact": 95.00998003992017
+    },
+    {
+      "job": "v20-f2-b-01",
+      "epochs": 4,
+      "tokens_per_epoch": 507598,
+      "tokens_per_second_range": [
+        382.7249343963353,
+        387.118227921343
+      ],
+      "projected_single_epoch_hours": {
+        "g1": [
+          7.127165182508939,
+          7.208977799963206
+        ],
+        "g3": [
+          12.260443370482365,
+          12.401180807822898
+        ]
+      },
+      "g3_complete_epochs_in_12h_ignoring_every_overhead": 0,
+      "last_teacher_exact": 89.82035928143712
+    }
+  ],
+  "training_hours_if_10percent_faster": 10.709164063578037,
+  "g3_required_training_tokens_per_second": {
+    "one_epoch_11h": 431.47646464646465,
+    "two_epochs_11h": 862.9529292929293
+  },
+  "limitations": [
+    "Linear token extrapolation; G3 shorter rows and length distribution change throughput.",
+    "F1/F2 lack G1-B02 autocast repair; no direct G1 runtime extrapolation certainty.",
+    "Training times include epoch initialization/serialization but no external evaluator,installation or transfer.",
+    "No claim that six epochs on100 sources are needed on6980 sources.",
+    "Full G1 checkpoint/evaluation result remains pending."
+  ],
+  "decision": "Retain G1 stop/public gates. A fresh-base two-epoch G3 is not supported by measured runtime; use actual G1 epoch timing before committing G3 exposure. Warm initialization is a different hypothesis, not a same-recipe gate bypass.",
+  "gpu_hours_used": 0
+}

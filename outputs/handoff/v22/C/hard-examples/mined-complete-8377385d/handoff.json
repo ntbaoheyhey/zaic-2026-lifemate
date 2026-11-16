@@ -1,0 +1,43 @@
+{
+  "path": "outputs/handoff/v22/C/hard-examples/mined-complete-8377385d/hard-examples.jsonl",
+  "rows": 1371,
+  "sha256": "e5a5dcfca7c2157510916d80c5ade1c9cc2fa23e7c0b2a52097aad8e50adaf44",
+  "leak_check": "pass",
+  "time": "2026-11-14T16:36:08.809861+07:00",
+  "status": "READY_COMPLETE_5000_MEASURED",
+  "measurements": {
+    "expected": 5000,
+    "measured": 5000,
+    "failed": 1371,
+    "passed": 3629,
+    "unobserved": 0
+  },
+  "original_label_validation": {
+    "rows": 1371,
+    "accepted": 1371,
+    "rejected": 0
+  },
+  "manual_audit": "outputs/handoff/v22/C/hard-examples/mined-complete-8377385d/manual-audit.json",
+  "manual_audit_sha256": "60ed4eb5393129c3653852722541f53de76212e38005e51085c0457427770ca6",
+  "holdout_check": "outputs/handoff/v22/C/hard-examples/mined-complete-8377385d/holdout-check.json",
+  "leak_receipt": "outputs/handoff/v22/C/hard-examples/mined-complete-8377385d/leak-check.json",
+  "staging_receipt": "outputs/handoff/v22/C/hard-examples/mined-complete-8377385d/receipt.json",
+  "manifest_sha256": "514f39a080921118c7bdfeebd6f847c3938df1839dbf4996c83abbc74e1f347c",
+  "outcomes_sha256": "8377385d785a6d6d6a8754ab365f82f7ec36ea4753438a8068da26339ab157d0",
+  "residual_run": {
+    "manifest_sha256": "17456a4cc884ef103abc72c7b121156dd4d24ef788ae369b9775f2c506526539",
+    "previous_outcomes_sha256": "e3bdc4344352ed9b1592120422d586c71cad979c93fd7cbcd32d2bf166fda8f4",
+    "previous_measured": 4867,
+    "previous_outcomes_unchanged": true,
+    "previously_unobserved_sources": 133
+  },
+  "supersedes": {
+    "path": "outputs/handoff/v22/C/hard-examples/mined-all-e3bdc434/hard-examples.jsonl",
+    "rows": 1339,
+    "sha256": "5d1d978cd76880e9494869a1bb80e4879df09b04c5e6a8ca36c7bb26270156b3",
+    "previous_rows_preserved": true,
+    "new_rows": 32,
+    "combine_policy": "Replace the previous pack; do not concatenate overlapping packs."
+  },
+  "scope": "Original clean labels from pinned accepted synthetic sources only. All 5000 original sources have measured outcomes; no unobserved source is labelled as failed. All 11 apps and 9 families retained. No prediction text is copied into labels or prompts."
+}

@@ -1,0 +1,79 @@
+{
+  "time": "2026-11-16T00:33:41.968713+07:00",
+  "status": "APPLIED_POSTCHECK_PENDING",
+  "plan_sha256": "9df18364f006da52772bebbdd4370f1a629623c4047594a4cb91d72139c367c1",
+  "precheck_sha256": "a7196f4fdec1e1a64fd8a5fbc991db74f1c8efbf2a0de8f07cbed02ee15a80e8",
+  "steps": [
+    {
+      "time": "2026-11-16T00:33:41.884379+07:00",
+      "source": "outputs/release/v24-solution1-c21-013/context/package/models/llm/model-00001-of-00003.safetensors",
+      "target": "outputs/release/v27-s1b/context/package/models/llm/model-00001-of-00003.safetensors",
+      "sha256": "b0b9cee6833ca512916018880cf7229c3d1c11dc8079cc06b9fb1eeab390ab81",
+      "post_stat": {
+        "st_dev": 16777231,
+        "st_ino": 102629732,
+        "st_size": 3978184712,
+        "st_mode": 33188,
+        "st_uid": 502,
+        "st_gid": 20,
+        "st_mtime_ns": 1794629374000000000,
+        "st_nlink": 4
+      }
+    },
+    {
+      "time": "2026-11-16T00:33:41.928622+07:00",
+      "source": "outputs/release/v24-solution1-c21-013/context/package/models/llm/model-00002-of-00003.safetensors",
+      "target": "outputs/release/v27-s1b/context/package/models/llm/model-00002-of-00003.safetensors",
+      "sha256": "4c870e4793a0c56addbf0ccb1ae1f7219da7f789fb692ff859f4ca307d8e13bc",
+      "post_stat": {
+        "st_dev": 16777231,
+        "st_ino": 102658615,
+        "st_size": 3990065920,
+        "st_mode": 33188,
+        "st_uid": 502,
+        "st_gid": 20,
+        "st_mtime_ns": 1794629374000000000,
+        "st_nlink": 4
+      }
+    },
+    {
+      "time": "2026-11-16T00:33:41.937837+07:00",
+      "source": "outputs/release/v24-solution1-c21-013/context/package/models/llm/model-00003-of-00003.safetensors",
+      "target": "outputs/release/v27-s1b/context/package/models/llm/model-00003-of-00003.safetensors",
+      "sha256": "349adfc49a04a3e789945c4f3f682be86a71e9e639a1ecb0cc0095c5ef919847",
+      "post_stat": {
+        "st_dev": 16777231,
+        "st_ino": 102671600,
+        "st_size": 854643344,
+        "st_mode": 33188,
+        "st_uid": 502,
+        "st_gid": 20,
+        "st_mtime_ns": 1794629321000000000,
+        "st_nlink": 4
+      }
+    },
+    {
+      "time": "2026-11-16T00:33:41.968437+07:00",
+      "source": "outputs/release/v24-solution1-c21-013/context/package/models/asr/model.safetensors",
+      "target": "outputs/release/v27-s1b/context/package/models/asr/model.safetensors",
+      "sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+      "post_stat": {
+        "st_dev": 16777231,
+        "st_ino": 102617296,
+        "st_size": 3086759768,
+        "st_mode": 33188,
+        "st_uid": 502,
+        "st_gid": 20,
+        "st_mtime_ns": 1794629353000000000,
+        "st_nlink": 4
+      }
+    }
+  ],
+  "free_before_bytes": 115271098368,
+  "free_after_bytes": 115271028736,
+  "observed_free_delta_bytes": -69632,
+  "removed_artifact_paths": [],
+  "Docker_mutated": false,
+  "in_place_model_writes": false,
+  "restore": "For an independent copy, copy the retained identical source to a sibling temporary file and atomically replace the target; rehash against this receipt. No artifact content was deleted."
+}

@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "id": 144363689,
+    "ref": "nguyenanhthupham/zaic26-v20-i08-mount-cpu-01",
+    "title": "ZAIC26 v20-i08-mount-cpu-01",
+    "author": "Nguyen Anh Thu Pham",
+    "slug": "zaic26-v20-i08-mount-cpu-01",
+    "lastRunTime": "2026-11-08T08:58:08.713Z",
+    "language": "python",
+    "kernelType": "notebook",
+    "isPrivate": true,
+    "enableGpu": false,
+    "enableInternet": false,
+    "enableTpu": false,
+    "currentVersionNumber": 1,
+    "dockerImage": "gcr.io/kaggle-images/python@sha256:0717e81990be591f8c5f98f033d29ab23e9ffde057e5b3a6bd4371f93969e962",
+    "machineShape": "None"
+  },
+  "blob": {
+    "source": "{\"cells\":[{\"cell_type\":\"code\",\"execution_count\":null,\"metadata\":{},\"outputs\":[],\"source\":\"import hashlib,json,os,signal,time\\nfrom pathlib import Path\\nstarted=time.monotonic()\\ndef timeout(*args): raise TimeoutError('Mount diagnostic exceeded180s')\\nsignal.signal(signal.SIGALRM,timeout)\\nsignal.alarm(180)\\nroot=Path('/kaggle/input')\\npins={'adapter_config.json': 'a1e94cb9c36e3486b69b9e0e638e0e9120954b5dcca097bccfbe8437808063cc', 'adapter_model.safetensors': '6bb8dbedaf93a85a2296b60cf7b3e57d0b724588458754afd8ef9e4c6d033f8e', 'README.md': '2e92d7bba093decfa942687f96cdf0f6fe848e71abc77b94e4fc777b3b4dacb7'}\\nplain=list(root.rglob('adapter_config.json'))\\nfollow=[]\\nseen=set()\\nlinks=[]\\nfor directory,dirs,files in os.walk(root,followlinks=True):\\n    p=Path(directory)\\n    real=str(p.resolve())\\n    if real in seen:\\n        dirs[:]=[]\\n        continue\\n    seen.add(real)\\n    if len(seen)>10000: raise RuntimeError('Unexpected mount traversal size')\\n    for name in dirs:\\n        d=p/name\\n        if d.is_symlink(): links.append(str(d.relative_to(root)))\\n    if 'adapter_config.json' in files: follow.append(p/'adapter_config.json')\\ndef inspect(config):\\n    rows={}\\n    for name,expected in pins.items():\\n        f=config.parent/name\\n        if not f.is_file():\\n            rows[name]={'exists':False}\\n            continue\\n        with f.open('rb') as stream: digest=hashlib.file_digest(stream,'sha256').hexdigest()\\n        rows[name]={'exists':True,'bytes':f.stat().st_size,'sha256':digest,'matches':digest==expected}\\n    return {'path':str(config.relative_to(root)),'files':rows,'matches':all(x.get('matches',False) for x in rows.values())}\\nresult={'root_entries':[{'name':p.name,'directory':p.is_dir(),'symlink':p.is_symlink()} for p in root.iterdir()],\\n        'plain_candidates':[inspect(p) for p in plain],\\n        'following_links_candidates':[inspect(p) for p in follow],\\n        'directory_symlinks':links,'directories_visited':len(seen),\\n        'elapsed_seconds':time.monotonic()-started,'gpu_requested':False,'model_loaded':False}\\nPath('/kaggle/working/mount-probe.json').write_text(json.dumps(result,indent=2))\\nprint(json.dumps({'plain_candidates':len(plain),'following_links_candidates':len(follow),'matching_candidates':sum(x['matches'] for x in result['following_links_candidates'])}))\\n\"}],\"metadata\":{\"kernelspec\":{\"display_name\":\"Python 3\",\"language\":\"python\",\"name\":\"python3\"}},\"nbformat\":4,\"nbformat_minor\":5}",
+    "language": "python",
+    "kernelType": "notebook",
+    "slug": "zaic26-v20-i08-mount-cpu-01"
+  }
+}

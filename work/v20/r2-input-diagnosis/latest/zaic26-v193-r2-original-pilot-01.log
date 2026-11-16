@@ -1,0 +1,60 @@
+[{"stream_name":"stderr","time":8.187989283,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.188047063,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.188054974,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.188060017,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.865552566,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.86558586,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.865591214,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.865595514,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8315.012435751,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":8315.012668844,"data":"  File \"/kaggle/temp/r2_runner.py\", line 28, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":8315.012685983,"data":"    validate_completion(record,config)\n"}
+,{"stream_name":"stderr","time":8315.012691538,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8315.012696577,"data":"  File \"/kaggle/temp/v193-r2-original-pilot-01/bundle/scripts/v19_train_core.py\", line 192, in validate_completion\n"}
+,{"stream_name":"stderr","time":8315.012702517,"data":"    raise ValueError(\"R2 requires one complete pass with no skipped updates\")\n"}
+,{"stream_name":"stderr","time":8315.012714119,"data":"ValueError: R2 requires one complete pass with no skipped updates\n"}
+,{"stream_name":"stderr","time":8315.062775627,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":8315.06281232,"data":"  File \"/kaggle/temp/r2_runner.py\", line 28, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":8315.06281763,"data":"    validate_completion(record,config)\n"}
+,{"stream_name":"stderr","time":8315.062821781,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8315.062861081,"data":"  File \"/kaggle/temp/v193-r2-original-pilot-01/bundle/scripts/v19_train_core.py\", line 192, in validate_completion\n"}
+,{"stream_name":"stderr","time":8315.062867736,"data":"    raise ValueError(\"R2 requires one complete pass with no skipped updates\")\n"}
+,{"stream_name":"stderr","time":8315.062873919,"data":"ValueError: R2 requires one complete pass with no skipped updates\n"}
+,{"stream_name":"stderr","time":8315.062879768,"data":"\n"}
+,{"stream_name":"stderr","time":8315.062884514,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":8315.062889419,"data":"  File \"/kaggle/temp/r2_runner.py\", line 28, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":8315.062894636,"data":"    validate_completion(record,config)\n"}
+,{"stream_name":"stderr","time":8315.06289962,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8315.062905267,"data":"  File \"/kaggle/temp/v193-r2-original-pilot-01/bundle/scripts/v19_train_core.py\", line 192, in validate_completion\n"}
+,{"stream_name":"stderr","time":8315.062911411,"data":"    raise ValueError(\"R2 requires one complete pass with no skipped updates\")\n"}
+,{"stream_name":"stderr","time":8315.062917805,"data":"ValueError: R2 requires one complete pass with no skipped updates\n"}
+,{"stream_name":"stderr","time":8315.40648066,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":8315.4073616,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":8315.407381091,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":8315.407387703,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8315.407405208,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":8315.407409805,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":8315.407414185,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8315.407418143,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":8315.407422307,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":8315.40742634,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":8315.407430069,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":8315.407433779,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":8315.407437372,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":8315.407440867,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":8315.407444293,"data":"/tmp/ipykernel_23/2353591319.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":8315.407447947,"data":"     11  code=124\n"}
+,{"stream_name":"stderr","time":8315.407451558,"data":"     12 Path('/kaggle/working/wall-result.json').write_text(json.dumps({'exit_code':code,'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':14400,'complete':code==0}))\n"}
+,{"stream_name":"stderr","time":8315.407461887,"data":"---\u003e 13 if code:raise RuntimeError('Bounded R2 failed or incomplete; checkpoints preserved remotely')\n"}
+,{"stream_name":"stderr","time":8315.407464879,"data":"\n"}
+,{"stream_name":"stderr","time":8315.40746717,"data":"RuntimeError: Bounded R2 failed or incomplete; checkpoints preserved remotely\n"}
+,{"stream_name":"stderr","time":8315.407469631,"data":"\n"}
+,{"stream_name":"stderr","time":8318.206346973,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8318.206409461,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8318.410951832,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8318.410981298,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8319.277655315,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":8319.365818437,"data":"[NbConvertApp] Writing 687364 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":8322.385220016,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8322.99447997,"data":"[NbConvertApp] Writing 964186 bytes to __results__.html\n"}
+]

@@ -1,0 +1,37 @@
+{
+  "job": "v24a-f4syn-722885aa36-p1-01",
+  "training": false,
+  "promotion": false,
+  "samples": 317,
+  "index": 1,
+  "hard_wall_seconds": 14400,
+  "estimate_hours": 4.0,
+  "plan_sha256": "a8dc254001fc803aa948119c05bb65cbc7af0536b51cdedc261958eb652a5839",
+  "worker_sha256": "e934bd2a16a9e58918a6fd14a838eef4bc9b8c515eeed1639435f6e110b5b084",
+  "notebook_sha256": "e25932bf572ef9dc01c400da3b3cdd1d84d65ddde9b451d490f12781656efce7",
+  "file_pins": 436,
+  "single_gpu_per_process": true,
+  "gpu_shards": 1,
+  "state": "PREPARED_REQUIRES_PRIVATE_ACCESS_QUOTA_AND_IDLE_ACCOUNT_CLAIM",
+  "passed": true,
+  "selection": [
+    {
+      "arm": "F4syn",
+      "job": "v23a-f4syn-pilot-continue-01",
+      "training_manifest": "outputs/kaggle/v23a-f4syn-pilot-continue-01/launch/plan.local.json",
+      "plan_sha256": "fae800ec1e3778dedf391e6331e3e68fbf0aeabbcb0b872134f3dd45aefe60a2",
+      "frozen_inference_source": "work/v23a/public-memoryfix/inference-source",
+      "checkpoint": "c00006308",
+      "sources_seen": 6308,
+      "training_sha256": "5618f0974519acdaf8cfbca4aec6e8ffd22958aceb5a4f2c16a76d1a9a4dff95",
+      "resume_receipt_sha256": "40509a2853c1e37d4bae48b4d252a34d839d734910b5e99a829b1d5a48776e49",
+      "collection_sha256": "48222b03aaf643df461742b6a75d0f4a84f2dc88ca999675fa30a46e2c2d7898",
+      "collection_status": "ERROR",
+      "selection_rule": "Exact final checkpoint; no development-score ranking"
+    }
+  ],
+  "watchdog_seconds": 50,
+  "memory_fix_commit": "4166941fc487532b50f068b4171f808f44b58f11",
+  "actual_public_inputs": 317,
+  "no_training": true
+}

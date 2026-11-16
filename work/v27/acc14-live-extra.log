@@ -1,0 +1,9 @@
+{"ref": "sc203-v25-vocals-mnhcutephoomaique-r1", "status": "QUEUED", "enableGpu": true, "currentVersionNumber": 1, "lastRunTime": "2026-11-12T09:08:33.830Z"}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/inspect-acc14.py", line 12, in <module>
+    with api.build_kaggle_client() as c:d=metadata(c,{'kind':'kernels','ref':ref})
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/kaggle/group-sharing-20261105-01/share_records.py", line 25, in metadata
+    owner, slug = r['ref'].split('/')
+    ^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 1)

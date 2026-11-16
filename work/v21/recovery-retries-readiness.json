@@ -1,0 +1,43 @@
+[
+  {
+    "passed": true,
+    "job": "v21-c1-probe-recovery-03",
+    "plan_sha256": "1645607008015bf843672a814e8d6adb8223d1f06043f21185f792cd085a0689",
+    "diagnosed_retry_of": "v21-c1-probe-recovery-02",
+    "arm": "C1-PROBE-RECOVERY",
+    "training_sources_replayed": 0,
+    "cap_hours": 1.0,
+    "bootstrap_budget_validated": true,
+    "full_suite_pending": true,
+    "new_probe_samples": 16,
+    "preserved_completed": 3,
+    "preserved_failed": 1,
+    "failed_recovery_evidence": [
+      {
+        "plan": "kaggle/jobs/v21-c1-probe-recovery-01/plan.local.json",
+        "collected": "outputs/kaggle/v21-c1-probe-recovery-01/collected"
+      },
+      {
+        "plan": "kaggle/jobs/v21-c1-probe-recovery-02/plan.local.json",
+        "collected": "outputs/kaggle/v21-c1-probe-recovery-02/collected"
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "job": "v21-c2-seg02-r02",
+    "plan_sha256": "59abf9c1f372dcf9001439fd244b555b7c7246e4501a2ee67b4462bf9782c77b",
+    "diagnosed_retry_of": "v21-c2-seg02",
+    "arm": "C2",
+    "training_sources_replayed": 0,
+    "cap_hours": 3.5,
+    "bootstrap_budget_validated": true,
+    "full_suite_pending": true,
+    "next_position": {
+      "epoch": 0,
+      "cursor": 240
+    },
+    "charged_seconds": 4475.490000000005,
+    "remaining_seconds": 24324
+  }
+]

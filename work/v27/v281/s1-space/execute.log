@@ -1,0 +1,47 @@
+["docker", "rm", "10646b9670572c1a540c3ddd47ec6803ba23a4297b6af3e934367788eac3d652"]
+10646b9670572c1a540c3ddd47ec6803ba23a4297b6af3e934367788eac3d652
+["docker", "rm", "ae6946cab0547760039f09cf8add321738305765ca18c02a726eb3d55c754f3f"]
+ae6946cab0547760039f09cf8add321738305765ca18c02a726eb3d55c754f3f
+["docker", "image", "rm", "sha256:1e27c92631eecb347e286231973064621c15fab9a630959b3516bc541ab2c95e"]
+Untagged: lifemate:v24-s1-c21-013-f5c1646-wplall-e4-payloadfix
+Deleted: sha256:1e27c92631eecb347e286231973064621c15fab9a630959b3516bc541ab2c95e
+["docker", "image", "rm", "sha256:01e1933416b5ee55688c72cb0bf7de186437252054e9cb6c0023770ef43f54cb"]
+Untagged: lifemate:v24-s1-c21-013-f5c1646-wplall-e4
+Deleted: sha256:01e1933416b5ee55688c72cb0bf7de186437252054e9cb6c0023770ef43f54cb
+["docker", "image", "rm", "sha256:ef1bd80f0ef676ccbaee14b97a975bb7472a002c907f0e71b8484f06ce98a3ee"]
+Untagged: lifemate-runtime:v24-s1-c21-013-package-cache
+Deleted: sha256:ef1bd80f0ef676ccbaee14b97a975bb7472a002c907f0e71b8484f06ce98a3ee
+["docker", "buildx", "prune", "--force", "--filter", "id=2gtuzx43k6ovja559bdxvbhht", "--filter", "type=regular", "--reserved-space", "0"]
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+2gtuzx43k6ovja559bdxvbhht               	true 		21.1kB    	36 hours ago
+Total:	21.1kB
+["docker", "buildx", "prune", "--force", "--filter", "id=q6w3rjrms4dibkfafx1nnp11u", "--filter", "type=regular", "--reserved-space", "0"]
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+q6w3rjrms4dibkfafx1nnp11u               	true 		4.128kB   	Less than a second ago
+Total:	4.128kB
+["docker", "buildx", "prune", "--force", "--filter", "id=wfc9v8ttl6l1a4iwi3s66npeq", "--filter", "type=regular", "--reserved-space", "0"]
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+wfc9v8ttl6l1a4iwi3s66npeq               	true 		8.324kB   	Less than a second ago
+Total:	8.324kB
+["docker", "buildx", "prune", "--force", "--filter", "id=m5d5c02q1x2ahg0h3kml82lxi", "--filter", "type=regular", "--reserved-space", "0"]
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+m5d5c02q1x2ahg0h3kml82lxi               	true 		110.9kB   	Less than a second ago
+Total:	110.9kB
+["docker", "buildx", "prune", "--force", "--filter", "id=w9gavfz8y4me4hy56htw7ubll", "--filter", "type=regular", "--reserved-space", "0"]
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+w9gavfz8y4me4hy56htw7ubll               	true 		15.68MB   	Less than a second ago
+Total:	15.68MB
+["docker", "buildx", "prune", "--force", "--filter", "id=x38j3yaqbpzg60476db72z9nk", "--filter", "type=regular", "--reserved-space", "0"]
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+x38j3yaqbpzg60476db72z9nk               	true 		34.8kB    	Less than a second ago
+Total:	34.8kB
+["docker", "buildx", "prune", "--force", "--filter", "id=o7fj4v3jz772evpc1mplxn5gr", "--filter", "type=regular", "--reserved-space", "0"]
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+o7fj4v3jz772evpc1mplxn5gr               	true 		295.8kB   	Less than a second ago
+Total:	295.8kB
+["docker", "buildx", "prune", "--force", "--filter", "id=fyfa2uk1vqoljmnqhgsth4st9", "--filter", "type=regular", "--reserved-space", "0"]
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+fyfa2uk1vqoljmnqhgsth4st9               	true 		22.79GB   	Less than a second ago
+Total:	22.79GB
+["docker", "run", "--rm", "--network", "none", "--privileged", "--pid=host", "docker/desktop-reclaim-space@sha256:8b26e45c51632fd78131f3bddca76122bebc1dd8376f16dd26f769c7f33121fd"]
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested

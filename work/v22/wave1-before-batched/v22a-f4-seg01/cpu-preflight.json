@@ -1,0 +1,54 @@
+{
+  "job": "v22a-f4-seg01",
+  "authorization": "USER-APPROVED v22-A",
+  "training": true,
+  "hard_wall_seconds": 39600,
+  "estimate_hours": 11.0,
+  "required_quota_hours": 11.0,
+  "plan_sha256": "be57c59b842458110cd8d9fac9077f684946930b7284b74678039c55ba8a494a",
+  "worker_sha256": "b6bf1fc726447e6c157f698a79717a1a60000b01eb0edd85b4ddc523a7afbc8c",
+  "notebook_sha256": "0bfe7c143619074449d869460b845229bdb1d5fc5960250f6ec1a69459d85f1a",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1322,
+  "single_gpu_per_process": true,
+  "external_assets": [
+    {
+      "name": "v22-assets-GOLD_ALL-2a4c15b96f2aa019.zlib",
+      "sha256": "2a4c15b96f2aa019e82b3b45fe0984ef05c1174ba2ce99035d80733d628cd57f"
+    },
+    {
+      "name": "v22-assets-NOISY_ALL-c03e49175de29e74.zlib",
+      "sha256": "c03e49175de29e74878dccdf1dfe71f0b80ca1e951d429dbdfdaff01ee1e3d2c"
+    },
+    {
+      "name": "v22-assets-REPLAY_MASKED-ed5da6a7ac74c538.zlib",
+      "sha256": "ed5da6a7ac74c538671e0313b9737575376135a1aa308fdadab90dcbbd0861c8"
+    },
+    {
+      "name": "v22-assets-REPLAY_PUBLIC-f46a5263aa64767e.zlib",
+      "sha256": "f46a5263aa64767eb0c5fddf51f82068f6e32d410d0e1fb482880cdfc015813e"
+    },
+    {
+      "name": "v22-assets-code-8904d8a73b303de4.zlib",
+      "sha256": "8904d8a73b303de417290f0fb345ffc263019cc852b337df30fdcb60a4cd862e"
+    },
+    {
+      "name": "v22-assets-evaluation-f639c276f84ae4f9.zlib",
+      "sha256": "f639c276f84ae4f9756d34ccd5b52a5a074ee4bc2e73371aab20781f0144dd91"
+    }
+  ],
+  "passed": true,
+  "training_rows_per_epoch": 4144,
+  "training_sources_sha256": "ac765ebd87b5df548e9a6ace492c70448f4d3ad5cd5d7c8edb4d83634224addb",
+  "training_pool_pins": {
+    "GOLD_ALL": "284f594cf04e347e4fb788ebc6e16b9bf16054a5f7df0cc63380e2cbc72fd5ed",
+    "NOISY_ALL": "9e10e77e37b3bc2fb1e3825370c2b47d916fcf00c54c64a4e15fc376395222fe",
+    "REPLAY_PUBLIC": "622a76b72175f6bb7aa084ec73469ab76eca6fb3b8cb2f53c0e942a16d6f5268",
+    "REPLAY_MASKED": "4d3013b9443336f7a6620a9b5a69634ea4030f4bb144dd31b36c7bd196d63e7a"
+  },
+  "heldout_ancestry_excluded": false,
+  "evaluation_labels_private_scoring_only": true,
+  "training_reads_only_pools": true,
+  "public_or_private_test_rows": 0,
+  "smoke": false
+}

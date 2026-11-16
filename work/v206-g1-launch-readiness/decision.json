@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-11T12:30:10.521640+07:00",
+  "decision": "G1 cannot reserve its static12h cap on any current account;prepare a quota-bounded cap using measured I04 throughput and full2/3epoch coverage. Prefer acc10 after I04 if fit;acc9 after I05 is backup. Do not ask for quota spending or bypass G0.",
+  "max_available_hours": 10.492254444444445,
+  "preferred": "acc10",
+  "backup": "acc9",
+  "lower_cap_does_not_relax_gates": true,
+  "needs_runtime_change": "v20_prepare_g1_run.py hardcodes12h;choose epochs under both<=11h fixed gate and available runtime",
+  "no_launch": true,
+  "evidence": "work/v206-g1-launch-readiness/quota-1229.json"
+}

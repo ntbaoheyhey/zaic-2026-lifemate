@@ -1,0 +1,544 @@
+[
+  {
+    "id": "train_0562",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Mình muốn nghe album Nắng bên thềm, mở lên giúp mình với.",
+        "asr": "Mình muốn nghe Anh vương lắng bên thềm, mở lên giúp mình với."
+      }
+    ],
+    "current_request": "Mình muốn nghe album Nắng bên thềm, mở lên giúp mình với.",
+    "current_actions": []
+  },
+  {
+    "id": "train_0688",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Ơ, đặt độ sáng cái đèn bàn thành âm mười phần trăm giúp em với.",
+        "asr": "Ờ, hẹn đặt độ sáng cái đèn bàn thành âm mười phần trăm giúp em với."
+      }
+    ],
+    "current_request": "Ơ, đặt độ sáng cái đèn bàn thành âm mười phần trăm giúp em với.",
+    "current_actions": []
+  },
+  {
+    "id": "train_0755",
+    "changed_speech": [
+      {
+        "message_index": 4,
+        "gold": "Kỳ mới hơn ấy ạ.",
+        "asr": "Kỳ mới qua rồi ạ."
+      },
+      {
+        "message_index": 6,
+        "gold": "Dạ đúng rồi tháng chín, trừ vào tài khoản ngân hàng giúp em nhé.",
+        "asr": "Đặt đúng rồi tháng chín, trừ vào tài khoản ngân hàng giúp em nhé."
+      }
+    ],
+    "current_request": "Dạ đúng rồi tháng chín, trừ vào tài khoản ngân hàng giúp em nhé.",
+    "current_actions": [
+      {
+        "name": "bill_payment.pay",
+        "arguments": {
+          "bill_id": "bill_05",
+          "source": "bank"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0622",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Em ơi, buổi họp vừa xong chốt dùng phương án B cho bản thử nghiệm rồi đấy.",
+        "asr": "Em ơi, buổi họp vừa xong chốt dùng phương án B cho bản tưởng em vào đấy."
+      }
+    ],
+    "current_request": "Thế em lưu cái kết luận ấy vào ghi chú, đặt tên là Tổng kết họp cho chị nhé.",
+    "current_actions": [
+      {
+        "name": "notes.create",
+        "arguments": {
+          "title": "Tổng kết họp",
+          "content": "Nhóm chọn phương án B và thử nghiệm trong hai tuần."
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_1405",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Cái quotation ghi ba nghìn hai, à không, hai nghìn ba trăm mét dây cáp, đổi ra ki lô mét hộ anh.",
+        "asr": "Cái question ghi bằng hình hai, à không, hang in Batam mà take up, đổi ra kilo metro nha."
+      }
+    ],
+    "current_request": "Cái quotation ghi ba nghìn hai, à không, hai nghìn ba trăm mét dây cáp, đổi ra ki lô mét hộ anh.",
+    "current_actions": [
+      {
+        "name": "calculator.convert_unit",
+        "arguments": {
+          "value": 2300,
+          "from_unit": "m",
+          "to_unit": "km"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_1195",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Mai deadline sớm, mình ngủ đây. Ngoài trời còn trên hai lăm độ thì bật máy lạnh phòng ngủ hai sáu nha, rồi tắt cái TV còn mở luôn.",
+        "asr": "Mai deadline sớm, mình ngủ đây. Ngoài trời còn trên hai lăm độ thì bật máy lạnh phòng ngủ hai sáu nha, rồi tắt cái tivi còn mở luôn."
+      }
+    ],
+    "current_request": "Mai deadline sớm, mình ngủ đây. Ngoài trời còn trên hai lăm độ thì bật máy lạnh phòng ngủ hai sáu nha, rồi tắt cái TV còn mở luôn.",
+    "current_actions": [
+      {
+        "name": "weather.get_current",
+        "arguments": {}
+      },
+      {
+        "name": "smart_home.get_status",
+        "arguments": {}
+      },
+      {
+        "name": "smart_home.climate_set",
+        "arguments": {
+          "device_id": "ac_bedroom",
+          "mode": "cool",
+          "temperature": 26
+        }
+      },
+      {
+        "name": "smart_home.switch_set",
+        "arguments": {
+          "device_id": "tv_living",
+          "power": "off"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_1259",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Gọi cho anh hai ly trà sữa trân châu đường đen ở Nhà Mèo nhé.",
+        "asr": "Gọi cho anh hai video sửa trung châu đường đi là ở nhà điều nhé."
+      },
+      {
+        "message_index": 9,
+        "gold": "Bật điều hoà phòng khách hai sáu độ.",
+        "asr": "Bật điều hoà phòng khách hai chảo độ."
+      },
+      {
+        "message_index": 13,
+        "gold": "Mà bật điều hoà suốt thế này… em xem điện tháng này, quá trăm số rồi thì để cảnh báo hai trăm rưỡi, chưa thì, ờ, ba trăm.",
+        "asr": "Mà bật điều hoà suốt thế này, in xem điện tháng này quá trăm số rồi thì để cảnh báo hai trăm rưỡi, chưa thì ba trăm."
+      }
+    ],
+    "current_request": "Mà bật điều hoà suốt thế này… em xem điện tháng này, quá trăm số rồi thì để cảnh báo hai trăm rưỡi, chưa thì, ờ, ba trăm.",
+    "current_actions": [
+      {
+        "name": "home_energy.get_usage",
+        "arguments": {
+          "period": "month"
+        }
+      },
+      {
+        "name": "home_energy.set_alert",
+        "arguments": {
+          "threshold_kwh": 250
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0783",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Này, xem giúp tôi dạo này có khoá học nào đang mở đăng ký không?",
+        "asr": "Này, xem giúp tôi dạo này có khóa học nào đang mở đăng ký không."
+      },
+      {
+        "message_index": 4,
+        "gold": "Tôi thích cái khoá kể chuyện bằng dữ liệu ấy. Hôm trước khai giảng thì tôi muốn được nhắc lúc bảy giờ tối để còn chuẩn bị.",
+        "asr": "Tối hết cái khoá cải truyền bằng rượu lè với, hôm trước hay dặn thì tôi muốn nhắc lúc bảy giờ tối để còn chuẩn bị."
+      },
+      {
+        "message_index": 6,
+        "gold": "Ừ, em đăng ký luôn cho tôi khoá đấy nhé, rồi ghi buổi khai giảng vào lịch, với đặt cái nhắc chuẩn bị hôm trước như tôi vừa dặn.",
+        "asr": "Ừ, em đăng ký luôn cho tôi khoá đấy nhé, rồi ghi buổi soạn giảng vào lịch, với đặt cái nhắc chuẩn bị hôm trước như tôi vừa dặn."
+      }
+    ],
+    "current_request": "Ừ, em đăng ký luôn cho tôi khoá đấy nhé, rồi ghi buổi khai giảng vào lịch, với đặt cái nhắc chuẩn bị hôm trước như tôi vừa dặn.",
+    "current_actions": [
+      {
+        "name": "learning.enroll",
+        "arguments": {
+          "course_id": "course_04"
+        }
+      },
+      {
+        "name": "calendar.create_event",
+        "arguments": {
+          "title": "Khai giảng khoá Kể chuyện bằng dữ liệu",
+          "start": "2026-10-20T19:00:00+07:00",
+          "end": "2026-10-20T20:00:00+07:00"
+        }
+      },
+      {
+        "name": "reminders.create",
+        "arguments": {
+          "content": "Chuẩn bị cho buổi khai giảng khoá Kể chuyện bằng dữ liệu",
+          "time": "2026-10-19T19:00:00+07:00"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0616",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Ở trạm Cổng Tây còn chiếc xe đạp nào trống thì giữ cho anh một chiếc, xong chỉ anh đường từ trạm đó tới sân tập Bách Thảo luôn.",
+        "asr": "Ở trạm Cổng Tây còn chiếc xe đạp nào trống thì giữ cho một chiếc, xong chỉ anh đường từ đạp đó tới sân tập Bách Thảo luôn."
+      }
+    ],
+    "current_request": "Ở trạm Cổng Tây còn chiếc xe đạp nào trống thì giữ cho anh một chiếc, xong chỉ anh đường từ trạm đó tới sân tập Bách Thảo luôn.",
+    "current_actions": [
+      {
+        "name": "bike_rental.find_bikes",
+        "arguments": {}
+      },
+      {
+        "name": "bike_rental.reserve",
+        "arguments": {
+          "bike_id": "bike_05"
+        }
+      },
+      {
+        "name": "maps.get_route",
+        "arguments": {
+          "origin": "Trạm Cổng Tây",
+          "destination": "Sân tập Bách Thảo"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0740",
+    "changed_speech": [
+      {
+        "message_index": 4,
+        "gold": "À thôi khỏi đặt vé nha, chuyến công tác đó vừa đổi sang họp trực tuyến rồi, em không phải bay nữa.",
+        "asr": "À thôi, khỏi đặt vé nha. Chuyến công tác đó vừa đổi xe họp trực tuyến rồi, em không phải bay nữa."
+      }
+    ],
+    "current_request": "À thôi khỏi đặt vé nha, chuyến công tác đó vừa đổi sang họp trực tuyến rồi, em không phải bay nữa.",
+    "current_actions": []
+  },
+  {
+    "id": "train_0508",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Huỷ giúp anh cái gói Video Gia Đình đi em, rồi soạn sẵn một thư nháp gửi vợ anh, báo là gói đó sẽ không gia hạn nữa. Cứ để nháp thôi nhé, anh xem lại rồi tự gửi.",
+        "asr": "Huỷ giúp anh cái gói Video Gia Đình đi em, rồi dặn sẵn một thứ nháp gửi vợ anh, báo là gói đó sẽ không gia hạn nữa, gửi đầy nháp thôi nhé, anh xem qua rồi tự gửi."
+      }
+    ],
+    "current_request": "Huỷ giúp anh cái gói Video Gia Đình đi em, rồi soạn sẵn một thư nháp gửi vợ anh, báo là gói đó sẽ không gia hạn nữa. Cứ để nháp thôi nhé, anh xem lại rồi tự gửi.",
+    "current_actions": [
+      {
+        "name": "subscriptions.list",
+        "arguments": {}
+      },
+      {
+        "name": "subscriptions.cancel",
+        "arguments": {
+          "subscription_id": "sub_04"
+        }
+      },
+      {
+        "name": "contacts.search",
+        "arguments": {}
+      },
+      {
+        "name": "email.create_draft",
+        "arguments": {
+          "to": [
+            "lan.nguyen@example.test"
+          ],
+          "subject": "Huỷ gói Video Gia Đình",
+          "body": "Em ơi, anh huỷ gói Video Gia Đình rồi, gói sẽ không gia hạn nữa nhé."
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_1579",
+    "changed_speech": [
+      {
+        "message_index": 7,
+        "gold": "Em ơi, chị đang đứng ở quầy lễ tân Ironwood Fitness, quét mã QR gia hạn gói tập bằng ví giúp chị nhé.",
+        "asr": "Em ơi, chị đang đứng ở quầy lễ tân Ironwood Fitness, quét mã QR, giao hạn buổi tập bằng ví giúp chị nhé."
+      }
+    ],
+    "current_request": "Em ơi, chị đang đứng ở quầy lễ tân Ironwood Fitness, quét mã QR gia hạn gói tập bằng ví giúp chị nhé.",
+    "current_actions": [
+      {
+        "name": "chat_ott.list_chats",
+        "arguments": {}
+      },
+      {
+        "name": "sys.ask_missing_info",
+        "arguments": {
+          "tool_name": "ewallet.pay_qr",
+          "params": [
+            "amount"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_1155",
+    "changed_speech": [
+      {
+        "message_index": 5,
+        "gold": "Hôm qua tôi đi bộ được nhiêu bước vậy?",
+        "asr": "Hôm qua tôi đi bộ được bao nhiêu bước vậy?"
+      },
+      {
+        "message_index": 11,
+        "gold": "Thằng Tí có nhắn gì cho tôi hông?",
+        "asr": "Thư viện tôi nhắc gì rồi tôi hông?"
+      },
+      {
+        "message_index": 15,
+        "gold": "Truyện đó có trong app nghe hông?",
+        "asr": "Chuyện đó có trong app nghe hông?"
+      }
+    ],
+    "current_request": "Mở phần một đi... à thôi, khách vô. Coi kênh tài chính có tập nào nói gửi tiết kiệm hông.",
+    "current_actions": [
+      {
+        "name": "podcast_radio.search",
+        "arguments": {
+          "query": "gửi tiết kiệm"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0359",
+    "changed_speech": [
+      {
+        "message_index": 4,
+        "gold": "Ví của tôi còn bao nhiêu nhỉ?",
+        "asr": "Tư vấn của tôi còn bao nhiêu nhỉ?"
+      },
+      {
+        "message_index": 10,
+        "gold": "Xăng RON95 giờ bao nhiêu tiền một lít nhỉ?",
+        "asr": "Xăng RON95 giờ bao nhiêu tiền một lít vậy?"
+      }
+    ],
+    "current_request": "Cho tôi tắt toàn bộ đèn ở tầng hai, riêng phòng nào điều hoà đang chạy thì cứ để đèn đó.",
+    "current_actions": [
+      {
+        "name": "smart_home.get_status",
+        "arguments": {}
+      },
+      {
+        "name": "smart_home.light_set",
+        "arguments": {
+          "device_id": "light_office",
+          "power": "off"
+        }
+      },
+      {
+        "name": "smart_home.light_set",
+        "arguments": {
+          "device_id": "light_bedroom2",
+          "power": "off"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0711",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Ơ tìm giúp em mấy tập podcast về sơ cứu với, có hai tập mà em đang phân vân không biết nghe tập nào ấy.",
+        "asr": "Ơ tìm giúp em mấy tập podcast về sơ cứu với, có hai tập mà em đang xem nhưng không biết nhà tập nào ấy."
+      }
+    ],
+    "current_request": "Thế cho tập đó vào danh sách chờ phát giúp em nha.",
+    "current_actions": [
+      {
+        "name": "podcast_radio.queue",
+        "arguments": {
+          "episode_id": "ep_09"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0899",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Mình cần thuê xe đạp có yên cho em bé ở trạm Trúc Bạch, ở đó có chiếc nào được không?",
+        "asr": "Mình còn thuê xe đạp, coi em cho em vé ở trạm Trúc Bạch, ở đó có việc nào được không?"
+      },
+      {
+        "message_index": 4,
+        "gold": "Thế giữ chiếc đó cho mình nha, sáng mai mình qua lấy.",
+        "asr": "Khé giữ chiếc đó cho mình nha, sáng mai mình qua lấy."
+      }
+    ],
+    "current_request": "Thế giữ chiếc đó cho mình nha, sáng mai mình qua lấy.",
+    "current_actions": [
+      {
+        "name": "bike_rental.reserve",
+        "arguments": {
+          "bike_id": "bike_07"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0710",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Em tìm chị Mai Anh trong danh bạ giúp anh, có hai người trùng tên đấy, anh cần chị bên hậu cần nhóm thiện nguyện chứ không phải chị kế toán.",
+        "asr": "Em tìm chị Mai Anh trong danh bạ giúp anh, có hai người trùng tên ấy, anh cần chị bên hậu cần nhóm thiện nguyện chứ không phải chị kế toán."
+      },
+      {
+        "message_index": 4,
+        "gold": "Ờ, chị ấy mới đổi email, giờ là mai chấm anh bốn mốt a còng example chấm test.",
+        "asr": "Ờ chị ấy mới đổi email, giờ là mai chấm anh bốn mốt a con example chấm test."
+      }
+    ],
+    "current_request": "Rồi, em sửa lại email trong danh bạ cho chị ấy giúp anh nhé.",
+    "current_actions": [
+      {
+        "name": "contacts.update",
+        "arguments": {
+          "contact_id": "c_01",
+          "email": "mai.anh41@example.test"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0112",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Trả tiền mạng bằng ví điện tử giúp chị, ví không đủ thì trừ tài khoản ngân hàng nhé.",
+        "asr": "Đặt tiền mạng bằng ví điện tử giúp chị, ví không đủ thì trừ tài khoản ngân hàng nhé."
+      }
+    ],
+    "current_request": "Trả tiền mạng bằng ví điện tử giúp chị, ví không đủ thì trừ tài khoản ngân hàng nhé.",
+    "current_actions": [
+      {
+        "name": "bill_payment.list_bills",
+        "arguments": {}
+      },
+      {
+        "name": "ewallet.get_balance",
+        "arguments": {}
+      },
+      {
+        "name": "bill_payment.pay",
+        "arguments": {
+          "bill_id": "bill_03",
+          "source": "ewallet"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0016",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Ờ à, nếu mai mưa thì dời lịch đá bóng sáng mai muộn hai tiếng với nhắn SMS cho Mẹ báo giờ mới, còn không mưa thì thôi nhé.",
+        "asr": "Ờ, nếu mai mưa thì dời lịch ra bóng, sáng mai muộn hai tiếng, với nhắn SMS cho mẹ là báo giờ mới, còn không mưa thì thôi."
+      }
+    ],
+    "current_request": "Ờ à, nếu mai mưa thì dời lịch đá bóng sáng mai muộn hai tiếng với nhắn SMS cho Mẹ báo giờ mới, còn không mưa thì thôi nhé.",
+    "current_actions": [
+      {
+        "name": "weather.get_forecast",
+        "arguments": {
+          "date": "2026-11-25"
+        }
+      },
+      {
+        "name": "calendar.list_events",
+        "arguments": {}
+      },
+      {
+        "name": "calendar.update_event",
+        "arguments": {
+          "event_id": "evt_01",
+          "start": "2026-11-25T10:00:00+07:00",
+          "end": "2026-11-25T11:00:00+07:00"
+        }
+      },
+      {
+        "name": "contacts.search",
+        "arguments": {
+          "query": "Mẹ"
+        }
+      },
+      {
+        "name": "sms.send",
+        "arguments": {
+          "contact_id": "c_01",
+          "content": "mai đá bóng dời sang 10:00 nhé"
+        }
+      }
+    ]
+  },
+  {
+    "id": "train_0477",
+    "changed_speech": [
+      {
+        "message_index": 1,
+        "gold": "Ờ nhắc em tám giờ sáng mai uống vitamin D nha, với ghi lại giúp em một buổi đi bộ ba mươi lăm phút.",
+        "asr": "Ờ nhắc em tám giờ sáng mai uống vitamin D nha, gọi ghi lại giúp em một buổi đi bộ ba mươi lăm phút."
+      }
+    ],
+    "current_request": "Ờ nhắc em tám giờ sáng mai uống vitamin D nha, với ghi lại giúp em một buổi đi bộ ba mươi lăm phút.",
+    "current_actions": [
+      {
+        "name": "reminders.create",
+        "arguments": {
+          "content": "Uống vitamin D",
+          "time": "2026-09-26T08:00:00+07:00"
+        }
+      },
+      {
+        "name": "fitness.log_workout",
+        "arguments": {
+          "type": "walking",
+          "minutes": 35
+        }
+      }
+    ]
+  }
+]

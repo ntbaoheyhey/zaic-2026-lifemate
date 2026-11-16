@@ -1,0 +1,559 @@
+"""CUDA-only v22 full Whisper / encoder+decoder Qwen ASR adaptation."""
+
+import argparse
+import hashlib
+import json
+import math
+import random
+import re
+import time
+import wave
+from collections import defaultdict
+from pathlib import Path
+
+from lifemate.asr import edit_distance, normalized_text
+from lifemate.run_io import atomic_json
+
+RECIPES = {
+    "W-PL": ("vinai/PhoWhisper-large", 1e-5, 1),
+    "W-L3": ("openai/whisper-large-v3", 1e-5, 1),
+    "W-PM": ("vinai/PhoWhisper-medium", 2e-5, 4),
+    "W-T": ("openai/whisper-large-v3-turbo", 2e-5, 4),
+    "Q-X": ("Qwen/Qwen3-ASR-0.6B", 1e-4, 4),
+    "ASR2": ("Qwen/Qwen3-ASR-0.6B", 1e-4, 1),
+}
+
+# Audited native rename of the released pretrained model, before any LifeMate fit.
+QWEN_PRETRAINED_NATIVE_SHA256 = (
+    "8188b109fdfafa2801bebe4910bd1dd48c5dc094b140ca360077f923fec0fcb3"
+)
+
+
+def require_crossfit_base(mode, qwen, weights_sha256):
+    if mode == "crossfit" and qwen and weights_sha256 != QWEN_PRETRAINED_NATIVE_SHA256:
+        raise ValueError("Crossfit cannot start from ASR2 or any in-domain checkpoint")
+
+
+def evaluation_epoch(mode, epoch, epochs):
+    # A fold must use the fixed B2 epoch, never select a checkpoint on that fold.
+    return mode == "screen" or epoch == epochs
+
+
+def select_records(rows, mode="screen", fold=None):
+    if mode == "screen":
+        train = [r for r in rows if r["split"] == "ASR_TRAIN"]
+        dev = [r for r in rows if r["split"] == "ASR_DEV"]
+    elif mode == "crossfit" and fold in (0, 1):
+        train = [r for r in rows if r["fold"] != fold]
+        dev = [r for r in rows if r["fold"] == fold]
+    elif mode == "final":
+        train, dev = rows, [r for r in rows if r["split"] == "ASR_DEV"]
+    else:
+        raise ValueError("Unknown split mode or missing crossfit fold")
+    if not train or not dev:
+        raise ValueError("Empty training or evaluation partition")
+    if mode != "final":
+        for key in ("clip", "source_id", "sha256"):
+            if {r[key] for r in train} & {r[key] for r in dev}:
+                raise ValueError(f"Train/evaluation overlap: {key}")
+    return train, dev
+
+
+def qwen_modules(names):
+    encoder = r"model\.audio_tower\.layers\.\d+\.(self_attn\.(q|k|v|out)_proj|fc[12])"
+    decoder = r"model\.language_model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)"
+    selected = sorted(
+        n for n in names if re.fullmatch(encoder, n) or re.fullmatch(decoder, n)
+    )
+    if not any("audio_tower" in n for n in selected) or not any(
+        "language_model" in n for n in selected
+    ):
+        raise ValueError("LoRA must cover both acoustic encoder and decoder")
+    return selected
+
+
+def adapter_recipe(candidate, names):
+    if candidate == "ASR2":
+        from train_asr_lora_cuda import decoder_modules
+
+        return {"r": 8, "lora_alpha": 16, "target_modules": decoder_modules(names)}
+    if candidate == "Q-X":
+        return {"r": 64, "lora_alpha": 128, "target_modules": qwen_modules(names)}
+    raise ValueError("Unknown Qwen adaptation recipe")
+
+
+def read_audio(path, speed=1.0):
+    import numpy as np
+
+    with wave.open(str(path)) as wav:
+        if (wav.getframerate(), wav.getnchannels(), wav.getsampwidth()) != (
+            16000,
+            1,
+            2,
+        ):
+            raise ValueError("Expected 16 kHz mono PCM16 audio")
+        audio = (
+            np.frombuffer(wav.readframes(wav.getnframes()), dtype="<i2").astype(
+                np.float32
+            )
+            / 32768
+        )
+    if speed != 1:
+        from scipy.signal import resample_poly
+
+        audio = resample_poly(audio, 10, round(speed * 10)).astype(np.float32)
+    return audio
+
+
+class Collator:
+    def __init__(self, processor, root, qwen, decoder_start=None, augmentation=True):
+        self.processor, self.root, self.qwen = processor, Path(root), qwen
+        self.decoder_start = decoder_start
+        self.augmentation = augmentation
+
+    def __call__(self, rows, training=True, labels=True):
+
+        audios = [
+            read_audio(
+                self.root / r["audio"],
+                random.choice([0.9, 1.0, 1.1]) if training and self.augmentation else 1,
+            )
+            for r in rows
+        ]
+        if not self.qwen:
+            batch = dict(
+                self.processor.feature_extractor(
+                    audios,
+                    sampling_rate=16000,
+                    return_tensors="pt",
+                    return_attention_mask=True,
+                )
+            )
+            if labels:
+                target = self.processor.tokenizer(
+                    [r["text"] for r in rows], padding=True, return_tensors="pt"
+                )
+                tokens = target.input_ids.masked_fill(target.attention_mask.ne(1), -100)
+                if (tokens[:, 0] == self.decoder_start).all():
+                    tokens = tokens[:, 1:]
+                batch["labels"] = tokens
+            return batch
+        from train_asr_lora_cuda import transcript_labels
+
+        messages = [
+            {"role": "system", "content": ""},
+            {"role": "user", "content": [{"type": "audio", "audio": ""}]},
+        ]
+        prefix = (
+            self.processor.apply_chat_template(
+                messages, add_generation_prompt=True, tokenize=False
+            )
+            + "language Vietnamese<asr_text>"
+        )
+        common = {
+            "audio": audios,
+            "return_tensors": "pt",
+            "padding": True,
+            "truncation": False,
+            "audio_kwargs": {"sampling_rate": 16000},
+        }
+        prompts = self.processor(text=[prefix] * len(rows), **common)
+        batch = prompts
+        if labels:
+            batch = self.processor(
+                text=[
+                    prefix + r["text"] + self.processor.tokenizer.eos_token
+                    for r in rows
+                ],
+                **common,
+            )
+            batch["labels"] = transcript_labels(
+                batch["input_ids"],
+                batch["attention_mask"],
+                prompts["input_ids"],
+                prompts["attention_mask"],
+            )
+        if training and self.augmentation:
+            features = batch["input_features"].clone()
+            # Qwen packs features along its final time axis; mask only that axis.
+            width = features.shape[-1]
+            for _ in range(max(1, round(width * 0.05 / 10))):
+                start = random.randrange(max(1, width - 10 + 1))
+                features[..., start : start + 10] = 0
+            batch["input_features"] = features
+        return dict(batch)
+
+
+def evaluate(model, processor, collate, rows, output, qwen, beams=1):
+    import torch
+
+    model.eval()
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["source_id"]].append(row)
+    result, errors, chars, seconds = [], 0, 0, 0.0
+    for source, group in groups.items():
+        batch = {
+            k: v.to("cuda")
+            for k, v in collate(group, training=False, labels=False).items()
+        }
+        torch.cuda.synchronize()
+        start = time.monotonic()
+        with torch.inference_mode(), torch.autocast("cuda", dtype=torch.float16):
+            if qwen:
+                ids = model.generate(
+                    **batch,
+                    max_new_tokens=256,
+                    do_sample=False,
+                    num_beams=beams,
+                    use_cache=True,
+                )
+                texts = processor.batch_decode(
+                    ids[:, batch["input_ids"].shape[1] :], skip_special_tokens=True
+                )
+            else:
+                ids = model.generate(
+                    **batch,
+                    max_new_tokens=256,
+                    do_sample=False,
+                    num_beams=beams,
+                    use_cache=True,
+                    language="vi",
+                    task="transcribe",
+                    return_timestamps=False,
+                )
+                texts = processor.batch_decode(ids, skip_special_tokens=True)
+        torch.cuda.synchronize()
+        elapsed = time.monotonic() - start
+        seconds += elapsed
+        for row, text in zip(group, texts, strict=True):
+            text = text.split("<asr_text>")[-1].strip() if qwen else text.strip()
+            ref, hyp = normalized_text(row["text"]), normalized_text(text)
+            errors += edit_distance(ref, hyp)
+            chars += len(ref)
+            result.append(
+                {
+                    "clip": row["clip"],
+                    "source_id": source,
+                    "turn": row["turn"],
+                    "text": text,
+                    "fold": row["fold"],
+                    "elapsed_seconds": elapsed / len(group),
+                }
+            )
+    output = Path(output)
+    output.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in result))
+    model.train()
+    return {
+        "cer": errors / chars,
+        "clips": len(rows),
+        "sources": len(groups),
+        "decode_seconds_per_clip": seconds / len(rows),
+        "decode_seconds_per_sample": seconds / len(groups),
+        "empty": sum(not r["text"] for r in result),
+    }
+
+
+def train(args):
+    import torch
+    from transformers import (
+        Adafactor,
+        AutoModelForMultimodalLM,
+        AutoProcessor,
+        WhisperForConditionalGeneration,
+        WhisperProcessor,
+        get_cosine_schedule_with_warmup,
+        get_linear_schedule_with_warmup,
+    )
+
+    started = time.monotonic()
+    if args.candidate == "ASR2" and args.mode != "crossfit":
+        raise ValueError("The unchanged ASR2 recipe is only a crossfit fallback")
+    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
+        raise RuntimeError("Expose exactly one CUDA GPU per ASR process")
+    random.seed(2026)
+    torch.manual_seed(2026)
+    torch.set_num_threads(2)
+    output = Path(args.output)
+    output.mkdir(parents=True, exist_ok=False)
+    data = Path(args.data)
+    manifest = json.loads((data / "manifest.json").read_text())
+    with (data / "clips.jsonl").open("rb") as handle:
+        if (
+            hashlib.file_digest(handle, "sha256").hexdigest()
+            != manifest["clips_sha256"]
+        ):
+            raise ValueError("Frozen clip manifest changed")
+    rows = [
+        json.loads(line) for line in (data / "clips.jsonl").read_text().splitlines()
+    ]
+    train_rows, dev = select_records(rows, args.mode, args.fold)
+    repo, lr, default_batch = RECIPES[args.candidate]
+    lr *= args.lr_multiplier
+    batch_size = args.batch_size or default_batch
+    effective_batch = 8 if args.candidate == "ASR2" else 16
+    if effective_batch % batch_size:
+        raise ValueError("Microbatch must divide the declared effective batch")
+    qwen = args.candidate in {"Q-X", "ASR2"}
+    initial_weights = None
+    if qwen:
+        if not args.qwen_model:
+            raise ValueError("Q-X requires the pinned ASR2 native checkpoint")
+        if args.mode == "crossfit" and not args.crossfit_base_only:
+            raise ValueError(
+                "Crossfit must start from the pretrained base, never full-train ASR2"
+            )
+        with (Path(args.qwen_model) / "model.safetensors").open("rb") as handle:
+            initial_weights = hashlib.file_digest(handle, "sha256").hexdigest()
+        require_crossfit_base(args.mode, qwen, initial_weights)
+        from peft import LoraConfig, get_peft_model
+
+        processor = AutoProcessor.from_pretrained(
+            args.qwen_model, local_files_only=True
+        )
+        model = AutoModelForMultimodalLM.from_pretrained(
+            args.qwen_model,
+            dtype=torch.float16,
+            attn_implementation="sdpa",
+            local_files_only=True,
+        ).cuda()
+        adapter = adapter_recipe(args.candidate, [n for n, _ in model.named_modules()])
+        model = get_peft_model(
+            model,
+            LoraConfig(
+                lora_dropout=0.05,
+                bias="none",
+                **adapter,
+            ),
+        )
+        optimizer_name = "AdamW"
+    else:
+        processor = WhisperProcessor.from_pretrained(
+            repo, revision=args.revision, language="vi", task="transcribe"
+        )
+        model = WhisperForConditionalGeneration.from_pretrained(
+            repo,
+            revision=args.revision,
+            dtype=torch.float32,
+            attn_implementation="sdpa",
+        ).cuda()
+        model.config.apply_spec_augment = True
+        model.config.mask_time_prob = 0.05
+        model.config.mask_time_length = 10
+        model.config.mask_feature_prob = 0.0
+        model.generation_config.forced_decoder_ids = None
+        optimizer_name = (
+            "Adafactor fixed LR; factored states fit full FP32 parameters on T4"
+        )
+    model.config.use_cache = False
+    model.gradient_checkpointing_enable(
+        gradient_checkpointing_kwargs={"use_reentrant": False}
+    )
+    processor.save_pretrained(output / "processor")
+    parameters = [p for p in model.parameters() if p.requires_grad]
+    optimizer = (
+        torch.optim.AdamW(
+            parameters, lr=lr, weight_decay=0 if args.candidate == "ASR2" else 0.01
+        )
+        if qwen
+        else Adafactor(
+            parameters,
+            lr=lr,
+            scale_parameter=False,
+            relative_step=False,
+            warmup_init=False,
+        )
+    )
+    updates_per_epoch = math.ceil(len(train_rows) / effective_batch)
+    total_updates = args.epochs * updates_per_epoch
+    fallback = args.candidate == "ASR2"
+    scheduler_factory = (
+        get_cosine_schedule_with_warmup if fallback else get_linear_schedule_with_warmup
+    )
+    scheduler = scheduler_factory(
+        optimizer, math.ceil(total_updates * (0.05 if fallback else 0.1)), total_updates
+    )
+    scaler = torch.amp.GradScaler("cuda", init_scale=128)
+    collate = Collator(
+        processor,
+        data,
+        qwen,
+        getattr(model.config, "decoder_start_token_id", None),
+        augmentation=args.candidate != "ASR2",
+    )
+    identity = {
+        "candidate": args.candidate,
+        "repo": repo,
+        "revision": args.revision,
+        "mode": args.mode,
+        "fold": args.fold,
+        "epochs": args.epochs,
+        "learning_rate": lr,
+        "batch_size": batch_size,
+        "effective_batch": effective_batch,
+        "optimizer": optimizer_name,
+        "scheduler": "cosine-5pct-warmup" if fallback else "linear-10pct-warmup",
+        "augmentation": not fallback,
+        "autocast_weight_cache": False,
+        "train_clips": len(train_rows),
+        "dev_clips": len(dev),
+        "manifest_sha256": manifest["clips_sha256"],
+        "params": sum(p.numel() for p in model.parameters()),
+        "trainable_params": sum(p.numel() for p in parameters),
+        "gpu": torch.cuda.get_device_name(),
+        "max_seconds": args.max_seconds,
+        "initial_weights_sha256": initial_weights,
+        "train_sources_sha256": hashlib.sha256(
+            "\n".join(sorted({r["source_id"] for r in train_rows})).encode()
+        ).hexdigest(),
+        "evaluation_sources_sha256": hashlib.sha256(
+            "\n".join(sorted({r["source_id"] for r in dev})).encode()
+        ).hexdigest(),
+    }
+    atomic_json(output / "identity.json", identity)
+    print(json.dumps(identity), flush=True)
+    best, step, skipped, smoke_done = float("inf"), 0, 0, False
+    coverage = {"encoder": False, "decoder": False}
+    required_coverage = {"decoder"} if args.candidate == "ASR2" else set(coverage)
+    model.train()
+    optimizer.zero_grad(set_to_none=True)
+    for epoch in range(1, args.epochs + 1):
+        random.shuffle(train_rows)
+        for start in range(0, len(train_rows), effective_batch):
+            if time.monotonic() - started > args.max_seconds:
+                atomic_json(
+                    output / "budget-stop.json",
+                    {
+                        "epoch": epoch,
+                        "step": step,
+                        "elapsed": time.monotonic() - started,
+                        "best_cer": best if math.isfinite(best) else None,
+                    },
+                )
+                return
+            chunk = train_rows[start : start + effective_batch]
+            losses = []
+            for offset in range(0, len(chunk), batch_size):
+                micro = chunk[offset : offset + batch_size]
+                batch = {k: v.cuda() for k, v in collate(micro).items()}
+                # Full FP32 parameters and gradients already occupy about 12 GB
+                # for large Whisper. Do not retain another FP16 weight copy
+                # across checkpointed layers and accumulation microbatches.
+                with torch.autocast("cuda", dtype=torch.float16, cache_enabled=False):
+                    loss = model(**batch).loss
+                if not torch.isfinite(loss):
+                    raise FloatingPointError("Non-finite ASR training loss")
+                losses.append(float(loss.detach()))
+                scaler.scale(loss * len(micro) / len(chunk)).backward()
+            scaler.unscale_(optimizer)
+            for name, p in (
+                []
+                if all(coverage[k] for k in required_coverage)
+                else model.named_parameters()
+            ):
+                if (
+                    p.grad is not None
+                    and torch.isfinite(p.grad).all()
+                    and bool(p.grad.abs().max() > 0)
+                ):
+                    if "encoder" in name or "audio_tower" in name:
+                        coverage["encoder"] = True
+                    if "decoder" in name or "language_model" in name:
+                        coverage["decoder"] = True
+            torch.nn.utils.clip_grad_norm_(parameters, 1.0)
+            old_scale = scaler.get_scale()
+            scaler.step(optimizer)
+            scaler.update()
+            if scaler.get_scale() < old_scale:
+                skipped += 1
+            else:
+                scheduler.step()
+                step += 1
+            optimizer.zero_grad(set_to_none=True)
+            elapsed = time.monotonic() - started
+            progress = {
+                "epoch": epoch,
+                "step": step,
+                "loss": sum(losses) / len(losses),
+                "elapsed": elapsed,
+                "skipped": skipped,
+                "gradient_coverage": coverage,
+                "peak_gib": torch.cuda.max_memory_allocated() / 1024**3,
+            }
+            if step % 10 == 0:
+                atomic_json(output / "progress.json", progress)
+                print(json.dumps(progress), flush=True)
+            if not smoke_done and elapsed >= args.smoke_seconds and step >= 2:
+                smoke = evaluate(
+                    model,
+                    processor,
+                    collate,
+                    dev[:8],
+                    output / "smoke-transcripts.jsonl",
+                    qwen,
+                )
+                if not all(coverage[k] for k in required_coverage) or smoke["empty"]:
+                    raise ValueError(
+                        "Smoke failed encoder/decoder gradients or non-empty decoding"
+                    )
+                atomic_json(
+                    output / "smoke.json", {"passed": True, **progress, **smoke}
+                )
+                smoke_done = True
+        if not evaluation_epoch(args.mode, epoch, args.epochs):
+            continue
+        metric = evaluate(
+            model,
+            processor,
+            collate,
+            dev,
+            output / f"epoch-{epoch:02d}-transcripts.jsonl",
+            qwen,
+        )
+        metric.update(
+            epoch=epoch, step=step, elapsed=time.monotonic() - started, skipped=skipped
+        )
+        with (output / "metrics.jsonl").open("a") as handle:
+            handle.write(json.dumps(metric) + "\n")
+        print(json.dumps(metric), flush=True)
+        if metric["cer"] < best:
+            best = metric["cer"]
+            model.save_pretrained(
+                output / "best", safe_serialization=True, max_shard_size="4GB"
+            )
+            processor.save_pretrained(output / "best")
+            atomic_json(output / "best.json", {**identity, **metric})
+    atomic_json(
+        output / "complete.json",
+        {
+            "epochs": args.epochs,
+            "best_cer": best,
+            "elapsed": time.monotonic() - started,
+            "smoke_passed": smoke_done,
+        },
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--candidate", choices=RECIPES, required=True)
+    parser.add_argument("--revision", required=True)
+    parser.add_argument("--qwen-model")
+    parser.add_argument(
+        "--mode", choices=["screen", "crossfit", "final"], default="screen"
+    )
+    parser.add_argument("--fold", type=int, choices=[0, 1])
+    parser.add_argument("--crossfit-base-only", action="store_true")
+    parser.add_argument("--epochs", type=int, default=8)
+    parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--lr-multiplier", type=float, default=1.0)
+    parser.add_argument("--smoke-seconds", type=float, default=600)
+    parser.add_argument("--max-seconds", type=float, default=13500)
+    args = parser.parse_args()
+    train(args)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,149 @@
+{
+  "samples": 634,
+  "identical_pct": 49.2114,
+  "empties": 32,
+  "asks": 92,
+  "reference_empties": 34,
+  "empty_to_nonempty": 5,
+  "nonempty_to_empty": 3,
+  "mean_calls": 2.301262,
+  "transitions": {
+    "act_to_act": 475,
+    "act_to_ask": 27,
+    "act_to_empty": 3,
+    "ask_to_act": 31,
+    "ask_to_ask": 64,
+    "ask_to_empty": 0,
+    "empty_to_act": 4,
+    "empty_to_ask": 1,
+    "empty_to_empty": 29
+  },
+  "by_group": {
+    "new_apps": {
+      "samples": 410,
+      "identical_pct": 42.9268,
+      "empties": 15,
+      "asks": 57,
+      "reference_empties": 19,
+      "empty_to_nonempty": 5,
+      "nonempty_to_empty": 1,
+      "mean_calls": 2.131707,
+      "transitions": {
+        "act_to_act": 312,
+        "act_to_ask": 26,
+        "act_to_empty": 1,
+        "ask_to_act": 22,
+        "ask_to_ask": 30,
+        "ask_to_empty": 0,
+        "empty_to_act": 4,
+        "empty_to_ask": 1,
+        "empty_to_empty": 14
+      }
+    },
+    "old_apps_only": {
+      "samples": 224,
+      "identical_pct": 60.7143,
+      "empties": 17,
+      "asks": 35,
+      "reference_empties": 15,
+      "empty_to_nonempty": 0,
+      "nonempty_to_empty": 2,
+      "mean_calls": 2.611607,
+      "transitions": {
+        "act_to_act": 163,
+        "act_to_ask": 1,
+        "act_to_empty": 2,
+        "ask_to_act": 9,
+        "ask_to_ask": 34,
+        "ask_to_empty": 0,
+        "empty_to_act": 0,
+        "empty_to_ask": 0,
+        "empty_to_empty": 15
+      }
+    }
+  },
+  "file": "outputs/public/v24-f5-c00004554-final-alpha1-wpl-e4-742ac441-public.jsonl",
+  "sha256": "dbbfbd0cc7dccad53d77493bcfa7e6a3617cf05a7f34cdbfe03955bea4d38e15",
+  "vs": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.jsonl",
+  "time": "2026-11-14T17:15:31.424411+00:00",
+  "leak_check": "pass",
+  "scope": "Aggregate label-free analysis; not a training artifact",
+  "kit_validation": "634 lines checked, 0 schema errors",
+  "parent": {
+    "file": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+    "sha256": "d0ea865071547f5da3501e29685c621901bc7247038d451107d3004a8ebcd2cc",
+    "samples": 634,
+    "identical_pct": 44.0063,
+    "empties": 32,
+    "asks": 92,
+    "reference_empties": 53,
+    "empty_to_nonempty": 22,
+    "nonempty_to_empty": 1,
+    "mean_calls": 2.301262,
+    "transitions": {
+      "act_to_act": 483,
+      "act_to_ask": 37,
+      "act_to_empty": 1,
+      "ask_to_act": 13,
+      "ask_to_ask": 47,
+      "ask_to_empty": 0,
+      "empty_to_act": 14,
+      "empty_to_ask": 8,
+      "empty_to_empty": 31
+    },
+    "by_group": {
+      "new_apps": {
+        "samples": 410,
+        "identical_pct": 39.7561,
+        "empties": 15,
+        "asks": 57,
+        "reference_empties": 32,
+        "empty_to_nonempty": 17,
+        "nonempty_to_empty": 0,
+        "mean_calls": 2.131707,
+        "transitions": {
+          "act_to_act": 317,
+          "act_to_ask": 34,
+          "act_to_empty": 0,
+          "ask_to_act": 9,
+          "ask_to_ask": 18,
+          "ask_to_empty": 0,
+          "empty_to_act": 12,
+          "empty_to_ask": 5,
+          "empty_to_empty": 15
+        }
+      },
+      "old_apps_only": {
+        "samples": 224,
+        "identical_pct": 51.7857,
+        "empties": 17,
+        "asks": 35,
+        "reference_empties": 21,
+        "empty_to_nonempty": 5,
+        "nonempty_to_empty": 1,
+        "mean_calls": 2.611607,
+        "transitions": {
+          "act_to_act": 166,
+          "act_to_ask": 3,
+          "act_to_empty": 1,
+          "ask_to_act": 4,
+          "ask_to_ask": 29,
+          "ask_to_empty": 0,
+          "empty_to_act": 2,
+          "empty_to_ask": 3,
+          "empty_to_empty": 16
+        }
+      }
+    }
+  },
+  "over_30s": 21,
+  "max_seconds": 50.81736077499954,
+  "timing_scope": "Source trace hardware, not RTX5090 measurement",
+  "scored_comparisons": [
+    {
+      "file": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.jsonl",
+      "identical_pct": 49.2114
+    }
+  ],
+  "note": "No identity or empty-count flag; no score inferred."
+}

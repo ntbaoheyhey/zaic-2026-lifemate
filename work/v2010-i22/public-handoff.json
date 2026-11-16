@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-12T07:53:47.892692+07:00",
+  "status": "CONDITIONAL_EXISTING_HANDOFF_READY",
+  "actual_verdict_available": false,
+  "new_inference": false,
+  "new_public_inputs": false,
+  "training_stop_preserved": true,
+  "g3_recipe_eligible": false,
+  "score_command": "LIFEMATE_DATA_ROOT=<data-root> .venv/bin/python scripts/v2010_i15.py --plan-path kaggle/jobs/v20-i22-heldout-01/plan.local.json --collected outputs/kaggle/v20-i22-heldout-01/collected --parent-collected outputs/kaggle/v20-i18-seg01/collected --bundle outputs/handoff/v20/g1-evaluation-input-02 --root <data-root> --output outputs/handoff/v20/i22-heldout-01-verdict --guard outputs/handoff/v20/i18-seg01-verdict --parent-plan kaggle/jobs/v20-i18-seg01/plan.local.json",
+  "public_handoff": "Only after I22_PASS, v208_public.prepare_reference accepts I22-I18 through REGISTRATIONS and require_diagnostic,then preserves training=False/g1_pass=False/g3_recipe_eligible=False. Existing full public/promotion/S2 gates remain.",
+  "source_pins": {
+    "scripts/v2010_i15.py": "37e8875ca7cc4b1bf8cf759e74d2bb95fbc1adff8065999ab54116d2b01a933c",
+    "scripts/v208_public.py": "b5f9fd000435f9cc7bd096db485d7a943a31f14efd34a46694288a11bf101f1f",
+    "scripts/v208_public_worker.py": "2a9c88b96ecea3514c05c1af8b712731a06f04825ac17aab9096e6e2e62027ab"
+  }
+}

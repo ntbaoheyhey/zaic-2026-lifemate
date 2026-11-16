@@ -1,0 +1,68 @@
+{
+  "time": "2026-11-16T20:16:29.451955+07:00",
+  "verdict": "PRODUCED",
+  "A2B_sha256": "be751862a055739d4627dbea23068ae2160a84ded71eb861b260ad42d1f43130",
+  "backup_sha256": "66680538c12d28f08a6dbf6137bdb9a22e8d4ec009b018691f99858f264885f4",
+  "C4_sha256": "cfe2fbef1916f85d94de43ff1d3dc76ac873d0a385646c28761d40aee16e44c5",
+  "final_llm": {
+    "candidate": "G1d-c720",
+    "initializer": "F5",
+    "alpha": 1,
+    "public_reference_score": 58.33,
+    "public_reference_sha256": "599446b34353a7a5a9941e9ddd232b9e497baad6d548b01a33637f4c50c6718a",
+    "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4",
+    "release_sha256": "f7cae88c038108b4d7fc8dccb78aace882f8f90743eede9852dd9b836536f46c",
+    "model_files_sha256": {
+      "llm": {
+        "chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+        "config.json": "a9b193d9086feff24e7df40f8234f081065475d6a7c5cb4c93ac25ce3963d4bc",
+        "generation_config.json": "6f0f51ed1b5adf526e59f1a9d25f7eafcdbe3ddbd86c0980fb112d18f3b28cf6",
+        "merge-receipt.json": "ccc19256ab3bb1cba798a4cf92a7a4f10c1884727cd2f5eb9f6c155fc999bff0",
+        "model-00001-of-00003.safetensors": "3ca11b166b22dc5e641cfcdc00c7193eba5e48b9a111110bbcde7111511e97f5",
+        "model-00002-of-00003.safetensors": "397809b6310896f851ee39251ecfed774a9f0ba2ed989454a76a1a2677b7f5c9",
+        "model-00003-of-00003.safetensors": "b74edc2c6eac80ec977431240b9f7a4a76be41198cfc944c6e780a4d254c010c",
+        "model.safetensors.index.json": "21b1ed72af381de84d679b183ad0e81e96723e9f9ccd9ec6974d51c2c7e84048",
+        "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+        "tokenizer_config.json": "3d1614cb194c7710b666fb6ba7b4a8fecff340889ff8db4bf6592ca249fa299f"
+      },
+      "asr": {
+        "config.json": "1abcc866a26e7c8621028e2226e56ecb8ad5cfcf63fd128b399de157971fdba9",
+        "generation_config.json": "4c4938cfb1d7cab7f8c128061cee952fd87fe1198d4fa58f8429aaf886ad5d61",
+        "model.safetensors": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+        "processor_config.json": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68",
+        "tokenizer.json": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a",
+        "tokenizer_config.json": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749"
+      }
+    },
+    "archive": "outputs/release/v27-g1d-c720/final-build-v279/zac2026_lifemate_v27_c720.tar.gz",
+    "bytes": 15758030348,
+    "md5": "0e4c5ece0a4a1bda6d18b906c4d00ebb",
+    "sha256": "9b343b8ed9535d9c2958a4c63c0d2743e813b19b41f4d363a09a7cb63cdfe8af",
+    "image_id": "sha256:232f78b32cbbe364b2dd2dd85988780508d54bdc23c264af80f602209b528b1e",
+    "C4_sha256": "cfe2fbef1916f85d94de43ff1d3dc76ac873d0a385646c28761d40aee16e44c5",
+    "final_public_file": "outputs/public/v28-final/18-c720-final-parity.jsonl",
+    "final_public_sha256": "1a0aa8af8ec6819fce663a5ccc0ad3e981d84a32008ed7702435ba0b71b44552",
+    "final_public_score": 58.33,
+    "final_public_score_checker_sha256": "7cd151e038e1bd8a3e1e6a770b2a9672334a6d1a4e61e953616d19222b4ef423"
+  },
+  "final_flags": {
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "config": {
+      "format": "v26-controller",
+      "flags": {
+        "recover_empty_search": true,
+        "date_table": true,
+        "untranslated_fallback": false
+      },
+      "max_recovery_calls": 3,
+      "weights": {
+        "llm": "package/models/llm",
+        "asr": "package/models/asr"
+      }
+    },
+    "config_sha256": "aa9d86f36a744d096ae033ed0bc91f23f3cfd556ebed2fa1b5d5979c8f80c1fe",
+    "production_watchdog_seconds": 30,
+    "internal_seconds": 27,
+    "context_limit": 16384
+  }
+}

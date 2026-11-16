@@ -1,0 +1,29 @@
+{
+  "status": "WAITING",
+  "verified_at": "2026-11-02T20:37:41+07:00",
+  "waiting_documentation_commit": "8214c9a50e27e9ff51d5e682604928af10774665",
+  "remote_head": "8214c9a50e27e9ff51d5e682604928af10774665",
+  "clean_git": true,
+  "protected_hashes_unchanged": true,
+  "protected_state_fields_unchanged": true,
+  "asr_started": false,
+  "acceptance": [
+    {
+      "criterion": "Transcripts for all 1080 sources / 3516 audio files with provenance hashes",
+      "status": "PENDING",
+      "evidence": "ASR output directory absent; historical preflight only."
+    },
+    {
+      "criterion": "Aggregate report committed, journal line appended",
+      "status": "PENDING",
+      "evidence": "No ASR run occurred; no completion report or run journal entry fabricated."
+    },
+    {
+      "criterion": "Commit pushed",
+      "status": "PENDING for ASR result; waiting documentation receipt in final.json"
+    }
+  ],
+  "result_file": ".codex-orchestrator/results/T009.json",
+  "handoff_lines": 20,
+  "tests": "Not rerun: documentation/state-only waiting step; no code edits."
+}

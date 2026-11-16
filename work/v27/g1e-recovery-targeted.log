@@ -1,0 +1,31 @@
+..........E..................
+======================================================================
+ERROR: test_nonfinite_or_non_timecap_failure_is_rejected_even_if_rehashed (test_v27a_timecap.G1TimecapRecoveryTests.test_nonfinite_or_non_timecap_failure_is_rejected_even_if_rehashed) (kind='nan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v27a_timecap.py", line 97, in test_nonfinite_or_non_timecap_failure_is_rejected_even_if_rehashed
+    atomic_json(self.root / "fit/training-finished.json", record)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/src/lifemate/run_io.py", line 38, in atomic_json
+    json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/encoder.py", line 398, in _iterencode_dict
+    yield _floatstr(value)
+          ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/encoder.py", line 240, in floatstr
+    raise ValueError(
+ValueError: Out of range float values are not JSON compliant: nan
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.081s
+
+FAILED (errors=1)

@@ -1,0 +1,9 @@
+{
+  "time": "2026-11-11T11:56:26.087178+07:00",
+  "status": "RETAIN_ALL_TURN_SOURCE_MEAN",
+  "evidence": "work/v206-loss-research/normalization.json",
+  "confirmed": "Per-source and per-token losses weight EOS differently; the custom trainer is not affected by the historical Trainer accumulation implementation.",
+  "not_confirmed": "Weighting caused I01 collapse or changing normalization improves G0.",
+  "decision": "Do not launch another objective ablation before the running I04 outcome; preserve its preregistered source-mean recipe and evaluate the saved model. No prompt loss or EOS decoding change.",
+  "gpu_hours": 0
+}

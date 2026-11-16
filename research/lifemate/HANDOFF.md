@@ -9,3 +9,8 @@ Restore via docs/handover/RESOURCES.md and outputs/release/pipeline-02/pipeline-
 P49semantic/P55bindingreminder rejected; Rstep4/8delta0,ASRtrain16delta-1.25. Do not repeat/sweep.
 Research59:90same toolsets,83text/6reorder/1same;0numeric/date/IDchanges. Research60:1243/5935pairs have numeric/IDtarget among multiple visible records;pilot32 only3pairs/4ID/0numeric. Exposureproxy,not causal gain.
 Dev-B2/6,validation0/2;P6around13–15/11. Fulltrain only exactusercommand. Noportal/helpers/browser/merge main.
+- 2026-11-07 cleanup-v3 completed. Disk cleanup handoff and recovery ledger are at outputs/handoff/cleanup-2026-11-07.md.
+
+- 2026-11-07T09:33:34.483607+07:00: Deep cleanup and GitHub follow-up completed; see `outputs/handoff/cleanup-2026-11-07.md` and `outputs/cleanup/2026-11-07/deep-01/summary.json`. Recovery tombstones retained; main/train/sub and paused reviews preserved.
+
+- 2026-11-07T09:43:11.048536+07:00: Docker recheck completed, superseded pipeline02 image removed; current BEST03/runtime intact, build cache retained by user scope. See `outputs/handoff/cleanup-2026-11-07-docker.md`.

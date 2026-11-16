@@ -1,0 +1,53 @@
+{
+  "W-PL best": {
+    "candidate": "W-PL",
+    "repo": "vinai/PhoWhisper-large",
+    "revision": "b9136a44b5f2ca664bd0b8f74baecf1715f6eeeb",
+    "mode": "screen",
+    "fold": null,
+    "epochs": 4,
+    "learning_rate": 1e-05,
+    "batch_size": 1,
+    "effective_batch": 16,
+    "world_size": 1,
+    "optimizer": "Adafactor fixed LR; factored states fit full FP32 parameters on T4",
+    "scheduler": "linear-10pct-warmup",
+    "schedule_total_updates": 846,
+    "resume_mode": "legacy-best-weights-fresh-optimizer",
+    "resume_epoch": 2,
+    "augmentation": true,
+    "autocast_weight_cache": false,
+    "train_clips": 4502,
+    "dev_clips": 534,
+    "manifest_sha256": "a2a8a8e0bb1db0031ed1b3b9b00432c0a5f4ebc6acc41b17326f0ba026d42981",
+    "params": 1543304960,
+    "trainable_params": 1543304960,
+    "gpu": "Tesla T4",
+    "max_seconds": 39172.410226985,
+    "initial_weights_sha256": null,
+    "train_sources_sha256": "61ffcf4020a482bbcd3b1d76ad5fc93ad759f9c56749ef1ed7b32bfc32345711",
+    "evaluation_sources_sha256": "e18d2a11973a7a3934ad913f2b78bd72f1da2aa8df1636a6579ce188b3ffc57d",
+    "cer": 0.07166144200626959,
+    "clips": 534,
+    "sources": 152,
+    "decode_seconds_per_clip": 0.7505416120206003,
+    "decode_seconds_per_sample": 2.636771189598688,
+    "empty": 0,
+    "epoch": 2,
+    "step": 564,
+    "elapsed": 5288.543904389,
+    "skipped": 0
+  },
+  "W-PL progress": {
+    "epoch": 3,
+    "step": 660,
+    "loss": 0.07661634141186369,
+    "elapsed": 6975.552498612,
+    "skipped": 0,
+    "gradient_coverage": {
+      "encoder": true,
+      "decoder": true
+    },
+    "peak_gib": 12.302333354949951
+  }
+}

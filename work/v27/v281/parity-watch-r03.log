@@ -1,0 +1,90 @@
+{"time": "2026-11-16T17:52:35.898391+07:00", "job": "v27b-s81-p50-p0-01", "status": "QUEUED"}
+{"time": "2026-11-16T17:52:37.949791+07:00", "job": "v27b-s81-p50-p1-01", "status": "RUNNING"}
+{"time": "2026-11-16T17:52:43.803476+07:00", "job": "v27b-s81-p30-p0-01", "status": "QUEUED"}
+{"time": "2026-11-16T17:52:46.556737+07:00", "job": "v27b-s81-p30-p1-01", "status": "RUNNING"}
+{"time": "2026-11-16T17:52:47.580515+07:00", "job": "v27b-s81-notebook-p0-01", "status": "RUNNING"}
+{"time": "2026-11-16T17:52:50.033197+07:00", "job": "v27b-s82-p50-p0-01", "status": "RUNNING"}
+{"time": "2026-11-16T17:52:51.579193+07:00", "job": "v27b-s82-p50-p1-01", "status": "RUNNING"}
+{"time": "2026-11-16T17:52:51.967505+07:00", "job": "v27b-s82-p30-p0-01", "status": "RUNNING"}
+{"time": "2026-11-16T17:52:53.663281+07:00", "job": "v27b-s82-p30-p1-01", "status": "QUEUED"}
+{"time": "2026-11-16T17:52:55.344892+07:00", "job": "v27b-s82-notebook-p0-01", "status": "QUEUED"}
+{"time": "2026-11-16T17:52:57.567290+07:00", "job": "v27b-s83-p50-p0-01", "status": "RUNNING"}
+{"time": "2026-11-16T17:52:58.564312+07:00", "job": "v27b-s83-p50-p1-01", "status": "QUEUED"}
+{"time": "2026-11-16T17:52:59.335326+07:00", "job": "v27b-s83-p30-p0-01", "status": "QUEUED"}
+{"time": "2026-11-16T17:53:01.734199+07:00", "job": "v27b-s83-p30-p1-01", "status": "RUNNING"}
+{"time": "2026-11-16T17:53:02.682089+07:00", "job": "v27b-s83-notebook-p0-01", "status": "RUNNING"}
+{"time": "2026-11-16T17:55:35.148243+07:00", "job": "v27b-s82-p30-p1-01", "status": "RUNNING"}
+{"time": "2026-11-16T17:56:30.719068+07:00", "job": "v27b-s82-notebook-p0-01", "status": "RUNNING"}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/urllib3/connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/urllib3/connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/ssl.py", line 517, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/ssl.py", line 1117, in _create
+    self.do_handshake()
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/ssl.py", line 1395, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/GetKernelSessionStatus (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/watch_parity_terminal.py", line 77, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/watch_parity_terminal.py", line 51, in main
+    status = str(clients[account].kernels_status(claim['kernel_slug']).status).split('.')[-1]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 7651, in kernels_status
+    return kaggle.kernels.kernels_api_client.get_kernel_session_status(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kernels/services/kernels_api_service.py", line 82, in get_kernel_session_status
+    return self._client.call("kernels.KernelsApiService", "GetKernelSessionStatus", request, ApiGetKernelSessionStatusResponse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/requests/adapters.py", line 727, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/GetKernelSessionStatus (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)')))

@@ -1,0 +1,157 @@
+{
+  "samples": 634,
+  "identical_pct": 46.2145,
+  "empties": 32,
+  "asks": 93,
+  "reference_empties": 53,
+  "empty_to_nonempty": 23,
+  "nonempty_to_empty": 2,
+  "mean_calls": 2.287066,
+  "by_group": {
+    "new_apps": {
+      "samples": 410,
+      "identical_pct": 43.9024,
+      "empties": 17,
+      "asks": 51,
+      "reference_empties": 32,
+      "empty_to_nonempty": 16,
+      "nonempty_to_empty": 1,
+      "mean_calls": 2.087805
+    },
+    "old_apps_only": {
+      "samples": 224,
+      "identical_pct": 50.4464,
+      "empties": 15,
+      "asks": 42,
+      "reference_empties": 21,
+      "empty_to_nonempty": 7,
+      "nonempty_to_empty": 1,
+      "mean_calls": 2.651786
+    }
+  },
+  "file": "outputs/public/v24-soup-f4-f4s-c00006188-c00005904-final-alpha1-wpl-e4-742ac441-public.jsonl",
+  "sha256": "edd551333032735a2e3d7386e901e0ced8e014a571d11fbf620ad162148087c5",
+  "vs": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+  "time": "2026-11-14T14:03:59.533588+00:00",
+  "leak_check": "pass",
+  "scope": "Aggregate label-free analysis; not a training artifact",
+  "kit_validation": "634 lines checked, 0 schema errors",
+  "parent": {
+    "file": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.jsonl",
+    "sha256": "739e6c3e5a6429e3451946691cee584a87aa0c8857b3c406b1b45983bcf9a3fb",
+    "samples": 634,
+    "identical_pct": 71.6088,
+    "empties": 32,
+    "asks": 93,
+    "reference_empties": 34,
+    "empty_to_nonempty": 2,
+    "nonempty_to_empty": 0,
+    "mean_calls": 2.287066,
+    "by_group": {
+      "new_apps": {
+        "samples": 410,
+        "identical_pct": 68.5366,
+        "empties": 17,
+        "asks": 51,
+        "reference_empties": 19,
+        "empty_to_nonempty": 2,
+        "nonempty_to_empty": 0,
+        "mean_calls": 2.087805
+      },
+      "old_apps_only": {
+        "samples": 224,
+        "identical_pct": 77.2321,
+        "empties": 15,
+        "asks": 42,
+        "reference_empties": 15,
+        "empty_to_nonempty": 0,
+        "nonempty_to_empty": 0,
+        "mean_calls": 2.651786
+      }
+    }
+  },
+  "over_30s": 24,
+  "max_seconds": 42.17905628000017,
+  "timing_scope": "Pinned T4 source traces; not RTX5090 measurement",
+  "scored_comparisons": [
+    {
+      "file": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+      "identical_pct": 46.2145
+    },
+    {
+      "file": "outputs/public/v22-review/v22-r1-alpha1-public.jsonl",
+      "identical_pct": 27.2871
+    },
+    {
+      "file": "outputs/public/v22-review/v22-c2-c480-alpha1-public.jsonl",
+      "identical_pct": 26.9716
+    },
+    {
+      "file": "outputs/public/v22-review/v22-i22-alpha1-public.jsonl",
+      "identical_pct": 24.9211
+    },
+    {
+      "file": "outputs/public/v22-c2-c960-alpha1-public.jsonl",
+      "identical_pct": 29.4953
+    },
+    {
+      "file": "outputs/public/v22-c2-c720-alpha1-public.jsonl",
+      "identical_pct": 28.3912
+    },
+    {
+      "file": "outputs/public/v22-c2-c720-alpha0.7-public.jsonl",
+      "identical_pct": 26.183
+    },
+    {
+      "file": "outputs/public/v22-c2-c1178-alpha1-public.jsonl",
+      "identical_pct": 29.8107
+    },
+    {
+      "file": "outputs/public/v23-c2-c1178-alpha1-wpm-e6-public.jsonl",
+      "identical_pct": 37.224
+    },
+    {
+      "file": "outputs/public/v23-c2-c1178-alpha1-wpl-public.jsonl",
+      "identical_pct": 40.5363
+    },
+    {
+      "file": "outputs/public/v23-f5-seg1-alpha1-wpm-e4-public.jsonl",
+      "identical_pct": 36.9085
+    },
+    {
+      "file": "outputs/public/v22-c2-c1178-alpha1-wpm-public.jsonl",
+      "identical_pct": 34.3849
+    },
+    {
+      "file": "outputs/public/v23-c2-c1178-alpha1-wpl-all-public.jsonl",
+      "identical_pct": 49.8423
+    }
+  ],
+  "note": "No identity or empty-count flag; no score inferred.",
+  "trace_sources": [
+    {
+      "file": "outputs/kaggle/v25a-soup-f4-f4s-491e9414e6-both-01/collected/p0/public.traces.jsonl",
+      "sha256": "60684cfcdcc178a833dabf309a0115a2854f92ad51419397bd3b8a351885d1a3",
+      "rows": 317
+    },
+    {
+      "file": "outputs/kaggle/v25a-soup-f4-f4s-491e9414e6-both-01/collected/p1/public.traces.jsonl",
+      "sha256": "e1ff2e151b4e2b97d2a1295d2cf53f2ccd30079a96e478b5d7ced21c3278533e",
+      "rows": 317
+    }
+  ],
+  "parent_comparison_scope": "Same-ASR F4-c6188 component versus its blend with F4s-c5904. No standalone F4s-c5904 public file is available; no score or causal quality effect is inferred.",
+  "scored_comparison_count": 13,
+  "scored_inventory": {
+    "count": 13,
+    "public_md_sha256": "8ee97fa32e700f2ce60e4ce859a710f0a6ea37480c0370c0fc2c22458487d722",
+    "scope": "All 13 explicitly scored files in PUBLIC.md; the new unscored F4 and soup files are excluded from duplicate-slot gating."
+  },
+  "requested_at": "2026-11-14T20:58:09.266078+07:00",
+  "source_validation_receipt": {
+    "file": "outputs/public/v24-soup-f4-f4s-c00006188-c00005904-final-alpha1-wpl-e4-742ac441-public.validation.json",
+    "sha256": "71901c68a67f1dfc426af77c41f104389905a56f8488f3fca163da48cf030a42"
+  },
+  "leak_receipt": "outputs/handoff/v22/C/c22-soup-f4-f4s-final-handoff-leak.json",
+  "report": "outputs/handoff/v22/C/analysis-public/v24-soup-f4-f4s-final-diff.json"
+}

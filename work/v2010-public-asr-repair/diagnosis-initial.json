@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-12T10:30:22.034534+07:00",
+  "jobs": [
+    {
+      "job": "v20-i22-public-p0",
+      "remote_status": "ERROR",
+      "gpu_hours_actual": 0.04457444444444292,
+      "wall": {
+        "exit_code": 1,
+        "elapsed_seconds": 143.757301542,
+        "hard_budget_seconds": 14400
+      },
+      "predictions": 0,
+      "cause": "stage_asr: Missing pinned ASR2 artifact before model load"
+    },
+    {
+      "job": "v20-i22-public-p1",
+      "remote_status": "ERROR",
+      "gpu_hours_actual": 0.04723194444444445,
+      "wall": {
+        "exit_code": 1,
+        "elapsed_seconds": 155.21813923599996,
+        "hard_budget_seconds": 14400
+      },
+      "predictions": 0,
+      "cause": "stage_asr: Missing pinned ASR2 artifact before model load"
+    }
+  ],
+  "decision": "Diagnose exact ASR2 staging mismatch, then retry with a concrete fix; preserve all failed receipts and inference pins.",
+  "summary_stale": true
+}

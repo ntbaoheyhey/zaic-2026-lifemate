@@ -1,0 +1,80 @@
+{
+  "observed_at": "2026-11-16T20:17:46+07:00",
+  "stage": "FINAL_C720_GO_ADDITIONAL_PUBLIC_FILES_CHECKED_AWAIT_SCORES_AND_DOCKER_RESULT",
+  "additional_public_measurements": {
+    "authority": "work/v27/v281/remaining-public-user-request.json",
+    "checker": "outputs/handoff/v22/C/v27C-v281-remaining-public.json",
+    "handoff": "work/v27/v281/remaining-public-handoff.json",
+    "folder": "outputs/public/v28.1-remaining",
+    "files": [13, 22, 23, 24, 25, 26, 27, 28],
+    "status": "CHECKED_READY_FOR_USER",
+    "public_scores": "UNREPORTED",
+    "budget_debit": 0,
+    "not_final_docker_test_result": true
+  },
+  "authority_override": "user-wait-submissions.json",
+  "wait_guard_checker": "outputs/handoff/v22/C/v27C-v281-wait-submissions-preparation-r02.json",
+  "download": {
+    "candidate": "s82",
+    "exec_session_id": 7391,
+    "status": "DONE_SEPARATE_CHECKER_GO",
+    "log": "work/v27/v281/s82-download-r02.log",
+    "download_bytes": 8834355063,
+    "model_bytes": 11924777077,
+    "checker": "outputs/handoff/v22/C/v27C-s82-local-weights-v279.json",
+    "do_not_restart": true,
+    "next": "Completed and preserved. s82 full-parity NO-GO; no context/build. Final checked choice is c720 after all fifteen jobs finished. No download/checker replay or deletion."
+  },
+  "parity": {
+    "active_watcher": false,
+    "closed_watcher_sessions": [70674, 99041],
+    "watcher_retry_exhausted": true,
+    "latest_successful_status": "work/v27/v281/status-201304.json",
+    "last_observed_running": 0,
+    "last_observed_queued": 0,
+    "last_observed_terminal": 15,
+    "all_five_s82_running": false,
+    "monitor": "All fifteen jobs are terminal, collected and separately raw-reviewed. All three aggregate producer/checker pairs complete NO-GO. No more Kaggle polling or replay. Wait only for the user's portal result.",
+    "collection_started": true,
+    "raw_checked_jobs": ["v27b-s82-p50-p0-01", "v27b-s81-p30-p1-01", "v27b-s81-p50-p1-01", "v27b-s82-p30-p0-01", "v27b-s83-p30-p1-01", "v27b-s81-notebook-p0-01", "v27b-s82-p50-p1-01", "v27b-s82-p30-p1-01", "v27b-s83-p50-p0-01", "v27b-s83-notebook-p0-01", "v27b-s82-notebook-p0-01", "v27b-s81-p50-p0-01", "v27b-s81-p30-p0-01", "v27b-s83-p30-p0-01", "v27b-s83-p50-p1-01"],
+    "full_parity_checkers": {"s81": "outputs/handoff/v22/C/v27C-s81-full-parity-v281.json", "s82": "outputs/handoff/v22/C/v27C-s82-full-parity-v281.json", "s83": "outputs/handoff/v22/C/v27C-s83-full-parity-v281.json"},
+    "s82_w2": {"status": "DONE_SEPARATE_CHECKER_GO", "checker": "outputs/handoff/v22/C/v27C-w2-s82-supplement-v281.json", "samples": 634, "hard_kills": 0, "worker_restarts": 0, "model_unavailable": 0, "do_not_replay": true},
+    "s82_full_parity": {"status": "DONE_SEPARATE_CHECKER_NO_GO", "checker": "outputs/handoff/v22/C/v27C-s82-full-parity-v281.json", "p50_identical": 578, "p50_permitted_prefixes": 3, "p50_nonpermitted": 53, "p30_unexpected": 66, "notebook_identical": 317, "timeouts_at_50s": 5, "T4_over_27_5s": 57, "do_not_replay": true},
+    "s82_p50p0_diagnosis": "work/v27/v281/s82-p50p0-diagnosis.json",
+    "s82_p50p0_parity_blocker": "262/317 identical;55differences,53in56model_unavailable tail;4hard kills/3restarts. RawGO proves binding only."
+  },
+  "selection": {
+    "qualified_choice_preparation": "outputs/handoff/v22/C/v27C-v281-qualified-choice-preparation.json",
+    "requires_independent_full_parity_for_score_eligible_challenger": true,
+    "done": true,
+    "candidate": "c720",
+    "selected_at": "2026-11-16T20:16:29.451955+07:00",
+    "choice_checker": "outputs/handoff/v22/C/v27C-v281-model-choice.json",
+    "freeze_checker": "outputs/handoff/v22/C/v27C-final-freeze-v28.json",
+    "handoff_checker": "outputs/handoff/v22/C/v27C-v281-final-handoff.json",
+    "final_submit": "outputs/release/v27-g1d-c720/final-build-v279/FINAL-SUBMIT-v281.md",
+    "archive": "outputs/release/v27-g1d-c720/final-build-v279/zac2026_lifemate_v27_c720.tar.gz",
+    "bytes": 15758030348,
+    "md5": "0e4c5ece0a4a1bda6d18b906c4d00ebb",
+    "sha256": "9b343b8ed9535d9c2958a4c63c0d2743e813b19b41f4d363a09a7cb63cdfe8af",
+    "upload_test_result": "NOT_REPORTED",
+    "automatic_1800_freeze": false,
+    "wait_for_all_launched_submissions": 15,
+    "optional_unlaunched_s84_excluded": true,
+    "image_build_started": false
+  },
+  "cleanup": {
+    "status": "DONE_SEPARATE_CHECKER_GO",
+    "actual_freed_gib": 32.362213134765625,
+    "evidence": "work/v27/v281/s1-space/check.json",
+    "further_deletion_authorized": false
+  },
+  "heartbeat": {
+    "id": "lifemate-v27-m-t-phi-n-m-i-15-ph-t-2",
+    "status": "ACTIVE",
+    "interval_minutes": 15,
+    "latest_wait_instruction_in_prompt": true,
+    "purpose": "Await actual user portal result until23:59VN; no completed-stage replay",
+    "lane_B": "PAUSED"
+  }
+}

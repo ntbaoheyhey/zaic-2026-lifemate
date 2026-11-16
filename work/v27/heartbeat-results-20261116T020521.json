@@ -1,0 +1,222 @@
+{
+  "time": "2026-11-16T02:05:21.800522+07:00",
+  "status": "OWNED_SNAPSHOT_AND_CHECKED_SELECTED_PROGRESS",
+  "snapshot": "work/v27/live-v279-A/20261116T020415/summary.json",
+  "snapshot_sha256": "5174e6cde469a620cc62e39ac66d3ad3922cd7b7c1d0591345d78854d2faa9be",
+  "snapshot_status_counts": {
+    "RUNNING": 5
+  },
+  "terminal_collected": [],
+  "selected_raw_progress": {
+    "S3": {
+      "checked": 3,
+      "total": 5,
+      "registry": "outputs/release/v27-s3/qualification-rescue-v279/receipt.json",
+      "registry_sha256": "91ee58d3d9c4d037ee1815371fa12508e602190dde74da024e8a52bb22c0b218",
+      "jobs": [
+        {
+          "job": "v27b-s3-p50-p0-03",
+          "account": "acc4",
+          "mode": "p50",
+          "shard": 0,
+          "remote_status": "RUNNING"
+        },
+        {
+          "job": "v27b-s3-p50-p1-02",
+          "account": "acc7",
+          "mode": "p50",
+          "shard": 1,
+          "remote_status": "COMPLETE",
+          "verdict": "GO",
+          "checker": "outputs/handoff/v22/C/v27C-v27b-s3-p50-p1-02.json",
+          "checker_sha256": "5e67ddb89aed3e1862c184d92c171110f93b53bab0eb00401d5c6f6893ab15e4",
+          "collection_sha256": "2cf0c87d30deafcc6d7db1fcf8aed03d029ad2df921c56c600fd4173a0b6cb24",
+          "samples": 317,
+          "p50": {
+            "samples": 317,
+            "identical": 317,
+            "differences": [],
+            "all_identical": true,
+            "acceptance": "Every difference needs investigation; no nondeterminism exception inferred"
+          },
+          "timeouts_at_50s": 1,
+          "over_27_5s": 11
+        },
+        {
+          "job": "v27b-s3-p30-p0-02",
+          "account": "acc4",
+          "mode": "p30",
+          "shard": 0,
+          "remote_status": "COMPLETE",
+          "verdict": "GO",
+          "checker": "outputs/handoff/v22/C/v27C-v27b-s3-p30-p0-02.json",
+          "checker_sha256": "02143bc820bda431776210bde24495654125cad7486b440cbf90937b7f5214ef",
+          "collection_sha256": "2caeb29183b8a149c5fd811adef1f3892c1b0ca33e2ad0fed38e48c94b982495",
+          "samples": 317
+        },
+        {
+          "job": "v27b-s3-p30-p1-03",
+          "account": "acc12",
+          "mode": "p30",
+          "shard": 1,
+          "remote_status": "RUNNING"
+        },
+        {
+          "job": "v27b-s3-notebook-p0-03",
+          "account": "acc4",
+          "mode": "notebook",
+          "shard": 0,
+          "remote_status": "COMPLETE",
+          "verdict": "GO",
+          "checker": "outputs/handoff/v22/C/v27C-v27b-s3-notebook-p0-03.json",
+          "checker_sha256": "e67fb1074a9e02a2f58d55e5174002067536e3e11fe06e0ceda76b84c19597f2",
+          "collection_sha256": "497808081c803e5a99452064ee55df89ae6949a600ebb94bb096e1d7e4989890",
+          "samples": 317,
+          "notebook_execution": {
+            "source_sha256": "427169a02b5e97d443f9b7f199dd4cb768596c12dc049b0d0db7da038fa9bae1",
+            "cells_executed": 4,
+            "executed_sha256": "a3ed6305f219670654462bc25a55d627a81df1e2185617b708888b3ab3baf8b9",
+            "all_cells_unchanged": true
+          }
+        }
+      ]
+    },
+    "S2": {
+      "checked": 4,
+      "total": 5,
+      "registry": "outputs/release/v26-s2-pre/qualification-rescue-v279/receipt.json",
+      "registry_sha256": "5f7a2be0917460112d9db205dec28785da7e43e736dec7d2153d062e6599e333",
+      "jobs": [
+        {
+          "job": "v27b-s2pre-p50-p0-02",
+          "account": "acc11",
+          "mode": "p50",
+          "shard": 0,
+          "remote_status": "RUNNING"
+        },
+        {
+          "job": "v27b-s2pre-p50-p1-02",
+          "account": "acc6",
+          "mode": "p50",
+          "shard": 1,
+          "remote_status": "COMPLETE",
+          "verdict": "GO",
+          "checker": "outputs/handoff/v22/C/v27C-v27b-s2pre-p50-p1-02.json",
+          "checker_sha256": "59e3c175eb112ac74b75e386650953d7892234080138ffe2545290d72d15b8ac",
+          "collection_sha256": "e29f9133f67a8496035eefade0e2d9021da11dfbbe0b63df9822a0a12d575346",
+          "samples": 317,
+          "p50": {
+            "samples": 317,
+            "identical": 317,
+            "differences": [],
+            "all_identical": true,
+            "acceptance": "Every difference needs investigation; no nondeterminism exception inferred"
+          },
+          "timeouts_at_50s": 0,
+          "over_27_5s": 8
+        },
+        {
+          "job": "v27b-s2pre-p30-p0-01",
+          "account": "acc11",
+          "mode": "p30",
+          "shard": 0,
+          "remote_status": "COMPLETE",
+          "verdict": "GO",
+          "checker": "outputs/handoff/v22/C/v27C-v27b-s2pre-p30-p0-01.json",
+          "checker_sha256": "13ade351fed2d96a1f899f05b98c0ad24a0d5c5dc660298e01f5465dda031f5a",
+          "collection_sha256": "625f95ab44a7e6cf4f64b441b15dee5dc5d15e029a011e364f3d56279159895f",
+          "samples": 317
+        },
+        {
+          "job": "v27b-s2pre-p30-p1-01",
+          "account": "acc12",
+          "mode": "p30",
+          "shard": 1,
+          "remote_status": "COMPLETE",
+          "verdict": "GO",
+          "checker": "outputs/handoff/v22/C/v27C-v27b-s2pre-p30-p1-01.json",
+          "checker_sha256": "69e6bc61ffcef2c541e25c774cda370ea089f799745abef960782e6d2b08b531",
+          "collection_sha256": "39ff631bd96917140fbf67af1d78aefc4f64c3cc096c7b5a4fd729d16cae8bd3",
+          "samples": 317
+        },
+        {
+          "job": "v27b-s2pre-notebook-p0-02",
+          "account": "acc14",
+          "mode": "notebook",
+          "shard": 0,
+          "remote_status": "COMPLETE",
+          "verdict": "GO",
+          "checker": "outputs/handoff/v22/C/v27C-v27b-s2pre-notebook-p0-02.json",
+          "checker_sha256": "ae7095236add9e958f8ff938a1d4c31e9a5a820604dac96f44b0f3883626c10c",
+          "collection_sha256": "df7028516026b791d6e5755cbc8ec1d0278e629e8dd629c5623433c579c5852d",
+          "samples": 317,
+          "notebook_execution": {
+            "source_sha256": "427169a02b5e97d443f9b7f199dd4cb768596c12dc049b0d0db7da038fa9bae1",
+            "cells_executed": 4,
+            "executed_sha256": "cb8037a8169dfa01b24e02f07331539db7a6f6609869242e08b151d2dde667cf",
+            "all_cells_unchanged": true
+          }
+        }
+      ]
+    }
+  },
+  "disk_free_gib": 109.5268440246582,
+  "new_gpu_launch": false,
+  "nonselected_diagnostic_checks": [
+    {
+      "job": "v27b-s3-p50-p0-01",
+      "verdict": "DIAGNOSTIC_IDENTITY_VERIFIED",
+      "selected": false,
+      "checker": "outputs/handoff/v22/C/v27C-v27b-s3-p50-p0-01-diagnostic-only.json",
+      "checker_sha256": "45221b7cc4ecf0c6479f9bb74d8f50b56dad41ad0ee2097e3561d04a30519c81",
+      "source_commit": "17eec84a224f483098595f5c8980c68b47afcb65"
+    },
+    {
+      "job": "v27b-s3-p30-p0-01",
+      "verdict": "DIAGNOSTIC_IDENTITY_VERIFIED",
+      "selected": false,
+      "checker": "outputs/handoff/v22/C/v27C-v27b-s3-p30-p0-01-diagnostic-only.json",
+      "checker_sha256": "f534cfa58108395c7332d46159e04286122fe50a2eb91cdd94f18b2d3d551412",
+      "source_commit": "17eec84a224f483098595f5c8980c68b47afcb65"
+    },
+    {
+      "job": "v27b-s3-p30-p1-02",
+      "verdict": "GO",
+      "selected": false,
+      "checker": "outputs/handoff/v22/C/v27C-v27b-s3-p30-p1-02.json",
+      "checker_sha256": "09526ba5bfa313861bd980b20d066d2b0aeaf8e9fd22024eb6a70ed0e56eef9a",
+      "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4"
+    },
+    {
+      "job": "v27b-s3-notebook-p0-02",
+      "verdict": "NO-GO",
+      "selected": false,
+      "checker": "outputs/handoff/v22/C/v27C-v27b-s3-notebook-p0-02.json",
+      "checker_sha256": "3637752a3655da01e92120b4d282159027a624735c54bcead74a506ad62ed099",
+      "source_commit": null
+    },
+    {
+      "job": "v27b-s2pre-p50-p1-01",
+      "verdict": "GO",
+      "selected": false,
+      "checker": "outputs/handoff/v22/C/v27C-v27b-s2pre-p50-p1-01.json",
+      "checker_sha256": "7f23a235185dddf03b13c88c1e036cfcbeec8bf8d10ad699cd3e427faae3e64e",
+      "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4"
+    },
+    {
+      "job": "v27b-s2pre-notebook-p0-01",
+      "verdict": "NO-GO",
+      "selected": false,
+      "checker": "outputs/handoff/v22/C/v27C-v27b-s2pre-notebook-p0-01.json",
+      "checker_sha256": "257cdc0828831eb7ed7606c0a57fae9d862583ce1cc86610df17af5f80c61361",
+      "source_commit": null
+    }
+  ],
+  "queue_source_inspection": {
+    "checker": "outputs/handoff/v22/C/v27C-queued-selection-inspection-v279.json",
+    "checker_sha256": "758c1b7467bc495aee994fdec4f46e1a095dfb4722c289099604587b5cea0e7d"
+  },
+  "full_parity_approved": false,
+  "image_approved": false,
+  "NOW_sha256": "6e63f76d0b120a387fa129803b90a387958705a2edb4332ba27dfc543bc28c19"
+}

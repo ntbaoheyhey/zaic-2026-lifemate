@@ -1,0 +1,160 @@
+{
+  "status": "COMPLETE",
+  "value": "fail",
+  "checks": {
+    "audio": false,
+    "empty": true,
+    "synth_hold": true,
+    "no_new_timeouts": true,
+    "h20_timeouts": true
+  },
+  "checkpoint": "c00007028",
+  "measurements": {
+    "A152": {
+      "complete": true,
+      "checkpoint": "c00007028",
+      "arm": "F4syn-c",
+      "sources_seen": 7028,
+      "panel": "A152",
+      "asr": "W-PL",
+      "asr_kind": "whisper",
+      "batch_all_sample_clips": true,
+      "empty": 12,
+      "value": 73.22890559732664,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "samples": 152,
+      "watchdog": 50,
+      "at_30": {
+        "value": 71.91311612364244,
+        "timeouts": 2,
+        "execution_errors": 0,
+        "samples": 152,
+        "watchdog": 30
+      },
+      "final_all_data": true
+    },
+    "SYNTH_HOLD": {
+      "complete": true,
+      "checkpoint": "c00007028",
+      "arm": "F4syn-c",
+      "sources_seen": 7028,
+      "panel": "SYNTH_HOLD",
+      "asr": "gold",
+      "asr_kind": null,
+      "batch_all_sample_clips": false,
+      "empty": 2,
+      "value": 99.0,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "samples": 100,
+      "watchdog": 50,
+      "at_30": {
+        "value": 99.0,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "samples": 100,
+        "watchdog": 30
+      },
+      "final_all_data": true
+    },
+    "H20": {
+      "complete": true,
+      "checkpoint": "c00007028",
+      "arm": "F4syn-c",
+      "sources_seen": 7028,
+      "panel": "H20",
+      "asr": "gold",
+      "asr_kind": null,
+      "batch_all_sample_clips": false,
+      "empty": 1,
+      "value": 81.99999999999999,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "samples": 20,
+      "watchdog": 50,
+      "at_30": {
+        "value": 81.99999999999999,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "samples": 20,
+        "watchdog": 30
+      },
+      "final_all_data": true
+    }
+  },
+  "parent_measurements": {
+    "A152": {
+      "complete": true,
+      "checkpoint": "retained-resume",
+      "arm": "F4syn-c",
+      "sources_seen": 6308,
+      "panel": "A152",
+      "asr": "W-PL",
+      "asr_kind": "whisper",
+      "batch_all_sample_clips": true,
+      "empty": 11,
+      "value": 75.68086883876357,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "samples": 152,
+      "watchdog": 50,
+      "at_30": {
+        "value": 73.78028404344194,
+        "timeouts": 5,
+        "execution_errors": 0,
+        "samples": 152,
+        "watchdog": 30
+      },
+      "final_all_data": true
+    },
+    "SYNTH_HOLD": {
+      "complete": true,
+      "checkpoint": "retained-resume",
+      "arm": "F4syn-c",
+      "sources_seen": 6308,
+      "panel": "SYNTH_HOLD",
+      "asr": "gold",
+      "asr_kind": null,
+      "batch_all_sample_clips": false,
+      "empty": 2,
+      "value": 99.0,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "samples": 100,
+      "watchdog": 50,
+      "at_30": {
+        "value": 99.0,
+        "timeouts": 0,
+        "execution_errors": 0,
+        "samples": 100,
+        "watchdog": 30
+      },
+      "final_all_data": true
+    },
+    "H20": {
+      "complete": true,
+      "checkpoint": "retained-resume",
+      "arm": "F4syn-c",
+      "sources_seen": 6308,
+      "panel": "H20",
+      "asr": "gold",
+      "asr_kind": null,
+      "batch_all_sample_clips": false,
+      "empty": 1,
+      "value": 86.0,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "samples": 20,
+      "watchdog": 50,
+      "at_30": {
+        "value": 86.0,
+        "timeouts": 1,
+        "execution_errors": 0,
+        "samples": 20,
+        "watchdog": 30
+      },
+      "final_all_data": true
+    }
+  }
+}

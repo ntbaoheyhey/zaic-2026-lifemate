@@ -1,0 +1,867 @@
+{
+  "session": "C",
+  "updated": "2026-11-14T14:21:29.455561+07:00",
+  "gpu_requests": [
+    {
+      "id": "C1-fit300",
+      "timestamp": "2026-11-13T21:46:20.796278+07:00",
+      "leak_check": "pass",
+      "job": "v23c-wpm-e4-fit300-01",
+      "status": "SCORED_DONE",
+      "commit": "3e8cc5270a840df6f5535d24b5525cb51c5437fc",
+      "flag": "W-PM epoch4; existing greedy decode; train-only inference; no optimization",
+      "clip_list": "outputs/handoff/v22/C/c1-fit300-clips.jsonl",
+      "estimated_gpu_hours": 0.15,
+      "priority": 3,
+      "output": "outputs/handoff/v22/C/c1-fit300-transcripts.jsonl",
+      "purpose": "Compare trained-on CER with held-out ASR_DEV CER; no train inference found. Reuse any existing exact e4 outputs if available.",
+      "note": "C can leave this diagnostic unmeasured. Please prioritize already prepared preprocessing and context probes; do not let a third fit attempt block them. B owns all job decisions; no request to stop a running job.",
+      "B_status_time": "2026-11-13T21:40:00.581623+07:00",
+      "result": "outputs/handoff/v22/C/c1-fit300-score.json"
+    },
+    {
+      "id": "C1b-preproc534-v1",
+      "timestamp": "2026-11-13T21:46:20.796278+07:00",
+      "leak_check": "pass",
+      "status": "SCORED_ALL_VARIANTS_DROPPED",
+      "job": "v23c-wpm-e4-preproc534-01",
+      "commit": "83631c1f81dbf10c087d47a871d84e1b6f3c2004",
+      "flag": "--audio-preproc all; default none",
+      "clip_list": "outputs/handoff/v22/C/c5-context-dev-inputs/clips.jsonl",
+      "clips_sha256": "e5a8ffac0fe3ab69cf025f7541b9e6cb71cb1c0d7b423a7ed15a66989f5d9194",
+      "priority": 1,
+      "estimated_gpu_hours": 0.8,
+      "gpu_hours_cap": 1.0,
+      "wall_cap_seconds": 3600,
+      "internal_budget_seconds": 3300,
+      "single_gpu": true,
+      "sample_watchdog_seconds": 50,
+      "model": "Exact selected W-PM epoch4 FP16 inference export",
+      "model_sha256": "025c87b4f71eee8608eec1fa80867c7cf186279329ee13c31069917e3acfb35c",
+      "code_root": ".worktrees/c-asr",
+      "entrypoint": "scripts/c_audio_preproc_probe.py",
+      "entrypoint_sha256": "7b381c1cf74ac55a43a8419feb5644ee3206ef4911dc2b8a3ad0f06d1dfad87e",
+      "dependency_files": [
+        "scripts/c_audio_preproc.py",
+        "scripts/c_asr_common.py",
+        "scripts/asr_slot_audit.py",
+        "scripts/v22_asr_train.py",
+        "src/lifemate"
+      ],
+      "runtime_dependencies": [
+        "numpy",
+        "scipy",
+        "ffmpeg with loudnorm and atempo",
+        "existing verified torch/transformers runtime"
+      ],
+      "variants": [
+        "none",
+        "loudnorm",
+        "trim",
+        "stretch09",
+        "highpass80",
+        "loudnorm_trim",
+        "denoise"
+      ],
+      "dry_run": "PASS534clips/7variants; no gold or model loaded",
+      "cpu_tests": "19 targeted tests and Ruff PASS; eight train clips transformed in memory, no audio copies",
+      "output": "outputs/handoff/v22/C/c1b-gpu-01",
+      "return_files": "metrics.json and seven <variant>-transcripts.jsonl files only; no checkpoints",
+      "argv": [
+        "python",
+        "scripts/c_audio_preproc_probe.py",
+        "--model",
+        "<mounted-selected-e4-export>",
+        "--model-sha256",
+        "025c87b4f71eee8608eec1fa80867c7cf186279329ee13c31069917e3acfb35c",
+        "--clips",
+        "<mounted-clips.jsonl>",
+        "--clips-sha256",
+        "e5a8ffac0fe3ab69cf025f7541b9e6cb71cb1c0d7b423a7ed15a66989f5d9194",
+        "--audio-root",
+        "<existing-train-audio-root>",
+        "--output",
+        "<working-output>/c1b-gpu-01",
+        "--audio-preproc",
+        "all",
+        "--budget-seconds",
+        "3300"
+      ],
+      "validation": "Local c_score_audio_preproc.py; C1b CER -0.3points, no added lost arguments/empties, p95 added A30 estimate<=1s; C5 slot reduction>=10% before public. No training labels in staged input.",
+      "notes": "Please schedule through B or release one account explicitly. C does not launch, stop or modify a B job. Current C1b priorities supersede optional name snapping.",
+      "scoring_commit": "332cbacac904b4c44812aaa61abb5e964f03d0c0",
+      "scoring_entrypoint": "scripts/c_score_audio_preproc.py",
+      "scoring_note": "Local scoring now verifies the registered model/input hashes, no-gold receipt and exact clip/source/turn coverage. Context requires both paired passes plus --probe-receipt metrics.json. No running or prepared GPU code is changed; all existing numeric gates are unchanged.",
+      "scoring_timestamp": "2026-11-13T20:59:51.417116+07:00",
+      "B_status_time": "2026-11-13T21:16:51.683884+07:00",
+      "result": "outputs/handoff/v22/C/c1b-gpu-score.json"
+    },
+    {
+      "id": "C5-context-bias534-v1",
+      "timestamp": "2026-11-13T21:46:20.796278+07:00",
+      "leak_check": "pass",
+      "status": "SCORED_DEV_GATE_FAIL",
+      "job": "v23c-wpm-e4-context534-01",
+      "commit": "e3c8c8babe1ce3e8447098365f6988591c395181",
+      "flag": "--flag context_bias --paired-control; default off",
+      "clip_list": "outputs/handoff/v22/C/c5-context-dev-inputs/clips.jsonl",
+      "priority": 2,
+      "estimated_gpu_hours": 0.35,
+      "gpu_hours_cap": 0.5,
+      "wall_cap_seconds": 1800,
+      "single_gpu": true,
+      "sample_watchdog_seconds": 50,
+      "model": "Exact selected W-PM epoch4 FP16 inference export",
+      "model_sha256": "025c87b4f71eee8608eec1fa80867c7cf186279329ee13c31069917e3acfb35c",
+      "entrypoint": "scripts/c_asr_decode_probe.py",
+      "entrypoint_sha256": "62c9adc4556f91743adb4ef158812681d21b5a775dcec9194531438d77db10fb",
+      "code_root": ".worktrees/c-asr",
+      "dependency_files": [
+        "scripts/c_asr_fixes.py",
+        "scripts/c_asr_common.py",
+        "scripts/asr_slot_audit.py",
+        "scripts/v22_asr_train.py",
+        "src/lifemate"
+      ],
+      "inputs": {
+        "train_tools_catalog.json": {
+          "path": "outputs/handoff/v22/C/c5-context-dev-inputs/train_tools_catalog.json",
+          "sha256": "a994984bb580d7e0d60166641858901d428549682ba3614dbf9269037a33cce0"
+        },
+        "clips.jsonl": {
+          "path": "outputs/handoff/v22/C/c5-context-dev-inputs/clips.jsonl",
+          "sha256": "e5a8ffac0fe3ab69cf025f7541b9e6cb71cb1c0d7b423a7ed15a66989f5d9194"
+        },
+        "public_test_tools_catalog.json": {
+          "path": "outputs/handoff/v22/C/c5-context-dev-inputs/public_test_tools_catalog.json",
+          "sha256": "c8f46c278a7495d36905ac28fc5b85b67aad22bc2ac0b29ba9ac6455ad9daf5d"
+        },
+        "samples.jsonl": {
+          "path": "outputs/handoff/v22/C/c5-context-dev-inputs/samples.jsonl",
+          "sha256": "9bb50cb8ea38e079b1ae87b2263813e64d04b6d8f28aa2d9efea6cd72f4b031e"
+        }
+      },
+      "output": "outputs/handoff/v22/C/c5-context-gpu-01",
+      "return_files": [
+        "metrics.json",
+        "off-transcripts.jsonl",
+        "context_bias-transcripts.jsonl"
+      ],
+      "dry_run": "PASS:534 clips/152 sources; gold excluded; model not loaded; prompt cap128",
+      "argv": [
+        "python",
+        "scripts/c_asr_decode_probe.py",
+        "--model",
+        "<mounted-selected-e4-export>",
+        "--model-sha256",
+        "025c87b4f71eee8608eec1fa80867c7cf186279329ee13c31069917e3acfb35c",
+        "--clips",
+        "<mounted-clips.jsonl>",
+        "--samples",
+        "<mounted-samples.jsonl>",
+        "--catalog",
+        "<mounted-train_tools_catalog.json>",
+        "<mounted-public_test_tools_catalog.json>",
+        "--audio-root",
+        "<existing-train-audio-root>",
+        "--output",
+        "<working-output>/c5-context-gpu-01",
+        "--flag",
+        "context_bias",
+        "--paired-control",
+        "--budget-seconds",
+        "1740"
+      ],
+      "validation": "CER no worse, E1+E2+E3 broken arguments at least10% lower, empties not up versus both paired off and current shipping e4; measure prompt/decode/sample times. Local c_eval_text_fix.py assesses gate. No public run before PASS.",
+      "rationale": "Next after C1b preprocessing; targets regional/disfluent/domain errors using only preceding runtime speech/replies and installed app specs. No text reordering or negation removal.",
+      "resource_policy": "B may run this exact request or explicitly release an account; C never alters B jobs. Do not displace the accepted augmentation or first seven-variant job.",
+      "scoring_commit": "332cbacac904b4c44812aaa61abb5e964f03d0c0",
+      "scoring_note": "Local scoring now verifies the registered model/input hashes, no-gold receipt and exact clip/source/turn coverage. Context requires both paired passes plus --probe-receipt metrics.json. No running or prepared GPU code is changed; all existing numeric gates are unchanged.",
+      "scoring_timestamp": "2026-11-13T20:59:51.417116+07:00",
+      "B_status_time": "2026-11-13T21:39:35.784480+07:00",
+      "result": "outputs/handoff/v22/C/c5-context_bias-dev.json"
+    }
+  ],
+  "questions": [
+    {
+      "id": "C-priority-after-fit-errors",
+      "timestamp": "2026-11-13T20:42:17.395461+07:00",
+      "leak_check": "pass",
+      "priority": 1,
+      "status": "ACKNOWLEDGED_B_PRIORITY1_RUNNING",
+      "question": "After the two failed C1-fit300 attempts, can B use the next available diagnostic slot for C1b-preproc534-v1, then C5-context-bias534-v1, and leave the low-priority fit check deferred? Both correction probes are prepared, while C has no released account.",
+      "deadline_vn": "2026-11-15T18:00:00+07:00",
+      "reason": "C1 fit is a secondary diagnostic; user priority is quiet/regional/disfluent robustness. Do not stop or alter a running B job.",
+      "evidence": "B2C20:39:43:C1b-preproc534-v1 RUNNING"
+    }
+  ],
+  "dataset_proposals": [
+    {
+      "id": "C1b-train-augmentation-v1",
+      "timestamp": "2026-11-13T21:46:20.796278+07:00",
+      "status": "RUNNING_BY_B_SMOKE_PASS",
+      "purpose": "Robustness to quiet speech and regional/disfluent speech without changing inference",
+      "source_scope": "ASR_TRAIN4502 only; preserve ASR_DEV534 held out by source. For crossfit, augment only the training side of each source-disjoint fold.",
+      "public_or_dev_audio_used_for_training": false,
+      "inference_change": false,
+      "seed": 231113,
+      "recipe": {
+        "raw_probability": 0.25,
+        "augmented_probability": 0.75,
+        "order": [
+          "pitch-preserving speed",
+          "light room reverb",
+          "additive noise",
+          "random gain",
+          "peak safety",
+          "SpecAugment"
+        ],
+        "gain": {
+          "on_augmented_rows": true,
+          "range_db": [
+            -20,
+            6
+          ],
+          "distribution": "Uniform(-20,6); retain very quiet variants, no post-gain RMS or LUFS normalization."
+        },
+        "speed": {
+          "probability_given_augmented": 0.5,
+          "range": [
+            0.85,
+            1.15
+          ],
+          "distribution": "uniform",
+          "method": "Pitch-preserving FFmpeg atempo; transcript unchanged"
+        },
+        "noise": {
+          "probability_given_augmented": 0.25,
+          "snr_db": [
+            20,
+            35
+          ],
+          "distribution": "uniform in dB relative to voiced RMS before random gain",
+          "source": "seeded synthetic Gaussian noise, 50% white and 50% pink; no external recordings"
+        },
+        "reverb": {
+          "probability_given_augmented": 0.2,
+          "rt60_seconds": [
+            0.1,
+            0.3
+          ],
+          "wet_fraction": [
+            0.05,
+            0.15
+          ],
+          "method": "seeded synthetic exponentially decaying impulse response, direct tap at0, tail truncated at0.35s, RMS matched before wet/dry mix"
+        },
+        "peak_safety": {
+          "max_absolute": 0.99,
+          "method": "uniform attenuation only if needed; never hard clip; log effective gain"
+        },
+        "specaugment": {
+          "apply_spec_augment": true,
+          "mask_time_prob": 0.05,
+          "mask_time_length": 10,
+          "mask_feature_prob": 0.025,
+          "mask_feature_length": 8,
+          "training_only": true
+        },
+        "sampling": "One stochastic view per sampled occurrence, with raw fraction0.25; no on-disk audio copies, no duplicated evaluation sources.",
+        "optional_strata": "After C1b train-only tagging: at most2x weight for regional/disfluency clips, normalize epoch sampling weights. Keep this a separate ablation if B can finish it."
+      },
+      "validation": "B preserves train/dev source boundary and measures raw ASR_DEV with unchanged decode. Required C5 gate before public; same LLM subset splice; promotion only current-best+0.30.",
+      "deadline_vn": "2026-11-15T18:00:00+07:00",
+      "compute": "B estimates training GPU-hours from its existing throughput and decides feasibility; C requests no training launch or job mutation.",
+      "parameters_added": 0,
+      "inference_latency_added_seconds": 0,
+      "leak_check": "pass",
+      "recipe_file": "outputs/handoff/v22/C/c1b-augmentation-proposal.json",
+      "priority": 1,
+      "reason": "User amendment13Nov19:50: quiet speech, disfluency and regional accents before names. Please assess whether one train-only augmentation arm can be public-tested before Sunday18:00.",
+      "commit": "8b7b582da9b5f6520a98ce374be9c48fcecbdd61",
+      "code_root": ".worktrees/c-asr",
+      "entrypoint": "scripts/c_train_augmentation.py",
+      "entrypoint_sha256": "a8631cc327445a4eef15fbd27b20fb101ff5289522481c938788f2da7f01e320",
+      "dependency_files": [
+        "scripts/c_audio_preproc.py"
+      ],
+      "runtime_dependencies": [
+        "numpy",
+        "scipy",
+        "ffmpeg with atempo"
+      ],
+      "integration_notes": "outputs/handoff/v22/C/c1b-augmentation-integration.md",
+      "cpu_receipt": "outputs/handoff/v22/C/c1b-augmentation-cpu.json",
+      "cpu_validation": "8 targeted tests and Ruff PASS; 64 train clips transformed in memory; no audio copies or model loads",
+      "specaugment": {
+        "apply_spec_augment": true,
+        "mask_time_prob": 0.05,
+        "mask_time_length": 10,
+        "mask_feature_prob": 0.025,
+        "mask_feature_length": 8
+      },
+      "B_job": "v23b-asr-wpm-augmentation-01",
+      "B_smoke_receipt": "outputs/handoff/v22/v23-augmentation-smoke.json"
+    }
+  ],
+  "analysis_results": [
+    {
+      "id": "C1-crossfit-extension",
+      "timestamp": "2026-11-13T20:09:31.069694+07:00",
+      "leak_check": "pass",
+      "status": "DONE",
+      "report": "outputs/handoff/v22/C/c1-summary.json",
+      "clips": 5036,
+      "wpm_cer": 0.06190607744001278,
+      "wpm_broken_arguments": 134,
+      "asr2_broken_arguments": 254,
+      "eligible_arguments": 779,
+      "oracle_slot_choice_broken": 100,
+      "span_oracle_broken": 93,
+      "note": "Gold-informed upper bounds only; no deployable chooser or public gain claimed."
+    },
+    {
+      "id": "C5-runtime-snap-dev",
+      "timestamp": "2026-11-13T20:10:21.468139+07:00",
+      "leak_check": "pass",
+      "status": "DROPPED_DEV_GATE_FAIL",
+      "report": "outputs/handoff/v22/C/c5-runtime_snap-dev.json",
+      "broken_before": 10,
+      "broken_after": 10,
+      "cer_before": 0.06630094043887147,
+      "cer_after": 0.06617554858934169,
+      "changed_clips": 7,
+      "public_requested": false
+    },
+    {
+      "id": "C1b-crossfit-priority-cohorts",
+      "timestamp": "2026-11-13T20:19:51.420036+07:00",
+      "leak_check": "pass",
+      "status": "DONE",
+      "report": "outputs/handoff/v22/C/c1b-crossfit-cohorts.json",
+      "regional_clips": 585,
+      "regional_broken_arguments": 21,
+      "regional_eligible_arguments": 87,
+      "disfluent_clips": 145,
+      "disfluent_broken_arguments": 8,
+      "disfluent_eligible_arguments": 52,
+      "note": "Train-gold lexical tags, not verified acoustic accent. Optional weighted sampling stays a separate deferred ablation; the accepted augmentation arm is unchanged."
+    },
+    {
+      "id": "C5-fusion-context-dev",
+      "timestamp": "2026-11-13T20:22:17.037059+07:00",
+      "leak_check": "pass",
+      "status": "DROPPED_DEV_GATE_FAIL",
+      "report": "outputs/handoff/v22/C/c5-fusion_context-dev.json",
+      "commit": "0ea28877",
+      "broken_before": 10,
+      "broken_after": 10,
+      "cer_before": 0.06630094043887147,
+      "cer_after": 0.06608150470219436,
+      "changed_clips": 1,
+      "public_requested": false,
+      "note": "Optional third fixed candidate; no retuning or crossfit/public follow-up. Context probe remains priority2 and is not displaced."
+    },
+    {
+      "id": "C-public-listening-quarantine",
+      "timestamp": "2026-11-13T20:51:57.532082+07:00",
+      "leak_check": "pass",
+      "status": "ANALYSIS_ONLY_NOT_TRAINING",
+      "report": "outputs/handoff/v22/C/analysis-public/user-listening-summary.md",
+      "raw_notes": "outputs/handoff/v22/C/analysis-public/user-listening-notes.md",
+      "guard_commit": "72248c7d",
+      "guard_policy": "Exact short listening phrases are detected. Code/test overlap fails; data public-exclusive overlap fails and pre-existing train/spec vocabulary overlap is flagged separately. No ASR or training module may read the quarantine.",
+      "action": "No training, lexicon, hotword, correction, synthetic text or test fixture may be derived from the notes. Observations remain uncertain; no shipping request."
+    },
+    {
+      "id": "C5-probe-receipt-validation",
+      "timestamp": "2026-11-13T20:59:51.417116+07:00",
+      "leak_check": "pass",
+      "status": "CPU_READY",
+      "commit": "332cbacac904b4c44812aaa61abb5e964f03d0c0",
+      "report": "outputs/handoff/v22/C/c5-probe-receipt-validation.md",
+      "targeted_tests": 20,
+      "ruff": "pass",
+      "note": "Context scoring cannot omit the paired off pass or receipt. Both local scorers bind collected transcripts to registered input/model hashes before loading gold. No new GPU request or shipping flag."
+    },
+    {
+      "timestamp": "2026-11-13T21:46:20.796278+07:00",
+      "leak_check": "pass",
+      "id": "C1b-preprocessing-dev-verdict",
+      "status": "DONE_ALL_SIX_TRANSFORMS_DROPPED",
+      "job": "v23b-c1b-preproc534-01",
+      "scoring_commit": "332cbacac904b4c44812aaa61abb5e964f03d0c0",
+      "report": "outputs/handoff/v22/C/c1b-gpu-score.json",
+      "report_sha256": "577a6366b9b5bde21e63cd00ec491d8177dffa66170b174ada3897425b0a8e65",
+      "clips_per_variant": 534,
+      "control_cer": 0.06636363636363636,
+      "control_broken_arguments": 10,
+      "best_descriptive_variant": "denoise",
+      "best_descriptive_cer": 0.065141065830721,
+      "best_descriptive_broken_arguments": 9,
+      "best_cer_gain_points": 0.12225705329153569,
+      "required_cer_gain_points": 0.3,
+      "kept_flags": [],
+      "public_requested": false,
+      "note": "All six transforms fail the existing C1b CER gate. No retuning or repeated inference. Raw dev hypotheses with coincidental public-sixgram overlap are hash-preserved in analysis-public; strict guard unchanged and B originals untouched.",
+      "quarantine_relocation_receipt": "outputs/handoff/v22/C/c1b-gpu-01/relocation.json"
+    },
+    {
+      "timestamp": "2026-11-13T21:46:20.796278+07:00",
+      "leak_check": "pass",
+      "id": "C5-context-bias-dev-verdict",
+      "status": "DROPPED_DEV_GATE_FAIL",
+      "job": "v23b-c5-context534-01",
+      "report": "outputs/handoff/v22/C/c5-context_bias-dev.json",
+      "report_sha256": "e5e749b75fbb537b6ff36df99dd958a0f56c2d594cf1092aede0b91b5fb67530",
+      "cer_shipping": 0.06630094043887147,
+      "cer_paired_off": 0.06639498432601881,
+      "cer_candidate": 0.06780564263322884,
+      "broken_before": 10,
+      "broken_after": 10,
+      "empty": 0,
+      "changed_clips": 188,
+      "changed_samples": 113,
+      "public_requested": false,
+      "note": "CER and >=10% argument-reduction checks fail against both controls. Flag remains off; no tuning or public request. Raw outputs are quarantined by unchanged hash; B originals untouched.",
+      "quarantine_relocation_receipt": "outputs/handoff/v22/C/c5-context-gpu-01/relocation.json"
+    },
+    {
+      "timestamp": "2026-11-13T21:46:20.796278+07:00",
+      "leak_check": "pass",
+      "id": "C1-fit300-verdict",
+      "status": "DONE",
+      "job": "v23b-c1-fit300-03",
+      "report": "outputs/handoff/v22/C/c1-fit300-score.json",
+      "report_sha256": "827b932ef002fd2816c77a13042038ed6ff4b5b9c625b7716be68176d318858d",
+      "clips": 300,
+      "train_cer": 0.0387945205479452,
+      "dev_cer": 0.06630094043887147,
+      "gap_cer_points": 2.750641989092627,
+      "empty": 0,
+      "note": "Exact selected training clips, original epoch4 checkpoint/decode, hashes and train membership verified; recomputed once. Generalization gap, not proof of memorization or public benefit from augmentation."
+    },
+    {
+      "timestamp": "2026-11-13T21:46:20.796278+07:00",
+      "leak_check": "pass",
+      "id": "C6-final-handoff",
+      "status": "DONE",
+      "report": "outputs/handoff/v22/C/C-FINAL.md",
+      "report_sha256": "70c357ad392843362194e59905ab2f108fdde1f6fe6e28746fcc2df33b569d23",
+      "stop_condition": "Consecutive dev failures; no remaining untested C-owned candidate has expected gain of at least one public point.",
+      "kept_asr_flags": [],
+      "public_requested": false,
+      "public_scores_to_log": [],
+      "C_gpu_claims": [],
+      "augmentation_status": "RUNNING_BY_B",
+      "augmentation_commit": "8b7b582da9b5f6520a98ce374be9c48fcecbdd61",
+      "note": "C closes diagnostics and inference experiments. B-owned accepted augmentation continues independently with existing gates; no stop, retry, account-release or shipping request. All code flags remain disabled by default. No public-derived notes enter code, training, vocabulary, rules or fixtures."
+    }
+  ],
+  "asr_flags": [],
+  "C_status": "DONE",
+  "final_handoff": {
+    "timestamp": "2026-11-13T21:46:20.796278+07:00",
+    "leak_check": "pass",
+    "id": "C6-final-handoff",
+    "status": "DONE",
+    "report": "outputs/handoff/v22/C/C-FINAL.md",
+    "report_sha256": "70c357ad392843362194e59905ab2f108fdde1f6fe6e28746fcc2df33b569d23",
+    "stop_condition": "Consecutive dev failures; no remaining untested C-owned candidate has expected gain of at least one public point.",
+    "kept_asr_flags": [],
+    "public_requested": false,
+    "public_scores_to_log": [],
+    "C_gpu_claims": [],
+    "augmentation_status": "RUNNING_BY_B",
+    "augmentation_commit": "8b7b582da9b5f6520a98ce374be9c48fcecbdd61",
+    "note": "C closes diagnostics and inference experiments. B-owned accepted augmentation continues independently with existing gates; no stop, retry, account-release or shipping request. All code flags remain disabled by default. No public-derived notes enter code, training, vocabulary, rules or fixtures."
+  },
+  "rehearsal_hook_request": {
+    "time": "2026-11-14T13:05:59.170806+07:00",
+    "leak_check": "pass",
+    "status": "INTERFACE_VERIFIED_PENDING_FROZEN_SOURCE",
+    "contract": {
+      "asr": "asr(paths: list[Path]) -> list[str], in path order, allowed to sleep or raise",
+      "llm": "llm(messages, max_tokens, deadline, tools=None) -> str; native JSON response, allowed to sleep or raise"
+    },
+    "integration": "Optional dependency injection at model construction; production defaults unchanged. Keep ReleaseSample, run_sample, ToolEnv, watchdog and output writer real. C can wrap existing old context without editing B files.",
+    "context": "outputs/release/v22-solution1/context",
+    "dossier_ack": "Exact F5-c1646 and WPL all5036e4 chain will replace old C2/ASR2 references; draft prepared from receipts."
+  },
+  "docker_findings": [
+    {
+      "id": "C21-001",
+      "severity": "wrong-output",
+      "case": "four-fields",
+      "repro": "LIFEMATE_DATA_ROOT=<train-kit-root> bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/C21-001-NEW --case four-fields; fixture: outputs/handoff/v22/C/rehearsal-runs/old-context-smoke-02/four-fields/fixture.json",
+      "observed": "CLI writes id/tool_calls/state_hash only; notebook requests include_time=True.",
+      "expected": "Both entry paths emit id, tool_calls, state_hash and observed integer time in milliseconds.",
+      "time": "2026-11-14T13:14:12.429929+07:00",
+      "leak_check": "pass",
+      "leak_receipt": "outputs/handoff/v22/C/rehearsal-leak-check.json",
+      "status": "OPEN_INHERITED_OLD_CONTEXT",
+      "scope": "CPU stubs, actual shipped entrypoint/watchdog/ToolEnv, no Docker or real model timing claim",
+      "live_source_verification": {
+        "status": "PASS_PENDING_FROZEN_SOURCE",
+        "time": "2026-11-14T14:20:55.620177+07:00",
+        "evidence": "outputs/handoff/v22/C/rehearsal-source-fix-verification.json",
+        "leak_check": "pass"
+      }
+    },
+    {
+      "id": "C21-002",
+      "severity": "crash",
+      "case": "audio-missing",
+      "repro": "LIFEMATE_DATA_ROOT=<train-kit-root> bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/C21-002-NEW --case audio-missing; fixture: outputs/handoff/v22/C/rehearsal-runs/old-context-smoke-02/audio-missing/fixture.json",
+      "observed": "visible_rows checks every audio path before processing. One missing current WAV raises FileNotFoundError; 0 of 2 rows emitted, including a valid following row.",
+      "expected": "Isolate the bad sample; preserve one output per input, official state hash, and process the next valid sample.",
+      "time": "2026-11-14T13:14:12.429929+07:00",
+      "leak_check": "pass",
+      "leak_receipt": "outputs/handoff/v22/C/rehearsal-leak-check.json",
+      "status": "OPEN_INHERITED_OLD_CONTEXT",
+      "scope": "CPU stubs, actual shipped entrypoint/watchdog/ToolEnv, no Docker or real model timing claim",
+      "additional_case": "history-missing-audio also raises FileNotFoundError before any output; full-01 fixture available.",
+      "live_source_verification": {
+        "status": "ROW_LOSS_FIXED_REMAINING_HISTORY_FAILURE_C21_010",
+        "time": "2026-11-14T14:20:55.620177+07:00",
+        "evidence": "outputs/handoff/v22/C/rehearsal-source-fix-verification.json",
+        "leak_check": "pass"
+      }
+    },
+    {
+      "id": "C21-003",
+      "severity": "wrong-output",
+      "case": "context-overflow",
+      "repro": "LIFEMATE_DATA_ROOT=<train-kit-root> bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/C21-003-NEW --case context-overflow; fixture: outputs/handoff/v22/C/rehearsal-runs/old-context-smoke-02/context-overflow/fixture.json",
+      "observed": "Real TransformersBackend.complete sees 17000+256>16384 and raises ValueError; controller emits zero calls for the first sample.",
+      "expected": "Budget and truncate context while retaining required task/schema; record dropped content and continue below 16384 tokens.",
+      "time": "2026-11-14T13:14:12.429929+07:00",
+      "leak_check": "pass",
+      "leak_receipt": "outputs/handoff/v22/C/rehearsal-leak-check.json",
+      "status": "OPEN_INHERITED_OLD_CONTEXT",
+      "scope": "CPU stubs, actual shipped entrypoint/watchdog/ToolEnv, no Docker or real model timing claim",
+      "live_source_verification": {
+        "status": "PASS_PENDING_FROZEN_SOURCE",
+        "time": "2026-11-14T14:20:55.620177+07:00",
+        "evidence": "outputs/handoff/v22/C/rehearsal-source-fix-verification.json",
+        "leak_check": "pass"
+      }
+    },
+    {
+      "id": "C21-004",
+      "severity": "crash",
+      "case": "duplicate-ids",
+      "repro": "LIFEMATE_DATA_ROOT=<train-kit-root> bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/C21-004-NEW --case duplicate-ids; fixture: outputs/handoff/v22/C/rehearsal-runs/old-context-full-01/duplicate-ids/fixture.json",
+      "observed": "Duplicate input IDs raise ValueError before any output.",
+      "expected": "Preserve one line per input line in order, or explicitly agree a duplicate-ID contract with the organiser.",
+      "time": "2026-11-14T13:16:22.051139+07:00",
+      "leak_check": "pass",
+      "status": "OPEN_INHERITED_OLD_CONTEXT",
+      "live_source_verification": {
+        "status": "PASS_PENDING_FROZEN_SOURCE",
+        "time": "2026-11-14T14:20:55.620177+07:00",
+        "evidence": "outputs/handoff/v22/C/rehearsal-source-fix-verification.json",
+        "leak_check": "pass"
+      }
+    },
+    {
+      "id": "C21-005",
+      "severity": "crash",
+      "case": "zero-samples",
+      "repro": "LIFEMATE_DATA_ROOT=<train-kit-root> bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/C21-005-NEW --case zero-samples; fixture: outputs/handoff/v22/C/rehearsal-runs/old-context-full-01/zero-samples/fixture.json",
+      "observed": "An empty input raises ValueError: Require distinct safe input identifiers; no empty output produced.",
+      "expected": "Complete successfully with a zero-line submission.",
+      "time": "2026-11-14T13:16:22.051139+07:00",
+      "leak_check": "pass",
+      "status": "OPEN_INHERITED_OLD_CONTEXT",
+      "live_source_verification": {
+        "status": "PASS_PENDING_FROZEN_SOURCE",
+        "time": "2026-11-14T14:20:55.620177+07:00",
+        "evidence": "outputs/handoff/v22/C/rehearsal-source-fix-verification.json",
+        "leak_check": "pass"
+      }
+    },
+    {
+      "id": "C21-006",
+      "severity": "wrong-output",
+      "case": "audio-rate",
+      "repro": "LIFEMATE_DATA_ROOT=<train-kit-root> bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/C21-006-NEW --case audio-rate; fixture: outputs/handoff/v22/C/rehearsal-runs/old-context-full-01/audio-rate/fixture.json",
+      "observed": "8kHz mono and 16kHz stereo valid PCM WAVs reach the shipped read_audio check but produce input_error with zero calls; following sample succeeds.",
+      "expected": "Normalize a valid PCM waveform to 16kHz mono before ASR, retaining the fixed sample deadline.",
+      "time": "2026-11-14T13:16:22.051139+07:00",
+      "leak_check": "pass",
+      "status": "OPEN_INHERITED_OLD_CONTEXT",
+      "live_source_verification": {
+        "status": "PASS_PENDING_FROZEN_SOURCE",
+        "time": "2026-11-14T14:20:55.620177+07:00",
+        "evidence": "outputs/handoff/v22/C/rehearsal-source-fix-verification.json",
+        "leak_check": "pass"
+      }
+    },
+    {
+      "id": "C21-007",
+      "severity": "wrong-output",
+      "case": "time-llm",
+      "repro": "LIFEMATE_DATA_ROOT=<train-kit-root> bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/C21-007-NEW --case time-llm; fixture: outputs/handoff/v22/C/rehearsal-runs/old-context-full-01/time-llm/fixture.json",
+      "observed": "40s LLM/ASR stubs are killed after 30.004992s/30.007273s. Completed calls and next sample survive, but measured time exceeds 30000ms.",
+      "expected": "Leave teardown/snapshot headroom inside 30s; preserve honest measured elapsed time, calls, and state. Do not clamp timing.",
+      "time": "2026-11-14T13:16:22.051139+07:00",
+      "leak_check": "pass",
+      "status": "OPEN_INHERITED_OLD_CONTEXT",
+      "live_source_verification": {
+        "status": "PASS_PENDING_FROZEN_SOURCE",
+        "time": "2026-11-14T14:20:55.620177+07:00",
+        "evidence": "outputs/handoff/v22/C/rehearsal-source-fix-verification.json",
+        "leak_check": "pass"
+      }
+    },
+    {
+      "id": "C21-008",
+      "severity": "cosmetic",
+      "case": "scale-2000",
+      "repro": "LIFEMATE_DATA_ROOT=<train-kit-root> bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/C21-008-NEW --case scale-2000; fixture: outputs/handoff/v22/C/rehearsal-runs/old-context-full-01/scale-2000/fixture.json",
+      "observed": "Durable writer rewrites its entire prefix at each append: 100/500/2000 rows serialize 0.889/22.044/352.176 MB, take 0.185/3.532/47.848s with tracemalloc, and peak at 105045/460195/1868559 Python bytes. This is component-only scaling, not end-to-end model timing.",
+      "expected": "Keep per-sample durability with linear total serialization; bounded working memory. No measured private-score loss is claimed.",
+      "time": "2026-11-14T13:18:47.420792+07:00",
+      "leak_check": "pass",
+      "status": "OPEN_INHERITED_OLD_CONTEXT",
+      "end_to_end_supplement": {
+        "time": "2026-11-14T14:04:45.043680+07:00",
+        "leak_check": "pass",
+        "path": "outputs/handoff/v22/C/rehearsal-scale-supplement.json",
+        "sha256": "1093d0c0c92026f5bcbf9116d8715430f8056a86bc1e6292f6e00149e513b697",
+        "rows": 2000,
+        "kit_validation": "2000 lines checked, 0 schema errors",
+        "late_per_row_cost_ratio": 3.0807193858429205,
+        "parent_peak_rss_growth_bytes": 217759744,
+        "worker_peak_rss_growth_bytes": 0,
+        "scope": "Instrumented CPU stub run through the real entrypoint, ToolEnv, watchdog and durable writer; not real-model or GPU throughput. Parent RSS includes harness instrumentation; no isolated allocation attribution is claimed.",
+        "repro": "LIFEMATE_DATA_ROOT=<train-kit-root> bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/scale-NEW --case scale-end-to-end"
+      }
+    },
+    {
+      "id": "C21-009",
+      "severity": "cosmetic",
+      "case": "source-isolation",
+      "repro": "LIFEMATE_DATA_ROOT=<train-kit-root> bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/C21-009-NEW --case source-isolation; fixture: outputs/handoff/v22/C/rehearsal-runs/old-context-full-01/source-isolation/fixture.json",
+      "observed": "Two local model deletion receipts under package/models contain host paths. They are diagnostic tombstones, not active model code; old source only.",
+      "expected": "Exclude local deletion receipts from the new context and tar. Actual image contents remain pending.",
+      "time": "2026-11-14T13:18:47.420792+07:00",
+      "leak_check": "pass",
+      "status": "OPEN_INHERITED_OLD_CONTEXT"
+    },
+    {
+      "id": "C21-010",
+      "severity": "wrong-output",
+      "case": "history-missing-audio",
+      "repro": "LIFEMATE_DATA_ROOT=\"$HOME/Downloads/train+public_test\" bash work/c-rehearsal/rehearse.sh --context outputs/release/v22-solution1/context --source outputs/../.worktrees/ship --directory outputs/handoff/v22/C/rehearsal-runs/C21-010-NEW --case history-missing-audio; fixture: outputs/handoff/v22/C/rehearsal-runs/ship-input-audio-fixes-01/history-missing-audio/fixture.json",
+      "observed": "Both rows are now emitted. The real waveform loader accepts the six available clips, but lifemate.data.make_input rejects the missing historical transcript before the LLM sees the valid current request; first row has input_error and zero calls. The next row succeeds.",
+      "expected": "Preserve the valid current request when a historical clip is absent; represent missing history explicitly without inventing its transcript. Keep later samples and official state hashes intact.",
+      "time": "2026-11-14T14:14:26.728971+07:00",
+      "scope": "CPU invented fixtures, real waveform decoding and unsealed B source; no frozen-source or GPU qualification",
+      "evidence": "outputs/handoff/v22/C/rehearsal-runs/ship-input-audio-fixes-01/history-missing-audio/result/observations.json",
+      "evidence_sha256": "834f796d1c6fcf89e444401bce429baf84282e64401bd1d2bdef3899b1e6088e",
+      "source_sha256": {
+        "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+        "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+        "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+        "scripts/v22_release_entrypoint.py": "7c032abbc6027bf83840e8db48cc151add237b16022c8630a2af3428dbe574ab"
+      },
+      "status": "OPEN_UNSEALED_SOURCE",
+      "leak_check": "pass",
+      "leak_receipt": "outputs/handoff/v22/C/rehearsal-source-fix-handoff-leak-check.json"
+    }
+  ],
+  "rehearsal_report": {
+    "path": "outputs/handoff/v22/C/rehearsal-report.md",
+    "cases": 43,
+    "pass": 31,
+    "fail": 12,
+    "time": "2026-11-14T06:19:04.195103+00:00",
+    "leak_check": "pass",
+    "scope": "old-source CPU stubs only; frozen S1 pending"
+  },
+  "dossier": {
+    "time": "2026-11-14T13:52:52.502392+07:00",
+    "leak_check": "pass",
+    "leak_receipt": "outputs/handoff/v22/C/c24-dag-handoff-leak-check.json",
+    "path": "outputs/handoff/v22/C/reproduction-dossier",
+    "status": "draft",
+    "partial": true,
+    "manifest_sha256": "12f563c9de5a969738ebdddbc434dc2e3e696c129f2f0a55a3509877429bae53",
+    "llm_stages": 7,
+    "asr_epochs": "1+3",
+    "files": 69,
+    "scope": "Receipt-backed F5-c1646 alpha1 plus WPL all5036 epoch4. ASR training source included. Historical LLM source excluded pending strict source scan; not a complete training_code tree.",
+    "open_items": "outputs/handoff/v22/C/reproduction-dossier/OPEN-ITEMS.md",
+    "full_source_scan": {
+      "status": "fail",
+      "files": 623,
+      "blocked_files": 70,
+      "test_ids": 0,
+      "public_exclusive_sixgrams": 0,
+      "public_exclusive_note_phrases": 0,
+      "reason": "Inherited inference modules overlap train/catalog vocabulary; unchanged strict code policy rejects all note phrase matches."
+    },
+    "manifest_path": "outputs/handoff/v22/C/reproduction-dossier/manifest.json",
+    "files_index_sha256": "642d85888a76588e760ae3c88a19af7f84b0638fc733d568dd8385255296ade0",
+    "stage_dag": "outputs/handoff/v22/C/reproduction-dossier/reproduction.draft.json",
+    "stage_dag_sha256": "e26c0f34cfeeb15e774cc2827e01207ea7cd9922cb6a2e9984c5024451e77220",
+    "stages": 10,
+    "included_source_files": 37,
+    "verification": "outputs/handoff/v22/C/c24-dag-verification.json",
+    "format_request_answer": "Ten ordered stages use the v22-training-reproduction field names; draft remains deliberately unattachable until frozen LLM pins, F5 dataset versions/membership, source clearance and the executed merge stage arrive.",
+    "asr_supplement_status": "44/44 manifest pins verified; strict scan PASS; exact source/version/base-pin, export and measured allocation-hours evidence integrated; no new GPU run."
+  },
+  "dossier_questions": [
+    {
+      "time": "2026-11-14T13:28:57.596454+07:00",
+      "leak_check": "pass",
+      "leak_receipt": "outputs/handoff/v22/C/dossier-handoff-leak-check.json",
+      "id": "C24-B-ASR-PINS",
+      "request": "Please provide exact ASR input/kernel versions, original PhoWhisper base-file SHA256 manifest, pilot measured GPU hours and export source receipt.",
+      "status": "CLOSED_VERIFIED",
+      "answered_at": "2026-11-14T13:52:52.502392+07:00",
+      "evidence": "outputs/handoff/v22/C/c24-asr-supplement-leak-check.json"
+    },
+    {
+      "time": "2026-11-14T13:28:57.596454+07:00",
+      "leak_check": "pass",
+      "leak_receipt": "outputs/handoff/v22/C/dossier-handoff-leak-check.json",
+      "id": "C24-B-F5-MERGE",
+      "request": "Please provide the F5 untied-merge command and new release weight manifest when built. Do not copy the quarantined LLM snapshots or describe the partial dossier as complete training_code."
+    }
+  ],
+  "rehearsal_hook_verification": {
+    "time": "2026-11-14T13:39:45.129828+07:00",
+    "status": "PASS_HOOK_WIRING_ONLY",
+    "cases": 4,
+    "passed": 4,
+    "watchdog_seconds": 1,
+    "source_commit": "43a02023f5efee5bdd32b9af762280b1a75adb5a",
+    "source_sha256": {
+      "scripts/v22_release_model.py": "375d1dd19012eb3fee642e1b6c3fb3d68ce992b652213bf89b446e639249c9a3",
+      "scripts/v24_release_rehearsal.py": "849d7c2752b669c852578ec5bccfc22d8b9391146b2f7efe0d670d5b87d7ca82"
+    },
+    "cases_evidence": [
+      {
+        "case": "asr-error",
+        "pass": true,
+        "receipt": "outputs/handoff/v22/C/rehearsal-runs/hook-asr-error/result/hook-check.json",
+        "sha256": "6f182662ea16d5aca50092c34a3839f5372f7228a9a9f97fef7359f96b117412"
+      },
+      {
+        "case": "asr-sleep",
+        "pass": true,
+        "receipt": "outputs/handoff/v22/C/rehearsal-runs/hook-asr-sleep/result/hook-check.json",
+        "sha256": "dfcf85faa304baba160f21bd54fe17d02f7d427eddd83451f69642483d7dd2c4"
+      },
+      {
+        "case": "llm-sleep",
+        "pass": true,
+        "receipt": "outputs/handoff/v22/C/rehearsal-runs/hook-llm-sleep/result/hook-check.json",
+        "sha256": "a7bd504e3c63983d8d1968e37f4a38fed442a39846d9d282ec0f71474be04ce8"
+      },
+      {
+        "case": "normal",
+        "pass": true,
+        "receipt": "outputs/handoff/v22/C/rehearsal-runs/hook-normal/result/hook-check.json",
+        "sha256": "6e95e14a77f2a6ca75680fa60717b26638718816ce48e8f0f36db0cc7bc1684a"
+      }
+    ],
+    "scope": "Real ReleaseSample, native controller, split ToolEnv, ReleaseWatchdog and ReleaseSession with invented inputs and injected model callables. Normal, ASR exception, sleeping ASR and sleeping LLM checked. This is not production 30-second, frozen-source, Docker or model-quality qualification.",
+    "leak_check": "pass",
+    "leak_receipt": "outputs/handoff/v22/C/c24-hook-handoff-leak-check.json"
+  },
+  "tar_rehearsal_preparation": {
+    "time": "2026-11-14T13:55:57.093475+07:00",
+    "status": "READY_WAITING_S1_READY",
+    "train_samples": 10,
+    "fixture": "outputs/handoff/v22/C/tar-rehearsal-10/data",
+    "fixture_receipt": "outputs/handoff/v22/C/tar-rehearsal-10/receipt.json",
+    "fixture_receipt_sha256": "069ffa0e2de857c8f19247fbf4860b14cbbbeec72e5b3b315915abce731a24a9",
+    "stream_inspector": "work/c-rehearsal/tar_inspect.py",
+    "parser_tests": "10/10 passed; in-memory invented byte fixtures only",
+    "leak_check": "pass",
+    "leak_receipt": "outputs/handoff/v22/C/c24-tar-hard-preflight-leak-check.json",
+    "image_built": false,
+    "image_loaded": false,
+    "tar_verdict_issued": false,
+    "request": "For the tar handoff, provide CHECKSUMS.txt, release.json with weight byte sizes, exact image ID, and documented CPU emulation smoke watchdog override.",
+    "scanner_verification": "outputs/handoff/v22/C/c23-scanner-verification.json",
+    "layer_weight_scan": "Includes hidden model caches, deleted lower-layer weights, and overwritten weights at expected inference paths. Candidates require manual review; no automatic GO/NO-GO."
+  },
+  "rehearsal_source_fix_verification": {
+    "time": "2026-11-14T14:20:55.620177+07:00",
+    "status": "CPU_SOURCE_CHECK_COMPLETE_ONE_WRONG_OUTPUT_OPEN",
+    "cases": 22,
+    "passed": 21,
+    "failed": 1,
+    "findings": [
+      "C21-010"
+    ],
+    "path": "outputs/handoff/v22/C/rehearsal-source-fix-verification.json",
+    "sha256": "8d839168ab9fba6a2f51f16b1a5a487236b4870674d483b0bf3c570ef09cb091",
+    "leak_check": "pass",
+    "leak_receipt": "outputs/handoff/v22/C/rehearsal-source-fix-handoff-leak-check.json",
+    "source_commits": [
+      "97710df0",
+      "3605e1a7"
+    ],
+    "scope": "Unsealed B source with verified old release settings; real WAV loading and controller/ToolEnv, stub acoustic model and LLM. No Docker/GPU/model-quality qualification.",
+    "frozen_source_qualified": false,
+    "tar_verdict_issued": false,
+    "targeted_unit_tests": 28,
+    "ruff": "pass",
+    "watchdog_seconds": {
+      "time-llm": [
+        28.515867583017098,
+        0.3632094170025084
+      ],
+      "time-asr": [
+        28.51515033299802,
+        0.44866154200281017
+      ]
+    },
+    "catalog_scale": {
+      "fixture_bytes": 1051044,
+      "reference_catalog_bytes": 76805,
+      "scope": "Only byte size of the reference schema is measured; fixtures use train schema and invented names, no public rows or values.",
+      "dropped": [
+        {
+          "prompt_tokens_before": 132336,
+          "prompt_tokens_after": 16128,
+          "max_new_tokens": 256,
+          "context_limit": 16384,
+          "dropped_history_messages": 0,
+          "dropped_agent_messages": 0,
+          "catalog_prose_removed": true,
+          "dropped_tools": 1058,
+          "truncated_messages": 1
+        },
+        {
+          "prompt_tokens_before": 132429,
+          "prompt_tokens_after": 16128,
+          "max_new_tokens": 256,
+          "context_limit": 16384,
+          "dropped_history_messages": 0,
+          "dropped_agent_messages": 2,
+          "catalog_prose_removed": true,
+          "dropped_tools": 1058,
+          "truncated_messages": 1
+        }
+      ],
+      "qualification": "Controlled token counts verify the real overflow path. Removal of whole tools is recorded; no model-quality claim."
+    },
+    "notebook": "Semantic equality passes after C corrects its live-source import rebinding; independent measured timing per confirmed user contract.",
+    "exit_status_negative_control": {
+      "path": "outputs/handoff/v22/C/rehearsal-runs/ship-history-negative-control-01/results.json",
+      "exit_code": 1,
+      "expected": true
+    },
+    "request": "Please address C21-010 in the release-only missing-history path, then notify C for the affected-case rerun. No C change to B files or contexts was made.",
+    "C_harness_commit": "4837b990edb057229970206fdf69ca64773a300a",
+    "test_log": "outputs/handoff/v22/C/rehearsal-targeted-tests.log",
+    "test_log_sha256": "8f4ff67a5c272be1d4a86be78ec241fdcec0acadd37f95adc8c3233a009f80d2"
+  }
+}

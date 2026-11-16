@@ -1,0 +1,33 @@
+{
+  "status": "PLANNING_ONLY_NOT_ADMISSION_OR_ACCOUNT_ASSIGNMENT",
+  "basis": "16:00 complete inventories exclude additional unmatched GPU sessions on acc11/12; quota is planning evidence only",
+  "excluded_accounts": ["acc11", "acc12", "acc13", "acc14", "acc15", "acc21"],
+  "pair_rule": "Prepare both checked plans and access before the first launch; launch each same-account pair consecutively with separate fresh locked admission. Never shorten fixed caps.",
+  "capacity_condition": "acc18 must have >=9 physical GPU hours after its public job completes; acc1 has no fresh idle verdict because both planning reads met429. Its first actual launch must pass the existing bounded-backoff full admission. Otherwise15 jobs are not yet schedulable; report the gap.",
+  "candidates": {
+    "s81": [
+      {"job": "v27b-s81-p50-p1-01", "account": "acc2", "physical_cap": 4},
+      {"job": "v27b-s81-p30-p1-01", "account": "acc2", "physical_cap": 4},
+      {"job": "v27b-s81-p50-p0-01", "account": "acc4", "physical_cap": 5},
+      {"job": "v27b-s81-notebook-p0-01", "account": "acc4", "physical_cap": 5},
+      {"job": "v27b-s81-p30-p0-01", "account": "acc1", "physical_cap": 5}
+    ],
+    "s82": [
+      {"job": "v27b-s82-p50-p1-01", "account": "acc18", "physical_cap": 4},
+      {"job": "v27b-s82-p30-p1-01", "account": "acc18", "physical_cap": 4},
+      {"job": "v27b-s82-p50-p0-01", "account": "acc6", "physical_cap": 5},
+      {"job": "v27b-s82-p30-p0-01", "account": "acc6", "physical_cap": 5},
+      {"job": "v27b-s82-notebook-p0-01", "account": "acc3", "physical_cap": 5}
+    ],
+    "s83": [
+      {"job": "v27b-s83-p30-p0-01", "account": "acc19", "physical_cap": 5},
+      {"job": "v27b-s83-p30-p1-01", "account": "acc19", "physical_cap": 4},
+      {"job": "v27b-s83-p50-p0-01", "account": "acc16", "physical_cap": 5},
+      {"job": "v27b-s83-notebook-p0-01", "account": "acc20", "physical_cap": 5},
+      {"job": "v27b-s83-p50-p1-01", "account": "acc10", "physical_cap": 4}
+    ]
+  },
+  "GPU_started": false,
+  "claims_created": 0,
+  "approved_allocation": false
+}

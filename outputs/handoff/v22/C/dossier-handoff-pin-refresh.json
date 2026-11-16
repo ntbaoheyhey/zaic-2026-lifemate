@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-14T17:57:44.297829+07:00",
+  "status": "PASS_CURRENT_DRAFT_INTEGRITY",
+  "leak_check": "pass",
+  "leak_receipt": "outputs/handoff/v22/C/dossier-handoff-pin-refresh-leak.json",
+  "path": "outputs/handoff/v22/C/reproduction-dossier",
+  "payload_files": 68,
+  "manifest_bound_files": 69,
+  "total_files": 70,
+  "payload_hashes_verified": true,
+  "inventory_complete": true,
+  "manifest_binds_index": true,
+  "manifest_sha256": "efe0a280f588aa3087f214e8f1fb9899a26e75680baa4c44b51173dc7ccc3911",
+  "files_index_sha256": "051ebb6b729a7df24a5cd2c4af81f1fc7931d30995503b925f65ddaf90d09e11",
+  "stage_dag_sha256": "73b3c553af2cb301f91e83a8f13c83559e26749f50a4bff4bf8005b44215aa81",
+  "stages": 10,
+  "source_files": 37,
+  "reproduction_complete": false,
+  "llm_weight_hashes_present": false,
+  "open_items": [
+    "inference_files_sha256.llm: exact frozen F5 merge outputs from B",
+    "F5 exact remote dataset versions from A; local membership is verified",
+    "Seven LLM stage source directories withheld pending unchanged strict guard",
+    "Original I13/C2 per-input leakage and provenance receipts from A"
+  ],
+  "superseded_handoff_pins": {
+    "manifest_sha256": "12f563c9de5a969738ebdddbc434dc2e3e696c129f2f0a55a3509877429bae53",
+    "files_index_sha256": "642d85888a76588e760ae3c88a19af7f84b0638fc733d568dd8385255296ade0",
+    "stage_dag_sha256": "e26c0f34cfeeb15e774cc2827e01207ea7cd9922cb6a2e9984c5024451e77220"
+  },
+  "diagnosis": "The current dossier indices were internally correct after local F5 membership verification, but C2B.dossier still advertised the earlier draft hashes. This refresh changes handoff metadata only; original source, training resources and dossier files remain unchanged."
+}

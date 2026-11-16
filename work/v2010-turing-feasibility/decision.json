@@ -1,0 +1,30 @@
+{
+  "time": "2026-11-12T08:03:58.050354+07:00",
+  "status": "DEFER_NO_GPU",
+  "revision": "9ef98fcb506bb1e2fe3cece50935e2935bf6b124",
+  "tree_entries": 42,
+  "tree_complete": true,
+  "license_paths": [],
+  "repository_license": null,
+  "shape_compatible": true,
+  "qwen_head_dim": 128,
+  "training_dropout": 0,
+  "upstream_tested_torch": [
+    "2.5.1",
+    "2.8.0"
+  ],
+  "retained_runtime_torch": "2.11.0",
+  "retained_runtime_cuda_packages": "13.0",
+  "whole_model_speedup_measured": false,
+  "gpu_hours": 0,
+  "decision": "Keep current efficient SDPA. Native GQA and forward/backward shape compatibility do not establish whole-model speed or pinned-runtime correctness. Pinned repository has no licence file or detected licence;do not integrate this external implementation. Preserve G3 cap and await actual winning-arm forecast.",
+  "pins": {
+    "repository.json": "8812826c71b7a3470389e13759199de7535af606d5bfc8c24892a42aae45ac55",
+    ".gitmodules": "d968fd66e90f439bad3e2caf40023c382fa57b3b546fcc59abab0928b933cf47",
+    "readme.md": "a5f614ef1ffc80a6d8922e3d4bdf77edb33588b4499e11b0983b11dfd65a306d",
+    "setup.py": "3788d57ad0d1fae5313cc3247fb4f3f4f8705d51f43deba3ad5399125134fddb",
+    "flash_attention_interface.py": "7e89eba46ad87b1495c70605f453a57ecb981956fa9e3d803439283199610418",
+    "test_flash_attn.py": "7321d2dad78dd7bb467b231331949814a7896f3359a7e2b038d7d2bf1a201623",
+    "tree.json": "2211131239a8a0b8b50392bca3241875f1046bf4f9408b0b70a618a101afa0e6"
+  }
+}

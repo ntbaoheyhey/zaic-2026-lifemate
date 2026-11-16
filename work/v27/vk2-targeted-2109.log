@@ -1,0 +1,29 @@
+.{"preserved_orphan_output": "submission.jsonl", "suffix": ".preexisting-1794751650285903000"}
+{"preserved_orphan_output": "jupyter_submission.jsonl", "suffix": ".preexisting-1794751650287040000"}
+..F....E.....................................
+======================================================================
+ERROR: test_worker_crash_decode_and_protocol_errors_preserve_one_environment_and_continue (test_v27_portal_output.PortalOutputTests.test_worker_crash_decode_and_protocol_errors_preserve_one_environment_and_continue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/tests/test_v27_portal_output.py", line 122, in test_worker_crash_decode_and_protocol_errors_preserve_one_environment_and_continue
+    session.predict()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/scripts/v22_release_entrypoint.py", line 180, in predict
+    outcome = self.watchdog.run(row, store.attempts / f"{index:06d}")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/scripts/v22_release_runtime.py", line 237, in run
+    trace.update(
+    ^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'update'
+
+======================================================================
+FAIL: test_production_prioritizes_private_and_rejects_escaping_ids (test_v27_portal_output.PortalOutputTests.test_production_prioritizes_private_and_rejects_escaping_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/tests/test_v27_portal_output.py", line 80, in test_production_prioritizes_private_and_rejects_escaping_ids
+    self.assertEqual(runtime_root(layout, root / "work"), root)
+AssertionError: PosixPath('/private/var/folders/lc/mz_cryms1dx3rc8w3g[23 chars]bof') != PosixPath('/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw00[15 chars]bof')
+
+----------------------------------------------------------------------
+Ran 46 tests in 2.224s
+
+FAILED (failures=1, errors=1)

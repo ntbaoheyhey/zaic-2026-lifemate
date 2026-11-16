@@ -1,0 +1,82 @@
+{
+  "id": "main-C1+L3+E5+L5+ASR2",
+  "commit": "18a7ceeedc77dc18d6bc245918ce0b2520e1e689",
+  "controller": "native",
+  "flags": [
+    "--block-repeated-calls",
+    "--fewshot-token-budget",
+    "2048",
+    "--min-generation-seconds",
+    "3"
+  ],
+  "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+  "asr": {
+    "model_key": "qwen3-asr",
+    "precision": "8bit",
+    "context": "none",
+    "postprocess": "none",
+    "language": "Vietnamese",
+    "max_tokens": 256,
+    "model_path": "models/v7-b-asr2-8bit-01",
+    "fp16_model_path": "models/v7-b-asr2-fp16-01",
+    "fine_tuned": true,
+    "base_model": "Qwen/Qwen3-ASR-0.6B",
+    "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+    "training_run": "v7-b-asr2-epoch-01",
+    "selected_checkpoint": "checkpoint-792",
+    "model_sha256": "cca4c980e5b8a8e2c6e6698c357a024fcf3fd0d30f0e666deb9ac7ece485d69c",
+    "handoff_id": "asr-ft-epoch2-01"
+  },
+  "llm": {
+    "model_key": "qwen3.5-4b",
+    "precision": "float16",
+    "adapter": null,
+    "fine_tuned": true,
+    "base_model": "Qwen/Qwen3.5-4B",
+    "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "training_run": "v7-b-main-resume-01",
+    "training_run_sha256": "835f6d09084e8f769a20299c0829f98d631f2bff6b2dc9b541c9b8b33cffaec5",
+    "selected_checkpoint": "checkpoint-000200",
+    "handoff_id": "llm-ft-main-01",
+    "export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c"
+  },
+  "inference": {
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "scores_mac": {
+    "dev_a_gold": 32.42585630743525,
+    "dev_a_audio": 18.283872560188353,
+    "timeouts_audio": 2,
+    "p95_audio_seconds": 27.3591
+  },
+  "evidence": {
+    "gold_run": "outputs/m4-l5-gold-v5-01.run.json",
+    "audio_run": "outputs/v7-a1-asr2-agent-audio-152-01.run.json",
+    "gold_summary": "research/lifemate/m4-l5-gold-v5-summary.json",
+    "audio_summary": "research/lifemate/v7-a1-asr2-agent-audio-summary.json",
+    "asr_summary": "outputs/v7-a1-asr2-mlx-152-01/summary.json",
+    "gold_note": "ASR-only change; unchanged LLM, prompt and few-shot bank keep the existing gold evidence."
+  },
+  "training_render_needed": false,
+  "training_bundle": "outputs/e5-training-bundle-v4-01",
+  "updated": "2026-11-04T05:48:29+07:00",
+  "retention": {
+    "rule": "v7-A section 2.1",
+    "delta_points": 3.465576820839978,
+    "ci95": [
+      -1.7323398458266879,
+      8.95889344573555
+    ],
+    "checks": {
+      "gain": true,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": true
+    },
+    "control_best_id": "C1+L3+E5+L5",
+    "dev_b_confirmation": "eligible-pending",
+    "final_candidate": false
+  }
+}

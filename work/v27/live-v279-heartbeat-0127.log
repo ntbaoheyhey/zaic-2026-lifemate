@@ -1,0 +1,30 @@
+{"account": "acc2", "time": "2026-11-16T01:27:30.657601+07:00", "jobs": [{"job": "v27b-s3-p50-p0-02", "session": "V27", "status": "RUNNING"}], "quota_h": 9.943730083055556, "complete": true}
+{"account": "acc3", "time": "2026-11-16T01:27:32.480142+07:00", "jobs": [{"job": "v27b-s2pre-p50-p0-01", "session": "V27", "status": "RUNNING"}], "quota_h": 9.039721594444444, "complete": true}
+{"account": "acc4", "time": "2026-11-16T01:27:36.176173+07:00", "jobs": [{"job": "v27b-s3-p50-p0-03", "session": "V27", "status": "QUEUED"}, {"job": "v27b-s3-notebook-p0-03", "session": "V27", "status": "COMPLETE"}], "quota_h": 16.457951666666666, "complete": true}
+{"account": "acc5", "time": "2026-11-16T01:27:38.157479+07:00", "jobs": [{"job": "v27b-s3-p50-p0-01", "session": "V27", "status": "RUNNING"}], "quota_h": 4.500738955, "complete": true}
+{"account": "acc6", "time": "2026-11-16T01:27:40.762767+07:00", "jobs": [{"job": "v27b-s3-p30-p0-01", "session": "V27", "status": "RUNNING"}, {"job": "v27b-s2pre-p50-p1-02", "session": "V27", "status": "COMPLETE"}], "quota_h": 13.251934831388889, "complete": true}
+{"account": "acc7", "time": "2026-11-16T01:27:42.188227+07:00", "jobs": [], "quota_h": 3.6092911111111112, "complete": true}
+{"account": "acc10", "time": "2026-11-16T01:27:44.104019+07:00", "jobs": [{"job": "v27b-s3-notebook-p0-02", "session": "V27", "status": "RUNNING"}], "quota_h": 5.467962681388889, "complete": true}
+{"account": "acc11", "time": "2026-11-16T01:27:45.329579+07:00", "jobs": [{"job": "v27b-s2pre-p50-p0-02", "session": "V27", "status": "QUEUED"}], "quota_h": 8.953447760555555, "complete": true}
+{"account": "acc12", "time": "2026-11-16T01:27:47.448993+07:00", "jobs": [{"job": "v27b-s3-p30-p1-03", "session": "V27", "status": "QUEUED"}], "quota_h": 11.400156451388888, "complete": true}
+{"account": "acc14", "time": "2026-11-16T01:27:48.256290+07:00", "jobs": [], "quota_h": 13.175389166666665, "complete": true}
+{"account": "acc15", "time": "2026-11-16T01:27:50.842318+07:00", "jobs": [{"job": "v27b-s3-p30-p1-02", "session": "V27", "status": "RUNNING"}], "quota_h": 9.171268203611112, "complete": true}
+{"account": "acc19", "time": "2026-11-16T01:27:53.978903+07:00", "jobs": [{"job": "v27b-s2pre-p50-p1-01", "session": "V27", "status": "RUNNING"}], "quota_h": 15.099519359444445, "complete": true}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/kaggle_claims.py", line 32, in edit_claims
+    lock.mkdir()
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/kaggle-claims.lockdir'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/live-v279-A.py", line 47, in <module>
+    with edit_claims(claims_path, timeout=30, handoff=str(bus/'V27-NOW.md')) as doc:
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/kaggle_claims.py", line 45, in edit_claims
+    raise TimeoutError("Shared Kaggle claims lock remained busy")
+TimeoutError: Shared Kaggle claims lock remained busy

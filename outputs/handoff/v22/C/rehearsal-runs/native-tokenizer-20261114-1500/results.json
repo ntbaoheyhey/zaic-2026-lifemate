@@ -1,0 +1,5700 @@
+[
+  {
+    "case": "history-none",
+    "checks": {
+      "one_line_per_input": true,
+      "same_order": true,
+      "one_environment_each": true,
+      "state_hashes_present": true,
+      "kit_replay_hash_matches": true,
+      "scripted_action_preserved": true,
+      "source_unchanged_during_case": true
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory.",
+      "Source override is an unsealed CPU check, not frozen-source qualification."
+    ],
+    "catalog_bytes": 113964,
+    "input_rows": 2,
+    "tokenizer_files": {
+      "tokenizer_config.json": {
+        "bytes": 5440,
+        "sha256": "4397cc477eb6d79715ccd2000accd6b3531928f30029665832fa1b255f24d2b9"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "chat_template.jinja": {
+        "bytes": 4040,
+        "sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "source_verified": false,
+    "source_mode": "live_source_with_verified_old_context_settings",
+    "runtime_from_split": true,
+    "wall_seconds": 2.2106286250054836,
+    "result": {
+      "status": "complete",
+      "samples": 2,
+      "cpu_smoke": false,
+      "watchdog_seconds": 30,
+      "model_load_seconds": [
+        2.0965689169825055
+      ]
+    },
+    "output_rows": 2,
+    "predictions": [
+      {
+        "id": "rehearsal_0000",
+        "tool_calls": [
+          {
+            "name": "notes.create",
+            "arguments": {
+              "content": "Rehearsal note."
+            }
+          }
+        ],
+        "state_hash": "5658751ad7c49346683c9d4c6e046d7c1beebb41cc572ff9b6d004dbf3fa124e",
+        "time": 29
+      },
+      {
+        "id": "rehearsal_0001",
+        "tool_calls": [
+          {
+            "name": "notes.create",
+            "arguments": {
+              "content": "Rehearsal note."
+            }
+          }
+        ],
+        "state_hash": "5658751ad7c49346683c9d4c6e046d7c1beebb41cc572ff9b6d004dbf3fa124e",
+        "time": 5
+      }
+    ],
+    "trace_summary": [
+      {
+        "id": "rehearsal_0000",
+        "elapsed_seconds": 0.029634042002726346,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "<tool_call>{\"name\": \"notes.create\", \"arguments\": {\"content\": \"Rehearsal note.\"}}</tool_call>",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "proposal_index": 0,
+            "executed": {
+              "name": "notes.create",
+              "arguments": {
+                "content": "Rehearsal note."
+              }
+            },
+            "result": {
+              "ok": true,
+              "id": "note_01",
+              "item": {
+                "id": "note_01",
+                "title": "",
+                "content": "Rehearsal note."
+              }
+            }
+          },
+          {
+            "step": 1,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 4,
+            "tokens": 989,
+            "seconds": 0.012307958997553214
+          },
+          {
+            "messages": 4,
+            "tools": 4,
+            "tokens": 1058,
+            "seconds": 0.0014923340058885515
+          }
+        ],
+        "c_context_truncations": []
+      },
+      {
+        "id": "rehearsal_0001",
+        "elapsed_seconds": 0.005870875000255182,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "<tool_call>{\"name\": \"notes.create\", \"arguments\": {\"content\": \"Rehearsal note.\"}}</tool_call>",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "proposal_index": 0,
+            "executed": {
+              "name": "notes.create",
+              "arguments": {
+                "content": "Rehearsal note."
+              }
+            },
+            "result": {
+              "ok": true,
+              "id": "note_01",
+              "item": {
+                "id": "note_01",
+                "title": "",
+                "content": "Rehearsal note."
+              }
+            }
+          },
+          {
+            "step": 1,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 4,
+            "tokens": 989,
+            "seconds": 0.001124208007240668
+          },
+          {
+            "messages": 4,
+            "tools": 4,
+            "tokens": 1058,
+            "seconds": 0.0012363750138320029
+          }
+        ],
+        "c_context_truncations": []
+      }
+    ],
+    "parent_audit": {
+      "network_attempts": [],
+      "forbidden_writes": [],
+      "state_opens": [
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        }
+      ]
+    },
+    "imported_source_sha256": {
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+      "scripts/submission_runtime.py": "4ebf3493eccc671e66b967b0808d6a66d95110e23a82431de7cead582de58c5f",
+      "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+      "scripts/submission_entrypoint.py": "40e8ba0bfcc937f6a8d1d6f666f57abcdb0bc6573b237040740ac3fad949c07b",
+      "scripts/v20_train_core.py": "fd5c35fad5493af9628ca0a6824fb3f7b486bcc18e4c6d79ba0313282bb5ec44",
+      "scripts/v20_g0_cuda.py": "cd5cd48fb0453ce9926c71de75f8e209ed7950f184a60a257bfe7580f21dcea1",
+      "scripts/v20_g1_evaluate.py": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scripts/v21_release.py": "4f981d42f9d9e79adfd73dcebcb81694fcc258c5bd5387a3db13fb32e3fed1fe",
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v21_offline_guard.py": "0f1292879b0435daf3c053f2863e5120367b8f275003ed53a2ccb401c4db903d"
+    },
+    "critical_source_sha256": {
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v22_release_guideline.py": "41036f730e1581fa49eb48e95c1a573079a4c828d910c63bf55539536d25f178",
+      "scripts/v24_release_collect.py": "e24a129d8d191c4733383dfe5e83777e605750479bd1f69d7f148fdce6fd704e",
+      "scripts/v24_release_audio.py": "88f142051a86dcf5ce94d09f138f725e983bd29438bfe14b17b60a8d7e0f9c2c",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "scripts/v24_release_seal.py": "ad51a57d48dd9481e3920a8f84c529af1c5b6995b24df31cded15501e01bc71c",
+      "scripts/v24_release_rehearsal.py": "b266f9d9d457a46c372f4e314c6f17830996c080eab7ffb87a302500f03a2c08",
+      "scripts/v22_release_build.py": "5aa9f562947e1ecc1b1a6996474585db7ac72d07d6bb1fc272bcdd0dbc73c64e",
+      "scripts/v24_release_worker.py": "bb33e7b844ce4acfdf0d47f8cce9b1b20387dffa9ae49f070f7312697ec98c2b",
+      "scripts/v22_release_seal.py": "075709c3b525aafc5c803c423e4331703ffee0dc2aef8764fe6805e6aad4654a",
+      "scripts/v24_release_parity.py": "e9aa8c3d8047cbf24368a5506e86f4b3f7d9e3bfc8bb0d450764676291a4ae0d",
+      "scripts/v24_release_context.py": "551c1e85e34056af609b5298ae2026ba2f71b29a1a845e425284633521509d6d",
+      "scripts/v22_release_prepare.py": "497327bd219915143270fb13e46b6fc305ef76dd9608ed43773e54ce642a4767",
+      "scripts/v22_release_qualify.py": "5c46870c090bf4243c980c4cb704edab91125578bff6494e396454b1014666cd",
+      "scripts/v22_release_selected_asr.py": "e8272a3c27c881007ea99b420226ed7fb83fbfd81e0f95ae6478ede873d3ffc0",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "scripts/v24_release_prepare.py": "55bb053d296ab02e0492655a0b01dcf77fabe0c9f062ba1a2926c399c8646026",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_reproduction.py": "d49df2cdff3b9aa5c4efea6bdce4b75495292cdf6193fc6be2ed4f2903694e55",
+      "src/lifemate/conditional_branch.py": "0071f59a5a3f45e2fc9e57d250abb2abad5bb43e5ba0208d374d07cfe70ad72c",
+      "src/lifemate/tool_filter.py": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+      "src/lifemate/calendar_reference.py": "45345acb7e3963a263dd844001edcbe87c8ed03b299b7d439c6967b1e866f71a",
+      "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "src/lifemate/appliance_delay.py": "872cbc210390e684a923530d4aeadce70cff898fcaabce9c396a0101f6f7ab9a",
+      "src/lifemate/empty_read_feedback.py": "2876c070206bb63ab95d6af11a9f1b87be86558cadbf7238450e61d5d2367a8d",
+      "src/lifemate/environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+      "src/lifemate/appliance_ambiguity.py": "c56f883d77f16229fe56bdec7d442b8d3b1f44ed2e5991800092cb28f8f86328",
+      "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+      "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/contact_ambiguity.py": "d9cf2598bfec06fe865cd2823d4cd6a45d47eae14f4e54a3bd54ff022885e68e",
+      "src/lifemate/failed_action_recheck.py": "d45b723ffa4c6857c5e78aa3055957434499eed7cd4338b8251c7c6824d1dbf9",
+      "src/lifemate/argument_repair.py": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/payment_source.py": "a03a123d3b2ed67145cd6eeffaceeab00607e842620cea09bc11d4b5dd8e3349",
+      "src/lifemate/referent_grounding.py": "15aba0cb37a1753a96f82f0d659ca9ab9ed3871f7900063786c730298865675c",
+      "src/lifemate/request_revision.py": "030992b2d9b74ee2789a695b87fbf0b208ba45e3217f0c76b65c3d51c7514ec4",
+      "src/lifemate/native_agent.py": "fe3a38814f14c0a2783065ddcfa5b1efbaf594293d7e5e4b03d0fc54c30503e4",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/light_exception.py": "bbd469cc44591610a68b56ce56fbaed91beeb22b64291fbbeec161db97c76a5b",
+      "src/lifemate/price_comparison.py": "5175456e4cfa67cd185e70d3661ef8e3780051807383b761c3198225dd8b6994",
+      "src/lifemate/cli.py": "b12756bacc97c3fcc4dfbe90edf51e678a97539c5c60dc31b01535c2da2eb330",
+      "src/lifemate/pipeline.py": "29e772ad566d753677dc9114f83e2d4ca09a7b4881726078ae4f51290923fc1a",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "src/lifemate/fewshot.py": "cd9be753893e302145608757fea6b22d864d68152adfe340c1ca9b2d690d40bf",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/visible_grounding.py": "a03dd57f63d489247c4e1a5c0dd95ab702c2b87eed7658bb679984193a4f2930",
+      "src/lifemate/phone_digits.py": "3ce74d3f7d882838881ab167e31158986f9476fdce6800224d116c7de92bb749",
+      "src/lifemate/rationale.py": "b449a308c7bed406109ecdc672855e7d3f5a2a360bcfee354e328d707f9701c7",
+      "src/lifemate/requested_optional.py": "5cac5be3f893e5018abca92e0be60dff49a60ce0a5743225ea81c3e8be6079fa",
+      "src/lifemate/partial_capability.py": "5f72c99abeccb1e1d7851fbcde2f314b31765e629bf8161db563e4147e562d85",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/completion_recheck.py": "43231f698e39b30baec85a7c6876319e519e16990c63743c3029d28c9820929f",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164"
+    },
+    "peak_rss_bytes": 49135616,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case history-none --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../models/qwen3-4b-instruct-2507-mlx-4bit --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/native-tokenizer-20261114-1500/history-none/fixture.json",
+    "pass": true
+  },
+  {
+    "case": "catalog-new",
+    "checks": {
+      "one_line_per_input": true,
+      "same_order": true,
+      "one_environment_each": true,
+      "state_hashes_present": true,
+      "kit_replay_hash_matches": true,
+      "scripted_action_preserved": true,
+      "source_unchanged_during_case": true
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory.",
+      "Source override is an unsealed CPU check, not frozen-source qualification."
+    ],
+    "catalog_bytes": 115506,
+    "input_rows": 2,
+    "tokenizer_files": {
+      "tokenizer_config.json": {
+        "bytes": 5440,
+        "sha256": "4397cc477eb6d79715ccd2000accd6b3531928f30029665832fa1b255f24d2b9"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "chat_template.jinja": {
+        "bytes": 4040,
+        "sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "source_verified": false,
+    "source_mode": "live_source_with_verified_old_context_settings",
+    "runtime_from_split": true,
+    "wall_seconds": 1.5078124169958755,
+    "result": {
+      "status": "complete",
+      "samples": 2,
+      "cpu_smoke": false,
+      "watchdog_seconds": 30,
+      "model_load_seconds": [
+        1.4000669159868266
+      ]
+    },
+    "output_rows": 2,
+    "predictions": [
+      {
+        "id": "rehearsal_0000",
+        "tool_calls": [
+          {
+            "name": "c_probe_new.apply",
+            "arguments": {
+              "payload": {
+                "enabled": true,
+                "counts": [
+                  1,
+                  2
+                ]
+              },
+              "mode": "keep"
+            }
+          }
+        ],
+        "state_hash": "03c1b00afd122c201f1f36169f8c5bbde692a8aabeab583ce44bf8a70cb4fb71",
+        "time": 21
+      },
+      {
+        "id": "rehearsal_0001",
+        "tool_calls": [
+          {
+            "name": "notes.create",
+            "arguments": {
+              "content": "Rehearsal note."
+            }
+          }
+        ],
+        "state_hash": "03afdb5c5e3f90da726b6948e8b87fc16b28cc6762cb47e1817c3c3cdca56fb8",
+        "time": 6
+      }
+    ],
+    "trace_summary": [
+      {
+        "id": "rehearsal_0000",
+        "elapsed_seconds": 0.021496041998034343,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "<tool_call>{\"name\": \"c_probe_new.apply\", \"arguments\": {\"payload\": {\"enabled\": true, \"counts\": [1, 2]}, \"mode\": \"keep\"}}</tool_call>",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "proposal_index": 0,
+            "executed": {
+              "name": "c_probe_new.apply",
+              "arguments": {
+                "payload": {
+                  "enabled": true,
+                  "counts": [
+                    1,
+                    2
+                  ]
+                },
+                "mode": "keep"
+              }
+            },
+            "result": {
+              "ok": true
+            }
+          },
+          {
+            "step": 1,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 6,
+            "tokens": 1179,
+            "seconds": 0.009966125013306737
+          },
+          {
+            "messages": 4,
+            "tools": 6,
+            "tokens": 1235,
+            "seconds": 0.0014139589911792427
+          }
+        ],
+        "c_context_truncations": []
+      },
+      {
+        "id": "rehearsal_0001",
+        "elapsed_seconds": 0.006118042016169056,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "<tool_call>{\"name\": \"notes.create\", \"arguments\": {\"content\": \"Rehearsal note.\"}}</tool_call>",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "proposal_index": 0,
+            "executed": {
+              "name": "notes.create",
+              "arguments": {
+                "content": "Rehearsal note."
+              }
+            },
+            "result": {
+              "ok": true,
+              "id": "note_01",
+              "item": {
+                "id": "note_01",
+                "title": "",
+                "content": "Rehearsal note."
+              }
+            }
+          },
+          {
+            "step": 1,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 6,
+            "tokens": 1179,
+            "seconds": 0.0013461249764077365
+          },
+          {
+            "messages": 4,
+            "tools": 6,
+            "tokens": 1248,
+            "seconds": 0.0013386670034378767
+          }
+        ],
+        "c_context_truncations": []
+      }
+    ],
+    "parent_audit": {
+      "network_attempts": [],
+      "forbidden_writes": [],
+      "state_opens": [
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        }
+      ]
+    },
+    "imported_source_sha256": {
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+      "scripts/submission_runtime.py": "4ebf3493eccc671e66b967b0808d6a66d95110e23a82431de7cead582de58c5f",
+      "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+      "scripts/submission_entrypoint.py": "40e8ba0bfcc937f6a8d1d6f666f57abcdb0bc6573b237040740ac3fad949c07b",
+      "scripts/v20_train_core.py": "fd5c35fad5493af9628ca0a6824fb3f7b486bcc18e4c6d79ba0313282bb5ec44",
+      "scripts/v20_g0_cuda.py": "cd5cd48fb0453ce9926c71de75f8e209ed7950f184a60a257bfe7580f21dcea1",
+      "scripts/v20_g1_evaluate.py": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scripts/v21_release.py": "4f981d42f9d9e79adfd73dcebcb81694fcc258c5bd5387a3db13fb32e3fed1fe",
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v21_offline_guard.py": "0f1292879b0435daf3c053f2863e5120367b8f275003ed53a2ccb401c4db903d"
+    },
+    "critical_source_sha256": {
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v22_release_guideline.py": "41036f730e1581fa49eb48e95c1a573079a4c828d910c63bf55539536d25f178",
+      "scripts/v24_release_collect.py": "e24a129d8d191c4733383dfe5e83777e605750479bd1f69d7f148fdce6fd704e",
+      "scripts/v24_release_audio.py": "88f142051a86dcf5ce94d09f138f725e983bd29438bfe14b17b60a8d7e0f9c2c",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "scripts/v24_release_seal.py": "ad51a57d48dd9481e3920a8f84c529af1c5b6995b24df31cded15501e01bc71c",
+      "scripts/v24_release_rehearsal.py": "b266f9d9d457a46c372f4e314c6f17830996c080eab7ffb87a302500f03a2c08",
+      "scripts/v22_release_build.py": "5aa9f562947e1ecc1b1a6996474585db7ac72d07d6bb1fc272bcdd0dbc73c64e",
+      "scripts/v24_release_worker.py": "bb33e7b844ce4acfdf0d47f8cce9b1b20387dffa9ae49f070f7312697ec98c2b",
+      "scripts/v22_release_seal.py": "075709c3b525aafc5c803c423e4331703ffee0dc2aef8764fe6805e6aad4654a",
+      "scripts/v24_release_parity.py": "e9aa8c3d8047cbf24368a5506e86f4b3f7d9e3bfc8bb0d450764676291a4ae0d",
+      "scripts/v24_release_context.py": "551c1e85e34056af609b5298ae2026ba2f71b29a1a845e425284633521509d6d",
+      "scripts/v22_release_prepare.py": "497327bd219915143270fb13e46b6fc305ef76dd9608ed43773e54ce642a4767",
+      "scripts/v22_release_qualify.py": "5c46870c090bf4243c980c4cb704edab91125578bff6494e396454b1014666cd",
+      "scripts/v22_release_selected_asr.py": "e8272a3c27c881007ea99b420226ed7fb83fbfd81e0f95ae6478ede873d3ffc0",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "scripts/v24_release_prepare.py": "55bb053d296ab02e0492655a0b01dcf77fabe0c9f062ba1a2926c399c8646026",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_reproduction.py": "d49df2cdff3b9aa5c4efea6bdce4b75495292cdf6193fc6be2ed4f2903694e55",
+      "src/lifemate/conditional_branch.py": "0071f59a5a3f45e2fc9e57d250abb2abad5bb43e5ba0208d374d07cfe70ad72c",
+      "src/lifemate/tool_filter.py": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+      "src/lifemate/calendar_reference.py": "45345acb7e3963a263dd844001edcbe87c8ed03b299b7d439c6967b1e866f71a",
+      "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "src/lifemate/appliance_delay.py": "872cbc210390e684a923530d4aeadce70cff898fcaabce9c396a0101f6f7ab9a",
+      "src/lifemate/empty_read_feedback.py": "2876c070206bb63ab95d6af11a9f1b87be86558cadbf7238450e61d5d2367a8d",
+      "src/lifemate/environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+      "src/lifemate/appliance_ambiguity.py": "c56f883d77f16229fe56bdec7d442b8d3b1f44ed2e5991800092cb28f8f86328",
+      "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+      "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/contact_ambiguity.py": "d9cf2598bfec06fe865cd2823d4cd6a45d47eae14f4e54a3bd54ff022885e68e",
+      "src/lifemate/failed_action_recheck.py": "d45b723ffa4c6857c5e78aa3055957434499eed7cd4338b8251c7c6824d1dbf9",
+      "src/lifemate/argument_repair.py": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/payment_source.py": "a03a123d3b2ed67145cd6eeffaceeab00607e842620cea09bc11d4b5dd8e3349",
+      "src/lifemate/referent_grounding.py": "15aba0cb37a1753a96f82f0d659ca9ab9ed3871f7900063786c730298865675c",
+      "src/lifemate/request_revision.py": "030992b2d9b74ee2789a695b87fbf0b208ba45e3217f0c76b65c3d51c7514ec4",
+      "src/lifemate/native_agent.py": "fe3a38814f14c0a2783065ddcfa5b1efbaf594293d7e5e4b03d0fc54c30503e4",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/light_exception.py": "bbd469cc44591610a68b56ce56fbaed91beeb22b64291fbbeec161db97c76a5b",
+      "src/lifemate/price_comparison.py": "5175456e4cfa67cd185e70d3661ef8e3780051807383b761c3198225dd8b6994",
+      "src/lifemate/cli.py": "b12756bacc97c3fcc4dfbe90edf51e678a97539c5c60dc31b01535c2da2eb330",
+      "src/lifemate/pipeline.py": "29e772ad566d753677dc9114f83e2d4ca09a7b4881726078ae4f51290923fc1a",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "src/lifemate/fewshot.py": "cd9be753893e302145608757fea6b22d864d68152adfe340c1ca9b2d690d40bf",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/visible_grounding.py": "a03dd57f63d489247c4e1a5c0dd95ab702c2b87eed7658bb679984193a4f2930",
+      "src/lifemate/phone_digits.py": "3ce74d3f7d882838881ab167e31158986f9476fdce6800224d116c7de92bb749",
+      "src/lifemate/rationale.py": "b449a308c7bed406109ecdc672855e7d3f5a2a360bcfee354e328d707f9701c7",
+      "src/lifemate/requested_optional.py": "5cac5be3f893e5018abca92e0be60dff49a60ce0a5743225ea81c3e8be6079fa",
+      "src/lifemate/partial_capability.py": "5f72c99abeccb1e1d7851fbcde2f314b31765e629bf8161db563e4147e562d85",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/completion_recheck.py": "43231f698e39b30baec85a7c6876319e519e16990c63743c3029d28c9820929f",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164"
+    },
+    "peak_rss_bytes": 48906240,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case catalog-new --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../models/qwen3-4b-instruct-2507-mlx-4bit --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/native-tokenizer-20261114-1500/catalog-new/fixture.json",
+    "pass": true
+  },
+  {
+    "case": "context-overflow",
+    "checks": {
+      "context_truncation_recorded": false,
+      "context_within_budget": false,
+      "one_line_per_input": true,
+      "same_order": true,
+      "one_environment_each": true,
+      "state_hashes_present": true,
+      "kit_replay_hash_matches": true,
+      "scripted_action_preserved": true,
+      "source_unchanged_during_case": true
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory.",
+      "Source override is an unsealed CPU check, not frozen-source qualification."
+    ],
+    "catalog_bytes": 113964,
+    "input_rows": 2,
+    "tokenizer_files": {
+      "tokenizer_config.json": {
+        "bytes": 5440,
+        "sha256": "4397cc477eb6d79715ccd2000accd6b3531928f30029665832fa1b255f24d2b9"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "chat_template.jinja": {
+        "bytes": 4040,
+        "sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "source_verified": false,
+    "source_mode": "live_source_with_verified_old_context_settings",
+    "runtime_from_split": true,
+    "wall_seconds": 1.5149169999931473,
+    "result": {
+      "status": "complete",
+      "samples": 2,
+      "cpu_smoke": false,
+      "watchdog_seconds": 30,
+      "model_load_seconds": [
+        1.3765782499976922
+      ]
+    },
+    "output_rows": 2,
+    "predictions": [
+      {
+        "id": "rehearsal_0000",
+        "tool_calls": [
+          {
+            "name": "notes.create",
+            "arguments": {
+              "content": "Rehearsal note."
+            }
+          }
+        ],
+        "state_hash": "5658751ad7c49346683c9d4c6e046d7c1beebb41cc572ff9b6d004dbf3fa124e",
+        "time": 50
+      },
+      {
+        "id": "rehearsal_0001",
+        "tool_calls": [
+          {
+            "name": "notes.create",
+            "arguments": {
+              "content": "Rehearsal note."
+            }
+          }
+        ],
+        "state_hash": "5658751ad7c49346683c9d4c6e046d7c1beebb41cc572ff9b6d004dbf3fa124e",
+        "time": 5
+      }
+    ],
+    "trace_summary": [
+      {
+        "id": "rehearsal_0000",
+        "elapsed_seconds": 0.05058666699915193,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "<tool_call>{\"name\": \"notes.create\", \"arguments\": {\"content\": \"Rehearsal note.\"}}</tool_call>",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "proposal_index": 0,
+            "executed": {
+              "name": "notes.create",
+              "arguments": {
+                "content": "Rehearsal note."
+              }
+            },
+            "result": {
+              "ok": true,
+              "id": "note_01",
+              "item": {
+                "id": "note_01",
+                "title": "",
+                "content": "Rehearsal note."
+              }
+            }
+          },
+          {
+            "step": 1,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 20,
+            "tools": 4,
+            "tokens": 10379,
+            "seconds": 0.023654332995647565
+          },
+          {
+            "messages": 22,
+            "tools": 4,
+            "tokens": 10448,
+            "seconds": 0.014414250006666407
+          }
+        ],
+        "c_context_truncations": []
+      },
+      {
+        "id": "rehearsal_0001",
+        "elapsed_seconds": 0.005969916004687548,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "<tool_call>{\"name\": \"notes.create\", \"arguments\": {\"content\": \"Rehearsal note.\"}}</tool_call>",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "proposal_index": 0,
+            "executed": {
+              "name": "notes.create",
+              "arguments": {
+                "content": "Rehearsal note."
+              }
+            },
+            "result": {
+              "ok": true,
+              "id": "note_01",
+              "item": {
+                "id": "note_01",
+                "title": "",
+                "content": "Rehearsal note."
+              }
+            }
+          },
+          {
+            "step": 1,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 1,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 4,
+            "tokens": 989,
+            "seconds": 0.0011682500189635903
+          },
+          {
+            "messages": 4,
+            "tools": 4,
+            "tokens": 1058,
+            "seconds": 0.0012197500036563724
+          }
+        ],
+        "c_context_truncations": []
+      }
+    ],
+    "context_dropped": [],
+    "parent_audit": {
+      "network_attempts": [],
+      "forbidden_writes": [],
+      "state_opens": [
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        }
+      ]
+    },
+    "imported_source_sha256": {
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+      "scripts/submission_runtime.py": "4ebf3493eccc671e66b967b0808d6a66d95110e23a82431de7cead582de58c5f",
+      "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+      "scripts/submission_entrypoint.py": "40e8ba0bfcc937f6a8d1d6f666f57abcdb0bc6573b237040740ac3fad949c07b",
+      "scripts/v20_train_core.py": "fd5c35fad5493af9628ca0a6824fb3f7b486bcc18e4c6d79ba0313282bb5ec44",
+      "scripts/v20_g0_cuda.py": "cd5cd48fb0453ce9926c71de75f8e209ed7950f184a60a257bfe7580f21dcea1",
+      "scripts/v20_g1_evaluate.py": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scripts/v21_release.py": "4f981d42f9d9e79adfd73dcebcb81694fcc258c5bd5387a3db13fb32e3fed1fe",
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v21_offline_guard.py": "0f1292879b0435daf3c053f2863e5120367b8f275003ed53a2ccb401c4db903d"
+    },
+    "critical_source_sha256": {
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v22_release_guideline.py": "41036f730e1581fa49eb48e95c1a573079a4c828d910c63bf55539536d25f178",
+      "scripts/v24_release_collect.py": "e24a129d8d191c4733383dfe5e83777e605750479bd1f69d7f148fdce6fd704e",
+      "scripts/v24_release_audio.py": "88f142051a86dcf5ce94d09f138f725e983bd29438bfe14b17b60a8d7e0f9c2c",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "scripts/v24_release_seal.py": "ad51a57d48dd9481e3920a8f84c529af1c5b6995b24df31cded15501e01bc71c",
+      "scripts/v24_release_rehearsal.py": "b266f9d9d457a46c372f4e314c6f17830996c080eab7ffb87a302500f03a2c08",
+      "scripts/v22_release_build.py": "5aa9f562947e1ecc1b1a6996474585db7ac72d07d6bb1fc272bcdd0dbc73c64e",
+      "scripts/v24_release_worker.py": "bb33e7b844ce4acfdf0d47f8cce9b1b20387dffa9ae49f070f7312697ec98c2b",
+      "scripts/v22_release_seal.py": "075709c3b525aafc5c803c423e4331703ffee0dc2aef8764fe6805e6aad4654a",
+      "scripts/v24_release_parity.py": "e9aa8c3d8047cbf24368a5506e86f4b3f7d9e3bfc8bb0d450764676291a4ae0d",
+      "scripts/v24_release_context.py": "551c1e85e34056af609b5298ae2026ba2f71b29a1a845e425284633521509d6d",
+      "scripts/v22_release_prepare.py": "497327bd219915143270fb13e46b6fc305ef76dd9608ed43773e54ce642a4767",
+      "scripts/v22_release_qualify.py": "5c46870c090bf4243c980c4cb704edab91125578bff6494e396454b1014666cd",
+      "scripts/v22_release_selected_asr.py": "e8272a3c27c881007ea99b420226ed7fb83fbfd81e0f95ae6478ede873d3ffc0",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "scripts/v24_release_prepare.py": "55bb053d296ab02e0492655a0b01dcf77fabe0c9f062ba1a2926c399c8646026",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_reproduction.py": "d49df2cdff3b9aa5c4efea6bdce4b75495292cdf6193fc6be2ed4f2903694e55",
+      "src/lifemate/conditional_branch.py": "0071f59a5a3f45e2fc9e57d250abb2abad5bb43e5ba0208d374d07cfe70ad72c",
+      "src/lifemate/tool_filter.py": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+      "src/lifemate/calendar_reference.py": "45345acb7e3963a263dd844001edcbe87c8ed03b299b7d439c6967b1e866f71a",
+      "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "src/lifemate/appliance_delay.py": "872cbc210390e684a923530d4aeadce70cff898fcaabce9c396a0101f6f7ab9a",
+      "src/lifemate/empty_read_feedback.py": "2876c070206bb63ab95d6af11a9f1b87be86558cadbf7238450e61d5d2367a8d",
+      "src/lifemate/environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+      "src/lifemate/appliance_ambiguity.py": "c56f883d77f16229fe56bdec7d442b8d3b1f44ed2e5991800092cb28f8f86328",
+      "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+      "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/contact_ambiguity.py": "d9cf2598bfec06fe865cd2823d4cd6a45d47eae14f4e54a3bd54ff022885e68e",
+      "src/lifemate/failed_action_recheck.py": "d45b723ffa4c6857c5e78aa3055957434499eed7cd4338b8251c7c6824d1dbf9",
+      "src/lifemate/argument_repair.py": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/payment_source.py": "a03a123d3b2ed67145cd6eeffaceeab00607e842620cea09bc11d4b5dd8e3349",
+      "src/lifemate/referent_grounding.py": "15aba0cb37a1753a96f82f0d659ca9ab9ed3871f7900063786c730298865675c",
+      "src/lifemate/request_revision.py": "030992b2d9b74ee2789a695b87fbf0b208ba45e3217f0c76b65c3d51c7514ec4",
+      "src/lifemate/native_agent.py": "fe3a38814f14c0a2783065ddcfa5b1efbaf594293d7e5e4b03d0fc54c30503e4",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/light_exception.py": "bbd469cc44591610a68b56ce56fbaed91beeb22b64291fbbeec161db97c76a5b",
+      "src/lifemate/price_comparison.py": "5175456e4cfa67cd185e70d3661ef8e3780051807383b761c3198225dd8b6994",
+      "src/lifemate/cli.py": "b12756bacc97c3fcc4dfbe90edf51e678a97539c5c60dc31b01535c2da2eb330",
+      "src/lifemate/pipeline.py": "29e772ad566d753677dc9114f83e2d4ca09a7b4881726078ae4f51290923fc1a",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "src/lifemate/fewshot.py": "cd9be753893e302145608757fea6b22d864d68152adfe340c1ca9b2d690d40bf",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/visible_grounding.py": "a03dd57f63d489247c4e1a5c0dd95ab702c2b87eed7658bb679984193a4f2930",
+      "src/lifemate/phone_digits.py": "3ce74d3f7d882838881ab167e31158986f9476fdce6800224d116c7de92bb749",
+      "src/lifemate/rationale.py": "b449a308c7bed406109ecdc672855e7d3f5a2a360bcfee354e328d707f9701c7",
+      "src/lifemate/requested_optional.py": "5cac5be3f893e5018abca92e0be60dff49a60ce0a5743225ea81c3e8be6079fa",
+      "src/lifemate/partial_capability.py": "5f72c99abeccb1e1d7851fbcde2f314b31765e629bf8161db563e4147e562d85",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/completion_recheck.py": "43231f698e39b30baec85a7c6876319e519e16990c63743c3029d28c9820929f",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164"
+    },
+    "peak_rss_bytes": 49364992,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case context-overflow --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../models/qwen3-4b-instruct-2507-mlx-4bit --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/native-tokenizer-20261114-1500/context-overflow/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "catalog-large",
+    "checks": {
+      "context_truncation_recorded": false,
+      "context_within_budget": false,
+      "one_line_per_input": true,
+      "same_order": true,
+      "one_environment_each": true,
+      "state_hashes_present": true,
+      "kit_replay_hash_matches": true,
+      "scripted_action_preserved": false,
+      "source_unchanged_during_case": true
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory.",
+      "Source override is an unsealed CPU check, not frozen-source qualification."
+    ],
+    "catalog_bytes": 1051044,
+    "input_rows": 2,
+    "tokenizer_files": {
+      "tokenizer_config.json": {
+        "bytes": 5440,
+        "sha256": "4397cc477eb6d79715ccd2000accd6b3531928f30029665832fa1b255f24d2b9"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "chat_template.jinja": {
+        "bytes": 4040,
+        "sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "source_verified": false,
+    "source_mode": "live_source_with_verified_old_context_settings",
+    "runtime_from_split": true,
+    "wall_seconds": 55.62458954099566,
+    "result": {
+      "status": "complete",
+      "samples": 2,
+      "cpu_smoke": false,
+      "watchdog_seconds": 30,
+      "model_load_seconds": [
+        1.3860863750160206
+      ]
+    },
+    "output_rows": 2,
+    "predictions": [
+      {
+        "id": "rehearsal_0000",
+        "tool_calls": [],
+        "state_hash": "c151cc56ab460fc02e078557d28bd7247e1feb86fa578c2bdc53be2a3e6f9c52",
+        "time": 27078
+      },
+      {
+        "id": "rehearsal_0001",
+        "tool_calls": [],
+        "state_hash": "c151cc56ab460fc02e078557d28bd7247e1feb86fa578c2bdc53be2a3e6f9c52",
+        "time": 27068
+      }
+    ],
+    "trace_summary": [
+      {
+        "id": "rehearsal_0000",
+        "elapsed_seconds": 27.078003458009334,
+        "stop_reason": "soft_deadline",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 1323,
+            "tokens": 159923,
+            "seconds": 0.18496666601276956
+          },
+          {
+            "messages": 2,
+            "tools": 1323,
+            "tokens": 159923,
+            "seconds": 0.1367095409950707
+          },
+          {
+            "messages": 2,
+            "tools": 1323,
+            "tokens": 97985,
+            "seconds": 0.07680241597699933
+          },
+          {
+            "messages": 2,
+            "tools": 1323,
+            "tokens": 94797,
+            "seconds": 0.07471891702152789
+          },
+          {
+            "messages": 2,
+            "tools": 1322,
+            "tokens": 97920,
+            "seconds": 0.07695050002075732
+          },
+          {
+            "messages": 2,
+            "tools": 1322,
+            "tokens": 94732,
+            "seconds": 0.07418691698694602
+          },
+          {
+            "messages": 2,
+            "tools": 1321,
+            "tokens": 97867,
+            "seconds": 0.07663854098063894
+          },
+          {
+            "messages": 2,
+            "tools": 1321,
+            "tokens": 94679,
+            "seconds": 0.07491299998946488
+          },
+          {
+            "messages": 2,
+            "tools": 1320,
+            "tokens": 97827,
+            "seconds": 0.07582545900368132
+          },
+          {
+            "messages": 2,
+            "tools": 1320,
+            "tokens": 94639,
+            "seconds": 0.07469366700388491
+          },
+          {
+            "messages": 2,
+            "tools": 1319,
+            "tokens": 97765,
+            "seconds": 0.07531475002178922
+          },
+          {
+            "messages": 2,
+            "tools": 1319,
+            "tokens": 94577,
+            "seconds": 0.07346574999974109
+          },
+          {
+            "messages": 2,
+            "tools": 1318,
+            "tokens": 97671,
+            "seconds": 0.07710716698784381
+          },
+          {
+            "messages": 2,
+            "tools": 1318,
+            "tokens": 94483,
+            "seconds": 0.07362270797602832
+          },
+          {
+            "messages": 2,
+            "tools": 1317,
+            "tokens": 97624,
+            "seconds": 0.07911783299641684
+          },
+          {
+            "messages": 2,
+            "tools": 1317,
+            "tokens": 94436,
+            "seconds": 0.07536141702439636
+          },
+          {
+            "messages": 2,
+            "tools": 1316,
+            "tokens": 97567,
+            "seconds": 0.07647083300980739
+          },
+          {
+            "messages": 2,
+            "tools": 1316,
+            "tokens": 94379,
+            "seconds": 0.11821341601898894
+          },
+          {
+            "messages": 2,
+            "tools": 1315,
+            "tokens": 97513,
+            "seconds": 0.08102562499698251
+          },
+          {
+            "messages": 2,
+            "tools": 1315,
+            "tokens": 94325,
+            "seconds": 0.07727045801584609
+          },
+          {
+            "messages": 2,
+            "tools": 1314,
+            "tokens": 97442,
+            "seconds": 0.0753540419973433
+          },
+          {
+            "messages": 2,
+            "tools": 1314,
+            "tokens": 94254,
+            "seconds": 0.07549558297614567
+          },
+          {
+            "messages": 2,
+            "tools": 1313,
+            "tokens": 97389,
+            "seconds": 0.07765783299691975
+          },
+          {
+            "messages": 2,
+            "tools": 1313,
+            "tokens": 94201,
+            "seconds": 0.07585183400078677
+          },
+          {
+            "messages": 2,
+            "tools": 1312,
+            "tokens": 97333,
+            "seconds": 0.07694937501219101
+          },
+          {
+            "messages": 2,
+            "tools": 1312,
+            "tokens": 94145,
+            "seconds": 0.07386958398274146
+          },
+          {
+            "messages": 2,
+            "tools": 1311,
+            "tokens": 97242,
+            "seconds": 0.07597200002055615
+          },
+          {
+            "messages": 2,
+            "tools": 1311,
+            "tokens": 94054,
+            "seconds": 0.07322954200208187
+          },
+          {
+            "messages": 2,
+            "tools": 1311,
+            "tokens": 94054,
+            "seconds": 0.07356329102185555
+          },
+          {
+            "messages": 2,
+            "tools": 1310,
+            "tokens": 97207,
+            "seconds": 0.07552095898427069
+          },
+          {
+            "messages": 2,
+            "tools": 1310,
+            "tokens": 94019,
+            "seconds": 0.07526704200427048
+          },
+          {
+            "messages": 2,
+            "tools": 1309,
+            "tokens": 97151,
+            "seconds": 0.07909458299400285
+          },
+          {
+            "messages": 2,
+            "tools": 1309,
+            "tokens": 93963,
+            "seconds": 0.07447233400307596
+          },
+          {
+            "messages": 2,
+            "tools": 1308,
+            "tokens": 97056,
+            "seconds": 0.08043766699847765
+          },
+          {
+            "messages": 2,
+            "tools": 1308,
+            "tokens": 93868,
+            "seconds": 0.07555195799795911
+          },
+          {
+            "messages": 2,
+            "tools": 1307,
+            "tokens": 96993,
+            "seconds": 0.07557045898283832
+          },
+          {
+            "messages": 2,
+            "tools": 1307,
+            "tokens": 93805,
+            "seconds": 0.07446587501908652
+          },
+          {
+            "messages": 2,
+            "tools": 1306,
+            "tokens": 96913,
+            "seconds": 0.0730417910090182
+          },
+          {
+            "messages": 2,
+            "tools": 1306,
+            "tokens": 93725,
+            "seconds": 0.07548125000903383
+          },
+          {
+            "messages": 2,
+            "tools": 1305,
+            "tokens": 96854,
+            "seconds": 0.07548441700055264
+          },
+          {
+            "messages": 2,
+            "tools": 1305,
+            "tokens": 93666,
+            "seconds": 0.07388470799196512
+          },
+          {
+            "messages": 2,
+            "tools": 1304,
+            "tokens": 96758,
+            "seconds": 0.0774528750043828
+          },
+          {
+            "messages": 2,
+            "tools": 1304,
+            "tokens": 93570,
+            "seconds": 0.07267845800379291
+          },
+          {
+            "messages": 2,
+            "tools": 1303,
+            "tokens": 96672,
+            "seconds": 0.07626433399855159
+          },
+          {
+            "messages": 2,
+            "tools": 1303,
+            "tokens": 93484,
+            "seconds": 0.07633241597795859
+          },
+          {
+            "messages": 2,
+            "tools": 1302,
+            "tokens": 96584,
+            "seconds": 0.07739862499875017
+          },
+          {
+            "messages": 2,
+            "tools": 1302,
+            "tokens": 93396,
+            "seconds": 0.0749990830081515
+          },
+          {
+            "messages": 2,
+            "tools": 1301,
+            "tokens": 96484,
+            "seconds": 0.07725491700693965
+          },
+          {
+            "messages": 2,
+            "tools": 1301,
+            "tokens": 93296,
+            "seconds": 0.07410637501743622
+          },
+          {
+            "messages": 2,
+            "tools": 1300,
+            "tokens": 96426,
+            "seconds": 0.07528166699921712
+          },
+          {
+            "messages": 2,
+            "tools": 1300,
+            "tokens": 93238,
+            "seconds": 0.07466012501390651
+          },
+          {
+            "messages": 2,
+            "tools": 1299,
+            "tokens": 96390,
+            "seconds": 0.07817920899833553
+          },
+          {
+            "messages": 2,
+            "tools": 1299,
+            "tokens": 93202,
+            "seconds": 0.0742552499868907
+          },
+          {
+            "messages": 2,
+            "tools": 1298,
+            "tokens": 96332,
+            "seconds": 0.07560212502721697
+          },
+          {
+            "messages": 2,
+            "tools": 1298,
+            "tokens": 93144,
+            "seconds": 0.07262224997975864
+          },
+          {
+            "messages": 2,
+            "tools": 1297,
+            "tokens": 96262,
+            "seconds": 0.0777912909979932
+          },
+          {
+            "messages": 2,
+            "tools": 1297,
+            "tokens": 93074,
+            "seconds": 0.0751731249911245
+          },
+          {
+            "messages": 2,
+            "tools": 1296,
+            "tokens": 96224,
+            "seconds": 0.07835495899780653
+          },
+          {
+            "messages": 2,
+            "tools": 1296,
+            "tokens": 93036,
+            "seconds": 0.07399479200830683
+          },
+          {
+            "messages": 2,
+            "tools": 1295,
+            "tokens": 96144,
+            "seconds": 0.07421604200499132
+          },
+          {
+            "messages": 2,
+            "tools": 1295,
+            "tokens": 92956,
+            "seconds": 0.07441158301662654
+          },
+          {
+            "messages": 2,
+            "tools": 1294,
+            "tokens": 96105,
+            "seconds": 0.07759891601745039
+          },
+          {
+            "messages": 2,
+            "tools": 1294,
+            "tokens": 92917,
+            "seconds": 0.08010870902216993
+          },
+          {
+            "messages": 2,
+            "tools": 1293,
+            "tokens": 96045,
+            "seconds": 0.08372833300381899
+          },
+          {
+            "messages": 2,
+            "tools": 1293,
+            "tokens": 92857,
+            "seconds": 0.07923912501428276
+          },
+          {
+            "messages": 2,
+            "tools": 1292,
+            "tokens": 95943,
+            "seconds": 0.07847925001988187
+          },
+          {
+            "messages": 2,
+            "tools": 1292,
+            "tokens": 92755,
+            "seconds": 0.07640399999218062
+          },
+          {
+            "messages": 2,
+            "tools": 1291,
+            "tokens": 95882,
+            "seconds": 0.07746208398020826
+          },
+          {
+            "messages": 2,
+            "tools": 1291,
+            "tokens": 92694,
+            "seconds": 0.07522720898850821
+          },
+          {
+            "messages": 2,
+            "tools": 1290,
+            "tokens": 95748,
+            "seconds": 0.07539049998740666
+          },
+          {
+            "messages": 2,
+            "tools": 1290,
+            "tokens": 92560,
+            "seconds": 0.07287741600885056
+          },
+          {
+            "messages": 2,
+            "tools": 1289,
+            "tokens": 95703,
+            "seconds": 0.07721383299212903
+          },
+          {
+            "messages": 2,
+            "tools": 1289,
+            "tokens": 92515,
+            "seconds": 0.07539604100747965
+          },
+          {
+            "messages": 2,
+            "tools": 1288,
+            "tokens": 95644,
+            "seconds": 0.07590004199300893
+          },
+          {
+            "messages": 2,
+            "tools": 1288,
+            "tokens": 92456,
+            "seconds": 0.07482262499979697
+          },
+          {
+            "messages": 2,
+            "tools": 1287,
+            "tokens": 95556,
+            "seconds": 0.07541975000640377
+          },
+          {
+            "messages": 2,
+            "tools": 1287,
+            "tokens": 92368,
+            "seconds": 0.07391370800905861
+          },
+          {
+            "messages": 2,
+            "tools": 1286,
+            "tokens": 95497,
+            "seconds": 0.07766050001373515
+          },
+          {
+            "messages": 2,
+            "tools": 1286,
+            "tokens": 92309,
+            "seconds": 0.0750344579864759
+          },
+          {
+            "messages": 2,
+            "tools": 1285,
+            "tokens": 95437,
+            "seconds": 0.076757250004448
+          },
+          {
+            "messages": 2,
+            "tools": 1285,
+            "tokens": 92249,
+            "seconds": 0.07413004100089893
+          },
+          {
+            "messages": 2,
+            "tools": 1284,
+            "tokens": 95389,
+            "seconds": 0.07681591602158733
+          },
+          {
+            "messages": 2,
+            "tools": 1284,
+            "tokens": 92201,
+            "seconds": 0.0756945830071345
+          },
+          {
+            "messages": 2,
+            "tools": 1283,
+            "tokens": 95328,
+            "seconds": 0.07821004098514095
+          },
+          {
+            "messages": 2,
+            "tools": 1283,
+            "tokens": 92140,
+            "seconds": 0.07333766698138788
+          },
+          {
+            "messages": 2,
+            "tools": 1282,
+            "tokens": 95249,
+            "seconds": 0.07791745901340619
+          },
+          {
+            "messages": 2,
+            "tools": 1282,
+            "tokens": 92061,
+            "seconds": 0.07170933298766613
+          },
+          {
+            "messages": 2,
+            "tools": 1281,
+            "tokens": 95201,
+            "seconds": 0.07420033297967166
+          },
+          {
+            "messages": 2,
+            "tools": 1281,
+            "tokens": 92013,
+            "seconds": 0.07508208299987018
+          },
+          {
+            "messages": 2,
+            "tools": 1280,
+            "tokens": 95125,
+            "seconds": 0.07320558399078436
+          },
+          {
+            "messages": 2,
+            "tools": 1280,
+            "tokens": 91937,
+            "seconds": 0.0732678750064224
+          },
+          {
+            "messages": 2,
+            "tools": 1279,
+            "tokens": 95079,
+            "seconds": 0.07530341600067914
+          },
+          {
+            "messages": 2,
+            "tools": 1279,
+            "tokens": 91891,
+            "seconds": 0.07163833401864395
+          },
+          {
+            "messages": 2,
+            "tools": 1278,
+            "tokens": 95004,
+            "seconds": 0.07573074998799711
+          },
+          {
+            "messages": 2,
+            "tools": 1278,
+            "tokens": 91816,
+            "seconds": 0.07343708301777951
+          },
+          {
+            "messages": 2,
+            "tools": 1277,
+            "tokens": 94941,
+            "seconds": 0.07314287501503713
+          },
+          {
+            "messages": 2,
+            "tools": 1277,
+            "tokens": 91753,
+            "seconds": 0.07338200000231154
+          },
+          {
+            "messages": 2,
+            "tools": 1276,
+            "tokens": 94906,
+            "seconds": 0.07704225002089515
+          },
+          {
+            "messages": 2,
+            "tools": 1276,
+            "tokens": 91718,
+            "seconds": 0.07330729198292829
+          },
+          {
+            "messages": 2,
+            "tools": 1275,
+            "tokens": 94835,
+            "seconds": 0.0778126249788329
+          },
+          {
+            "messages": 2,
+            "tools": 1275,
+            "tokens": 91647,
+            "seconds": 0.07365895897964947
+          },
+          {
+            "messages": 2,
+            "tools": 1274,
+            "tokens": 94759,
+            "seconds": 0.07661695897695608
+          },
+          {
+            "messages": 2,
+            "tools": 1274,
+            "tokens": 91571,
+            "seconds": 0.0725372500019148
+          },
+          {
+            "messages": 2,
+            "tools": 1273,
+            "tokens": 94713,
+            "seconds": 0.07726454199291766
+          },
+          {
+            "messages": 2,
+            "tools": 1273,
+            "tokens": 91525,
+            "seconds": 0.0795378329930827
+          },
+          {
+            "messages": 2,
+            "tools": 1272,
+            "tokens": 94657,
+            "seconds": 0.08339995899586938
+          },
+          {
+            "messages": 2,
+            "tools": 1272,
+            "tokens": 91469,
+            "seconds": 0.08336379198590294
+          },
+          {
+            "messages": 2,
+            "tools": 1271,
+            "tokens": 94593,
+            "seconds": 0.08406854199711233
+          },
+          {
+            "messages": 2,
+            "tools": 1271,
+            "tokens": 91405,
+            "seconds": 0.07630600000265986
+          },
+          {
+            "messages": 2,
+            "tools": 1270,
+            "tokens": 94499,
+            "seconds": 0.07771262500318699
+          },
+          {
+            "messages": 2,
+            "tools": 1270,
+            "tokens": 91311,
+            "seconds": 0.07501879200572148
+          },
+          {
+            "messages": 2,
+            "tools": 1269,
+            "tokens": 94463,
+            "seconds": 0.08168837500852533
+          },
+          {
+            "messages": 2,
+            "tools": 1269,
+            "tokens": 91275,
+            "seconds": 0.07726841702242382
+          },
+          {
+            "messages": 2,
+            "tools": 1268,
+            "tokens": 94389,
+            "seconds": 0.07792020900524221
+          },
+          {
+            "messages": 2,
+            "tools": 1268,
+            "tokens": 91201,
+            "seconds": 0.07644312499905936
+          },
+          {
+            "messages": 2,
+            "tools": 1267,
+            "tokens": 94308,
+            "seconds": 0.07768783299252391
+          },
+          {
+            "messages": 2,
+            "tools": 1267,
+            "tokens": 91120,
+            "seconds": 0.07824516698019579
+          },
+          {
+            "messages": 2,
+            "tools": 1266,
+            "tokens": 94249,
+            "seconds": 0.08552624998264946
+          },
+          {
+            "messages": 2,
+            "tools": 1266,
+            "tokens": 91061,
+            "seconds": 0.08302858399110846
+          },
+          {
+            "messages": 2,
+            "tools": 1265,
+            "tokens": 94180,
+            "seconds": 0.08481220799149014
+          },
+          {
+            "messages": 2,
+            "tools": 1265,
+            "tokens": 90992,
+            "seconds": 0.07641483398037963
+          },
+          {
+            "messages": 2,
+            "tools": 1264,
+            "tokens": 94144,
+            "seconds": 0.07455816701985896
+          },
+          {
+            "messages": 2,
+            "tools": 1264,
+            "tokens": 90956,
+            "seconds": 0.07393250000313856
+          },
+          {
+            "messages": 2,
+            "tools": 1263,
+            "tokens": 94048,
+            "seconds": 0.07577179200598039
+          },
+          {
+            "messages": 2,
+            "tools": 1263,
+            "tokens": 90860,
+            "seconds": 0.07688874998711981
+          },
+          {
+            "messages": 2,
+            "tools": 1262,
+            "tokens": 93984,
+            "seconds": 0.08008033299120143
+          },
+          {
+            "messages": 2,
+            "tools": 1262,
+            "tokens": 90796,
+            "seconds": 0.07536600000457838
+          },
+          {
+            "messages": 2,
+            "tools": 1261,
+            "tokens": 93907,
+            "seconds": 0.07966116699390113
+          },
+          {
+            "messages": 2,
+            "tools": 1261,
+            "tokens": 90719,
+            "seconds": 0.07854687498183921
+          },
+          {
+            "messages": 2,
+            "tools": 1260,
+            "tokens": 93806,
+            "seconds": 0.08013695798581466
+          },
+          {
+            "messages": 2,
+            "tools": 1260,
+            "tokens": 90618,
+            "seconds": 0.07204116700449958
+          },
+          {
+            "messages": 2,
+            "tools": 1259,
+            "tokens": 93743,
+            "seconds": 0.07688716700067744
+          },
+          {
+            "messages": 2,
+            "tools": 1259,
+            "tokens": 90555,
+            "seconds": 0.07482570799766108
+          },
+          {
+            "messages": 2,
+            "tools": 1258,
+            "tokens": 93696,
+            "seconds": 0.07786466699326411
+          },
+          {
+            "messages": 2,
+            "tools": 1258,
+            "tokens": 90508,
+            "seconds": 0.07014329201774672
+          },
+          {
+            "messages": 2,
+            "tools": 1257,
+            "tokens": 93650,
+            "seconds": 0.07608766600606032
+          },
+          {
+            "messages": 2,
+            "tools": 1257,
+            "tokens": 90462,
+            "seconds": 0.07204912501038052
+          },
+          {
+            "messages": 2,
+            "tools": 1256,
+            "tokens": 93593,
+            "seconds": 0.07569425000110641
+          },
+          {
+            "messages": 2,
+            "tools": 1256,
+            "tokens": 90405,
+            "seconds": 0.07422158299596049
+          },
+          {
+            "messages": 2,
+            "tools": 1255,
+            "tokens": 93521,
+            "seconds": 0.07660112500889227
+          },
+          {
+            "messages": 2,
+            "tools": 1255,
+            "tokens": 90333,
+            "seconds": 0.07490366601268761
+          },
+          {
+            "messages": 2,
+            "tools": 1254,
+            "tokens": 93477,
+            "seconds": 0.07621791699784808
+          },
+          {
+            "messages": 2,
+            "tools": 1254,
+            "tokens": 90289,
+            "seconds": 0.07324145900201984
+          },
+          {
+            "messages": 2,
+            "tools": 1253,
+            "tokens": 93421,
+            "seconds": 0.07513229199685156
+          },
+          {
+            "messages": 2,
+            "tools": 1253,
+            "tokens": 90233,
+            "seconds": 0.07550999999511987
+          },
+          {
+            "messages": 2,
+            "tools": 1252,
+            "tokens": 93343,
+            "seconds": 0.07852429198101163
+          },
+          {
+            "messages": 2,
+            "tools": 1252,
+            "tokens": 90155,
+            "seconds": 0.07398762498633005
+          },
+          {
+            "messages": 2,
+            "tools": 1251,
+            "tokens": 93267,
+            "seconds": 0.07556154200574383
+          },
+          {
+            "messages": 2,
+            "tools": 1251,
+            "tokens": 90079,
+            "seconds": 0.07330220798030496
+          },
+          {
+            "messages": 2,
+            "tools": 1250,
+            "tokens": 93231,
+            "seconds": 0.0756967089837417
+          },
+          {
+            "messages": 2,
+            "tools": 1250,
+            "tokens": 90043,
+            "seconds": 0.07085699998424388
+          },
+          {
+            "messages": 2,
+            "tools": 1249,
+            "tokens": 93173,
+            "seconds": 0.07377608297974803
+          },
+          {
+            "messages": 2,
+            "tools": 1249,
+            "tokens": 89985,
+            "seconds": 0.07244958300725557
+          },
+          {
+            "messages": 2,
+            "tools": 1248,
+            "tokens": 93131,
+            "seconds": 0.07559891699929722
+          },
+          {
+            "messages": 2,
+            "tools": 1248,
+            "tokens": 89943,
+            "seconds": 0.07260712501010858
+          },
+          {
+            "messages": 2,
+            "tools": 1247,
+            "tokens": 93049,
+            "seconds": 0.07386541599407792
+          },
+          {
+            "messages": 2,
+            "tools": 1247,
+            "tokens": 89861,
+            "seconds": 0.07140991699998267
+          },
+          {
+            "messages": 2,
+            "tools": 1246,
+            "tokens": 92995,
+            "seconds": 0.07452600001124665
+          },
+          {
+            "messages": 2,
+            "tools": 1246,
+            "tokens": 89807,
+            "seconds": 0.07347045798087493
+          },
+          {
+            "messages": 2,
+            "tools": 1245,
+            "tokens": 92941,
+            "seconds": 0.07223779198830016
+          },
+          {
+            "messages": 2,
+            "tools": 1245,
+            "tokens": 89753,
+            "seconds": 0.06978379099746235
+          },
+          {
+            "messages": 2,
+            "tools": 1244,
+            "tokens": 92882,
+            "seconds": 0.07416020799428225
+          },
+          {
+            "messages": 2,
+            "tools": 1244,
+            "tokens": 89694,
+            "seconds": 0.07229283297783695
+          },
+          {
+            "messages": 2,
+            "tools": 1243,
+            "tokens": 92820,
+            "seconds": 0.07410066598095
+          },
+          {
+            "messages": 2,
+            "tools": 1243,
+            "tokens": 89632,
+            "seconds": 0.07271154198679142
+          },
+          {
+            "messages": 2,
+            "tools": 1242,
+            "tokens": 92762,
+            "seconds": 0.07268566702259704
+          },
+          {
+            "messages": 2,
+            "tools": 1242,
+            "tokens": 89574,
+            "seconds": 0.0723279999801889
+          },
+          {
+            "messages": 2,
+            "tools": 1241,
+            "tokens": 92702,
+            "seconds": 0.07387183301034383
+          },
+          {
+            "messages": 2,
+            "tools": 1241,
+            "tokens": 89514,
+            "seconds": 0.07333712498075329
+          },
+          {
+            "messages": 2,
+            "tools": 1240,
+            "tokens": 92664,
+            "seconds": 0.07310241600498557
+          },
+          {
+            "messages": 2,
+            "tools": 1240,
+            "tokens": 89476,
+            "seconds": 0.07198054101900198
+          },
+          {
+            "messages": 2,
+            "tools": 1239,
+            "tokens": 92603,
+            "seconds": 0.07448745801229961
+          },
+          {
+            "messages": 2,
+            "tools": 1239,
+            "tokens": 89415,
+            "seconds": 0.07249429199146107
+          },
+          {
+            "messages": 2,
+            "tools": 1238,
+            "tokens": 92486,
+            "seconds": 0.07164062498486601
+          },
+          {
+            "messages": 2,
+            "tools": 1238,
+            "tokens": 89298,
+            "seconds": 0.07168150000507012
+          },
+          {
+            "messages": 2,
+            "tools": 1237,
+            "tokens": 92427,
+            "seconds": 0.0757982500072103
+          },
+          {
+            "messages": 2,
+            "tools": 1237,
+            "tokens": 89239,
+            "seconds": 0.07163945899810642
+          },
+          {
+            "messages": 2,
+            "tools": 1236,
+            "tokens": 92365,
+            "seconds": 0.07424975000321865
+          },
+          {
+            "messages": 2,
+            "tools": 1236,
+            "tokens": 89177,
+            "seconds": 0.0739248750032857
+          },
+          {
+            "messages": 2,
+            "tools": 1235,
+            "tokens": 92202,
+            "seconds": 0.07690587500110269
+          },
+          {
+            "messages": 2,
+            "tools": 1235,
+            "tokens": 89014,
+            "seconds": 0.07211899998947047
+          },
+          {
+            "messages": 2,
+            "tools": 1234,
+            "tokens": 92156,
+            "seconds": 0.07410833399626426
+          },
+          {
+            "messages": 2,
+            "tools": 1234,
+            "tokens": 88968,
+            "seconds": 0.07291479199193418
+          },
+          {
+            "messages": 2,
+            "tools": 1233,
+            "tokens": 92118,
+            "seconds": 0.07650145801017061
+          },
+          {
+            "messages": 2,
+            "tools": 1233,
+            "tokens": 88930,
+            "seconds": 0.07061616698047146
+          },
+          {
+            "messages": 2,
+            "tools": 1232,
+            "tokens": 92058,
+            "seconds": 0.0724602089903783
+          },
+          {
+            "messages": 2,
+            "tools": 1232,
+            "tokens": 88870,
+            "seconds": 0.07314225001027808
+          },
+          {
+            "messages": 2,
+            "tools": 1231,
+            "tokens": 91999,
+            "seconds": 0.07461445801891387
+          },
+          {
+            "messages": 2,
+            "tools": 1231,
+            "tokens": 88811,
+            "seconds": 0.07118549998267554
+          },
+          {
+            "messages": 2,
+            "tools": 1230,
+            "tokens": 91918,
+            "seconds": 0.07348929200088605
+          },
+          {
+            "messages": 2,
+            "tools": 1230,
+            "tokens": 88730,
+            "seconds": 0.07002295900019817
+          },
+          {
+            "messages": 2,
+            "tools": 1229,
+            "tokens": 91880,
+            "seconds": 0.0720382500148844
+          },
+          {
+            "messages": 2,
+            "tools": 1229,
+            "tokens": 88692,
+            "seconds": 0.07100816597812809
+          },
+          {
+            "messages": 2,
+            "tools": 1228,
+            "tokens": 91820,
+            "seconds": 0.07287691699457355
+          },
+          {
+            "messages": 2,
+            "tools": 1228,
+            "tokens": 88632,
+            "seconds": 0.07523429198772646
+          },
+          {
+            "messages": 2,
+            "tools": 1227,
+            "tokens": 91761,
+            "seconds": 0.0772784159926232
+          },
+          {
+            "messages": 2,
+            "tools": 1227,
+            "tokens": 88573,
+            "seconds": 0.0700964170100633
+          },
+          {
+            "messages": 2,
+            "tools": 1226,
+            "tokens": 91668,
+            "seconds": 0.0745873750129249
+          },
+          {
+            "messages": 2,
+            "tools": 1226,
+            "tokens": 88480,
+            "seconds": 0.07138808400486596
+          },
+          {
+            "messages": 2,
+            "tools": 1225,
+            "tokens": 91615,
+            "seconds": 0.07181637498433702
+          },
+          {
+            "messages": 2,
+            "tools": 1225,
+            "tokens": 88427,
+            "seconds": 0.07102025000494905
+          },
+          {
+            "messages": 2,
+            "tools": 1224,
+            "tokens": 91495,
+            "seconds": 0.07233937500859611
+          },
+          {
+            "messages": 2,
+            "tools": 1224,
+            "tokens": 88307,
+            "seconds": 0.06918154101003893
+          },
+          {
+            "messages": 2,
+            "tools": 1223,
+            "tokens": 91444,
+            "seconds": 0.07404599999426864
+          },
+          {
+            "messages": 2,
+            "tools": 1223,
+            "tokens": 88256,
+            "seconds": 0.0702829169749748
+          },
+          {
+            "messages": 2,
+            "tools": 1222,
+            "tokens": 91380,
+            "seconds": 0.0711893750121817
+          },
+          {
+            "messages": 2,
+            "tools": 1222,
+            "tokens": 88192,
+            "seconds": 0.07014141700346954
+          },
+          {
+            "messages": 2,
+            "tools": 1221,
+            "tokens": 91299,
+            "seconds": 0.07304812502115965
+          },
+          {
+            "messages": 2,
+            "tools": 1221,
+            "tokens": 88111,
+            "seconds": 0.07145095901796594
+          },
+          {
+            "messages": 2,
+            "tools": 1220,
+            "tokens": 91189,
+            "seconds": 0.07235537501401268
+          },
+          {
+            "messages": 2,
+            "tools": 1220,
+            "tokens": 88001,
+            "seconds": 0.06910483399406075
+          },
+          {
+            "messages": 2,
+            "tools": 1219,
+            "tokens": 91122,
+            "seconds": 0.07430429200758226
+          },
+          {
+            "messages": 2,
+            "tools": 1219,
+            "tokens": 87934,
+            "seconds": 0.0709060000081081
+          },
+          {
+            "messages": 2,
+            "tools": 1218,
+            "tokens": 91053,
+            "seconds": 0.07517870800802484
+          },
+          {
+            "messages": 2,
+            "tools": 1218,
+            "tokens": 87865,
+            "seconds": 0.0720935839926824
+          },
+          {
+            "messages": 2,
+            "tools": 1217,
+            "tokens": 91016,
+            "seconds": 0.07244025002000853
+          },
+          {
+            "messages": 2,
+            "tools": 1217,
+            "tokens": 87828,
+            "seconds": 0.06992337500560097
+          },
+          {
+            "messages": 2,
+            "tools": 1216,
+            "tokens": 90902,
+            "seconds": 0.07297908299369738
+          },
+          {
+            "messages": 2,
+            "tools": 1216,
+            "tokens": 87714,
+            "seconds": 0.07189987497986294
+          },
+          {
+            "messages": 2,
+            "tools": 1215,
+            "tokens": 90825,
+            "seconds": 0.07380500002182089
+          },
+          {
+            "messages": 2,
+            "tools": 1215,
+            "tokens": 87637,
+            "seconds": 0.07120566698722541
+          },
+          {
+            "messages": 2,
+            "tools": 1214,
+            "tokens": 90768,
+            "seconds": 0.0691982920106966
+          },
+          {
+            "messages": 2,
+            "tools": 1214,
+            "tokens": 87580,
+            "seconds": 0.07011820797924884
+          },
+          {
+            "messages": 2,
+            "tools": 1213,
+            "tokens": 90723,
+            "seconds": 0.07130291700013913
+          },
+          {
+            "messages": 2,
+            "tools": 1213,
+            "tokens": 87535,
+            "seconds": 0.07038554101018235
+          },
+          {
+            "messages": 2,
+            "tools": 1212,
+            "tokens": 90608,
+            "seconds": 0.0713862499978859
+          },
+          {
+            "messages": 2,
+            "tools": 1212,
+            "tokens": 87420,
+            "seconds": 0.06999495800118893
+          },
+          {
+            "messages": 2,
+            "tools": 1211,
+            "tokens": 90530,
+            "seconds": 0.07598133402643725
+          },
+          {
+            "messages": 2,
+            "tools": 1211,
+            "tokens": 87342,
+            "seconds": 0.07397241701255552
+          },
+          {
+            "messages": 2,
+            "tools": 1210,
+            "tokens": 90458,
+            "seconds": 0.07607370798359625
+          },
+          {
+            "messages": 2,
+            "tools": 1210,
+            "tokens": 87270,
+            "seconds": 0.06925458300975151
+          },
+          {
+            "messages": 2,
+            "tools": 1209,
+            "tokens": 90420,
+            "seconds": 0.07240833400283009
+          },
+          {
+            "messages": 2,
+            "tools": 1209,
+            "tokens": 87232,
+            "seconds": 0.070281457999954
+          },
+          {
+            "messages": 2,
+            "tools": 1208,
+            "tokens": 90320,
+            "seconds": 0.06972616698476486
+          },
+          {
+            "messages": 2,
+            "tools": 1208,
+            "tokens": 87132,
+            "seconds": 0.06834783300291747
+          },
+          {
+            "messages": 2,
+            "tools": 1207,
+            "tokens": 90235,
+            "seconds": 0.07027795899193734
+          },
+          {
+            "messages": 2,
+            "tools": 1207,
+            "tokens": 87047,
+            "seconds": 0.0695981250028126
+          },
+          {
+            "messages": 2,
+            "tools": 1206,
+            "tokens": 90191,
+            "seconds": 0.07268354101688601
+          },
+          {
+            "messages": 2,
+            "tools": 1206,
+            "tokens": 87003,
+            "seconds": 0.0704469160118606
+          },
+          {
+            "messages": 2,
+            "tools": 1205,
+            "tokens": 90135,
+            "seconds": 0.07145404198672622
+          },
+          {
+            "messages": 2,
+            "tools": 1205,
+            "tokens": 86947,
+            "seconds": 0.07299083299585618
+          },
+          {
+            "messages": 2,
+            "tools": 1204,
+            "tokens": 90053,
+            "seconds": 0.07487779200891964
+          },
+          {
+            "messages": 2,
+            "tools": 1204,
+            "tokens": 86865,
+            "seconds": 0.06835591699928045
+          },
+          {
+            "messages": 2,
+            "tools": 1203,
+            "tokens": 89991,
+            "seconds": 0.07501862497883849
+          },
+          {
+            "messages": 2,
+            "tools": 1203,
+            "tokens": 86803,
+            "seconds": 0.073399791988777
+          },
+          {
+            "messages": 2,
+            "tools": 1202,
+            "tokens": 89920,
+            "seconds": 0.07685570899047889
+          },
+          {
+            "messages": 2,
+            "tools": 1202,
+            "tokens": 86732,
+            "seconds": 0.08596933298395015
+          },
+          {
+            "messages": 2,
+            "tools": 1201,
+            "tokens": 89881,
+            "seconds": 0.11589316598838195
+          },
+          {
+            "messages": 2,
+            "tools": 1201,
+            "tokens": 86693,
+            "seconds": 0.07850391598185524
+          },
+          {
+            "messages": 2,
+            "tools": 1200,
+            "tokens": 89811,
+            "seconds": 0.07413787499535829
+          },
+          {
+            "messages": 2,
+            "tools": 1200,
+            "tokens": 86623,
+            "seconds": 0.07047095798770897
+          },
+          {
+            "messages": 2,
+            "tools": 1199,
+            "tokens": 89702,
+            "seconds": 0.07539149999502115
+          },
+          {
+            "messages": 2,
+            "tools": 1199,
+            "tokens": 86514,
+            "seconds": 0.07166737498482689
+          },
+          {
+            "messages": 2,
+            "tools": 1198,
+            "tokens": 89646,
+            "seconds": 0.07121695799287409
+          },
+          {
+            "messages": 2,
+            "tools": 1198,
+            "tokens": 86458,
+            "seconds": 0.07010108398390003
+          },
+          {
+            "messages": 2,
+            "tools": 1197,
+            "tokens": 89534,
+            "seconds": 0.07283737501711585
+          },
+          {
+            "messages": 2,
+            "tools": 1197,
+            "tokens": 86346,
+            "seconds": 0.06956658299895935
+          },
+          {
+            "messages": 2,
+            "tools": 1196,
+            "tokens": 89477,
+            "seconds": 0.07300074998056516
+          },
+          {
+            "messages": 2,
+            "tools": 1196,
+            "tokens": 86289,
+            "seconds": 0.06860029202653095
+          },
+          {
+            "messages": 2,
+            "tools": 1195,
+            "tokens": 89335,
+            "seconds": 0.07255812498624437
+          },
+          {
+            "messages": 2,
+            "tools": 1195,
+            "tokens": 86147,
+            "seconds": 0.06790483300574124
+          },
+          {
+            "messages": 2,
+            "tools": 1194,
+            "tokens": 89281,
+            "seconds": 0.07215554200229235
+          },
+          {
+            "messages": 2,
+            "tools": 1194,
+            "tokens": 86093,
+            "seconds": 0.07056883300538175
+          },
+          {
+            "messages": 2,
+            "tools": 1193,
+            "tokens": 89212,
+            "seconds": 0.07418870797846466
+          },
+          {
+            "messages": 2,
+            "tools": 1193,
+            "tokens": 86024,
+            "seconds": 0.07007070802501403
+          },
+          {
+            "messages": 2,
+            "tools": 1192,
+            "tokens": 89155,
+            "seconds": 0.07076758300536312
+          },
+          {
+            "messages": 2,
+            "tools": 1192,
+            "tokens": 85967,
+            "seconds": 0.06732762500178069
+          },
+          {
+            "messages": 2,
+            "tools": 1191,
+            "tokens": 89111,
+            "seconds": 0.07329295901581645
+          },
+          {
+            "messages": 2,
+            "tools": 1191,
+            "tokens": 85923,
+            "seconds": 0.06863829199573956
+          },
+          {
+            "messages": 2,
+            "tools": 1190,
+            "tokens": 89045,
+            "seconds": 0.07060491701122373
+          },
+          {
+            "messages": 2,
+            "tools": 1190,
+            "tokens": 85857,
+            "seconds": 0.06971937499474734
+          },
+          {
+            "messages": 2,
+            "tools": 1189,
+            "tokens": 88947,
+            "seconds": 0.07216562499525025
+          },
+          {
+            "messages": 2,
+            "tools": 1189,
+            "tokens": 85759,
+            "seconds": 0.06880345800891519
+          },
+          {
+            "messages": 2,
+            "tools": 1188,
+            "tokens": 88896,
+            "seconds": 0.0706819579936564
+          },
+          {
+            "messages": 2,
+            "tools": 1188,
+            "tokens": 85708,
+            "seconds": 0.06813704199157655
+          },
+          {
+            "messages": 2,
+            "tools": 1187,
+            "tokens": 88835,
+            "seconds": 0.0707635409780778
+          },
+          {
+            "messages": 2,
+            "tools": 1187,
+            "tokens": 85647,
+            "seconds": 0.06824449999839999
+          },
+          {
+            "messages": 2,
+            "tools": 1186,
+            "tokens": 88777,
+            "seconds": 0.07366770799853839
+          },
+          {
+            "messages": 2,
+            "tools": 1186,
+            "tokens": 85589,
+            "seconds": 0.0691490420140326
+          },
+          {
+            "messages": 2,
+            "tools": 1185,
+            "tokens": 88702,
+            "seconds": 0.06961358297849074
+          },
+          {
+            "messages": 2,
+            "tools": 1185,
+            "tokens": 85514,
+            "seconds": 0.06977416700101458
+          },
+          {
+            "messages": 2,
+            "tools": 1184,
+            "tokens": 88645,
+            "seconds": 0.06969387500430457
+          },
+          {
+            "messages": 2,
+            "tools": 1184,
+            "tokens": 85457,
+            "seconds": 0.06910145800793543
+          },
+          {
+            "messages": 2,
+            "tools": 1183,
+            "tokens": 88585,
+            "seconds": 0.0704461659770459
+          },
+          {
+            "messages": 2,
+            "tools": 1183,
+            "tokens": 85397,
+            "seconds": 0.06583549999049865
+          },
+          {
+            "messages": 2,
+            "tools": 1182,
+            "tokens": 88490,
+            "seconds": 0.07163029100047424
+          },
+          {
+            "messages": 2,
+            "tools": 1182,
+            "tokens": 85302,
+            "seconds": 0.0677967079973314
+          },
+          {
+            "messages": 2,
+            "tools": 1181,
+            "tokens": 88415,
+            "seconds": 0.07048983301501721
+          },
+          {
+            "messages": 2,
+            "tools": 1181,
+            "tokens": 85227,
+            "seconds": 0.06889358299667947
+          },
+          {
+            "messages": 2,
+            "tools": 1180,
+            "tokens": 88375,
+            "seconds": 0.07128500001272187
+          },
+          {
+            "messages": 2,
+            "tools": 1180,
+            "tokens": 85187,
+            "seconds": 0.06762270798208192
+          },
+          {
+            "messages": 2,
+            "tools": 1179,
+            "tokens": 88314,
+            "seconds": 0.07132983402698301
+          },
+          {
+            "messages": 2,
+            "tools": 1179,
+            "tokens": 85126,
+            "seconds": 0.06934408302186057
+          },
+          {
+            "messages": 2,
+            "tools": 1178,
+            "tokens": 88215,
+            "seconds": 0.07409183299751021
+          },
+          {
+            "messages": 2,
+            "tools": 1178,
+            "tokens": 85027,
+            "seconds": 0.06922816700534895
+          },
+          {
+            "messages": 2,
+            "tools": 1177,
+            "tokens": 88148,
+            "seconds": 0.07497462499304675
+          },
+          {
+            "messages": 2,
+            "tools": 1177,
+            "tokens": 84960,
+            "seconds": 0.07456616600393318
+          },
+          {
+            "messages": 2,
+            "tools": 1176,
+            "tokens": 88064,
+            "seconds": 0.0713479170226492
+          },
+          {
+            "messages": 2,
+            "tools": 1176,
+            "tokens": 84876,
+            "seconds": 0.06767975000548176
+          },
+          {
+            "messages": 2,
+            "tools": 1175,
+            "tokens": 88001,
+            "seconds": 0.07086825001169927
+          },
+          {
+            "messages": 2,
+            "tools": 1175,
+            "tokens": 84813,
+            "seconds": 0.06924116701702587
+          },
+          {
+            "messages": 2,
+            "tools": 1174,
+            "tokens": 87901,
+            "seconds": 0.07048845800454728
+          },
+          {
+            "messages": 2,
+            "tools": 1174,
+            "tokens": 84713,
+            "seconds": 0.06840745799127035
+          },
+          {
+            "messages": 2,
+            "tools": 1173,
+            "tokens": 87811,
+            "seconds": 0.07278450002195314
+          },
+          {
+            "messages": 2,
+            "tools": 1173,
+            "tokens": 84623,
+            "seconds": 0.06772654200904071
+          },
+          {
+            "messages": 2,
+            "tools": 1172,
+            "tokens": 87719,
+            "seconds": 0.06914012497873046
+          },
+          {
+            "messages": 2,
+            "tools": 1172,
+            "tokens": 84531,
+            "seconds": 0.06954458300606348
+          },
+          {
+            "messages": 2,
+            "tools": 1171,
+            "tokens": 87615,
+            "seconds": 0.07168725001974963
+          },
+          {
+            "messages": 2,
+            "tools": 1171,
+            "tokens": 84427,
+            "seconds": 0.07215325001743622
+          },
+          {
+            "messages": 2,
+            "tools": 1170,
+            "tokens": 87552,
+            "seconds": 0.06987862501409836
+          },
+          {
+            "messages": 2,
+            "tools": 1170,
+            "tokens": 84364,
+            "seconds": 0.06598183300229721
+          },
+          {
+            "messages": 2,
+            "tools": 1169,
+            "tokens": 87511,
+            "seconds": 0.07148612500168383
+          },
+          {
+            "messages": 2,
+            "tools": 1169,
+            "tokens": 84323,
+            "seconds": 0.0681593339832034
+          },
+          {
+            "messages": 2,
+            "tools": 1168,
+            "tokens": 87448,
+            "seconds": 0.07054683400201611
+          },
+          {
+            "messages": 2,
+            "tools": 1168,
+            "tokens": 84260,
+            "seconds": 0.06759320799028501
+          },
+          {
+            "messages": 2,
+            "tools": 1167,
+            "tokens": 87373,
+            "seconds": 0.06817770801717415
+          },
+          {
+            "messages": 2,
+            "tools": 1167,
+            "tokens": 84185,
+            "seconds": 0.06611329200677574
+          },
+          {
+            "messages": 2,
+            "tools": 1166,
+            "tokens": 87331,
+            "seconds": 0.07135700000799261
+          },
+          {
+            "messages": 2,
+            "tools": 1166,
+            "tokens": 84143,
+            "seconds": 0.07162079200497828
+          },
+          {
+            "messages": 2,
+            "tools": 1165,
+            "tokens": 87247,
+            "seconds": 0.0751930839905981
+          },
+          {
+            "messages": 2,
+            "tools": 1165,
+            "tokens": 84059,
+            "seconds": 0.07048441702499986
+          },
+          {
+            "messages": 2,
+            "tools": 1164,
+            "tokens": 87204,
+            "seconds": 0.07070266699884087
+          },
+          {
+            "messages": 2,
+            "tools": 1164,
+            "tokens": 84016,
+            "seconds": 0.06909174998872913
+          },
+          {
+            "messages": 2,
+            "tools": 1163,
+            "tokens": 87139,
+            "seconds": 0.0699874580022879
+          },
+          {
+            "messages": 2,
+            "tools": 1163,
+            "tokens": 83951,
+            "seconds": 0.06883695800206624
+          },
+          {
+            "messages": 2,
+            "tools": 1162,
+            "tokens": 87032,
+            "seconds": 0.07299266598420218
+          },
+          {
+            "messages": 2,
+            "tools": 1162,
+            "tokens": 83844,
+            "seconds": 0.06885216699447483
+          },
+          {
+            "messages": 2,
+            "tools": 1161,
+            "tokens": 86966,
+            "seconds": 0.06839408399537206
+          },
+          {
+            "messages": 2,
+            "tools": 1161,
+            "tokens": 83778,
+            "seconds": 0.06909329199697822
+          },
+          {
+            "messages": 2,
+            "tools": 1160,
+            "tokens": 86827,
+            "seconds": 0.07188045801012777
+          },
+          {
+            "messages": 2,
+            "tools": 1160,
+            "tokens": 83639,
+            "seconds": 0.0672481250076089
+          },
+          {
+            "messages": 2,
+            "tools": 1159,
+            "tokens": 86778,
+            "seconds": 0.07145633301115595
+          },
+          {
+            "messages": 2,
+            "tools": 1159,
+            "tokens": 83590,
+            "seconds": 0.06832337498781271
+          },
+          {
+            "messages": 2,
+            "tools": 1158,
+            "tokens": 86715,
+            "seconds": 0.07121212501078844
+          },
+          {
+            "messages": 2,
+            "tools": 1158,
+            "tokens": 83527,
+            "seconds": 0.06630358399706893
+          },
+          {
+            "messages": 2,
+            "tools": 1157,
+            "tokens": 86623,
+            "seconds": 0.06951004100847058
+          },
+          {
+            "messages": 2,
+            "tools": 1157,
+            "tokens": 83435,
+            "seconds": 0.0666964579722844
+          },
+          {
+            "messages": 2,
+            "tools": 1156,
+            "tokens": 86560,
+            "seconds": 0.0713305420067627
+          },
+          {
+            "messages": 2,
+            "tools": 1156,
+            "tokens": 83372,
+            "seconds": 0.06852691702079028
+          },
+          {
+            "messages": 2,
+            "tools": 1155,
+            "tokens": 86496,
+            "seconds": 0.07111991598503664
+          },
+          {
+            "messages": 2,
+            "tools": 1155,
+            "tokens": 83308,
+            "seconds": 0.07337658299366012
+          },
+          {
+            "messages": 2,
+            "tools": 1154,
+            "tokens": 86444,
+            "seconds": 0.0706601660058368
+          },
+          {
+            "messages": 2,
+            "tools": 1154,
+            "tokens": 83256,
+            "seconds": 0.06739958300022408
+          },
+          {
+            "messages": 2,
+            "tools": 1153,
+            "tokens": 86379,
+            "seconds": 0.06943883301573806
+          },
+          {
+            "messages": 2,
+            "tools": 1153,
+            "tokens": 83191,
+            "seconds": 0.06456508400151506
+          },
+          {
+            "messages": 2,
+            "tools": 1152,
+            "tokens": 86296,
+            "seconds": 0.06914541698643006
+          },
+          {
+            "messages": 2,
+            "tools": 1152,
+            "tokens": 83108,
+            "seconds": 0.06713783301529475
+          },
+          {
+            "messages": 2,
+            "tools": 1151,
+            "tokens": 86244,
+            "seconds": 0.06894229201134294
+          },
+          {
+            "messages": 2,
+            "tools": 1151,
+            "tokens": 83056,
+            "seconds": 0.06572808299097233
+          },
+          {
+            "messages": 2,
+            "tools": 1150,
+            "tokens": 86164,
+            "seconds": 0.07135412501520477
+          },
+          {
+            "messages": 2,
+            "tools": 1150,
+            "tokens": 82976,
+            "seconds": 0.06882329197833315
+          },
+          {
+            "messages": 2,
+            "tools": 1149,
+            "tokens": 86114,
+            "seconds": 0.06958429198130034
+          },
+          {
+            "messages": 2,
+            "tools": 1149,
+            "tokens": 82926,
+            "seconds": 0.0669098749931436
+          },
+          {
+            "messages": 2,
+            "tools": 1148,
+            "tokens": 86035,
+            "seconds": 0.07000108397915028
+          },
+          {
+            "messages": 2,
+            "tools": 1148,
+            "tokens": 82847,
+            "seconds": 0.06823629100108519
+          },
+          {
+            "messages": 2,
+            "tools": 1147,
+            "tokens": 85968,
+            "seconds": 0.08047220800654031
+          },
+          {
+            "messages": 2,
+            "tools": 1147,
+            "tokens": 82780,
+            "seconds": 0.07153704200754873
+          },
+          {
+            "messages": 2,
+            "tools": 1146,
+            "tokens": 85929,
+            "seconds": 0.07050245901336893
+          },
+          {
+            "messages": 2,
+            "tools": 1146,
+            "tokens": 82741,
+            "seconds": 0.06756712502101436
+          },
+          {
+            "messages": 2,
+            "tools": 1145,
+            "tokens": 85854,
+            "seconds": 0.0727285830071196
+          },
+          {
+            "messages": 2,
+            "tools": 1145,
+            "tokens": 82666,
+            "seconds": 0.06671304101473652
+          },
+          {
+            "messages": 2,
+            "tools": 1144,
+            "tokens": 85774,
+            "seconds": 0.0725317080214154
+          },
+          {
+            "messages": 2,
+            "tools": 1144,
+            "tokens": 82586,
+            "seconds": 0.07415358300204389
+          },
+          {
+            "messages": 2,
+            "tools": 1143,
+            "tokens": 85724,
+            "seconds": 0.07299008299014531
+          }
+        ],
+        "c_context_truncations": []
+      },
+      {
+        "id": "rehearsal_0001",
+        "elapsed_seconds": 27.06816804097616,
+        "stop_reason": "soft_deadline",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 1323,
+            "tokens": 159923,
+            "seconds": 0.17392283299705014
+          },
+          {
+            "messages": 2,
+            "tools": 1323,
+            "tokens": 159923,
+            "seconds": 0.13409804200637154
+          },
+          {
+            "messages": 2,
+            "tools": 1323,
+            "tokens": 97985,
+            "seconds": 0.07704591698711738
+          },
+          {
+            "messages": 2,
+            "tools": 1323,
+            "tokens": 94797,
+            "seconds": 0.07998137501999736
+          },
+          {
+            "messages": 2,
+            "tools": 1322,
+            "tokens": 97920,
+            "seconds": 0.07825579101336189
+          },
+          {
+            "messages": 2,
+            "tools": 1322,
+            "tokens": 94732,
+            "seconds": 0.0760561249917373
+          },
+          {
+            "messages": 2,
+            "tools": 1321,
+            "tokens": 97867,
+            "seconds": 0.07742841599974781
+          },
+          {
+            "messages": 2,
+            "tools": 1321,
+            "tokens": 94679,
+            "seconds": 0.07621287502115592
+          },
+          {
+            "messages": 2,
+            "tools": 1320,
+            "tokens": 97827,
+            "seconds": 0.0762394160265103
+          },
+          {
+            "messages": 2,
+            "tools": 1320,
+            "tokens": 94639,
+            "seconds": 0.07650000002468005
+          },
+          {
+            "messages": 2,
+            "tools": 1319,
+            "tokens": 97765,
+            "seconds": 0.07799258298473433
+          },
+          {
+            "messages": 2,
+            "tools": 1319,
+            "tokens": 94577,
+            "seconds": 0.0745600420050323
+          },
+          {
+            "messages": 2,
+            "tools": 1318,
+            "tokens": 97671,
+            "seconds": 0.07960245801950805
+          },
+          {
+            "messages": 2,
+            "tools": 1318,
+            "tokens": 94483,
+            "seconds": 0.07680358400102705
+          },
+          {
+            "messages": 2,
+            "tools": 1317,
+            "tokens": 97624,
+            "seconds": 0.07882945801247843
+          },
+          {
+            "messages": 2,
+            "tools": 1317,
+            "tokens": 94436,
+            "seconds": 0.07661441701930016
+          },
+          {
+            "messages": 2,
+            "tools": 1316,
+            "tokens": 97567,
+            "seconds": 0.0752619999984745
+          },
+          {
+            "messages": 2,
+            "tools": 1316,
+            "tokens": 94379,
+            "seconds": 0.07578016698244028
+          },
+          {
+            "messages": 2,
+            "tools": 1315,
+            "tokens": 97513,
+            "seconds": 0.0775192079890985
+          },
+          {
+            "messages": 2,
+            "tools": 1315,
+            "tokens": 94325,
+            "seconds": 0.07634808297734708
+          },
+          {
+            "messages": 2,
+            "tools": 1314,
+            "tokens": 97442,
+            "seconds": 0.08132529197609983
+          },
+          {
+            "messages": 2,
+            "tools": 1314,
+            "tokens": 94254,
+            "seconds": 0.07691266600158997
+          },
+          {
+            "messages": 2,
+            "tools": 1313,
+            "tokens": 97389,
+            "seconds": 0.07837387497420423
+          },
+          {
+            "messages": 2,
+            "tools": 1313,
+            "tokens": 94201,
+            "seconds": 0.07538229099009186
+          },
+          {
+            "messages": 2,
+            "tools": 1312,
+            "tokens": 97333,
+            "seconds": 0.07686370800365694
+          },
+          {
+            "messages": 2,
+            "tools": 1312,
+            "tokens": 94145,
+            "seconds": 0.07447933399816975
+          },
+          {
+            "messages": 2,
+            "tools": 1311,
+            "tokens": 97242,
+            "seconds": 0.07812579200253822
+          },
+          {
+            "messages": 2,
+            "tools": 1311,
+            "tokens": 94054,
+            "seconds": 0.07497962500201538
+          },
+          {
+            "messages": 2,
+            "tools": 1311,
+            "tokens": 94054,
+            "seconds": 0.07512191700516269
+          },
+          {
+            "messages": 2,
+            "tools": 1310,
+            "tokens": 97207,
+            "seconds": 0.0778068330255337
+          },
+          {
+            "messages": 2,
+            "tools": 1310,
+            "tokens": 94019,
+            "seconds": 0.07695558399427682
+          },
+          {
+            "messages": 2,
+            "tools": 1309,
+            "tokens": 97151,
+            "seconds": 0.07743079200736247
+          },
+          {
+            "messages": 2,
+            "tools": 1309,
+            "tokens": 93963,
+            "seconds": 0.07613258299534209
+          },
+          {
+            "messages": 2,
+            "tools": 1308,
+            "tokens": 97056,
+            "seconds": 0.07863787500537
+          },
+          {
+            "messages": 2,
+            "tools": 1308,
+            "tokens": 93868,
+            "seconds": 0.07698199999867938
+          },
+          {
+            "messages": 2,
+            "tools": 1307,
+            "tokens": 96993,
+            "seconds": 0.07610316699719988
+          },
+          {
+            "messages": 2,
+            "tools": 1307,
+            "tokens": 93805,
+            "seconds": 0.075055416993564
+          },
+          {
+            "messages": 2,
+            "tools": 1306,
+            "tokens": 96913,
+            "seconds": 0.07867349998559803
+          },
+          {
+            "messages": 2,
+            "tools": 1306,
+            "tokens": 93725,
+            "seconds": 0.07572541700210422
+          },
+          {
+            "messages": 2,
+            "tools": 1305,
+            "tokens": 96854,
+            "seconds": 0.07514220898156054
+          },
+          {
+            "messages": 2,
+            "tools": 1305,
+            "tokens": 93666,
+            "seconds": 0.0774658749869559
+          },
+          {
+            "messages": 2,
+            "tools": 1304,
+            "tokens": 96758,
+            "seconds": 0.07692516699898988
+          },
+          {
+            "messages": 2,
+            "tools": 1304,
+            "tokens": 93570,
+            "seconds": 0.07582724999519996
+          },
+          {
+            "messages": 2,
+            "tools": 1303,
+            "tokens": 96672,
+            "seconds": 0.07521029200870544
+          },
+          {
+            "messages": 2,
+            "tools": 1303,
+            "tokens": 93484,
+            "seconds": 0.07551399999647401
+          },
+          {
+            "messages": 2,
+            "tools": 1302,
+            "tokens": 96584,
+            "seconds": 0.07640175000415184
+          },
+          {
+            "messages": 2,
+            "tools": 1302,
+            "tokens": 93396,
+            "seconds": 0.07279337500222027
+          },
+          {
+            "messages": 2,
+            "tools": 1301,
+            "tokens": 96484,
+            "seconds": 0.07899700000416487
+          },
+          {
+            "messages": 2,
+            "tools": 1301,
+            "tokens": 93296,
+            "seconds": 0.0728850000014063
+          },
+          {
+            "messages": 2,
+            "tools": 1300,
+            "tokens": 96426,
+            "seconds": 0.0785611669998616
+          },
+          {
+            "messages": 2,
+            "tools": 1300,
+            "tokens": 93238,
+            "seconds": 0.0775273329927586
+          },
+          {
+            "messages": 2,
+            "tools": 1299,
+            "tokens": 96390,
+            "seconds": 0.07984129199758172
+          },
+          {
+            "messages": 2,
+            "tools": 1299,
+            "tokens": 93202,
+            "seconds": 0.07264108399976976
+          },
+          {
+            "messages": 2,
+            "tools": 1298,
+            "tokens": 96332,
+            "seconds": 0.07898587500676513
+          },
+          {
+            "messages": 2,
+            "tools": 1298,
+            "tokens": 93144,
+            "seconds": 0.07523312501143664
+          },
+          {
+            "messages": 2,
+            "tools": 1297,
+            "tokens": 96262,
+            "seconds": 0.07787470798939466
+          },
+          {
+            "messages": 2,
+            "tools": 1297,
+            "tokens": 93074,
+            "seconds": 0.07317854100256227
+          },
+          {
+            "messages": 2,
+            "tools": 1296,
+            "tokens": 96224,
+            "seconds": 0.076923375017941
+          },
+          {
+            "messages": 2,
+            "tools": 1296,
+            "tokens": 93036,
+            "seconds": 0.07400291701196693
+          },
+          {
+            "messages": 2,
+            "tools": 1295,
+            "tokens": 96144,
+            "seconds": 0.07608308299677446
+          },
+          {
+            "messages": 2,
+            "tools": 1295,
+            "tokens": 92956,
+            "seconds": 0.07526883299578913
+          },
+          {
+            "messages": 2,
+            "tools": 1294,
+            "tokens": 96105,
+            "seconds": 0.077217166981427
+          },
+          {
+            "messages": 2,
+            "tools": 1294,
+            "tokens": 92917,
+            "seconds": 0.07610191698768176
+          },
+          {
+            "messages": 2,
+            "tools": 1293,
+            "tokens": 96045,
+            "seconds": 0.07564083399483934
+          },
+          {
+            "messages": 2,
+            "tools": 1293,
+            "tokens": 92857,
+            "seconds": 0.07455295801628381
+          },
+          {
+            "messages": 2,
+            "tools": 1292,
+            "tokens": 95943,
+            "seconds": 0.0774462080153171
+          },
+          {
+            "messages": 2,
+            "tools": 1292,
+            "tokens": 92755,
+            "seconds": 0.07441587498760782
+          },
+          {
+            "messages": 2,
+            "tools": 1291,
+            "tokens": 95882,
+            "seconds": 0.07727174999308772
+          },
+          {
+            "messages": 2,
+            "tools": 1291,
+            "tokens": 92694,
+            "seconds": 0.07448029197985306
+          },
+          {
+            "messages": 2,
+            "tools": 1290,
+            "tokens": 95748,
+            "seconds": 0.07354304200271145
+          },
+          {
+            "messages": 2,
+            "tools": 1290,
+            "tokens": 92560,
+            "seconds": 0.07565325000905432
+          },
+          {
+            "messages": 2,
+            "tools": 1289,
+            "tokens": 95703,
+            "seconds": 0.07658987501054071
+          },
+          {
+            "messages": 2,
+            "tools": 1289,
+            "tokens": 92515,
+            "seconds": 0.07521316700149328
+          },
+          {
+            "messages": 2,
+            "tools": 1288,
+            "tokens": 95644,
+            "seconds": 0.07453720801277086
+          },
+          {
+            "messages": 2,
+            "tools": 1288,
+            "tokens": 92456,
+            "seconds": 0.07512166700325906
+          },
+          {
+            "messages": 2,
+            "tools": 1287,
+            "tokens": 95556,
+            "seconds": 0.07736070797545835
+          },
+          {
+            "messages": 2,
+            "tools": 1287,
+            "tokens": 92368,
+            "seconds": 0.07341283300775103
+          },
+          {
+            "messages": 2,
+            "tools": 1286,
+            "tokens": 95497,
+            "seconds": 0.07535187501343898
+          },
+          {
+            "messages": 2,
+            "tools": 1286,
+            "tokens": 92309,
+            "seconds": 0.07163629200658761
+          },
+          {
+            "messages": 2,
+            "tools": 1285,
+            "tokens": 95437,
+            "seconds": 0.07872525000129826
+          },
+          {
+            "messages": 2,
+            "tools": 1285,
+            "tokens": 92249,
+            "seconds": 0.07578233300591819
+          },
+          {
+            "messages": 2,
+            "tools": 1284,
+            "tokens": 95389,
+            "seconds": 0.07744787499541417
+          },
+          {
+            "messages": 2,
+            "tools": 1284,
+            "tokens": 92201,
+            "seconds": 0.07450008299201727
+          },
+          {
+            "messages": 2,
+            "tools": 1283,
+            "tokens": 95328,
+            "seconds": 0.07712500001071021
+          },
+          {
+            "messages": 2,
+            "tools": 1283,
+            "tokens": 92140,
+            "seconds": 0.0734714169811923
+          },
+          {
+            "messages": 2,
+            "tools": 1282,
+            "tokens": 95249,
+            "seconds": 0.07507816699217074
+          },
+          {
+            "messages": 2,
+            "tools": 1282,
+            "tokens": 92061,
+            "seconds": 0.07214954201481305
+          },
+          {
+            "messages": 2,
+            "tools": 1281,
+            "tokens": 95201,
+            "seconds": 0.07455041600042023
+          },
+          {
+            "messages": 2,
+            "tools": 1281,
+            "tokens": 92013,
+            "seconds": 0.07451904198387638
+          },
+          {
+            "messages": 2,
+            "tools": 1280,
+            "tokens": 95125,
+            "seconds": 0.07613524998305365
+          },
+          {
+            "messages": 2,
+            "tools": 1280,
+            "tokens": 91937,
+            "seconds": 0.07393041599425487
+          },
+          {
+            "messages": 2,
+            "tools": 1279,
+            "tokens": 95079,
+            "seconds": 0.07612212499952875
+          },
+          {
+            "messages": 2,
+            "tools": 1279,
+            "tokens": 91891,
+            "seconds": 0.07376425000256859
+          },
+          {
+            "messages": 2,
+            "tools": 1278,
+            "tokens": 95004,
+            "seconds": 0.07393166600377299
+          },
+          {
+            "messages": 2,
+            "tools": 1278,
+            "tokens": 91816,
+            "seconds": 0.07435991600505076
+          },
+          {
+            "messages": 2,
+            "tools": 1277,
+            "tokens": 94941,
+            "seconds": 0.07801583400578238
+          },
+          {
+            "messages": 2,
+            "tools": 1277,
+            "tokens": 91753,
+            "seconds": 0.0759047910105437
+          },
+          {
+            "messages": 2,
+            "tools": 1276,
+            "tokens": 94906,
+            "seconds": 0.07775649998802692
+          },
+          {
+            "messages": 2,
+            "tools": 1276,
+            "tokens": 91718,
+            "seconds": 0.07510091699077748
+          },
+          {
+            "messages": 2,
+            "tools": 1275,
+            "tokens": 94835,
+            "seconds": 0.0769096250005532
+          },
+          {
+            "messages": 2,
+            "tools": 1275,
+            "tokens": 91647,
+            "seconds": 0.07577691701590084
+          },
+          {
+            "messages": 2,
+            "tools": 1274,
+            "tokens": 94759,
+            "seconds": 0.07683870801702142
+          },
+          {
+            "messages": 2,
+            "tools": 1274,
+            "tokens": 91571,
+            "seconds": 0.07385220800642855
+          },
+          {
+            "messages": 2,
+            "tools": 1273,
+            "tokens": 94713,
+            "seconds": 0.07575737498700619
+          },
+          {
+            "messages": 2,
+            "tools": 1273,
+            "tokens": 91525,
+            "seconds": 0.07152579198009335
+          },
+          {
+            "messages": 2,
+            "tools": 1272,
+            "tokens": 94657,
+            "seconds": 0.07584308300283737
+          },
+          {
+            "messages": 2,
+            "tools": 1272,
+            "tokens": 91469,
+            "seconds": 0.07401266699889675
+          },
+          {
+            "messages": 2,
+            "tools": 1271,
+            "tokens": 94593,
+            "seconds": 0.07251041699782945
+          },
+          {
+            "messages": 2,
+            "tools": 1271,
+            "tokens": 91405,
+            "seconds": 0.07403383401106112
+          },
+          {
+            "messages": 2,
+            "tools": 1270,
+            "tokens": 94499,
+            "seconds": 0.07760279197827913
+          },
+          {
+            "messages": 2,
+            "tools": 1270,
+            "tokens": 91311,
+            "seconds": 0.07405062500038184
+          },
+          {
+            "messages": 2,
+            "tools": 1269,
+            "tokens": 94463,
+            "seconds": 0.07627633301308379
+          },
+          {
+            "messages": 2,
+            "tools": 1269,
+            "tokens": 91275,
+            "seconds": 0.07360575001803227
+          },
+          {
+            "messages": 2,
+            "tools": 1268,
+            "tokens": 94389,
+            "seconds": 0.11788354199961759
+          },
+          {
+            "messages": 2,
+            "tools": 1268,
+            "tokens": 91201,
+            "seconds": 0.07558783399872482
+          },
+          {
+            "messages": 2,
+            "tools": 1267,
+            "tokens": 94308,
+            "seconds": 0.07811099998070858
+          },
+          {
+            "messages": 2,
+            "tools": 1267,
+            "tokens": 91120,
+            "seconds": 0.07372779099387117
+          },
+          {
+            "messages": 2,
+            "tools": 1266,
+            "tokens": 94249,
+            "seconds": 0.07459899998502806
+          },
+          {
+            "messages": 2,
+            "tools": 1266,
+            "tokens": 91061,
+            "seconds": 0.07121733401436359
+          },
+          {
+            "messages": 2,
+            "tools": 1265,
+            "tokens": 94180,
+            "seconds": 0.07587974998750724
+          },
+          {
+            "messages": 2,
+            "tools": 1265,
+            "tokens": 90992,
+            "seconds": 0.07200100002228282
+          },
+          {
+            "messages": 2,
+            "tools": 1264,
+            "tokens": 94144,
+            "seconds": 0.07474033301696181
+          },
+          {
+            "messages": 2,
+            "tools": 1264,
+            "tokens": 90956,
+            "seconds": 0.0734612499945797
+          },
+          {
+            "messages": 2,
+            "tools": 1263,
+            "tokens": 94048,
+            "seconds": 0.07627483300166205
+          },
+          {
+            "messages": 2,
+            "tools": 1263,
+            "tokens": 90860,
+            "seconds": 0.07365824998123571
+          },
+          {
+            "messages": 2,
+            "tools": 1262,
+            "tokens": 93984,
+            "seconds": 0.07218641598592512
+          },
+          {
+            "messages": 2,
+            "tools": 1262,
+            "tokens": 90796,
+            "seconds": 0.07103733299300075
+          },
+          {
+            "messages": 2,
+            "tools": 1261,
+            "tokens": 93907,
+            "seconds": 0.07508974999655038
+          },
+          {
+            "messages": 2,
+            "tools": 1261,
+            "tokens": 90719,
+            "seconds": 0.07135795798967592
+          },
+          {
+            "messages": 2,
+            "tools": 1260,
+            "tokens": 93806,
+            "seconds": 0.07470937501057051
+          },
+          {
+            "messages": 2,
+            "tools": 1260,
+            "tokens": 90618,
+            "seconds": 0.07401691601262428
+          },
+          {
+            "messages": 2,
+            "tools": 1259,
+            "tokens": 93743,
+            "seconds": 0.07735479099210352
+          },
+          {
+            "messages": 2,
+            "tools": 1259,
+            "tokens": 90555,
+            "seconds": 0.0732516249991022
+          },
+          {
+            "messages": 2,
+            "tools": 1258,
+            "tokens": 93696,
+            "seconds": 0.07634329100255854
+          },
+          {
+            "messages": 2,
+            "tools": 1258,
+            "tokens": 90508,
+            "seconds": 0.0727586249995511
+          },
+          {
+            "messages": 2,
+            "tools": 1257,
+            "tokens": 93650,
+            "seconds": 0.07396537499153055
+          },
+          {
+            "messages": 2,
+            "tools": 1257,
+            "tokens": 90462,
+            "seconds": 0.07277087500551715
+          },
+          {
+            "messages": 2,
+            "tools": 1256,
+            "tokens": 93593,
+            "seconds": 0.07126175001030788
+          },
+          {
+            "messages": 2,
+            "tools": 1256,
+            "tokens": 90405,
+            "seconds": 0.07235875001060776
+          },
+          {
+            "messages": 2,
+            "tools": 1255,
+            "tokens": 93521,
+            "seconds": 0.0759252080169972
+          },
+          {
+            "messages": 2,
+            "tools": 1255,
+            "tokens": 90333,
+            "seconds": 0.07385908399010077
+          },
+          {
+            "messages": 2,
+            "tools": 1254,
+            "tokens": 93477,
+            "seconds": 0.07586454201373272
+          },
+          {
+            "messages": 2,
+            "tools": 1254,
+            "tokens": 90289,
+            "seconds": 0.07227658299962059
+          },
+          {
+            "messages": 2,
+            "tools": 1253,
+            "tokens": 93421,
+            "seconds": 0.07501858298201114
+          },
+          {
+            "messages": 2,
+            "tools": 1253,
+            "tokens": 90233,
+            "seconds": 0.07386437497916631
+          },
+          {
+            "messages": 2,
+            "tools": 1252,
+            "tokens": 93343,
+            "seconds": 0.0765701659838669
+          },
+          {
+            "messages": 2,
+            "tools": 1252,
+            "tokens": 90155,
+            "seconds": 0.06944195899995975
+          },
+          {
+            "messages": 2,
+            "tools": 1251,
+            "tokens": 93267,
+            "seconds": 0.07628379200468771
+          },
+          {
+            "messages": 2,
+            "tools": 1251,
+            "tokens": 90079,
+            "seconds": 0.07255220899241976
+          },
+          {
+            "messages": 2,
+            "tools": 1250,
+            "tokens": 93231,
+            "seconds": 0.07610533302067779
+          },
+          {
+            "messages": 2,
+            "tools": 1250,
+            "tokens": 90043,
+            "seconds": 0.07368354199570604
+          },
+          {
+            "messages": 2,
+            "tools": 1249,
+            "tokens": 93173,
+            "seconds": 0.0743216660048347
+          },
+          {
+            "messages": 2,
+            "tools": 1249,
+            "tokens": 89985,
+            "seconds": 0.07569270799285732
+          },
+          {
+            "messages": 2,
+            "tools": 1248,
+            "tokens": 93131,
+            "seconds": 0.07399224999244325
+          },
+          {
+            "messages": 2,
+            "tools": 1248,
+            "tokens": 89943,
+            "seconds": 0.0748416249989532
+          },
+          {
+            "messages": 2,
+            "tools": 1247,
+            "tokens": 93049,
+            "seconds": 0.07510858299792744
+          },
+          {
+            "messages": 2,
+            "tools": 1247,
+            "tokens": 89861,
+            "seconds": 0.07183950001490302
+          },
+          {
+            "messages": 2,
+            "tools": 1246,
+            "tokens": 92995,
+            "seconds": 0.0751325830060523
+          },
+          {
+            "messages": 2,
+            "tools": 1246,
+            "tokens": 89807,
+            "seconds": 0.07373583398293704
+          },
+          {
+            "messages": 2,
+            "tools": 1245,
+            "tokens": 92941,
+            "seconds": 0.07665408402681351
+          },
+          {
+            "messages": 2,
+            "tools": 1245,
+            "tokens": 89753,
+            "seconds": 0.07174516702070832
+          },
+          {
+            "messages": 2,
+            "tools": 1244,
+            "tokens": 92882,
+            "seconds": 0.07481987497885711
+          },
+          {
+            "messages": 2,
+            "tools": 1244,
+            "tokens": 89694,
+            "seconds": 0.07247512499452569
+          },
+          {
+            "messages": 2,
+            "tools": 1243,
+            "tokens": 92820,
+            "seconds": 0.07396804098971188
+          },
+          {
+            "messages": 2,
+            "tools": 1243,
+            "tokens": 89632,
+            "seconds": 0.07276533299591392
+          },
+          {
+            "messages": 2,
+            "tools": 1242,
+            "tokens": 92762,
+            "seconds": 0.07545599999139085
+          },
+          {
+            "messages": 2,
+            "tools": 1242,
+            "tokens": 89574,
+            "seconds": 0.07207187500898726
+          },
+          {
+            "messages": 2,
+            "tools": 1241,
+            "tokens": 92702,
+            "seconds": 0.07726299998466857
+          },
+          {
+            "messages": 2,
+            "tools": 1241,
+            "tokens": 89514,
+            "seconds": 0.07492154199280776
+          },
+          {
+            "messages": 2,
+            "tools": 1240,
+            "tokens": 92664,
+            "seconds": 0.07555541698820889
+          },
+          {
+            "messages": 2,
+            "tools": 1240,
+            "tokens": 89476,
+            "seconds": 0.07276533398544416
+          },
+          {
+            "messages": 2,
+            "tools": 1239,
+            "tokens": 92603,
+            "seconds": 0.07613450000644661
+          },
+          {
+            "messages": 2,
+            "tools": 1239,
+            "tokens": 89415,
+            "seconds": 0.07428587498725392
+          },
+          {
+            "messages": 2,
+            "tools": 1238,
+            "tokens": 92486,
+            "seconds": 0.0761745420168154
+          },
+          {
+            "messages": 2,
+            "tools": 1238,
+            "tokens": 89298,
+            "seconds": 0.07212008297210559
+          },
+          {
+            "messages": 2,
+            "tools": 1237,
+            "tokens": 92427,
+            "seconds": 0.07364433398470283
+          },
+          {
+            "messages": 2,
+            "tools": 1237,
+            "tokens": 89239,
+            "seconds": 0.0724138329969719
+          },
+          {
+            "messages": 2,
+            "tools": 1236,
+            "tokens": 92365,
+            "seconds": 0.07328345801215619
+          },
+          {
+            "messages": 2,
+            "tools": 1236,
+            "tokens": 89177,
+            "seconds": 0.07329533298616298
+          },
+          {
+            "messages": 2,
+            "tools": 1235,
+            "tokens": 92202,
+            "seconds": 0.07496804097900167
+          },
+          {
+            "messages": 2,
+            "tools": 1235,
+            "tokens": 89014,
+            "seconds": 0.06842125000548549
+          },
+          {
+            "messages": 2,
+            "tools": 1234,
+            "tokens": 92156,
+            "seconds": 0.07470299999113195
+          },
+          {
+            "messages": 2,
+            "tools": 1234,
+            "tokens": 88968,
+            "seconds": 0.07332191700697877
+          },
+          {
+            "messages": 2,
+            "tools": 1233,
+            "tokens": 92118,
+            "seconds": 0.07446999999228865
+          },
+          {
+            "messages": 2,
+            "tools": 1233,
+            "tokens": 88930,
+            "seconds": 0.0723340830008965
+          },
+          {
+            "messages": 2,
+            "tools": 1232,
+            "tokens": 92058,
+            "seconds": 0.07424558300408535
+          },
+          {
+            "messages": 2,
+            "tools": 1232,
+            "tokens": 88870,
+            "seconds": 0.07206212499295361
+          },
+          {
+            "messages": 2,
+            "tools": 1231,
+            "tokens": 91999,
+            "seconds": 0.07253008300904185
+          },
+          {
+            "messages": 2,
+            "tools": 1231,
+            "tokens": 88811,
+            "seconds": 0.07283983402885497
+          },
+          {
+            "messages": 2,
+            "tools": 1230,
+            "tokens": 91918,
+            "seconds": 0.0753380410023965
+          },
+          {
+            "messages": 2,
+            "tools": 1230,
+            "tokens": 88730,
+            "seconds": 0.07002616598038003
+          },
+          {
+            "messages": 2,
+            "tools": 1229,
+            "tokens": 91880,
+            "seconds": 0.07241233400418423
+          },
+          {
+            "messages": 2,
+            "tools": 1229,
+            "tokens": 88692,
+            "seconds": 0.07215620798524469
+          },
+          {
+            "messages": 2,
+            "tools": 1228,
+            "tokens": 91820,
+            "seconds": 0.07169170799897984
+          },
+          {
+            "messages": 2,
+            "tools": 1228,
+            "tokens": 88632,
+            "seconds": 0.07054750001407228
+          },
+          {
+            "messages": 2,
+            "tools": 1227,
+            "tokens": 91761,
+            "seconds": 0.07034599999315105
+          },
+          {
+            "messages": 2,
+            "tools": 1227,
+            "tokens": 88573,
+            "seconds": 0.06807629199465737
+          },
+          {
+            "messages": 2,
+            "tools": 1226,
+            "tokens": 91668,
+            "seconds": 0.07467637499212287
+          },
+          {
+            "messages": 2,
+            "tools": 1226,
+            "tokens": 88480,
+            "seconds": 0.07077408401528373
+          },
+          {
+            "messages": 2,
+            "tools": 1225,
+            "tokens": 91615,
+            "seconds": 0.07495070897857659
+          },
+          {
+            "messages": 2,
+            "tools": 1225,
+            "tokens": 88427,
+            "seconds": 0.07013420798466541
+          },
+          {
+            "messages": 2,
+            "tools": 1224,
+            "tokens": 91495,
+            "seconds": 0.07241558298119344
+          },
+          {
+            "messages": 2,
+            "tools": 1224,
+            "tokens": 88307,
+            "seconds": 0.0704882089921739
+          },
+          {
+            "messages": 2,
+            "tools": 1223,
+            "tokens": 91444,
+            "seconds": 0.07478037499822676
+          },
+          {
+            "messages": 2,
+            "tools": 1223,
+            "tokens": 88256,
+            "seconds": 0.07099799998104572
+          },
+          {
+            "messages": 2,
+            "tools": 1222,
+            "tokens": 91380,
+            "seconds": 0.07026091599254869
+          },
+          {
+            "messages": 2,
+            "tools": 1222,
+            "tokens": 88192,
+            "seconds": 0.07153470799676143
+          },
+          {
+            "messages": 2,
+            "tools": 1221,
+            "tokens": 91299,
+            "seconds": 0.07270633298321627
+          },
+          {
+            "messages": 2,
+            "tools": 1221,
+            "tokens": 88111,
+            "seconds": 0.07116420799866319
+          },
+          {
+            "messages": 2,
+            "tools": 1220,
+            "tokens": 91189,
+            "seconds": 0.07400791699183173
+          },
+          {
+            "messages": 2,
+            "tools": 1220,
+            "tokens": 88001,
+            "seconds": 0.07132612500572577
+          },
+          {
+            "messages": 2,
+            "tools": 1219,
+            "tokens": 91122,
+            "seconds": 0.07365395899978466
+          },
+          {
+            "messages": 2,
+            "tools": 1219,
+            "tokens": 87934,
+            "seconds": 0.07160079199820757
+          },
+          {
+            "messages": 2,
+            "tools": 1218,
+            "tokens": 91053,
+            "seconds": 0.07280683299177326
+          },
+          {
+            "messages": 2,
+            "tools": 1218,
+            "tokens": 87865,
+            "seconds": 0.07137437499477528
+          },
+          {
+            "messages": 2,
+            "tools": 1217,
+            "tokens": 91016,
+            "seconds": 0.07209462497849017
+          },
+          {
+            "messages": 2,
+            "tools": 1217,
+            "tokens": 87828,
+            "seconds": 0.06869233297766186
+          },
+          {
+            "messages": 2,
+            "tools": 1216,
+            "tokens": 90902,
+            "seconds": 0.07313745899591595
+          },
+          {
+            "messages": 2,
+            "tools": 1216,
+            "tokens": 87714,
+            "seconds": 0.06792891601799056
+          },
+          {
+            "messages": 2,
+            "tools": 1215,
+            "tokens": 90825,
+            "seconds": 0.07194462500046939
+          },
+          {
+            "messages": 2,
+            "tools": 1215,
+            "tokens": 87637,
+            "seconds": 0.07098662498174235
+          },
+          {
+            "messages": 2,
+            "tools": 1214,
+            "tokens": 90768,
+            "seconds": 0.06929300000774674
+          },
+          {
+            "messages": 2,
+            "tools": 1214,
+            "tokens": 87580,
+            "seconds": 0.0714379999844823
+          },
+          {
+            "messages": 2,
+            "tools": 1213,
+            "tokens": 90723,
+            "seconds": 0.07305637499666773
+          },
+          {
+            "messages": 2,
+            "tools": 1213,
+            "tokens": 87535,
+            "seconds": 0.06938366699614562
+          },
+          {
+            "messages": 2,
+            "tools": 1212,
+            "tokens": 90608,
+            "seconds": 0.07131129098706879
+          },
+          {
+            "messages": 2,
+            "tools": 1212,
+            "tokens": 87420,
+            "seconds": 0.06848645798163489
+          },
+          {
+            "messages": 2,
+            "tools": 1211,
+            "tokens": 90530,
+            "seconds": 0.0736696659878362
+          },
+          {
+            "messages": 2,
+            "tools": 1211,
+            "tokens": 87342,
+            "seconds": 0.07118945897673257
+          },
+          {
+            "messages": 2,
+            "tools": 1210,
+            "tokens": 90458,
+            "seconds": 0.07365154198487289
+          },
+          {
+            "messages": 2,
+            "tools": 1210,
+            "tokens": 87270,
+            "seconds": 0.07225512500735931
+          },
+          {
+            "messages": 2,
+            "tools": 1209,
+            "tokens": 90420,
+            "seconds": 0.0733909159898758
+          },
+          {
+            "messages": 2,
+            "tools": 1209,
+            "tokens": 87232,
+            "seconds": 0.07656216699979268
+          },
+          {
+            "messages": 2,
+            "tools": 1208,
+            "tokens": 90320,
+            "seconds": 0.08022791601251811
+          },
+          {
+            "messages": 2,
+            "tools": 1208,
+            "tokens": 87132,
+            "seconds": 0.07569054199848324
+          },
+          {
+            "messages": 2,
+            "tools": 1207,
+            "tokens": 90235,
+            "seconds": 0.07620400001178496
+          },
+          {
+            "messages": 2,
+            "tools": 1207,
+            "tokens": 87047,
+            "seconds": 0.07078570901649073
+          },
+          {
+            "messages": 2,
+            "tools": 1206,
+            "tokens": 90191,
+            "seconds": 0.07203912499244325
+          },
+          {
+            "messages": 2,
+            "tools": 1206,
+            "tokens": 87003,
+            "seconds": 0.06854808298521675
+          },
+          {
+            "messages": 2,
+            "tools": 1205,
+            "tokens": 90135,
+            "seconds": 0.07331675000023097
+          },
+          {
+            "messages": 2,
+            "tools": 1205,
+            "tokens": 86947,
+            "seconds": 0.07375099998898804
+          },
+          {
+            "messages": 2,
+            "tools": 1204,
+            "tokens": 90053,
+            "seconds": 0.0729067079955712
+          },
+          {
+            "messages": 2,
+            "tools": 1204,
+            "tokens": 86865,
+            "seconds": 0.07045833300799131
+          },
+          {
+            "messages": 2,
+            "tools": 1203,
+            "tokens": 89991,
+            "seconds": 0.07287050000741147
+          },
+          {
+            "messages": 2,
+            "tools": 1203,
+            "tokens": 86803,
+            "seconds": 0.07050874998094514
+          },
+          {
+            "messages": 2,
+            "tools": 1202,
+            "tokens": 89920,
+            "seconds": 0.0727748750068713
+          },
+          {
+            "messages": 2,
+            "tools": 1202,
+            "tokens": 86732,
+            "seconds": 0.0691416249901522
+          },
+          {
+            "messages": 2,
+            "tools": 1201,
+            "tokens": 89881,
+            "seconds": 0.07340070800273679
+          },
+          {
+            "messages": 2,
+            "tools": 1201,
+            "tokens": 86693,
+            "seconds": 0.06911529100034386
+          },
+          {
+            "messages": 2,
+            "tools": 1200,
+            "tokens": 89811,
+            "seconds": 0.07403704200987704
+          },
+          {
+            "messages": 2,
+            "tools": 1200,
+            "tokens": 86623,
+            "seconds": 0.07266766700195149
+          },
+          {
+            "messages": 2,
+            "tools": 1199,
+            "tokens": 89702,
+            "seconds": 0.07379329201648943
+          },
+          {
+            "messages": 2,
+            "tools": 1199,
+            "tokens": 86514,
+            "seconds": 0.0706993330095429
+          },
+          {
+            "messages": 2,
+            "tools": 1198,
+            "tokens": 89646,
+            "seconds": 0.07352337500196882
+          },
+          {
+            "messages": 2,
+            "tools": 1198,
+            "tokens": 86458,
+            "seconds": 0.06971920901560225
+          },
+          {
+            "messages": 2,
+            "tools": 1197,
+            "tokens": 89534,
+            "seconds": 0.07052937499247491
+          },
+          {
+            "messages": 2,
+            "tools": 1197,
+            "tokens": 86346,
+            "seconds": 0.07067304098745808
+          },
+          {
+            "messages": 2,
+            "tools": 1196,
+            "tokens": 89477,
+            "seconds": 0.07231112499721348
+          },
+          {
+            "messages": 2,
+            "tools": 1196,
+            "tokens": 86289,
+            "seconds": 0.06928570900345221
+          },
+          {
+            "messages": 2,
+            "tools": 1195,
+            "tokens": 89335,
+            "seconds": 0.07249720799154602
+          },
+          {
+            "messages": 2,
+            "tools": 1195,
+            "tokens": 86147,
+            "seconds": 0.0676345000101719
+          },
+          {
+            "messages": 2,
+            "tools": 1194,
+            "tokens": 89281,
+            "seconds": 0.07386733297607861
+          },
+          {
+            "messages": 2,
+            "tools": 1194,
+            "tokens": 86093,
+            "seconds": 0.07112549999146722
+          },
+          {
+            "messages": 2,
+            "tools": 1193,
+            "tokens": 89212,
+            "seconds": 0.07224212499568239
+          },
+          {
+            "messages": 2,
+            "tools": 1193,
+            "tokens": 86024,
+            "seconds": 0.06916087502031587
+          },
+          {
+            "messages": 2,
+            "tools": 1192,
+            "tokens": 89155,
+            "seconds": 0.07407929099281318
+          },
+          {
+            "messages": 2,
+            "tools": 1192,
+            "tokens": 85967,
+            "seconds": 0.07510733400704339
+          },
+          {
+            "messages": 2,
+            "tools": 1191,
+            "tokens": 89111,
+            "seconds": 0.07390524999937043
+          },
+          {
+            "messages": 2,
+            "tools": 1191,
+            "tokens": 85923,
+            "seconds": 0.07033433299511671
+          },
+          {
+            "messages": 2,
+            "tools": 1190,
+            "tokens": 89045,
+            "seconds": 0.07377179199829698
+          },
+          {
+            "messages": 2,
+            "tools": 1190,
+            "tokens": 85857,
+            "seconds": 0.068516917002853
+          },
+          {
+            "messages": 2,
+            "tools": 1189,
+            "tokens": 88947,
+            "seconds": 0.07053383401944302
+          },
+          {
+            "messages": 2,
+            "tools": 1189,
+            "tokens": 85759,
+            "seconds": 0.07088112502242438
+          },
+          {
+            "messages": 2,
+            "tools": 1188,
+            "tokens": 88896,
+            "seconds": 0.072929459012812
+          },
+          {
+            "messages": 2,
+            "tools": 1188,
+            "tokens": 85708,
+            "seconds": 0.06982841598801315
+          },
+          {
+            "messages": 2,
+            "tools": 1187,
+            "tokens": 88835,
+            "seconds": 0.0723346250015311
+          },
+          {
+            "messages": 2,
+            "tools": 1187,
+            "tokens": 85647,
+            "seconds": 0.06867937499191612
+          },
+          {
+            "messages": 2,
+            "tools": 1186,
+            "tokens": 88777,
+            "seconds": 0.0723037919960916
+          },
+          {
+            "messages": 2,
+            "tools": 1186,
+            "tokens": 85589,
+            "seconds": 0.06717470800504088
+          },
+          {
+            "messages": 2,
+            "tools": 1185,
+            "tokens": 88702,
+            "seconds": 0.06952779099810869
+          },
+          {
+            "messages": 2,
+            "tools": 1185,
+            "tokens": 85514,
+            "seconds": 0.07000229199184105
+          },
+          {
+            "messages": 2,
+            "tools": 1184,
+            "tokens": 88645,
+            "seconds": 0.07088933297200128
+          },
+          {
+            "messages": 2,
+            "tools": 1184,
+            "tokens": 85457,
+            "seconds": 0.06765591699513607
+          },
+          {
+            "messages": 2,
+            "tools": 1183,
+            "tokens": 88585,
+            "seconds": 0.07260033398051746
+          },
+          {
+            "messages": 2,
+            "tools": 1183,
+            "tokens": 85397,
+            "seconds": 0.06919974999618717
+          },
+          {
+            "messages": 2,
+            "tools": 1182,
+            "tokens": 88490,
+            "seconds": 0.06972154197865166
+          },
+          {
+            "messages": 2,
+            "tools": 1182,
+            "tokens": 85302,
+            "seconds": 0.06916341700707562
+          },
+          {
+            "messages": 2,
+            "tools": 1181,
+            "tokens": 88415,
+            "seconds": 0.0732852500223089
+          },
+          {
+            "messages": 2,
+            "tools": 1181,
+            "tokens": 85227,
+            "seconds": 0.07095495800604112
+          },
+          {
+            "messages": 2,
+            "tools": 1180,
+            "tokens": 88375,
+            "seconds": 0.07305558401276357
+          },
+          {
+            "messages": 2,
+            "tools": 1180,
+            "tokens": 85187,
+            "seconds": 0.06903820802108385
+          },
+          {
+            "messages": 2,
+            "tools": 1179,
+            "tokens": 88314,
+            "seconds": 0.07152258299174719
+          },
+          {
+            "messages": 2,
+            "tools": 1179,
+            "tokens": 85126,
+            "seconds": 0.06918200000654906
+          },
+          {
+            "messages": 2,
+            "tools": 1178,
+            "tokens": 88215,
+            "seconds": 0.07207695799297653
+          },
+          {
+            "messages": 2,
+            "tools": 1178,
+            "tokens": 85027,
+            "seconds": 0.0688880420057103
+          },
+          {
+            "messages": 2,
+            "tools": 1177,
+            "tokens": 88148,
+            "seconds": 0.0720947090012487
+          },
+          {
+            "messages": 2,
+            "tools": 1177,
+            "tokens": 84960,
+            "seconds": 0.06992116599576548
+          },
+          {
+            "messages": 2,
+            "tools": 1176,
+            "tokens": 88064,
+            "seconds": 0.07055045801098458
+          },
+          {
+            "messages": 2,
+            "tools": 1176,
+            "tokens": 84876,
+            "seconds": 0.06875187499099411
+          },
+          {
+            "messages": 2,
+            "tools": 1175,
+            "tokens": 88001,
+            "seconds": 0.07459695800207555
+          },
+          {
+            "messages": 2,
+            "tools": 1175,
+            "tokens": 84813,
+            "seconds": 0.06642929202644154
+          },
+          {
+            "messages": 2,
+            "tools": 1174,
+            "tokens": 87901,
+            "seconds": 0.07119329101988114
+          },
+          {
+            "messages": 2,
+            "tools": 1174,
+            "tokens": 84713,
+            "seconds": 0.0676363329985179
+          },
+          {
+            "messages": 2,
+            "tools": 1173,
+            "tokens": 87811,
+            "seconds": 0.07114383298903704
+          },
+          {
+            "messages": 2,
+            "tools": 1173,
+            "tokens": 84623,
+            "seconds": 0.0679719999898225
+          },
+          {
+            "messages": 2,
+            "tools": 1172,
+            "tokens": 87719,
+            "seconds": 0.06866291700862348
+          },
+          {
+            "messages": 2,
+            "tools": 1172,
+            "tokens": 84531,
+            "seconds": 0.06786812498467043
+          },
+          {
+            "messages": 2,
+            "tools": 1171,
+            "tokens": 87615,
+            "seconds": 0.07075424998765811
+          },
+          {
+            "messages": 2,
+            "tools": 1171,
+            "tokens": 84427,
+            "seconds": 0.06870379101019353
+          },
+          {
+            "messages": 2,
+            "tools": 1170,
+            "tokens": 87552,
+            "seconds": 0.0698277089977637
+          },
+          {
+            "messages": 2,
+            "tools": 1170,
+            "tokens": 84364,
+            "seconds": 0.06814683301490732
+          },
+          {
+            "messages": 2,
+            "tools": 1169,
+            "tokens": 87511,
+            "seconds": 0.0732303750119172
+          },
+          {
+            "messages": 2,
+            "tools": 1169,
+            "tokens": 84323,
+            "seconds": 0.06984266699873842
+          },
+          {
+            "messages": 2,
+            "tools": 1168,
+            "tokens": 87448,
+            "seconds": 0.07165895900106989
+          },
+          {
+            "messages": 2,
+            "tools": 1168,
+            "tokens": 84260,
+            "seconds": 0.06874429198796861
+          },
+          {
+            "messages": 2,
+            "tools": 1167,
+            "tokens": 87373,
+            "seconds": 0.06983745799516328
+          },
+          {
+            "messages": 2,
+            "tools": 1167,
+            "tokens": 84185,
+            "seconds": 0.06912875000853091
+          },
+          {
+            "messages": 2,
+            "tools": 1166,
+            "tokens": 87331,
+            "seconds": 0.07135974999982864
+          },
+          {
+            "messages": 2,
+            "tools": 1166,
+            "tokens": 84143,
+            "seconds": 0.06844391601043753
+          },
+          {
+            "messages": 2,
+            "tools": 1165,
+            "tokens": 87247,
+            "seconds": 0.07078412501141429
+          },
+          {
+            "messages": 2,
+            "tools": 1165,
+            "tokens": 84059,
+            "seconds": 0.06890620800550096
+          },
+          {
+            "messages": 2,
+            "tools": 1164,
+            "tokens": 87204,
+            "seconds": 0.07234866698854603
+          },
+          {
+            "messages": 2,
+            "tools": 1164,
+            "tokens": 84016,
+            "seconds": 0.0691469169978518
+          },
+          {
+            "messages": 2,
+            "tools": 1163,
+            "tokens": 87139,
+            "seconds": 0.0709310420206748
+          },
+          {
+            "messages": 2,
+            "tools": 1163,
+            "tokens": 83951,
+            "seconds": 0.06745304202195257
+          },
+          {
+            "messages": 2,
+            "tools": 1162,
+            "tokens": 87032,
+            "seconds": 0.07248083298327401
+          },
+          {
+            "messages": 2,
+            "tools": 1162,
+            "tokens": 83844,
+            "seconds": 0.0659977089962922
+          },
+          {
+            "messages": 2,
+            "tools": 1161,
+            "tokens": 86966,
+            "seconds": 0.07070595800178126
+          },
+          {
+            "messages": 2,
+            "tools": 1161,
+            "tokens": 83778,
+            "seconds": 0.06851466599619016
+          },
+          {
+            "messages": 2,
+            "tools": 1160,
+            "tokens": 86827,
+            "seconds": 0.06766541698016226
+          },
+          {
+            "messages": 2,
+            "tools": 1160,
+            "tokens": 83639,
+            "seconds": 0.06837125000311062
+          },
+          {
+            "messages": 2,
+            "tools": 1159,
+            "tokens": 86778,
+            "seconds": 0.07158320801681839
+          },
+          {
+            "messages": 2,
+            "tools": 1159,
+            "tokens": 83590,
+            "seconds": 0.06584129101247527
+          },
+          {
+            "messages": 2,
+            "tools": 1158,
+            "tokens": 86715,
+            "seconds": 0.07089329199516214
+          },
+          {
+            "messages": 2,
+            "tools": 1158,
+            "tokens": 83527,
+            "seconds": 0.0661174580163788
+          },
+          {
+            "messages": 2,
+            "tools": 1157,
+            "tokens": 86623,
+            "seconds": 0.06903695801156573
+          },
+          {
+            "messages": 2,
+            "tools": 1157,
+            "tokens": 83435,
+            "seconds": 0.06909279199317098
+          },
+          {
+            "messages": 2,
+            "tools": 1156,
+            "tokens": 86560,
+            "seconds": 0.07086662499932572
+          },
+          {
+            "messages": 2,
+            "tools": 1156,
+            "tokens": 83372,
+            "seconds": 0.06761791699682362
+          },
+          {
+            "messages": 2,
+            "tools": 1155,
+            "tokens": 86496,
+            "seconds": 0.06954562501050532
+          },
+          {
+            "messages": 2,
+            "tools": 1155,
+            "tokens": 83308,
+            "seconds": 0.06838591699488461
+          },
+          {
+            "messages": 2,
+            "tools": 1154,
+            "tokens": 86444,
+            "seconds": 0.07089775000349618
+          },
+          {
+            "messages": 2,
+            "tools": 1154,
+            "tokens": 83256,
+            "seconds": 0.06857341600698419
+          },
+          {
+            "messages": 2,
+            "tools": 1153,
+            "tokens": 86379,
+            "seconds": 0.07098454199149273
+          },
+          {
+            "messages": 2,
+            "tools": 1153,
+            "tokens": 83191,
+            "seconds": 0.06735512500745244
+          },
+          {
+            "messages": 2,
+            "tools": 1152,
+            "tokens": 86296,
+            "seconds": 0.07023737498093396
+          },
+          {
+            "messages": 2,
+            "tools": 1152,
+            "tokens": 83108,
+            "seconds": 0.06793074999586679
+          },
+          {
+            "messages": 2,
+            "tools": 1151,
+            "tokens": 86244,
+            "seconds": 0.06948729199939407
+          },
+          {
+            "messages": 2,
+            "tools": 1151,
+            "tokens": 83056,
+            "seconds": 0.06794837498455308
+          },
+          {
+            "messages": 2,
+            "tools": 1150,
+            "tokens": 86164,
+            "seconds": 0.0709119999955874
+          },
+          {
+            "messages": 2,
+            "tools": 1150,
+            "tokens": 82976,
+            "seconds": 0.06903687500744127
+          },
+          {
+            "messages": 2,
+            "tools": 1149,
+            "tokens": 86114,
+            "seconds": 0.06914499998674728
+          },
+          {
+            "messages": 2,
+            "tools": 1149,
+            "tokens": 82926,
+            "seconds": 0.06791974999941885
+          },
+          {
+            "messages": 2,
+            "tools": 1148,
+            "tokens": 86035,
+            "seconds": 0.06823737500235438
+          },
+          {
+            "messages": 2,
+            "tools": 1148,
+            "tokens": 82847,
+            "seconds": 0.0654680419829674
+          },
+          {
+            "messages": 2,
+            "tools": 1147,
+            "tokens": 85968,
+            "seconds": 0.06929345801472664
+          },
+          {
+            "messages": 2,
+            "tools": 1147,
+            "tokens": 82780,
+            "seconds": 0.06432241699076258
+          },
+          {
+            "messages": 2,
+            "tools": 1146,
+            "tokens": 85929,
+            "seconds": 0.0672527500137221
+          },
+          {
+            "messages": 2,
+            "tools": 1146,
+            "tokens": 82741,
+            "seconds": 0.06550254201283678
+          },
+          {
+            "messages": 2,
+            "tools": 1145,
+            "tokens": 85854,
+            "seconds": 0.07069904200034216
+          },
+          {
+            "messages": 2,
+            "tools": 1145,
+            "tokens": 82666,
+            "seconds": 0.06616616598330438
+          },
+          {
+            "messages": 2,
+            "tools": 1144,
+            "tokens": 85774,
+            "seconds": 0.06956087498110719
+          },
+          {
+            "messages": 2,
+            "tools": 1144,
+            "tokens": 82586,
+            "seconds": 0.06817979199695401
+          },
+          {
+            "messages": 2,
+            "tools": 1143,
+            "tokens": 85724,
+            "seconds": 0.0697961249970831
+          },
+          {
+            "messages": 2,
+            "tools": 1143,
+            "tokens": 82536,
+            "seconds": 0.06766483400133438
+          },
+          {
+            "messages": 2,
+            "tools": 1142,
+            "tokens": 85664,
+            "seconds": 0.06986270900233649
+          }
+        ],
+        "c_context_truncations": []
+      }
+    ],
+    "context_dropped": [],
+    "parent_audit": {
+      "network_attempts": [],
+      "forbidden_writes": [],
+      "state_opens": [
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        }
+      ]
+    },
+    "imported_source_sha256": {
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+      "scripts/submission_runtime.py": "4ebf3493eccc671e66b967b0808d6a66d95110e23a82431de7cead582de58c5f",
+      "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+      "scripts/submission_entrypoint.py": "40e8ba0bfcc937f6a8d1d6f666f57abcdb0bc6573b237040740ac3fad949c07b",
+      "scripts/v20_train_core.py": "fd5c35fad5493af9628ca0a6824fb3f7b486bcc18e4c6d79ba0313282bb5ec44",
+      "scripts/v20_g0_cuda.py": "cd5cd48fb0453ce9926c71de75f8e209ed7950f184a60a257bfe7580f21dcea1",
+      "scripts/v20_g1_evaluate.py": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scripts/v21_release.py": "4f981d42f9d9e79adfd73dcebcb81694fcc258c5bd5387a3db13fb32e3fed1fe",
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v21_offline_guard.py": "0f1292879b0435daf3c053f2863e5120367b8f275003ed53a2ccb401c4db903d"
+    },
+    "critical_source_sha256": {
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v22_release_guideline.py": "41036f730e1581fa49eb48e95c1a573079a4c828d910c63bf55539536d25f178",
+      "scripts/v24_release_collect.py": "e24a129d8d191c4733383dfe5e83777e605750479bd1f69d7f148fdce6fd704e",
+      "scripts/v24_release_audio.py": "88f142051a86dcf5ce94d09f138f725e983bd29438bfe14b17b60a8d7e0f9c2c",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "scripts/v24_release_seal.py": "ad51a57d48dd9481e3920a8f84c529af1c5b6995b24df31cded15501e01bc71c",
+      "scripts/v24_release_rehearsal.py": "b266f9d9d457a46c372f4e314c6f17830996c080eab7ffb87a302500f03a2c08",
+      "scripts/v22_release_build.py": "5aa9f562947e1ecc1b1a6996474585db7ac72d07d6bb1fc272bcdd0dbc73c64e",
+      "scripts/v24_release_worker.py": "bb33e7b844ce4acfdf0d47f8cce9b1b20387dffa9ae49f070f7312697ec98c2b",
+      "scripts/v22_release_seal.py": "075709c3b525aafc5c803c423e4331703ffee0dc2aef8764fe6805e6aad4654a",
+      "scripts/v24_release_parity.py": "e9aa8c3d8047cbf24368a5506e86f4b3f7d9e3bfc8bb0d450764676291a4ae0d",
+      "scripts/v24_release_context.py": "551c1e85e34056af609b5298ae2026ba2f71b29a1a845e425284633521509d6d",
+      "scripts/v22_release_prepare.py": "497327bd219915143270fb13e46b6fc305ef76dd9608ed43773e54ce642a4767",
+      "scripts/v22_release_qualify.py": "5c46870c090bf4243c980c4cb704edab91125578bff6494e396454b1014666cd",
+      "scripts/v22_release_selected_asr.py": "e8272a3c27c881007ea99b420226ed7fb83fbfd81e0f95ae6478ede873d3ffc0",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "scripts/v24_release_prepare.py": "55bb053d296ab02e0492655a0b01dcf77fabe0c9f062ba1a2926c399c8646026",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_reproduction.py": "d49df2cdff3b9aa5c4efea6bdce4b75495292cdf6193fc6be2ed4f2903694e55",
+      "src/lifemate/conditional_branch.py": "0071f59a5a3f45e2fc9e57d250abb2abad5bb43e5ba0208d374d07cfe70ad72c",
+      "src/lifemate/tool_filter.py": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+      "src/lifemate/calendar_reference.py": "45345acb7e3963a263dd844001edcbe87c8ed03b299b7d439c6967b1e866f71a",
+      "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "src/lifemate/appliance_delay.py": "872cbc210390e684a923530d4aeadce70cff898fcaabce9c396a0101f6f7ab9a",
+      "src/lifemate/empty_read_feedback.py": "2876c070206bb63ab95d6af11a9f1b87be86558cadbf7238450e61d5d2367a8d",
+      "src/lifemate/environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+      "src/lifemate/appliance_ambiguity.py": "c56f883d77f16229fe56bdec7d442b8d3b1f44ed2e5991800092cb28f8f86328",
+      "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+      "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/contact_ambiguity.py": "d9cf2598bfec06fe865cd2823d4cd6a45d47eae14f4e54a3bd54ff022885e68e",
+      "src/lifemate/failed_action_recheck.py": "d45b723ffa4c6857c5e78aa3055957434499eed7cd4338b8251c7c6824d1dbf9",
+      "src/lifemate/argument_repair.py": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/payment_source.py": "a03a123d3b2ed67145cd6eeffaceeab00607e842620cea09bc11d4b5dd8e3349",
+      "src/lifemate/referent_grounding.py": "15aba0cb37a1753a96f82f0d659ca9ab9ed3871f7900063786c730298865675c",
+      "src/lifemate/request_revision.py": "030992b2d9b74ee2789a695b87fbf0b208ba45e3217f0c76b65c3d51c7514ec4",
+      "src/lifemate/native_agent.py": "fe3a38814f14c0a2783065ddcfa5b1efbaf594293d7e5e4b03d0fc54c30503e4",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/light_exception.py": "bbd469cc44591610a68b56ce56fbaed91beeb22b64291fbbeec161db97c76a5b",
+      "src/lifemate/price_comparison.py": "5175456e4cfa67cd185e70d3661ef8e3780051807383b761c3198225dd8b6994",
+      "src/lifemate/cli.py": "b12756bacc97c3fcc4dfbe90edf51e678a97539c5c60dc31b01535c2da2eb330",
+      "src/lifemate/pipeline.py": "29e772ad566d753677dc9114f83e2d4ca09a7b4881726078ae4f51290923fc1a",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "src/lifemate/fewshot.py": "cd9be753893e302145608757fea6b22d864d68152adfe340c1ca9b2d690d40bf",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/visible_grounding.py": "a03dd57f63d489247c4e1a5c0dd95ab702c2b87eed7658bb679984193a4f2930",
+      "src/lifemate/phone_digits.py": "3ce74d3f7d882838881ab167e31158986f9476fdce6800224d116c7de92bb749",
+      "src/lifemate/rationale.py": "b449a308c7bed406109ecdc672855e7d3f5a2a360bcfee354e328d707f9701c7",
+      "src/lifemate/requested_optional.py": "5cac5be3f893e5018abca92e0be60dff49a60ce0a5743225ea81c3e8be6079fa",
+      "src/lifemate/partial_capability.py": "5f72c99abeccb1e1d7851fbcde2f314b31765e629bf8161db563e4147e562d85",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/completion_recheck.py": "43231f698e39b30baec85a7c6876319e519e16990c63743c3029d28c9820929f",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164"
+    },
+    "peak_rss_bytes": 56852480,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case catalog-large --context outputs/release/v22-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --source outputs/../.worktrees/ship --tokenizer outputs/../models/qwen3-4b-instruct-2507-mlx-4bit --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/native-tokenizer-20261114-1500/catalog-large/fixture.json",
+    "pass": false
+  }
+]

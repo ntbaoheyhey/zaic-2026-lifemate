@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-11T02:42:47.464401+07:00",
+  "decision": "This can change the G0 verdict interpretation: distinguish fit failure, bounded training and incomplete evaluation; preserve fixed95/85 gates.",
+  "source": "scripts/v20_g0_worker.py; scripts/v20_g0_cuda.py",
+  "training_seconds_formula": "min(3000, hard_deadline - setup_elapsed -1800);stop90s before training allocation",
+  "evaluation_reserved_seconds": 1800,
+  "optimizer_schedule_total_updates": 1500,
+  "checkpoint_policy": "Save final adapter after bounded training;do not discard skipped updates.",
+  "measured_training_speed": null,
+  "interpretation": "Do not infer completed epochs,fit or usable G1 throughput from elapsed wall time. Collect training.json,steps and both eval shards;score complete panels only. Incomplete panels remain incomplete."
+}

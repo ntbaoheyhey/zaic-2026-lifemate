@@ -1,0 +1,33 @@
+test_rejects_mismatched_base_settings_or_nested_mixture (test_v23_soup.SoupContractTests.test_rejects_mismatched_base_settings_or_nested_mixture) ... ok
+test_attach_adapter_checks_both_parents_and_keeps_i10_cache (test_v23_soup.SoupNumericalTests.test_attach_adapter_checks_both_parents_and_keeps_i10_cache) ... W1114 08:34:53.663000 22497 torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+/Users/bao/Documents/ChatGPT/zaic/work/v23a/soup-test-deps/peft/tuners/tuners_utils.py:1463: UserWarning: Model has `tie_word_embeddings=True` and a tied layer is part of the adapter, but `ensure_weight_tying` is not set to True. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. Check the discussion here: https://github.com/huggingface/peft/issues/2777
+  warnings.warn(msg)
+/Users/bao/Documents/ChatGPT/zaic/work/v23a/soup-test-deps/peft/utils/save_and_load.py:296: UserWarning: Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.
+  warnings.warn("Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.")
+ok
+test_matches_full_merged_average_including_logits_and_bounded_chunks (test_v23_soup.SoupNumericalTests.test_matches_full_merged_average_including_logits_and_bounded_chunks) ... ok
+test_module_mismatch_fails_before_changing_base_weights (test_v23_soup.SoupNumericalTests.test_module_mismatch_fails_before_changing_base_weights) ... ok
+test_changed_alpha_source_or_partial_sidecar_cannot_authorize_public (test_v208_public.G1PublicTests.test_changed_alpha_source_or_partial_sidecar_cannot_authorize_public) ... ok
+test_f1_audio_gate_reaches_public_without_claiming_h150_or_g1 (test_v208_public.G1PublicTests.test_f1_audio_gate_reaches_public_without_claiming_h150_or_g1) ... ok
+test_failed_gate_precedes_every_public_input_read (test_v208_public.G1PublicTests.test_failed_gate_precedes_every_public_input_read) ... ok
+test_ordinal_input_and_runtime_reuse_exact_audio_factory (test_v208_public.G1PublicTests.test_ordinal_input_and_runtime_reuse_exact_audio_factory) ... ok
+test_reference_preserves_gates_and_omits_per_sample_evidence (test_v208_public.G1PublicTests.test_reference_preserves_gates_and_omits_per_sample_evidence) ... ok
+test_archive_extracts_exact_files_and_rejects_escape_before_writing (test_v208_public_worker.PublicWorkerTests.test_archive_extracts_exact_files_and_rejects_escape_before_writing) ... ok
+test_freeze_restores_measured_code_after_training_source_advances (test_v208_public_worker.PublicWorkerTests.test_freeze_restores_measured_code_after_training_source_advances) ... ok
+test_notebook_runs_only_the_exact_private_plan_and_worker_under_cap (test_v208_public_worker.PublicWorkerTests.test_notebook_runs_only_the_exact_private_plan_and_worker_under_cap) ... ok
+test_public_keeps_measured_asr_metadata_when_mount_has_original_config (test_v208_public_worker.PublicWorkerTests.test_public_keeps_measured_asr_metadata_when_mount_has_original_config) ... ok
+test_training_data_mutation_and_over_budget_plans_are_rejected (test_v208_public_worker.PublicWorkerTests.test_training_data_mutation_and_over_budget_plans_are_rejected) ... ok
+test_archive_and_expanded_upload_produce_identical_pinned_files (test_v208_public_mount.PublicMountTests.test_archive_and_expanded_upload_produce_identical_pinned_files) ... ok
+test_modified_missing_or_unbound_expanded_data_is_rejected (test_v208_public_mount.PublicMountTests.test_modified_missing_or_unbound_expanded_data_is_rejected) ... ok
+test_rehashed_escaping_manifest_is_rejected (test_v208_public_mount.PublicMountTests.test_rehashed_escaping_manifest_is_rejected) ... ok
+test_kit_pass_releases_all_empty_timeout_file_and_mismatch_never_reaches_kit (test_v22_public.V22PublicTests.test_kit_pass_releases_all_empty_timeout_file_and_mismatch_never_reaches_kit) ... ok
+test_public_needs_no_dev_score_but_keeps_checkpoint_identity (test_v22_public.V22PublicTests.test_public_needs_no_dev_score_but_keeps_checkpoint_identity) ... ok
+test_runtime_uses_batched_asr_and_fifty_second_controller_and_watchdog (test_v22_public.V22PublicTests.test_runtime_uses_batched_asr_and_fifty_second_controller_and_watchdog) ... ok
+test_soup_runtime_checks_both_checkpoints_and_requires_second_mount (test_v22_public.V22PublicTests.test_soup_runtime_checks_both_checkpoints_and_requires_second_mount) ... ok
+test_worker_cannot_mislabel_legacy_authorization_as_v22 (test_v22_public.V22PublicTests.test_worker_cannot_mislabel_legacy_authorization_as_v22) ... ok
+test_scaled_merged_cache_preserves_logits_and_sample_isolation (test_v20_g1_transform.G1TransformTests.test_scaled_merged_cache_preserves_logits_and_sample_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 3.092s
+
+OK

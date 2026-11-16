@@ -1,0 +1,10 @@
+{
+  "time": "2026-11-11T18:44:16.034764+07:00",
+  "decision": "retain active trainer;no new loss/resume repair",
+  "observations": {
+    "assistant_only_logits": "scripts/v20_g0_cuda.py assistant_logits indexes only causal assistant-target positions",
+    "optimizer_resume": "restores Adam/scaler/update counters and CPU/CUDA RNG before next epoch",
+    "LR_schedule": "uses restored successful updates across full recipe epochs"
+  },
+  "measured_speed_gain": false
+}

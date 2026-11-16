@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-12T06:57:33.543688+07:00",
+  "status": "CONDITIONAL_S3_EPOCH_HANDOFF",
+  "actual_epoch_complete": false,
+  "actual_evaluation_prepared": false,
+  "retained_gold": 20,
+  "new_gold": 130,
+  "audio": 152,
+  "arm_cap_hours": 8,
+  "reference_first_800_training_seconds": 10004.856208896,
+  "reference_segment_outside_training_seconds": 644.4887911040023,
+  "reference_gold100_mean_seconds": 18.381699453140005,
+  "forecast_epoch_one_with_evaluation_hours": 6.463764622377236,
+  "forecast_remaining_after_epoch_one_hours": 1.536235377622764,
+  "forecast_additional_complete_epoch_and_evaluation_hours": 6.463764622377236,
+  "next_step": "Collect and score the actual S3 segment. Only after complete CONTINUE,run prepare_actual.py once,then existing guard/launch.py on an actually idle account. Retain measured20outputs,run only130gold+152audio,score with v2010_epoch.score and parent_collected.",
+  "decision": "Full clean evaluation takes priority. Do not infer a second-epoch launch from continuation_eligible alone;use measured remaining budget and actual full-epoch throughput. This forecast does not change any numerical guard or gate.",
+  "limitations": [
+    "Forecast extrapolates first800source costs to remaining482;lengths and startup can differ.",
+    "Evaluation forecast uses retained I15 latency on another checkpoint and adds30gold samples;it is not a measured S3 runtime.",
+    "No new model inference,tests,source rendering or public inputs."
+  ],
+  "input_pins": {
+    "outputs/handoff/v20/s3-seg01-r02-verdict/report.json": "503a8d48dfee5a5b582ea9b273128636f72fdc2554412032c1baf5a4d654fc5d",
+    "outputs/kaggle/v20-s3-seg01-r02/collected/fit/training.json": "7836a45a3f97a0769cc660ef052bbb707ab5c44c952897112703ac2673a54e7b",
+    "outputs/kaggle/v20-i15-heldout-01/collected/collection.json": "ba8285f19a23d7850e432283c5634f0f5ca7232571d66640617ea2bbe57088f6",
+    "outputs/kaggle/v20-i15-heldout-01/collected/H150.traces.jsonl": "cb97686fa66fc3c01910ddac97bee17aeb573c7caf7bca5b031cded7756a2858",
+    "work/v2010-s3-epoch/runtime-readiness.json": "b042958d3f8a5b96524c2ea85f48d0cc64c5b724d003e93a72ddaaa16bf2aec1",
+    "work/v2010-s3-epoch/prepare_actual.py": "7b9da77b6dbf0992029757a4fe5a479689e51a0f20f0e2715937e9e71c2e95cd"
+  }
+}

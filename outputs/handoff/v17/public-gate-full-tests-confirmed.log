@@ -1,0 +1,78 @@
+...................E.................E...E.....................................................................................................................................................................{"role": "model", "verified_files": 0}
+{"package_sealed": true, "template_sha256": "c4d2935400c5c3d77f17af96207009bafff887d7511a12dfa2d3f3a51474a2f6"}
+.......................................................{"package_sealed": true, "template_sha256": "3f684c0a0771fd6ad0d69e07d8a3a278c1a865c293a89bc4d091169316c2a1dc"}
+..........................................usage: python -m unittest [-h]
+                          {split,infer,evaluate,transcribe,asr-evaluate} ...
+python -m unittest: error: --current-read-prompt supports --controller native only
+......./opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 82383 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....................{"id": "one", "calls": 1, "reason": "final_text"}
+.{"index": 1, "id": "one", "seconds": 0.0}
+..............................................................................................................................................................................................................................................................................{"phase": "smoke20", "arm": "main-e5", "fewshot_token_budget": 2048, "samples": 20, "timeouts": 0, "execution_errors": 0}
+{"phase": "smoke20", "arm": "main-fs0", "fewshot_token_budget": 0, "samples": 20, "timeouts": 0, "execution_errors": 0}
+{"phase": "audio152", "arm": "main-e5", "fewshot_token_budget": 2048, "samples": 152, "timeouts": 0, "execution_errors": 0}
+{"phase": "audio152", "arm": "main-fs0", "fewshot_token_budget": 0, "samples": 152, "timeouts": 0, "execution_errors": 0}
+....................................................................../Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/bao/Downloads/train+public_test/train/train_tools_catalog.json' mode='r' encoding='utf-8'>
+  catalog = json.load(open(cp, encoding="utf-8")) if cp.is_file() else None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/bao/Downloads/train+public_test/train/train_environment/train_1050/state.json' mode='r' encoding='utf-8'>
+  return Session(question_id, json.load(open(state_path, encoding="utf-8")), catalog)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............sssss.ss.............................................................{"step": 1, "loss": 1.340537667274475, "tokens": 2, "lr": 0.0001}
+{"step": 2, "loss": 1.3402087688446045, "tokens": 2, "lr": 0.0001}
+.............................................................................................................................................................................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+........................................................................................................................................................................................................................................sss......................................................................................................................................................sssssssssssss.............................................................
+======================================================================
+ERROR: test_artifact_copy (unittest.loader._FailedTest.test_artifact_copy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_artifact_copy
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_artifact_copy.py", line 8, in <module>
+    import artifact_copy
+ModuleNotFoundError: No module named 'artifact_copy'
+
+
+======================================================================
+ERROR: test_asr_adapter_targets (unittest.loader._FailedTest.test_asr_adapter_targets)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_asr_adapter_targets
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_asr_adapter_targets.py", line 3, in <module>
+    from asr_cuda_eval import adapter_targets_match
+ModuleNotFoundError: No module named 'asr_cuda_eval'
+
+
+======================================================================
+ERROR: test_asr_continuation (unittest.loader._FailedTest.test_asr_continuation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_asr_continuation
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/tests/test_asr_continuation.py", line 6, in <module>
+    from kaggle_inputs import verify_files
+ModuleNotFoundError: No module named 'kaggle_inputs'
+
+
+----------------------------------------------------------------------
+Ran 1389 tests in 104.183s
+
+FAILED (errors=3, skipped=23)

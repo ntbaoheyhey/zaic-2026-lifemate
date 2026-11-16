@@ -1,0 +1,21 @@
+{
+  "time": "2026-11-12T04:45:25.102039+07:00",
+  "bounded_read_seconds": 25,
+  "streams": [
+    {
+      "evidence": "work/v2010-live/acc15-stream-log-044348.jsonl",
+      "events": 16,
+      "last_log_seconds": 73.548775736,
+      "setup_download_complete": true,
+      "training_progress_observable": false
+    },
+    {
+      "evidence": "work/v2010-live/acc11-stream-log-044348.jsonl",
+      "events": 18,
+      "last_log_seconds": 145.96978776,
+      "setup_download_complete": true,
+      "training_progress_observable": false
+    }
+  ],
+  "decision": "No stall inferred: worker redirects training/evaluation subprocess logs to output files. Preserve running jobs;use terminal collection for actual progress and quality. The bounded alarm is wrapped by requests.ConnectionError;no job action or repeated stream read needed."
+}

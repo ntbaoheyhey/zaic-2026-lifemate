@@ -1,0 +1,29 @@
+{
+  "time": "2026-11-11T17:54:37.960972+07:00",
+  "source": "F2 epoch4 existing train100 traces",
+  "decision": "Whether sample-local cache deserves a paired quality pilot; no held-out tuning.",
+  "sources": 100,
+  "timeouts": 12,
+  "execution_errors": 0,
+  "observed_generations": 247,
+  "cached_generations": 0,
+  "multi_generation_samples": 84,
+  "prefill_seconds": 1001.3665426570014,
+  "decode_seconds": 641.6738231969994,
+  "total_sample_seconds": 2017.636144533004,
+  "repeated_prefill_seconds": 652.7416311489951,
+  "prefill_share_of_elapsed": 0.4963068020813905,
+  "repeated_prefill_share_of_elapsed": 0.32351801037945654,
+  "median_sample_seconds": 20.140147844499552,
+  "stop_reasons": {
+    "final_text": 72,
+    "hard_timeout": 12,
+    "generation_budget_stop": 11,
+    "ask_missing_info": 5
+  },
+  "limits": [
+    "Timing excludes unrecorded work after hard timeout.",
+    "Repeated prefill is only an upper bound on removable work; new suffixes still require processing.",
+    "Numerical parity, peak memory and full-size quality remain unmeasured."
+  ]
+}

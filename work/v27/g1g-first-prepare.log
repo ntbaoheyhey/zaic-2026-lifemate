@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/prepare-g1g-first.py", line 17, in <module>
+    result = prepare(root, root / 'outputs/handoff/v22/A/g1/public-source-v261',
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v26a_public.py", line 214, in prepare
+    passed_pilot_checkpoint(repo, parent, pilot_score, parent_score)
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v26a_public.py", line 38, in passed_pilot_checkpoint
+    raise ValueError("First-checkpoint public requires its exact passing gate")
+ValueError: First-checkpoint public requires its exact passing gate

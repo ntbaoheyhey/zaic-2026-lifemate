@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-11T02:33:42.576145+07:00",
+  "decision": "This can change G2 data: CPU50 observation-dependent cross-app actions with existing execution/hash/family/manual gates.",
+  "hypothesis": "Output-to-argument dependencies can improve state match; potential>=5 points is unmeasured.",
+  "local_evidence": "compose concatenates independent requests; existing read-ID/history/battery branches remain useful. No frozen-data census.",
+  "pilot": "g2-dependency50-01",
+  "families": [
+    "contacts-to-phone",
+    "contacts-to-sms",
+    "contacts-to-note",
+    "calculator-to-note",
+    "calculator-conditional-note"
+  ],
+  "gpu_hours": 0,
+  "pass_rule": "Clean execution,replay hash,zero frozen-family collision,hash-selected manual>=18/20.",
+  "scope": "Invented train-app fixtures;native actions only;no public inputs.",
+  "scale": "No expansion before acceptance;total<=10000;preserve5095."
+}

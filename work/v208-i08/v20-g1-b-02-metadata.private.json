@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "id": 144360611,
+    "ref": "tnpham1710/zaic26-v20-g1-b-02",
+    "title": "ZAIC26 v20-g1-b-02",
+    "author": "T\u00edn Pham 1710",
+    "slug": "zaic26-v20-g1-b-02",
+    "lastRunTime": "2026-11-08T08:58:10.378Z",
+    "language": "python",
+    "kernelType": "notebook",
+    "isPrivate": true,
+    "enableGpu": true,
+    "enableInternet": true,
+    "datasetDataSources": [
+      "tnpham1710/v20-g1-b-02-input"
+    ],
+    "kernelDataSources": [
+      "thanhthanh0217/notebook-zaic26-v7-b-asr2-epoch-01"
+    ],
+    "enableTpu": false,
+    "currentVersionNumber": 1,
+    "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+    "machineShape": "NvidiaTeslaT4"
+  },
+  "blob": {
+    "source": "{\"cells\":[{\"cell_type\":\"code\",\"execution_count\":null,\"metadata\":{},\"outputs\":[],\"source\":\"import base64,hashlib,json,os,signal,subprocess,sys,time,zlib\\nfrom pathlib import Path\\nstarted=time.monotonic()\\nmatches=[p for p in Path('/kaggle/input').rglob('fit-plan.zlib') if hashlib.sha256(p.read_bytes()).hexdigest()=='de38975063e16b64963b5eb8f43c981b8975cc431f703a9953059f93cd4012b3']\\nif len(matches)!=1:raise ValueError('Require one pinned private fit input')\\npacked=matches[0].read_bytes();worker_bytes=(matches[0].parent/'fit-worker.py').read_bytes()\\n\\nif hashlib.sha256(worker_bytes).hexdigest()!='eebb475aec1e945e76e692747d897a087ce059b3eb1d453c7f878e0bef9e2798':raise ValueError('Worker changed')\\nraw=zlib.decompress(packed)\\nif hashlib.sha256(raw).hexdigest()!='7a20cbdf874d4d700f423728ad00d66605423318c5c32028126e84d443aaa0e4':raise ValueError('Plan changed')\\nplan=Path('/kaggle/working/fit-plan.json');plan.write_bytes(raw)\\nworker=Path('/kaggle/working/fit-worker.py');worker.write_bytes(worker_bytes)\\nprocess=subprocess.Popen([sys.executable,str(worker),'--plan',str(plan)],start_new_session=True)\\ntry:code=process.wait(timeout=max(1,43160-(time.monotonic()-started)))\\nexcept subprocess.TimeoutExpired:\\n os.killpg(process.pid,signal.SIGTERM)\\n try:process.wait(timeout=5)\\n except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait()\\n code=124\\nPath('/kaggle/working/wall-result.json').write_text(json.dumps({'exit_code':code,'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':43200}))\\nif code:raise RuntimeError('Preserve fit checkpoints and partial evidence')\\n\"}],\"metadata\":{\"kernelspec\":{\"display_name\":\"Python 3\",\"language\":\"python\",\"name\":\"python3\"}},\"nbformat\":4,\"nbformat_minor\":4}",
+    "language": "python",
+    "kernelType": "notebook",
+    "slug": "zaic26-v20-g1-b-02"
+  }
+}

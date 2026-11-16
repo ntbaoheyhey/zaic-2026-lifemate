@@ -1,0 +1,48 @@
+{
+  "id": "pipeline-01",
+  "name": "pipeline-01 — chưa qua cổng timeout",
+  "best_id": "C1+L3+E5+L5+ASR2",
+  "best_commit": "3a107c8a5bc1b45767d2c45edb9483a9917d6fa5",
+  "source_commit": "2ccc11dbcace81e5df63694d77a4bc711f8dff53",
+  "source_snapshot": "outputs/kaggle/v7-a-pub-asr2-trial-01/payload/package",
+  "package_sha256": "260c70bdeaa8a81db04c759aa3431f12357a4c949c4adcc0ccd8b66a76fa2520",
+  "entrypoint_sha256": "8d02a84c769d0c1692248fd1968d69b7bc020d6eef3dc228bdf6e6d258bcf8aa",
+  "backend": {
+    "entrypoint": "scripts/cuda_exact_cache.py",
+    "cuda_attention": "memory-efficient",
+    "cuda_dtype": null,
+    "requirements": [
+      "flash-linear-attention==0.6.0",
+      "fla-core==0.6.0"
+    ],
+    "gate_run_fingerprint": "b7d096f01075e5d9b532eaab9a597a6b1ab41617463a8d267e0b4192dce8e138"
+  },
+  "runtime": {
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "dtype": "float16",
+    "python_version": "3.13.16",
+    "packages": {
+      "transformers": "5.13.0",
+      "tokenizers": "0.22.2",
+      "accelerate": "1.12.0",
+      "numpy": "2.1.3",
+      "huggingface-hub": "1.10.1",
+      "flash-linear-attention": "0.6.0",
+      "fla-core": "0.6.0"
+    },
+    "seed": 2026,
+    "attention_backend": "memory-efficient"
+  },
+  "runtime_image": "lifemate-runtime:v7-c-py313-02",
+  "runtime_image_id": "sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171",
+  "architecture": "linux/amd64",
+  "watchdog_seconds": 30,
+  "gate_passed": false,
+  "final_candidate": false,
+  "gpu_smoke_passed": false,
+  "structural_smoke_passed": false,
+  "status": "prepared-not-validated",
+  "dtype_note": "Frozen source uses GPU capability: FP16 on T4, BF16 on A30. Only T4 measured; A30 not validated."
+}

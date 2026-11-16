@@ -1,0 +1,78 @@
+{
+  "time": "2026-11-15T05:15:00.534589+07:00",
+  "status": "BOTH_SUBMITTED",
+  "authorization": "USER-APPROVED v26-D D4",
+  "jobs": [
+    {
+      "job": "v26d-f5-a152-recovery-01",
+      "account": "acc6",
+      "status": "running",
+      "last_remote_status": "RUNNING",
+      "last_verified_at": "2026-11-15T05:12:43.248103+07:00",
+      "submitted_at": "2026-11-15T05:10:44.447685+07:00",
+      "first_running_observed_at": "2026-11-15T05:12:43.248103+07:00",
+      "expected_end": "2026-11-15T06:42:43.248103+07:00",
+      "next_status_after": "2026-11-15T05:25:44.447729+07:00",
+      "submission_verified": true,
+      "remote_status_note": "Push created version1; no new terminal or runtime-status observation claimed.",
+      "variant": "recovery",
+      "max_recovery_calls": 3,
+      "quota_at_admission": 23.96842114138889,
+      "concurrent_jobs_at_admission": [],
+      "quota_hours_budget": 1.5,
+      "physical_gpu_hours_budget": 3.0,
+      "finish_by": "2026-11-15T09:00:00+07:00",
+      "plan_sha256": "ae457e23fc5ee429ab9b04afd7de2661df998daba46eb380a8dcaa225b4d0c25",
+      "inventory_sha256": "b7aaacf58de8c6a18a2aa80f769ff95a7c6f3c274caa3e1c00d2fb9819383359",
+      "private": true,
+      "organizer_group_shared": true,
+      "attachments_verified": true,
+      "input_file_pins_equal_to_off": 894,
+      "changed_pins_vs_off": [
+        "reference.json",
+        "spec.json"
+      ]
+    },
+    {
+      "job": "v26d-f5-a152-all-cap1-01",
+      "account": "acc6",
+      "status": "running",
+      "submitted_at": "2026-11-15T05:13:26.234226+07:00",
+      "expected_end": "2026-11-15T06:43:24.393759+07:00",
+      "next_status_after": "2026-11-15T05:28:26.234259+07:00",
+      "submission_verified": true,
+      "remote_status_note": "Push created version1; no new terminal or runtime-status observation claimed.",
+      "variant": "all",
+      "max_recovery_calls": 1,
+      "quota_at_admission": 23.924144261666665,
+      "concurrent_jobs_at_admission": [
+        "v26d-f5-a152-recovery-01"
+      ],
+      "quota_hours_budget": 1.5,
+      "physical_gpu_hours_budget": 3.0,
+      "finish_by": "2026-11-15T09:00:00+07:00",
+      "plan_sha256": "b59342f7e1a1d5dc012f16cdeaac2be96c5ac8b7612c5214751214a7529d2fb8",
+      "inventory_sha256": "fdadee656133374569866d02f292a7ebe2c88641781a6cd958972f9459d1e14a",
+      "private": true,
+      "organizer_group_shared": true,
+      "attachments_verified": true,
+      "input_file_pins_equal_to_off": 894,
+      "changed_pins_vs_off": [
+        "reference.json",
+        "spec.json"
+      ]
+    }
+  ],
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "operations_commit": "79f4ce967c908fcaafbc0d3aaf8262995f2904fb",
+  "control_job": "v26d-f5-a152-off-01",
+  "minimum_delta_vs_off": -1.0,
+  "preflight": "outputs/handoff/v22/v26D-D4-F5-candidates-preflight.json",
+  "preflight_sha256": "7d9a5cb1a0b8d3fca734ab6ed3d089b51ab2022be49df30e0621aef8ea1a22a9",
+  "scope": "A152 eligibility only for the authorized F5+best-flags work. All894 evaluation input pins and every non-config source pin match the exact F5 off control. Existing date-only control preserved. No F5 public job, final F5/G1 flag contract, controller freeze or Sunday slot change.",
+  "admission": "Both pushes used fresh complete live inventory/quota under the shared lock, running remainders plus new1.5h cap plus1.0h reserve; second push explicitly accounted for the first.",
+  "evaluation_labels_uploaded": false,
+  "final_states_uploaded": false,
+  "weights_downloaded": false,
+  "shipping_flags_selected": false
+}

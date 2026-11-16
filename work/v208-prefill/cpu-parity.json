@@ -1,0 +1,30 @@
+{
+  "time": "2026-11-11T17:58:04.901405+07:00",
+  "status": "PASS_CPU_PARITY",
+  "model": "random tiny Qwen3 with nonzero all-linear/head LoRA",
+  "cases": [
+    {
+      "case": "first",
+      "max_logit_difference": 5.960464477539063e-08,
+      "greedy_identical": true,
+      "reused_tokens": 0,
+      "snapshot_tokens": 24
+    },
+    {
+      "case": "extended",
+      "max_logit_difference": 5.960464477539063e-08,
+      "greedy_identical": true,
+      "reused_tokens": 24,
+      "snapshot_tokens": 30
+    },
+    {
+      "case": "mismatch",
+      "max_logit_difference": 5.960464477539063e-08,
+      "greedy_identical": true,
+      "reused_tokens": 0,
+      "snapshot_tokens": 30
+    }
+  ],
+  "sample_reset_verified": true,
+  "full_size_CUDA_quality_measured": false
+}

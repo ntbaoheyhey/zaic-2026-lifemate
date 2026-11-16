@@ -1,0 +1,82 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:01,  5.38it/s]Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:01,  5.38it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:01,  5.38it/s]Fetching 10 files:  30%|███       | 3/10 [00:00<00:00,  9.91it/s]Fetching 10 files:  30%|███       | 3/10 [00:00<00:00,  9.91it/s]
+Fetching 10 files:  30%|███       | 3/10 [00:00<00:00,  9.91it/s]Fetching 10 files:  30%|███       | 3/10 [00:19<00:00,  9.91it/s]Fetching 10 files:  30%|███       | 3/10 [00:19<00:00,  9.91it/s]
+Fetching 10 files:  30%|███       | 3/10 [00:19<00:00,  9.91it/s]Fetching 10 files:  40%|████      | 4/10 [00:35<01:13, 12.30s/it]Fetching 10 files: 100%|██████████| 10/10 [00:35<00:00,  3.57s/it]
+Fetching 10 files:  40%|████      | 4/10 [00:35<01:13, 12.30s/it]Fetching 10 files: 100%|██████████| 10/10 [00:35<00:00,  3.57s/it]
+
+Fetching 10 files:  40%|████      | 4/10 [00:35<01:13, 12.30s/it]Fetching 10 files: 100%|██████████| 10/10 [00:35<00:00,  3.57s/it]
+{"status": "FAIL", "samples": 20, "exact": 17, "timeout_prefixes": 2, "differences": [{"id": "public_0012", "allowed_timeout_prefix": true, "shorter_arm": "release", "calls": 5, "longer_calls": 6, "stop_reason": "soft_deadline"}, {"id": "public_0023", "allowed_timeout_prefix": false, "shorter_arm": "reference", "calls": 2, "longer_calls": 2, "stop_reason": "ask_missing_info"}, {"id": "public_0025", "allowed_timeout_prefix": true, "shorter_arm": "release", "calls": 3, "longer_calls": 4, "stop_reason": "soft_deadline"}], "release_sha256": "fdb009db94ed1e7ef633612c5a26ef8855ddab35d2d4e62b66985e7c606e2eb8", "source_plan_sha256": "86e341f8e2c5aecd6f3204f9f7c905b9361f768a7e66a055de113bd8a346f024", "offline_socket_guard": true, "os_network_isolation": false, "physical_gpu_hour_cap": 1.0}
+Traceback (most recent call last):
+  File "/kaggle/working/qualify.py", line 534, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/qualify.py", line 528, in main
+    run(args.plan)
+    ~~~^^^^^^^^^^^
+  File "/kaggle/working/qualify.py", line 506, in run
+    raise RuntimeError("Public20 parity failed; preserve differences")
+RuntimeError: Public20 parity failed; preserve differences
+{"status": "FAIL", "samples": 20, "exact": 17, "timeout_prefixes": 2, "differences": [{"id": "public_0012", "allowed_timeout_prefix": true, "shorter_arm": "release", "calls": 5, "longer_calls": 6, "stop_reason": "soft_deadline"}, {"id": "public_0023", "allowed_timeout_prefix": false, "shorter_arm": "reference", "calls": 2, "longer_calls": 2, "stop_reason": "ask_missing_info"}, {"id": "public_0025", "allowed_timeout_prefix": true, "shorter_arm": "release", "calls": 3, "longer_calls": 4, "stop_reason": "soft_deadline"}], "release_sha256": "fdb009db94ed1e7ef633612c5a26ef8855ddab35d2d4e62b66985e7c606e2eb8", "source_plan_sha256": "86e341f8e2c5aecd6f3204f9f7c905b9361f768a7e66a055de113bd8a346f024", "offline_socket_guard": true, "os_network_isolation": false, "physical_gpu_hour_cap": 1.0}
+Traceback (most recent call last):
+  File "/kaggle/working/qualify.py", line 534, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/qualify.py", line 528, in main
+    run(args.plan)
+    ~~~^^^^^^^^^^^
+  File "/kaggle/working/qualify.py", line 506, in run
+    raise RuntimeError("Public20 parity failed; preserve differences")
+RuntimeError: Public20 parity failed; preserve differences
+
+Traceback (most recent call last):
+  File "/kaggle/working/qualify.py", line 534, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/qualify.py", line 528, in main
+    run(args.plan)
+    ~~~^^^^^^^^^^^
+  File "/kaggle/working/qualify.py", line 506, in run
+    raise RuntimeError("Public20 parity failed; preserve differences")
+RuntimeError: Public20 parity failed; preserve differences
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=1800)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+/tmp/ipykernel_23/371761250.py in <cell line: 0>()
+     14  os.killpg(process.pid,signal.SIGKILL);process.wait();code=124
+     15 Path('/kaggle/working/wall-result.json').write_text(json.dumps({'exit_code':code,'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':1800}))
+---> 16 if code:raise RuntimeError('Qualification failed; retain evidence')
+
+RuntimeError: Qualification failed; retain evidence
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 7116 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 284515 bytes to __results__.html

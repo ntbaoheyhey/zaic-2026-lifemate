@@ -1,0 +1,42 @@
+{
+  "time": "2026-11-12T16:00:12.564296+07:00",
+  "stage": "v21 conditional G3-lite data; not training authorization",
+  "sources": 6941,
+  "kinds": {
+    "gold": 1545,
+    "program": 5225,
+    "wording": 37,
+    "teacher": 134
+  },
+  "parent_sources": {
+    "g3-candidate-04": {
+      "manifest_sha256": "10dbb423f6cd97d7a3a078ff2e472d096862ce4e8e0b6f3fab9a8977ea984295",
+      "messages_sha256": "b5428d1c88a7e3124583fbfd694d0847bbd113f120e2dbd41b17fdb11b348c26"
+    },
+    "g2-accepted-assembly-04": {
+      "manifest_sha256": "8a2880d1bfaafb162821a8a2d6e14ebd88a6266a15217a98857c4e77d359e91e",
+      "messages_sha256": "3b77e4ce605f1da713c48e6efc882e9d37bcbf064f75cdde9471704d747b6209"
+    },
+    "g3-gold-01": {
+      "manifest_sha256": "1518e141eba856c4d4f91d35e31a878b39d05e589c0c0a93a0a82d4fad8e7173",
+      "messages_sha256": "76d170b20a90165f619afaa6319489dad963dfac29e072e50b21eb4f186b67cd"
+    }
+  },
+  "messages_sha256": "fbc556185d92b3a51a972c40d6a196f324930c9d8a8c63c111906d08917890cc",
+  "lengths_sha256": "1a3fecdf8fd6796ed3b75a05c5ce8cffe64c71c044cb0d7b38bc159fb26b1839",
+  "selected_rows_byte_preserved": true,
+  "rows_regenerated": 0,
+  "rows_replayed": 0,
+  "new_model_inference": false,
+  "excluded_B1_B6": 39,
+  "masked_sources": 2075,
+  "native_qwen3_tokens": 16872923,
+  "native_supervised_tokens": 767154,
+  "contains_train_split_dev_ancestors": true,
+  "g1_eligible": false,
+  "g3_frozen": false,
+  "launch_authorized": false,
+  "selection_metric": "public only; H20 collapse alarm only",
+  "launch_condition": "13 November public >= pre-promotion BEST+0.6 under codex-v21 P4; otherwise skip by noon",
+  "recipe_pending": "same winning recipe at half learning rate; <=6h one short pass"
+}

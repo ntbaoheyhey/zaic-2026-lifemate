@@ -1,0 +1,13 @@
+test_registered_specs_and_refusals (test_runtime.Contract.test_registered_specs_and_refusals) ... ok
+test_attach_adapter_checks_both_parents_and_keeps_i10_cache (test_runtime.Numerical.test_attach_adapter_checks_both_parents_and_keeps_i10_cache) ... /Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps-current/peft/tuners/tuners_utils.py:1463: UserWarning: Model has `tie_word_embeddings=True` and a tied layer is part of the adapter, but `ensure_weight_tying` is not set to True. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. Check the discussion here: https://github.com/huggingface/peft/issues/2777
+  warnings.warn(msg)
+/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps-current/peft/utils/save_and_load.py:296: UserWarning: Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.
+  warnings.warn("Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.")
+ok
+test_matches_full_merged_average_including_logits_and_bounded_chunks (test_runtime.Numerical.test_matches_full_merged_average_including_logits_and_bounded_chunks) ... ok
+test_module_mismatch_fails_before_changing_base_weights (test_runtime.Numerical.test_module_mismatch_fails_before_changing_base_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 70.747s
+
+OK

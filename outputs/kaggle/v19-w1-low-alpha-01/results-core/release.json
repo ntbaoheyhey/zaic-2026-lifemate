@@ -1,0 +1,64 @@
+{
+  "id": "v19-w1-low-alpha",
+  "name": "pipeline-03 main MMR ASR2",
+  "best_id": "C1+L3+MMR+L5+ASR2+MAIN200",
+  "measured_best_id": "C1+L3+E5+L5+ASR2+MAIN200",
+  "source_commit": "d0d54e23e494442cbe3a5f4f228c05e555bf2b1d",
+  "best_commit": "52261d89f2775674f119cd34443645dc94627b8d",
+  "source_snapshot": "outputs/kaggle/v11-p-retrieval-a152-01/results/package.json",
+  "gate_id": "v11-p-retrieval-a152-01",
+  "package_sha256": "58edc6535e97ad52cbb63ecbe9d7a18b8f770d54e275cc1540354bc26dd1bab1",
+  "entrypoint_sha256": "53fbe434346c04ca0413a34ea7cf912052a0fbcc57225f9db37fe53b734af4e8",
+  "backend": {
+    "entrypoint": "scripts/retrieval_submission_entrypoint.py",
+    "cuda_attention": "memory-efficient",
+    "cuda_dtype": "float16",
+    "requirements": [
+      "flash-linear-attention==0.6.0",
+      "fla-core==0.6.0"
+    ],
+    "gate_run_fingerprint": "16cd8904a53ef10c732910774876033a0f5b0d5a30308ae942aa0ab9a040239f",
+    "retrieval_arm": "main-mmr-quota"
+  },
+  "runtime": {
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "dtype": "float16",
+    "python_version": "3.13.16",
+    "packages": {
+      "transformers": "5.13.0",
+      "tokenizers": "0.22.2",
+      "accelerate": "1.12.0",
+      "numpy": "2.1.3",
+      "huggingface-hub": "1.10.1",
+      "flash-linear-attention": "0.6.0",
+      "fla-core": "0.6.0"
+    },
+    "seed": 2026,
+    "attention_backend": "memory-efficient",
+    "dtype_policy": "float16"
+  },
+  "runtime_image": "lifemate-runtime:v7-c-py313-02",
+  "runtime_image_id": "sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171",
+  "architecture": "linux/amd64",
+  "watchdog_seconds": 30,
+  "quality_retained": true,
+  "quality_score": 30.55764411027569,
+  "quality_delta_vs_pipeline02": 3.152673350041771,
+  "quality_ci95": [
+    -1.205252715121136,
+    7.747598162071844
+  ],
+  "timeouts_dev_a": 2,
+  "gate_passed": false,
+  "gpu_docker_gate_passed": false,
+  "final_candidate": false,
+  "gpu_smoke_passed": false,
+  "structural_smoke_passed": false,
+  "status": "unmeasured-v18-global-weight-variants",
+  "dtype_note": "Explicit FP16 for ASR and LLM; measured again on T4 before shipment; A30 unmeasured.",
+  "created_at": "2026-11-05T19:25:50+07:00",
+  "parent_package_sha256": "4f0425284744c010fdf24be3d499ec41452da7b20a20efff09a7409557efd703",
+  "cleanup_note": "Only post-output SharedFactory.close uses30s reaping; per-sample watchdog30 and timeout cleanup1s unchanged."
+}

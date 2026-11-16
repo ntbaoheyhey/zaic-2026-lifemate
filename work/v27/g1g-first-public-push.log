@@ -1,0 +1,37 @@
+Dataset URL: https://www.kaggle.com/datasets/khanhvyk/v25a-f4-0163eab2c0-both-01-input
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/run-with-read-retry.py", line 61, in <module>
+    runpy.run_path(str(target), run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v26a_kaggle.py", line 829, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v26a_kaggle.py", line 783, in main
+    datasets, kernels = dependencies(
+                        ^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v26a_kaggle.py", line 352, in dependencies
+    read_dataset_file(
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/A/g1/operations-source-v1/v25_launch.py", line 156, in read_dataset_file
+    meta = metadata(client, {"kind": "datasets", "ref": ref})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/kaggle/group-sharing-20261105-01/share_records.py", line 30, in metadata
+    return c.datasets.dataset_api_client.get_dataset(req).to_dict(ignore_defaults=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/datasets/services/dataset_api_service.py", line 33, in get_dataset
+    return self._client.call("datasets.DatasetApiService", "GetDataset", request, ApiDataset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/run-with-read-retry.py", line 53, in call
+    return retry_call(original, self, service_name, request_name, request, response_type,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/run-with-read-retry.py", line 19, in retry_call
+    return original(instance, service, method, request, response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 106, in call
+    response = self._prepare_response(response_type, http_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 134, in _prepare_response
+    http_response.raise_for_status()
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/GetDataset

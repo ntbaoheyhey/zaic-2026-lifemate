@@ -1,0 +1,40 @@
+{
+  "time": "2026-11-12T04:39:16.940083+07:00",
+  "status": "PASS_CPU_RUNTIME",
+  "tests": 1776,
+  "skipped": 40,
+  "ruff": "PASS",
+  "sealed_preflight": {
+    "passed": true,
+    "job": "cpu-prepared-01",
+    "pins": 154,
+    "sources": 1721,
+    "h20": 20,
+    "conditional_gpu_launch_blocked": true,
+    "accumulation": 4,
+    "learning_rate": 2.5e-05,
+    "heldout_overlap": 0,
+    "sealed_source_imports": true,
+    "exact_bootstrap_bound": true,
+    "notebook_sha256": "0ea9704d047ec7b1a9b201289bcfa5bcd00cfccd8c70efd19d01e608e91cdc63"
+  },
+  "cuda_quality_measured": false,
+  "s2_s3_terminal_guards_required": true,
+  "fixed_sources_per_segment": 800,
+  "source_sha256": {
+    "scripts/v2010_epoch.py": "3060de219dc3bb2048359e5841ba999c0e371796e83e3cf0d13db2719df878c0",
+    "scripts/v2010_g3.py": "8c384fea9b2ec13cdd6c7506a1484e45851c41173d6d4b9806e854964bc6171f",
+    "scripts/v2010_runtime.py": "1386f2f7eb7f486503074f9380b1a2ffb32358ceb97e2996ee886e6f974ea746",
+    "scripts/v2010_score.py": "be39f6ca65ca6e953b3e80a29e38db031218fe33f48d0b1cbdbb63c89817dd94",
+    "scripts/v2010_stable.py": "9a54098828c5c03fddcf3f90075c8bf6e1b7dda5965c48f52bccf338368cddc5",
+    "scripts/v20_g0_worker.py": "7257540008cfa5a741e379ac810bdc6f1523b0c24fccb1df354d1b5095783148",
+    "scripts/v2010_tail.py": "2c87d89280d90dbfb97772c674b182680436ef382bc299ebd72b48c0c38bddc8",
+    "tests/test_v2010_g3.py": "831e80b16df4bdd323dca01aaa5c2c3f54117feafca0d97a214cd920a7cb20b7",
+    "tests/test_v2010_tail.py": "596fbf156c53877681611e33b373bfd89effb3d0697be2370d12e23968b71416"
+  },
+  "evidence": [
+    ".worktrees/train/work/v2010-i18/unittest-final.log",
+    ".worktrees/train/work/v2010-i18/ruff-final.log",
+    "work/v2010-i18/cpu-prepared-01/cpu-preflight.json"
+  ]
+}

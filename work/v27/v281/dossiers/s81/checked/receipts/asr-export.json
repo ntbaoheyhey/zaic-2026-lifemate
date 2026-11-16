@@ -1,0 +1,56 @@
+{
+  "source_receipt_sha256": "85f2888941037853832e97ba5e72d69bdffa79b51ff306f91061ed38da5a38b3",
+  "result_receipt_sha256": "6801e80309af69fdbd0e5ce4afc2b6968f4dceb9e94928904bde8b4111f39e6e",
+  "source_job": "v23b-wpl-all-continue-01",
+  "training_receipts_sha256": {
+    "identity.json": "096fe11592e09950ecbe7eb6f5f80c90c3592af15405566363b9bb0535397730",
+    "best.json": "123dd4cd2e364ef5676ed508508d17dede632a3553ef2938a3e40f56a9f2c3b6",
+    "complete.json": "38a0e82ca379ece5a2505c6ae8269e8058a6139ce1c03a6163705396bd3cd2ad",
+    "latest/resume.json": "c734edea70d9f9b1ce46bf940d787a5dc5cdfd44d52a211ea84c0a61addbe055",
+    "best/resume.json": "c734edea70d9f9b1ce46bf940d787a5dc5cdfd44d52a211ea84c0a61addbe055"
+  },
+  "recipe": {
+    "candidate": "W-PL",
+    "epochs": 4,
+    "promoted": true,
+    "revision": "b9136a44b5f2ca664bd0b8f74baecf1715f6eeeb",
+    "screen_cer": 0.05517241379310345,
+    "decision_sha256": "804c2732b7965a80fab23ebbf9c01c62a3541ca99118cb18239cf4f06a1a7a6d",
+    "eligibility": {
+      "repo": "vinai/PhoWhisper-large",
+      "revision": "b9136a44b5f2ca664bd0b8f74baecf1715f6eeeb",
+      "licence": "bsd-3-clause",
+      "release_date": "2023-12-19"
+    }
+  },
+  "files_sha256": {
+    "config.json": "1abcc866a26e7c8621028e2226e56ecb8ad5cfcf63fd128b399de157971fdba9",
+    "generation_config.json": "4c4938cfb1d7cab7f8c128061cee952fd87fe1198d4fa58f8429aaf886ad5d61",
+    "model.safetensors": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+    "processor_config.json": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68",
+    "tokenizer.json": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a",
+    "tokenizer_config.json": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749"
+  },
+  "files_bytes": {
+    "config.json": 1253,
+    "generation_config.json": 4191,
+    "model.safetensors": 3086759768,
+    "processor_config.json": 409,
+    "tokenizer.json": 3654169,
+    "tokenizer_config.json": 2224
+  },
+  "checkpoint_sha256": {
+    "config.json": "57d987717cf4101545e68a798c97f1c8d5edb6668c9bf12dfbc94b699538e8fe",
+    "generation_config.json": "4c4938cfb1d7cab7f8c128061cee952fd87fe1198d4fa58f8429aaf886ad5d61",
+    "model-00001-of-00002.safetensors": "23501d7d61a328b3d43819cf9f0a997948f623ebe2c2f3b2cac83a4ccb563dce",
+    "model-00002-of-00002.safetensors": "59b43329c078809f95c821bed483ae43575abce730a0b50a295ff24fdb908b38",
+    "model.safetensors.index.json": "eb4ff6e06e17bc96fbd968f54f08db50cd153663232301b3665249a87e1c0e12",
+    "processor_config.json": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68",
+    "resume.json": "c734edea70d9f9b1ce46bf940d787a5dc5cdfd44d52a211ea84c0a61addbe055",
+    "tokenizer.json": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a",
+    "tokenizer_config.json": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749",
+    "train-state.pt": "919ab1a47fa2a6b3f08ac4f2f9cc71c23e6e50e0517a711d1d64d967ec714191"
+  },
+  "parameters_conservative": 1543304960,
+  "scope": "Training/export-only projection; monitoring scores and inference-only sanity inputs are omitted"
+}

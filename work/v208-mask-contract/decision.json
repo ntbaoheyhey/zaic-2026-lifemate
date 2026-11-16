@@ -1,0 +1,29 @@
+{
+  "time": "2026-11-12T00:32:27.086225+07:00",
+  "scope": "Existing function-masking implementation and focused fixtures only; no frozen-corpus regeneration or model run.",
+  "checks": [
+    "30percent source selection preserves full trajectory order",
+    "Function and argument keys are renamed consistently in schemas and historical/current structured calls",
+    "ASK tool_name and params refer to the renamed schema",
+    "Structured argument scalar/free-form values and tool result payloads stay unchanged",
+    "Descriptions retained with explicit identifier references updated",
+    "Unavailable historical tools intentionally retain their original names"
+  ],
+  "tests": {
+    "command": "PYTHONPATH=scripts:src:tests python -m unittest test_v18_function_mask test_v20_prepare_g1 -v",
+    "run": 6,
+    "failures": 0,
+    "errors": 0
+  },
+  "source_sha256": {
+    "scripts/v18_function_mask.py": "01bb596d378e9a96d8afabc923e82a74e556510e67b1487e193f31f8960be45f",
+    "scripts/v20_prepare_g1.py": "765766c0df27ffb63eef7f8184edaf9308b455b3d51a205f01700b0c2018bcf2",
+    "scripts/v20_prepare_g0.py": "db6c9e759df4c76ce824a3c23f49544a00e4165633cb943a5d9f1164ab4e2111",
+    "tests/test_v18_function_mask.py": "99ab060a0ba23a8663080ac033adadc4f4db81f7ca222f657c4473ea867a4ef4",
+    "tests/test_v20_prepare_g1.py": "3574f8b752e097c605db686e34473dec9f0b18f3dfeb38ebd788eae8db74f239"
+  },
+  "actionable_mismatch_found": false,
+  "causal_quality_claim": false,
+  "gpu_hours": 0,
+  "decision": "Retain the registered masking and I13 controlled LR arm. No evidence here authorizes an unmasked GPU experiment or changes a gate."
+}

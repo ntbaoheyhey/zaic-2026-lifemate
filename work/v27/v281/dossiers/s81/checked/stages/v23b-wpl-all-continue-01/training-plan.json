@@ -1,0 +1,33 @@
+{
+  "authorization": "USER-APPROVED v23.4-AB",
+  "job": "v23b-wpl-all-continue-01",
+  "pilot": false,
+  "wall_seconds": 21600,
+  "physical_gpu_hour_cap": 12,
+  "revision": "b9136a44b5f2ca664bd0b8f74baecf1715f6eeeb",
+  "clips_sha256": "a2a8a8e0bb1db0031ed1b3b9b00432c0a5f4ebc6acc41b17326f0ba026d42981",
+  "manifest_sha256": "80d726bf7545746945d078a83711b7c359997426b8fc33bb0ee56a292622988c",
+  "source_commit": "f2999fefccfc4d9a080d6492266a8567e943f590",
+  "criterion": "finite loss;planned4epochs ETA<=2026-11-15T12:00+07:00;20train nonempty;exact resume",
+  "source_sha256": {
+    "scripts/v22_asr_train.py": "a53d78a4dc6e8268e63f36380fd7d5a43cad5c5d0932b41d46ccd89c0519711e",
+    "scripts/v22_asr_parallel.py": "d6d0443460b6f2e5f36f622a64be04ab545909761e42cfd694231ff5bba27fef",
+    "scripts/v22_asr_resume.py": "d2e65920322765d1cdefb7410b4175a3642c4974d1bf5275ec5d71be5ae5344e",
+    "scripts/v23_asr_wpl.py": "d1fcee12678bdec1fdd219db4a56aae8c1d8d530af534543dfaf27c1a44404a4",
+    "scripts/v23_asr_wpl_worker.py": "3778445622d2238437e18387819b0cc5746f00c3e4855e4a43b1da7cbe12ac4c",
+    "scripts/v23_asr_inputs.py": "f5bfd37db500a0183282cb6812cfd59e79d1c08d4c76c6664c1bef69b6ff8b3a",
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/asr.py": "236497bcb9345def73412c5b12eb1a8153dc0b44c33b23faa5c848443356a6a1",
+    "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be"
+  },
+  "new_local_weights": false,
+  "public_audio_training": false,
+  "parent_resume_sha256": "aa0cba0eb0b6b41b5a621394b80e6a89c327da3bda4c705a381938c8aa57188c",
+  "source_pilot": "v23b-wpl-all-pilot-01",
+  "parent_job": "v23b-wpl-all-pilot-01",
+  "parent_step": 166,
+  "parent_epoch": 1,
+  "parent_cursor": 2656,
+  "pilot_verdict_sha256": "e7de12b075f8352396fa8d6e7e8785fe20a5dcd535afb29711b8026187da3841"
+}

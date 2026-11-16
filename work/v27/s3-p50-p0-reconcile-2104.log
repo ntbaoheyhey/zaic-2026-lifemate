@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/run-with-read-retry.py", line 61, in <module>
+    runpy.run_path(str(target), run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/reconcile-s3-p50-p0.py", line 43, in <module>
+    share(api,meta['id'].split('/')[0],'kernels',meta['id'],launch/'privacy.json')
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/work/v24b/kaggle_common.py", line 48, in share
+    bindings=copy.deepcopy(before.get('bindings',[]))
+             ^^^^
+NameError: name 'copy' is not defined

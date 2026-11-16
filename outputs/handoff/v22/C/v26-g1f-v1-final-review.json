@@ -1,0 +1,160 @@
+{
+  "time": "2026-11-15T02:59:37.472794+07:00",
+  "status": "GO",
+  "reviewer": "C",
+  "stage": "C1",
+  "scope": "Separate final C data-provenance GO for exact G1f arms-g1f-v1 only. The G1a-G1e verdict is preserved unchanged.",
+  "policy": "research/lifemate/codex-v26-C.md C1 with independently verified user provenance amendment",
+  "policy_sha256": "3c8304c25a726a3d4c0f97d630357da9a14c51ba8a56cb5cb97db3ed81311de3",
+  "amendment": {
+    "path": "outputs/handoff/v22/C/v26-g1-user-amendment-verified.json",
+    "sha256": "e4f7e04973cb69dc88ca56ed9b61ace773492500c5c9bcdaac8e1044f43a43b1"
+  },
+  "request_time": "2026-11-15T02:51:24.418883+07:00",
+  "deadline": "2026-11-15T03:21:24.418883+07:00",
+  "within_deadline": true,
+  "deadline_delay_seconds": 0,
+  "request_report": "outputs/handoff/v22/A/g1/arms-g1f-v1/arms-report.json",
+  "request_report_sha256": "9a4e39cccbef0f4824a9cf6665937f8d68e156240b388e24c1327f033a711056",
+  "arms_report_sha256": "9a4e39cccbef0f4824a9cf6665937f8d68e156240b388e24c1327f033a711056",
+  "A_code_commit": "1df37beb30067072a35f53afc0dda3f4d416b09e",
+  "C_auditor_commit": "656e1763b65720ffc1f6b169788a2d70798406c9",
+  "private_pool_report_sha256": "83f5d150502edde68a0eb4f5fcbb0607830a5a572556865126e8d5c37c5b06f4",
+  "private_source_index_sha256": "67af6bdd824b1d329f85ca7e07642e50c9e486208d04a81506dff44d5ade5cb9",
+  "final_g1_go": true,
+  "training_data_gate_passed": true,
+  "launch_performed": false,
+  "blockers": [],
+  "arms": {
+    "G1f": {
+      "status": "GO",
+      "rows": 2600,
+      "by_type": {
+        "T1": 346,
+        "F4_REPLAY": 1430,
+        "PRIVATE_T1": 334,
+        "T2": 173,
+        "T3": 204,
+        "T4": 57,
+        "PRIVATE_T4": 56
+      },
+      "messages": "outputs/handoff/v22/A/g1/arms-g1f-v1/G1f/messages.jsonl",
+      "messages_sha256": "f8e08fb19fccd08aa5c619480cf6e20946c5fbe2453f9370476cd9c8e0717ad1",
+      "training": "outputs/handoff/v22/A/g1/arms-g1f-v1/G1f/training.jsonl",
+      "training_sha256": "989b3ca7c35229f7336073c7b20533b3d871b831b64d4ed9db67e8c3fea0eaea",
+      "selected_ids_sha256": "0e1a2e9b807f12340bf6bcfe849d81ca0a61ec8b3015324feec7723eb77f1209",
+      "raw_row_fivegram_matches": 44547,
+      "rows_with_overlap": 2595,
+      "unresolved_provenance_rows": 0
+    }
+  },
+  "gates": {
+    "source_provenance": {
+      "status": "PASS",
+      "private_rows": 390,
+      "private_unique_sources": 147,
+      "original_private_batches": [
+        "c50",
+        "c51",
+        "c52"
+      ],
+      "nonprivate_exact_previously_audited_rows": 2210,
+      "unexplained_row_content": 0
+    },
+    "error_provenance": {
+      "status": "PASS",
+      "selected_private_donor_entries_reproduced": 390,
+      "train_error_table_sha256": "ef262926708b856c619950d1ad2bf06f2d7189f6decda45007f36d205ca237e4",
+      "report": {
+        "path": "outputs/handoff/v22/C/v26-g1-error-provenance-r2.json",
+        "sha256": "509ba9c6c2a272646ace6bc08e043b1fcfeda7627422fe801de3f099b00c6cf0"
+      }
+    },
+    "private_receipts": {
+      "status": "PASS_PINNED_RETAINED_RECEIPTS",
+      "index": {
+        "path": "outputs/handoff/v22/C/v26-g1f-existing-private-sources.json",
+        "sha256": "67af6bdd824b1d329f85ca7e07642e50c9e486208d04a81506dff44d5ade5cb9"
+      },
+      "selected_fixtures_match_accepted_source_lines": true,
+      "hold_parents_excluded": true,
+      "quality_exclusion_snapshot_checked": true,
+      "limitation": "Original private-upload and saved-readback evidence retained and rehashed in the source index; no new remote privacy or network check was performed."
+    },
+    "execution": {
+      "status": "PASS",
+      "fresh_private_rows": 390,
+      "history_executed_before_current_turn": true,
+      "gold_source_calls_and_observations_verified": true,
+      "submitted_calls_and_observations_verified": true,
+      "full_final_state_dictionaries_equal_source_gold": true,
+      "all_attached_state_and_call_hashes_match": true,
+      "nonprivate_exact_previous_execution_coverage": 2210
+    },
+    "fivegrams": {
+      "status": "RESOLVED_BY_VERIFIED_PROVENANCE_UNDER_USER_AMENDMENT",
+      "raw_row_fivegram_matches": 44547,
+      "rows_with_overlap": 2595,
+      "unresolved_rows": 0,
+      "generic_exceptions": [],
+      "reason": "Exact complete row reconstruction establishes the permitted source for all selected private content; remaining rows are exact members of the previously audited train/original replay pools. Overlap counts remain audit signals and are not represented as zero."
+    },
+    "tokenization": {
+      "status": "PASS",
+      "rows": 2600,
+      "tokens": 14981242,
+      "input_ids_labels_and_spans_match": true,
+      "context_max": 11198
+    }
+  },
+  "corpus": {
+    "candidate_files": 1133,
+    "public_transcript_files": 148,
+    "unique_transcript_files": 144,
+    "transcript_segments": 134979,
+    "environment_files": 634,
+    "ignored_finder_metadata_files": 1,
+    "fivegrams": 79456,
+    "transcript_manifest_sha256": "0882bb4202b5571cf26930b2bc366c15e874d22ce452cfee576ce2ed69d6fd11",
+    "environment_manifest_sha256": "ee6eaf07759a8e80079617e5f5e573a47bdaba204e046c061bdeea25884230fe"
+  },
+  "evidence": [
+    {
+      "path": "outputs/handoff/v22/C/v26-g1f-v1-source-execution.json",
+      "sha256": "47ec6e503d251cf8595c8d383b9264f54c04c7bb20b7779e26aa072a0ff1b32e"
+    },
+    {
+      "path": "outputs/handoff/v22/C/v26-g1f-v1-token-bindings.json",
+      "sha256": "5a780b3dbf249e0e16795b2f9ce883a62a06991c590e9ca02edb3c8d5fe11bd5"
+    },
+    {
+      "path": "outputs/handoff/v22/C/v26-g1f-v1-code-validation.json",
+      "sha256": "447f8e5d529b921d2e00194df0ab516d0f60d238b25c74fe29864d7b5fd50028"
+    },
+    {
+      "path": "outputs/handoff/v22/C/analysis-public/v26-g1f-v1-fivegrams.json",
+      "sha256": "58e7aa3f883efb639c9c3657dcce7060d732fcc18d8f0bce0f13f18b2a4bb5ee"
+    },
+    {
+      "path": "outputs/handoff/v22/C/v26-g1f-existing-private-sources.json",
+      "sha256": "67af6bdd824b1d329f85ca7e07642e50c9e486208d04a81506dff44d5ade5cb9"
+    },
+    {
+      "path": "outputs/handoff/v22/C/v26-g1-arms-v1-amended-final-review.json",
+      "sha256": "bd9567205ca006a5fc52ea742b03fb7859481119a9c3fac6ef8eb58d71e46514"
+    }
+  ],
+  "auditor_source": {
+    "path": "work/c-analysis/v26_g1f_review.py",
+    "sha256": "5de73a97f67a42924c26b95c0398f994fdf87201e5c5cb0142e9d6e7755f9f0b"
+  },
+  "runtime_scope": "Unmodified organizer public-split executable code and tool schemas; only pinned invented C environments and train ASR error donors supply private training content. Public sample environments/transcripts are read only by the quarantined overlap audit.",
+  "public_content_handling": "Only counts, hashes, row locations and generic findings are published. Matched public wording remains in C analysis-public quarantine.",
+  "remaining_launch_gates": "A retains responsibility for live quota/claims, lane deadline, budgets and unchanged pilot/stop gates. No training, public delivery or Docker action is performed by C.",
+  "consumer_binding_check": {
+    "status": "PASS",
+    "arm": "G1f",
+    "source_sha256": "219d0582d930d2ffd4bd6c9f8ea960dda4134372676b853c69e75b980f864bf5",
+    "scope": "Pure approval function; no job preparation or launch"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "image": "lifemate:v27-s1b-real-code-f5c1646-wplall-e4",
+  "data_root": "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-mini",
+  "result_dir": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s1b/k5-result-original",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-mini:/data:ro",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s1b/k5-result-original:/result",
+    "lifemate:v27-s1b-real-code-f5c1646-wplall-e4",
+    "/bin/bash",
+    "/code/predict.sh"
+  ],
+  "exit_code": 1,
+  "seconds": 26.4,
+  "container_log": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s1b/k5-result-original.container.log",
+  "errors": [
+    "no regular file /result/submission.jsonl after exit"
+  ],
+  "verdict": "FAIL"
+}

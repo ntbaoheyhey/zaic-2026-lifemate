@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v15/share_exact.py", line 20, in <module>
+    r={'account':account,'kind':kind,'ref':ref};meta=metadata(c,r);assert meta['isPrivate'] is True and meta['id']>0
+                                                     ^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/kaggle/group-sharing-20261105-01/share_records.py", line 30, in metadata
+    return c.datasets.dataset_api_client.get_dataset(req).to_dict(ignore_defaults=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v16/api-venv/lib/python3.11/site-packages/kagglesdk/datasets/services/dataset_api_service.py", line 33, in get_dataset
+    return self._client.call("datasets.DatasetApiService", "GetDataset", request, ApiDataset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v16/api-venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 106, in call
+    response = self._prepare_response(response_type, http_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v16/api-venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 134, in _prepare_response
+    http_response.raise_for_status()
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v16/api-venv/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/GetDataset
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v17/launch_c19_public.py", line 59, in <module>
+    subprocess.run([sys.executable,'outputs/handoff/v15/share_exact.py','datasets',str(root)],check=True)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v16/api-venv/bin/python', 'outputs/handoff/v15/share_exact.py', 'datasets', 'outputs/handoff/v17/v17-c19-partial-capability-public-p1-01-launch']' returned non-zero exit status 1.

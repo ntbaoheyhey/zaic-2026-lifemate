@@ -1,0 +1,269 @@
+{
+  "time": "2026-11-15T06:01:24.190808+07:00",
+  "request_time": "2026-11-15T05:55:48.425636+07:00",
+  "status": "GO_MEASUREMENT_BINDING_DELIVERY_NO_GO",
+  "binding_status": "GO",
+  "delivery_status": "NO-GO",
+  "delivery_requested": false,
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "public_file": "work/v26d/public/v26d-f4-public-all-cap1-01/public.jsonl",
+  "public_sha256": "d076cbe1eb0a97f7ac40016f642a7aead30deba22c7c4a7f8600d67d012feaa8",
+  "counter_report": "outputs/handoff/v22/C/analysis-public/v26-counters/public-b58efbbf0cae3f6c.json",
+  "counter_report_sha256": "87d6c865c0bccd2ddfdcc6b97fb1264fe1f24acfecaf16df1df7da1a7dd260bb",
+  "baseline_report": "outputs/handoff/v22/C/analysis-public/v26-counters/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public-19ff0573e6a4a424.json",
+  "baseline_report_sha256": "b25adf54cdeee20bc9cec860ef0fe731dc9009ab19406f900c371fbfd3f97602",
+  "all_candidate_counter_fields_match_D": true,
+  "baseline_counter_match": "All metrics match except identity: C measures the baseline against itself (100%); D omits the baseline reference and records identity as unmeasured. This affects no gate or candidate identity.",
+  "counters": {
+    "samples": 634,
+    "empty_read_samples": 52,
+    "empty_read_calls": 75,
+    "empty_then_ask": 25,
+    "read_only_stops": 64,
+    "final_asks": 91,
+    "empty_predictions": 34,
+    "recovery_fired": 32,
+    "recovery_nonempty": 17,
+    "recovery_result_unknown": 0,
+    "write_calls": 691,
+    "write_app_unmentioned": 319,
+    "write_app_mention_unknown": 0,
+    "write_after_empty_read": 22,
+    "spurious_write_proxy": 331,
+    "spurious_write_proxy_samples": 265,
+    "translator_calls": 15,
+    "translator_unchanged": 10,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 63,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 0,
+    "samples_missing_asr": 0,
+    "missing_asr_clips": 0,
+    "trace_event_gap_samples": 0,
+    "missing_result_events": 0,
+    "read_result_unknown": 0,
+    "write_after_empty_unknown": 0,
+    "spurious_write_proxy_unknown": 0,
+    "recovery_unobserved_samples": 0,
+    "timeouts_at_50s": 0,
+    "samples_over_27_5s_on_t4": 63,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": 499,
+        "pct": 78.7066
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": 310,
+        "pct": 75.6098
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": 189,
+        "pct": 84.375
+      }
+    }
+  },
+  "baseline_counters": {
+    "samples": 634,
+    "empty_read_samples": 56,
+    "empty_read_calls": 66,
+    "empty_then_ask": 29,
+    "read_only_stops": 75,
+    "final_asks": 95,
+    "empty_predictions": 34,
+    "recovery_fired": 0,
+    "recovery_nonempty": 0,
+    "recovery_result_unknown": 0,
+    "write_calls": 671,
+    "write_app_unmentioned": 300,
+    "write_app_mention_unknown": 0,
+    "write_after_empty_read": 10,
+    "spurious_write_proxy": 310,
+    "spurious_write_proxy_samples": 250,
+    "translator_calls": 16,
+    "translator_unchanged": 10,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 38,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 0,
+    "samples_missing_asr": 0,
+    "missing_asr_clips": 0,
+    "trace_event_gap_samples": 0,
+    "missing_result_events": 0,
+    "read_result_unknown": 0,
+    "write_after_empty_unknown": 0,
+    "spurious_write_proxy_unknown": 0,
+    "recovery_unobserved_samples": 0,
+    "timeouts_at_50s": 0,
+    "samples_over_27_5s_on_t4": 38,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": 634,
+        "pct": 100.0
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": 410,
+        "pct": 100.0
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": 224,
+        "pct": 100.0
+      }
+    }
+  },
+  "exact_measurement_checks": {
+    "v26d-f4-public-all-cap1-01": {
+      "plan_sha256": "8a93ded89fd351effb1c7ad69ae84fa6215b43b1d9e175dc45301799c1da9144",
+      "collection_sha256": "70b8b5a13b8ce375ec49d0dd8eff8d7de6006776e146ffe7ded763f82d55261d",
+      "preflight_sha256": "4160d179f9f8e89cb1e06e80fcd4be4cc44b56689033d1f87bee520558fa58b9",
+      "collected_files_verified": 12,
+      "expanded_input_files_verified": 437,
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      },
+      "source_bytes_match_reviewed_commit": true,
+      "worker_provenance_verified": true,
+      "both_shards": [
+        {
+          "index": 0,
+          "expanded_files_verified": 437,
+          "spec_sha256": "78a98f2508d626d0954d796ad984a65824bb53c15d0a0561405b683190b15bc6"
+        },
+        {
+          "index": 1,
+          "expanded_files_verified": 437,
+          "spec_sha256": "78a98f2508d626d0954d796ad984a65824bb53c15d0a0561405b683190b15bc6"
+        }
+      ]
+    },
+    "v26d-f4-a152-all-cap1-01": {
+      "plan_sha256": "1129f3ac486a518c1118983b230e8e27382aee92a7b611d3f0ba773b50411fc1",
+      "collection_sha256": "2ec95d9743d2a5cca2afd6fddb7a142fd0dd4fcbd911f80d6267d05c6fc2b330",
+      "preflight_sha256": "64df32305b8b3b4ed7213b42bfe996b8fc22ba6f449cac58aa1e8b5f2926ef60",
+      "collected_files_verified": 12,
+      "expanded_input_files_verified": 1332,
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      },
+      "source_bytes_match_reviewed_commit": true,
+      "worker_provenance_verified": true
+    },
+    "v26d-f4-a152-off-01": {
+      "plan_sha256": "744e8397941e3bb4e51b3c1c6bf44897abb701462817d7fea146113b5c305c45",
+      "collection_sha256": "6446b0a11a3242f038ef517ec8fdf55d57bacf0658bd9e171206d57f8106a614",
+      "preflight_sha256": "3952587a70113a22d606b9cc2694a1910f4a4b0f2bd2655a640b1fe90ef637c8",
+      "collected_files_verified": 12,
+      "expanded_input_files_verified": 1332,
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      },
+      "source_bytes_match_reviewed_commit": true,
+      "worker_provenance_verified": true
+    }
+  },
+  "delivery_gates": {
+    "pass": false,
+    "gates": {
+      "C_rule_GO": true,
+      "timeouts_at_50_zero": true,
+      "T4_slow_increase_at_most_10": false,
+      "A152_drop_at_most_1": false
+    },
+    "A152_delta": -1.0034556087187667,
+    "T4_over27_5_delta": 25,
+    "required_recovery_cap_if_slow_gate_fails": 1
+  },
+  "A152_independent_review_reused": {
+    "report": "outputs/handoff/v22/C/v26d-f4-a152-all-cap1-01-independent-review.json",
+    "sha256": "81478c3bb8e82771eb8c372504cb17ecf11247961ca471a4ac4cacdcddec958d",
+    "original_reexecuted_samples": 304,
+    "exact_plan_collection_score_source_pins_reverified": true,
+    "fresh_reexecution_this_review": false
+  },
+  "exact_source_rule_review": {
+    "report": "outputs/handoff/v22/C/v26D-D1-independent-review.json",
+    "sha256": "9782d492b734515aaec688dfde388ffca230c6f2c429bd209956b2f972365570",
+    "newer_controller_review_does_not_replace_this_measurement_source": true
+  },
+  "hardware": {
+    "status": "VERIFIED_T4_EXACT_COMPLETED_JOB_VERSION_AND_ATTACHMENTS",
+    "receipt": "outputs/kaggle/v26d-f4-public-all-cap1-01/launch/attachment.private.json",
+    "receipt_sha256": "e709cb980af09f8cd52194a82682b44d36d0b285d57d41a720b6e6a99dcd99ca",
+    "collection_sha256": "70b8b5a13b8ce375ec49d0dd8eff8d7de6006776e146ffe7ded763f82d55261d",
+    "notebook_version": 1
+  },
+  "kit_validator": {
+    "exit_code": 0,
+    "samples": 634,
+    "log": "outputs/handoff/v22/C/analysis-public/v26d-f4-public-all-cap1-01-kit.log",
+    "log_sha256": "1fabe90c965eab0f539c70ce5befd2aaa156bdf2a8d0e68afe9bae481f18d01d"
+  },
+  "spurious_proxy_inspection": {
+    "counts": {
+      "candidate": {
+        "unmentioned_only": 309,
+        "proxy": 331,
+        "writes": 691,
+        "slow_with_recovery": 4,
+        "slow_without_recovery": 59,
+        "neither": 360,
+        "after_empty_only": 12,
+        "both": 10
+      },
+      "baseline": {
+        "unmentioned_only": 300,
+        "proxy": 310,
+        "writes": 671,
+        "slow_with_recovery": 0,
+        "slow_without_recovery": 38,
+        "neither": 361,
+        "after_empty_only": 10
+      }
+    },
+    "candidate_minus_baseline": {
+      "after_empty_only": 2,
+      "both": 10,
+      "neither": -1,
+      "proxy": 21,
+      "slow_with_recovery": 4,
+      "slow_without_recovery": 21,
+      "unmentioned_only": 9,
+      "writes": 20
+    },
+    "ASR_identical_samples": 634,
+    "row_evidence": "outputs/handoff/v22/C/analysis-public/v26d-f4-public-all-cap1-01-proxy-rows.json",
+    "row_evidence_sha256": "35f8ddfb71e849bc74fbed4414d42f4f4859c3c4456fc5c185751c431f0ebea7",
+    "flag_to": [
+      "A",
+      "D"
+    ],
+    "is_delivery_gate": false,
+    "interpretation": "Lexical warning only, not incorrect-action labels, causal effects or a public score."
+  },
+  "cap1_recovery_count_histogram": {
+    "0": 602,
+    "1": 32
+  },
+  "scope": "Exact original-controller cap1 measurement audit. Both unchanged delivery gates fail. No deliverable, repeated identical rerun, source33feae61 measurement, final flags, slot change, GPU, Docker or public-score approval.",
+  "recovery_only_GO_unchanged": true,
+  "no_model_or_GPU_or_network": true,
+  "no_other_lane_changes": true,
+  "auditor_script_sha256": "c902ec504c2328fd2e338fad3b5f76766cb9c06960a4211f149b8039a7cbef98"
+}

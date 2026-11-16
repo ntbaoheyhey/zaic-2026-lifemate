@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v20/asr_whisper_screen.py", line 20, in <module>
+    backend=WhisperResearchASR(model)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/model_research_asr.py", line 170, in __init__
+    position = weights["model.encoder.embed_positions.weight"]
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'model.encoder.embed_positions.weight'

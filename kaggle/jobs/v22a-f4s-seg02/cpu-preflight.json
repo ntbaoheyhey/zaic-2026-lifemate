@@ -1,0 +1,60 @@
+{
+  "job": "v22a-f4s-seg02",
+  "authorization": "USER-APPROVED v22-A",
+  "training": true,
+  "hard_wall_seconds": 39600,
+  "estimate_hours": 11.0,
+  "required_quota_hours": 11.0,
+  "plan_sha256": "4283187d575a7a4fbe81f49c6b1ad51c74acc0755dc0417679084b51f1a3231d",
+  "worker_sha256": "b6bf1fc726447e6c157f698a79717a1a60000b01eb0edd85b4ddc523a7afbc8c",
+  "notebook_sha256": "09a8d683f2ea7865a15fbdc4ad93bfbd5b6497222d8bf8036684570457d80b0e",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1325,
+  "single_gpu_per_process": true,
+  "external_assets": [
+    {
+      "name": "v22-assets-GOLD_ALL-2a4c15b96f2aa019.zlib",
+      "sha256": "2a4c15b96f2aa019e82b3b45fe0984ef05c1174ba2ce99035d80733d628cd57f"
+    },
+    {
+      "name": "v22-assets-NOISY_ALL-0f62009cb3aca28b.zlib",
+      "sha256": "0f62009cb3aca28b4f1883eedd00cd158efc9a3701de0a72aa1e4c82a0f97a27"
+    },
+    {
+      "name": "v22-assets-REPLAY_MASKED-ed5da6a7ac74c538.zlib",
+      "sha256": "ed5da6a7ac74c538671e0313b9737575376135a1aa308fdadab90dcbbd0861c8"
+    },
+    {
+      "name": "v22-assets-REPLAY_PUBLIC-f46a5263aa64767e.zlib",
+      "sha256": "f46a5263aa64767eb0c5fddf51f82068f6e32d410d0e1fb482880cdfc015813e"
+    },
+    {
+      "name": "v22-assets-code-c189177d2b4ceb7b.zlib",
+      "sha256": "c189177d2b4ceb7b67ee4b4e45a4eccb8ba1e37eace5be23b1e3db94648f046b"
+    },
+    {
+      "name": "v22-assets-evaluation-f20b4c3b202d8f55.zlib",
+      "sha256": "f20b4c3b202d8f5565f1398f22b758f5d3dce52fccae5e96da5829fe981734e2"
+    }
+  ],
+  "passed": true,
+  "parent_job": "v22a-f4s-fri-seg01",
+  "resume": {
+    "parent_job": "v22a-f4s-fri-seg01",
+    "receipt_sha256": "724d372b5258e03b5307edf530ab45c9695b2376fbdaef53a8e0ee7ba2e8da26",
+    "next_position": {
+      "epoch": 0,
+      "cursor": 2840,
+      "sources_seen": 2840
+    }
+  },
+  "charged_seconds": 39517.492586345,
+  "pool_pins": {
+    "GOLD_ALL": "284f594cf04e347e4fb788ebc6e16b9bf16054a5f7df0cc63380e2cbc72fd5ed",
+    "NOISY_ALL": "de39420bc81a3a70155cb1954b016e21a61690b6e7a4221838213353d97f182f",
+    "REPLAY_PUBLIC": "622a76b72175f6bb7aa084ec73469ab76eca6fb3b8cb2f53c0e942a16d6f5268",
+    "REPLAY_MASKED": "4d3013b9443336f7a6620a9b5a69634ea4030f4bb144dd31b36c7bd196d63e7a"
+  },
+  "weights_downloaded": false,
+  "noisy_pool_transition": null
+}

@@ -1,0 +1,66 @@
+{
+  "job": "v24a-f5syn-c-01",
+  "authorization": "USER-APPROVED v24-A W2a",
+  "training": true,
+  "hard_wall_seconds": 32400,
+  "finish_by": "2026-11-15T07:00:00+07:00",
+  "estimate_hours": 9.0,
+  "required_quota_hours": 9.7,
+  "plan_sha256": "ca4b298c6052aab30333e6951a68cc4e397efb9fae8e1d58f899cbffd7928874",
+  "worker_sha256": "e9c2377da28f5db26e03cdb1395b24669c2aae62e9c3693c685e11a56d94ff6b",
+  "notebook_sha256": "da5848dbdf8376316e30d066b2558bb23a101ada1ad5f81acddc5acd0f7fb749",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1499,
+  "single_gpu_per_process": true,
+  "external_assets": [
+    {
+      "name": "v22-assets-GOLD_ALL-2a4c15b96f2aa019.zlib",
+      "sha256": "2a4c15b96f2aa019e82b3b45fe0984ef05c1174ba2ce99035d80733d628cd57f"
+    },
+    {
+      "name": "v22-assets-NOISY_ALL-a0867462d1c07af0.zlib",
+      "sha256": "a0867462d1c07af0c81960ebf000b3cbede4173eecfd3dc2d1eeb6f8c16f3312"
+    },
+    {
+      "name": "v22-assets-REPLAY_MASKED-ed5da6a7ac74c538.zlib",
+      "sha256": "ed5da6a7ac74c538671e0313b9737575376135a1aa308fdadab90dcbbd0861c8"
+    },
+    {
+      "name": "v22-assets-REPLAY_PUBLIC-f46a5263aa64767e.zlib",
+      "sha256": "f46a5263aa64767eb0c5fddf51f82068f6e32d410d0e1fb482880cdfc015813e"
+    },
+    {
+      "name": "v22-assets-SYNTH-27137a3e5e3b45ee.zlib",
+      "sha256": "27137a3e5e3b45ee5483e006d0152e3662d0c2833f77aaf2fcc614028f08e069"
+    },
+    {
+      "name": "v22-assets-code-5e0b3ac89ef1ac23.zlib",
+      "sha256": "5e0b3ac89ef1ac23126213ec8cc48f98200f3fe1b3065ab4c961d6446d2e9535"
+    },
+    {
+      "name": "v22-assets-evaluation-65e8be4b02c140f9.zlib",
+      "sha256": "65e8be4b02c140f9976628d7fa0931bd4e3363a22a64bb926db51942e6c2610c"
+    }
+  ],
+  "passed": true,
+  "parent_job": "v23a-f5syn-pilot-continue-01",
+  "parent_plan_sha256": "b9ddf1311635821ce17aab3fa65aa02311f747984e9c2b6ded92367a7b310e7f",
+  "resume": {
+    "parent_job": "v23a-f5syn-pilot-continue-01",
+    "receipt_sha256": "a722f1dd2ec005136b3faae54185c4f350637a91422d3f7eb48f983e9359e118",
+    "next_position": {
+      "epoch": 0,
+      "cursor": 3200,
+      "sources_seen": 4846
+    }
+  },
+  "wave_pilot": {
+    "sources": 720,
+    "total_sources": 3600,
+    "parent_sources": 4846,
+    "synth": true
+  },
+  "natural_pools_unchanged": true,
+  "evaluation_asr_unchanged": true,
+  "weights_downloaded": false
+}

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/s1_space.py", line 146, in <module>
+    main(parser.parse_args().mode)
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/s1_space.py", line 83, in main
+    validate_targets(snap)
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/s1_space.py", line 67, in validate_targets
+    assert {k for k,r in snap['images'].items() if layer in r['RootFS']['Layers']} == set(IMAGES.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/s1_space.py", line 67, in <setcomp>
+    assert {k for k,r in snap['images'].items() if layer in r['RootFS']['Layers']} == set(IMAGES.values())
+                                                            ~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'Layers'

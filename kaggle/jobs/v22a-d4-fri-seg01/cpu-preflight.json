@@ -1,0 +1,68 @@
+{
+  "job": "v22a-d4-fri-seg01",
+  "authorization": "USER-APPROVED v22-A",
+  "training": true,
+  "hard_wall_seconds": 39600,
+  "estimate_hours": 11.0,
+  "required_quota_hours": 11.0,
+  "plan_sha256": "1d67237ccb3f7d9a95fd7284e2479ad747872ce6193a1ae285dbe9ca87f30b95",
+  "worker_sha256": "b6bf1fc726447e6c157f698a79717a1a60000b01eb0edd85b4ddc523a7afbc8c",
+  "notebook_sha256": "9059af62f86ad67018af213efb2c3c5f38fcbfa7b197d8b6f7695076c3d1e0e6",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1326,
+  "single_gpu_per_process": true,
+  "external_assets": [
+    {
+      "name": "v22-assets-GOLD_DEV-13f0b57ce061344d.zlib",
+      "sha256": "13f0b57ce061344d242a8dbd9c75069b14f60c5ac03930b44a58bb3ce79e34cd"
+    },
+    {
+      "name": "v22-assets-NOISY_DEV-c34121c24bf75240.zlib",
+      "sha256": "c34121c24bf75240ee48f1c29a4bb3d2683848962c55c2f541cbf7aeacfb0230"
+    },
+    {
+      "name": "v22-assets-REPLAY_MASKED-ed5da6a7ac74c538.zlib",
+      "sha256": "ed5da6a7ac74c538671e0313b9737575376135a1aa308fdadab90dcbbd0861c8"
+    },
+    {
+      "name": "v22-assets-REPLAY_PUBLIC-f46a5263aa64767e.zlib",
+      "sha256": "f46a5263aa64767eb0c5fddf51f82068f6e32d410d0e1fb482880cdfc015813e"
+    },
+    {
+      "name": "v22-assets-code-c189177d2b4ceb7b.zlib",
+      "sha256": "c189177d2b4ceb7b67ee4b4e45a4eccb8ba1e37eace5be23b1e3db94648f046b"
+    },
+    {
+      "name": "v22-assets-evaluation-f639c276f84ae4f9.zlib",
+      "sha256": "f639c276f84ae4f9756d34ccd5b52a5a074ee4bc2e73371aab20781f0144dd91"
+    }
+  ],
+  "passed": true,
+  "training_rows_per_epoch": 3021,
+  "training_sources_sha256": "8aa8030c39dcce9abeece6205b5b3e2d4b81d7ba366a5f89ddb6a93da4a78e2c",
+  "training_pool_pins": {
+    "GOLD_DEV": "00f9cb26faf798b0e8c84b51533992c10e6f5e652ee6e50ccb456e1ed0d94cca",
+    "NOISY_DEV": "6eb6dd3f4acb4a2a90c883ce735951bfff20a7b73c0ca2cc91c144885ad8b996",
+    "REPLAY_PUBLIC": "622a76b72175f6bb7aa084ec73469ab76eca6fb3b8cb2f53c0e942a16d6f5268",
+    "REPLAY_MASKED": "4d3013b9443336f7a6620a9b5a69634ea4030f4bb144dd31b36c7bd196d63e7a"
+  },
+  "heldout_ancestry_excluded": true,
+  "evaluation_labels_private_scoring_only": true,
+  "training_reads_only_pools": true,
+  "public_or_private_test_rows": 0,
+  "smoke": false,
+  "batch_all_sample_clips": true,
+  "friday_extra": {
+    "authorization": "USER-APPROVED v22.1-A",
+    "extra_segment_hours": 11,
+    "planned_segments": 3,
+    "original_planned_updates": 1512,
+    "schedule_epochs": 3,
+    "continue_after": "2026-11-14T07:05:00+07:00",
+    "same_account": "acc16",
+    "finish_before": "2026-11-14T06:30:00+07:00"
+  },
+  "planned_updates": 2268,
+  "no_training_code_changed": true,
+  "reference_checks": "outputs/handoff/v22/A7-checks.json"
+}

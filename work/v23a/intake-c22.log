@@ -1,0 +1,10 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v23_synth_intake.py", line 405, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v23_synth_intake.py", line 401, in main
+    print(json.dumps(intake(args.repo, args.root, args.tokenizer, args.max_tokens)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v23_synth_intake.py", line 305, in intake
+    raise ValueError("Synthetic tokenizer template differs from F4 training")
+ValueError: Synthetic tokenizer template differs from F4 training

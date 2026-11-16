@@ -1,0 +1,68 @@
+{
+  "Q-X progress": {
+    "epoch": 5,
+    "step": 1380,
+    "loss": 12.746702671051025,
+    "elapsed": 6517.341005962,
+    "skipped": 21,
+    "gradient_coverage": {
+      "encoder": true,
+      "decoder": true
+    },
+    "peak_gib": 5.881918907165527
+  },
+  "Q-X smoke": {
+    "passed": true,
+    "epoch": 1,
+    "step": 178,
+    "loss": 0.3337631896138191,
+    "elapsed": 601.6924074630001,
+    "skipped": 0,
+    "gradient_coverage": {
+      "encoder": true,
+      "decoder": true
+    },
+    "peak_gib": 4.925990581512451,
+    "cer": 0.061052631578947365,
+    "clips": 8,
+    "sources": 5,
+    "decode_seconds_per_clip": 1.5731093598749908,
+    "decode_seconds_per_sample": 2.516974975799985,
+    "empty": 0
+  },
+  "Q-X best": {
+    "candidate": "Q-X",
+    "repo": "Qwen/Qwen3-ASR-0.6B",
+    "revision": "ASR2-checkpoint-792",
+    "mode": "screen",
+    "fold": null,
+    "epochs": 8,
+    "learning_rate": 0.0001,
+    "batch_size": 4,
+    "effective_batch": 16,
+    "optimizer": "AdamW",
+    "scheduler": "linear-10pct-warmup",
+    "augmentation": true,
+    "autocast_weight_cache": false,
+    "train_clips": 4502,
+    "dev_clips": 534,
+    "manifest_sha256": "a2a8a8e0bb1db0031ed1b3b9b00432c0a5f4ebc6acc41b17326f0ba026d42981",
+    "params": 841375744,
+    "trainable_params": 58949632,
+    "gpu": "Tesla T4",
+    "max_seconds": 9867.620073935,
+    "initial_weights_sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+    "train_sources_sha256": "61ffcf4020a482bbcd3b1d76ad5fc93ad759f9c56749ef1ed7b32bfc32345711",
+    "evaluation_sources_sha256": "e18d2a11973a7a3934ad913f2b78bd72f1da2aa8df1636a6579ce188b3ffc57d",
+    "cer": 0.09642633228840125,
+    "clips": 534,
+    "sources": 152,
+    "decode_seconds_per_clip": 0.8730006870280896,
+    "decode_seconds_per_sample": 3.06698925574342,
+    "empty": 0,
+    "epoch": 2,
+    "step": 563,
+    "elapsed": 2813.875833067,
+    "skipped": 1
+  }
+}

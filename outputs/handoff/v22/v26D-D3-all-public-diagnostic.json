@@ -1,0 +1,58 @@
+{
+  "time": "2026-11-15T03:55:08.501897+07:00",
+  "scope": "Label-free aggregate diagnostics from complete retained inference traces only. No environment files read, public strings added to rules, training data generated or new delivery gate introduced.",
+  "job": "v26d-f4-public-all-02",
+  "baseline_job": "v25a-f4-0163eab2c0-both-01",
+  "source_collection_sha256": "be299a72cdbefeac546f656f813e4e42d446a80ec98d58c01e4bc718b64f87ee",
+  "samples": 634,
+  "recovery_calls_by_tool": {
+    "contacts.search": 8,
+    "event_tickets.search": 18,
+    "grocery.search": 3,
+    "smart_home.get_status": 1,
+    "ecommerce.search": 2,
+    "recipes.search": 1,
+    "stocks.get_portfolio": 4,
+    "public_transit.next_departures": 3
+  },
+  "nonempty_by_tool": {
+    "contacts.search": 7,
+    "event_tickets.search": 12,
+    "grocery.search": 0,
+    "smart_home.get_status": 0,
+    "ecommerce.search": 1,
+    "recipes.search": 0,
+    "stocks.get_portfolio": 4,
+    "public_transit.next_departures": 0
+  },
+  "recovery_stages": {
+    "empty_query": 16,
+    "shorten": 20,
+    "portfolio": 4
+  },
+  "blocked_by_tool": {
+    "train_bus_tickets.search": 7,
+    "grocery.search": 4,
+    "flights.search": 3,
+    "ecommerce.search": 3,
+    "recipes.search": 2,
+    "public_transit.next_departures": 3
+  },
+  "recovery_calls_histogram": {
+    "0": 602,
+    "1": 24,
+    "2": 8
+  },
+  "translator_fallback_notes_appended": 10,
+  "slow_with_recovery": 4,
+  "slow_without_recovery": 50,
+  "baseline_slow_among_recovery_samples": 0,
+  "newly_slow_with_recovery": 4,
+  "newly_slow_without_recovery": 12,
+  "newly_fast": 0,
+  "ASR_unchanged_samples": 634,
+  "more_than_one_recovery_samples": 8,
+  "max_recovery_calls": 2,
+  "median_elapsed_delta": 0.5841474525004742,
+  "interpretation": "Only4 of54 slow samples executed recovery;50 slow samples did not.8 samples used two recoveries. The required cap1 rerun is a measurement, not evidence of a future pass: it cannot be assumed to resolve the slow cases without recovery or the already-failed A152 gate. The combined all-flags comparison cannot isolate date-table, fallback-note, generation and hardware timing effects."
+}

@@ -1,0 +1,45 @@
+{
+  "time": "2026-11-11T04:43:26.337139+07:00",
+  "decision": "Retain current G2 verification and G0 prerequisite; no alternate base or thinking pilot.",
+  "primary_paper": "https://arxiv.org/html/2510.24645v2",
+  "table2_multiturn_4b": {
+    "base": 15.75,
+    "sft": 46.9,
+    "rl": 57.75
+  },
+  "table3_ood": {
+    "base": 8.85,
+    "sft": 9.99,
+    "rl": 15.1
+  },
+  "table3_memory_base_sft": [
+    12.69,
+    10.97
+  ],
+  "section5_1": "17000 multi-turn samples plus APIGen; assistant-response splits and current-turn reasoning/answer loss.",
+  "model_card": "Cached card cites different data/score numbers and wrong report2505.20192; use identified2510.24645v2, not mixed claims.",
+  "model_metadata": {
+    "created_at": "2025-10-22T08:46:27.000Z",
+    "revision": "785b1c8cfdfe230a79cc4c4ade9bf2e7e70ef821",
+    "license": "apache-2.0"
+  },
+  "handler_limits": "thinking prefix;20000output,247000context;no30second measurement",
+  "button_table3": {
+    "8b_success": [
+      5,
+      35
+    ],
+    "7b_success": [
+      23.3,
+      28.3
+    ]
+  },
+  "button_table4_4k_6k": [
+    30,
+    30
+  ],
+  "button_recipe": "AppendixC.2 assistant-only loss,packed rows,LR2e-5,batch64,5epochs at7/8B",
+  "local_transfer": "Existing dependency50 resolves arguments from observations; supports active200trajectory job without duplicate pilot or frozen-data audit.",
+  "new_download_or_launch": false,
+  "gates_budgets_calendar_unchanged": true
+}

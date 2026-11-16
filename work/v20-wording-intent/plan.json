@@ -1,0 +1,28 @@
+{
+  "time": "2026-11-11T04:10:55.159306+07:00",
+  "variant": "G2-wording-intent-01",
+  "job": "v20-g2-wording-intent-01",
+  "hypothesis": "Preserving request-side action,negation,order and daypart strings plus an unambiguous full-request-variant instruction reduces measured semantic drift.",
+  "evidence": [
+    "outputs/handoff/v20/g2-wording-scale-01-verdict/audit-verdict.json",
+    "scripts/v20_wording.py:wording_messages",
+    "r1-apigen-mt-v3",
+    "r28-toolacemt-v1"
+  ],
+  "ceiling": "Potential>=5 score points through natural language fidelity is unmeasured,not a forecast.",
+  "changes": [
+    "Clarify two complete standalone rewrites of every action,not two clauses split across array entries.",
+    "Extend existing exact locked_values with action and temporal/condition phrases occurring verbatim in the original request only.",
+    "Fresh50 hash-ranked parents,25train-app/25unseen-app;exclude all prior teacher/wording sources and requests."
+  ],
+  "fixed_gate": "Existing exact-lock checker plus critic;original hash-selected manual>=18/20;exclude known bad rows;no scale before pass.",
+  "gpu_hours_cap": 0.75,
+  "budget_parent": "G2-c batch1 cap4h",
+  "parent_actual_before": 2.1145813888888885,
+  "aggregate_reserved": 2.8645813888888885,
+  "old542_quarantined": true,
+  "same_setup_retry": false,
+  "g1_or_g3_launch_authorized": false,
+  "account_candidate": "acc7;fresh quota/idle check before claim",
+  "output": "outputs/handoff/v20/g2-wording-intent-01"
+}

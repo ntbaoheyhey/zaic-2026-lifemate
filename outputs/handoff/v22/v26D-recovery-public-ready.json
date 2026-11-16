@@ -1,0 +1,174 @@
+{
+  "session": "D",
+  "time": "2026-11-15T04:21:51.361732+07:00",
+  "status": "READY_FOR_USER_UPLOAD",
+  "job": "v26d-f4-public-recovery-03",
+  "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+  "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+  "samples": 634,
+  "slot_intent": "CN-5 recovery-only reserve under v26-D; no portal upload performed and no slot reassignment made.",
+  "checkpoint": "F4-final c6188 alpha1",
+  "asr": "W-PL all5036 e4",
+  "flags": {
+    "recover_empty_search": true,
+    "date_table": false,
+    "untranslated_fallback": false
+  },
+  "max_recovery_calls": 3,
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "C_rule_GO": true,
+  "C_rule_review": "outputs/handoff/v22/C/v26D-D1-independent-review.json",
+  "C_rule_review_sha256": "9782d492b734515aaec688dfde388ffca230c6f2c429bd209956b2f972365570",
+  "counters": {
+    "samples": 634,
+    "empty_read_samples": 56,
+    "empty_read_calls": 83,
+    "empty_then_ask": 18,
+    "read_only_stops": 69,
+    "final_asks": 83,
+    "empty_predictions": 34,
+    "recovery_fired": 43,
+    "recovery_nonempty": 26,
+    "recovery_result_unknown": 0,
+    "write_calls": 700,
+    "write_app_unmentioned": 322,
+    "write_app_mention_unknown": 0,
+    "write_after_empty_read": 36,
+    "spurious_write_proxy": 338,
+    "spurious_write_proxy_samples": 267,
+    "translator_calls": 16,
+    "translator_unchanged": 10,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 45,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 0,
+    "samples_missing_asr": 0,
+    "missing_asr_clips": 0,
+    "trace_event_gap_samples": 0,
+    "missing_result_events": 0,
+    "read_result_unknown": 0,
+    "write_after_empty_unknown": 0,
+    "spurious_write_proxy_unknown": 0,
+    "recovery_unobserved_samples": 0,
+    "timeouts_at_50s": 0,
+    "samples_over_27_5s_on_t4": 45,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": 600,
+        "pct": 94.6372
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": 382,
+        "pct": 93.1707
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": 218,
+        "pct": 97.3214
+      }
+    }
+  },
+  "baseline_counters": {
+    "samples": 634,
+    "empty_read_samples": 56,
+    "empty_read_calls": 66,
+    "empty_then_ask": 29,
+    "read_only_stops": 75,
+    "final_asks": 95,
+    "empty_predictions": 34,
+    "recovery_fired": 0,
+    "recovery_nonempty": 0,
+    "recovery_result_unknown": 0,
+    "write_calls": 671,
+    "write_app_unmentioned": 300,
+    "write_app_mention_unknown": 0,
+    "write_after_empty_read": 10,
+    "spurious_write_proxy": 310,
+    "spurious_write_proxy_samples": 250,
+    "translator_calls": 16,
+    "translator_unchanged": 10,
+    "translator_comparison_unknown": 0,
+    "samples_over_27_5s": 38,
+    "samples_without_50s_watchdog": 0,
+    "timeouts_at_50s_observed": 0,
+    "samples_missing_asr": 0,
+    "missing_asr_clips": 0,
+    "trace_event_gap_samples": 0,
+    "missing_result_events": 0,
+    "read_result_unknown": 0,
+    "write_after_empty_unknown": 0,
+    "spurious_write_proxy_unknown": 0,
+    "recovery_unobserved_samples": 0,
+    "timeouts_at_50s": 0,
+    "samples_over_27_5s_on_t4": 38,
+    "identity": {
+      "overall": {
+        "samples": 634,
+        "identical": null,
+        "pct": null
+      },
+      "new_apps": {
+        "samples": 410,
+        "identical": null,
+        "pct": null
+      },
+      "seen_apps": {
+        "samples": 224,
+        "identical": null,
+        "pct": null
+      }
+    }
+  },
+  "delivery_gates": {
+    "pass": true,
+    "gates": {
+      "C_rule_GO": true,
+      "timeouts_at_50_zero": true,
+      "T4_slow_increase_at_most_10": true,
+      "A152_drop_at_most_1": true
+    },
+    "A152_delta": 0.23923444976074393,
+    "T4_over27_5_delta": 7,
+    "required_recovery_cap_if_slow_gate_fails": null,
+    "measurement_binding": {
+      "public_job": "v26d-f4-public-recovery-03",
+      "candidate_job": "v26d-f4-a152-recovery-03",
+      "control_job": "v26d-f4-a152-off-01",
+      "public_plan_sha256": "3cb94ef3c2fd567e71a8485d13af753902b699b551b071eb5a2640454ad85db1",
+      "candidate_collection_sha256": "efea1f974a51ef8ae70240d82c2cffd10df9f3348e4048468d2aa865b26b05ec",
+      "control_collection_sha256": "6446b0a11a3242f038ef517ec8fdf55d57bacf0658bd9e171206d57f8106a614",
+      "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "source_overlay_sha256": {
+        "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+        "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+        "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+        "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+        "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+      }
+    },
+    "kit_validator_pass": true
+  },
+  "validation": "outputs/public/v26d-f4-public-recovery-03-public.validation.json",
+  "validation_sha256": "0c79a59544af7d076b2ab3e1b0fa6aa66086d5841fde78cac27d182aebd4f8bf",
+  "counters_report": "outputs/public/v26d-f4-public-recovery-03-public.counters.json",
+  "counters_report_sha256": "9e59f37422198d8f17b166f3bd6e3029be0c9a6f1a887409057171e572c04d9a",
+  "hardware_receipt": {
+    "job": "v26d-f4-public-recovery-03",
+    "hardware": "t4",
+    "notebook_version": 1,
+    "machine_shape": "NvidiaTeslaT4",
+    "receipt": "outputs/kaggle/v26d-f4-public-recovery-03/launch/attachment.private.json",
+    "receipt_sha256": "47b18ed501a7861a8ecb4f0c874a9854eddf9118a80fcd85a62bf3b67666fca7",
+    "private": true,
+    "attachments_match_sealed_launch": true,
+    "C_hardware_receipts_function": "PASS_FOR_BOTH_SHARDS"
+  },
+  "public_score": null,
+  "G1_flags_selected": false,
+  "F5_flags_selected": false,
+  "no_extra_proxy_gate": true,
+  "spurious_write_proxy_delta": 28,
+  "scope": "Exact source/config-bound recovery-only file passes the specified delivery gates. Lexical write proxy is an independent-review warning, not a measured error rate or public score. The all-flags cap3 NO-GO is preserved."
+}

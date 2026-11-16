@@ -1,0 +1,25 @@
+# T008 — WAITING
+- G1 pair reserved via scripts/reserve_g1_pair.py: historical1 + pair1 = dev-B2/6; validation0/2.
+- Frozen best C1=native, all experiment flags OFF; same80 dev-B gold IDs and model/config as baseline.
+- Pair ID G1-baseline-C1-dev-B-gold-01; control G1-control-dev-B-gold-01; candidate G1-C1-dev-B-gold-01.
+- Reservation+both member reservation events journaled BEFORE launch; full aggregate results still pending.
+- Commits bf4b9bf48bc59f67a3fc151b484fb48a294eb660 (reservation) and e7d80c4dba20fcfd0908a7650a606546279cad70 (launch), both pushed; remote verified.
+- Control RUNNING: supervisor44118, worker44121, started2026-11-02T19:37:59+07:00; exact PID/command/start verified.
+- Worker log outputs/logs/g1-control-dev-b-gold-01-worker.log; supervisor same prefix-supervisor.log; tail -n5 only.
+- Current completed counts27/80 predictions and27/80 traces; no quality evaluation.
+- Outputs outputs/g1-control-dev-b-gold-01.jsonl/.traces.jsonl/.run.json; --resume used.
+- Plan research/lifemate/g1-confirmation-plan-01.json pins both exact commands,13 source hashes,11 model hashes,data+IDs.
+- Reports g1-reservation-01.json and g1-control-launch-01.json; G1-preflight-gate-01.json passes all5 dev-A checks.
+- G1 decision PENDING; CLI baseline retained;225 full tests/no skips,Ruff check+format106 files PASS.
+- Recheck after1200s; FIRST compare state PID/identity/start and inspect tail -n5,counts,metadata.
+- When control completes: verify80 paired records/provenance/actual calls; journal its aggregate result.
+- Then launch ALREADY RESERVED candidate once using plan exact command, detach_job/launch_job --resume, purpose g1-confirmation.
+- Candidate output outputs/g1-c1-dev-b-gold-01.jsonl; no candidate artifacts yet. Do not reserve/charge again.
+- Freeze ALL src/lifemate through BOTH pair members: fingerprints include live source. T006 must stage externally until pair ends.
+- No automatic chaining/scheduler; next T008 worker launches candidate after verifying slot release.
+- After both finish: evaluate with traces; diagnose timeout-adjusted scores/bootstrap1000 seed2026; v3+legacy G1; journal both.
+- Never rerun completed config/member. G1 failure means record risk and follow v3; no held-out retry.
+- Default switch only after decision with regression tests,full suite,Ruff; finish criterion3 and push.
+- Evidence .codex-orchestrator/verification/T008-launch-01/acceptance.json,acceptance.log,unittest.log,ruff-check.log,ruff-format.log,launch-integrity.json.
+- Exact launch command .codex-orchestrator/verification/T008-launch-01/control-command.json; prepare.py and the other scripts within that verification directory are CPU evidence scripts.
+- splits,orchestrator queue,user prompt unchanged;historical journal preserved;raw outputs ignored;no new followup tasks.

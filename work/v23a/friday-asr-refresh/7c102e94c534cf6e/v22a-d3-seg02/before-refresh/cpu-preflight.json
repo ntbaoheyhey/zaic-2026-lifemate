@@ -1,0 +1,57 @@
+{
+  "job": "v22a-d3-seg02",
+  "authorization": "USER-APPROVED v22-A",
+  "training": true,
+  "hard_wall_seconds": 39600,
+  "estimate_hours": 11.0,
+  "required_quota_hours": 11.0,
+  "plan_sha256": "0bc0470f75e3b4b7f2cb6554ed1cb9c29c30683d35eb30b286dda32082b970f6",
+  "worker_sha256": "65a868426b4d2150e6227d1081f154a23fc3e1454f27f130cb01031a7b7d1074",
+  "notebook_sha256": "ed8451ddb7c07a030d8f727d0e5bf3f5be08ecd4f3d87d6457b321d45f2b2b73",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1323,
+  "single_gpu_per_process": true,
+  "external_assets": [
+    {
+      "name": "v22-assets-GOLD_DEV-13f0b57ce061344d.zlib",
+      "sha256": "13f0b57ce061344d242a8dbd9c75069b14f60c5ac03930b44a58bb3ce79e34cd"
+    },
+    {
+      "name": "v22-assets-NOISY_DEV-c34121c24bf75240.zlib",
+      "sha256": "c34121c24bf75240ee48f1c29a4bb3d2683848962c55c2f541cbf7aeacfb0230"
+    },
+    {
+      "name": "v22-assets-code-882e06ea25d30cb1.zlib",
+      "sha256": "882e06ea25d30cb1a07423f9e25ee1c8c12bb8dee2526e57628175f96467afe5"
+    },
+    {
+      "name": "v22-assets-evaluation-002405d2e69e20e5.zlib",
+      "sha256": "002405d2e69e20e5ddc8bd0dc6a9ff33d74be10b6e6c96779a0e346e3230a339"
+    }
+  ],
+  "passed": true,
+  "parent_job": "v22a-d3-fri-seg01",
+  "resume": {
+    "parent_job": "v22a-d3-fri-seg01",
+    "receipt_sha256": "ed5ca2cd51f3dc2997022d971039f4dfae21e5d87e0a4340e19c4326a9b15e6a",
+    "next_position": {
+      "epoch": 1,
+      "cursor": 91,
+      "sources_seen": 2412
+    }
+  },
+  "charged_seconds": 35960.744282118,
+  "pool_pins": {
+    "GOLD_DEV": "00f9cb26faf798b0e8c84b51533992c10e6f5e652ee6e50ccb456e1ed0d94cca",
+    "NOISY_DEV": "6eb6dd3f4acb4a2a90c883ce735951bfff20a7b73c0ca2cc91c144885ad8b996"
+  },
+  "weights_downloaded": false,
+  "noisy_pool_transition": null,
+  "worker_refresh": {
+    "prior_sha256": "b6bf1fc726447e6c157f698a79717a1a60000b01eb0edd85b4ddc523a7afbc8c",
+    "sha256": "65a868426b4d2150e6227d1081f154a23fc3e1454f27f130cb01031a7b7d1074",
+    "only_supervisor_changed": false,
+    "only_supervisor_and_resume_loader_changed": true,
+    "resume_loader_sha256": "9b357dc943baf2272487759e556e69ccbaae38371bc53f3d7a0c3be491d4f1a3"
+  }
+}

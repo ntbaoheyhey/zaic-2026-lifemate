@@ -1,0 +1,60 @@
+{
+  "time": "2026-11-16T06:47:00.879348+07:00",
+  "shipping_qualification": {
+    "S3": {
+      "verdict": "NO-GO",
+      "p50_identical": 580,
+      "p30_unexpected": 58,
+      "notebook_identical": 316,
+      "timeouts_at_50s": 5,
+      "T4_over_27_5s": 60,
+      "timing_ship_gate_pass": false,
+      "checker": "outputs/handoff/v22/C/v27C-S3-full-parity-v278.json",
+      "checker_sha256": "cdceab61a03d815c7a340f0e38aaa99286cfdfafda8890cbf9545f27af79323f",
+      "diagnosis": "outputs/handoff/v22/C/v27C-selected-S3-diagnosis-v279.json",
+      "diagnosis_sha256": "a90312280e7cfc8bc1db406531ad3fa3f4d4bf5885e5eda3cc01d3a921cfca51"
+    },
+    "S2": {
+      "verdict": "GO",
+      "p50_identical": 634,
+      "p30_unexpected": 0,
+      "notebook_identical": 317,
+      "timeouts_at_50s": 0,
+      "T4_over_27_5s": 48,
+      "timing_ship_gate_pass": true,
+      "checker": "outputs/handoff/v22/C/v27C-S2-full-parity-v278.json",
+      "checker_sha256": "6ab3ce6f63d350abca0fe95e9c591aca0612823a82391e009e49212d315c98f6",
+      "seal_checker": "outputs/handoff/v22/C/v27C-S2-seal-v279.json",
+      "seal_checker_sha256": "359909e5dfbb109a2f1f34c9b91496142bf38c03d89d039c7e37f5b178ffeebd",
+      "release_sha256": "56e942e86c65597d7c17524eab9db64bb7ff8adca94e32c7541d6d0a83abe37c",
+      "image_id": "sha256:59895c18a4a648bb5285d15b35ada03797b84218e4781e9c9b5a39729d607480",
+      "CPU3_started_at": "2026-11-16T04:12:24.064676+07:00",
+      "CPU3_container": "lifemate-v27-s2pre-cpu3",
+      "CPU3_checker": "outputs/handoff/v22/C/v27C-S2-cpu3-independent-review.json",
+      "CPU3_checker_sha256": "54f5bbcd0e89ac52901335d37009b608bd6784d4b5dc7561699b60947e85eca8",
+      "archive": {
+        "archive": "outputs/release/v26-s2-pre/final-build-v279/zac2026_lifemate_v27_s2pre.tar.gz",
+        "bytes": 15755159447,
+        "md5": "374c4b8ef4fe2916f11e34e97844b8cc",
+        "sha256": "944dc00c82256c406fc0b35331df48a6c3acd1174a1628347b705d4225bba75c"
+      },
+      "C4_GO": true,
+      "uploadable": true,
+      "scope": "S2 fallback only; final_llm selection remains18:00",
+      "C4_checker": "outputs/handoff/v22/C/v27C-S2-final-v279.json",
+      "C4_checker_sha256": "91c798a45f6b7e4ac87d8f0b2d277b8414b0b11345573711c3bc3acb3fbc3b34",
+      "chat_handoff": "outputs/release/v26-s2-pre/final-build-v279/fallback-chat-handoff-v279.json",
+      "chat_handoff_sha256": "1c19773d099b24899ddec067acb04bea6b9581a96ac9111e2f2903d13e56e644",
+      "stage": "S2_FALLBACK_LINK_HANDED_C4_GO"
+    }
+  },
+  "disk_free_gib": 97.04773712158203,
+  "final_llm_selected": false,
+  "B_files_changed": false,
+  "image_approved": true,
+  "interface_sha256": {
+    "A2LB.json": "b7ef1a16064b13982bef515b93e6ac870009df74eec364ad60cc7d3dfa31d274",
+    "A2B.json": "520630fae06463af99fbf00b1f906e535f1a37429e573b8928218c36345dc594",
+    "V27-NOW.md": "7ed850d6c9cc609b06d6571807f771ec5a576fc3b9332308e7f7b95bd1f82fa0"
+  }
+}

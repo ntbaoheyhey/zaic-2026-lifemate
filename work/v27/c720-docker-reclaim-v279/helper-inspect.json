@@ -1,0 +1,46 @@
+[
+  {
+    "Id": "sha256:8b26e45c51632fd78131f3bddca76122bebc1dd8376f16dd26f769c7f33121fd",
+    "RepoTags": [
+      "docker/desktop-reclaim-space:latest"
+    ],
+    "RepoDigests": [
+      "docker/desktop-reclaim-space@sha256:8b26e45c51632fd78131f3bddca76122bebc1dd8376f16dd26f769c7f33121fd"
+    ],
+    "Created": "2019-09-27T13:28:08.029079699Z",
+    "Config": {
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      ],
+      "Entrypoint": [
+        "/usr/bin/nsenter1",
+        "/sbin/fstrim",
+        "/var/lib/docker"
+      ]
+    },
+    "Architecture": "amd64",
+    "Os": "linux",
+    "Size": 149062,
+    "RootFS": {
+      "Type": "layers",
+      "Layers": [
+        "sha256:c43e635df3c82c2f4ce61495e8440e23ed6001c7c26c8353e6b743459a97d60e"
+      ]
+    },
+    "Metadata": {
+      "LastTagTime": "2026-11-16T01:18:06.800447131Z"
+    },
+    "Descriptor": {
+      "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+      "digest": "sha256:8b26e45c51632fd78131f3bddca76122bebc1dd8376f16dd26f769c7f33121fd",
+      "size": 526
+    },
+    "Identity": {
+      "Pull": [
+        {
+          "Repository": "docker.io/docker/desktop-reclaim-space"
+        }
+      ]
+    }
+  }
+]

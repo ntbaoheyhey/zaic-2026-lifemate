@@ -1,0 +1,71 @@
+{
+  "time": "2026-11-12T08:45:56.093308+07:00",
+  "decision": "Keep pending I22/S3 gates; prepare at most one same-checkpoint A152 gold diagnostic after choosing the stronger complete result.",
+  "scope": "Existing local predictions only; no new model inference, public data or training changes.",
+  "candidates": [
+    {
+      "job": "v20-i15-heldout-01",
+      "plan_sha256": "21fd834211d63ae2fbd2f57f7757bc4616d7e23bc2fe4ff52752b142c73fd8f6",
+      "adapter_sha256": {
+        "adapter_config.json": "72e88027948bff29526b05111fa1d5ec54dea024b161c750317dcf005b2a0f1e",
+        "adapter_model.safetensors": "132211369dd0d0965b78e9b4f9594f3334065629275f3615bd4738af33d4a0c3",
+        "README.md": "28cced06c1d81759c93b15ca216f9ab0530d0336b6de07c892c79c50a6a0dcd9"
+      },
+      "a152_ids": 152,
+      "existing_gold_predictions": 150,
+      "matched_a152_gold_predictions": 0,
+      "evidence": [
+        "outputs/kaggle/v20-i13-lr-b-01/collected/probe/h50.jsonl",
+        "outputs/kaggle/v20-i15-heldout-01/collected/H150.jsonl"
+      ],
+      "pending_full_gate": false
+    },
+    {
+      "job": "v20-i22-heldout-01",
+      "plan_sha256": "426cf793e5214bf0dd82bb365d8ba5d713514672bc12404e483f2b63091fb155",
+      "adapter_sha256": {
+        "adapter_model.safetensors": "c46ec5b3468be4e2b69ef267188743023068903e5f06b46c03bcdc66fc468039",
+        "README.md": "334b4ccb10443d49f90c13a26a9a7a4dcc17ca232b3d049693633bd78f31a0f7",
+        "adapter_config.json": "5ffc29ca2d3e152410442ee38e744737d27cb12a4016746eee761620da852bea"
+      },
+      "a152_ids": 152,
+      "existing_gold_predictions": 20,
+      "matched_a152_gold_predictions": 0,
+      "evidence": [
+        "outputs/kaggle/v20-i18-seg01/collected/probe/h20.jsonl"
+      ],
+      "pending_full_gate": true
+    },
+    {
+      "job": "v20-s3-epoch01-eval-01",
+      "plan_sha256": "725bddd2c50a1a6490e110e293a2884629697ba6094fdac6d4ae6d7ab35c92b7",
+      "adapter_sha256": {
+        "adapter_model.safetensors": "9502be77254f113d6f01819996af735d16deeb4487ecbf563c381e03296f9db3",
+        "adapter_config.json": "9d1a9f6b2d9c20b2ddb6abb132ead37fd39ee68e53e4d276413c27f738ea08e7",
+        "README.md": "b1f573a4d37254bcb01238d837cf0ff64e0e8299dc7d0fd3197dce78b0590804"
+      },
+      "a152_ids": 152,
+      "existing_gold_predictions": 20,
+      "matched_a152_gold_predictions": 0,
+      "evidence": [
+        "outputs/kaggle/v20-s3-seg02/collected/probe/h20.jsonl"
+      ],
+      "pending_full_gate": true
+    }
+  ],
+  "existing_other_a152_gold": {
+    "job": "v20-i01-current-b-01",
+    "rows": 152,
+    "usable": false,
+    "reason": "Different checkpoint and objective; cannot be paired with I13/I18/S3 audio."
+  },
+  "causal_limits": "H150 and A152 IDs are disjoint. A gold-text 30-second run versus audio measures recognition plus ASR time budget, not recognition alone. Report timing and timeouts separately; never subtract unmatched panels.",
+  "conditional_test": {
+    "trigger": "Collect and score complete I22 and S3 outcomes first; select a measured candidate only if paired diagnosis can change the ASR-versus-agent priority.",
+    "maximum_gpu_hours": 1.75,
+    "comparison": "152 A152 gold-only inputs with exact adapter,base,I10 controller,alpha and watchdog; reuse audio predictions without repeating them.",
+    "decision_rule": "Gold-minus-audio >=10 points motivates an eligible ASR-swap pilot; smaller gap prioritizes agent fitting. This is a direction criterion, not a changed G1/public gate.",
+    "no_quality_or_promotion_claim": true
+  },
+  "new_gpu_hours": 0
+}

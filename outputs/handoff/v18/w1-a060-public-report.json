@@ -1,0 +1,68 @@
+{
+  "id": "W1-a060",
+  "time": "2026-11-10T05:04:47.279801+07:00",
+  "samples": 634,
+  "provenance_verified": true,
+  "s2": {
+    "samples": 160,
+    "ids_sha256": "ed1f376a7d995ac9b630e2d554400354f8e372aa9024b1de128b3c8888fc7f38",
+    "empty": 20,
+    "ask_samples": 7,
+    "unseen_app_inputs": 110,
+    "unseen_tool_call_samples": 66,
+    "unseen_tool_call_rate": 0.4125,
+    "unseen_input_tool_call_rate": 0.6,
+    "schema_rejections": 1,
+    "schema_rejections_are_lower_bound": true,
+    "unavailable_generation_traces": 5,
+    "timeouts": 5,
+    "execution_errors": 0,
+    "uses_labels": false
+  },
+  "s2_gate": {
+    "passed": true,
+    "checks": {
+      "empty": true,
+      "timeouts": true,
+      "schema_rejections": true,
+      "execution_errors": true
+    },
+    "schema_observation_complete": false,
+    "rule_version": "v18.2"
+  },
+  "full_label_free": {
+    "samples": 634,
+    "ids_sha256": "f2aa93b731816922c847729f42ca978bb9b4e9fe9b122c8f3da4a40dede7b243",
+    "empty": 69,
+    "ask_samples": 23,
+    "unseen_app_inputs": 410,
+    "unseen_tool_call_samples": 246,
+    "unseen_tool_call_rate": 0.38801261829652994,
+    "unseen_input_tool_call_rate": 0.6,
+    "schema_rejections": 15,
+    "schema_rejections_are_lower_bound": true,
+    "unavailable_generation_traces": 6,
+    "timeouts": 6,
+    "execution_errors": 0,
+    "uses_labels": false
+  },
+  "evidence": [
+    {
+      "job": "v182-w1-next-public-p0-01",
+      "predictions_sha256": "ebc5ecf6ffda5107698d4be634fc4750ff0bcbc43a676432cc88e3817569b4d2",
+      "traces_sha256": "a2d539b4e94af8632346e07d9fc42b86340d877179d77ae19287fa1ef7ff4c02",
+      "run_sha256": "8962c99049cac61432523e24402f2e56692a2174137f7a86439c0d3ec5052721"
+    },
+    {
+      "job": "v182-w1-next-public-p1-01",
+      "predictions_sha256": "095ebf86cdf4fd8e1d63e95bf2ec41fedf3a381e1198b0f31b6a1fca7d3d923c",
+      "traces_sha256": "19f8b51b7b49e0186a9b97f7dde7e6ad936ac92e5c856480256834c4bc52ce80",
+      "run_sha256": "d53ddd7a1300b60ede9ff39b21c64df74d486d43a4fd9c137ad90635c45a41df"
+    }
+  ],
+  "a152": "pending",
+  "public_score": null,
+  "s1": "not-required-v18.2",
+  "ready_to_submit": true,
+  "note": "v18.2 public probe; A152 guard determines promotion, public score pending."
+}

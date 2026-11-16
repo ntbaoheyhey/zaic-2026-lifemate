@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-11T04:39:05.971351+07:00",
+  "decision": "This can change whether the already authorized G2-b pilot has any valid wording output.",
+  "job": "v20-g2-wording-intent-02",
+  "retry_of": "v20-g2-wording-intent-01",
+  "retry_number": 1,
+  "account": "acc7",
+  "cap_hours": 0.44,
+  "aggregate_original_pilot_cap": 0.7463625,
+  "original_pilot_limit": 0.75,
+  "batch1_reserved": 2.860943888888889,
+  "batch1_limit": 4,
+  "fix": "Constrain only generator decoding to a JSON array of exactly two strings using pinned vLLM0.33 API; clone parameters so critic remains unconstrained.",
+  "preserved": "Same exact50requests, model, prompt, locks, critic and fixed manual18/20 gate. All archived malformed outputs stay ineligible.",
+  "source": "https://github.com/vllm-project/vllm/blob/v0.33.0/vllm/sampling_params.py",
+  "required_before_push": "Full unittest and Ruff; exact notebook CPU preflight; merged script pins; fresh account/claims checks.",
+  "status": "prepared, not launched"
+}

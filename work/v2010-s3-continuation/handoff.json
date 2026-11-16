@@ -1,0 +1,17 @@
+{
+  "time": "2026-11-12T05:13:59.728792+07:00",
+  "status": "CONDITIONAL_HANDOFF",
+  "parent_plan": "kaggle/jobs/v20-s3-seg01-r02/plan.local.json",
+  "source_changes_since_launch": [
+    "scripts/v20_train_core.py",
+    "scripts/v20_g0_cuda.py",
+    "scripts/v20_g1_evaluate.py",
+    "scripts/v2010_stable.py",
+    "scripts/v2010_runtime.py"
+  ],
+  "mechanism": "Generic scratch preflight requires sealed source equal to its cwd;five current files advanced after S3 launch. A resume must preserve measured source except runtime/stable updates explicitly made by prepare_resume.",
+  "decision": "After real S3 CONTINUE,prepare exactly one resume,restore its exact resulting sealed source with existing freeze_source,then run existing preflight against that snapshot. No blanket refresh of parent training/inference files.",
+  "actual_resume_plan_prepared": false,
+  "actual_resume_preflight_passed": false,
+  "new_gpu_hours": 0
+}

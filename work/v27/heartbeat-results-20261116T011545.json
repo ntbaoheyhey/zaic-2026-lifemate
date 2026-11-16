@@ -1,0 +1,67 @@
+{
+  "time": "2026-11-16T01:15:45.446187+07:00",
+  "status": "TERMINAL_S2_NOTEBOOK_COLLECTED_AND_CHECKED",
+  "snapshot": "work/v27/live-v279-A/20261116T011254/summary.json",
+  "snapshot_sha256": "c4db5cdeeb453a4e086acbce9984e4daeafa39a1941688309452f64ae1a257fd",
+  "snapshot_status_counts": {
+    "RUNNING": 9,
+    "QUEUED": 3,
+    "COMPLETE": 1
+  },
+  "terminal_collected": [
+    "v27b-s2pre-notebook-p0-02"
+  ],
+  "selected_raw_progress": {
+    "S3": {
+      "checked": 2,
+      "total": 5,
+      "receipts": [
+        {
+          "job": "v27b-s3-p50-p1-02",
+          "receipt": "outputs/handoff/v22/C/v27C-v27b-s3-p50-p1-02.json",
+          "receipt_sha256": "5e67ddb89aed3e1862c184d92c171110f93b53bab0eb00401d5c6f6893ab15e4",
+          "samples": 317
+        },
+        {
+          "job": "v27b-s3-p30-p0-02",
+          "receipt": "outputs/handoff/v22/C/v27C-v27b-s3-p30-p0-02.json",
+          "receipt_sha256": "02143bc820bda431776210bde24495654125cad7486b440cbf90937b7f5214ef",
+          "samples": 317
+        }
+      ],
+      "registry_sha256": "91ee58d3d9c4d037ee1815371fa12508e602190dde74da024e8a52bb22c0b218"
+    },
+    "S2": {
+      "checked": 3,
+      "total": 5,
+      "receipts": [
+        {
+          "job": "v27b-s2pre-p30-p0-01",
+          "receipt": "outputs/handoff/v22/C/v27C-v27b-s2pre-p30-p0-01.json",
+          "receipt_sha256": "13ade351fed2d96a1f899f05b98c0ad24a0d5c5dc660298e01f5465dda031f5a",
+          "samples": 317
+        },
+        {
+          "job": "v27b-s2pre-p30-p1-01",
+          "receipt": "outputs/handoff/v22/C/v27C-v27b-s2pre-p30-p1-01.json",
+          "receipt_sha256": "69e6bc61ffcef2c541e25c774cda370ea089f799745abef960782e6d2b08b531",
+          "samples": 317
+        },
+        {
+          "job": "v27b-s2pre-notebook-p0-02",
+          "receipt": "outputs/handoff/v22/C/v27C-v27b-s2pre-notebook-p0-02.json",
+          "receipt_sha256": "ae7095236add9e958f8ff938a1d4c31e9a5a820604dac96f44b0f3883626c10c",
+          "samples": 317
+        }
+      ],
+      "registry_sha256": "5f7a2be0917460112d9db205dec28785da7e43e736dec7d2153d062e6599e333"
+    }
+  },
+  "disk_free_gib": 109.95602035522461,
+  "notebook_checker_sha256": "ae7095236add9e958f8ff938a1d4c31e9a5a820604dac96f44b0f3883626c10c",
+  "full_parity_approved": false,
+  "image_approved": false,
+  "final_llm_selected": false,
+  "new_gpu_launch": false,
+  "NOW_sha256": "8f5bb251fa401b1460ab49e8c25207a0e015472169f24d7fb3f31961dcdf0ecb"
+}

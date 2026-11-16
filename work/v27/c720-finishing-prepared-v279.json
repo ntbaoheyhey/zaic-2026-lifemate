@@ -1,0 +1,68 @@
+{
+  "time": "2026-11-16T09:10:31.029601+07:00",
+  "status": "PREPARED_REQUIRE_SEPARATE_REVIEW",
+  "scripts": [
+    {
+      "source": "s2-vm-v279.py",
+      "source_sha256": "94e19a13ad7cd59a1599bbf5722017a11ccbfb4f010c0b77694ddd542058cc01",
+      "target": "c720-vm-v279.py",
+      "target_sha256": "985686bb615ecb169a826c433a557366dc6142d00725b9f68de9ae050963d28e"
+    },
+    {
+      "source": "s2-cpu3-v279.py",
+      "source_sha256": "d9c03a02876d56f78f03dda20aef12a01a485da1b62ed5c8c0110f448c054ef9",
+      "target": "c720-cpu3-v279.py",
+      "target_sha256": "ef67b3d21e0cf8f37abb7c4e53e377e3d815e084ea15dfc969c4700f76ec1e5e"
+    },
+    {
+      "source": "s2-smoke-driver-v279.py",
+      "source_sha256": "c253504222953e18bcc62b42ab258027de541cc2d5d340d3d3bb3d5f9acdfe06",
+      "target": "c720-smoke-driver-v279.py",
+      "target_sha256": "6f0e8bce8ab6173f73afa02ee1c7026829a3396070c6ba41ac7e058f92f432de"
+    },
+    {
+      "source": "checker/s2-cpu3-v279.py",
+      "source_sha256": "632487998517b9412a6f0ebb4850358b5acfa60a516e8d2e0dec468b7882f4be",
+      "target": "checker/c720-cpu3-v279.py",
+      "target_sha256": "811d24ddfe9af08f46e707f52ac257a3da6fed173b65da4c44a803280b5ed5ef"
+    },
+    {
+      "source": "export-s2-v279.py",
+      "source_sha256": "e6bab69481031cedcc607a1a878ff8c7d41ea1beb629d9fa9c9106a1ab47ad3c",
+      "target": "export-c720-v279.py",
+      "target_sha256": "d9487270a78fb485daf165d0bbbc47d1f2648924667de1ed01291381172e0ec9"
+    },
+    {
+      "source": "checker/s2-tar-scan-v279.py",
+      "source_sha256": "2476a11013d7e86914f7e09565bfba085336a67fae8c6488230e98f48e6d6a84",
+      "target": "checker/c720-tar-scan-v279.py",
+      "target_sha256": "808b435e58d37728d35240b924f035ae08f2b5f0b6e414b8b15b867ab138405e"
+    },
+    {
+      "source": "extract-s3-archive-config-v279.py",
+      "source_sha256": "aec3608f82530c33b878dbd68555cd00346b11c2c721a39183cf7d9866042219",
+      "target": "extract-c720-archive-config-v279.py",
+      "target_sha256": "f27ac1110f6e25f7c0b908fd5185d905f3c4e4fc3d3237a7258a79befbd96f6e"
+    },
+    {
+      "source": "checker/s3-k3-import-v279r.py",
+      "source_sha256": "2caff8bf03d8dee750fcbe8375381edb137af80bc41d5b0b0f0d513c0565d183",
+      "target": "checker/c720-k3-import-v279.py",
+      "target_sha256": "4437a01c80ec234598057783b7063e3aad220c9ceed4b3807af48196088dc448"
+    },
+    {
+      "source": "checker/s3-content-v279r.py",
+      "source_sha256": "7b75b87bdad7305b9402a19daaae3dc888dcb96288f915d4e73901224c7d0d8e",
+      "target": "checker/c720-content-v279.py",
+      "target_sha256": "acfa25f196e7e5d9485735837b05497067e772925f0cbb1a8c8035368219312e"
+    },
+    {
+      "source": "checker/s2-final-v279r.py",
+      "source_sha256": "9348ff77dae6fddba5f0b075062411e0e3a6a0c800440aa50ebac3f726540560",
+      "target": "checker/c720-final-v279.py",
+      "target_sha256": "dc1a5a3ba313e5475152e1e46f821cf71d788245d0ddc1450dcc945208f5abf2"
+    }
+  ],
+  "image_approved": false,
+  "archive_approved": false
+}

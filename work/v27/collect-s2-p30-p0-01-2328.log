@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/kaggle_claims.py", line 32, in edit_claims
+    lock.mkdir()
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/kaggle-claims.lockdir'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/collect-qualification-v278.py", line 51, in <module>
+    with edit_claims(root / 'outputs/handoff/kaggle-claims.json', timeout=30, handoff=str(root / 'outputs/handoff/v22/V27-NOW.md')) as doc:
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/kaggle_claims.py", line 45, in edit_claims
+    raise TimeoutError("Shared Kaggle claims lock remained busy")
+TimeoutError: Shared Kaggle claims lock remained busy

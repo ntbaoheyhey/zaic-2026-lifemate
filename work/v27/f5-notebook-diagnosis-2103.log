@@ -1,0 +1,34 @@
+{"raw_source_sha256": "af0fa6f45a099cf534286b69f54f64184fb171f10df39893452115736a95e20f", "expected_launch_sha256": "b23f544442355a7f3b68657bf539e32c74784deebc0577cf77a48de79ec8b361", "keys": ["cells", "metadata", "nbformat", "nbformat_minor"], "cell_types": ["code"], "encoding_matches": []}
+{"remote_metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}}, "old_metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}}, "remote_cell_keys": ["cell_type", "execution_count", "metadata", "outputs", "source"], "old_cell_keys": ["cell_type", "execution_count", "metadata", "outputs", "source"], "source_lengths": [3106, 3106]}
+--- 
+
++++ 
+
+@@ -3,3 +3,3 @@
+
+ started=time.monotonic()
+-matches=[p for p in Path('/kaggle/input').rglob('v22-plan.zlib') if hashlib.sha256(p.read_bytes()).hexdigest()=='f28a42ae812e928bb3e2fb48724125d840e59ed6219426517a7f107978f206b5']
++matches=[p for p in Path('/kaggle/input').rglob('v22-plan.zlib') if hashlib.sha256(p.read_bytes()).hexdigest()=='65873f0833e6ab31132802ffd5b50c3d3905fd00fc7934ef00ced704e331c798']
+ if len(matches)!=1:raise ValueError('Require the sealed private input')
+@@ -7,4 +7,4 @@
+
+ worker_bytes=(matches[0].parent/'v22-worker.py').read_bytes()
+-if hashlib.sha256(raw).hexdigest()!='0d869686a004c41cceecda6febb5e7de72137454869e5ce2a0fbaf17a539a198':raise ValueError('Plan changed')
+-if hashlib.sha256(worker_bytes).hexdigest()!='b6bf1fc726447e6c157f698a79717a1a60000b01eb0edd85b4ddc523a7afbc8c':raise ValueError('Worker changed')
++if hashlib.sha256(raw).hexdigest()!='971dbfc30fb2d702bae2e38db3bdef5ef42b02a5d3a88d2ca74bb46634b73eaf':raise ValueError('Plan changed')
++if hashlib.sha256(worker_bytes).hexdigest()!='65a868426b4d2150e6227d1081f154a23fc3e1454f27f130cb01031a7b7d1074':raise ValueError('Worker changed')
+ def expand_assets(plan, input_root):
+@@ -48,3 +48,3 @@
+
+ process=subprocess.Popen([sys.executable,str(worker),'--plan',str(plan)],start_new_session=True)
+-try:code=process.wait(timeout=max(1,19902-(time.monotonic()-started)))
++try:code=process.wait(timeout=max(1,39560-(time.monotonic()-started)))
+ except subprocess.TimeoutExpired:
+@@ -54,3 +54,3 @@
+
+  code=124
+-Path('/kaggle/working/wall-result.json').write_text(json.dumps({'exit_code':code,'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':19942}))
++Path('/kaggle/working/wall-result.json').write_text(json.dumps({'exit_code':code,'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':39600}))
+ if code:raise RuntimeError('Preserve partial v22 evidence')
+{"reconstructed_sha256": "b23f544442355a7f3b68657bf539e32c74784deebc0577cf77a48de79ec8b361", "code_identical": true, "source_types": ["list", "str"], "non_source_cell_equal": true, "metadata_equal": true}
+EXACT_LAUNCH_BYTES_RECOVERED

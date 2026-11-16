@@ -1,0 +1,29 @@
+{
+  "job": "v26a-g1g-final-01",
+  "verdict": "NO-GO",
+  "scope": "Final checkpoint/inference only",
+  "reason": "Finite segment-time-cap before the required complete2600-source epoch",
+  "sources_seen": 2072,
+  "sources_required": 2600,
+  "sources_remaining": 528,
+  "segment_sources_recounted": 1788,
+  "updates": 518,
+  "skips": 0,
+  "nonfinite": false,
+  "remote_status": "ERROR",
+  "final_inference_allowed": false,
+  "training_retry_launched": false,
+  "partial_checkpoint_approved": false,
+  "collection_sha256": "f21a10604000116cf37397b4705c2105236481d19e226a93bca9b8fe74e81bca",
+  "training_plan_sha256": "0a04f8063704f2dcaa09574e6ed6655e963caa4449a3c4ecddccb14a67f7f356",
+  "frozen_source_sha256": {
+    "scripts/v26a_training_worker.py": "cf70d1d47411ca24eab2ebb329f4e84c95631b0045d8e912189ec940cce25999",
+    "scripts/v22_training.py": "da240fb0acfc2e3b717bb36ae111d01b36d1f40350e0869d0fcb8a0ac7c0abed"
+  },
+  "final_checker_refusal_sha256": "64eca25746a763d3e8b500dbb8a258ed68d50101c5a62282fd8253fc1b382950",
+  "diagnostic_source_sha256": "15f504df0a722be606aa55d4ff19933a0e9ce0b262992eee37a96523e9519473",
+  "weights_downloaded": false,
+  "time": "2026-11-16T01:10:26.395617+07:00",
+  "separate_checker": true,
+  "producer_metrics_read": false
+}

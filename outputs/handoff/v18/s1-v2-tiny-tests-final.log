@@ -1,0 +1,15 @@
+W1109 20:51:15.330000 91788 outputs/handoff/v18/cpu-torch-libs/torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+test_exact_requires_every_token_and_eos_uses_probability_sum (test_v18_s1_v2.TinyForwardTests.test_exact_requires_every_token_and_eos_uses_probability_sum) ... ok
+test_single_forward_matches_independent_causal_prefixes_and_padding (test_v18_s1_v2.TinyForwardTests.test_single_forward_matches_independent_causal_prefixes_and_padding) ... [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+ok
+test_aggregation_excludes_terminal_and_weights_nll_by_tokens (test_v18_s1_v2.TranscriptTests.test_aggregation_excludes_terminal_and_weights_nll_by_tokens) ... ok
+test_every_gold_prefix_is_exactly_reused (test_v18_s1_v2.TranscriptTests.test_every_gold_prefix_is_exactly_reused) ... ok
+test_padding_budget_and_complete_coverage (test_v18_s1_v2.TranscriptTests.test_padding_budget_and_complete_coverage) ... ok
+test_private_evaluation_scope (test_v18_s1_v2.TranscriptTests.test_private_evaluation_scope) ... ok
+test_rejects_changed_prefix_missing_step_duplicate_and_truncation (test_v18_s1_v2.TranscriptTests.test_rejects_changed_prefix_missing_step_duplicate_and_truncation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.649s
+
+OK

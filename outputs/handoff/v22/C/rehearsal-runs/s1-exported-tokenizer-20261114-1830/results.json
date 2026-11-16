@@ -1,0 +1,1074 @@
+[
+  {
+    "case": "history-none",
+    "checks": {
+      "one_line_per_input": true,
+      "same_order": true,
+      "one_environment_each": true,
+      "state_hashes_present": true,
+      "kit_replay_hash_matches": true,
+      "scripted_action_preserved": false,
+      "source_unchanged_during_case": true,
+      "release_manifest_unchanged_during_case": true
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory.",
+      "Explicit in-memory ASR kind supplies stub constructor metadata before weights exist; no sealed-model qualification."
+    ],
+    "catalog_bytes": 113964,
+    "input_rows": 2,
+    "release_manifest_sha256": "9bf11723d63d8b9646a9abf56ce0116edd0b595b759d9a7ad87d4d79c4b7f577",
+    "tokenizer_files": {
+      "tokenizer_config.json": {
+        "bytes": 693,
+        "sha256": "3d1614cb194c7710b666fb6ba7b4a8fecff340889ff8db4bf6592ca249fa299f"
+      },
+      "chat_template.jinja": {
+        "bytes": 2630,
+        "sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326"
+      }
+    },
+    "source_verified": true,
+    "source_mode": "verified_source_only_context",
+    "stub_metadata": {
+      "asr_kind_supplied": true,
+      "kind": "whisper",
+      "release_status": "source-only"
+    },
+    "runtime_from_split": true,
+    "wall_seconds": 1.8710255420010071,
+    "result": {
+      "status": "complete",
+      "samples": 2,
+      "cpu_smoke": false,
+      "watchdog_seconds": 30,
+      "model_load_seconds": [
+        1.7544150419998914
+      ]
+    },
+    "output_rows": 2,
+    "predictions": [
+      {
+        "id": "rehearsal_0000",
+        "tool_calls": [],
+        "state_hash": "154485cd256777b34ae960fe635615843065194420f7b42d76c9ee80ebfdb5ee",
+        "time": 30
+      },
+      {
+        "id": "rehearsal_0001",
+        "tool_calls": [],
+        "state_hash": "154485cd256777b34ae960fe635615843065194420f7b42d76c9ee80ebfdb5ee",
+        "time": 3
+      }
+    ],
+    "trace_summary": [
+      {
+        "id": "rehearsal_0000",
+        "elapsed_seconds": 0.030083749996265396,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 0,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 4,
+            "tokens": 5,
+            "seconds": 0.008535707980627194
+          }
+        ],
+        "c_context_truncations": []
+      },
+      {
+        "id": "rehearsal_0001",
+        "elapsed_seconds": 0.0031471250113099813,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 0,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 4,
+            "tokens": 5,
+            "seconds": 0.0007826669898349792
+          }
+        ],
+        "c_context_truncations": []
+      }
+    ],
+    "parent_audit": {
+      "network_attempts": [],
+      "forbidden_writes": [],
+      "state_opens": [
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        }
+      ]
+    },
+    "imported_source_sha256": {
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+      "scripts/submission_runtime.py": "4ebf3493eccc671e66b967b0808d6a66d95110e23a82431de7cead582de58c5f",
+      "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+      "scripts/submission_entrypoint.py": "40e8ba0bfcc937f6a8d1d6f666f57abcdb0bc6573b237040740ac3fad949c07b",
+      "scripts/v20_train_core.py": "fd5c35fad5493af9628ca0a6824fb3f7b486bcc18e4c6d79ba0313282bb5ec44",
+      "scripts/v20_g0_cuda.py": "cd5cd48fb0453ce9926c71de75f8e209ed7950f184a60a257bfe7580f21dcea1",
+      "scripts/v20_g1_evaluate.py": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scripts/v21_release.py": "4f981d42f9d9e79adfd73dcebcb81694fcc258c5bd5387a3db13fb32e3fed1fe",
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v21_offline_guard.py": "0f1292879b0435daf3c053f2863e5120367b8f275003ed53a2ccb401c4db903d"
+    },
+    "critical_source_sha256": {
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v22_release_guideline.py": "41036f730e1581fa49eb48e95c1a573079a4c828d910c63bf55539536d25f178",
+      "scripts/v24_release_collect.py": "e24a129d8d191c4733383dfe5e83777e605750479bd1f69d7f148fdce6fd704e",
+      "scripts/v24_release_audio.py": "88f142051a86dcf5ce94d09f138f725e983bd29438bfe14b17b60a8d7e0f9c2c",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "scripts/v24_release_seal.py": "ad51a57d48dd9481e3920a8f84c529af1c5b6995b24df31cded15501e01bc71c",
+      "scripts/v24_release_rehearsal.py": "b266f9d9d457a46c372f4e314c6f17830996c080eab7ffb87a302500f03a2c08",
+      "scripts/v22_release_build.py": "5aa9f562947e1ecc1b1a6996474585db7ac72d07d6bb1fc272bcdd0dbc73c64e",
+      "scripts/v24_release_worker.py": "bb33e7b844ce4acfdf0d47f8cce9b1b20387dffa9ae49f070f7312697ec98c2b",
+      "scripts/v22_release_seal.py": "075709c3b525aafc5c803c423e4331703ffee0dc2aef8764fe6805e6aad4654a",
+      "scripts/v24_release_parity.py": "e9aa8c3d8047cbf24368a5506e86f4b3f7d9e3bfc8bb0d450764676291a4ae0d",
+      "scripts/v24_release_context.py": "baf14f4e5b9394eb872cb97fa3881cdf695febbbce3d55d2c690d6503f92042a",
+      "scripts/v22_release_prepare.py": "497327bd219915143270fb13e46b6fc305ef76dd9608ed43773e54ce642a4767",
+      "scripts/v22_release_qualify.py": "5c46870c090bf4243c980c4cb704edab91125578bff6494e396454b1014666cd",
+      "scripts/v22_release_selected_asr.py": "e8272a3c27c881007ea99b420226ed7fb83fbfd81e0f95ae6478ede873d3ffc0",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "scripts/v24_release_prepare.py": "9bd6082237c94771da7319ff159bd8ac4741feb75cbd6c5a9a3288fa56e8452c",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_reproduction.py": "d49df2cdff3b9aa5c4efea6bdce4b75495292cdf6193fc6be2ed4f2903694e55",
+      "src/lifemate/conditional_branch.py": "0071f59a5a3f45e2fc9e57d250abb2abad5bb43e5ba0208d374d07cfe70ad72c",
+      "src/lifemate/tool_filter.py": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+      "src/lifemate/calendar_reference.py": "45345acb7e3963a263dd844001edcbe87c8ed03b299b7d439c6967b1e866f71a",
+      "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "src/lifemate/appliance_delay.py": "872cbc210390e684a923530d4aeadce70cff898fcaabce9c396a0101f6f7ab9a",
+      "src/lifemate/empty_read_feedback.py": "2876c070206bb63ab95d6af11a9f1b87be86558cadbf7238450e61d5d2367a8d",
+      "src/lifemate/environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+      "src/lifemate/appliance_ambiguity.py": "c56f883d77f16229fe56bdec7d442b8d3b1f44ed2e5991800092cb28f8f86328",
+      "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+      "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/contact_ambiguity.py": "d9cf2598bfec06fe865cd2823d4cd6a45d47eae14f4e54a3bd54ff022885e68e",
+      "src/lifemate/failed_action_recheck.py": "d45b723ffa4c6857c5e78aa3055957434499eed7cd4338b8251c7c6824d1dbf9",
+      "src/lifemate/argument_repair.py": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/payment_source.py": "a03a123d3b2ed67145cd6eeffaceeab00607e842620cea09bc11d4b5dd8e3349",
+      "src/lifemate/referent_grounding.py": "15aba0cb37a1753a96f82f0d659ca9ab9ed3871f7900063786c730298865675c",
+      "src/lifemate/request_revision.py": "030992b2d9b74ee2789a695b87fbf0b208ba45e3217f0c76b65c3d51c7514ec4",
+      "src/lifemate/native_agent.py": "fe3a38814f14c0a2783065ddcfa5b1efbaf594293d7e5e4b03d0fc54c30503e4",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/light_exception.py": "bbd469cc44591610a68b56ce56fbaed91beeb22b64291fbbeec161db97c76a5b",
+      "src/lifemate/price_comparison.py": "5175456e4cfa67cd185e70d3661ef8e3780051807383b761c3198225dd8b6994",
+      "src/lifemate/cli.py": "b12756bacc97c3fcc4dfbe90edf51e678a97539c5c60dc31b01535c2da2eb330",
+      "src/lifemate/pipeline.py": "29e772ad566d753677dc9114f83e2d4ca09a7b4881726078ae4f51290923fc1a",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "src/lifemate/fewshot.py": "cd9be753893e302145608757fea6b22d864d68152adfe340c1ca9b2d690d40bf",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/visible_grounding.py": "a03dd57f63d489247c4e1a5c0dd95ab702c2b87eed7658bb679984193a4f2930",
+      "src/lifemate/phone_digits.py": "3ce74d3f7d882838881ab167e31158986f9476fdce6800224d116c7de92bb749",
+      "src/lifemate/rationale.py": "b449a308c7bed406109ecdc672855e7d3f5a2a360bcfee354e328d707f9701c7",
+      "src/lifemate/requested_optional.py": "5cac5be3f893e5018abca92e0be60dff49a60ce0a5743225ea81c3e8be6079fa",
+      "src/lifemate/partial_capability.py": "5f72c99abeccb1e1d7851fbcde2f314b31765e629bf8161db563e4147e562d85",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/completion_recheck.py": "43231f698e39b30baec85a7c6876319e519e16990c63743c3029d28c9820929f",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164"
+    },
+    "peak_rss_bytes": 34291712,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case history-none --context outputs/release/v24-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --tokenizer outputs/../.worktrees/ship/work/v24b/merge-metadata/release/package/models/llm --stub-asr-kind whisper --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/s1-exported-tokenizer-20261114-1830/history-none/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "catalog-new",
+    "checks": {
+      "one_line_per_input": true,
+      "same_order": true,
+      "one_environment_each": true,
+      "state_hashes_present": true,
+      "kit_replay_hash_matches": true,
+      "scripted_action_preserved": false,
+      "source_unchanged_during_case": true,
+      "release_manifest_unchanged_during_case": true
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory.",
+      "Explicit in-memory ASR kind supplies stub constructor metadata before weights exist; no sealed-model qualification."
+    ],
+    "catalog_bytes": 115506,
+    "input_rows": 2,
+    "release_manifest_sha256": "9bf11723d63d8b9646a9abf56ce0116edd0b595b759d9a7ad87d4d79c4b7f577",
+    "tokenizer_files": {
+      "tokenizer_config.json": {
+        "bytes": 693,
+        "sha256": "3d1614cb194c7710b666fb6ba7b4a8fecff340889ff8db4bf6592ca249fa299f"
+      },
+      "chat_template.jinja": {
+        "bytes": 2630,
+        "sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326"
+      }
+    },
+    "source_verified": true,
+    "source_mode": "verified_source_only_context",
+    "stub_metadata": {
+      "asr_kind_supplied": true,
+      "kind": "whisper",
+      "release_status": "source-only"
+    },
+    "runtime_from_split": true,
+    "wall_seconds": 1.3149601250188425,
+    "result": {
+      "status": "complete",
+      "samples": 2,
+      "cpu_smoke": false,
+      "watchdog_seconds": 30,
+      "model_load_seconds": [
+        1.2048537499795202
+      ]
+    },
+    "output_rows": 2,
+    "predictions": [
+      {
+        "id": "rehearsal_0000",
+        "tool_calls": [],
+        "state_hash": "37386e9e0226395ab484db13710a9e8a19adb16858e2e2523b8fbb7a40a7eb10",
+        "time": 22
+      },
+      {
+        "id": "rehearsal_0001",
+        "tool_calls": [],
+        "state_hash": "37386e9e0226395ab484db13710a9e8a19adb16858e2e2523b8fbb7a40a7eb10",
+        "time": 3
+      }
+    ],
+    "trace_summary": [
+      {
+        "id": "rehearsal_0000",
+        "elapsed_seconds": 0.02255370799684897,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 0,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 6,
+            "tokens": 5,
+            "seconds": 0.0059230409970041364
+          }
+        ],
+        "c_context_truncations": []
+      },
+      {
+        "id": "rehearsal_0001",
+        "elapsed_seconds": 0.003284000005805865,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 0,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 6,
+            "tokens": 5,
+            "seconds": 0.000890041992533952
+          }
+        ],
+        "c_context_truncations": []
+      }
+    ],
+    "parent_audit": {
+      "network_attempts": [],
+      "forbidden_writes": [],
+      "state_opens": [
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        }
+      ]
+    },
+    "imported_source_sha256": {
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+      "scripts/submission_runtime.py": "4ebf3493eccc671e66b967b0808d6a66d95110e23a82431de7cead582de58c5f",
+      "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+      "scripts/submission_entrypoint.py": "40e8ba0bfcc937f6a8d1d6f666f57abcdb0bc6573b237040740ac3fad949c07b",
+      "scripts/v20_train_core.py": "fd5c35fad5493af9628ca0a6824fb3f7b486bcc18e4c6d79ba0313282bb5ec44",
+      "scripts/v20_g0_cuda.py": "cd5cd48fb0453ce9926c71de75f8e209ed7950f184a60a257bfe7580f21dcea1",
+      "scripts/v20_g1_evaluate.py": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scripts/v21_release.py": "4f981d42f9d9e79adfd73dcebcb81694fcc258c5bd5387a3db13fb32e3fed1fe",
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v21_offline_guard.py": "0f1292879b0435daf3c053f2863e5120367b8f275003ed53a2ccb401c4db903d"
+    },
+    "critical_source_sha256": {
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v22_release_guideline.py": "41036f730e1581fa49eb48e95c1a573079a4c828d910c63bf55539536d25f178",
+      "scripts/v24_release_collect.py": "e24a129d8d191c4733383dfe5e83777e605750479bd1f69d7f148fdce6fd704e",
+      "scripts/v24_release_audio.py": "88f142051a86dcf5ce94d09f138f725e983bd29438bfe14b17b60a8d7e0f9c2c",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "scripts/v24_release_seal.py": "ad51a57d48dd9481e3920a8f84c529af1c5b6995b24df31cded15501e01bc71c",
+      "scripts/v24_release_rehearsal.py": "b266f9d9d457a46c372f4e314c6f17830996c080eab7ffb87a302500f03a2c08",
+      "scripts/v22_release_build.py": "5aa9f562947e1ecc1b1a6996474585db7ac72d07d6bb1fc272bcdd0dbc73c64e",
+      "scripts/v24_release_worker.py": "bb33e7b844ce4acfdf0d47f8cce9b1b20387dffa9ae49f070f7312697ec98c2b",
+      "scripts/v22_release_seal.py": "075709c3b525aafc5c803c423e4331703ffee0dc2aef8764fe6805e6aad4654a",
+      "scripts/v24_release_parity.py": "e9aa8c3d8047cbf24368a5506e86f4b3f7d9e3bfc8bb0d450764676291a4ae0d",
+      "scripts/v24_release_context.py": "baf14f4e5b9394eb872cb97fa3881cdf695febbbce3d55d2c690d6503f92042a",
+      "scripts/v22_release_prepare.py": "497327bd219915143270fb13e46b6fc305ef76dd9608ed43773e54ce642a4767",
+      "scripts/v22_release_qualify.py": "5c46870c090bf4243c980c4cb704edab91125578bff6494e396454b1014666cd",
+      "scripts/v22_release_selected_asr.py": "e8272a3c27c881007ea99b420226ed7fb83fbfd81e0f95ae6478ede873d3ffc0",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "scripts/v24_release_prepare.py": "9bd6082237c94771da7319ff159bd8ac4741feb75cbd6c5a9a3288fa56e8452c",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_reproduction.py": "d49df2cdff3b9aa5c4efea6bdce4b75495292cdf6193fc6be2ed4f2903694e55",
+      "src/lifemate/conditional_branch.py": "0071f59a5a3f45e2fc9e57d250abb2abad5bb43e5ba0208d374d07cfe70ad72c",
+      "src/lifemate/tool_filter.py": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+      "src/lifemate/calendar_reference.py": "45345acb7e3963a263dd844001edcbe87c8ed03b299b7d439c6967b1e866f71a",
+      "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "src/lifemate/appliance_delay.py": "872cbc210390e684a923530d4aeadce70cff898fcaabce9c396a0101f6f7ab9a",
+      "src/lifemate/empty_read_feedback.py": "2876c070206bb63ab95d6af11a9f1b87be86558cadbf7238450e61d5d2367a8d",
+      "src/lifemate/environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+      "src/lifemate/appliance_ambiguity.py": "c56f883d77f16229fe56bdec7d442b8d3b1f44ed2e5991800092cb28f8f86328",
+      "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+      "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/contact_ambiguity.py": "d9cf2598bfec06fe865cd2823d4cd6a45d47eae14f4e54a3bd54ff022885e68e",
+      "src/lifemate/failed_action_recheck.py": "d45b723ffa4c6857c5e78aa3055957434499eed7cd4338b8251c7c6824d1dbf9",
+      "src/lifemate/argument_repair.py": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/payment_source.py": "a03a123d3b2ed67145cd6eeffaceeab00607e842620cea09bc11d4b5dd8e3349",
+      "src/lifemate/referent_grounding.py": "15aba0cb37a1753a96f82f0d659ca9ab9ed3871f7900063786c730298865675c",
+      "src/lifemate/request_revision.py": "030992b2d9b74ee2789a695b87fbf0b208ba45e3217f0c76b65c3d51c7514ec4",
+      "src/lifemate/native_agent.py": "fe3a38814f14c0a2783065ddcfa5b1efbaf594293d7e5e4b03d0fc54c30503e4",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/light_exception.py": "bbd469cc44591610a68b56ce56fbaed91beeb22b64291fbbeec161db97c76a5b",
+      "src/lifemate/price_comparison.py": "5175456e4cfa67cd185e70d3661ef8e3780051807383b761c3198225dd8b6994",
+      "src/lifemate/cli.py": "b12756bacc97c3fcc4dfbe90edf51e678a97539c5c60dc31b01535c2da2eb330",
+      "src/lifemate/pipeline.py": "29e772ad566d753677dc9114f83e2d4ca09a7b4881726078ae4f51290923fc1a",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "src/lifemate/fewshot.py": "cd9be753893e302145608757fea6b22d864d68152adfe340c1ca9b2d690d40bf",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/visible_grounding.py": "a03dd57f63d489247c4e1a5c0dd95ab702c2b87eed7658bb679984193a4f2930",
+      "src/lifemate/phone_digits.py": "3ce74d3f7d882838881ab167e31158986f9476fdce6800224d116c7de92bb749",
+      "src/lifemate/rationale.py": "b449a308c7bed406109ecdc672855e7d3f5a2a360bcfee354e328d707f9701c7",
+      "src/lifemate/requested_optional.py": "5cac5be3f893e5018abca92e0be60dff49a60ce0a5743225ea81c3e8be6079fa",
+      "src/lifemate/partial_capability.py": "5f72c99abeccb1e1d7851fbcde2f314b31765e629bf8161db563e4147e562d85",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/completion_recheck.py": "43231f698e39b30baec85a7c6876319e519e16990c63743c3029d28c9820929f",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164"
+    },
+    "peak_rss_bytes": 34570240,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case catalog-new --context outputs/release/v24-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --tokenizer outputs/../.worktrees/ship/work/v24b/merge-metadata/release/package/models/llm --stub-asr-kind whisper --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/s1-exported-tokenizer-20261114-1830/catalog-new/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "context-overflow",
+    "checks": {
+      "context_truncation_recorded": false,
+      "context_within_budget": false,
+      "one_line_per_input": true,
+      "same_order": true,
+      "one_environment_each": true,
+      "state_hashes_present": true,
+      "kit_replay_hash_matches": true,
+      "scripted_action_preserved": false,
+      "source_unchanged_during_case": true,
+      "release_manifest_unchanged_during_case": true
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory.",
+      "Explicit in-memory ASR kind supplies stub constructor metadata before weights exist; no sealed-model qualification."
+    ],
+    "catalog_bytes": 113964,
+    "input_rows": 2,
+    "release_manifest_sha256": "9bf11723d63d8b9646a9abf56ce0116edd0b595b759d9a7ad87d4d79c4b7f577",
+    "tokenizer_files": {
+      "tokenizer_config.json": {
+        "bytes": 693,
+        "sha256": "3d1614cb194c7710b666fb6ba7b4a8fecff340889ff8db4bf6592ca249fa299f"
+      },
+      "chat_template.jinja": {
+        "bytes": 2630,
+        "sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326"
+      }
+    },
+    "source_verified": true,
+    "source_mode": "verified_source_only_context",
+    "stub_metadata": {
+      "asr_kind_supplied": true,
+      "kind": "whisper",
+      "release_status": "source-only"
+    },
+    "runtime_from_split": true,
+    "wall_seconds": 1.3406128330098,
+    "result": {
+      "status": "complete",
+      "samples": 2,
+      "cpu_smoke": false,
+      "watchdog_seconds": 30,
+      "model_load_seconds": [
+        1.2008547500008717
+      ]
+    },
+    "output_rows": 2,
+    "predictions": [
+      {
+        "id": "rehearsal_0000",
+        "tool_calls": [],
+        "state_hash": "154485cd256777b34ae960fe635615843065194420f7b42d76c9ee80ebfdb5ee",
+        "time": 51
+      },
+      {
+        "id": "rehearsal_0001",
+        "tool_calls": [],
+        "state_hash": "154485cd256777b34ae960fe635615843065194420f7b42d76c9ee80ebfdb5ee",
+        "time": 3
+      }
+    ],
+    "trace_summary": [
+      {
+        "id": "rehearsal_0000",
+        "elapsed_seconds": 0.051957208022940904,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 0,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          },
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 20,
+            "tools": 4,
+            "tokens": 41,
+            "seconds": 0.032900083024287596
+          }
+        ],
+        "c_context_truncations": []
+      },
+      {
+        "id": "rehearsal_0001",
+        "elapsed_seconds": 0.0030580839957110584,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 0,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 4,
+            "tokens": 5,
+            "seconds": 0.0008065839938353747
+          }
+        ],
+        "c_context_truncations": []
+      }
+    ],
+    "context_dropped": [],
+    "parent_audit": {
+      "network_attempts": [],
+      "forbidden_writes": [],
+      "state_opens": [
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        }
+      ]
+    },
+    "imported_source_sha256": {
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+      "scripts/submission_runtime.py": "4ebf3493eccc671e66b967b0808d6a66d95110e23a82431de7cead582de58c5f",
+      "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+      "scripts/submission_entrypoint.py": "40e8ba0bfcc937f6a8d1d6f666f57abcdb0bc6573b237040740ac3fad949c07b",
+      "scripts/v20_train_core.py": "fd5c35fad5493af9628ca0a6824fb3f7b486bcc18e4c6d79ba0313282bb5ec44",
+      "scripts/v20_g0_cuda.py": "cd5cd48fb0453ce9926c71de75f8e209ed7950f184a60a257bfe7580f21dcea1",
+      "scripts/v20_g1_evaluate.py": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scripts/v21_release.py": "4f981d42f9d9e79adfd73dcebcb81694fcc258c5bd5387a3db13fb32e3fed1fe",
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v21_offline_guard.py": "0f1292879b0435daf3c053f2863e5120367b8f275003ed53a2ccb401c4db903d"
+    },
+    "critical_source_sha256": {
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v22_release_guideline.py": "41036f730e1581fa49eb48e95c1a573079a4c828d910c63bf55539536d25f178",
+      "scripts/v24_release_collect.py": "e24a129d8d191c4733383dfe5e83777e605750479bd1f69d7f148fdce6fd704e",
+      "scripts/v24_release_audio.py": "88f142051a86dcf5ce94d09f138f725e983bd29438bfe14b17b60a8d7e0f9c2c",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "scripts/v24_release_seal.py": "ad51a57d48dd9481e3920a8f84c529af1c5b6995b24df31cded15501e01bc71c",
+      "scripts/v24_release_rehearsal.py": "b266f9d9d457a46c372f4e314c6f17830996c080eab7ffb87a302500f03a2c08",
+      "scripts/v22_release_build.py": "5aa9f562947e1ecc1b1a6996474585db7ac72d07d6bb1fc272bcdd0dbc73c64e",
+      "scripts/v24_release_worker.py": "bb33e7b844ce4acfdf0d47f8cce9b1b20387dffa9ae49f070f7312697ec98c2b",
+      "scripts/v22_release_seal.py": "075709c3b525aafc5c803c423e4331703ffee0dc2aef8764fe6805e6aad4654a",
+      "scripts/v24_release_parity.py": "e9aa8c3d8047cbf24368a5506e86f4b3f7d9e3bfc8bb0d450764676291a4ae0d",
+      "scripts/v24_release_context.py": "baf14f4e5b9394eb872cb97fa3881cdf695febbbce3d55d2c690d6503f92042a",
+      "scripts/v22_release_prepare.py": "497327bd219915143270fb13e46b6fc305ef76dd9608ed43773e54ce642a4767",
+      "scripts/v22_release_qualify.py": "5c46870c090bf4243c980c4cb704edab91125578bff6494e396454b1014666cd",
+      "scripts/v22_release_selected_asr.py": "e8272a3c27c881007ea99b420226ed7fb83fbfd81e0f95ae6478ede873d3ffc0",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "scripts/v24_release_prepare.py": "9bd6082237c94771da7319ff159bd8ac4741feb75cbd6c5a9a3288fa56e8452c",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_reproduction.py": "d49df2cdff3b9aa5c4efea6bdce4b75495292cdf6193fc6be2ed4f2903694e55",
+      "src/lifemate/conditional_branch.py": "0071f59a5a3f45e2fc9e57d250abb2abad5bb43e5ba0208d374d07cfe70ad72c",
+      "src/lifemate/tool_filter.py": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+      "src/lifemate/calendar_reference.py": "45345acb7e3963a263dd844001edcbe87c8ed03b299b7d439c6967b1e866f71a",
+      "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "src/lifemate/appliance_delay.py": "872cbc210390e684a923530d4aeadce70cff898fcaabce9c396a0101f6f7ab9a",
+      "src/lifemate/empty_read_feedback.py": "2876c070206bb63ab95d6af11a9f1b87be86558cadbf7238450e61d5d2367a8d",
+      "src/lifemate/environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+      "src/lifemate/appliance_ambiguity.py": "c56f883d77f16229fe56bdec7d442b8d3b1f44ed2e5991800092cb28f8f86328",
+      "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+      "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/contact_ambiguity.py": "d9cf2598bfec06fe865cd2823d4cd6a45d47eae14f4e54a3bd54ff022885e68e",
+      "src/lifemate/failed_action_recheck.py": "d45b723ffa4c6857c5e78aa3055957434499eed7cd4338b8251c7c6824d1dbf9",
+      "src/lifemate/argument_repair.py": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/payment_source.py": "a03a123d3b2ed67145cd6eeffaceeab00607e842620cea09bc11d4b5dd8e3349",
+      "src/lifemate/referent_grounding.py": "15aba0cb37a1753a96f82f0d659ca9ab9ed3871f7900063786c730298865675c",
+      "src/lifemate/request_revision.py": "030992b2d9b74ee2789a695b87fbf0b208ba45e3217f0c76b65c3d51c7514ec4",
+      "src/lifemate/native_agent.py": "fe3a38814f14c0a2783065ddcfa5b1efbaf594293d7e5e4b03d0fc54c30503e4",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/light_exception.py": "bbd469cc44591610a68b56ce56fbaed91beeb22b64291fbbeec161db97c76a5b",
+      "src/lifemate/price_comparison.py": "5175456e4cfa67cd185e70d3661ef8e3780051807383b761c3198225dd8b6994",
+      "src/lifemate/cli.py": "b12756bacc97c3fcc4dfbe90edf51e678a97539c5c60dc31b01535c2da2eb330",
+      "src/lifemate/pipeline.py": "29e772ad566d753677dc9114f83e2d4ca09a7b4881726078ae4f51290923fc1a",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "src/lifemate/fewshot.py": "cd9be753893e302145608757fea6b22d864d68152adfe340c1ca9b2d690d40bf",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/visible_grounding.py": "a03dd57f63d489247c4e1a5c0dd95ab702c2b87eed7658bb679984193a4f2930",
+      "src/lifemate/phone_digits.py": "3ce74d3f7d882838881ab167e31158986f9476fdce6800224d116c7de92bb749",
+      "src/lifemate/rationale.py": "b449a308c7bed406109ecdc672855e7d3f5a2a360bcfee354e328d707f9701c7",
+      "src/lifemate/requested_optional.py": "5cac5be3f893e5018abca92e0be60dff49a60ce0a5743225ea81c3e8be6079fa",
+      "src/lifemate/partial_capability.py": "5f72c99abeccb1e1d7851fbcde2f314b31765e629bf8161db563e4147e562d85",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/completion_recheck.py": "43231f698e39b30baec85a7c6876319e519e16990c63743c3029d28c9820929f",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164"
+    },
+    "peak_rss_bytes": 34439168,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case context-overflow --context outputs/release/v24-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --tokenizer outputs/../.worktrees/ship/work/v24b/merge-metadata/release/package/models/llm --stub-asr-kind whisper --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/s1-exported-tokenizer-20261114-1830/context-overflow/fixture.json",
+    "pass": false
+  },
+  {
+    "case": "catalog-large",
+    "checks": {
+      "context_truncation_recorded": false,
+      "context_within_budget": false,
+      "one_line_per_input": true,
+      "same_order": true,
+      "one_environment_each": true,
+      "state_hashes_present": true,
+      "kit_replay_hash_matches": true,
+      "scripted_action_preserved": false,
+      "source_unchanged_during_case": true,
+      "release_manifest_unchanged_during_case": true
+    },
+    "bypasses": [
+      "Only model constructors/forward passes are stubbed; no model-quality claim.",
+      "Weight/package verification bypassed after real structural source verification.",
+      "Notebook absolute container paths rebound in memory to this rehearsal directory.",
+      "Explicit in-memory ASR kind supplies stub constructor metadata before weights exist; no sealed-model qualification."
+    ],
+    "catalog_bytes": 1051044,
+    "input_rows": 2,
+    "release_manifest_sha256": "9bf11723d63d8b9646a9abf56ce0116edd0b595b759d9a7ad87d4d79c4b7f577",
+    "tokenizer_files": {
+      "tokenizer_config.json": {
+        "bytes": 693,
+        "sha256": "3d1614cb194c7710b666fb6ba7b4a8fecff340889ff8db4bf6592ca249fa299f"
+      },
+      "chat_template.jinja": {
+        "bytes": 2630,
+        "sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326"
+      }
+    },
+    "source_verified": true,
+    "source_mode": "verified_source_only_context",
+    "stub_metadata": {
+      "asr_kind_supplied": true,
+      "kind": "whisper",
+      "release_status": "source-only"
+    },
+    "runtime_from_split": true,
+    "wall_seconds": 1.4945547910174355,
+    "result": {
+      "status": "complete",
+      "samples": 2,
+      "cpu_smoke": false,
+      "watchdog_seconds": 30,
+      "model_load_seconds": [
+        1.1585999579983763
+      ]
+    },
+    "output_rows": 2,
+    "predictions": [
+      {
+        "id": "rehearsal_0000",
+        "tool_calls": [],
+        "state_hash": "c151cc56ab460fc02e078557d28bd7247e1feb86fa578c2bdc53be2a3e6f9c52",
+        "time": 139
+      },
+      {
+        "id": "rehearsal_0001",
+        "tool_calls": [],
+        "state_hash": "c151cc56ab460fc02e078557d28bd7247e1feb86fa578c2bdc53be2a3e6f9c52",
+        "time": 111
+      }
+    ],
+    "trace_summary": [
+      {
+        "id": "rehearsal_0000",
+        "elapsed_seconds": 0.13913045800291002,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 0,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 1323,
+            "tokens": 5,
+            "seconds": 0.11483033298281953
+          }
+        ],
+        "c_context_truncations": []
+      },
+      {
+        "id": "rehearsal_0001",
+        "elapsed_seconds": 0.11156204098369926,
+        "stop_reason": "final_text",
+        "execution_error": false,
+        "timed_out": false,
+        "error": null,
+        "trace": [
+          {
+            "step": 0,
+            "model_output": "",
+            "prompt_tokens": null,
+            "cached_prompt_tokens": null,
+            "finish_reason": null,
+            "generated_tokens": null,
+            "prefill_seconds": null,
+            "generate_seconds": null,
+            "executed_call_count": 0,
+            "final_text": true
+          }
+        ],
+        "c_observations": {
+          "network_attempts": [],
+          "forbidden_writes": [],
+          "state_opens": []
+        },
+        "c_constructor_mode": "release_callable_hook_with_real_audio_decode",
+        "c_audio_features": [
+          {
+            "samples": 320,
+            "dimensions": 1,
+            "rate": 16000
+          }
+        ],
+        "c_context_tokenizations": [
+          {
+            "messages": 2,
+            "tools": 1323,
+            "tokens": 5,
+            "seconds": 0.1011553330172319
+          }
+        ],
+        "c_context_truncations": []
+      }
+    ],
+    "context_dropped": [],
+    "parent_audit": {
+      "network_attempts": [],
+      "forbidden_writes": [],
+      "state_opens": [
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        },
+        {
+          "via_kit": true,
+          "caller": "__init__.py"
+        }
+      ]
+    },
+    "imported_source_sha256": {
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+      "scripts/submission_runtime.py": "4ebf3493eccc671e66b967b0808d6a66d95110e23a82431de7cead582de58c5f",
+      "scripts/cuda_audio.py": "93c51cce0d5849b3b902014470278c5a848613ffbd691460d0e73d35680824c2",
+      "scripts/submission_entrypoint.py": "40e8ba0bfcc937f6a8d1d6f666f57abcdb0bc6573b237040740ac3fad949c07b",
+      "scripts/v20_train_core.py": "fd5c35fad5493af9628ca0a6824fb3f7b486bcc18e4c6d79ba0313282bb5ec44",
+      "scripts/v20_g0_cuda.py": "cd5cd48fb0453ce9926c71de75f8e209ed7950f184a60a257bfe7580f21dcea1",
+      "scripts/v20_g1_evaluate.py": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scripts/v21_release.py": "4f981d42f9d9e79adfd73dcebcb81694fcc258c5bd5387a3db13fb32e3fed1fe",
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v21_offline_guard.py": "0f1292879b0435daf3c053f2863e5120367b8f275003ed53a2ccb401c4db903d"
+    },
+    "critical_source_sha256": {
+      "scripts/v22_release_runtime.py": "b38a5820a9f037718ffe18a9d0a1ba2179e0254d504355eed794568761ef78c7",
+      "scripts/v22_release_guideline.py": "41036f730e1581fa49eb48e95c1a573079a4c828d910c63bf55539536d25f178",
+      "scripts/v24_release_collect.py": "e24a129d8d191c4733383dfe5e83777e605750479bd1f69d7f148fdce6fd704e",
+      "scripts/v24_release_audio.py": "88f142051a86dcf5ce94d09f138f725e983bd29438bfe14b17b60a8d7e0f9c2c",
+      "scripts/v22_release_entrypoint.py": "0df6efc41dcf13125f6eac2a252fdbcec44b8b7dbcad8ef2893d69b499099f3b",
+      "scripts/v22_release_asr.py": "7650e2ad205ea122dd1e9df414339128e57a5502c862f420dd93365b4bc718ce",
+      "scripts/v24_release_seal.py": "ad51a57d48dd9481e3920a8f84c529af1c5b6995b24df31cded15501e01bc71c",
+      "scripts/v24_release_rehearsal.py": "b266f9d9d457a46c372f4e314c6f17830996c080eab7ffb87a302500f03a2c08",
+      "scripts/v22_release_build.py": "5aa9f562947e1ecc1b1a6996474585db7ac72d07d6bb1fc272bcdd0dbc73c64e",
+      "scripts/v24_release_worker.py": "bb33e7b844ce4acfdf0d47f8cce9b1b20387dffa9ae49f070f7312697ec98c2b",
+      "scripts/v22_release_seal.py": "075709c3b525aafc5c803c423e4331703ffee0dc2aef8764fe6805e6aad4654a",
+      "scripts/v24_release_parity.py": "e9aa8c3d8047cbf24368a5506e86f4b3f7d9e3bfc8bb0d450764676291a4ae0d",
+      "scripts/v24_release_context.py": "baf14f4e5b9394eb872cb97fa3881cdf695febbbce3d55d2c690d6503f92042a",
+      "scripts/v22_release_prepare.py": "497327bd219915143270fb13e46b6fc305ef76dd9608ed43773e54ce642a4767",
+      "scripts/v22_release_qualify.py": "5c46870c090bf4243c980c4cb704edab91125578bff6494e396454b1014666cd",
+      "scripts/v22_release_selected_asr.py": "e8272a3c27c881007ea99b420226ed7fb83fbfd81e0f95ae6478ede873d3ffc0",
+      "scripts/v22_release_model.py": "05f1b95dea196ebdb82b81a808c76d8cfa71514622dc119c521d95b2720855be",
+      "scripts/v24_release_prepare.py": "9bd6082237c94771da7319ff159bd8ac4741feb75cbd6c5a9a3288fa56e8452c",
+      "scripts/v24_release_qualification.py": "2435b7f28a96a2e09fedeef78580afbcd4b43b0f9b822bfb1f6d733abe51e691",
+      "scripts/v22_release_reproduction.py": "d49df2cdff3b9aa5c4efea6bdce4b75495292cdf6193fc6be2ed4f2903694e55",
+      "src/lifemate/conditional_branch.py": "0071f59a5a3f45e2fc9e57d250abb2abad5bb43e5ba0208d374d07cfe70ad72c",
+      "src/lifemate/tool_filter.py": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+      "src/lifemate/calendar_reference.py": "45345acb7e3963a263dd844001edcbe87c8ed03b299b7d439c6967b1e866f71a",
+      "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "src/lifemate/appliance_delay.py": "872cbc210390e684a923530d4aeadce70cff898fcaabce9c396a0101f6f7ab9a",
+      "src/lifemate/empty_read_feedback.py": "2876c070206bb63ab95d6af11a9f1b87be86558cadbf7238450e61d5d2367a8d",
+      "src/lifemate/environment_context.py": "2beee2468173029c7a5a84cadd4bf38c34992c82002af2a0acb1f7b638eaf6e3",
+      "src/lifemate/appliance_ambiguity.py": "c56f883d77f16229fe56bdec7d442b8d3b1f44ed2e5991800092cb28f8f86328",
+      "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+      "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "src/lifemate/contact_ambiguity.py": "d9cf2598bfec06fe865cd2823d4cd6a45d47eae14f4e54a3bd54ff022885e68e",
+      "src/lifemate/failed_action_recheck.py": "d45b723ffa4c6857c5e78aa3055957434499eed7cd4338b8251c7c6824d1dbf9",
+      "src/lifemate/argument_repair.py": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+      "src/lifemate/asr.py": "3648308771a4baba5d452107d34154827fb48de1468110d6a624f2269f4d292b",
+      "src/lifemate/prompt_render.py": "92ad615568f06a9d148f5364dde9da60c728914418ae9cc0593737c8264a2b46",
+      "src/lifemate/payment_source.py": "a03a123d3b2ed67145cd6eeffaceeab00607e842620cea09bc11d4b5dd8e3349",
+      "src/lifemate/referent_grounding.py": "15aba0cb37a1753a96f82f0d659ca9ab9ed3871f7900063786c730298865675c",
+      "src/lifemate/request_revision.py": "030992b2d9b74ee2789a695b87fbf0b208ba45e3217f0c76b65c3d51c7514ec4",
+      "src/lifemate/native_agent.py": "fe3a38814f14c0a2783065ddcfa5b1efbaf594293d7e5e4b03d0fc54c30503e4",
+      "src/lifemate/backends.py": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "src/lifemate/light_exception.py": "bbd469cc44591610a68b56ce56fbaed91beeb22b64291fbbeec161db97c76a5b",
+      "src/lifemate/price_comparison.py": "5175456e4cfa67cd185e70d3661ef8e3780051807383b761c3198225dd8b6994",
+      "src/lifemate/cli.py": "b12756bacc97c3fcc4dfbe90edf51e678a97539c5c60dc31b01535c2da2eb330",
+      "src/lifemate/pipeline.py": "29e772ad566d753677dc9114f83e2d4ca09a7b4881726078ae4f51290923fc1a",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "src/lifemate/fewshot.py": "cd9be753893e302145608757fea6b22d864d68152adfe340c1ca9b2d690d40bf",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/visible_grounding.py": "a03dd57f63d489247c4e1a5c0dd95ab702c2b87eed7658bb679984193a4f2930",
+      "src/lifemate/phone_digits.py": "3ce74d3f7d882838881ab167e31158986f9476fdce6800224d116c7de92bb749",
+      "src/lifemate/rationale.py": "b449a308c7bed406109ecdc672855e7d3f5a2a360bcfee354e328d707f9701c7",
+      "src/lifemate/requested_optional.py": "5cac5be3f893e5018abca92e0be60dff49a60ce0a5743225ea81c3e8be6079fa",
+      "src/lifemate/partial_capability.py": "5f72c99abeccb1e1d7851fbcde2f314b31765e629bf8161db563e4147e562d85",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/completion_recheck.py": "43231f698e39b30baec85a7c6876319e519e16990c63743c3029d28c9820929f",
+      "src/lifemate/data.py": "72e299fb120b2e21b4071991313f6031c603cff6f36d8715d8c0ad9096ab787e",
+      "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164"
+    },
+    "peak_rss_bytes": 46022656,
+    "repro": "bash work/c-rehearsal/rehearse.sh --case catalog-large --context outputs/release/v24-solution1/context --directory outputs/handoff/v22/C/rehearsal-runs/repro-NEW --tokenizer outputs/../.worktrees/ship/work/v24b/merge-metadata/release/package/models/llm --stub-asr-kind whisper --kit-root \"$LIFEMATE_DATA_ROOT\"",
+    "fixture": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/rehearsal-runs/s1-exported-tokenizer-20261114-1830/catalog-large/fixture.json",
+    "pass": false
+  }
+]

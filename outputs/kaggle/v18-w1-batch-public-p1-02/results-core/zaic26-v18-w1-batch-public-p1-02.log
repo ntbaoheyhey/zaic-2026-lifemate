@@ -1,0 +1,49 @@
+[{"stream_name":"stderr","time":7.100275029,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.100324381,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.100329652,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.100332518,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.712330451,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.712363165,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.712368803,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.712374876,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":574.675377698,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":574.678040819,"data":"\n"}
+,{"stream_name":"stderr","time":574.678052435,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":17397.864373667,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":17397.86976015,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":17397.869786731,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":17397.86979621,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17397.869801469,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":17397.869806332,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":17397.869810665,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17397.869814961,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":17397.869819627,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":17397.869824024,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":17397.869835952,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":17397.869839456,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":17397.869842529,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":17397.869845443,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":17397.869848572,"data":"/tmp/ipykernel_23/3173916979.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":17397.869851688,"data":"     61 os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',PYTHONPATH=os.pathsep.join([str(package/'scripts'),str(package/'src')]))\n"}
+,{"stream_name":"stderr","time":17397.869862351,"data":"     62 command=[sys.executable,str(package/'scripts/wiseft_audio.py'),'--plan',str(work/'plan.json')]\n"}
+,{"stream_name":"stderr","time":17397.869865117,"data":"---\u003e 63 with (work/'inference.log').open('x') as log:subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)\n"}
+,{"stream_name":"stderr","time":17397.869867677,"data":"     64 print((work/'measurements/progress.json').read_text(),flush=True)\n"}
+,{"stream_name":"stderr","time":17397.869870109,"data":"\n"}
+,{"stream_name":"stderr","time":17397.869872305,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":17397.869874822,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":17397.869877113,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":17397.869879557,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":17397.869881973,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":17397.86988437,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":17397.869886712,"data":"\n"}
+,{"stream_name":"stderr","time":17397.869889619,"data":"CalledProcessError: Command '['/usr/bin/python3', '/kaggle/temp/v18-w1-batch-public-p1-02/payload/release/package/scripts/wiseft_audio.py', '--plan', '/kaggle/working/plan.json']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":17397.869892449,"data":"\n"}
+,{"stream_name":"stderr","time":17400.524156015,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17400.524201905,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":17400.782337256,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":17400.782381148,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":17402.054229315,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":17402.134181747,"data":"[NbConvertApp] Writing 35333 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":17404.743044261,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":17405.541835404,"data":"[NbConvertApp] Writing 325495 bytes to __results__.html\n"}
+]

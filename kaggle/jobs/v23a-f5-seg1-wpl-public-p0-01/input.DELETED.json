@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-14T03:16:50.100862+07:00",
+  "session": "A",
+  "reason": "Successful version1 private GPU push; remove only reconstructable local input staging",
+  "files": [
+    {
+      "path": "dataset-metadata.json",
+      "bytes": 147,
+      "sha256": "b1db608942344141610e68259f7b3103ba5e1a9f1033cd9b70d91df67f841612"
+    },
+    {
+      "path": "public-worker.py",
+      "bytes": 11504,
+      "sha256": "acca6d7a80cfdf09d10a1380b6ff79d7e9adebcbf114c7a3692890ddcbacb779"
+    },
+    {
+      "path": "public-plan.zlib",
+      "bytes": 2341011,
+      "sha256": "851cd03c4528a2aec0df6d2b85f9ce3eb8ceaeca0baba62aaa18b439fc80b645"
+    },
+    {
+      "path": "public-input.tar.gz",
+      "bytes": 109092838,
+      "sha256": "dd4f3d2bb8b93dee22d94a2a7637ca9fc824281d17dffcfc742b8ec8202ceb07"
+    }
+  ],
+  "restore_from": [
+    "vyonle/v23a-f5-seg1-wpl-public-p0-01-input",
+    "tnpham1710/zaic26-v22a-f5-fri-seg01-r02-c00001646-resume"
+  ],
+  "plan_retained": true
+}

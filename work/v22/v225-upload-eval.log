@@ -1,0 +1,9 @@
+{"input": "v225-assets", "status": "private_shared", "bytes": 74052884}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v22/upload-current-inputs.py", line 39, in <module>
+    control = upload('v225-' + record['job'] + '-control', [job / 'input/v22-plan.zlib', job / 'input/v22-worker.py'])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "existing-private-input-upload", line 96, in upload
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 6139, in dataset_create_new
+    raise ValueError("The dataset title must be between 6 and 50 characters")
+ValueError: The dataset title must be between 6 and 50 characters

@@ -1,0 +1,69 @@
+{
+  "id": "W1-a035",
+  "time": "2026-11-10T05:04:47.101262+07:00",
+  "samples": 634,
+  "provenance_verified": true,
+  "s2": {
+    "samples": 160,
+    "ids_sha256": "ed1f376a7d995ac9b630e2d554400354f8e372aa9024b1de128b3c8888fc7f38",
+    "empty": 10,
+    "ask_samples": 9,
+    "unseen_app_inputs": 110,
+    "unseen_tool_call_samples": 69,
+    "unseen_tool_call_rate": 0.43125,
+    "unseen_input_tool_call_rate": 0.6272727272727273,
+    "schema_rejections": 3,
+    "schema_rejections_are_lower_bound": true,
+    "unavailable_generation_traces": 8,
+    "timeouts": 8,
+    "execution_errors": 0,
+    "uses_labels": false
+  },
+  "s2_gate": {
+    "passed": false,
+    "checks": {
+      "empty": true,
+      "timeouts": false,
+      "schema_rejections": true,
+      "execution_errors": true
+    },
+    "schema_observation_complete": false,
+    "rule_version": "v18.2"
+  },
+  "full_label_free": {
+    "samples": 634,
+    "ids_sha256": "f2aa93b731816922c847729f42ca978bb9b4e9fe9b122c8f3da4a40dede7b243",
+    "empty": 45,
+    "ask_samples": 27,
+    "unseen_app_inputs": 410,
+    "unseen_tool_call_samples": 254,
+    "unseen_tool_call_rate": 0.40063091482649843,
+    "unseen_input_tool_call_rate": 0.6195121951219512,
+    "schema_rejections": 19,
+    "schema_rejections_are_lower_bound": true,
+    "unavailable_generation_traces": 13,
+    "timeouts": 13,
+    "execution_errors": 0,
+    "uses_labels": false
+  },
+  "evidence": [
+    {
+      "job": "v182-w1-next-public-p0-01",
+      "predictions_sha256": "aac943a0f4ad045bc2d569f2848d3b34a02f62509e1b9e7723a995801c933c81",
+      "traces_sha256": "2d0b2dd69db7685d65af59f7ab93185ccb3a56a21f33ebfcacc8580c0c1d562e",
+      "run_sha256": "77d5bd47ab98031b8b063c3771e876e47804a872dc3466d806c40363e272f0ad"
+    },
+    {
+      "job": "v182-w1-next-public-p1-01",
+      "predictions_sha256": "ea3385e6cd69becb58e0c4a22ca8bdc657b51f00baf84faeb05b27e40cd3a4c8",
+      "traces_sha256": "3d05dca3bdcbf6214e68b6e61e011f9059acc613da947a5c5ae3c30deb344565",
+      "run_sha256": "17ebd28160bcf93a6f5446a50c53ffca993c8bebc59790b7bfd18ec41f271bdb"
+    }
+  ],
+  "a152": "pending",
+  "public_score": null,
+  "s1": "not-required-v18.2",
+  "ready_to_submit": true,
+  "note": "v18.2 public probe; A152 guard determines promotion, public score pending.",
+  "decision": "Public probe per explicit v18.2 section1.4 direct-public authorization;13 T4 timeouts reported, not used as a veto. A15235.093463 passes."
+}

@@ -1,0 +1,25 @@
+{
+  "session": "A",
+  "time": "2026-11-14T22:51:25.503325+07:00",
+  "status": "FOUR_W2A_PUBLIC_CANDIDATES_AWAITING_TERMINAL_PASS",
+  "arms": [
+    "F4syn-c",
+    "F4-c",
+    "F5-c",
+    "F5-S50",
+    "F5syn-c"
+  ],
+  "plan": "outputs/handoff/v22/v24A-public-plan.json",
+  "plan_sha256": "6f516ddc5156031bbca80a27a1bf5aff1e91a27716308f95ae8f09a7ea539662",
+  "gate_implementation": "scripts/v24_public_final.py:select_final requires collected_wave_pilot value pass",
+  "gpu_jobs_launched": 0,
+  "public_files_created": 0,
+  "remaining": "Terminal collection and verified pilot pass; top cell first; absent scores by08:30 prioritize F5syn-c then F5-c. Other passing children use free owned eval slots.",
+  "ineligible": {
+    "F4syn-c": {
+      "reason": "Verified first-checkpoint pilot FAIL",
+      "report": "outputs/handoff/v22/v251A-F4syn-c-pilot-failed.json"
+    }
+  },
+  "updated_at": "2026-11-14T23:55:11.286112+07:00"
+}

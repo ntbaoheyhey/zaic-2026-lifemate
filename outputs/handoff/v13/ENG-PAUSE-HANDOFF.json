@@ -1,0 +1,53 @@
+{
+  "time": "2026-11-06T23:23:21+07:00",
+  "reason": "User requested handoff and stop to conserve resources; user will wake ENG in several hours.",
+  "eng_automation_status": "PAUSED",
+  "current_phase": 2,
+  "ticket": "T-048",
+  "launch": "2026-11-06T20:09:03+07:00",
+  "claim": {
+    "account": "acc7",
+    "session": "ENG",
+    "job": "v13-eng-t048-generated-01",
+    "kernel_slug": "hoangan269/notebook-zaic26-v13-eng-t048-generated-01",
+    "status": "running",
+    "claimed_at": "2026-11-06T20:07:55+07:00",
+    "expected_end": "2026-11-06T23:07:55+07:00",
+    "gpu_hours_estimate": 3,
+    "quota_at_claim": 19.653164444444446,
+    "note": "Exact ARCH approved T048 paired generated-runtime full-model default/strict synthetic9000 continuation. Only synthetic inputs and code uploaded.",
+    "submitted_at": "2026-11-06T20:09:03+07:00",
+    "next_status_after": "2026-11-06T23:24:12+07:00",
+    "notebook_version": 1,
+    "last_status": "KernelWorkerStatus.RUNNING",
+    "last_checked_at": "2026-11-06T23:14:12+07:00"
+  },
+  "last_status_only": true,
+  "best_score": 30.55764411027569,
+  "confirmed_v13_gain": 0,
+  "progress_log": "outputs/v13-eng/t048-live-progress-01/progress-review.json",
+  "next_actions_on_explicit_wake": [
+    "Read ENG-NOW, v13, shared inbox, changed tickets and live claims; check disk",
+    "If own T048 claim is running and next_status_after is due, query with existing Kaggle SDK interpreter",
+    "Before terminal collection, inspect existing receipt/summary/handoff to avoid duplicate collection by another ENG continuation",
+    "On terminal, run exact frozen launch-02 collect-terminal.py, summarize.py, record-terminal.py sequentially; send complete evidence for ARCH decision",
+    "Respect exact runtime readiness and separate target-transfer/training launch approvals; resume hourly schedule only under renewed user authority"
+  ],
+  "arch_state_at_pause": {
+    "time": "2026-11-06T22:08:32+07:00",
+    "session": "ARCH",
+    "current_ticket": "T048 acc7 KernelWorkerStatus.RUNNING",
+    "next_check": "2026-11-06T22:17:23+07:00",
+    "state": "active",
+    "source": "ENG scheduled status receipt"
+  },
+  "source_publication": "62a903ca86ab20735bda4f76765b58a9a23a1a48",
+  "collector": "outputs/v13-eng/t048-launch-02/collector-freeze.json",
+  "user_authorizations": [
+    "TRAIN-only targets on private Kaggle",
+    "Automatic ZAICgroup5572999 Editor sharing for exact created resources"
+  ],
+  "arch_automation_status": "PAUSED",
+  "both_schedules_verified_at": "2026-11-06T23:24:38+07:00",
+  "eng_handoff_commit": "1b17ad0"
+}

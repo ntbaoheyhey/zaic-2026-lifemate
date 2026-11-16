@@ -1,0 +1,17 @@
+{
+  "time": "2026-11-11T13:19:22.201858+07:00",
+  "change": "Remove global and per-session GPU job-count caps; preserve one job per account and readiness/quota checks.",
+  "tests": {
+    "run": 1657,
+    "skipped": 33,
+    "status": "PASS",
+    "log": "work/v207-gpu-concurrency/tests.log"
+  },
+  "ruff": {
+    "files": 645,
+    "status": "PASS",
+    "log": "work/v207-gpu-concurrency/ruff.log"
+  },
+  "regression": "Five running jobs still allow acc11-13; claimed/running/unavailable accounts, non-idle inventory, unverified GPUs and low quota remain excluded.",
+  "scope": "No job-hour budget, quality gate, data, model or external job changed."
+}

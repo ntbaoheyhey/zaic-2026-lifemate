@@ -1,0 +1,68 @@
+{
+  "time": "2026-11-11T15:01:57.296275+07:00",
+  "status": "PASS_CPU",
+  "torch": "2.15.0",
+  "transformers": "5.22.1",
+  "peft": "0.21.2",
+  "scope": "Tiny random CPU fp32 Qwen3 fixture; no full-size FP16, quality or runtime equivalence claim",
+  "gpu_hours": 0,
+  "targets": [
+    "model.layers.0.self_attn.q_proj",
+    "model.layers.0.self_attn.k_proj",
+    "model.layers.0.self_attn.v_proj",
+    "model.layers.0.self_attn.o_proj",
+    "model.layers.0.mlp.gate_proj",
+    "model.layers.0.mlp.up_proj",
+    "model.layers.0.mlp.down_proj",
+    "model.layers.1.self_attn.q_proj",
+    "model.layers.1.self_attn.k_proj",
+    "model.layers.1.self_attn.v_proj",
+    "model.layers.1.self_attn.o_proj",
+    "model.layers.1.mlp.gate_proj",
+    "model.layers.1.mlp.up_proj",
+    "model.layers.1.mlp.down_proj",
+    "lm_head"
+  ],
+  "rows": [
+    {
+      "safe_merge": false,
+      "untie_first": false,
+      "max_logit_error": 2.235948324203491,
+      "greedy_equal": false,
+      "embedding_equal": false,
+      "embedding_max_change": 0.12367439270019531,
+      "still_tied": true
+    },
+    {
+      "safe_merge": false,
+      "untie_first": true,
+      "max_logit_error": 5.364418029785156e-07,
+      "greedy_equal": true,
+      "embedding_equal": true,
+      "embedding_max_change": 0.0,
+      "still_tied": false
+    },
+    {
+      "safe_merge": true,
+      "untie_first": false,
+      "max_logit_error": 2.235948324203491,
+      "greedy_equal": false,
+      "embedding_equal": false,
+      "embedding_max_change": 0.12367439270019531,
+      "still_tied": true
+    },
+    {
+      "safe_merge": true,
+      "untie_first": true,
+      "max_logit_error": 5.364418029785156e-07,
+      "greedy_equal": true,
+      "embedding_equal": true,
+      "embedding_max_change": 0.0,
+      "still_tied": false
+    }
+  ],
+  "warning_messages": [
+    "Model has `tie_word_embeddings=True` and a tied layer is part of the adapter, but `ensure_weight_tying` is not set to True. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. Check the discussion here: https://github.com/huggingface/peft/issues/2777",
+    "Model with `tie_word_embeddings=True` and the tied_target_modules=['lm_head'] are part of the adapter. This can lead to complications. You can opt to merge the adapter after cloning the weights (to untie the embeddings). You can untie the embeddings by loading the model with `tie_word_embeddings=False`. For example:\n```python\nfrom transformers import AutoModelForCausalLM\n\n# Load original tied model\nmodel = AutoModelForCausalLM.from_pretrained(\"google/gemma-2-2b-it\", tie_word_embeddings=False)\n\n# Set the randomly initialized lm_head to the previously tied embeddings\nmodel.lm_head.weight.data = model.model.embed_tokens.weight.data.clone()\n\n# Save the untied model\nuntied_model_dir = \"dir/for/untied/model\"\nmodel.save_pretrained(untied_model_dir)\nmodel.config.save_pretrained(untied_model_dir)\n\n# Now use the original model but in untied format\nmodel = AutoModelForCausalLM.from_pretrained(untied_model_dir)\n```\n"
+  ]
+}

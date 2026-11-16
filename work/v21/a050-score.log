@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v21_audio.py", line 76, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v21_audio.py", line 71, in main
+    result = score(args.plan_path, args.collected, args.bundle, args.root, args.output)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v21_audio.py", line 40, in score
+    result = measure_panels(collected, bundle, root, spec_path, ("A152",))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v20_score_g1.py", line 35, in measure_panels
+    raise ValueError("Held-out manifest differs from the evaluation spec")
+ValueError: Held-out manifest differs from the evaluation spec

@@ -1,0 +1,40 @@
+{
+  "job": "v22a-f4s-seg01",
+  "authorization": "USER-APPROVED v22-A",
+  "training": true,
+  "hard_wall_seconds": 39600,
+  "estimate_hours": 11.0,
+  "required_quota_hours": 11.0,
+  "plan_sha256": "a605d4e05e0343d5e0a811a228cf27ad8f2d0490340d8b45e0e1c45f50d40c67",
+  "worker_sha256": "b6bf1fc726447e6c157f698a79717a1a60000b01eb0edd85b4ddc523a7afbc8c",
+  "notebook_sha256": "ec261ab653f32b4fc861889b6b94d6140acaf92172f22dec09495588437e0ee6",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1326,
+  "single_gpu_per_process": true,
+  "external_assets": [
+    {
+      "name": "v22-assets-GOLD_ALL-2a4c15b96f2aa019.zlib",
+      "sha256": "2a4c15b96f2aa019e82b3b45fe0984ef05c1174ba2ce99035d80733d628cd57f"
+    },
+    {
+      "name": "v22-assets-NOISY_ALL-c03e49175de29e74.zlib",
+      "sha256": "c03e49175de29e74878dccdf1dfe71f0b80ca1e951d429dbdfdaff01ee1e3d2c"
+    },
+    {
+      "name": "v22-assets-REPLAY_MASKED-ed5da6a7ac74c538.zlib",
+      "sha256": "ed5da6a7ac74c538671e0313b9737575376135a1aa308fdadab90dcbbd0861c8"
+    },
+    {
+      "name": "v22-assets-REPLAY_PUBLIC-f46a5263aa64767e.zlib",
+      "sha256": "f46a5263aa64767eb0c5fddf51f82068f6e32d410d0e1fb482880cdfc015813e"
+    },
+    {
+      "name": "v22-assets-code-c189177d2b4ceb7b.zlib",
+      "sha256": "c189177d2b4ceb7b67ee4b4e45a4eccb8ba1e37eace5be23b1e3db94648f046b"
+    },
+    {
+      "name": "v22-assets-evaluation-f639c276f84ae4f9.zlib",
+      "sha256": "f639c276f84ae4f9756d34ccd5b52a5a074ee4bc2e73371aab20781f0144dd91"
+    }
+  ]
+}

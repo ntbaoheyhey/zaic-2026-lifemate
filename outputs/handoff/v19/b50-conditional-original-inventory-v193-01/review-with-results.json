@@ -1,0 +1,3075 @@
+[
+  {
+    "id": "train_1695",
+    "item": {
+      "context": {
+        "current_time": "2026-11-19T07:15:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 16.4637,
+          "lng": 107.5909
+        },
+        "user_profile": {
+          "name": "Anh Đức",
+          "home_address": "Homestay Garden House, 9 Nguyễn Sinh Cung, Huế",
+          "work_address": "Homestay Garden House, 9 Nguyễn Sinh Cung, Huế",
+          "city": "Huế"
+        },
+        "installed_apps": {
+          "ride_hailing": {
+            "tools": [
+              "ride_hailing.get_quotes",
+              "ride_hailing.book",
+              "ride_hailing.cancel",
+              "ride_hailing.get_ride"
+            ]
+          },
+          "tasks": {
+            "tools": [
+              "tasks.list",
+              "tasks.add",
+              "tasks.complete"
+            ]
+          },
+          "banking": {
+            "tools": [
+              "banking.get_balance",
+              "banking.list_transactions",
+              "banking.list_beneficiaries",
+              "banking.transfer",
+              "banking.open_savings"
+            ]
+          },
+          "chat_ott": {
+            "tools": [
+              "chat_ott.list_chats",
+              "chat_ott.read_chat",
+              "chat_ott.send_message",
+              "chat_ott.send_location",
+              "chat_ott.call"
+            ]
+          },
+          "reminders": {
+            "tools": [
+              "reminders.list",
+              "reminders.create",
+              "reminders.complete",
+              "reminders.delete"
+            ]
+          },
+          "fitness": {
+            "tools": [
+              "fitness.get_activity",
+              "fitness.log_workout",
+              "fitness.set_goal"
+            ]
+          },
+          "tv": {
+            "tools": [
+              "tv.guide",
+              "tv.tune",
+              "tv.control",
+              "tv.record"
+            ]
+          },
+          "medication": {
+            "tools": [
+              "medication.list",
+              "medication.add",
+              "medication.log_taken",
+              "medication.remove"
+            ]
+          },
+          "contacts": {
+            "tools": [
+              "contacts.search",
+              "contacts.get",
+              "contacts.update"
+            ]
+          }
+        }
+      },
+      "history": [
+        {
+          "role": "user",
+          "text": "Sáng ni mở tivi kênh VTV1 cho tui coi thời sự với."
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ em đã bật tivi và chuyển sang kênh VTV1 rồi anh.",
+          "tool_calls": [
+            {
+              "name": "tv.guide",
+              "arguments": {}
+            },
+            {
+              "name": "tv.tune",
+              "arguments": {
+                "channel": "VTV1"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "programs": [],
+              "channels": [
+                "VTV1",
+                "VTV3",
+                "VTV6",
+                "HTV7",
+                "S+ Sport",
+                "SCTV9"
+              ]
+            },
+            {
+              "ok": true,
+              "channel": "VTV1"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Vặn nhỏ tiếng xuống mười lăm thôi, khách còn ngủ."
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ em đã chỉnh âm lượng tivi xuống mười lăm ạ.",
+          "tool_calls": [
+            {
+              "name": "tv.control",
+              "arguments": {
+                "action": "volume",
+                "volume": 15
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "power": "on",
+              "volume": 15
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Số điện thoại của Lucas là bao nhiêu em?"
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ số của Lucas là không chín năm bảy không bốn bảy năm năm chín một ạ.",
+          "tool_calls": [
+            {
+              "name": "contacts.search",
+              "arguments": {
+                "query": "Lucas"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "contacts": [
+                {
+                  "id": "c_135",
+                  "name": "Lucas",
+                  "relation": "khách",
+                  "phone": "09570475591"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Hôm qua tui đi bộ được mấy bước rứa?"
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ hôm qua anh đi được mười nghìn bốn trăm sáu mươi bảy bước, khoảng bảy phẩy năm cây số ạ.",
+          "tool_calls": [
+            {
+              "name": "fitness.get_activity",
+              "arguments": {
+                "date": "2026-11-18"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "activity": {
+                "date": "2026-11-18",
+                "steps": 10467,
+                "calories": 418,
+                "distance_km": 7.5,
+                "goal_steps": 8000,
+                "workouts": [
+                  {
+                    "id": "wo_856",
+                    "type": "running",
+                    "minutes": 20,
+                    "time": "2026-11-18T17:00:00+07:00"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Ghi giùm tui sáng ni chạy bộ ba mươi phút nghe."
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ em đã ghi buổi chạy bộ ba mươi phút sáng nay cho anh rồi ạ.",
+          "tool_calls": [
+            {
+              "name": "fitness.log_workout",
+              "arguments": {
+                "type": "running",
+                "minutes": 30
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "workout": {
+                "id": "wo_04",
+                "type": "running",
+                "minutes": 30,
+                "time": "2026-11-19T07:15:00+07:00"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Tài khoản thanh toán của tui còn bao nhiêu em?"
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ tài khoản thanh toán còn ba mươi lăm triệu hai trăm nghìn đồng ạ.",
+          "tool_calls": [
+            {
+              "name": "banking.get_balance",
+              "arguments": {}
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "accounts": [
+                {
+                  "id": "acc_658",
+                  "name": "Tài khoản tiết kiệm",
+                  "balance": 50000000
+                },
+                {
+                  "id": "acc_492",
+                  "name": "Tài khoản thanh toán",
+                  "balance": 35200000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Chuyển cho chủ nhà Phạm Hùng tám triệu, ghi tiền nhà tháng mười một."
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ em đã chuyển tám triệu cho Chủ nhà - Phạm Hùng ở An Phát Bank, nội dung tiền nhà tháng mười một ạ.",
+          "tool_calls": [
+            {
+              "name": "banking.list_beneficiaries",
+              "arguments": {}
+            },
+            {
+              "name": "banking.transfer",
+              "arguments": {
+                "from_account_id": "acc_492",
+                "beneficiary_id": "ben_577",
+                "amount": 8000000,
+                "note": "tiền nhà tháng mười một"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "beneficiaries": [
+                {
+                  "id": "ben_577",
+                  "name": "Chủ nhà - Phạm Hùng",
+                  "bank": "An Phát Bank",
+                  "account_number": "31410001234567"
+                },
+                {
+                  "id": "ben_57",
+                  "name": "Trần Văn Tuấn",
+                  "bank": "Thịnh Phát Bank",
+                  "account_number": "19031234567890"
+                },
+                {
+                  "id": "ben_5580",
+                  "name": "Lê Minh",
+                  "bank": "Quân Việt Bank",
+                  "account_number": "0123456789"
+                }
+              ]
+            },
+            {
+              "ok": true,
+              "transaction": {
+                "id": "tx_01",
+                "account_id": "acc_492",
+                "beneficiary_id": "ben_577",
+                "amount": -8000000,
+                "note": "tiền nhà tháng mười một"
+              },
+              "balance": 27200000
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Rứa giờ còn lại bao nhiêu?"
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ tài khoản thanh toán giờ còn hai mươi bảy triệu hai trăm nghìn đồng ạ.",
+          "tool_calls": [
+            {
+              "name": "banking.get_balance",
+              "arguments": {}
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "accounts": [
+                {
+                  "id": "acc_658",
+                  "name": "Tài khoản tiết kiệm",
+                  "balance": 50000000
+                },
+                {
+                  "id": "acc_492",
+                  "name": "Tài khoản thanh toán",
+                  "balance": 27200000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Huế sáng ni mưa lâm râm, lạnh ghê em hỉ."
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ anh mặc ấm vô rồi hẵng ra đón khách nghe.",
+          "tool_calls": []
+        }
+      ],
+      "request": "Khách check-out sớm, tui lu bu quá. Em coi lịch thuốc rồi nhắc tui đúng giờ uống vitamin D sáng ni nghe."
+    },
+    "calls": [
+      {
+        "name": "medication.list",
+        "arguments": {}
+      },
+      {
+        "name": "reminders.create",
+        "arguments": {
+          "content": "Uống vitamin D",
+          "time": "2026-11-19T08:30:00+07:00"
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "schedules": [
+          {
+            "id": "med_418",
+            "name": "Thuốc huyết áp Amlodipin",
+            "times": [
+              "07:00"
+            ],
+            "days": "daily"
+          },
+          {
+            "id": "med_93",
+            "name": "Men tiêu hoá",
+            "times": [
+              "12:00",
+              "19:00"
+            ],
+            "days": "daily"
+          },
+          {
+            "id": "med_2207",
+            "name": "Vitamin D",
+            "times": [
+              "08:30"
+            ],
+            "days": "weekdays"
+          },
+          {
+            "id": "med_560",
+            "name": "Thuốc dạ dày",
+            "times": [
+              "06:30",
+              "18:30"
+            ],
+            "days": "daily"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "id": "rem_03",
+        "item": {
+          "id": "rem_03",
+          "repeat": "once",
+          "done": false,
+          "content": "Uống vitamin D",
+          "time": "2026-11-19T08:30:00+07:00"
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_0151",
+    "item": {
+      "context": {
+        "current_time": "2026-11-23T18:30:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 10.7769,
+          "lng": 106.7009
+        },
+        "user_profile": {
+          "name": "Anh Khoa",
+          "home_address": "12 Nguyễn Huệ, Quận 1, TP.HCM",
+          "work_address": "Khu Công nghệ cao, TP. Thủ Đức, TP.HCM",
+          "city": "TP.HCM"
+        },
+        "installed_apps": {
+          "bill_payment": {
+            "tools": [
+              "bill_payment.list_bills",
+              "bill_payment.pay",
+              "bill_payment.schedule_autopay"
+            ]
+          },
+          "ewallet": {
+            "tools": [
+              "ewallet.get_balance",
+              "ewallet.transfer",
+              "ewallet.topup_mobile",
+              "ewallet.pay_qr"
+            ]
+          },
+          "banking": {
+            "tools": [
+              "banking.get_balance",
+              "banking.list_transactions",
+              "banking.list_beneficiaries",
+              "banking.transfer",
+              "banking.open_savings"
+            ]
+          },
+          "gold_price": {
+            "tools": [
+              "gold_price.get_price"
+            ]
+          },
+          "phone": {
+            "tools": [
+              "phone.call",
+              "phone.recent_calls"
+            ]
+          },
+          "weather": {
+            "tools": [
+              "weather.get_current",
+              "weather.get_forecast"
+            ]
+          },
+          "smart_home": {
+            "tools": [
+              "smart_home.get_status",
+              "smart_home.light_set",
+              "smart_home.fan_set",
+              "smart_home.climate_set",
+              "smart_home.switch_set",
+              "smart_home.scene_run"
+            ]
+          },
+          "contacts": {
+            "tools": [
+              "contacts.search",
+              "contacts.get",
+              "contacts.update"
+            ]
+          },
+          "reminders": {
+            "tools": [
+              "reminders.list",
+              "reminders.create",
+              "reminders.complete",
+              "reminders.delete"
+            ]
+          },
+          "music": {
+            "tools": [
+              "music.list_tracks",
+              "music.play",
+              "music.control",
+              "music.add_to_playlist"
+            ]
+          },
+          "chat_ott": {
+            "tools": [
+              "chat_ott.list_chats",
+              "chat_ott.read_chat",
+              "chat_ott.send_message",
+              "chat_ott.send_location",
+              "chat_ott.call"
+            ]
+          },
+          "alarm": {
+            "tools": [
+              "alarm.list",
+              "alarm.create",
+              "alarm.update",
+              "alarm.delete"
+            ]
+          }
+        }
+      },
+      "history": [],
+      "request": "Trả tiền mạng bằng ví điện tử đi, ví không đủ thì trừ vào tài khoản ngân hàng nhé."
+    },
+    "calls": [
+      {
+        "name": "bill_payment.list_bills",
+        "arguments": {}
+      },
+      {
+        "name": "ewallet.get_balance",
+        "arguments": {}
+      },
+      {
+        "name": "bill_payment.pay",
+        "arguments": {
+          "bill_id": "bill_02",
+          "source": "bank"
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "bills": [
+          {
+            "id": "bill_01",
+            "type": "electricity",
+            "provider": "EVN",
+            "amount": 847000,
+            "due_date": "2026-11-26",
+            "paid": false
+          },
+          {
+            "id": "bill_02",
+            "type": "internet",
+            "provider": "Vitech Telecom",
+            "amount": 225000,
+            "due_date": "2026-11-30",
+            "paid": false
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "balance": 167977
+      },
+      {
+        "ok": true,
+        "bill": {
+          "id": "bill_02",
+          "type": "internet",
+          "provider": "Vitech Telecom",
+          "amount": 225000,
+          "due_date": "2026-11-30",
+          "paid": true,
+          "paid_with": "bank"
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_0315",
+    "item": {
+      "context": {
+        "current_time": "2026-11-12T09:15:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 16.0544,
+          "lng": 108.2022
+        },
+        "user_profile": {
+          "name": "Anh Khoa",
+          "home_address": "88 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+          "work_address": "Công viên phần mềm, Hải Châu, Đà Nẵng",
+          "city": "Đà Nẵng"
+        },
+        "installed_apps": {
+          "smart_home": {
+            "tools": [
+              "smart_home.get_status",
+              "smart_home.light_set",
+              "smart_home.fan_set",
+              "smart_home.climate_set",
+              "smart_home.switch_set",
+              "smart_home.scene_run"
+            ]
+          },
+          "food_delivery": {
+            "tools": [
+              "food_delivery.list_restaurants",
+              "food_delivery.get_menu",
+              "food_delivery.order_history",
+              "food_delivery.place_order",
+              "food_delivery.cancel_order"
+            ]
+          },
+          "weather": {
+            "tools": [
+              "weather.get_current",
+              "weather.get_forecast"
+            ]
+          },
+          "reminders": {
+            "tools": [
+              "reminders.list",
+              "reminders.create",
+              "reminders.complete",
+              "reminders.delete"
+            ]
+          },
+          "gold_price": {
+            "tools": [
+              "gold_price.get_price"
+            ]
+          },
+          "phone": {
+            "tools": [
+              "phone.call",
+              "phone.recent_calls"
+            ]
+          },
+          "chat_ott": {
+            "tools": [
+              "chat_ott.list_chats",
+              "chat_ott.read_chat",
+              "chat_ott.send_message",
+              "chat_ott.send_location",
+              "chat_ott.call"
+            ]
+          },
+          "sms": {
+            "tools": [
+              "sms.send",
+              "sms.read_recent"
+            ]
+          },
+          "ewallet": {
+            "tools": [
+              "ewallet.get_balance",
+              "ewallet.transfer",
+              "ewallet.topup_mobile",
+              "ewallet.pay_qr"
+            ]
+          },
+          "tv": {
+            "tools": [
+              "tv.guide",
+              "tv.tune",
+              "tv.control",
+              "tv.record"
+            ]
+          }
+        }
+      },
+      "history": [
+        {
+          "role": "user",
+          "text": "Mai thời tiết ra sao, có mưa không?"
+        },
+        {
+          "role": "assistant",
+          "text": "Ngày mai Đà Nẵng nắng, 24–28 độ.",
+          "tool_calls": [
+            {
+              "name": "weather.get_forecast",
+              "arguments": {
+                "date": "2026-11-13"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "forecast": [
+                {
+                  "location": "Đà Nẵng",
+                  "date": "2026-11-13",
+                  "condition": "nắng",
+                  "rain": false,
+                  "temp_min": 24,
+                  "temp_max": 28
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Năm giờ chiều mai nhắc tôi gọi cho khách nhé."
+        },
+        {
+          "role": "assistant",
+          "text": "Được, mai 5 giờ chiều tôi sẽ nhắc bạn gọi cho khách.",
+          "tool_calls": [
+            {
+              "name": "reminders.create",
+              "arguments": {
+                "content": "gọi cho khách",
+                "time": "2026-11-13T17:00:00+07:00"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "id": "rem_01",
+              "item": {
+                "id": "rem_01",
+                "repeat": "once",
+                "done": false,
+                "content": "gọi cho khách",
+                "time": "2026-11-13T17:00:00+07:00"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Gần đây có quán trà sữa nào không?"
+        },
+        {
+          "role": "assistant",
+          "text": "Có Trà sữa Nhà Mèo.",
+          "tool_calls": [
+            {
+              "name": "food_delivery.list_restaurants",
+              "arguments": {}
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "restaurants": [
+                {
+                  "id": "rest_01",
+                  "name": "Bún bò Huế Cô Ba",
+                  "tags": [
+                    "bún bò",
+                    "món Huế"
+                  ],
+                  "rating": 4.5
+                },
+                {
+                  "id": "rest_02",
+                  "name": "Cơm tấm Sài Gòn 168",
+                  "tags": [
+                    "cơm tấm",
+                    "cơm"
+                  ],
+                  "rating": 4.5
+                },
+                {
+                  "id": "rest_03",
+                  "name": "Pizza Nhà Làm",
+                  "tags": [
+                    "pizza",
+                    "món Ý"
+                  ],
+                  "rating": 4.5
+                },
+                {
+                  "id": "rest_04",
+                  "name": "Trà sữa Nhà Mèo",
+                  "tags": [
+                    "trà sữa",
+                    "đồ uống"
+                  ],
+                  "rating": 4.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Bật tivi lên kênh VTV3."
+        },
+        {
+          "role": "assistant",
+          "text": "Đã chuyển sang VTV3.",
+          "tool_calls": [
+            {
+              "name": "tv.guide",
+              "arguments": {}
+            },
+            {
+              "name": "tv.tune",
+              "arguments": {
+                "channel": "VTV3"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "programs": [],
+              "channels": [
+                "VTV1",
+                "VTV3",
+                "VTV6",
+                "HTV7",
+                "S+ Sport",
+                "SCTV9"
+              ]
+            },
+            {
+              "ok": true,
+              "channel": "VTV3"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Vàng SJC bữa nay lên xuống thế nào?"
+        },
+        {
+          "role": "assistant",
+          "text": "Vàng SJC hôm nay mua vào 123.8 triệu, bán ra 125.8 triệu một lượng.",
+          "tool_calls": [
+            {
+              "name": "gold_price.get_price",
+              "arguments": {
+                "type": "sjc"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "prices": [
+                {
+                  "type": "sjc",
+                  "buy": 123800000,
+                  "sell": 125800000,
+                  "unit": "VND/lượng"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Chào buổi sáng, hôm nay thế nào rồi?"
+        },
+        {
+          "role": "assistant",
+          "text": "Chào bạn, hôm nay bạn cần gì?"
+        }
+      ],
+      "request": "Cho tôi đèn phòng khách sáng chừng 50 phần trăm, quạt khỏi bật, còn điều hoà phòng khách thì 26 độ nha."
+    },
+    "calls": [
+      {
+        "name": "smart_home.get_status",
+        "arguments": {}
+      },
+      {
+        "name": "smart_home.light_set",
+        "arguments": {
+          "device_id": "light_living",
+          "power": "on",
+          "brightness": 50
+        }
+      },
+      {
+        "name": "smart_home.climate_set",
+        "arguments": {
+          "device_id": "ac_living",
+          "mode": "cool",
+          "temperature": 26
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "devices": [
+          {
+            "id": "light_living",
+            "name": "đèn phòng khách",
+            "type": "light",
+            "room": "phòng khách",
+            "floor": 1,
+            "state": {
+              "power": "off",
+              "brightness": 100
+            }
+          },
+          {
+            "id": "ac_living",
+            "name": "điều hoà phòng khách",
+            "type": "climate",
+            "room": "phòng khách",
+            "floor": 1,
+            "state": {
+              "mode": "off"
+            }
+          },
+          {
+            "id": "fan_living",
+            "name": "quạt phòng khách",
+            "type": "fan",
+            "room": "phòng khách",
+            "floor": 1,
+            "state": {
+              "power": "off",
+              "speed": 2
+            }
+          },
+          {
+            "id": "light_kitchen",
+            "name": "đèn bếp",
+            "type": "light",
+            "room": "bếp",
+            "floor": 1,
+            "state": {
+              "power": "off",
+              "brightness": 60
+            }
+          },
+          {
+            "id": "light_bedroom",
+            "name": "đèn phòng ngủ",
+            "type": "light",
+            "room": "phòng ngủ",
+            "floor": 2,
+            "state": {
+              "power": "on",
+              "brightness": 100
+            }
+          },
+          {
+            "id": "ac_bedroom",
+            "name": "điều hoà phòng ngủ",
+            "type": "climate",
+            "room": "phòng ngủ",
+            "floor": 2,
+            "state": {
+              "mode": "off"
+            }
+          },
+          {
+            "id": "light_office",
+            "name": "đèn phòng làm việc",
+            "type": "light",
+            "room": "phòng làm việc",
+            "floor": 2,
+            "state": {
+              "power": "off",
+              "brightness": 80
+            }
+          },
+          {
+            "id": "fan_office",
+            "name": "quạt phòng làm việc",
+            "type": "fan",
+            "room": "phòng làm việc",
+            "floor": 2,
+            "state": {
+              "power": "off",
+              "speed": 2
+            }
+          },
+          {
+            "id": "light_bedroom2",
+            "name": "đèn phòng ngủ nhỏ",
+            "type": "light",
+            "room": "phòng ngủ nhỏ",
+            "floor": 2,
+            "state": {
+              "power": "off",
+              "brightness": 80
+            }
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "item": {
+          "id": "light_living",
+          "name": "đèn phòng khách",
+          "type": "light",
+          "room": "phòng khách",
+          "floor": 1,
+          "state": {
+            "power": "on",
+            "brightness": 50
+          }
+        }
+      },
+      {
+        "ok": true,
+        "item": {
+          "id": "ac_living",
+          "name": "điều hoà phòng khách",
+          "type": "climate",
+          "room": "phòng khách",
+          "floor": 1,
+          "state": {
+            "mode": "cool",
+            "temperature": 26
+          }
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_0190",
+    "item": {
+      "context": {
+        "current_time": "2026-11-24T20:30:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 16.0544,
+          "lng": 108.2022
+        },
+        "user_profile": {
+          "name": "Anh Nam",
+          "home_address": "88 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+          "work_address": "Công viên phần mềm, Hải Châu, Đà Nẵng",
+          "city": "Đà Nẵng"
+        },
+        "installed_apps": {
+          "bill_payment": {
+            "tools": [
+              "bill_payment.list_bills",
+              "bill_payment.pay",
+              "bill_payment.schedule_autopay"
+            ]
+          },
+          "banking": {
+            "tools": [
+              "banking.get_balance",
+              "banking.list_transactions",
+              "banking.list_beneficiaries",
+              "banking.transfer",
+              "banking.open_savings"
+            ]
+          },
+          "ride_hailing": {
+            "tools": [
+              "ride_hailing.get_quotes",
+              "ride_hailing.book",
+              "ride_hailing.cancel",
+              "ride_hailing.get_ride"
+            ]
+          },
+          "tv": {
+            "tools": [
+              "tv.guide",
+              "tv.tune",
+              "tv.control",
+              "tv.record"
+            ]
+          },
+          "food_delivery": {
+            "tools": [
+              "food_delivery.list_restaurants",
+              "food_delivery.get_menu",
+              "food_delivery.order_history",
+              "food_delivery.place_order",
+              "food_delivery.cancel_order"
+            ]
+          },
+          "phone": {
+            "tools": [
+              "phone.call",
+              "phone.recent_calls"
+            ]
+          },
+          "fuel_price": {
+            "tools": [
+              "fuel_price.get_price"
+            ]
+          },
+          "sms": {
+            "tools": [
+              "sms.send",
+              "sms.read_recent"
+            ]
+          },
+          "alarm": {
+            "tools": [
+              "alarm.list",
+              "alarm.create",
+              "alarm.update",
+              "alarm.delete"
+            ]
+          },
+          "ewallet": {
+            "tools": [
+              "ewallet.get_balance",
+              "ewallet.transfer",
+              "ewallet.topup_mobile",
+              "ewallet.pay_qr"
+            ]
+          },
+          "medication": {
+            "tools": [
+              "medication.list",
+              "medication.add",
+              "medication.log_taken",
+              "medication.remove"
+            ]
+          }
+        }
+      },
+      "history": [
+        {
+          "role": "user",
+          "text": "Mở VTV6 trên tivi nhé."
+        },
+        {
+          "role": "assistant",
+          "text": "Đã chuyển sang VTV6.",
+          "tool_calls": [
+            {
+              "name": "tv.guide",
+              "arguments": {}
+            },
+            {
+              "name": "tv.tune",
+              "arguments": {
+                "channel": "VTV6"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "programs": [],
+              "channels": [
+                "VTV1",
+                "VTV3",
+                "VTV6",
+                "HTV7",
+                "S+ Sport",
+                "SCTV9"
+              ]
+            },
+            {
+              "ok": true,
+              "channel": "VTV6"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Cảm ơn nhé, đỡ cho anh ghê."
+        },
+        {
+          "role": "assistant",
+          "text": "Cảm ơn bạn, cần gì cứ nói nhé."
+        }
+      ],
+      "request": "Mấy cái hoá đơn hạn trong 5 ngày tới trả bằng ngân hàng luôn đi, cái nào nhiều hơn 500 nghìn thì để đấy chưa trả, anh tính sau."
+    },
+    "calls": [
+      {
+        "name": "bill_payment.list_bills",
+        "arguments": {}
+      },
+      {
+        "name": "bill_payment.pay",
+        "arguments": {
+          "bill_id": "bill_02",
+          "source": "bank"
+        }
+      },
+      {
+        "name": "bill_payment.pay",
+        "arguments": {
+          "bill_id": "bill_03",
+          "source": "bank"
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "bills": [
+          {
+            "id": "bill_01",
+            "type": "electricity",
+            "provider": "EVN",
+            "amount": 780000,
+            "due_date": "2026-11-26",
+            "paid": false
+          },
+          {
+            "id": "bill_02",
+            "type": "water",
+            "provider": "Sawaco",
+            "amount": 185000,
+            "due_date": "2026-11-27",
+            "paid": false
+          },
+          {
+            "id": "bill_03",
+            "type": "internet",
+            "provider": "Vitech Telecom",
+            "amount": 220000,
+            "due_date": "2026-11-28",
+            "paid": false
+          },
+          {
+            "id": "bill_04",
+            "type": "tv",
+            "provider": "S+",
+            "amount": 150000,
+            "due_date": "2026-12-03",
+            "paid": false
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "bill": {
+          "id": "bill_02",
+          "type": "water",
+          "provider": "Sawaco",
+          "amount": 185000,
+          "due_date": "2026-11-27",
+          "paid": true,
+          "paid_with": "bank"
+        }
+      },
+      {
+        "ok": true,
+        "bill": {
+          "id": "bill_03",
+          "type": "internet",
+          "provider": "Vitech Telecom",
+          "amount": 220000,
+          "due_date": "2026-11-28",
+          "paid": true,
+          "paid_with": "bank"
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_1157",
+    "item": {
+      "context": {
+        "current_time": "2026-11-10T07:00:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 10.7769,
+          "lng": 106.7009
+        },
+        "user_profile": {
+          "name": "Em Quân",
+          "home_address": "KTX khu B ĐHQG, Dĩ An",
+          "work_address": "Đại học Bách khoa TP.HCM, 268 Lý Thường Kiệt",
+          "city": "TP.HCM"
+        },
+        "installed_apps": {
+          "household_chores": {
+            "tools": [
+              "household_chores.list_chores",
+              "household_chores.assign"
+            ]
+          },
+          "package_tracking": {
+            "tools": [
+              "package_tracking.track",
+              "package_tracking.reschedule_delivery",
+              "package_tracking.schedule_pickup"
+            ]
+          },
+          "tv": {
+            "tools": [
+              "tv.guide",
+              "tv.tune",
+              "tv.control",
+              "tv.record"
+            ]
+          },
+          "fuel_price": {
+            "tools": [
+              "fuel_price.get_price"
+            ]
+          },
+          "chat_ott": {
+            "tools": [
+              "chat_ott.list_chats",
+              "chat_ott.read_chat",
+              "chat_ott.send_message",
+              "chat_ott.send_location",
+              "chat_ott.call"
+            ]
+          },
+          "smart_home": {
+            "tools": [
+              "smart_home.get_status",
+              "smart_home.light_set",
+              "smart_home.fan_set",
+              "smart_home.climate_set",
+              "smart_home.switch_set",
+              "smart_home.scene_run"
+            ]
+          },
+          "tasks": {
+            "tools": [
+              "tasks.list",
+              "tasks.add",
+              "tasks.complete"
+            ]
+          },
+          "contacts": {
+            "tools": [
+              "contacts.search",
+              "contacts.get",
+              "contacts.update"
+            ]
+          },
+          "ride_hailing": {
+            "tools": [
+              "ride_hailing.get_quotes",
+              "ride_hailing.book",
+              "ride_hailing.cancel",
+              "ride_hailing.get_ride"
+            ]
+          },
+          "podcast_radio": {
+            "tools": [
+              "podcast_radio.search",
+              "podcast_radio.play",
+              "podcast_radio.subscribe",
+              "podcast_radio.queue"
+            ]
+          }
+        }
+      },
+      "history": [
+        {
+          "role": "user",
+          "text": "Mở VOV Giao thông coi sáng nay kẹt xe sao."
+        },
+        {
+          "role": "assistant",
+          "text": "Đang phát VOV Giao thông rồi nha.",
+          "tool_calls": [
+            {
+              "name": "podcast_radio.play",
+              "arguments": {
+                "station": "VOV Giao thông"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "now_playing": {
+                "station_id": "st_651",
+                "station": "VOV Giao thông",
+                "status": "playing"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Tuần này em ở nhà, trước khi lên trường em phụ một việc, nhận giùm em."
+        },
+        {
+          "role": "assistant",
+          "text": "Bạn muốn nhận việc nào ạ?",
+          "tool_calls": []
+        }
+      ],
+      "request": "Rửa chén, à không, bé Na nhận rồi. Việc nào chưa ai nhận thì giao em, rồi tắt hết đèn trên lầu giùm em."
+    },
+    "calls": [
+      {
+        "name": "household_chores.list_chores",
+        "arguments": {}
+      },
+      {
+        "name": "household_chores.assign",
+        "arguments": {
+          "chore_id": "chore_685",
+          "assignee": "Em Quân"
+        }
+      },
+      {
+        "name": "smart_home.get_status",
+        "arguments": {}
+      },
+      {
+        "name": "smart_home.light_set",
+        "arguments": {
+          "device_id": "light_bedroom",
+          "power": "off"
+        }
+      },
+      {
+        "name": "smart_home.light_set",
+        "arguments": {
+          "device_id": "light_office",
+          "power": "off"
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "chores": [
+          {
+            "id": "chore_323",
+            "name": "Rửa bát",
+            "assignee": "Bé Na",
+            "done": false
+          },
+          {
+            "id": "chore_9903",
+            "name": "Phơi quần áo",
+            "assignee": "Bố",
+            "done": false
+          },
+          {
+            "id": "chore_685",
+            "name": "Đổ rác",
+            "assignee": null,
+            "done": false
+          },
+          {
+            "id": "chore_3698",
+            "name": "Nấu cơm tối",
+            "assignee": "Lan",
+            "done": false
+          },
+          {
+            "id": "chore_277",
+            "name": "Đi chợ",
+            "assignee": "Bố",
+            "done": false
+          }
+        ],
+        "members": [
+          "Em Quân",
+          "Bé Na",
+          "Lan",
+          "Bố"
+        ]
+      },
+      {
+        "ok": true,
+        "item": {
+          "id": "chore_685",
+          "name": "Đổ rác",
+          "assignee": "Em Quân",
+          "done": false
+        }
+      },
+      {
+        "ok": true,
+        "devices": [
+          {
+            "id": "ac_living",
+            "name": "điều hoà phòng khách",
+            "type": "climate",
+            "room": "phòng khách",
+            "floor": 1,
+            "state": {
+              "mode": "off"
+            }
+          },
+          {
+            "id": "light_bedroom2",
+            "name": "đèn phòng ngủ nhỏ",
+            "type": "light",
+            "room": "phòng ngủ nhỏ",
+            "floor": 2,
+            "state": {
+              "power": "off",
+              "brightness": 100
+            }
+          },
+          {
+            "id": "light_living",
+            "name": "đèn phòng khách",
+            "type": "light",
+            "room": "phòng khách",
+            "floor": 1,
+            "state": {
+              "power": "off",
+              "brightness": 60
+            }
+          },
+          {
+            "id": "fan_office",
+            "name": "quạt phòng làm việc",
+            "type": "fan",
+            "room": "phòng làm việc",
+            "floor": 2,
+            "state": {
+              "power": "off",
+              "speed": 2
+            }
+          },
+          {
+            "id": "light_office",
+            "name": "đèn phòng làm việc",
+            "type": "light",
+            "room": "phòng làm việc",
+            "floor": 2,
+            "state": {
+              "power": "on",
+              "brightness": 80
+            }
+          },
+          {
+            "id": "fan_living",
+            "name": "quạt phòng khách",
+            "type": "fan",
+            "room": "phòng khách",
+            "floor": 1,
+            "state": {
+              "power": "off",
+              "speed": 2
+            }
+          },
+          {
+            "id": "light_bedroom",
+            "name": "đèn phòng ngủ",
+            "type": "light",
+            "room": "phòng ngủ",
+            "floor": 2,
+            "state": {
+              "power": "on",
+              "brightness": 80
+            }
+          },
+          {
+            "id": "ac_bedroom",
+            "name": "điều hoà phòng ngủ",
+            "type": "climate",
+            "room": "phòng ngủ",
+            "floor": 2,
+            "state": {
+              "mode": "off"
+            }
+          },
+          {
+            "id": "light_kitchen",
+            "name": "đèn bếp",
+            "type": "light",
+            "room": "bếp",
+            "floor": 1,
+            "state": {
+              "power": "on",
+              "brightness": 80
+            }
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "item": {
+          "id": "light_bedroom",
+          "name": "đèn phòng ngủ",
+          "type": "light",
+          "room": "phòng ngủ",
+          "floor": 2,
+          "state": {
+            "power": "off",
+            "brightness": 80
+          }
+        }
+      },
+      {
+        "ok": true,
+        "item": {
+          "id": "light_office",
+          "name": "đèn phòng làm việc",
+          "type": "light",
+          "room": "phòng làm việc",
+          "floor": 2,
+          "state": {
+            "power": "off",
+            "brightness": 80
+          }
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_0037",
+    "item": {
+      "context": {
+        "current_time": "2026-11-11T21:10:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 16.0544,
+          "lng": 108.2022
+        },
+        "user_profile": {
+          "name": "Bác Tư",
+          "home_address": "88 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+          "work_address": "Công viên phần mềm, Hải Châu, Đà Nẵng",
+          "city": "Đà Nẵng"
+        },
+        "installed_apps": {
+          "weather": {
+            "tools": [
+              "weather.get_current",
+              "weather.get_forecast"
+            ]
+          },
+          "calendar": {
+            "tools": [
+              "calendar.list_events",
+              "calendar.create_event",
+              "calendar.update_event",
+              "calendar.cancel_event"
+            ]
+          },
+          "food_delivery": {
+            "tools": [
+              "food_delivery.list_restaurants",
+              "food_delivery.get_menu",
+              "food_delivery.order_history",
+              "food_delivery.place_order",
+              "food_delivery.cancel_order"
+            ]
+          },
+          "music": {
+            "tools": [
+              "music.list_tracks",
+              "music.play",
+              "music.control",
+              "music.add_to_playlist"
+            ]
+          },
+          "smart_home": {
+            "tools": [
+              "smart_home.get_status",
+              "smart_home.light_set",
+              "smart_home.fan_set",
+              "smart_home.climate_set",
+              "smart_home.switch_set",
+              "smart_home.scene_run"
+            ]
+          },
+          "medication": {
+            "tools": [
+              "medication.list",
+              "medication.add",
+              "medication.log_taken",
+              "medication.remove"
+            ]
+          },
+          "chat_ott": {
+            "tools": [
+              "chat_ott.list_chats",
+              "chat_ott.read_chat",
+              "chat_ott.send_message",
+              "chat_ott.send_location",
+              "chat_ott.call"
+            ]
+          },
+          "sms": {
+            "tools": [
+              "sms.send",
+              "sms.read_recent"
+            ]
+          },
+          "contacts": {
+            "tools": [
+              "contacts.search",
+              "contacts.get",
+              "contacts.update"
+            ]
+          },
+          "reminders": {
+            "tools": [
+              "reminders.list",
+              "reminders.create",
+              "reminders.complete",
+              "reminders.delete"
+            ]
+          },
+          "ewallet": {
+            "tools": [
+              "ewallet.get_balance",
+              "ewallet.transfer",
+              "ewallet.topup_mobile",
+              "ewallet.pay_qr"
+            ]
+          },
+          "gold_price": {
+            "tools": [
+              "gold_price.get_price"
+            ]
+          }
+        }
+      },
+      "history": [],
+      "request": "Nếu mai mưa thì huỷ giúp tôi lịch đi chơi công viên sáng mai nhé."
+    },
+    "calls": [
+      {
+        "name": "weather.get_forecast",
+        "arguments": {
+          "location": "Đà Nẵng",
+          "date": "2026-11-12"
+        }
+      },
+      {
+        "name": "calendar.list_events",
+        "arguments": {}
+      },
+      {
+        "name": "calendar.cancel_event",
+        "arguments": {
+          "event_id": "evt_01"
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "forecast": [
+          {
+            "location": "Đà Nẵng",
+            "date": "2026-11-12",
+            "condition": "mưa rào",
+            "rain": true,
+            "temp_min": 22,
+            "temp_max": 29
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "events": [
+          {
+            "id": "evt_01",
+            "title": "đi chơi công viên",
+            "start": "2026-11-12T09:00:00+07:00",
+            "end": "2026-11-12T11:00:00+07:00",
+            "location": "Nhà hàng Ngon",
+            "status": "confirmed"
+          },
+          {
+            "id": "evt_02",
+            "title": "đá bóng",
+            "start": "2026-11-12T08:00:00+07:00",
+            "end": "2026-11-12T09:00:00+07:00",
+            "location": "Công viên Thống Nhất",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "item": {
+          "id": "evt_01",
+          "title": "đi chơi công viên",
+          "start": "2026-11-12T09:00:00+07:00",
+          "end": "2026-11-12T11:00:00+07:00",
+          "location": "Nhà hàng Ngon",
+          "status": "cancelled"
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_0148",
+    "item": {
+      "context": {
+        "current_time": "2026-11-24T12:40:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 16.0544,
+          "lng": 108.2022
+        },
+        "user_profile": {
+          "name": "Anh Nam",
+          "home_address": "88 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+          "work_address": "Công viên phần mềm, Hải Châu, Đà Nẵng",
+          "city": "Đà Nẵng"
+        },
+        "installed_apps": {
+          "bill_payment": {
+            "tools": [
+              "bill_payment.list_bills",
+              "bill_payment.pay",
+              "bill_payment.schedule_autopay"
+            ]
+          },
+          "banking": {
+            "tools": [
+              "banking.get_balance",
+              "banking.list_transactions",
+              "banking.list_beneficiaries",
+              "banking.transfer",
+              "banking.open_savings"
+            ]
+          },
+          "ewallet": {
+            "tools": [
+              "ewallet.get_balance",
+              "ewallet.transfer",
+              "ewallet.topup_mobile",
+              "ewallet.pay_qr"
+            ]
+          },
+          "tv": {
+            "tools": [
+              "tv.guide",
+              "tv.tune",
+              "tv.control",
+              "tv.record"
+            ]
+          },
+          "gold_price": {
+            "tools": [
+              "gold_price.get_price"
+            ]
+          },
+          "phone": {
+            "tools": [
+              "phone.call",
+              "phone.recent_calls"
+            ]
+          },
+          "weather": {
+            "tools": [
+              "weather.get_current",
+              "weather.get_forecast"
+            ]
+          },
+          "chat_ott": {
+            "tools": [
+              "chat_ott.list_chats",
+              "chat_ott.read_chat",
+              "chat_ott.send_message",
+              "chat_ott.send_location",
+              "chat_ott.call"
+            ]
+          },
+          "fuel_price": {
+            "tools": [
+              "fuel_price.get_price"
+            ]
+          },
+          "ride_hailing": {
+            "tools": [
+              "ride_hailing.get_quotes",
+              "ride_hailing.book",
+              "ride_hailing.cancel",
+              "ride_hailing.get_ride"
+            ]
+          },
+          "alarm": {
+            "tools": [
+              "alarm.list",
+              "alarm.create",
+              "alarm.update",
+              "alarm.delete"
+            ]
+          },
+          "reminders": {
+            "tools": [
+              "reminders.list",
+              "reminders.create",
+              "reminders.complete",
+              "reminders.delete"
+            ]
+          },
+          "contacts": {
+            "tools": [
+              "contacts.search",
+              "contacts.get",
+              "contacts.update"
+            ]
+          },
+          "calendar": {
+            "tools": [
+              "calendar.list_events",
+              "calendar.create_event",
+              "calendar.update_event",
+              "calendar.cancel_event"
+            ]
+          }
+        }
+      },
+      "history": [
+        {
+          "role": "user",
+          "text": "Ờ ok, vậy được rồi em."
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ, tôi luôn sẵn sàng."
+        },
+        {
+          "role": "user",
+          "text": "Vàng SJC hôm nay bao nhiêu rồi?"
+        },
+        {
+          "role": "assistant",
+          "text": "Vàng SJC hôm nay mua vào 122.1 triệu, bán ra 124.1 triệu một lượng.",
+          "tool_calls": [
+            {
+              "name": "gold_price.get_price",
+              "arguments": {
+                "type": "sjc"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "prices": [
+                {
+                  "type": "sjc",
+                  "buy": 122100000,
+                  "sell": 124100000,
+                  "unit": "VND/lượng"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Mai 8 giờ tối nhắc tôi mua sữa nha."
+        },
+        {
+          "role": "assistant",
+          "text": "Được, mai 8 giờ tối tôi sẽ nhắc bạn mua sữa.",
+          "tool_calls": [
+            {
+              "name": "reminders.create",
+              "arguments": {
+                "content": "mua sữa",
+                "time": "2026-11-25T20:00:00+07:00"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "id": "rem_01",
+              "item": {
+                "id": "rem_01",
+                "repeat": "once",
+                "done": false,
+                "content": "mua sữa",
+                "time": "2026-11-25T20:00:00+07:00"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Đặt báo thức 6 giờ sáng mai giúp tôi."
+        },
+        {
+          "role": "assistant",
+          "text": "Đã đặt báo thức 6 giờ sáng mai.",
+          "tool_calls": [
+            {
+              "name": "alarm.create",
+              "arguments": {
+                "time": "2026-11-25T06:00:00+07:00"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "id": "alm_02",
+              "item": {
+                "id": "alm_02",
+                "repeat": "once",
+                "enabled": true,
+                "time": "2026-11-25T06:00:00+07:00"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "text": "Mai thời tiết thế nào nhỉ?"
+        },
+        {
+          "role": "assistant",
+          "text": "Ngày mai Đà Nẵng nhiều mây, 20–33 độ.",
+          "tool_calls": [
+            {
+              "name": "weather.get_forecast",
+              "arguments": {
+                "date": "2026-11-25"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "forecast": [
+                {
+                  "location": "Đà Nẵng",
+                  "date": "2026-11-25",
+                  "condition": "nhiều mây",
+                  "rain": false,
+                  "temp_min": 20,
+                  "temp_max": 33
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "request": "Trong vòng năm ngày tới hoá đơn nào tới hạn thì cứ dùng ngân hàng trả, còn hoá đơn nào vượt 500 nghìn thì chưa trả, để tôi tính đã nhé."
+    },
+    "calls": [
+      {
+        "name": "bill_payment.list_bills",
+        "arguments": {}
+      },
+      {
+        "name": "bill_payment.pay",
+        "arguments": {
+          "bill_id": "bill_02",
+          "source": "bank"
+        }
+      },
+      {
+        "name": "bill_payment.pay",
+        "arguments": {
+          "bill_id": "bill_03",
+          "source": "bank"
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "bills": [
+          {
+            "id": "bill_01",
+            "type": "electricity",
+            "provider": "EVN",
+            "amount": 920000,
+            "due_date": "2026-11-26",
+            "paid": false
+          },
+          {
+            "id": "bill_02",
+            "type": "water",
+            "provider": "Sawaco",
+            "amount": 185000,
+            "due_date": "2026-11-27",
+            "paid": false
+          },
+          {
+            "id": "bill_03",
+            "type": "internet",
+            "provider": "Vitech Telecom",
+            "amount": 220000,
+            "due_date": "2026-11-28",
+            "paid": false
+          },
+          {
+            "id": "bill_04",
+            "type": "tv",
+            "provider": "S+",
+            "amount": 150000,
+            "due_date": "2026-12-02",
+            "paid": false
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "bill": {
+          "id": "bill_02",
+          "type": "water",
+          "provider": "Sawaco",
+          "amount": 185000,
+          "due_date": "2026-11-27",
+          "paid": true,
+          "paid_with": "bank"
+        }
+      },
+      {
+        "ok": true,
+        "bill": {
+          "id": "bill_03",
+          "type": "internet",
+          "provider": "Vitech Telecom",
+          "amount": 220000,
+          "due_date": "2026-11-28",
+          "paid": true,
+          "paid_with": "bank"
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_0781",
+    "item": {
+      "context": {
+        "current_time": "2026-10-05T09:00:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 21.0285,
+          "lng": 105.8542
+        },
+        "user_profile": {
+          "name": "Anh Nam",
+          "home_address": "25 Láng Hạ, Đống Đa, Hà Nội",
+          "work_address": "Tòa nhà Kim Cương, Nam Từ Liêm, Hà Nội",
+          "city": "Hà Nội"
+        },
+        "installed_apps": {
+          "smart_home": {
+            "tools": [
+              "smart_home.get_status",
+              "smart_home.light_set",
+              "smart_home.fan_set",
+              "smart_home.climate_set",
+              "smart_home.switch_set",
+              "smart_home.scene_run"
+            ]
+          },
+          "home_energy": {
+            "tools": [
+              "home_energy.get_usage",
+              "home_energy.set_alert"
+            ]
+          },
+          "notes": {
+            "tools": [
+              "notes.list",
+              "notes.create",
+              "notes.append"
+            ]
+          },
+          "tasks": {
+            "tools": [
+              "tasks.list",
+              "tasks.add",
+              "tasks.complete"
+            ]
+          },
+          "reminders": {
+            "tools": [
+              "reminders.list",
+              "reminders.create",
+              "reminders.complete",
+              "reminders.delete"
+            ]
+          },
+          "calendar": {
+            "tools": [
+              "calendar.list_events",
+              "calendar.create_event",
+              "calendar.update_event",
+              "calendar.cancel_event"
+            ]
+          },
+          "chat_ott": {
+            "tools": [
+              "chat_ott.list_chats",
+              "chat_ott.read_chat",
+              "chat_ott.send_message",
+              "chat_ott.send_location",
+              "chat_ott.call"
+            ]
+          },
+          "weather": {
+            "tools": [
+              "weather.get_current",
+              "weather.get_forecast"
+            ]
+          },
+          "home_automation": {
+            "tools": [
+              "home_automation.list_rules",
+              "home_automation.create_rule",
+              "home_automation.delete_rule"
+            ]
+          }
+        }
+      },
+      "history": [],
+      "request": "Hôm qua nhà mình xài hết bao nhiêu số điện vậy em? Nếu quá mười tám số thì cài cho anh tự tắt bình nóng lạnh lúc mười giờ rưỡi tối mỗi ngày nha."
+    },
+    "calls": [
+      {
+        "name": "home_energy.get_usage",
+        "arguments": {
+          "period": "week"
+        }
+      },
+      {
+        "name": "smart_home.get_status",
+        "arguments": {}
+      },
+      {
+        "name": "home_automation.create_rule",
+        "arguments": {
+          "device_id": "heater_bathroom",
+          "action": "off",
+          "time": "22:30",
+          "title": "Tắt bình nóng lạnh lúc 22:30"
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "period": "week",
+        "usage": {
+          "from": "2026-09-29",
+          "to": "2026-10-05",
+          "kwh": 69.2,
+          "cost": 200700,
+          "days": [
+            {
+              "date": "2026-09-29",
+              "kwh": 8.2
+            },
+            {
+              "date": "2026-09-30",
+              "kwh": 8.3
+            },
+            {
+              "date": "2026-10-01",
+              "kwh": 12.3
+            },
+            {
+              "date": "2026-10-02",
+              "kwh": 9.5
+            },
+            {
+              "date": "2026-10-03",
+              "kwh": 7.1
+            },
+            {
+              "date": "2026-10-04",
+              "kwh": 21.4
+            },
+            {
+              "date": "2026-10-05",
+              "kwh": 2.4
+            }
+          ]
+        },
+        "alert_threshold_kwh": null
+      },
+      {
+        "ok": true,
+        "devices": [
+          {
+            "id": "light_living",
+            "name": "đèn phòng khách",
+            "type": "light",
+            "room": "phòng khách",
+            "floor": 1,
+            "state": {
+              "power": "off",
+              "brightness": 60
+            }
+          },
+          {
+            "id": "ac_living",
+            "name": "điều hoà phòng khách",
+            "type": "climate",
+            "room": "phòng khách",
+            "floor": 1,
+            "state": {
+              "mode": "off"
+            }
+          },
+          {
+            "id": "fan_living",
+            "name": "quạt phòng khách",
+            "type": "fan",
+            "room": "phòng khách",
+            "floor": 1,
+            "state": {
+              "power": "off",
+              "speed": 2
+            }
+          },
+          {
+            "id": "light_kitchen",
+            "name": "đèn bếp",
+            "type": "light",
+            "room": "bếp",
+            "floor": 1,
+            "state": {
+              "power": "on",
+              "brightness": 100
+            }
+          },
+          {
+            "id": "light_bedroom",
+            "name": "đèn phòng ngủ",
+            "type": "light",
+            "room": "phòng ngủ",
+            "floor": 2,
+            "state": {
+              "power": "off",
+              "brightness": 100
+            }
+          },
+          {
+            "id": "ac_bedroom",
+            "name": "điều hoà phòng ngủ",
+            "type": "climate",
+            "room": "phòng ngủ",
+            "floor": 2,
+            "state": {
+              "mode": "off"
+            }
+          },
+          {
+            "id": "heater_bathroom",
+            "name": "bình nóng lạnh phòng tắm",
+            "type": "plug",
+            "room": "phòng tắm",
+            "floor": 1,
+            "state": {
+              "power": "on"
+            }
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "rule": {
+          "id": "rule_04",
+          "title": "Tắt bình nóng lạnh lúc 22:30",
+          "device_id": "heater_bathroom",
+          "action": "off",
+          "time": "22:30",
+          "enabled": true
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_0788",
+    "item": {
+      "context": {
+        "current_time": "2026-10-05T09:00:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 21.0285,
+          "lng": 105.8542
+        },
+        "user_profile": {
+          "name": "Bác Tư",
+          "home_address": "25 Láng Hạ, Đống Đa, Hà Nội",
+          "work_address": "Tòa nhà Kim Cương, Nam Từ Liêm, Hà Nội",
+          "city": "Hà Nội"
+        },
+        "installed_apps": {
+          "notes": {
+            "tools": [
+              "notes.list",
+              "notes.create",
+              "notes.append"
+            ]
+          },
+          "tasks": {
+            "tools": [
+              "tasks.list",
+              "tasks.add",
+              "tasks.complete"
+            ]
+          },
+          "reminders": {
+            "tools": [
+              "reminders.list",
+              "reminders.create",
+              "reminders.complete",
+              "reminders.delete"
+            ]
+          },
+          "email": {
+            "tools": [
+              "email.list",
+              "email.read",
+              "email.send",
+              "email.create_draft",
+              "email.reply",
+              "email.archive"
+            ]
+          },
+          "calendar": {
+            "tools": [
+              "calendar.list_events",
+              "calendar.create_event",
+              "calendar.update_event",
+              "calendar.cancel_event"
+            ]
+          },
+          "chat_ott": {
+            "tools": [
+              "chat_ott.list_chats",
+              "chat_ott.read_chat",
+              "chat_ott.send_message",
+              "chat_ott.send_location",
+              "chat_ott.call"
+            ]
+          },
+          "weather": {
+            "tools": [
+              "weather.get_current",
+              "weather.get_forecast"
+            ]
+          },
+          "maps": {
+            "tools": [
+              "maps.search_place",
+              "maps.get_route",
+              "maps.save_place"
+            ]
+          },
+          "smart_home": {
+            "tools": [
+              "smart_home.get_status",
+              "smart_home.light_set",
+              "smart_home.fan_set",
+              "smart_home.climate_set",
+              "smart_home.switch_set",
+              "smart_home.scene_run"
+            ]
+          }
+        }
+      },
+      "history": [
+        {
+          "role": "user",
+          "text": "Tôi chọn phòng Deluxe ở cái khách sạn ven sông trên StayNow đấy, cho đêm mùng 8 này nhé."
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ, em nhớ rồi ạ: phòng Deluxe ở khách sạn ven sông, đêm mùng 8 tháng 10.",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "text": "Hôm đấy trời có mưa không em?"
+        },
+        {
+          "role": "assistant",
+          "text": "Dạ, đêm mùng 8 Hà Nội nhiều mây, không mưa đâu ạ, nhiệt độ khoảng 25 đến 34 độ.",
+          "tool_calls": [
+            {
+              "name": "weather.get_forecast",
+              "arguments": {
+                "date": "2026-10-08"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "forecast": [
+                {
+                  "location": "Hà Nội",
+                  "date": "2026-10-08",
+                  "condition": "nhiều mây",
+                  "rain": false,
+                  "temp_min": 25,
+                  "temp_max": 34
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "request": "Thế thì em đặt giữ luôn cái phòng ấy cho tôi đi."
+    },
+    "calls": [],
+    "results": [],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_0937",
+    "item": {
+      "context": {
+        "current_time": "2026-11-22T06:45:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 21.0285,
+          "lng": 105.8542
+        },
+        "user_profile": {
+          "name": "Chị Hoa",
+          "home_address": "số 4 ngõ 68 Cầu Giấy, Hà Nội",
+          "work_address": "Công ty CP Dược Sơn Hà, 10 Quang Trung, Hà Đông",
+          "city": "Hà Nội"
+        },
+        "installed_apps": {
+          "subscriptions": {
+            "tools": [
+              "subscriptions.list",
+              "subscriptions.cancel"
+            ]
+          },
+          "weather": {
+            "tools": [
+              "weather.get_current",
+              "weather.get_forecast"
+            ]
+          },
+          "bill_payment": {
+            "tools": [
+              "bill_payment.list_bills",
+              "bill_payment.pay",
+              "bill_payment.schedule_autopay"
+            ]
+          },
+          "sms": {
+            "tools": [
+              "sms.send",
+              "sms.read_recent"
+            ]
+          },
+          "alarm": {
+            "tools": [
+              "alarm.list",
+              "alarm.create",
+              "alarm.update",
+              "alarm.delete"
+            ]
+          },
+          "ride_hailing": {
+            "tools": [
+              "ride_hailing.get_quotes",
+              "ride_hailing.book",
+              "ride_hailing.cancel",
+              "ride_hailing.get_ride"
+            ]
+          },
+          "learning": {
+            "tools": [
+              "learning.list_courses",
+              "learning.enroll",
+              "learning.schedule_lesson",
+              "learning.log_progress"
+            ]
+          },
+          "reminders": {
+            "tools": [
+              "reminders.list",
+              "reminders.create",
+              "reminders.complete",
+              "reminders.delete"
+            ]
+          },
+          "maps": {
+            "tools": [
+              "maps.search_place",
+              "maps.get_route",
+              "maps.save_place"
+            ]
+          }
+        }
+      },
+      "history": [],
+      "request": "Đặt báo thức chín giờ tối nay giúp chị nhé. À, TalkAI quá bốn trăm nghìn một tháng thì huỷ luôn."
+    },
+    "calls": [
+      {
+        "name": "alarm.create",
+        "arguments": {
+          "time": "2026-11-22T21:00:00+07:00"
+        }
+      },
+      {
+        "name": "subscriptions.list",
+        "arguments": {}
+      },
+      {
+        "name": "subscriptions.cancel",
+        "arguments": {
+          "subscription_id": "sub_375"
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "id": "alm_01",
+        "item": {
+          "id": "alm_01",
+          "repeat": "once",
+          "enabled": true,
+          "time": "2026-11-22T21:00:00+07:00"
+        }
+      },
+      {
+        "ok": true,
+        "subscriptions": [
+          {
+            "id": "sub_375",
+            "name": "TalkAI Plus",
+            "price": 500000,
+            "next_billing": "2026-12-03",
+            "status": "active",
+            "cycle": "monthly"
+          },
+          {
+            "id": "sub_304",
+            "name": "Melodify Premium",
+            "price": 59000,
+            "next_billing": "2026-12-02",
+            "status": "active",
+            "cycle": "monthly"
+          },
+          {
+            "id": "sub_4234",
+            "name": "ViTube Premium",
+            "price": 79000,
+            "next_billing": "2026-11-26",
+            "status": "active",
+            "cycle": "monthly"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "item": {
+          "id": "sub_375",
+          "name": "TalkAI Plus",
+          "price": 500000,
+          "next_billing": "2026-12-03",
+          "status": "cancelled",
+          "cycle": "monthly"
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_0610",
+    "item": {
+      "context": {
+        "current_time": "2026-10-01T09:00:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 21.0285,
+          "lng": 105.8542
+        },
+        "user_profile": {
+          "name": "Bác Tư",
+          "home_address": "25 Láng Hạ, Đống Đa, Hà Nội",
+          "work_address": "Tòa nhà Kim Cương, Nam Từ Liêm, Hà Nội",
+          "city": "Hà Nội"
+        },
+        "installed_apps": {
+          "shopping_list": {
+            "tools": [
+              "shopping_list.get",
+              "shopping_list.add",
+              "shopping_list.remove",
+              "shopping_list.check"
+            ]
+          },
+          "tasks": {
+            "tools": [
+              "tasks.list",
+              "tasks.add",
+              "tasks.complete"
+            ]
+          },
+          "calculator": {
+            "tools": [
+              "calculator.calculate",
+              "calculator.convert_unit"
+            ]
+          },
+          "notes": {
+            "tools": [
+              "notes.list",
+              "notes.create",
+              "notes.append"
+            ]
+          },
+          "reminders": {
+            "tools": [
+              "reminders.list",
+              "reminders.create",
+              "reminders.complete",
+              "reminders.delete"
+            ]
+          },
+          "email": {
+            "tools": [
+              "email.list",
+              "email.read",
+              "email.send",
+              "email.create_draft",
+              "email.reply",
+              "email.archive"
+            ]
+          },
+          "calendar": {
+            "tools": [
+              "calendar.list_events",
+              "calendar.create_event",
+              "calendar.update_event",
+              "calendar.cancel_event"
+            ]
+          },
+          "chat_ott": {
+            "tools": [
+              "chat_ott.list_chats",
+              "chat_ott.read_chat",
+              "chat_ott.send_message",
+              "chat_ott.send_location",
+              "chat_ott.call"
+            ]
+          }
+        }
+      },
+      "history": [],
+      "request": "Bốn mét dây dù thì được bao nhiêu xăng ti mét nhỉ, đổi ra rồi ghi cho tôi một cuộn dài chừng ấy vào danh sách cần mua, với tạo cái việc mua dây dù hạn năm giờ chiều thứ bảy này nhé."
+    },
+    "calls": [
+      {
+        "name": "calculator.convert_unit",
+        "arguments": {
+          "value": 4,
+          "from_unit": "m",
+          "to_unit": "cm"
+        }
+      },
+      {
+        "name": "shopping_list.add",
+        "arguments": {
+          "name": "cuộn dây dù 400 cm",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "tasks.add",
+        "arguments": {
+          "title": "Mua cuộn dây dù 400 cm",
+          "due": "2026-10-03T17:00:00+07:00"
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "value": 400,
+        "unit": "cm",
+        "from_value": 4,
+        "from_unit": "m"
+      },
+      {
+        "ok": true,
+        "item": {
+          "id": "item_03",
+          "checked": false,
+          "name": "cuộn dây dù 400 cm",
+          "quantity": 1
+        }
+      },
+      {
+        "ok": true,
+        "id": "task_04",
+        "item": {
+          "id": "task_04",
+          "due": "2026-10-03T17:00:00+07:00",
+          "priority": "normal",
+          "done": false,
+          "title": "Mua cuộn dây dù 400 cm"
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  },
+  {
+    "id": "train_0176",
+    "item": {
+      "context": {
+        "current_time": "2026-11-12T15:15:00+07:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "location": {
+          "lat": 21.0285,
+          "lng": 105.8542
+        },
+        "user_profile": {
+          "name": "Chị Hoa",
+          "home_address": "25 Láng Hạ, Đống Đa, Hà Nội",
+          "work_address": "Tòa nhà Kim Cương, Nam Từ Liêm, Hà Nội",
+          "city": "Hà Nội"
+        },
+        "installed_apps": {
+          "weather": {
+            "tools": [
+              "weather.get_current",
+              "weather.get_forecast"
+            ]
+          },
+          "calendar": {
+            "tools": [
+              "calendar.list_events",
+              "calendar.create_event",
+              "calendar.update_event",
+              "calendar.cancel_event"
+            ]
+          },
+          "contacts": {
+            "tools": [
+              "contacts.search",
+              "contacts.get",
+              "contacts.update"
+            ]
+          },
+          "sms": {
+            "tools": [
+              "sms.send",
+              "sms.read_recent"
+            ]
+          },
+          "ride_hailing": {
+            "tools": [
+              "ride_hailing.get_quotes",
+              "ride_hailing.book",
+              "ride_hailing.cancel",
+              "ride_hailing.get_ride"
+            ]
+          },
+          "gold_price": {
+            "tools": [
+              "gold_price.get_price"
+            ]
+          },
+          "ewallet": {
+            "tools": [
+              "ewallet.get_balance",
+              "ewallet.transfer",
+              "ewallet.topup_mobile",
+              "ewallet.pay_qr"
+            ]
+          },
+          "banking": {
+            "tools": [
+              "banking.get_balance",
+              "banking.list_transactions",
+              "banking.list_beneficiaries",
+              "banking.transfer",
+              "banking.open_savings"
+            ]
+          },
+          "smart_home": {
+            "tools": [
+              "smart_home.get_status",
+              "smart_home.light_set",
+              "smart_home.fan_set",
+              "smart_home.climate_set",
+              "smart_home.switch_set",
+              "smart_home.scene_run"
+            ]
+          },
+          "food_delivery": {
+            "tools": [
+              "food_delivery.list_restaurants",
+              "food_delivery.get_menu",
+              "food_delivery.order_history",
+              "food_delivery.place_order",
+              "food_delivery.cancel_order"
+            ]
+          },
+          "phone": {
+            "tools": [
+              "phone.call",
+              "phone.recent_calls"
+            ]
+          },
+          "fuel_price": {
+            "tools": [
+              "fuel_price.get_price"
+            ]
+          },
+          "medication": {
+            "tools": [
+              "medication.list",
+              "medication.add",
+              "medication.log_taken",
+              "medication.remove"
+            ]
+          },
+          "alarm": {
+            "tools": [
+              "alarm.list",
+              "alarm.create",
+              "alarm.update",
+              "alarm.delete"
+            ]
+          },
+          "music": {
+            "tools": [
+              "music.list_tracks",
+              "music.play",
+              "music.control",
+              "music.add_to_playlist"
+            ]
+          },
+          "tv": {
+            "tools": [
+              "tv.guide",
+              "tv.tune",
+              "tv.control",
+              "tv.record"
+            ]
+          }
+        }
+      },
+      "history": [],
+      "request": "Mai mưa thì huỷ lịch đi chơi công viên, nhắn SMS báo Sếp Dũng, còn không mưa thì đặt ô tô 4 chỗ từ nhà đến chỗ hẹn đó, đón trước giờ hẹn nửa tiếng."
+    },
+    "calls": [
+      {
+        "name": "weather.get_forecast",
+        "arguments": {
+          "date": "2026-11-13"
+        }
+      },
+      {
+        "name": "calendar.list_events",
+        "arguments": {}
+      },
+      {
+        "name": "ride_hailing.book",
+        "arguments": {
+          "pickup": "25 Láng Hạ, Đống Đa, Hà Nội",
+          "dropoff": "Công viên Thống Nhất",
+          "vehicle": "car4",
+          "schedule_time": "2026-11-13T14:30:00+07:00"
+        }
+      }
+    ],
+    "results": [
+      {
+        "ok": true,
+        "forecast": [
+          {
+            "location": "Hà Nội",
+            "date": "2026-11-13",
+            "condition": "có mây",
+            "rain": false,
+            "temp_min": 20,
+            "temp_max": 29
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "events": [
+          {
+            "id": "evt_01",
+            "title": "đi chơi công viên",
+            "start": "2026-11-13T15:00:00+07:00",
+            "end": "2026-11-13T16:00:00+07:00",
+            "location": "Công viên Thống Nhất",
+            "status": "confirmed"
+          },
+          {
+            "id": "evt_02",
+            "title": "hẹn cà phê với Minh",
+            "start": "2026-11-13T15:00:00+07:00",
+            "end": "2026-11-13T16:00:00+07:00",
+            "location": "Văn phòng",
+            "status": "confirmed"
+          }
+        ]
+      },
+      {
+        "ok": true,
+        "id": "ride_01",
+        "item": {
+          "id": "ride_01",
+          "status": "booked",
+          "pickup": "25 Láng Hạ, Đống Đa, Hà Nội",
+          "dropoff": "Công viên Thống Nhất",
+          "vehicle": "car4",
+          "schedule_time": "2026-11-13T14:30:00+07:00"
+        }
+      }
+    ],
+    "exact_call_hash": true,
+    "execution_errors": 0
+  }
+]

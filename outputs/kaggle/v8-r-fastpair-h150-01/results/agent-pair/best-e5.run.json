@@ -1,0 +1,50 @@
+{
+  "mode": "gold-transcript-train-diagnostic",
+  "samples": 150,
+  "config": {
+    "split": "train",
+    "arm": "best-e5",
+    "controller": "native",
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384,
+    "soft_stop_seconds": 0,
+    "min_generation_seconds": 3.0,
+    "fewshot_token_budget": 2048,
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "block_repeated_calls": true,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": false
+  },
+  "dataset_sha256": "d9d5d5f509400f749cd30dfac93ea13a594aa99ca8045ac7e8e0e6a0445fab7f",
+  "selection_sha256": "7230e71de8107218a1c90411712fe3990753ffcbb3a01c951c16c88b20fb1876",
+  "manifest_sha256": "ca2993b8de320c014c00501c1304e52319579894b970c28dcfedc60ac3e3fa3e",
+  "source_sha256": "f3b3f9740d14539dfce474c681941bb6b6a76cb4d295137dc73e09f41d484633",
+  "models": {
+    "adapter_config.json": "095615fcdb1c3cc892f1d467d9c5415024d62d60c0b9ac579d7b528793a1eec8",
+    "adapter_model.safetensors": "a57464e4d87591abf5d75474b0de95dda45599f1da4a9ecf66b9f0fac590b921",
+    "progress.json": "81a067ffa4f44767c67fd4e28367b6607960b0227ccad7890cba92bd34a44e94"
+  },
+  "transcripts_sha256": null,
+  "created_at": "2026-11-04T10:00:25+00:00",
+  "resumed_at": [],
+  "status": "complete",
+  "model_load_seconds": [
+    178.55924268799993,
+    35.84420146699995,
+    35.65058545800002,
+    35.89880173300003,
+    35.92851818100007,
+    35.702680868000016,
+    35.69631787199978,
+    35.62623990600014,
+    35.71630552600027,
+    35.67479830600041,
+    35.597672998000235
+  ]
+}

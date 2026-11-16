@@ -1,0 +1,25 @@
+{
+  "job": "v22a-trainer-smoke-01",
+  "authorization": "USER-APPROVED v22-A",
+  "training": true,
+  "hard_wall_seconds": 2700,
+  "estimate_hours": 0.75,
+  "required_quota_hours": 0.75,
+  "plan_sha256": "10180804392117039af4827c2893885ee8aab589f51969b19fbb70823bbbc895",
+  "worker_sha256": "b6bf1fc726447e6c157f698a79717a1a60000b01eb0edd85b4ddc523a7afbc8c",
+  "notebook_sha256": "72b5d58bffdae2a898f6d2d8c9dd2643fa126c16fb9b0effd85223c810a9077f",
+  "worker_file": "v22-worker.py",
+  "file_pins": 1305,
+  "single_gpu_per_process": true,
+  "passed": true,
+  "training_rows_per_epoch": 1178,
+  "training_sources_sha256": "3cd800f408ea26d9a9a3adb5ee87aa345c5b3de4a208771027dfebd9ac0d766c",
+  "training_pool_pins": {
+    "GOLD_DEV": "00f9cb26faf798b0e8c84b51533992c10e6f5e652ee6e50ccb456e1ed0d94cca"
+  },
+  "heldout_ancestry_excluded": true,
+  "evaluation_labels_private_scoring_only": true,
+  "training_reads_only_pools": true,
+  "public_or_private_test_rows": 0,
+  "smoke": true
+}

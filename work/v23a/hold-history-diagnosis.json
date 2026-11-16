@@ -1,0 +1,396 @@
+{
+  "counts": {
+    "{'current': True, 'before_history': True}": 92,
+    "{'current': False, 'before_history': False}": 8
+  },
+  "bad": [
+    {
+      "id": "syn-c-c01-000037",
+      "meta": {
+        "source": "C",
+        "app": "translator",
+        "family": "ask",
+        "seed": 1100037,
+        "provenance": "U2 invented fixtures + C wording banks",
+        "environment_stage": "before_history",
+        "read_uses": [],
+        "contrast": "missing_slot_ask",
+        "missing_slot": "to_lang",
+        "target_tool": "translator.translate",
+        "locked_spoken_slots": [
+          "1",
+          "170000",
+          "348 đường Hương Lúa",
+          "Sông Nhỏ",
+          "Nha Trang",
+          "Cần Thơ",
+          "10",
+          "68000",
+          "ZVAH",
+          "mua",
+          "vượt",
+          "trả tiền khi nhận hàng",
+          "tôi đổi ý không cần nữa",
+          "Tôi mang theo 143 chiếc bút",
+          "Anh",
+          "10 giờ 3 ngày nữa",
+          "theo giá thị trường",
+          ""
+        ],
+        "contrast_group": "contrast-syn-c-c01-000037"
+      },
+      "row_meta": {},
+      "stages": {
+        "current": false,
+        "before_history": false
+      },
+      "has_history": false
+    },
+    {
+      "id": "syn-c-c01-000132",
+      "meta": {
+        "source": "C",
+        "app": "translator",
+        "family": "history_correction",
+        "seed": 1100132,
+        "provenance": "U2 invented fixtures + C wording banks",
+        "environment_stage": "before_history",
+        "read_uses": [
+          {
+            "call": 0,
+            "purpose": "report",
+            "explanation": "Explicit lookup in the user request or identifier retrieval for its next action."
+          }
+        ],
+        "contrast": "history_then_current_correction",
+        "target_tool": "translator.translate",
+        "locked_spoken_slots": [
+          "ba",
+          "157000",
+          "205 đường Hồ Xanh",
+          "Mây Ngàn",
+          "Đà Nẵng",
+          "Quy Nhơn",
+          "12",
+          "40000",
+          "ZMLH",
+          "mua",
+          "xuống dưới",
+          "chuyển khoản ngân hàng",
+          "tôi đổi ý không cần nữa",
+          "Tôi mang theo 191 chiếc bút",
+          "Anh",
+          "12 giờ 6/8/2026",
+          "theo giá thị trường",
+          ""
+        ]
+      },
+      "row_meta": {},
+      "stages": {
+        "current": false,
+        "before_history": false
+      },
+      "has_history": true
+    },
+    {
+      "id": "syn-c-c01-000188",
+      "meta": {
+        "source": "C",
+        "app": "translator",
+        "family": "history_correction",
+        "seed": 1100188,
+        "provenance": "U2 invented fixtures + C wording banks",
+        "environment_stage": "before_history",
+        "read_uses": [
+          {
+            "call": 0,
+            "purpose": "report",
+            "explanation": "Explicit lookup in the user request or identifier retrieval for its next action."
+          }
+        ],
+        "contrast": "history_then_current_correction",
+        "target_tool": "translator.translate",
+        "locked_spoken_slots": [
+          "sáu",
+          "98000",
+          "151 đường Sông Nhỏ",
+          "Bờ Cát",
+          "Hà Nội",
+          "Vinh",
+          "13",
+          "22000",
+          "ZWRE",
+          "mua",
+          "xuống dưới",
+          "chuyển khoản ngân hàng",
+          "tôi đổi ý không cần nữa",
+          "Tôi mang theo 325 chiếc bút",
+          "Anh",
+          "13 giờ 24/4/2026",
+          "theo giá thị trường",
+          ""
+        ],
+        "noise": {
+          "target_cer": 0.06474153425436756,
+          "achieved_cer": 0.06422018348623854,
+          "seed": 1100188,
+          "applicable_patterns": 45,
+          "source": "C9 W-PM train-only syllable confusions; semantic slots locked"
+        }
+      },
+      "row_meta": {},
+      "stages": {
+        "current": false,
+        "before_history": false
+      },
+      "has_history": true
+    },
+    {
+      "id": "syn-c-c01-000270",
+      "meta": {
+        "source": "C",
+        "app": "translator",
+        "family": "conditions",
+        "seed": 1100270,
+        "provenance": "U2 invented fixtures + C wording banks",
+        "environment_stage": "before_history",
+        "read_uses": [
+          {
+            "call": 0,
+            "purpose": "report",
+            "explanation": "Explicit lookup in the user request or identifier retrieval for its next action."
+          }
+        ],
+        "condition_kind": "explicit_language_exclusion",
+        "target_tool": "translator.translate",
+        "locked_spoken_slots": [
+          "4",
+          "159000",
+          "252 đường Sông Nhỏ",
+          "Cánh Diều",
+          "Quy Nhơn",
+          "Đà Nẵng",
+          "15",
+          "46000",
+          "ZJUV",
+          "mua",
+          "xuống dưới",
+          "trả bằng ví điện tử",
+          "tôi đổi ý không cần nữa",
+          "Tôi mang theo 293 chiếc bút",
+          "Anh",
+          "15 giờ ngày mốt",
+          "theo giá thị trường",
+          ""
+        ],
+        "noise": {
+          "target_cer": 0.05975964666594198,
+          "achieved_cer": 0.06206896551724138,
+          "seed": 1100270,
+          "applicable_patterns": 41,
+          "source": "C9 W-PM train-only syllable confusions; semantic slots locked"
+        }
+      },
+      "row_meta": {},
+      "stages": {
+        "current": false,
+        "before_history": false
+      },
+      "has_history": false
+    },
+    {
+      "id": "syn-c-c01-000333",
+      "meta": {
+        "source": "C",
+        "app": "translator",
+        "family": "mixed",
+        "seed": 1100333,
+        "provenance": "U2 invented fixtures + C wording banks",
+        "environment_stage": "before_history",
+        "read_uses": [
+          {
+            "call": 0,
+            "purpose": "report",
+            "explanation": "Explicit lookup in the user request or identifier retrieval for its next action."
+          }
+        ],
+        "target_tool": "translator.translate",
+        "locked_spoken_slots": [
+          "năm",
+          "144000",
+          "104 đường Sông Nhỏ",
+          "Cánh Diều",
+          "Quy Nhơn",
+          "Nha Trang",
+          "14",
+          "44000",
+          "ZAQP",
+          "bán",
+          "xuống dưới",
+          "chuyển khoản ngân hàng",
+          "tôi đổi ý không cần nữa",
+          "Tôi mang theo 428 chiếc bút",
+          "Anh",
+          "14 giờ 9/5/2026",
+          "theo giá thị trường",
+          ""
+        ]
+      },
+      "row_meta": {},
+      "stages": {
+        "current": false,
+        "before_history": false
+      },
+      "has_history": false
+    },
+    {
+      "id": "syn-c-c01-000388",
+      "meta": {
+        "source": "C",
+        "app": "translator",
+        "family": "lookup_act",
+        "seed": 1100037,
+        "provenance": "U2 invented fixtures + C wording banks",
+        "environment_stage": "before_history",
+        "read_uses": [
+          {
+            "call": 0,
+            "purpose": "report",
+            "explanation": "Explicitly requested lookup before action."
+          },
+          {
+            "call": 0,
+            "purpose": "report",
+            "explanation": "Translate then save returned translation as explicitly requested."
+          }
+        ],
+        "contrast": "unknown_id_read_first",
+        "target_tool": "translator.translate",
+        "locked_spoken_slots": [
+          "1",
+          "170000",
+          "348 đường Hương Lúa",
+          "Sông Nhỏ",
+          "Nha Trang",
+          "Cần Thơ",
+          "10",
+          "68000",
+          "ZVAH",
+          "mua",
+          "vượt",
+          "trả tiền khi nhận hàng",
+          "tôi đổi ý không cần nữa",
+          "Tôi mang theo 143 chiếc bút",
+          "Anh",
+          "10 giờ 3 ngày nữa",
+          "theo giá thị trường",
+          ""
+        ],
+        "contrast_group": "contrast-syn-c-c01-000037"
+      },
+      "row_meta": {},
+      "stages": {
+        "current": false,
+        "before_history": false
+      },
+      "has_history": false
+    },
+    {
+      "id": "syn-c-c01-000642",
+      "meta": {
+        "source": "C",
+        "app": "translator",
+        "family": "conditions",
+        "seed": 1100642,
+        "provenance": "U2 invented fixtures + C wording banks",
+        "environment_stage": "before_history",
+        "read_uses": [
+          {
+            "call": 0,
+            "purpose": "report",
+            "explanation": "Explicit lookup in the user request or identifier retrieval for its next action."
+          }
+        ],
+        "condition_kind": "explicit_language_exclusion",
+        "target_tool": "translator.translate",
+        "locked_spoken_slots": [
+          "năm",
+          "155000",
+          "236 đường Sông Nhỏ",
+          "Hồ Xanh",
+          "Đà Lạt",
+          "Quy Nhơn",
+          "18",
+          "31000",
+          "ZBWI",
+          "bán",
+          "xuống dưới",
+          "trả bằng ví điện tử",
+          "lý do khác",
+          "Tôi mang theo 100 chiếc bút",
+          "Anh",
+          "18 giờ 23/1/2026",
+          "theo giá thị trường",
+          ""
+        ]
+      },
+      "row_meta": {},
+      "stages": {
+        "current": false,
+        "before_history": false
+      },
+      "has_history": false
+    },
+    {
+      "id": "syn-c-c01-001098",
+      "meta": {
+        "source": "C",
+        "app": "translator",
+        "family": "lookup_act",
+        "seed": 1101098,
+        "provenance": "U2 invented fixtures + C wording banks",
+        "environment_stage": "before_history",
+        "read_uses": [
+          {
+            "call": 0,
+            "purpose": "report",
+            "explanation": "Explicitly requested lookup before action."
+          },
+          {
+            "call": 0,
+            "purpose": "report",
+            "explanation": "Translate then save returned translation as explicitly requested."
+          }
+        ],
+        "contrast": "unknown_id_read_first",
+        "target_tool": "translator.translate",
+        "locked_spoken_slots": [
+          "một",
+          "20000",
+          "225 đường Suối Trong",
+          "Đồi Cỏ",
+          "Vinh",
+          "Đà Nẵng",
+          "15",
+          "72000",
+          "ZUXG",
+          "mua",
+          "xuống dưới",
+          "trả bằng ví điện tử",
+          "tôi đổi ý không cần nữa",
+          "Tôi mang theo 65 chiếc bút",
+          "Anh",
+          "15 giờ 11/6/2026",
+          "theo giá thị trường",
+          ""
+        ]
+      },
+      "row_meta": {},
+      "stages": {
+        "current": false,
+        "before_history": false
+      },
+      "has_history": false
+    }
+  ]
+}

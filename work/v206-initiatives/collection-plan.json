@@ -1,0 +1,29 @@
+{
+  "time": "2026-11-11T09:52:46.605854+07:00",
+  "decision": "This can change I01/I03 development and the next G1 recipe; compare all completed fixed panels,never treat a CPU screen as quality.",
+  "jobs": {
+    "v20-g0-b-03": {
+      "plan_sha256": "f33d27ba313260baa778239b70be897eef22004336a57d91c2a294b8554bbad7",
+      "expected_output": "outputs/handoff/v20/g0-b-03-verdict/report.json"
+    },
+    "v20-i01-current-b-01": {
+      "plan_sha256": "8eb3a3ffb642624b650b3dfe4cb6424f911a4a9ceefa6b1c149562ad4f43ce07",
+      "expected_output": "outputs/handoff/v20/i01-current-b-01-verdict/report.json"
+    },
+    "v20-i03-compact-b-01": {
+      "plan_sha256": "b57e73adc8d69d63da378ae55fec195172cfb55b3cf167c46952404b1cfbc5bb",
+      "expected_output": "outputs/handoff/v20/i03-compact-b-01-verdict/report.json"
+    }
+  },
+  "quality_rules": {
+    "I01": "current exact>=B03+10,train rollout>=B03+10,H50>=B03-2,no new execution errors",
+    "I03": "train100/H50 rollout noninferiority versus B03 and measured speedup on paired optimization attempts"
+  },
+  "G0_unchanged": {
+    "teacher_all_targets": 501,
+    "current_targets": 319,
+    "exact_percent_min": 95,
+    "train_rollout_min": 85
+  },
+  "missing_panel_policy": "INCOMPLETE;preserve partial predictions;no quality pass or long run"
+}

@@ -1,0 +1,76 @@
+{
+  "time": "2026-11-16T18:23:53.000726+07:00",
+  "job": "v27b-s82-p50-p0-01",
+  "scope": "diagnostic only; full parity remains pending",
+  "all_log_lines_read": 757,
+  "json_events": 437,
+  "non_json_lines": 320,
+  "hard_timeouts": [
+    {
+      "id": "public_0187",
+      "stop_reason": "hard_timeout",
+      "elapsed_seconds": 49.11821076199976
+    },
+    {
+      "id": "public_0199",
+      "stop_reason": "hard_timeout",
+      "elapsed_seconds": 49.14283024500037
+    },
+    {
+      "id": "public_0252",
+      "stop_reason": "hard_timeout",
+      "elapsed_seconds": 49.120436238000366
+    },
+    {
+      "id": "public_0287",
+      "stop_reason": "hard_timeout",
+      "elapsed_seconds": 49.119159324000066
+    }
+  ],
+  "worker_restart_events": [
+    {
+      "worker_restart": 1,
+      "limit": 3
+    },
+    {
+      "worker_restart": 2,
+      "limit": 3
+    },
+    {
+      "worker_restart": 3,
+      "limit": 3
+    }
+  ],
+  "model_start_error_counts": {
+    "{'model_start_error': 'RuntimeError', 'worker_starts': 4}": 56
+  },
+  "trace_stop_reason_counts": {
+    "final_text": 226,
+    "ask_missing_info": 29,
+    "max_steps": 2,
+    "hard_timeout": 4,
+    "model_unavailable": 56
+  },
+  "model_unavailable": 56,
+  "model_unavailable_first": "public_0288",
+  "model_unavailable_last": "public_0351",
+  "identical": 262,
+  "differences": 55,
+  "differences_in_lost_tail": 53,
+  "differences_outside_lost_tail": [
+    {
+      "index": 168,
+      "id": "public_0187",
+      "tool_calls_equal": false,
+      "state_hash_equal": false
+    },
+    {
+      "index": 180,
+      "id": "public_0199",
+      "tool_calls_equal": false,
+      "state_hash_equal": true
+    }
+  ],
+  "collection_sha256": "5f0292261b3929821327ab6dad6c853b4ac6ba4fd0a686e6b64bb32cb6569a73",
+  "raw_checker_sha256": "edd4192a8ea8b80ddd5ade03da9c59d1a622373a33f2ef47a677da54fc2e8aae"
+}

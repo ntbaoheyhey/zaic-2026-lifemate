@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-11T04:44:23.577757+07:00",
+  "decision": "This can change eligibility of the running single wording-schema retry.",
+  "job": "v20-g2-wording-intent-02",
+  "account": "acc7",
+  "fixed_slots": 50,
+  "local_request": "outputs/handoff/v20/g2-wording-intent-02/requests.json",
+  "request_sha256": "8709f33e602aad51140216ae0a3b84c6a2aac335b07462c1569f20d36db66d83",
+  "preflight": "outputs/handoff/v20/g2-wording-intent-02/preflight.json",
+  "remote_provenance": "outputs/kaggle/v20-g2-wording-intent-02/collected/input-provenance.json",
+  "collector": "work/v20/collect.py --job v20-g2-wording-intent-02",
+  "score": "scripts/v20_wording.py collect --requests outputs/handoff/v20/g2-wording-intent-02/requests.json --attempts outputs/kaggle/v20-g2-wording-intent-02/collected/pilot/attempts.jsonl --output outputs/handoff/v20/g2-wording-intent-02-verdict",
+  "fixed_gate": "exact locks and hash-selected manual>=18/20;exclude known bad;otherwisequarantine",
+  "guard": "Only after terminal status and no existing collection receipt;download no weights;compare every pinned file before scoring.",
+  "retry_exhausted_after_this_job": true
+}

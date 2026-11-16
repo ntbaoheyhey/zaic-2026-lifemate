@@ -1,0 +1,7 @@
+{"time": "2026-11-16T11:50:20.402264+07:00", "status": "BUILDING_SEALED_c720", "source_commit": "f616445c4b17ac671406813d2f2d62c985e3b3f4", "release_sha256": "f7cae88c038108b4d7fc8dccb78aace882f8f90743eede9852dd9b836536f46c", "runtime_image_id": "sha256:57026284cce1d65140fb02e8bbf617a11bfd592c7031fc90244e9768f0ffca64", "image_tag": "lifemate:v27-g1d-c720-vk2-final", "seal_checker_sha256": "03a486ec84a476f1a473c3a53ac2b80ffed6741a1442255e08071b934e667eb0", "free_gib_before_build": 116.86233520507812, "uploadable": false}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/build-c720-v279.py", line 56, in <module>
+    subprocess.run(['docker', 'build', '--platform', 'linux/amd64', '--pull=false',
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['docker', 'build', '--platform', 'linux/amd64', '--pull=false', '--build-arg', 'RUNTIME_IMAGE=lifemate-runtime:v21-qwen3-2507', '--tag', 'lifemate:v27-g1d-c720-vk2-final', '/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-g1d-c720/context-v279']' returned non-zero exit status 130.

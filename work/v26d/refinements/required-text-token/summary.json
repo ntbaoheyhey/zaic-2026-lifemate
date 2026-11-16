@@ -1,0 +1,58 @@
+{
+  "time": "2026-11-15T05:23:54.365284+07:00",
+  "status": "CPU_PROTOTYPE_ONLY",
+  "proposal": "When the empty-query fallback would empty a required free-text argument, retain its single longest non-filler token instead. Keep optional free-text empty fallback, travel rules, native messages and budgets unchanged. Skip duplicate or still-empty required-text candidates.",
+  "basis": "The unmodified kit rejects empty required strings, while the original two-token query can remain too restrictive. Generic per-schema token fallback only.",
+  "original_controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "prototype_implementation": "Ephemeral recovery_candidates override in the existing replay harness; no production or ToolEnv edits.",
+  "baseline": {
+    "mode": "offline-read-recovery-replay",
+    "samples": 634,
+    "candidate_samples": 49,
+    "fires_on_samples": 34,
+    "nonempty_recovery_samples": 26,
+    "median_nonempty_list_length": 5.0,
+    "schema_blocked_attempts": 29,
+    "prefix_result_mismatches": [],
+    "details_sha256": "359a74c619e0d659ec5d44d890f1301738642797bd9d5c750b08218840b890d1",
+    "no_model_loaded": true,
+    "direct_environment_reads": false,
+    "new_controller_writes": 0,
+    "scope": "Diagnostic on stored F4-final generations. Each eligible original prefix is replayed in a fresh ToolEnv; added calls are read-only. No counterfactual model response or public score is inferred."
+  },
+  "candidate": {
+    "mode": "offline-read-recovery-replay",
+    "samples": 634,
+    "candidate_samples": 49,
+    "fires_on_samples": 38,
+    "nonempty_recovery_samples": 28,
+    "median_nonempty_list_length": 4.5,
+    "schema_blocked_attempts": 17,
+    "prefix_result_mismatches": [],
+    "details_sha256": "eebe8141f070192a588c71adc6927115010a7d54a8ee2538db59246c7ca5332d",
+    "no_model_loaded": true,
+    "direct_environment_reads": false,
+    "new_controller_writes": 0,
+    "scope": "Diagnostic on stored F4-final generations. Each eligible original prefix is replayed in a fresh ToolEnv; added calls are read-only. No counterfactual model response or public score is inferred."
+  },
+  "single_token_attempts": 11,
+  "single_token_executed": 11,
+  "single_token_nonempty": 2,
+  "single_token_schema_rejected": 0,
+  "single_token_nonempty_list_lengths": [
+    [
+      1
+    ],
+    [
+      3
+    ]
+  ],
+  "schema_bypass": false,
+  "direct_environment_reads": false,
+  "new_controller_writes": 0,
+  "model_loaded": false,
+  "source_code_changed": false,
+  "GPU_jobs_started": 0,
+  "source_traces": "Original retained F4-final public traces, both shards. Analysis only; no public strings or derived rows enter training.",
+  "scope": "Read recovery feasibility only. No generated response, A152 effect, timing improvement or public-score gain is inferred."
+}

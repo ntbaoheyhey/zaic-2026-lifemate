@@ -1,0 +1,69 @@
+{
+  "image": "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb",
+  "data_root": "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-mini",
+  "result_dir": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5-preseal-result",
+  "available_splits": [
+    "private_test"
+  ],
+  "selected_split": "private_test",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-mini:/data:ro",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5-preseal-result:/result",
+    "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb",
+    "/bin/bash",
+    "/code/predict.sh"
+  ],
+  "exit_code": 0,
+  "seconds": 1.4,
+  "container_log": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5-preseal-result.container.log",
+  "input": 3,
+  "lines": 3,
+  "filled_by_safety_net": 3,
+  "errors": [],
+  "verdict": "PASS"
+}
+{"check": "K5", "status": "PRESEAL_SHELL_FALLBACK_PASS", "image_id": "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb", "sealed": false, "final_image_K5_still_required": true}
+{
+  "image": "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb",
+  "data_root": "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-public-mini",
+  "result_dir": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5b-preseal-result",
+  "available_splits": [
+    "private_test",
+    "public_test"
+  ],
+  "selected_split": "private_test",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/work/v27/k5-private-public-mini:/data:ro",
+    "-v",
+    "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5b-preseal-result:/result",
+    "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb",
+    "/bin/bash",
+    "/code/predict.sh"
+  ],
+  "exit_code": 0,
+  "seconds": 1.2,
+  "container_log": "/Users/bao/Documents/ChatGPT/zaic/outputs/release/v27-s3/staging-build-v278/k5b-preseal-result.container.log",
+  "input": 3,
+  "lines": 3,
+  "filled_by_safety_net": 3,
+  "errors": [],
+  "verdict": "PASS"
+}
+{"check": "K5b", "status": "PRESEAL_SHELL_FALLBACK_PASS", "image_id": "sha256:86865bc6c4dc42f1a7c3da9e729efb9f207bd8c212dc9b64dabaf863072f2fcb", "sealed": false, "final_image_K5_still_required": true}

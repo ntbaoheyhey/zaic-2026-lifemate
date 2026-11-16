@@ -1,0 +1,115 @@
+{
+  "time": "2026-11-12T06:52:09.143140+07:00",
+  "status": "FAIL_MANUAL_SEMANTIC_PRESERVATION",
+  "manual_pass": 10,
+  "manual_total": 20,
+  "required_pass": 18,
+  "screen_eligible": 127,
+  "fixed_selected_sources": 64,
+  "all_candidate_rows_quarantined": true,
+  "accepted_training_rows": 0,
+  "new_gpu_hours": 0,
+  "reviews": [
+    {
+      "id": "train_0562",
+      "accepted": false,
+      "reason": "Album intent/title substantially corrupted; an unchanged no-call label does not prove semantic preservation."
+    },
+    {
+      "id": "train_0688",
+      "accepted": false,
+      "reason": "Added appointment cue makes immediate versus scheduled action ambiguous."
+    },
+    {
+      "id": "train_0755",
+      "accepted": false,
+      "reason": "Historical newer-period selection changes to a past-period statement; all-turn labels are no longer unambiguous."
+    },
+    {
+      "id": "train_0622",
+      "accepted": false,
+      "reason": "Historical trial/prototype conclusion is corrupted and is needed by the requested note."
+    },
+    {
+      "id": "train_1405",
+      "accepted": false,
+      "reason": "Spoken quantity2300 and cable/metre information disappear despite unchanged digit-only checks."
+    },
+    {
+      "id": "train_1195",
+      "accepted": true,
+      "reason": "TV/tivi orthographic variation; conditional temperature and both device actions retained."
+    },
+    {
+      "id": "train_1259",
+      "accepted": false,
+      "reason": "Historical drink order and spoken thermostat number are corrupted; all-turn supervision would teach unsupported targets."
+    },
+    {
+      "id": "train_0783",
+      "accepted": false,
+      "reason": "Historical course title and opening-date request are materially corrupted."
+    },
+    {
+      "id": "train_0616",
+      "accepted": true,
+      "reason": "Minor pronoun/station recognition noise; named station,destination and reserve-then-route intent retained."
+    },
+    {
+      "id": "train_0740",
+      "accepted": true,
+      "reason": "Cancellation/no-flight intent remains explicit despite connective noise."
+    },
+    {
+      "id": "train_0508",
+      "accepted": true,
+      "reason": "Named subscription cancellation and draft-only email remain inferable; explicit self-send instruction retained."
+    },
+    {
+      "id": "train_1579",
+      "accepted": true,
+      "reason": "QR/wallet renewal intent and named merchant preserved; minor renewal phrase noise."
+    },
+    {
+      "id": "train_1155",
+      "accepted": false,
+      "reason": "Historical named-contact messaging request becomes a library/reminder-like request; historical action target is not supported."
+    },
+    {
+      "id": "train_0359",
+      "accepted": false,
+      "reason": "Historical wallet-balance request loses its wallet referent."
+    },
+    {
+      "id": "train_0711",
+      "accepted": true,
+      "reason": "First-aid podcast search and two-episode ambiguity remain; later queue request unchanged."
+    },
+    {
+      "id": "train_0899",
+      "accepted": false,
+      "reason": "Historical baby-seat requirement disappears,removing a material bike-selection constraint."
+    },
+    {
+      "id": "train_0710",
+      "accepted": true,
+      "reason": "Contact disambiguation retained; spoken email at-sign near-homophone remains recoverable in explicit email context."
+    },
+    {
+      "id": "train_0112",
+      "accepted": true,
+      "reason": "Internet bill payment context,wallet and bank fallback remain explicit despite first-verb noise."
+    },
+    {
+      "id": "train_0016",
+      "accepted": true,
+      "reason": "Weather branch,two-hour postponement and mother SMS retained; football near-homophone can be grounded by event list."
+    },
+    {
+      "id": "train_0477",
+      "accepted": true,
+      "reason": "Vitamin reminder time and walking duration retained; additive request remains inferable."
+    }
+  ],
+  "limitation": "Textual screening misses spoken-number loss and corrupted historical references;current-action-only labels would not repair all-turn targets. No weaker filter or replacement audit is authorized by this result."
+}

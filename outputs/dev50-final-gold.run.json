@@ -1,0 +1,52 @@
+{
+  "mode": "gold-transcript-train-diagnostic",
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/splits.json",
+    "partition": "dev",
+    "limit": 50,
+    "output": "outputs/dev50-final-gold.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "model": "/Users/bao/Documents/ChatGPT/zaic/models/qwen3.5-4b-4bit",
+    "transcripts": null,
+    "asr_model": null,
+    "asr_language": "Vietnamese",
+    "asr_backend": "mlx",
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "commit": "efdfe973b59df892bbb26b264f01f369cba08d7a",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "agent.py": "d729c2c532310e6d7f4cce2d26d89b32f53e69675d4cdfd93b9c72d353e7976b",
+    "asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "backends.py": "6bb687c7dc5b0938e8d374fa282147f95d46ac52c5d8c4b2986ced14f547d235",
+    "cli.py": "7973ad5bfd2bd9e9c6b65b2d31f294cfa5c30db5936ad8199eb1c38df86c8be6",
+    "data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "pipeline.py": "fc6c556f3c111b55ae4dc5219a4afeebc20362c31fb5b97c0a9aba059a805db7"
+  },
+  "model_load_seconds": 3.134,
+  "asr_load_seconds": 0.0,
+  "models": {
+    "llm": {
+      "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "directory": "qwen3.5-4b-4bit",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_parameter_count": 4659865088,
+      "license": "Apache-2.0 (upstream Qwen model)"
+    },
+    "asr": {},
+    "declared_parameters": 4659865088,
+    "status": "declared manifest check; not an independent tensor audit"
+  },
+  "samples": 50,
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "deadline_note": "live-audio timing includes all user-history ASR; model load separate; cooperative deadline, no hard GPU watchdog"
+}

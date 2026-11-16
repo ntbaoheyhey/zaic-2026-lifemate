@@ -1,0 +1,44 @@
+{
+  "time": "2026-11-16T03:58:33.826132+07:00",
+  "shipping_qualification": {
+    "S3": {
+      "verdict": "NO-GO",
+      "p50_identical": 580,
+      "p30_unexpected": 58,
+      "notebook_identical": 316,
+      "timeouts_at_50s": 5,
+      "T4_over_27_5s": 60,
+      "timing_ship_gate_pass": false,
+      "checker": "outputs/handoff/v22/C/v27C-S3-full-parity-v278.json",
+      "checker_sha256": "cdceab61a03d815c7a340f0e38aaa99286cfdfafda8890cbf9545f27af79323f",
+      "diagnosis": "outputs/handoff/v22/C/v27C-selected-S3-diagnosis-v279.json",
+      "diagnosis_sha256": "a90312280e7cfc8bc1db406531ad3fa3f4d4bf5885e5eda3cc01d3a921cfca51"
+    },
+    "S2": {
+      "verdict": "GO",
+      "p50_identical": 634,
+      "p30_unexpected": 0,
+      "notebook_identical": 317,
+      "timeouts_at_50s": 0,
+      "T4_over_27_5s": 48,
+      "timing_ship_gate_pass": true,
+      "checker": "outputs/handoff/v22/C/v27C-S2-full-parity-v278.json",
+      "checker_sha256": "6ab3ce6f63d350abca0fe95e9c591aca0612823a82391e009e49212d315c98f6",
+      "seal_checker": "outputs/handoff/v22/C/v27C-S2-seal-v279.json",
+      "seal_checker_sha256": "359909e5dfbb109a2f1f34c9b91496142bf38c03d89d039c7e37f5b178ffeebd",
+      "release_sha256": "56e942e86c65597d7c17524eab9db64bb7ff8adca94e32c7541d6d0a83abe37c",
+      "stage": "BUILDING",
+      "C4_GO": false,
+      "uploadable": false
+    }
+  },
+  "disk_free_gib": 94.0482292175293,
+  "final_llm_selected": false,
+  "B_files_changed": false,
+  "image_approved": false,
+  "interface_sha256": {
+    "A2LB.json": "0d210bee93f54bebae3886697d5d258b659e53e293ae6f384bfcb83638adacb7",
+    "A2B.json": "6de57d56e37293839b820753d86472e1750e579b61d72076b9adfcd46eec9f9a",
+    "V27-NOW.md": "baac4a47d99a2a21304c989a4aa1b7b8e60009fb33cd9f97126b5c434f68aa19"
+  }
+}

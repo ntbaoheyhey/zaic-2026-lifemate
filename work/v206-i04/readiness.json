@@ -1,0 +1,21 @@
+{
+  "time": "2026-11-11T11:00:35.569073+07:00",
+  "job": "v20-i04-ddp-b-01",
+  "cpu_bootstrap_pass": true,
+  "real_torch_gradient_parity": "two variable-length rows and odd-tail masking match serial mean",
+  "parity_log": ".worktrees/train/work/v206-ddp-parity.log",
+  "same_100_source_messages": true,
+  "all_501_teacher_targets": true,
+  "fixed_g0_gate": "95% exact and85 train rollout",
+  "gpu_quality_measured": false,
+  "code_commit_pending_tests": false,
+  "code_commit": "de74fb2",
+  "full_unittest": {
+    "tests": 1646,
+    "skipped": 33,
+    "status": "PASS",
+    "evidence": ".worktrees/train/work/v206-ddp-full-tests-correct-env.log"
+  },
+  "ruff": "PASS",
+  "worker_preflight": "kaggle/jobs/v20-i04-ddp-b-01/worker-cpu-preflight.json"
+}

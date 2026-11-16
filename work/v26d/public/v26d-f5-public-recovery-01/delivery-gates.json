@@ -1,0 +1,83 @@
+{
+  "pass": false,
+  "gates": {
+    "C_rule_GO": true,
+    "timeouts_at_50_zero": false,
+    "T4_slow_increase_at_most_10": false,
+    "A152_drop_at_most_1": true
+  },
+  "A152_delta": 0.4784688995215163,
+  "T4_over27_5_delta": 12,
+  "required_recovery_cap_if_slow_gate_fails": 1,
+  "controller_review": {
+    "path": "outputs/handoff/v22/C/v26D-D1-independent-review.json",
+    "sha256": "9782d492b734515aaec688dfde388ffca230c6f2c429bd209956b2f972365570",
+    "review": {
+      "time": "2026-11-15T01:21:05.234126+07:00",
+      "status": "GO",
+      "stage": "D1",
+      "commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+      "base_commit": "21628bbea29364dd88da0fba12cfa8e0f5642cef",
+      "diff_sha256": "2a1735608b00e2bf0834e34f1d0890e61fa22651928ddcd54a0062c580fed825",
+      "reviewer": "C",
+      "scope": "Exact D1 commit, C2 rule gates only; frozen-controller re-review remains due Sunday 21:30 VN. No GPU timing, public-score or Docker approval is claimed.",
+      "checks": {
+        "public_specific_rules": "PASS: manual inspection of all changed production rules; 747 added string constants scanned against available public ASR and all634 public environments, zero five-gram matches. Technical tool/schema names and generic language words only.",
+        "tool_type_schema_only": "PASS: catalog read kind, installed tool names, parameter properties, actual tool results and visible clock; no sample IDs, public entity values or hidden-state reads.",
+        "never_emits_write": "PASS: every automatic candidate retains a read tool or selects an installed schema-declared stock read; ordinary model writes remain model outputs.",
+        "all_off_parity": "PASS: independently replayed both F4-final shards,634/634 byte-identical predictions, prompts and traces; all634 match retained predictions under recorded generations and a fixed clock.",
+        "limits": "PASS: at most two candidate reads per original call, max_recovery_calls validated as integer1..3, sample counter enforced with actual-call and deadline budgets; boundary tests pass."
+      },
+      "validation": {
+        "targeted_unittest": "PASS",
+        "tests": 53,
+        "modules": [
+          "test_grounding_controller",
+          "test_native_agent",
+          "test_submission_entrypoint"
+        ],
+        "ruff": "PASS on all7 changed Python files",
+        "snapshot": "work/c-analysis/v26D-453ae9f1",
+        "no_model_loaded": true
+      },
+      "evidence": [
+        {
+          "path": "outputs/handoff/v22/C/analysis-public/v26D-independent-off-p0.json",
+          "sha256": "2a509b7c042d45e920f90104c26b842b05e5c6d918a64077e3d2d3caa8e005c0"
+        },
+        {
+          "path": "outputs/handoff/v22/C/analysis-public/v26D-independent-off-p1.json",
+          "sha256": "27d2b63868b34a02ef01daa0a32329596f245347bd114f7074eb6003a35050b9"
+        },
+        {
+          "path": "outputs/handoff/v22/C/analysis-public/v26D-literal-scan.json",
+          "sha256": "31723148d9312a988a6d032cf58fb214e914c378d8e2b94fcb869cc66d9d1247"
+        },
+        {
+          "path": "outputs/handoff/v22/C/v26D-schema-independent.json",
+          "sha256": "caae4467d387fec706782475969e884a79815053668bd6c9120df7fb1ea32010"
+        }
+      ],
+      "schema_constraint": "Confirmed with unmodified ToolEnv.validate: flights.search and train_bus_tickets.search reject missing date; grocery.search rejects empty required query; contacts.search accepts an empty optional query. No schema bypass is permitted.",
+      "monitoring_advisory": "A recovery tool exception after its call is journaled sets fired=true but omits executed from that trace event. C0 currently rejects this non-watchdog call/trace mismatch; include an explicit journaled-call marker in a follow-up or coordinate a fail-closed C counter extension before such a file is measured. This is not a failed C2 rule gate.",
+      "freeze_review_due": "2026-11-15T21:30:00+07:00"
+    }
+  },
+  "measurement_binding": {
+    "public_job": "v26d-f5-public-recovery-01",
+    "candidate_job": "v26d-f5-a152-recovery-01",
+    "control_job": "v26d-f5-a152-off-01",
+    "public_plan_sha256": "e68fd2892d667570bab5835ad835117ef41115e9c5dc9f2746a72e5c9a22d396",
+    "candidate_collection_sha256": "ba5e285b8b2a1d3e3d664eee12e947044503e799b8b5cd515be18134fdb093f0",
+    "control_collection_sha256": "e975ae5c752da073f19235bbf5f82ac3f96ef85c8f2445e8eb129df2e98769b3",
+    "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+    "source_overlay_sha256": {
+      "src/lifemate/grounding_controller.py": "7e20bdb811500787d972e6699dd638734bb18b68580059e259d6fa36844e5bd2",
+      "src/lifemate/native_agent.py": "29abdb56da9d1edd0d5f14cef810017d7877c12f563969218311a90522ae935a",
+      "src/lifemate/pipeline.py": "709c883f1dd06e7b8581544d7b54c6b03094ed5da68c68f11584153b0fde9ecb",
+      "src/lifemate/cli.py": "5b21b037ef317a267277e897bc7d45c6a48e2a1873b5b9d5c85070d496ed8c78",
+      "scripts/submission_entrypoint.py": "9e96e91f0e1672b5909211e02c18828ceeb6f1934b8ec2791994af50c6a89198"
+    }
+  },
+  "kit_validator_pass": true
+}

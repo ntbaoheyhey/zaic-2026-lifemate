@@ -1,0 +1,1315 @@
+{
+  "label_free": true,
+  "samples": 634,
+  "counts": {
+    "empty_to_calls": 17,
+    "calls_to_empty": 0,
+    "both_empty": 45,
+    "calls_changed": 155
+  },
+  "arms": {
+    "a050": {
+      "empty": 62,
+      "calls": 1324,
+      "unseen_call_samples": 248,
+      "timeouts": 6,
+      "generation_budget_stop": 37,
+      "execution_errors": 0,
+      "recorded_generated_tokens": 57643
+    },
+    "a035": {
+      "empty": 45,
+      "calls": 1471,
+      "unseen_call_samples": 254,
+      "timeouts": 13,
+      "generation_budget_stop": 51,
+      "execution_errors": 0,
+      "recorded_generated_tokens": 65496
+    }
+  },
+  "unseen_tool_sample_counts": {
+    "a050": {
+      "public_transit.find_routes": 14,
+      "recipes.search": 19,
+      "event_tickets.book": 18,
+      "event_tickets.search": 20,
+      "ecommerce.request_return": 16,
+      "train_bus_tickets.book": 15,
+      "grocery.add_to_cart": 12,
+      "grocery.search": 19,
+      "translator.translate": 9,
+      "pantry.consume": 16,
+      "pantry.list_items": 18,
+      "train_bus_tickets.search": 16,
+      "ecommerce.add_to_cart": 7,
+      "ecommerce.checkout": 1,
+      "habit_tracker.log": 8,
+      "parking.reserve": 14,
+      "parking.find": 13,
+      "ecommerce.order_status": 15,
+      "ecommerce.search": 7,
+      "habit_tracker.list_habits": 7,
+      "public_transit.next_departures": 9,
+      "recipes.get": 9,
+      "train_bus_tickets.my_bookings": 9,
+      "train_bus_tickets.cancel": 8,
+      "stocks.get_quote": 12,
+      "stocks.get_portfolio": 10,
+      "recipes.save": 8,
+      "stocks.set_price_alert": 9,
+      "stocks.place_order": 5,
+      "parking.list_sessions": 9,
+      "public_transit.topup_card": 8,
+      "ecommerce.cancel_order": 4,
+      "parking.end_session": 6,
+      "grocery.checkout": 5
+    },
+    "a035": {
+      "public_transit.find_routes": 14,
+      "recipes.search": 19,
+      "event_tickets.book": 22,
+      "event_tickets.search": 20,
+      "ecommerce.request_return": 16,
+      "train_bus_tickets.book": 16,
+      "grocery.add_to_cart": 12,
+      "grocery.search": 19,
+      "translator.translate": 9,
+      "pantry.consume": 17,
+      "pantry.list_items": 18,
+      "train_bus_tickets.search": 21,
+      "ecommerce.add_to_cart": 8,
+      "ecommerce.checkout": 1,
+      "habit_tracker.log": 8,
+      "parking.reserve": 15,
+      "parking.find": 13,
+      "ecommerce.order_status": 15,
+      "ecommerce.search": 7,
+      "habit_tracker.list_habits": 7,
+      "public_transit.next_departures": 11,
+      "recipes.get": 9,
+      "train_bus_tickets.my_bookings": 9,
+      "train_bus_tickets.cancel": 9,
+      "stocks.get_quote": 13,
+      "stocks.get_portfolio": 10,
+      "recipes.save": 8,
+      "stocks.set_price_alert": 11,
+      "stocks.place_order": 7,
+      "parking.list_sessions": 9,
+      "parking.end_session": 9,
+      "public_transit.topup_card": 8,
+      "ecommerce.cancel_order": 4,
+      "grocery.checkout": 5
+    }
+  },
+  "timeout_installed_app_exposure": {
+    "a050": {
+      "flights": 3,
+      "alarm": 5,
+      "contacts": 4,
+      "chat_ott": 2,
+      "sms": 4,
+      "ewallet": 2,
+      "gold_price": 4,
+      "smart_home": 3,
+      "calendar": 4,
+      "weather": 3,
+      "tv": 2,
+      "reminders": 5,
+      "food_delivery": 6,
+      "banking": 3,
+      "music": 3,
+      "phone": 2,
+      "ride_hailing": 3,
+      "recipes": 1,
+      "grocery": 1,
+      "shopping_list": 1,
+      "pantry": 1,
+      "notes": 2,
+      "parking": 1,
+      "stocks": 1,
+      "tasks": 1,
+      "habit_tracker": 1
+    },
+    "a035": {
+      "flights": 4,
+      "alarm": 6,
+      "contacts": 6,
+      "chat_ott": 7,
+      "sms": 4,
+      "ewallet": 4,
+      "gold_price": 3,
+      "smart_home": 5,
+      "calendar": 11,
+      "weather": 7,
+      "tv": 3,
+      "reminders": 9,
+      "food_delivery": 8,
+      "banking": 7,
+      "music": 7,
+      "ride_hailing": 9,
+      "fuel_price": 4,
+      "phone": 4,
+      "train_bus_tickets": 2,
+      "notes": 3,
+      "tasks": 5,
+      "email": 3,
+      "maps": 5,
+      "parking": 4,
+      "public_transit": 3,
+      "recipes": 1,
+      "grocery": 1,
+      "shopping_list": 1,
+      "pantry": 1,
+      "habit_tracker": 1,
+      "ecommerce": 1
+    }
+  },
+  "changed_samples": [
+    {
+      "id": "public_0016",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0019",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0021",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0022",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0023",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0026",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0027",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0028",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0034",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0036",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0050",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0051",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0055",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0064",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0067",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0072",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0073",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0076",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0077",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0078",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0083",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0092",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0094",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0096",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0105",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0112",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0117",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0118",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0125",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0126",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0128",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0130",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0133",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0147",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0149",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0152",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0153",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0155",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0168",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0171",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0173",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0174",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0178",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0183",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0187",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0196",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0209",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0212",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0213",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0216",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "pantry.consume"
+      ],
+      "removed_unseen_tools": [
+        "recipes.search"
+      ]
+    },
+    {
+      "id": "public_0217",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0228",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0238",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0239",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0245",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "train_bus_tickets.search"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0251",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0252",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0262",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "event_tickets.book"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0266",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "public_transit.next_departures"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0267",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0270",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0278",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0287",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0289",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0302",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0308",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0312",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0326",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0331",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0332",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0335",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0340",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": [
+        "train_bus_tickets.book"
+      ]
+    },
+    {
+      "id": "public_0351",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0356",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0360",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0362",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0367",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0373",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0388",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0390",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0391",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0398",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0399",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0405",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0416",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0421",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0423",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "event_tickets.book"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0429",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "stocks.set_price_alert"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0430",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0431",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0435",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0436",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "stocks.place_order"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0442",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0444",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0451",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "parking.end_session"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0455",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "public_transit.next_departures"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0456",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0457",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0459",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "stocks.place_order"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0463",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0464",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0471",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0473",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0476",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0477",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0484",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0489",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0492",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "train_bus_tickets.book"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0494",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0495",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0497",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "stocks.get_quote"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0505",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0506",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0508",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0510",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0512",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0513",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "stocks.set_price_alert"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0525",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0529",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0532",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0533",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0534",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0538",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "train_bus_tickets.search"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0546",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0549",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0553",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0557",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "train_bus_tickets.search"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0558",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0563",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0564",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "parking.reserve"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0567",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0570",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0571",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0572",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0575",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "event_tickets.book"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0576",
+      "empty_before": true,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0577",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0578",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0579",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "train_bus_tickets.cancel",
+        "train_bus_tickets.search"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0591",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "event_tickets.book"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0606",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0609",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "parking.end_session"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0610",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "train_bus_tickets.book",
+        "train_bus_tickets.search"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0620",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0627",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0633",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0643",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0644",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0652",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "parking.end_session"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0660",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0663",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0669",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "recipes.search"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0681",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0682",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [
+        "ecommerce.add_to_cart"
+      ],
+      "removed_unseen_tools": []
+    },
+    {
+      "id": "public_0695",
+      "empty_before": false,
+      "empty_after": false,
+      "new_unseen_tools": [],
+      "removed_unseen_tools": []
+    }
+  ],
+  "provenance": {
+    "outputs/submissions/v18-w1-a050-01/predictions.jsonl": "a829c24e2539843a0581a2e3a8b1ea44089f5ca717e711df3d1e858b5e1566d8",
+    "outputs/submissions/v18-w1-a050-01/predictions.traces.jsonl": "c01e4202e3a358c05ebe00d3b7b8f39f5f3987b338572bb623497db76adfe331",
+    "outputs/submissions/v18-w1-a035-01/predictions.jsonl": "d2996efd720d4fc35a76b1ce64b255d097184b6537a200e61aec7b9b1a6ccdce",
+    "outputs/submissions/v18-w1-a035-01/predictions.traces.jsonl": "861ce05df42341a92911fde25910902ed44871974a69ad9f2f356e874d98d523"
+  },
+  "limitations": "Calls and tokens are descriptive, not correctness. Timeout traces may omit generated tokens. Installed app exposure is nonexclusive and does not assign timeout causation. No per-ID tuning, training or demos."
+}

@@ -1,0 +1,30 @@
+test_registered_specs_and_refusals (test_runtime.Contract.test_registered_specs_and_refusals) ... ok
+test_attach_adapter_checks_both_parents_and_keeps_i10_cache (test_runtime.Numerical.test_attach_adapter_checks_both_parents_and_keeps_i10_cache) ... /Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps/peft/tuners/tuners_utils.py:693: UserWarning: Model with `tie_word_embeddings=True` and the tied_target_modules=['lm_head'] are part of the adapter. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. See for example https://github.com/huggingface/peft/issues/2018.
+  warnings.warn(
+/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps/peft/utils/save_and_load.py:270: UserWarning: Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.
+  warnings.warn("Setting `save_embedding_layers` to `True` as embedding layers found in `target_modules`.")
+/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps/peft/tuners/tuners_utils.py:693: UserWarning: Model with `tie_word_embeddings=True` and the tied_target_modules=['lm_head', 'lm_head'] are part of the adapter. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. See for example https://github.com/huggingface/peft/issues/2018.
+  warnings.warn(
+/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps/peft/tuners/tuners_utils.py:693: UserWarning: Model with `tie_word_embeddings=True` and the tied_target_modules=['lm_head', 'lm_head', 'lm_head'] are part of the adapter. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. See for example https://github.com/huggingface/peft/issues/2018.
+  warnings.warn(
+/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps/peft/tuners/tuners_utils.py:693: UserWarning: Model with `tie_word_embeddings=True` and the tied_target_modules=['lm_head', 'lm_head', 'lm_head', 'lm_head'] are part of the adapter. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. See for example https://github.com/huggingface/peft/issues/2018.
+  warnings.warn(
+/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test-deps/peft/tuners/tuners_utils.py:693: UserWarning: Model with `tie_word_embeddings=True` and the tied_target_modules=['lm_head', 'lm_head', 'lm_head', 'lm_head', 'lm_head'] are part of the adapter. This can lead to complications, for example when merging the adapter or converting your model to formats other than safetensors. See for example https://github.com/huggingface/peft/issues/2018.
+  warnings.warn(
+ok
+test_matches_full_merged_average_including_logits_and_bounded_chunks (test_runtime.Numerical.test_matches_full_merged_average_including_logits_and_bounded_chunks) ... FAIL
+test_module_mismatch_fails_before_changing_base_weights (test_runtime.Numerical.test_module_mismatch_fails_before_changing_base_weights) ... ok
+
+======================================================================
+FAIL: test_matches_full_merged_average_including_logits_and_bounded_chunks (test_runtime.Numerical.test_matches_full_merged_average_including_logits_and_bounded_chunks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/v281/test_runtime.py", line 25, in test_matches_full_merged_average_including_logits_and_bounded_chunks
+    for name,p in actual.named_parameters():self.assertTrue(torch.equal(p,dict(expected.named_parameters())[name]),(n,budget,name))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : (2, 7, 'model.layers.0.self_attn.q_proj.weight')
+
+----------------------------------------------------------------------
+Ran 4 tests in 67.920s
+
+FAILED (failures=1)

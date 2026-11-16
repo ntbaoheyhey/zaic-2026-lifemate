@@ -1,0 +1,15 @@
+# SHIP-NOW — v14 — S0 integration and controls
+- Updated: 2026-11-07T10:55:56+07:00.
+- Scope: SHIP in main repo, codex/lifemate-autopilot; v14 supersedes v13.
+- Read v14, anti-context rules, shared BOARD/INBOX and open claims.
+- S0 active: fetched origin/codex/lifemate-train at a37b591; conflicts resolved; full-data unittest running.
+- BEST unchanged: main200 + MMR + ASR2; A152 30.557644, 2 timeouts, 16 empty.
+- H150/T100 controls need exact-config audit; do not substitute E5 controls.
+- Legacy T053 acc7 recorded running; observe terminal only, never use its result.
+- acc5 external plannerfit claim preserved; no Mac lock and no SHIP model job.
+- Disk: 361.0 GiB, floor 60 GiB.
+- Old ENG/ARCH hourly schedules paused; one SHIP hourly schedule ACTIVE.
+- Preserve unrelated dirty ENG/HANDOFF files and existing untracked files.
+- Next: finish full-data tests, commit S0 integration, implement shared S1 panel runner.
+- Research Q1/Q2 required before S3; initial source inventory pending.
+- FIX active on F1; coordinated Mac use for subsequent F2.
