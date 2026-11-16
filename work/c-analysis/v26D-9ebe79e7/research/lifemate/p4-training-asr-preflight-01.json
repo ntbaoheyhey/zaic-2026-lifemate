@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-02T13:40:07+07:00",
+  "kind": "P4 resumable train-ASR implementation and metadata preflight; no ASR inference",
+  "source_samples": 1080,
+  "unique_audio_files": 3516,
+  "audio_sha256_checked": 3516,
+  "original_split_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "model_revision": "89e96d92ba34aca20b3e29fb10cc284097d1219f",
+  "tests": {
+    "suite": 162,
+    "skipped": 0,
+    "ruff": "pass",
+    "format": "pass",
+    "resume_interruption": true,
+    "provenance_mismatch_rejected": true,
+    "orphan_and_duplicate_rejected": true,
+    "completed_resume_without_model_load": true
+  },
+  "source_sha256": {
+    "scripts/transcribe_training.py": "ef55d20359a7256341869a8555b44c565086b7a47934ae0bdd2e4d84507d5007",
+    "tests/test_training_asr.py": "c9d12d8cf8731aeb1cdfb90c3d17d3f278eeaa6e0fdf2a52e09a19f1eb864517"
+  },
+  "g3_passed": false
+}

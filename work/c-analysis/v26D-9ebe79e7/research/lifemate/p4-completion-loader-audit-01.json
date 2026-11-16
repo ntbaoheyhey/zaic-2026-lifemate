@@ -1,0 +1,36 @@
+{
+  "kind": "Original-train CPU token/mask audit, no inference/training",
+  "max_seq_length": 8192,
+  "splits": {
+    "baseline-train": {
+      "original_examples": 3370,
+      "kept": 3370,
+      "dropped_long": 0,
+      "completion_target_tokens": 77520,
+      "source_sha256": "cdc2d5c88348a162650282c138e9dbc01971d3614795bd8d39c1d6e99c069523"
+    },
+    "baseline-train-heldout": {
+      "original_examples": 182,
+      "kept": 182,
+      "dropped_long": 0,
+      "completion_target_tokens": 4344,
+      "source_sha256": "603f321f791bf516a2701d3943c6ba9e7c581873695332da13e647dc548d5ab0"
+    },
+    "native-train": {
+      "original_examples": 3370,
+      "kept": 3233,
+      "dropped_long": 137,
+      "completion_target_tokens": 93606,
+      "source_sha256": "8b2b9059bb4c23d970fc73e1a816b2e24393a3152ebe6444945a91af2d41d719"
+    },
+    "native-train-heldout": {
+      "original_examples": 182,
+      "kept": 158,
+      "dropped_long": 24,
+      "completion_target_tokens": 4627,
+      "source_sha256": "69d4bb74077d17716ac0bc24261a4ee97dcb2575e9d99f70ad5b2a2da551426e"
+    }
+  },
+  "tokenizer_sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+  "loader_sha256": "41513dd2227f183b7513642f9143ee8f29c26316f8930023af24ffaaf1b0201b"
+}

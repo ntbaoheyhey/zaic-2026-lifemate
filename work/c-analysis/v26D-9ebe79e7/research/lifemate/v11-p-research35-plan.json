@@ -1,0 +1,16 @@
+{
+  "id": "P11-Research35",
+  "created_at": "2026-11-05T14:56:51+07:00",
+  "question": "Does frozen MMR candidate reranking add material CPU overhead relative to current quota before spending a 30s Kaggle watchdog budget?",
+  "measured_trigger": "Complete gold MMR +9.248 points; current BEST has3T4timeouts. MMR reranks top32 using repeated cosine calculations; audio screen still running, no partialscore.",
+  "source": {
+    "url": "https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf",
+    "authors": "Jaime Carbonell and Jade Goldstein",
+    "year": 1998,
+    "quote": "a linear combination of both criteria is optimized",
+    "scope": "Document retrieval/summarization, not Vietnamese tool agents. Lambda0.7 is an example in the paper, not a claimed optimum here."
+  },
+  "method": "Disjoint train-heldout150 with299gold/cachedASR queries; same bank/eligibility. Measure candidates-only wall time for BM25/quota/MMR,3passes in rotated order; retain exact ordered-ID signatures between repeats. Report distributions and analytical cosine-call upperbound. No model, ToolEnv, optimization, policychange or CUDA latency inference.",
+  "timebox_minutes": 15,
+  "decision": "Only diagnose cost; return to terminalaudio immediately. Do not open a new quality arm or change staged policy based on this audit."
+}

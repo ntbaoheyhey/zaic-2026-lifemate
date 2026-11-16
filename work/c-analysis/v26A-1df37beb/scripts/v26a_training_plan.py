@@ -1,0 +1,250 @@
+"""Seal C-approved G1 pilots from the exact label-free parent measurement."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import copy
+import hashlib
+import json
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+from v22_assets import expand_assets, externalize
+from v22_data import validate_sources
+from v22_jobs import seal
+from v26a_training_worker import validate
+
+from lifemate.run_io import atomic_json
+
+TRAINING_CODE = (
+    "v22_training.py",
+    "v22_resume.py",
+    "v22_evaluate.py",
+    "v26a_training_worker.py",
+)
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+
+def approved_review(request, response, report, arm, report_pin):
+    """Only the final C verdict may answer the pending, hash-bound request."""
+    verdict = response.get("g1_leak_verdict")
+    detail = verdict if isinstance(verdict, dict) else {}
+    decision = detail.get("verdict", detail.get("status")) if detail else verdict
+    stamp = detail.get("time", response.get("updated_at", response.get("updated")))
+    if (
+        decision != "GO"
+        or arm not in request.get("arms", [])
+        or request.get("report_sha256") != report_pin
+        or request.get("counts_and_pins", {}).get(arm) != report["arms"][arm]
+        or not stamp
+    ):
+        raise ValueError("Require C's final GO for the pending exact arm files")
+    reviewed, requested = (
+        datetime.fromisoformat(stamp),
+        datetime.fromisoformat(request["time"]),
+    )
+    if reviewed.tzinfo is None or requested.tzinfo is None or reviewed < requested:
+        raise ValueError("C's final verdict predates the exact arm request")
+    if (
+        detail.get("arms_report_sha256", report_pin) != report_pin
+        or detail.get("request_report_sha256", report_pin) != report_pin
+        or detail.get("request_time", request["time"]) != request["time"]
+    ):
+        raise ValueError("C approved a different arm report")
+    if "arms" in detail and arm not in detail["arms"]:
+        raise ValueError("C's final GO excludes this arm")
+    return {
+        "verdict": "GO",
+        "arm": arm,
+        "training_sha256": report["arms"][arm]["training_sha256"],
+        "arms_report_sha256": report_pin,
+        "reviewed_at": stamp,
+        "request_time": request["time"],
+        "response_sha256": hashlib.sha256(
+            json.dumps(response, sort_keys=True).encode()
+        ).hexdigest(),
+    }
+
+
+def training_config(job, arm_name, report, spec):
+    record = report["arms"][arm_name]
+    return {
+        "job": job,
+        "arm_name": arm_name,
+        "arm": {
+            "epochs": 1,
+            "learning_rate": 1.25e-5,
+            "warmup_ratio": 0.0,
+            "time_cap_hours": 14,
+            "gradient_accumulation": 4,
+            "seed": record["seed"],
+            "final_all_data": True,
+            "datasets": {"G1_MIX": "all"},
+        },
+        "pools": {"G1_MIX": "pools/G1_MIX.jsonl"},
+        "pool_pins": {"G1_MIX": record["training_sha256"]},
+        "excluded_ancestry": [],
+        "checkpoint_interval": 360,
+        "planned_updates": record["rows"] // 4,
+        "initial_loss_scale": 256.0,
+        "strict_nonfinite_gradients": True,
+        "charged_seconds": 0,
+        "evaluation_spec": copy.deepcopy(spec),
+        "probe_score_drop_stop": False,
+        "pilot_panels": ["A152"],
+    }
+
+
+def validate_rows(path, expected):
+    if sha(path) != expected["training_sha256"]:
+        raise ValueError("The C-approved training rows changed")
+    seen = set()
+    with Path(path).open() as stream:
+        for line in stream:
+            row = json.loads(line)
+            if row["id"] in seen:
+                raise ValueError("Duplicate training row")
+            seen.add(row["id"])
+            validate_sources([row], [], final_all_data=True)
+            tokens, labels = row["input_ids"], row["labels"]
+            if len(tokens) != len(labels) or not 0 < len(tokens) <= 16384:
+                raise ValueError("Invalid token count or context limit")
+            supervised = set()
+            for span in row["spans"]:
+                indices = set(range(span["start"], span["end"]))
+                if (
+                    not indices
+                    or min(indices) < 1
+                    or supervised.intersection(indices)
+                    or max(indices) >= len(tokens)
+                ):
+                    raise ValueError("Invalid assistant target spans")
+                supervised.update(indices)
+            if (
+                not supervised
+                or not any(label != -100 for label in labels)
+                or any(
+                    label not in (tokens[i], -100) if i in supervised else label != -100
+                    for i, label in enumerate(labels)
+                )
+            ):
+                raise ValueError("Only the pinned assistant spans may contribute loss")
+    if len(seen) != expected["rows"]:
+        raise ValueError("Arm row count changed")
+    return len(seen)
+
+
+def prepare(repo, source, arm, parent_launch, output, cap_hours=3.5):
+    repo, source, parent_launch, output = map(
+        Path, (repo, source, parent_launch, output)
+    )
+    if output.exists() or shutil.disk_usage(repo).free < 80 * 2**30:
+        raise ValueError("Preserve prior outputs and the 80 GiB reserve")
+    bus = repo / "outputs/handoff/v22"
+    folder = bus / "A/g1/arms-v1"
+    report_path = folder / "arms-report.json"
+    report = load(report_path)
+    review = approved_review(
+        load(bus / "A2C.json")["g1_data_ready"],
+        load(bus / "C2A.json"),
+        report,
+        arm,
+        sha(report_path),
+    )
+    training_path = folder / arm / "training.jsonl"
+    validate_rows(training_path, report["arms"][arm])
+    parent_plan = load(parent_launch / "plan.local.json")
+    parent_pre = load(parent_launch / "cpu-preflight.json")
+    if (
+        parent_plan["training"] is not False
+        or parent_pre["panel"] != "A152"
+        or parent_pre["variant"] != "date"
+        or parent_pre["plan_sha256"] != sha(parent_launch / "plan.local.json")
+    ):
+        raise ValueError("Require the sealed matched parent date-only A152 plan")
+    parent_plan = expand_assets(parent_plan, parent_launch.parent / "shared-assets")
+    if (
+        parent_plan["pins"]["src/lifemate/grounding_controller.py"]
+        != report["formats"]["source_sha256"]
+    ):
+        raise ValueError("Evaluation controller differs from the training format")
+    spec = parent_pre["checkpoint_spec"]
+    expected_source = "c00004554" if arm == "G1d" else "c00006188"
+    if expected_source not in spec["adapter_directory"]:
+        raise ValueError("Wrong initializer for this G1 arm")
+    if (
+        spec["controller"]
+        != json.loads(base64.b64decode(parent_plan["files"]["spec.json"]))["controller"]
+        or spec["alpha"] != 1
+    ):
+        raise ValueError("Parent inference contract changed")
+    reference = json.loads(base64.b64decode(parent_plan["files"]["reference.json"]))
+    if reference["template_sha256"] != report["template_sha256"]:
+        raise ValueError("G1 and parent tokenizers use different chat templates")
+    files = copy.deepcopy(parent_plan["files"])
+    files["pools/G1_MIX.jsonl"] = base64.b64encode(training_path.read_bytes()).decode()
+    for name in TRAINING_CODE:
+        files["scripts/" + name] = base64.b64encode(
+            (source / "scripts" / name).read_bytes()
+        ).decode()
+    job = output.parent.name
+    plan = {
+        "job": job,
+        "authorization": "USER-APPROVED v26-A A3",
+        "training": True,
+        "promotion": False,
+        "mode": "pilot",
+        "hard_wall_seconds": int(cap_hours * 3600),
+        "finish_by": report["budget"]["finish_by"],
+        "model": parent_plan["model"],
+        "packages": parent_plan["packages"],
+        "template_sha256": report["template_sha256"],
+        "init_spec": copy.deepcopy(spec),
+        "config": training_config(job, arm, report, spec),
+        "g1_review": review,
+        "evaluation_labels_uploaded": False,
+        "final_states_uploaded": False,
+        "files": files,
+        "pins": {
+            n: hashlib.sha256(base64.b64decode(v)).hexdigest() for n, v in files.items()
+        },
+    }
+    validate(plan)
+    packed = externalize(plan, output.parent / "shared-assets")
+    pre = seal(
+        packed, (source / "scripts/v26a_training_worker.py").read_bytes(), output
+    )
+    pre.update(
+        passed=True,
+        panel="G1_TRAIN",
+        variant=arm,
+        checkpoint_spec=spec,
+        g1_review=review,
+        parent_plan_sha256=sha(parent_launch / "plan.local.json"),
+        evaluation_labels_uploaded=False,
+        final_states_uploaded=False,
+    )
+    atomic_json(output / "cpu-preflight.json", pre)
+    return {k: pre[k] for k in ("job", "panel", "variant", "estimate_hours")}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("repo", "source", "parent-launch", "output"):
+        p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--arm", choices=["G1" + s for s in "abcde"], required=True)
+    p.add_argument("--cap-hours", type=float, default=3.5)
+    print(json.dumps(prepare(**vars(p.parse_args()))))
+
+
+if __name__ == "__main__":
+    main()

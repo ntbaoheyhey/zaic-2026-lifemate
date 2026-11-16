@@ -1,0 +1,14 @@
+...............F.
+======================================================================
+FAIL: test_strict_price_ceiling_excludes_equality_and_above (tests.test_c_generate_synth.SpokenTasksTests.test_strict_price_ceiling_excludes_equality_and_above)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/tests/test_c_generate_synth.py", line 160, in test_strict_price_ceiling_excludes_equality_and_above
+    self.assertEqual(outcomes, {-1, 0, 1}, app)
+AssertionError: Items in the second set but not the first:
+0 : ecommerce
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.042s
+
+FAILED (failures=1)

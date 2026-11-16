@@ -1,0 +1,17 @@
+{
+  "id": "P11-Research23",
+  "created_at": "2026-11-05T12:11:21+07:00",
+  "question": "Do all598heldout quota/anchor prompts have identical tokenID vectors across host5.22.1/0.23.3 and pinned5.13.0/0.22.2 tokenizer runtimes?",
+  "trigger": "P11-080 verified cross-runtime selection/messages/counts but did not store tokenID vectors; anchor still running.",
+  "method": "Same script, immutable inputs, no model; independently load Mac and FP16 tokenizer artifacts in each runtime, require exact within-runtime equality; compare canonical tokenID SHA256 across runtimes.",
+  "sources": [
+    {
+      "path": "outputs/v11-p/portable-prompt-parity-04.local.py",
+      "sha256": "830c3664b0c6d8fab4a321cd13cd43486149598805f571eb6c99bd93c0a31c03",
+      "quote": "tokens=tok.apply_chat_template(cap.messages,tools=tools,tokenize=True,add_generation_prompt=True,enable_thinking=False,return_dict=False)",
+      "scope": "Actual prompt rendering used in previous verified audit."
+    }
+  ],
+  "budget_minutes": 45,
+  "keep": "Infrastructure evidence only; no quality claim or live gate change; CPU2/preflight4 on final payload still mandatory."
+}

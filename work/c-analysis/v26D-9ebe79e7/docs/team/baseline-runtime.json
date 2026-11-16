@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "ticket": "T-020",
+  "created_at": "2026-11-06T03:55:10+07:00",
+  "status": "RETAINED BASELINE; v13 NOT LOCKED; final_candidate=false",
+  "best_id": "C1+L3+MMR+L5+ASR2+MAIN200",
+  "measured_source_commit": "2f650052862b85aa3edfc707a9899b3f0cf1df69",
+  "gate_run_fingerprint": "16cd8904a53ef10c732910774876033a0f5b0d5a30308ae942aa0ab9a040239f",
+  "models": {
+    "llm": {
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "selected_checkpoint": "checkpoint-000200",
+      "license": "Apache-2.0",
+      "parameters": 4539265536,
+      "weight_sha256": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+      "files_sha256": {
+        "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "model.safetensors": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+        "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+        "config.json": "c94cd026137f58191c3d2248ab3c862f4079e299c88f65f429710d9ae794274d",
+        "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      "export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c"
+    },
+    "asr": {
+      "base_model": "Qwen/Qwen3-ASR-0.6B",
+      "base_revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+      "selected_checkpoint": "checkpoint-792",
+      "license": "Apache-2.0",
+      "parameters": 782426112,
+      "weight_sha256": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+      "files_sha256": {
+        "model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+        "tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+        "config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+        "tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+        "processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+        "generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+        "chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d"
+      },
+      "export_run_sha256": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a"
+    }
+  },
+  "total_parameters": 5321691648,
+  "inference": {
+    "controller": "native",
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384,
+    "soft_stop_seconds": 0,
+    "min_generation_seconds": 3.0,
+    "fewshot_token_budget": 2048,
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "block_repeated_calls": true,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": false
+  },
+  "retrieval": {
+    "manifest_sha256": "fed372ff81ab388a609c2c9bafec639a0486f36a76ab64a2b4be49dac7acea38",
+    "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+    "original_manifest_sha256": "d40f9b0dced84478d28c38cdf71b4065eeabc2d1a1a39ea4270fda3564d7aacd",
+    "retrieval": "bm25_request_history_v1",
+    "retrieval_source_sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "request_weight": 2,
+    "history_user_turns": 2,
+    "v11_policy": "mmr_quota",
+    "mmr_lambda": 0.7,
+    "quota_max_empty": 1,
+    "policy_source_sha256": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb"
+  },
+  "asr": {
+    "model_key": "qwen3-asr",
+    "context": "none",
+    "postprocess": "none",
+    "language": "Vietnamese",
+    "max_tokens": 256,
+    "selected_checkpoint": "checkpoint-792"
+  },
+  "measured_runtime": {
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "dtype": "float16",
+    "python_version": "3.13.16",
+    "packages": {
+      "transformers": "5.13.0",
+      "tokenizers": "0.22.2",
+      "accelerate": "1.12.0",
+      "numpy": "2.1.3",
+      "huggingface-hub": "1.10.1",
+      "flash-linear-attention": "0.6.0",
+      "fla-core": "0.6.0"
+    },
+    "seed": 2026,
+    "attention_backend": "memory-efficient"
+  },
+  "runtime_policy": {
+    "cuda_dtype_override": null,
+    "meaning": "Historical auto dtype, observed FP16 on T4. A30 can select BF16; no A30 validation.",
+    "runtime_requirements_sha256": "9b40eda98594eb23360272e38a6e5b229589a0fac6e348630c5dad12e476babf",
+    "runtime_requirements_lines": 933,
+    "requirements_scope": "Observed whole Kaggle environment, not a portable installer or minimal dependency lock.",
+    "fresh_gpu_install_verified": false,
+    "inference_network_isolation_verified_by_T020": false
+  },
+  "sealed_package": {
+    "manifest_sha256": "fc8032bb493da4d6537b9360c53db8b82d0a644ed2d18223b5b4b72769bdd85f",
+    "files_sha256": {
+      ".dockerignore": "56932bd47647978d32224a883a7539beb4f0524c496bfd8cb6fe51a63533e980",
+      "Dockerfile": "3b9f333fd73a12a5e2a991e60b655387358758200dde502173fc9bced8343546",
+      "README.md": "4b045a3cd6b613b0e84325e30807e921a0aa188398435c55658b692bddd9ff32",
+      "configs/control-runtime.json": "3e7f15d1b65501b3cae77f47f27f8cb56d7a19151c1b1f86fd79b052a448e791",
+      "configs/models.json": "a862abbc526ecbb06d35eecae27b52e6c4a5758fc729477c8d4197bc8a115f33",
+      "data/fewshot/examples.jsonl": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+      "data/fewshot/manifest.json": "fed372ff81ab388a609c2c9bafec639a0486f36a76ab64a2b4be49dac7acea38",
+      "data/train-membership.json": "d40f9b0dced84478d28c38cdf71b4065eeabc2d1a1a39ea4270fda3564d7aacd",
+      "models/asr/chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d",
+      "models/asr/config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+      "models/asr/generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+      "models/asr/model.safetensors": "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf",
+      "models/asr/processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+      "models/asr/run.json": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+      "models/asr/tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+      "models/asr/tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+      "models/llm/LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "models/llm/README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+      "models/llm/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "models/llm/config.json": "c94cd026137f58191c3d2248ab3c862f4079e299c88f65f429710d9ae794274d",
+      "models/llm/download-manifest.json": "60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b",
+      "models/llm/generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+      "models/llm/merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "models/llm/model.safetensors": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+      "models/llm/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "models/llm/run.json": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+      "models/llm/tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "models/llm/tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "models/llm/video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "models/llm/vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+      "pyproject.toml": "04f5f82ad5b0fc884e6b1b3fa59fd7f36486ed38fac7d4fd71b3a59721b6eca5",
+      "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+      "scripts/cuda_asr_handoff.py": "44d81ae30d0ef37df9536962e0b58b521d85a410e7bb249904ee731361b00a76",
+      "scripts/cuda_audio.py": "af389e594ce7f53196af215f9bdb048542fd0ae480f0d69a9eab0d28b0d73475",
+      "scripts/cuda_cached.py": "f77d88e4d4d2b15e709a0181523f333f332f3899f581ef2f10822791e62937e0",
+      "scripts/cuda_exact_cache.py": "152b2fee1b248738bea383e96ace18d8abafc80d61257f95f3a9065fc8cb6b5d",
+      "scripts/cuda_latency.py": "84ac4ae0a50986be275a19584ac0f33bbe1e84c5caf86787ce6529aeabc715ce",
+      "scripts/cuda_llm_handoff.py": "b47a0600268bfd4565f8e0676ef5a62393422116c48d1ca1cc4a57ad13a47a23",
+      "scripts/cuda_warmup.py": "7f9536bdaa372372851042cb810134ad1ca2fb83e122884a0522c09268464852",
+      "scripts/l10_dynamic_fewshot.py": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+      "scripts/p11_fewshot_policy.py": "6b7d1b4408b7be444d3e93353d103ad83c071171f55c5e346065df8f3dc826e5",
+      "scripts/p11_mmr_quota.py": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb",
+      "scripts/p11_reverse_fewshot.py": "a7d51758e77cd20acd0b50effee62c821d682189eb2456768e39e3201de8566e",
+      "scripts/paired_main_audio.py": "8ac21029b1d7cd518d0560593175c584420af89e861234f647f3afd8814b4044",
+      "scripts/paired_retrieval_audio.py": "ac7839836c947636547c46ee8dfa76245e592c5b9086ec7bbac7d4dceab4c968",
+      "scripts/retrieval_submission_entrypoint.py": "9e5d723d1afdc20daad495d6c6206b0d9a163de6eda51114418195202ac26579",
+      "scripts/stage_kaggle_llm.py": "b9ed5081ec3e19cd020ec60177ec6abeafe8dc06ce86103483244c6047c22c0c",
+      "scripts/submission_entrypoint.py": "5cf9e5bb18e3453516e8f5c3dc1f22743a77943a395be1f26e7901d27dfce52c",
+      "scripts/submission_runtime.py": "ff64619b10055635cce9a5db977ee269471c76cc4ba6a91e0f6e123588769312",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/argument_normalization.py": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f",
+      "src/lifemate/asr.py": "6ed96dccb56402854b2c6cd52a644415f739a65f167818a17c83025c588dfc4a",
+      "src/lifemate/backends.py": "6457b08d04d1cefc258c23bf8bc4a41332cd591fee5a9dd2ee0174b096ddd235",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/cli.py": "422518a66dc61e137194f79ac840fd77cd642cb9c74c82bd45e8d8c2d6019cda",
+      "src/lifemate/cuda_attention.py": "df21ddb2e97806553f985318257ecade21b0eca744841034fce59264697612b1",
+      "src/lifemate/cuda_cache.py": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/fewshot.py": "da0958ca30600c2146c0e4fdfc2bf650497f276b1ad20740ffef81741093042e",
+      "src/lifemate/native_agent.py": "86fa4349f53b012f373f35f1e4c8fc6912bc7f9f595e8de0cf5a4cf2e0efde8d",
+      "src/lifemate/numerics.py": "20db51d89b65ac97e22d9d9b1324c6c450e1b03e14354e082bf2b1aeea7a1a1d",
+      "src/lifemate/pipeline.py": "bf6a110fabe5ef74b84d51ffcf4528cd002985d2979b8af591977133b26489ec",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "training/completion_dataset.py": "41513dd2227f183b7513642f9143ee8f29c26316f8930023af24ffaaf1b0201b",
+      "training/train_lora_cuda.py": "2c1645270e080f3be8d7bf30ca9b3a7584c8312139dcb1b1e2965fd76796951a"
+    },
+    "verification": "68 files rehashed in Phase0; T020 reuses those receipts and checks their consistency, without rehashing model bodies.",
+    "release_wrapper_sha256": "2385960ef5af51389048ea7d6acd6c2c5ec17740b6378d8c5ba178d68e54ca8b",
+    "measured_source_snapshot": "outputs/kaggle/v11-p-retrieval-a152-01/results/package.json"
+  },
+  "historical_metadata_caveats": {
+    "package_best_id": "C1+L3+E5+L5+ASR2+MAIN200",
+    "package_training_status": "pretrained base; no adapter; Mac smoke failures preserved in journal",
+    "release_measured_best_id": "C1+L3+E5+L5+ASR2+MAIN200",
+    "interpretation": "These inherited labels were retained in frozen artifacts. Identity follows the nested merged_checkpoints, 68 file hashes, paired MMR runtime arm and current BEST. Never infer base/E5 execution from an old top-level label."
+  },
+  "docker": {
+    "runtime_image": "lifemate-runtime:v7-c-py313-02",
+    "runtime_image_id": "sha256:85fcd34ab84e0f3870e840514ce6327403f2ebd15d44eb8088beafefcea15171",
+    "image_id": "sha256:ee8f9579f2e2833acc0f3cdc527e6ff5f69903176a081df234630e0f5e630730",
+    "architecture": "linux/amd64",
+    "structural_smoke": {
+      "structural_smoke": "PASS",
+      "samples": 2,
+      "audio_references": 2,
+      "model_loaded": false,
+      "predictions_written": false
+    },
+    "gpu_container_inference_tested": false,
+    "A30_measured": false,
+    "distribution": "Local image IDs are not pullable registry digests. No portable pipeline03 Docker archive is verified by this ticket."
+  },
+  "private_access": {
+    "part0": {
+      "id": "thvy2507/notebook-zaic26-v11-p-mmr-public-p0-01",
+      "dataset_sources": [
+        "thvy2507/lifemate-v11-p-mmr-public-p0-01"
+      ],
+      "kernel_sources": [
+        "thanhthanh0217/notebook-zaic26-v7-b-asr2-epoch-01",
+        "gianghuongtruong/notebook-zaic26-v8-r-main-merge-fp16-02"
+      ],
+      "is_private": true,
+      "enable_internet": true,
+      "tracked_notebook_sha256": "f57a17892f7eaf8ed49dc3af9cb99bb1db34ae30e6a339489ab37129f36c801b"
+    },
+    "part1": {
+      "id": "gianghuongtruong/notebook-zaic26-v11-p-mmr-public-p1-01",
+      "dataset_sources": [
+        "gianghuongtruong/lifemate-v11-p-mmr-public-p1-01"
+      ],
+      "kernel_sources": [
+        "thanhthanh0217/notebook-zaic26-v7-b-asr2-epoch-01",
+        "gianghuongtruong/notebook-zaic26-v8-r-main-merge-fp16-02"
+      ],
+      "is_private": true,
+      "enable_internet": true,
+      "tracked_notebook_sha256": "44d679d81055621d36b7626d610576c874f4c426f840370c3365fbc3506c6605"
+    }
+  },
+  "quality": {
+    "panel": "dev-A audio 152",
+    "hardware": "Kaggle T4 x2 / FP16 / pip",
+    "score": 30.55764411027569,
+    "timeouts": 2,
+    "p95_seconds": 27.748319917000117,
+    "result_sha256": {
+      "audio152-main-mmr-quota.jsonl": "971c618238bf60a39eb9168c89657a8b8229ac2bf4b957fd23478a8f5a523288",
+      "audio152-main-mmr-quota.traces.jsonl": "6026dc1fe1ff9724785dd4d2e7448c1c78092eb85c388bd5f2c636ed84cd5ab0",
+      "audio152-main-mmr-quota.run.json": "be4c3b9000968c67a1ca75c5e022a125fdcf22bb97edc4bee394d42115a4c8fd",
+      "audio152-main-mmr-quota.summary.json": "a03d21a97de7f92c13174162a3ee119bac0d03bade06c4c319085dd503a5fe65"
+    },
+    "retention_delta": 3.152673350041771,
+    "retention_ci95": [
+      -1.205252715121136,
+      7.747598162071844
+    ],
+    "selection_policy": "Historical v11 retention; not a passed v13 big-bet gate."
+  },
+  "accepted_cpu_setup": {
+    "ticket": "T-018",
+    "source_commit": "bc270884f994008e453d536cf6949e687b0e3136",
+    "environments": {
+      "main": {
+        "python": "3.11.17",
+        "declared_packages_matched": 40,
+        "installed_packages": 43,
+        "mismatches": {},
+        "system_site_packages": false,
+        "pip_check_passed": true,
+        "metadata": "outputs/v13-eng/t018-setup-01/main-final-metadata.log"
+      },
+      "torch": {
+        "python": "3.11.17",
+        "declared_packages_matched": 47,
+        "installed_packages": 50,
+        "mismatches": {},
+        "system_site_packages": false,
+        "pip_check_passed": true,
+        "metadata": "outputs/v13-eng/t018-setup-01/torch-final-metadata.log"
+      },
+      "lint": {
+        "python": "3.11.17",
+        "declared_packages_matched": 1,
+        "installed_packages": 4,
+        "mismatches": {},
+        "system_site_packages": false,
+        "pip_check_passed": true,
+        "metadata": "outputs/v13-eng/t018-setup-01/lint-final-metadata.log"
+      }
+    },
+    "main_tests": 955,
+    "main_skips": 7,
+    "limitations": [
+      "Same Mac/base interpreter; fresh-machine OS setup not verified",
+      "CUDA/model execution/latency not tested",
+      "Snapshot outputs symlink is unsuitable for negative confinement fixture; approved integrated-root checks bind identical source hashes",
+      "Two inherited MMR formatting exceptions preserved"
+    ]
+  },
+  "source_receipt_sha256": {
+    "research/lifemate/BEST.json": "dc826ea6b68d3297482ea2ab2ba8572e6a2d91bf0472c169d8870b44f57b22eb",
+    "README.md": "da1a0a5a217b8308320a41e2a853708a8c81e80d5aac50f59459a45203db90be",
+    "docs/COLLABORATION.md": "c37a3db0156be48480fb93674b6d72db98d87f2c52a8f0e16588cf0c99b44422",
+    "notebooks/pipeline-03/README.md": "fd86bdbc4f305b251cf1b0b056d80d4e67130c94533839207be72e87cf3b4ca0",
+    "notebooks/pipeline-03/provenance.json": "b59c601e9d90362abfb4bb987ccdd7d98ec1196a770804755091b09c639b70de",
+    "outputs/release/pipeline-03/release.json": "013e6ca2f3b5567cc8ac55a25d7975a0ad0d2d8586d3f48d6cc317ad0a19056c",
+    "outputs/release/pipeline-03/preparation.json": "09a9078455e6611571b2df10aba9de84b719c93b5c0fea0b82ca31a177c127a5",
+    "outputs/release/pipeline-03/verification.json": "1959dff6a4cea2dcda13fec00b293534c802b408b259e9234642dec89e19c226",
+    "outputs/release/pipeline-03/tensor-audit.json": "3ce53c6ceb5ee4960399e951ecee6878bc14d5d44d7ac2d62e766e270a40db74",
+    "outputs/release/pipeline-03/package/package.json": "fc8032bb493da4d6537b9360c53db8b82d0a644ed2d18223b5b4b72769bdd85f",
+    "outputs/release/pipeline-03/runtime-requirements.txt": "9b40eda98594eb23360272e38a6e5b229589a0fac6e348630c5dad12e476babf",
+    "outputs/release/pipeline-03/Dockerfile": "157f9c2d9e47c91c222960c84796a95fa8db0bdc730fe25821eb104be643e44b",
+    "outputs/v13-eng/phase0-01/best-integrity.json": "ee68f6b60066a427cf48ccb359357eec96b67725eb72fd7fa1faa75df3330aa0",
+    "outputs/v13-eng/phase0-01/package-integrity.json": "0bd3a41a3b5f89fc21bd6c1b7b6497f3539a73f8a28d2b7cfcdeb51fa65f78cc",
+    "outputs/v13-eng/t018-setup-01/report.json": "0217e1b89a0be2dfb38c50ed61cd861b35eb284005b0c9faf0b461500cfc667d",
+    "outputs/v13-eng/t007-score-01/report.json": "11f8e30fb5a6ece3c2a29842398b2cc4b24a2df46adae12aba54eec89b2d5249",
+    "outputs/kaggle/v11-p-retrieval-a152-01/results/paired-retrieval/audio152-main-mmr-quota.run.json": "be4c3b9000968c67a1ca75c5e022a125fdcf22bb97edc4bee394d42115a4c8fd",
+    "outputs/handoff/v13/tickets/T-020.json": "347fdab984ac6112458e4ffb0395da8d676a6b14503c3e29d0c622b2cbb1b99b",
+    "notebooks/pipeline-03/part0/kernel-metadata.json": "28535f83b0dfffcfbc7f51517d1e8ed2a3f0d4fb1bc86fbebec25cee432c4d44",
+    "notebooks/pipeline-03/part1/kernel-metadata.json": "38d3d3e684c2a79a0175b72ab4d4b1d9a1c216af3ebf21ff8106dda6f621439f",
+    "notebooks/pipeline-03/part0/notebook.ipynb": "f57a17892f7eaf8ed49dc3af9cb99bb1db34ae30e6a339489ab37129f36c801b",
+    "notebooks/pipeline-03/part1/notebook.ipynb": "44d679d81055621d36b7626d610576c874f4c426f840370c3365fbc3506c6605"
+  },
+  "receipt_resolution": {
+    "snapshot_root": "outputs/v13-eng/t020-handoff-01/metadata",
+    "meaning": "source_receipt_sha256 pins preparation inputs at plan time, including old entrypoint text; it does not assert that the current live source paths still have those bytes. Prefix each relative source path with snapshot_root to resolve the immutable local receipt. Private receipt bodies are not included in Git."
+  }
+}

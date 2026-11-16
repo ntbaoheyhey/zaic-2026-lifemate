@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_synth_intake.py", line 608, in <module>
+    main()
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_synth_intake.py", line 604, in main
+    (stage if args.action == "stage" else finalize)(args)
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_synth_intake.py", line 365, in stage
+    detector = local_forbidden()
+               ^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_synth_intake.py", line 144, in local_forbidden
+    data_root = Path(os.environ["LIFEMATE_DATA_ROOT"])
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 679, in __getitem__
+KeyError: 'LIFEMATE_DATA_ROOT'

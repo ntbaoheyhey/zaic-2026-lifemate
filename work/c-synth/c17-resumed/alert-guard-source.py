@@ -1,0 +1,691 @@
+"""CPU-only C13 generation, train-confusion views and ten-minute rate receipts."""
+
+from __future__ import annotations
+
+import argparse
+import difflib
+import importlib
+import json
+import os
+import random
+import re
+import shutil
+import time
+from collections import Counter, defaultdict
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from c_synth_intake import PACK, SYNTH, canonical, load_rows, normalize, now, save, sha
+from c_synth_scenarios import APPS, DATE_APPS, FAMILIES, banks_at, enrich_context
+from synthlib import CATALOG, write_rows
+from v19_program_tasks import blueprints, spoken_task
+from validate_synth import batch, worker
+
+apply_confusions = importlib.import_module("apply_confusions")
+
+
+def bit_distance(a, b):
+    """Exact Levenshtein distance using integer bit vectors (no model/dependency)."""
+    if not a:
+        return len(b)
+    masks = {}
+    for i, c in enumerate(a):
+        masks[c] = masks.get(c, 0) | (1 << i)
+    vp = (1 << len(a)) - 1
+    vn = 0
+    score = len(a)
+    top = 1 << (len(a) - 1)
+    for c in b:
+        x = masks.get(c, 0) | vn
+        d = (((x & vp) + vp) ^ vp) | x
+        hp = vn | ~(d | vp)
+        hn = vp & d
+        score += bool(hp & top) - bool(hn & top)
+        hp = (hp << 1) | 1
+        hn <<= 1
+        vp = hn | ~(d | hp)
+        vn = d & hp
+    return score
+
+
+class TextIndex:
+    def __init__(self, texts=()):
+        self.values = {}
+        self.buckets = defaultdict(set)
+        for text in texts:
+            self.add(text)
+
+    def add(self, text):
+        text = normalize(text)
+        tokens = set(text.split())
+        self.values[text] = tokens
+        for token in tokens:
+            self.buckets[token].add(text)
+
+    def duplicate(self, text):
+        text = normalize(text)
+        if text in self.values:
+            return "EXACT"
+        tokens = set(text.split())
+        candidates = (
+            set().union(*(self.buckets[x] for x in tokens)) if tokens else set()
+        )
+        for other in candidates:
+            old = self.values[other]
+            if (
+                len(tokens & old) / max(1, len(tokens | old)) >= 0.8
+                and difflib.SequenceMatcher(None, text, other).ratio() >= 0.90
+            ):
+                return "NEAR"
+        return None
+
+
+def safe_noise(row, confusions, seed):
+    """Use observed train patterns while locking entities, numbers and logic words."""
+    # Lock all meaningful arguments and condition operands, including spoken dates.
+    locked = set(re.findall(r"\w+", canonical(row["label"]["tool_calls"]).casefold()))
+    for slot in row["meta"].get("locked_spoken_slots", []):
+        locked.update(re.findall(r"\w+", slot.casefold()))
+    locked.update(
+        (
+            "anh",
+            "pháp",
+            "nhật",
+            "hàn",
+            "việt",
+            "trung",
+            "đức",
+            "ngữ",
+            "tiếng",
+            "đã",
+            "xong",
+            "hoàn",
+            "thành",
+            "giao",
+            "sai",
+            "hàng",
+            "hỏng",
+            "vỡ",
+            "đổi",
+            "ý",
+            "báo",
+            "nhắc",
+            "cảnh",
+            "thông",
+        )
+    )
+    for use in row["meta"].get("read_uses", []):
+        locked.update(re.findall(r"\w+", str(use.get("value", "")).casefold()))
+    locked.update(
+        [
+            "không",
+            "hổng",
+            "chưa",
+            "chẳng",
+            "chỉ",
+            "nếu",
+            "trừ",
+            "đủ",
+            "còn",
+            "ít",
+            "nhất",
+            "nhiều",
+            "hơn",
+            "dưới",
+            "trên",
+            "trước",
+            "sau",
+            "ngày",
+            "hôm",
+            "mai",
+            "mốt",
+            "qua",
+            "một",
+            "hai",
+            "ba",
+            "bốn",
+            "năm",
+            "sáu",
+            "bảy",
+            "tám",
+            "chín",
+            "mười",
+            "mươi",
+            "trăm",
+            "nghìn",
+            "triệu",
+            "mua",
+            "bán",
+            "hủy",
+            "trả",
+            "thêm",
+            "ghi",
+            "lưu",
+            "dịch",
+            "nạp",
+            "dừng",
+            "đặt",
+            "xem",
+            "tìm",
+            "tháng",
+            "giờ",
+            "tuần",
+            "nữa",
+            "tới",
+            "đến",
+            "từ",
+            "sang",
+            "qua",
+            "hễ",
+            "thì",
+            "dù",
+            "đừng",
+            "giao",
+            "chốt",
+            "giữ",
+            "lấy",
+            "mở",
+            "tra",
+            "chuyển",
+            "cất",
+            "vé",
+            "ghế",
+            "phút",
+            "đồng",
+            "hết",
+            "dùng",
+            "nấu",
+            "cập",
+            "nhật",
+            "gói",
+            "hộp",
+            "cái",
+            "suất",
+            "lượt",
+            "nguyên",
+            "thiếu",
+            "chưa",
+            "nhóm",
+            "đôi",
+            "nửa",
+            "mỗi",
+            "đều",
+            "tất",
+            "cả",
+            "thêm",
+            "riêng",
+            "lượt",
+            "chỗ",
+            "xe",
+            "gửi",
+            "vào",
+            "vô",
+            "ra",
+            "khỏi",
+            "chả",
+            "chớ",
+            "hông",
+            "hong",
+            "chừa",
+            "thôi",
+            "bỏ",
+            "bớt",
+            "đóng",
+            "ngừng",
+            "trống",
+            "đầy",
+            "đúng",
+            "thỏa",
+            "trở",
+            "lên",
+            "xuống",
+            "bắt",
+            "đầu",
+            "kết",
+            "thúc",
+            "đăng",
+            "ký",
+            "thanh",
+            "toán",
+            "giá",
+            "phí",
+            "chạm",
+            "quá",
+            "vượt",
+            "bằng",
+            "tối",
+            "đa",
+            "hạn",
+            "mức",
+            "thấp",
+            "cao",
+        ]
+    )
+
+    # Exact environment entities are also required in read-stop/missing-slot views.
+    def values(value):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                if k in (
+                    "name",
+                    "text",
+                    "origin",
+                    "destination",
+                    "area",
+                    "symbol",
+                ) and isinstance(v, str):
+                    yield v
+                else:
+                    yield from values(v)
+        elif isinstance(value, list):
+            for v in value:
+                yield from values(v)
+
+    for value in values(row["environment"]):
+        locked.update(re.findall(r"\w+", value.casefold()))
+    locked.update(
+        t
+        for t in re.findall(r"\w+", row["audio_text"].casefold())
+        if any(c.isdigit() for c in t)
+    )
+    patterns = []
+    for p in confusions["patterns"]:
+        before = set(re.findall(r"\w+", p["from"].casefold()))
+        after = set(re.findall(r"\w+", p["to"].casefold()))
+        # Never introduce an extra number or negate/reverse the requested action.
+        context = set(re.findall(r"\w+", p.get("left_context", "").casefold()))
+        if (before | after | context) & locked or any(
+            c.isdigit() for c in p["from"] + p["to"]
+        ):
+            continue
+        patterns.append(p)
+    old = apply_confusions.distance
+    apply_confusions.distance = bit_distance
+    try:
+        result = apply_confusions.apply(
+            row["audio_text"], {"patterns": patterns}, seed=seed
+        )
+    finally:
+        apply_confusions.distance = old
+    # Inserting a filler inside a quoted note/translation also changes its label.
+    protected = re.findall(r"[“\"]([^”\"]+)[”\"]", row["audio_text"])
+    protected += row["meta"].get("locked_spoken_slots", [])
+    clean_text = normalize(row["audio_text"])
+    noisy_text = normalize(result["audio_text_asr"])
+    if any(
+        normalize(s) in clean_text and normalize(s) not in noisy_text for s in protected
+    ):
+        return False
+    if result["changed"] and normalize(result["audio_text_asr"]) != normalize(
+        row["audio_text"]
+    ):
+        row["audio_text_asr"] = result["audio_text_asr"]
+        row["meta"]["noise"] = {
+            k: result[k]
+            for k in ("target_cer", "achieved_cer", "seed", "applicable_patterns")
+        }
+        row["meta"]["noise"]["source"] = (
+            "C9 W-PM train-only syllable confusions; semantic slots locked"
+        )
+        return True
+    return False
+
+
+def restore_checkpoint(path, args, plan):
+    """Retain replayed source rows and rebuild only the unfinished quotas."""
+    rows = load_rows(path)
+    if not rows or len(rows) >= len(plan):
+        raise ValueError("Checkpoint must contain an unfinished batch")
+    seen = set()
+    groups = defaultdict(list)
+    attempt = 0
+    for row, family in zip(rows, plan, strict=False):
+        match = re.fullmatch(rf"syn-c-{re.escape(args.batch)}-(\d{{6,}})", row["id"])
+        if (
+            not match
+            or row["id"] in seen
+            or row.get("meta", {}).get("source") != "C"
+            or row["meta"].get("family") != family
+            or row["meta"].get("seed", 0) < args.seed
+            or "audio_text_asr" in row
+        ):
+            raise ValueError("Checkpoint namespace, family, seed or view mismatch")
+        result = worker((row, "teammate"))
+        if not result["pass"]:
+            raise ValueError(("Invalid checkpoint row", row["id"], result))
+        seen.add(row["id"])
+        attempt = max(attempt, int(match[1]) - args.offset + 1)
+        if group := row["meta"].get("contrast_group"):
+            groups[group].append(row)
+    pending = []
+    for group, members in groups.items():
+        if len(members) == 1:
+            row = members[0]
+            if row["meta"]["family"] in ("ask", "history_correction"):
+                pending.append(
+                    {
+                        "app": row["meta"]["app"],
+                        "seed": row["meta"]["seed"],
+                        "group": group,
+                    }
+                )
+    return rows, attempt, pending
+
+
+def checkpoint(path, rows):
+    temporary = path.with_suffix(".tmp")
+    write_rows(temporary, rows)
+    os.replace(temporary, path)
+
+
+def generate(args):
+    if not re.fullmatch(r"c\d{2,}", args.batch) or args.seed < 1_000_000:
+        raise ValueError("C namespace/seed required")
+    if datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")) >= datetime(
+        2026, 11, 15, 6, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh")
+    ):
+        raise ValueError("C13 generation cutoff")
+    if shutil.disk_usage(".").free < 60 * 1024**3:
+        raise ValueError("Mac disk floor")
+    if not 1 <= args.jobs <= 4:
+        raise ValueError("At most four CPU workers")
+    out = args.output
+    out.mkdir(parents=True, exist_ok=False)
+    started = time.monotonic()
+    save(
+        out / "start.json",
+        {
+            "time": now(),
+            "seed": args.seed,
+            "sources_requested": args.count,
+            "nice": os.getpriority(os.PRIO_PROCESS, 0),
+        },
+    )
+    banks = banks_at(args.banks)
+    (out / "banks").mkdir()
+    for path in args.banks.glob("*.yaml"):
+        shutil.copy2(path, out / "banks" / path.name)
+    templates = blueprints(CATALOG)
+    rng = random.Random(args.seed)
+    previous = [
+        r for p in (SYNTH / "accepted").glob("*-sources.jsonl") for r in load_rows(p)
+    ]
+    index = TextIndex(r["audio_text"] for r in previous)
+    tool_counts = Counter()
+    for path in (SYNTH / "accepted").glob("synth-*-accepted.jsonl"):
+        for delivered in load_rows(path):
+            if delivered.get("view") == "clean":
+                tool_counts.update(
+                    c["name"]
+                    for c in delivered["validation_row"]["label"]["tool_calls"]
+                )
+    all_tools = [tool for bank in banks.values() for tool in bank["tools"]]
+    quotas = {f: round(args.count * share / 100) for f, share in FAMILIES.items()}
+    quotas["single"] += args.count - sum(quotas.values())
+    plan = [f for f, n in quotas.items() for _ in range(n)]
+    rng.shuffle(plan)
+    # Seed-shared contrast pairs: no wording determines the label.
+    plan.sort(key=lambda f: 0 if f == "ask" else 1 if f == "history_correction" else 2)
+    pending = []
+    family_apps = defaultdict(Counter)
+    counts = Counter()
+    rejects = Counter()
+    rows = []
+    attempt = 0
+    resume = getattr(args, "resume_from", None)
+    if resume:
+        rows, attempt, pending = restore_checkpoint(resume, args, plan)
+        for row in rows:
+            index.add(row["audio_text"])
+            tool_counts.update(c["name"] for c in row["label"]["tool_calls"])
+            counts[row["meta"]["app"]] += 1
+            family_apps[row["meta"]["family"]][row["meta"]["app"]] += 1
+        save(
+            out / "resume.json",
+            {
+                "checkpoint_sha256": sha(resume),
+                "retained_sources": len(rows),
+                "next_attempt": attempt,
+            },
+        )
+        checkpoint(out / "checkpoint.jsonl", rows)
+    resumed_sources = len(rows)
+    rate_written = False
+    for family in plan[resumed_sources:]:
+        possible = DATE_APPS if family == "date_time" else APPS
+        pair = pending.pop(0) if family == "lookup_act" and pending else None
+        app = (
+            pair["app"]
+            if pair
+            else min(
+                possible,
+                key=lambda a: (family_apps[family][a], counts[a], rng.random()),
+            )
+        )
+        target_tool = None
+        if args.coverage_first and family in ("single", "mixed"):
+            least = min(all_tools, key=lambda t: (tool_counts[t], rng.random()))
+            # A margin above forty protects the requested floor after holdout.
+            if tool_counts[least] < 55:
+                app = least.split(".")[0]
+                target_tool = least
+        for retry in range(1000):
+            seed = args.seed + attempt
+            sid = f"syn-c-{args.batch}-{args.offset + attempt:06d}"
+            attempt += 1
+            if pair and retry == 0:
+                seed = pair["seed"]
+            row = spoken_task(
+                CATALOG,
+                banks,
+                app,
+                family,
+                sid,
+                seed,
+                templates,
+                paired=bool(pair) or family in ("ask", "history_correction"),
+                target_tool=target_tool,
+            )
+            if (
+                getattr(args, "date_corrections", False)
+                and family == "history_correction"
+                and banks[app].get("date_corrections")
+                and seed % 2 == 1
+            ):
+                from c_synth_date_corrections import make_row
+
+                row = make_row(CATALOG, banks, app, sid, seed, templates)
+            if (
+                getattr(args, "executed_history", False)
+                and family == "history_correction"
+                and banks[app].get("executed_history")
+                and seed % 2 == 1
+            ):
+                from c_synth_executed_history import make_row
+
+                row = make_row(CATALOG, banks, app, sid, seed, templates)
+            if (
+                getattr(args, "list_exclusions", False)
+                and family == "conditions"
+                and banks[app].get("list_exclusions")
+            ):
+                from c_synth_exclusions import make_row
+
+                row = make_row(CATALOG, banks, app, sid, seed, templates)
+            if args.richer_context:
+                enrich_context(row, CATALOG, banks, seed)
+            if (
+                args.clarifications
+                and family == "history_correction"
+                and seed % 2 == 0
+                and not row["meta"].get("executed_history")
+            ):
+                from c_synth_clarifications import clarify
+
+                clarify(row, banks[app], seed)
+            if pair and retry == 0:
+                row["meta"]["contrast_group"] = pair["group"]
+            result = worker((row, "teammate"))
+            if not result["pass"]:
+                raise ValueError((sid, result))
+            reason = index.duplicate(row["audio_text"])
+            if reason:
+                rejects[reason] += 1
+                continue
+            index.add(row["audio_text"])
+            rows.append(row)
+            tool_counts.update(c["name"] for c in row["label"]["tool_calls"])
+            counts[app] += 1
+            family_apps[family][app] += 1
+            if family == "ask" or (
+                family == "history_correction"
+                and not row["meta"].get("date_correction")
+                and not row["meta"].get("executed_history")
+                and app not in ("public_transit", "stocks", "translator")
+            ):
+                group = "contrast-" + sid
+                row["meta"]["contrast_group"] = group
+                pending.append({"app": app, "seed": seed, "group": group})
+            break
+        else:
+            checkpoint(out / "checkpoint.jsonl", rows)
+            raise ValueError(("Exhausted wording diversity", app, family))
+        elapsed = time.monotonic() - started
+        if not rate_written and elapsed >= 600:
+            save(
+                out / "throughput-10min.json",
+                {
+                    "time": now(),
+                    "elapsed_seconds": elapsed,
+                    "validated_sources": len(rows) - resumed_sources,
+                    "retained_sources": resumed_sources,
+                    "accepted_per_hour": (len(rows) - resumed_sources) * 3600 / elapsed,
+                    "projected_seconds_for_1000": 1000
+                    * elapsed
+                    / max(1, len(rows) - resumed_sources),
+                    "scope_cut_needed": 1000
+                    * elapsed
+                    / max(1, len(rows) - resumed_sources)
+                    > 6 * 3600,
+                },
+            )
+            rate_written = True
+        if len(rows) % 100 == 0:
+            checkpoint(out / "checkpoint.jsonl", rows)
+            print(
+                json.dumps(
+                    {
+                        "sources": len(rows),
+                        "seconds": round(elapsed, 2),
+                        "attempts": attempt,
+                    }
+                ),
+                flush=True,
+            )
+    confusions = json.loads((PACK / "asr_confusions.json").read_text())
+    positions = list(range(len(rows)))
+    rng.shuffle(positions)
+    desired = round(0.4 * len(rows))
+    noisy = 0
+    for position in positions:
+        if safe_noise(rows[position], confusions, rows[position]["meta"]["seed"]):
+            noisy += 1
+        if noisy == desired:
+            break
+    results, summary = batch(rows, jobs=args.jobs)
+    accepted = [r for r, v in zip(rows, results, strict=True) if v["pass"]]
+    write_rows(out / "sources.jsonl", accepted)
+    elapsed = time.monotonic() - started
+    if not rate_written:
+        save(
+            out / "throughput-early.json",
+            {
+                "time": now(),
+                "elapsed_seconds": elapsed,
+                "validated_sources": len(accepted) - resumed_sources,
+                "retained_sources": resumed_sources,
+                "accepted_per_hour": (len(accepted) - resumed_sources) * 3600 / elapsed,
+                "projected_seconds_for_1000": 1000
+                * elapsed
+                / max(1, len(accepted) - resumed_sources),
+                "note": "Generation completed before ten minutes; receipt is an early measurement, not a ten-minute observation.",
+            },
+        )
+    info = {
+        "time": now(),
+        "batch": args.batch,
+        "source": "C",
+        "sources": len(accepted),
+        "resumed_sources": resumed_sources,
+        "noisy_sources": noisy,
+        "sources_sha256": sha(out / "sources.jsonl"),
+        "elapsed_seconds": elapsed,
+        "validator": summary,
+        "per_app": dict(Counter(r["meta"]["app"] for r in accepted)),
+        "per_family": dict(Counter(r["meta"]["family"] for r in accepted)),
+        "tools": dict(
+            Counter(c["name"] for r in accepted for c in r["label"]["tool_calls"])
+        ),
+        "generation_rejects": dict(rejects),
+        "seed_start": args.seed,
+        "next_seed": args.seed + attempt,
+        "banks_sha256": {p.name: sha(p) for p in (out / "banks").glob("*.yaml")},
+        "status": "AWAITING_INTAKE_AND_AUDIT",
+    }
+    save(out / "generation.json", info)
+    print(json.dumps(info, ensure_ascii=False), flush=True)
+    (out / "checkpoint.jsonl").unlink(missing_ok=True)
+    if len(accepted) != args.count:
+        raise ValueError("Validator rejected generated rows; inspect receipt")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--batch", required=True)
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--count", type=int, required=True)
+    p.add_argument("--offset", type=int, default=0)
+    p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
+    p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--resume-from",
+        type=Path,
+        help="Retain validated checkpoint rows and fill remaining family quotas",
+    )
+    p.add_argument(
+        "--executed-history",
+        action="store_true",
+        help="Cancel a historical checkout or cancel and rebook a revised trip date",
+    )
+    p.add_argument(
+        "--list-exclusions",
+        action="store_true",
+        help="Act on all eligible pantry/habit results except an explicitly named item",
+    )
+    p.add_argument(
+        "--date-corrections",
+        action="store_true",
+        help="Include revised dates and fresh trip lookup after a historical date changes",
+    )
+    p.add_argument(
+        "--clarifications",
+        action="store_true",
+        help="Include historical missing-slot questions followed by short answers",
+    )
+    p.add_argument(
+        "--richer-context",
+        action="store_true",
+        help="Add 8-14 catalog apps and optional authored deferred history",
+    )
+    p.add_argument(
+        "--coverage-first",
+        action="store_true",
+        help="Prioritize tools with fewer than 55 clean training examples in single/mixed families",
+    )
+    generate(p.parse_args())
+
+
+if __name__ == "__main__":
+    main()

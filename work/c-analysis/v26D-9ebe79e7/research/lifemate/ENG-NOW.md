@@ -1,0 +1,26 @@
+# ENG-NOW — v13 Phase 2 — ACTIVE / T053 KAGGLE V1 MONITORING
+- Continued by user; T053 acc7 private notebookv1 submitted2026-11-07T10:18:51+07:00; no Mac model job.
+- T053 CPU01 cd4fafc2 measured; all1345files/15refs/19current sourcepins reverified after cleanup.
+- T0531314full-data tests/23skips,33CPython3.13tests,Ruff PASS;8CPU matrix rows documented.
+- ARCH fresh replay:23tests/8sourcepairs/5worker origins/2cold-warm pairs PASS;339negative records refuse.
+- Next: check acc7 hoangan269/notebook-zaic26-v13-eng-t053-combined-01 at10:28:51; status intervals>=10min.
+- CPU01 source e49b93aa pushed after fresh1314tests/23skips andRuff;all19pins exact;draftPR7 head verified.
+- T048 pair-reader02 baseline preserved;32ordinary collector files must stay exact.
+- T049CPU03/T050CPU02/T051CPU05/T052CPU01 independently KEEP; combined GPU proof still pending.
+- T048 DIAGNOSTIC_ONLY: strict20/20exact, default12/20; overall runtime provenance unresolved.
+- T014/T027 CPU preparations complete; training/target transfer gated. T028 corrected occurrence9cfe08d1 accepted.
+- TRAIN-only private Kaggle authorization recorded; auto ZAICgroup5572999Editor sharing required after publication.
+- BEST main200+MMR+ASR2: Kaggle30.557644;5,321,691,648params. No new quality claim.
+- acc7 ENG running; notebook/dataset private+ZAIC Editor verified; acc5 external claim preserved.
+- Disk379.5GiB; floor60GiB. One Mac model lock,CPU2,preflight4; no helpers/browser.
+- Exactly one ENG hourly schedule ACTIVE. ARCH schedule observed ACTIVE, not changed or awakened by ENG.
+- ARCH10:02 CPU01 KEEP; collector d4f23835 copied77files+freeze;32baseline exact.22tests/339refusals/14joins reviewed.
+- Shared bus atomic under.lockdir; ENG-FINDINGS append-only; acknowledged ARCH pause note.
+- Phase0 complete; Phase2 active; Phase3/4 locked pipeline and team handoff pending.
+- last_seen T001-013decided;T014running;T015-026decided;T027/028runningCPUaccepted;T029-052decided;T053running.
+- Components published6719034; handoff2b0812d/pausee2b4418 pushed; draftPR7 remains open.
+- Cleanup receipts: outputs/handoff/cleanup-2026-11-07.md and cleanup-2026-11-07-docker.md; protected artifacts retained.
+- Resume integrity receipt: outputs/v13-eng/t053-resume-20261107-094823/integrity.json.
+- Prelaunch10:17: seven accounts30h,acc5 29.11h; acc7idle8kernels; fresh receipt ages verified before push.
+- All11foundation URLs accessible byHEAD; zero local weight downloads. Original preflight receipts preserved in launch02/preflight-history-01.
+- Launch02 approved10:16:31;collector7aa559ce/80files,opsb5e8b483;running/sharing/prepush/cleanup receipts saved.

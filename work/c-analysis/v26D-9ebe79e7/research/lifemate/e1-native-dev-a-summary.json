@@ -1,0 +1,247 @@
+{
+  "kind": "Full dev-A gold proxy model comparison; not official leaderboard",
+  "run_id": "E1-native-dev-A-gold-01",
+  "partition": "dev-A",
+  "samples": 152,
+  "control": {
+    "run": "p0-control-dev-a-gold-01",
+    "score": 16.217105263157894,
+    "timeouts": 12,
+    "execution_errors": 0,
+    "p95_seconds": 30.0255,
+    "groups": {
+      "has_write": {
+        "samples": 111,
+        "score": 16.65165165165165,
+        "state_matches": 29,
+        "full_score_samples": 15
+      },
+      "contains_write_including_ask": {
+        "samples": 116,
+        "score": 15.933908045977011,
+        "state_matches": 29,
+        "full_score_samples": 15
+      },
+      "dev-A-rare": {
+        "samples": 25,
+        "score": 27.0,
+        "state_matches": 13,
+        "full_score_samples": 5
+      },
+      "ask_plus_action": {
+        "samples": 14,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      },
+      "read_only": {
+        "samples": 9,
+        "score": 12.962962962962962,
+        "state_matches": 9,
+        "full_score_samples": 1
+      },
+      "empty": {
+        "samples": 11,
+        "score": 45.45454545454545,
+        "state_matches": 9,
+        "full_score_samples": 5
+      },
+      "ask_only": {
+        "samples": 7,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      }
+    },
+    "call_recall": {
+      "read": {
+        "matched": 28,
+        "gold": 143,
+        "recall": 0.1958041958041958
+      },
+      "write": {
+        "matched": 40,
+        "gold": 175,
+        "recall": 0.22857142857142856
+      },
+      "meta": {
+        "matched": 0,
+        "gold": 21,
+        "recall": 0.0
+      }
+    }
+  },
+  "candidate": {
+    "run": "e1-native-dev-a-gold-01",
+    "score": 29.088345864661655,
+    "timeouts": 9,
+    "execution_errors": 0,
+    "p95_seconds": 30.0214,
+    "groups": {
+      "has_write": {
+        "samples": 111,
+        "score": 29.262119262119263,
+        "state_matches": 52,
+        "full_score_samples": 22
+      },
+      "contains_write_including_ask": {
+        "samples": 116,
+        "score": 28.345648604269293,
+        "state_matches": 53,
+        "full_score_samples": 22
+      },
+      "dev-A-rare": {
+        "samples": 25,
+        "score": 22.8,
+        "state_matches": 14,
+        "full_score_samples": 3
+      },
+      "ask_plus_action": {
+        "samples": 14,
+        "score": 12.38095238095238,
+        "state_matches": 6,
+        "full_score_samples": 0
+      },
+      "read_only": {
+        "samples": 9,
+        "score": 33.33333333333333,
+        "state_matches": 9,
+        "full_score_samples": 2
+      },
+      "empty": {
+        "samples": 11,
+        "score": 63.63636363636363,
+        "state_matches": 10,
+        "full_score_samples": 7
+      },
+      "ask_only": {
+        "samples": 7,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      }
+    },
+    "call_recall": {
+      "read": {
+        "matched": 61,
+        "gold": 143,
+        "recall": 0.42657342657342656
+      },
+      "write": {
+        "matched": 87,
+        "gold": 175,
+        "recall": 0.49714285714285716
+      },
+      "meta": {
+        "matched": 0,
+        "gold": 21,
+        "recall": 0.0
+      }
+    }
+  },
+  "paired": {
+    "samples": 152,
+    "delta_points": 12.871240601503759,
+    "ci95": [
+      7.192551691729324,
+      18.834743107769423
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 34,
+    "lower": 8,
+    "equal": 110,
+    "state_fixed": 32,
+    "state_regressed": 5
+  },
+  "iteration_gate": {
+    "gate": "iteration",
+    "passed": false,
+    "checks": {
+      "gain": true,
+      "empty_regression_at_most_two": true,
+      "timeouts_not_increased": true,
+      "p95_at_most_25_seconds": false
+    },
+    "delta_points": 12.871240601503759,
+    "ci95": [
+      7.192551691729324,
+      18.834743107769423
+    ],
+    "candidate_score": 29.088345864661655,
+    "note": "Numeric evidence only; does not mutate state or spend held-out budget. G1-pre is eligibility to request a dev-B confirmation, not a G1 pass."
+  },
+  "g1_pre": {
+    "gate": "G1-pre",
+    "passed": false,
+    "checks": {
+      "gain_at_least_ten": true,
+      "paired_ci_lower_positive": true,
+      "has_write_improved": true,
+      "at_least_twice_noop": true,
+      "dev_a_latency": false
+    },
+    "delta_points": 12.871240601503759,
+    "ci95": [
+      7.192551691729324,
+      18.834743107769423
+    ],
+    "candidate_score": 29.088345864661655,
+    "note": "Numeric evidence only; does not mutate state or spend held-out budget. G1-pre is eligibility to request a dev-B confirmation, not a G1 pass."
+  },
+  "decision": "not-promoted-latency",
+  "reason": "Significant score gain, but P95 exceeds25s and timeout rate exceeds2%; baseline remains the retained control under prompt6.2.",
+  "model_provenance": {
+    "llm": {
+      "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "directory": "qwen3.5-4b-4bit",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_parameter_count": 4659865088,
+      "license": "Apache-2.0 (upstream Qwen model)"
+    },
+    "asr": {},
+    "declared_parameters": 4659865088,
+    "status": "declared manifest check; not an independent tensor audit"
+  },
+  "source_commit": "6952eea756364e74a511a77fa2e61e37f22e8e93",
+  "source_sha256": {
+    "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "baseline_agent.py": "04c6dbb14c050f0ca0507ae247bb714fbb17c8cc912629fa4a32fcdd547e2cb1",
+    "cli.py": "84f377260a4a5f945cefbfe779259399ddfb09b88b50bec2e4b9eba6984fb067",
+    "data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "native_agent.py": "8e58280d0811c3d85156c07b33e856dae58c23f245281a2456c03717a7c530e2",
+    "pipeline.py": "3036eb3bd0e3248aeac19d7e0bf4e1309abb02c52d2746bfbd46a32c4f9f3478",
+    "run_io.py": "d6abe8af1a6c6478b6c4382f2e3122853cda1f6246b750af60ba70a08e513d1a",
+    "telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c",
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/dev-ab.json",
+    "partition": "dev-A",
+    "limit": null,
+    "output": "outputs/e1-native-dev-a-gold-01.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "no_prefix_cache": false,
+    "controller": "native",
+    "model": "/Users/bao/Documents/ChatGPT/zaic/models/qwen3.5-4b-4bit",
+    "transcripts": null,
+    "asr_model": null,
+    "asr_language": "Vietnamese",
+    "asr_backend": "mlx",
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "metrics": "outputs/e1-native-dev-a-gold-01.metrics.json",
+  "next_on_resume": "E2 ask-continues on retained baseline; implement/tests/smoke/full152. No held-out confirmation before gate eligibility."
+}

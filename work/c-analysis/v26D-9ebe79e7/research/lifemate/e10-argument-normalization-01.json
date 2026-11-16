@@ -1,0 +1,87 @@
+{
+  "id": "T006-E10-implementation-01",
+  "status": "implemented-cpu-verified",
+  "at": "2026-11-02T17:41:57+07:00",
+  "goal_link": "criterion 2",
+  "base_commit": "bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04",
+  "changed_files_sha256": {
+    "src/lifemate/argument_normalization.py": "8c41879351ceb39a050628f1538559b8d10eebaec794be78a59d19f36ac49059",
+    "src/lifemate/native_agent.py": "50fc2304e3c5b835a2971e53571762d9c33eee021dcf6686e07d133753b94159",
+    "src/lifemate/pipeline.py": "1eced4c92a526744ce37ce214006315618e7462416c158642b11e358883f0067",
+    "src/lifemate/cli.py": "133a9cbaafb9d4c3e0f52098bb959366bba7eb0b11381d2632b0829394018c80",
+    "tests/test_argument_normalization.py": "dbd07d79f07c912e288b69954e5ca3d51c3d3d1a1116113e49c35a6bc3313cae"
+  },
+  "flag": "--normalize-arguments",
+  "default": false,
+  "controller": "native-only",
+  "behavior": {
+    "numbers": "Explicit integer/number schemas: signed decimal/exponent strings; integers only when exact; reject nonfinite, overflow, underflow and decimal precision loss. Booleans are never converted into numbers.",
+    "booleans": "Only case-insensitive, trimmed true/false literals; no yes/no or 0/1 guesses.",
+    "enum": "Exact match takes precedence; otherwise use a unique schema member after Unicode casefold and whitespace removal. Ambiguous or unmatched values remain unchanged.",
+    "recursion": "Declared object properties, typed additionalProperties, homogeneous array items. Preserve inputs/catalog, absent fields, defaults and unknown fields; no key creation/removal.",
+    "conservative_schemas": "Preserve existing strings in unions permitting strings; leave unresolved references/combinators/conditionals and tuple/pattern schemas unchanged for runtime validation.",
+    "execution": "Normalization occurs after tool availability and before runtime schema/reference validation. Updated arguments are used consistently for actual calls, assistant call history and executed trace entries; raw model output is retained.",
+    "provenance": "CLI -> pipeline -> native; run.json config records the boolean. Either flag change rejects strict resume before model loading or opening environments. Baseline stays the default."
+  },
+  "validation": {
+    "full_unittest": {
+      "result": "PASS",
+      "tests": 211,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T006-e10-01/unittest-02.log"
+    },
+    "new_tests": 16,
+    "no_dev_leak": {
+      "result": "PASS",
+      "tests": 2,
+      "log": ".codex-orchestrator/verification/T006-e10-01/no-dev-leak-02.log"
+    },
+    "ruff_check": {
+      "result": "PASS",
+      "log": ".codex-orchestrator/verification/T006-e10-01/ruff-check-02.log"
+    },
+    "ruff_format": {
+      "result": "PASS",
+      "files": 105,
+      "log": ".codex-orchestrator/verification/T006-e10-01/ruff-format-02.log"
+    },
+    "cli_help": ".codex-orchestrator/verification/T006-e10-01/cli-help.log",
+    "integrity": ".codex-orchestrator/verification/T006-e10-01/precommit-integrity.json",
+    "commands": [
+      "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests",
+      "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p test_no_dev_leak.py -v",
+      ".venv/bin/ruff check .",
+      ".venv/bin/ruff format --check .",
+      ".venv-full/bin/python -m lifemate.cli infer --help"
+    ]
+  },
+  "source_safety": {
+    "initial_job": "E2n-dev-A-gold-01",
+    "initial_pid": 9057,
+    "initial_worker_pid": 9058,
+    "start": "2026-11-02T17:16:42+07:00",
+    "ended": "2026-11-02T17:33:10+07:00",
+    "returncode": 0,
+    "samples": 152,
+    "procedure": "Prepared outside live source until recorded PIDs exited and state/model metadata confirmed completion. No model job launched; completed output/source provenance preserved. E2n scoring remains T002."
+  },
+  "heldout": {
+    "dev_b_uses": 1,
+    "validation_uses": 0,
+    "unchanged": true,
+    "p2_iterations_consumed": 0
+  },
+  "e9_compatibility": {
+    "existing_task": "T004",
+    "patch": "research/lifemate/e9-ask-policy-fix-prepared.patch",
+    "git_apply_check": "FAIL against E10 changes to shared signatures/CLI; expected stale patch, not a failing product test",
+    "evidence": ".codex-orchestrator/verification/T006-e10-01/e9-patch-compatibility.log",
+    "next": "T004 must rebase its prepared patch onto E10, preserve both independent default-off flags, and rerun its tests. Do not overwrite shared files with the staged E9 copies."
+  },
+  "limitations": [
+    "Synthetic CPU tests establish contracts only; no model-quality/latency/CUDA/G1 evidence.",
+    "No inference/ASR/training/held-out run, added model/data or weight download.",
+    "E10 evaluation belongs to existing T007 and remains subject to P2 budget/plateau."
+  ],
+  "evidence_dir": ".codex-orchestrator/verification/T006-e10-01"
+}

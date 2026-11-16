@@ -1,0 +1,130 @@
+{
+  "id": "T005-E9-skip-01",
+  "task": "T005",
+  "status": "SKIPPED",
+  "at": "2026-11-02T19:56:54+07:00",
+  "goal_link": "criterion 2",
+  "decision": "skip-after-v3-plateau",
+  "reason": "Skip E9 smoke and full dev-A inference under v3 sections 1.3 and 7.2: L1, E2n and E3n were discarded consecutively, reaching the three-discard plateau. P2 is frozen on C1 although only 3/10 new iterations were used and the Nov 5 deadline has not passed.",
+  "kind": "eligibility-decision-no-model-run",
+  "base_commit": "00c7288a856dee2487536aee501056be8da6e7cd",
+  "instruction_sources": [
+    "AGENTS.md",
+    "research/lifemate/codex-mega-prompt-v3.md sections 1.3 and 7.2",
+    ".codex-orchestrator/GOAL.md criterion 2"
+  ],
+  "eligibility": {
+    "rounds_below_limit": true,
+    "before_deadline": true,
+    "plateau_not_reached": false,
+    "permitted": false,
+    "new_iterations": 3,
+    "max_iterations": 10,
+    "consecutive_discards": 3,
+    "deadline": "2026-11-05T23:59:59+07:00",
+    "latency_runs_used": 1,
+    "max_latency_runs": 4
+  },
+  "discard_evidence": [
+    {
+      "id": "L1-compact-spec-dev-A-gold-01",
+      "decision": "discard",
+      "summary": "research/lifemate/l1-compact-spec-dev-a-summary.json",
+      "reason": "Discard: timeout reduction 9 to 6 and relative guard pass, but score delta -2.7914 and CI lower -7.471 fail both quality and latency noninferiority. Retain C1 flags OFF."
+    },
+    {
+      "id": "E2n-dev-A-gold-01",
+      "decision": "discard",
+      "summary": "research/lifemate/e2n-ask-continues-dev-a-summary.json",
+      "reason": "Discard under v3 section3.2 step6: no score gain (delta0, CI95[0,0], all152 paired scores equal). Empty guard and relative latency pass; ask_continues fires0 times. Keep C1 and leave the flag OFF."
+    },
+    {
+      "id": "E3n-dev-A-gold-01",
+      "decision": "discard",
+      "summary": "research/lifemate/e3n-recheck-empty-done-dev-a-summary.json",
+      "reason": "Discard under v3 section3.2 step6: delta +0.8223684211 with CI95 [0,1.8421052632] fails the strict positive lower bound and is below +2 points. Empty and relative latency guards pass. This is the third consecutive discard (L1, E2n, E3n): freeze P2 on C1 under section7.2, keep recheck_empty_done OFF, and advance existing G1/P3/P4 work."
+    }
+  ],
+  "best": {
+    "controller": "native",
+    "flags": [],
+    "model": "models/qwen3.5-4b-4bit",
+    "dev_a_gold": 29.088345864661655,
+    "dev_a_audio": null,
+    "gold_metrics": "outputs/e1-native-dev-a-gold-01.metrics.json",
+    "id": "C1",
+    "gold_output": "outputs/e1-native-dev-a-gold-01.jsonl",
+    "g1_passed": false
+  },
+  "p2_stop": {
+    "rule": "v3 sections1.3 and7.2: three consecutive discards freeze P2 and advance",
+    "three_consecutive_discarded": true,
+    "discarded_runs": [
+      "L1",
+      "E2n",
+      "E3n"
+    ],
+    "active": true,
+    "scope": "P2 controller/latency iterations only; G1/P3/P4/P5 remain authorized",
+    "best": "C1",
+    "g1_passed": false,
+    "at": "2026-11-02T19:21:05+07:00"
+  },
+  "e9_implementation": {
+    "commit": "3082316b1b74a1253f1d2b2d15b33aa5852dcdd1",
+    "report": "research/lifemate/e9-ask-policy-integration-01.json",
+    "flag": "--ask-policy-fix",
+    "default": false
+  },
+  "execution": {
+    "model_jobs_launched": 0,
+    "smoke_samples": 0,
+    "full_samples": 0,
+    "evaluation": "not run: no E9 inference permitted",
+    "bootstrap": "not run: no E9 candidate outputs",
+    "check_gates_v3": "not run for E9: eligibility skip is not a scored candidate or a failed gate",
+    "quality_decision": "unmeasured; no claim that E9 improves or worsens quality"
+  },
+  "job_observation": {
+    "owner": "T008",
+    "id": "G1-control-dev-B-gold-01",
+    "supervisor_pid": 44118,
+    "worker_pid": 44121,
+    "start": "2026-11-02T19:37:59+07:00",
+    "initial_pid_command_start_match": true,
+    "latest": {
+      "id": "G1-control-dev-B-gold-01",
+      "returncode": 0,
+      "ended": "2026-11-02T19:52:55+07:00",
+      "elapsed_seconds": 895.977,
+      "log": "outputs/logs/g1-control-dev-b-gold-01-worker.log",
+      "output": "outputs/g1-control-dev-b-gold-01.jsonl"
+    },
+    "latest_pids_absent": true,
+    "output_rows": 80,
+    "scored_by_T005": false,
+    "source_remains_frozen_through_G1_pair": true
+  },
+  "budgets": {
+    "dev_b_uses": 2,
+    "validation_uses": 0,
+    "additional_dev_b_uses": 0,
+    "additional_validation_uses": 0,
+    "additional_p2_iterations": 0,
+    "additional_latency_runs": 0
+  },
+  "verification": {
+    "full_unittest": {
+      "tests": 225,
+      "skips": 0,
+      "result": "PASS",
+      "log": ".codex-orchestrator/verification/T005-e9-skip-01/unittest.log"
+    },
+    "ruff_lint": "PASS",
+    "ruff_format": "PASS (106 files)",
+    "protected_files": 83,
+    "evidence": ".codex-orchestrator/verification/T005-e9-skip-01",
+    "acceptance": ".codex-orchestrator/verification/T005-e9-skip-01/acceptance.json"
+  },
+  "next_owner": "T008 owns G1 evaluation and reserved C1 candidate; T005 is DONE via the limits-based skip branch."
+}

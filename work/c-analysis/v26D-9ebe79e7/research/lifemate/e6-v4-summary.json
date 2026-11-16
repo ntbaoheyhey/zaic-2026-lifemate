@@ -1,0 +1,133 @@
+{
+  "id": "E6-v4-dev-A-gold-01",
+  "at": "2026-11-03T09:00:30+07:00",
+  "platform": "mac-mlx",
+  "decision": "discard-score-and-timeout-regression",
+  "control": "C1+L3+E5",
+  "candidate_model": "models/qwen3-4b-instruct-2507-mlx-4bit",
+  "score": 27.830513784461154,
+  "paired": {
+    "samples": 152,
+    "delta_points": -3.9813074352548035,
+    "ci95": [
+      -10.660857873851294,
+      2.4471726190476195
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 18,
+    "lower": 30,
+    "equal": 104,
+    "state_fixed": 18,
+    "state_regressed": 29
+  },
+  "timing": {
+    "timeouts": 10,
+    "p95_seconds": 30.0289,
+    "median_seconds": 17.713,
+    "execution_errors": 0
+  },
+  "control_timing": {
+    "timeouts": 5,
+    "p95_seconds": 29.3629
+  },
+  "v4_gate": {
+    "gate": "iteration",
+    "rule_version": "v4",
+    "passed": false,
+    "checks": {
+      "gain": false,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": false
+    },
+    "delta_points": -3.9813074352548035,
+    "ci95": [
+      -10.660857873851294,
+      2.4471726190476195
+    ],
+    "candidate_score": 27.830513784461154,
+    "m3_timing_observation": {
+      "control": {
+        "timeouts": 5,
+        "p95_seconds": 29.3629
+      },
+      "candidate": {
+        "timeouts": 10,
+        "p95_seconds": 30.0289
+      }
+    },
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 54.54545454545454,
+          "state_matches": 10,
+          "full_score_samples": 6
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 72.72727272727273,
+          "state_matches": 10,
+          "full_score_samples": 8
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 32.451022451022446,
+          "state_matches": 54,
+          "full_score_samples": 23
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 25.12226512226512,
+          "state_matches": 40,
+          "full_score_samples": 20
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 16.666666666666664,
+          "state_matches": 5,
+          "full_score_samples": 1
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 24.404761904761905,
+          "state_matches": 9,
+          "full_score_samples": 2
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 24.977777777777778,
+          "state_matches": 13,
+          "full_score_samples": 4
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 18.53333333333333,
+          "state_matches": 11,
+          "full_score_samples": 3
+        }
+      }
+    },
+    "cuda_verified": false,
+    "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9."
+  },
+  "integrity": {
+    "samples": 152,
+    "identical_ordered_ids": true,
+    "actual_calls_preserved": true
+  },
+  "run_json": "outputs/e6-v4-dev-a-gold-01.run.json",
+  "metrics": "outputs/e6-v4-dev-a-gold-01.metrics.json",
+  "artifacts_sha256": {
+    "outputs/e6-v4-dev-a-gold-01.run.json": "a15e4677e400ce494c9bcd9e4b3264552c2ec665f50dd2342c82e363cd57a10e",
+    "outputs/e6-v4-dev-a-gold-01.metrics.json": "3d6a2d743806e11e7f49fc639ff3756531c3a093adc63358d60d18cb82430680",
+    "outputs/e6-vs-e5-v4-01.json": "99defcc05916b3b560ce94e3c23975aede057b224f878a6efaa5967c37dd6d8f"
+  },
+  "limitations": "Only model changes, same L3/few-shot bank02/budget2048. Delta -3.981307, CI spans zero; timeouts10 exceed control5+3. No audio, CUDA or held-out evaluation for E6. Keep C1+L3+E5."
+}

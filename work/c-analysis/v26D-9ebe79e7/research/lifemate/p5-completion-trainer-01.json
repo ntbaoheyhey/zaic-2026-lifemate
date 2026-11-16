@@ -1,0 +1,55 @@
+{
+  "id": "RESUME-0-T001",
+  "at": "2026-11-02T17:04:51+07:00",
+  "kind": "Resume authorization and CPU synthetic trainer cleanup; no model evaluation",
+  "base_commit": "8676a95981af447c0ad3a36c1dbffd289c543bac",
+  "authorization": ".codex-orchestrator/GOAL.md section 0",
+  "checks": {
+    "unittest": 195,
+    "skips": 0,
+    "trainer_tests": 9,
+    "ruff": "pass",
+    "format": "pass",
+    "unittest_seconds": 2.256,
+    "evidence_dir": ".codex-orchestrator/verification/T001-20261102T165752"
+  },
+  "measured": [
+    "Interrupted synthetic dropout training resumes bit-identically, including adapter, optimizer, RNG, learning-rate schedule and evaluation history",
+    "Gradient accumulation and the final short group match a manual Adam reference",
+    "Completion-token-weighted evaluation disables dropout and restores mode",
+    "Early stopping and terminal-checkpoint resume do not perform extra updates",
+    "Changed provenance/config/order, inconsistent resume cursor, invalid input and nonfinite loss are rejected"
+  ],
+  "fixes": [
+    "Serialize MLX runtime RNG as copied arrays and restore live arrays in place; assigning the state attribute does not restore the generator",
+    "Bind accumulation group size for Ruff B023; move Path import",
+    "Validate optimizer boundary and nonempty mapping provenance before resume"
+  ],
+  "provenance": {
+    "scripts/completion_trainer.py": "d21b75fda1114c235a87f82af91c5d205cf499058902eb8d777e472b570d3f53",
+    "scripts/training_checkpoint.py": "7194fd3182a4220b83f0b706c39d7634db6508816e1078ba4d6cc3c05d96dfc0",
+    "scripts/completion_loss.py": "aeb84f5f45088ce519940d59f434518b946187ff73dae78688fb8f7916590c8c",
+    "tests/test_completion_trainer.py": "7ba8984beaa9d7c307229d8d3f842cd26355b7a929e993e6ec389ea7f3028c50"
+  },
+  "runtime": {
+    "python": "3.11.17",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "data": "synthetic CPU fixtures only; no model/data download; full regression suite uses configured local dataset",
+  "score": null,
+  "training_started": false,
+  "model_job_launched": false,
+  "dev_b_uses": 1,
+  "validation_uses": 0,
+  "prompt_sha256": "a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f",
+  "split_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "original_wip_backup": ".codex-orchestrator/verification/T001-20261102T165752/completion_trainer.py.before",
+  "decision": "Trainer library complete and CPU tested; real LoRA training remains gated",
+  "remaining": [
+    "G1/G3 and final controller selection",
+    "Real-model runner must pin source/model/tokenizer/data/runtime provenance",
+    "BF16 availability and measured memory",
+    "50 optimizer-step real-model smoke and real training/evaluation (existing T012/T013)"
+  ]
+}

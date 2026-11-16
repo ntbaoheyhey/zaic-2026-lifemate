@@ -1,0 +1,17 @@
+{
+  "id": "P11-Research46",
+  "time": "2026-11-05T18:38:10+07:00",
+  "question": "Những tool bị thiếu trong demo MMR mất ở đâu: toàn bộ bank, điều kiện đủ tư cách, BM25 top32 hay bước chọn vào2048token?",
+  "trigger": "P11-183:28of51missing names absent from recorded demos in37Kaggle wrongtool cases; need distinguish bank gaps from ranking before model work.",
+  "source": {
+    "url": "https://aclanthology.org/2022.naacl-main.191/",
+    "authors": "Ohad Rubin, Jonathan Herzig, Jonathan Berant",
+    "year": 2022,
+    "quote": "performance has been shown to strongly depend on the selected training examples",
+    "scope": "Motivates comparison of recorded selection; does not establish the cause of audio regression."
+  },
+  "method": "Frozen CPU set audit: all demo bank -> exact eligibility -> BM25top32 -> MMRquota -> recordedselected. First terminalKaggle37cases; independently same diagnostic on trainheldout150gold/149cachedASR using already frozen Research13 choices. No inference, ToolEnv, threshold or bank changes.",
+  "limit_minutes": 45,
+  "checks": "Nested coverage sets; each missing name assigned exactly once; terminalKaggle unknown timeout excluded; trainheldout source-family disjoint and oldASR caveat.",
+  "decision": "Describe which future bank/ranking experiment is feasible; do not infer recoverable score or tune from dev-A."
+}

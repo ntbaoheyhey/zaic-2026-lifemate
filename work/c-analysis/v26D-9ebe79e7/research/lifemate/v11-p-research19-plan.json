@@ -1,0 +1,25 @@
+{
+  "id": "P11-Research19",
+  "created_at": "2026-11-05T11:10:59+07:00",
+  "question": "Does the already scheduled fixed E5 anchor reduce empty-demo exposure on heldout cached ASR without losing tool-name coverage?",
+  "measured_trigger": "Quota gold changes only19/152 prompts, leaving8 identical-prompt false-empty; fixed anchor is the remaining mandatory P2 arm. Heldout gold anchor data already exists, cached-ASR anchor behavior not yet audited.",
+  "source": {
+    "url": "https://aclanthology.org/2022.emnlp-main.759/",
+    "authors": "Sewon Min et al.",
+    "year": 2022,
+    "quote": "(1) the label space, (2) the distribution of the input text, and (3) the overall format of the sequence",
+    "scope": "Classification/multiple-choice evidence only; does not establish tool-name contamination or causal agent errors.",
+    "local": "outputs/v11-p/research-min2022-abstract.txt"
+  },
+  "control": "Frozen BM25 and quota from research13, same150train-heldout and149complete older-ASR queries.",
+  "candidate": "Already frozen P2 anchor, unchanged source and tokenbudget2048. No new policy.",
+  "method": [
+    "Reuse existing gold anchor sourceIDs and tokens, verify reconstruction rather than rerun inference",
+    "Render anchor with actual PolicyBackend on299gold/cachedASR queries",
+    "Join frozen BM25/quota metrics; report coverage, empty demo exposure, extra tool names and selection changes",
+    "Check fixed E5 anchor is present and no source leakage; do not tune from results"
+  ],
+  "keep": "Descriptive only. Mandatory anchor gold/audio and original qualification gates remain unchanged; cached ASR is not current ASR2 agent evidence.",
+  "budget_minutes": 45,
+  "model_loaded": false
+}

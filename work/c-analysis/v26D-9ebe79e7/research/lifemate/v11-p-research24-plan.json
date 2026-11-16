@@ -1,0 +1,43 @@
+{
+  "id": "P11-Research24",
+  "created_at": "2026-11-05T12:17:21+07:00",
+  "question": "Can frozen clf24 guide demo ranking without filtering schema, reducing off-target exposure without losing heldout gold/cachedASR tool coverage?",
+  "measured_trigger": {
+    "R1_recall": 0.9738717339667459,
+    "R1_agent_gold_delta": 0.29239766081871343,
+    "anchor_extra_names_vs_BM25": [
+      176,
+      160
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://aclanthology.org/2023.findings-emnlp.930/",
+      "authors": "Shivanshu Gupta, Matt Gardner, Sameer Singh",
+      "year": 2023,
+      "quote": "selects redundant examples while omitting important information",
+      "scope": "Supports checking salient-aspect coverage; does not validate our classifier-guided tool-demo heuristic."
+    }
+  ],
+  "method": [
+    "Use frozen quota candidate pool and same token budget2048/context16384/max3demos; preserve first quota candidate.",
+    "Stable partition remaining candidates: tool_names subset of predicted clf24 set first, then all others in original quota order. Empty quota unchanged; no demo permanently dropped by this new factor.",
+    "Use only visible item and initial environment in frozen clf24; no schema removal, no retraining, no labels during selection.",
+    "Evaluate150 train-heldout gold and149 cachedASR queries, disjoint from both classifier fit and demo bank. Reproduce all baselinequota selections."
+  ],
+  "CPU_keep": "Both modes: covered_names>=quota; extra_names strictly<quota; empty_demos<=quota+2. No parameter sweep; if fail stop this arm.",
+  "live_gates": "If CPU passes, queue after P2/P3/P4/MMR/reverse; gold delta>=1 then audio delta>0,CIlo>-.5,falseempty increase<=2; BEST only Kaggle v7.",
+  "budget_minutes": 45,
+  "policy_pins": {
+    "tool_filter_source": ".worktrees/train/src/lifemate/tool_filter.py",
+    "tool_filter_sha256": "8b6c4afc80b42d3efe42759188d71c714945ee0767ae977be11d45f30e85d74b",
+    "classifier_directory": "outputs/v11-r1-tool-filter-cpu-01",
+    "frozen_sha256": "97efad6a246dead0b5925ece191d9a03ac58eeda4c90099e23356e775233a108",
+    "quota_calibration": "outputs/v11-p/quota-calibration-01.policy.json"
+  },
+  "limitations": [
+    "Proxy metrics are not live agent quality.",
+    "Older cached ASR, not fresh ASR2.",
+    "The classifier-guided partition is our unverified inference, not the published Set-BSR algorithm."
+  ]
+}

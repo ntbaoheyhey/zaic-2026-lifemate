@@ -1,0 +1,66 @@
+{
+  "kind": "local MLX artifact tensor-declaration audit, not final CUDA submission certification",
+  "llm": {
+    "directory": "qwen3.5-4b-4bit",
+    "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+    "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+    "quantization": {
+      "group_size": 64,
+      "bits": 4,
+      "mode": "affine"
+    },
+    "tensors": 1221,
+    "dtype_counts": {
+      "BF16": 948,
+      "U32": 249,
+      "F32": 24
+    },
+    "quantized_weight_tensors": 249,
+    "stored_tensor_elements": 991474176,
+    "unpacked_weight_and_other_elements": 4539265536,
+    "quantization_auxiliary_elements": 131399680,
+    "conservative_elements_including_auxiliary": 4670665216,
+    "declared_base_parameters": 4659865088,
+    "files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 3034300695,
+        "header_sha256": "719d501b70069beaa0e34c09d11dfc9b223ca4171d56daa6ef26dd34cb145aa7"
+      }
+    ],
+    "interpretation": "Counts every stored float/integer element conservatively and reconstructs U32 affine packed weight dimensions; buffers/tied duplicates are not subtracted. Header hash is not a full weight-file checksum."
+  },
+  "asr": {
+    "directory": "qwen3-asr-0.6b-8bit",
+    "repo_id": "mlx-community/Qwen3-ASR-0.6B-8bit",
+    "revision": "89e96d92ba34aca20b3e29fb10cc284097d1219f",
+    "quantization": {
+      "group_size": 64,
+      "bits": 8,
+      "mode": "affine"
+    },
+    "tensors": 1005,
+    "dtype_counts": {
+      "BF16": 808,
+      "U32": 197
+    },
+    "quantized_weight_tensors": 197,
+    "stored_tensor_elements": 354062336,
+    "unpacked_weight_and_other_elements": 782426112,
+    "quantization_auxiliary_elements": 18624512,
+    "conservative_elements_including_auxiliary": 801050624,
+    "declared_base_parameters": 938008576,
+    "files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 1006229426,
+        "header_sha256": "34d7815a56828ea585d8257fdebde83327bba30d18ca6c5ffb8dea856fb24dc9"
+      }
+    ],
+    "interpretation": "Counts every stored float/integer element conservatively and reconstructs U32 affine packed weight dimensions; buffers/tied duplicates are not subtracted. Header hash is not a full weight-file checksum."
+  },
+  "declared_total": 5597873664,
+  "conservative_total_including_quantization_auxiliary": 5471715840,
+  "under_strict_limits": true,
+  "adapters_or_other_models": []
+}

@@ -1,0 +1,54 @@
+{
+  "status": "BYTE_IDENTICAL_COMMON_ANCESTRY_REVERIFIED",
+  "inherited_manifest_sha256": "b04dd0c7bbb11e7edeb75e500aa38c766c4052e59d087a95f080090248fe0324",
+  "inherited_descriptor_sha256": "11149b1c991b76387e719427c8f1eeb71ff43ca0dda996b1f8fce95659b37e0a",
+  "stages": [
+    {
+      "job": "v20-i13-lr-b-01",
+      "training_receipt_sha256": "5c6768585e213bdd7aaa49d15aa70fa9aa1c0eebaea327a03e1cc2ba71849113",
+      "source_files": 74,
+      "depends_on": []
+    },
+    {
+      "job": "v21-c2-seg01-r02",
+      "training_receipt_sha256": "4992f07e2ba9d8d77acf6237cbb3329816b1e14407867d5474844fa668a4da80",
+      "source_files": 80,
+      "depends_on": [
+        "v20-i13-lr-b-01"
+      ]
+    },
+    {
+      "job": "v21-c2-seg02-r02",
+      "training_receipt_sha256": "2a0cf42fe333e28f81588f9d2ad8f8fda6fd1d75810cb0b4926b92a30132a2f9",
+      "source_files": 81,
+      "depends_on": [
+        "v21-c2-seg01-r02"
+      ]
+    },
+    {
+      "job": "v21-c2-seg03",
+      "training_receipt_sha256": "6c945fa10d51d20f33071a2cf1c96ec6675b071be79bcf869a1fc7f7764e6396",
+      "source_files": 81,
+      "depends_on": [
+        "v21-c2-seg02-r02"
+      ]
+    },
+    {
+      "job": "v21-c2-seg04",
+      "training_receipt_sha256": "feaa35e447872f2550a4f9dce0dd723275a06cb130f3c0c4ff564e9ddf729b14",
+      "source_files": 81,
+      "depends_on": [
+        "v21-c2-seg03"
+      ]
+    },
+    {
+      "job": "v21-c2-seg05",
+      "training_receipt_sha256": "c14d6cb4c353722210f52321a83c0ce0565817eb7e350542444decc402aeffcf",
+      "source_files": 81,
+      "depends_on": [
+        "v21-c2-seg04"
+      ]
+    }
+  ],
+  "scope": "Original source and training receipt hashes only; no inherited image or GPU parity verdict."
+}

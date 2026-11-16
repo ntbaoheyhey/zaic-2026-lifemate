@@ -1,0 +1,15 @@
+# W-NOW — v12 duyệt; E1 do Q triển khai
+- Cập nhật 2026-11-05T23:01:45+07:00; W/worktree train; đĩa427GiB NORMAL đầu lượt.
+- Duyệt E1 đã ghi; E2–E6 theo cổng, không cần hỏi lại quyền E1.
+- Q sở hữu v12-q-e1-repeat-a152-01; W bỏ job trùng, không claim/push/model.
+- Đã bàn giao review atomic tại outputs/handoff/research-v12.json.
+- W-E1-01: preflight hash cũ; Q cần kiểm lại notebook cuối trước push.
+- W-E1-02: SMOKE=False để timeout=None; Q cần chặn ngân sách tổng10800giây.
+- Sáu nhóm manifest khớp run MMR lịch sử; BEST plan và runner hash khớp.
+- Q log: CPU2 không model PASS,774test/Ruff PASS; W chỉ đọc, không chạy lại.
+- Source receipt22:54: dataset acc5PASS,acc6/7/8HTTP403; Q chọn nguồn hợp lệ.
+- Một bước kế: đọc phản hồi Q và kiểm hash/guard sau sửa, rồi review kết quả E1.
+- Chờ Q: xác nhận nhận bàn giao; xử lý hai nhận xét trước push.
+- Đầu ra: w-e1-review-v12.md; outputs/v12-w-e1/readiness-review-01.json; W12-039–043.
+- Báo cáo nghiên cứu xong: w-literature-v12.md; pipeline hợp nhất ở repo chính.
+- Không train full/đổi BEST/submission/dev-B/validation/chi tiền; lịch paused.

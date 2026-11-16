@@ -1,0 +1,57 @@
+{
+  "id": "P11-Research55",
+  "created_at": "2026-11-05T20:27:14+07:00",
+  "question": "Does one generic record-binding reminder improve next-call exact correctness on seven already identified original-train binding prefixes, before any end-to-end experiment?",
+  "measured_trigger": "Research54 rules out length truncation in four observed failures; Research51 identifies train-only binding prefixes. Cause remains unknown.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2307.03172v3",
+      "authors": "Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, Percy Liang",
+      "year": 2023,
+      "quote": "query-aware contextualization minimally affects performance trends in the multi-document question answering task",
+      "scope": "Section4.2: positioning helps synthetic key-value retrieval but not general QA; no LifeMate guarantee."
+    },
+    {
+      "url": "https://arxiv.org/html/2606.16364v2",
+      "authors": "Shiyang Chen",
+      "year": 2026,
+      "quote": "does not yet transfer to a multi-turn loop",
+      "scope": "Single-turn tool-name selection; not an argument-grounding fix. No attention intervention proposed."
+    }
+  ],
+  "candidate_instruction": "Trước mỗi tool call phụ thuộc kết quả tra cứu, chọn đúng bản ghi khớp đối tượng và điều kiện của yêu cầu cuối; lấy từng giá trị tham số từ bản ghi đó, không lấy giá trị của bản ghi khác. Không thêm thao tác hoặc gọi lại thao tác đã xong.",
+  "intervention": "Append the single fixed instruction before first system ChatML im_end. Preserve all other prompt bytes, including E5 demonstrations, observed results and generation suffix. No search, tool, repair, overwrite or extra reasoning tokens.",
+  "control": "Frozen main E5 prefix, same main MLX model, greedy seed2026, fresh cache each arm,256tokens,60s diagnostic timeout. Next-call feasibility, NOT current-BEST eligibility.",
+  "input": "outputs/v11-r5-render-main-e5-01/train-ready.jsonl",
+  "input_sha256": "68ecb316e6d7633b03de8014569c43722d9a420f87d9030c79807388bcb75ddb",
+  "binding_details_sha256": "6b1fb73a3ab81170bb52f66390a1dfd47b32c34acad325108440d4fd2c34b37a",
+  "selected_ids": [
+    "train_0343:main:gold:3",
+    "train_0343:main:gold:4",
+    "train_0045:main:gold:3",
+    "train_0284:main:gold:3",
+    "train_0284:main:gold:4",
+    "train_0163:main:gold:3",
+    "train_0230:main:gold:3"
+  ],
+  "sources_count": 5,
+  "pairs": 7,
+  "labels_used_for": "Membership from prior train-only audit and offline scoring; no gold value/tool name in instruction.",
+  "cheap_gate": {
+    "minimum_additional_exact_calls": 2,
+    "maximum_regressed_cases": 0,
+    "maximum_added_parse_errors": 0,
+    "maximum_added_timeouts": 0
+  },
+  "stop": "Any cheap gate fails: stop, no rewrite/sweep. Pass requires fresh matched current-MMR train-heldout full trajectories before dev-A or Kaggle; never score this diagnostic as agent gain.",
+  "next_agent_gate": "Train-heldout paired delta>0,CI95lower>0,no added falseempty/timeout; then Mac dev-A gold>=+1,audio delta>0 CIlo>-.5 falseempty<=+2; Kaggle retention before BEST.",
+  "max_mac_lock_seconds": 900,
+  "priority": "After semantic49 and R next short ASR slot, shared lock mandatory; CPU preflight first.",
+  "status": "preregistered-before-candidate-inference",
+  "limitations": [
+    "Seven prefixes from five original-train sources; selected diagnostic, not generalization.",
+    "Baseline already says preserve values/read results; reminder may be redundant or induce repeat calls.",
+    "Literature motivates testing, not exact instruction or causal explanation.",
+    "Do not modify R recipe or start full training."
+  ]
+}

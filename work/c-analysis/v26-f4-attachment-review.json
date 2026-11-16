@@ -1,0 +1,73 @@
+{
+  "time": "2026-11-15T09:49:47.249306+07:00",
+  "status": "GO_EXACT_SOURCE_PREPARATION_ATTACHMENT_ONLY",
+  "request_time": "2026-11-15T09:32:27.952667+07:00",
+  "B_intake_receipt": "outputs/release/v26-s2-pre/f4-dossier-intake.json",
+  "B_intake_receipt_sha256": "64d99992cc2f296348e2df8020a760185635f8723845c3df5918a2a1367a0806",
+  "context": "outputs/release/v26-s2-pre/f4-dossier-attachment",
+  "context_release_sha256": "ef2d6046e63e013e56d51b144cdba06bd6b2c07135e20369b001b74db681f91a",
+  "descriptor_sha256": "00d1ffb8059d1559bcdd2309765173ee335c95734fb4c22ae118ad40441e3449",
+  "C_manifest_sha256": "54b6fd6bff8e9eff68a0aeeaa05e3f4446043ca2e4484a76ccc357ccadf96ecb",
+  "original_dossier_files_unchanged": 1258,
+  "attached_training_files": 1262,
+  "stage_source_files": 1203,
+  "all_source_files_rehashed": 1736,
+  "base_source_files_unchanged": 474,
+  "legacy_receipt_aliases": {
+    "receipts/asr-export.json": {
+      "source": "receipts/inherited/asr-export.json",
+      "sha256": "76b0d93f42499faab66e5d4c24a5fa9dfa510a21dddd335217af514836cbd56c"
+    },
+    "receipts/asr-base-model-manifest.json": {
+      "source": "receipts/inherited/asr-base-model-manifest.json",
+      "sha256": "7b583eed1fb5122735f278ac5c68385906053a8bb9a0ab499f0576368c9675cb"
+    },
+    "receipts/asr-resources.json": {
+      "source": "receipts/inherited/asr-resources.json",
+      "sha256": "6cdda7538844df42140cdef8202aa39b31efbff89e43b87ea9c5d8f3235f0214"
+    },
+    "receipts/asr-measured-hours.json": {
+      "source": "receipts/inherited/asr-measured-hours.json",
+      "sha256": "1da5d226cff346a0fe89d9ef0a1072dae7a0b07d15c9e9d56e6be7117f995d28"
+    }
+  },
+  "dossier_relative_references_checked": 35,
+  "missing_attached_references": [],
+  "original_dossier_missing_nested_references": [
+    "receipts/asr-base-model-manifest.json",
+    "receipts/asr-export.json",
+    "receipts/asr-measured-hours.json",
+    "receipts/asr-resources.json"
+  ],
+  "nested_reference_owners": {
+    "receipts/asr-base-model-manifest.json": [
+      "receipts/inherited/asr-chain.json"
+    ],
+    "receipts/asr-export.json": [
+      "receipts/inherited/asr-chain.json"
+    ],
+    "receipts/asr-measured-hours.json": [
+      "receipts/inherited/asr-chain.json"
+    ],
+    "receipts/asr-resources.json": [
+      "receipts/inherited/asr-chain.json"
+    ]
+  },
+  "source_origin_reuse": "All 1736 source/support file hashes occur in the exact previously scanned C dossier; four additional copies introduce no new content.",
+  "strict_scan_verdict": "fail",
+  "strict_findings": 102,
+  "new_or_unreviewed_findings": 0,
+  "validation_scope_correction": "C's earlier delivered_relative_references PASS tested references in reproduction.json only. It missed four nested receipts/inherited/asr-chain.json references left at pre-relocation paths. This addendum supersedes any broader claim that the original 1258-file dossier alone resolved all supporting-document references. B's four byte-identical pinned copies correct that delivery gap without altering an original dossier byte.",
+  "future_attachment_requirement": "Reattach all original 1258 dossier files plus these exact four receipt copies to the new matching context after D's actual freeze. Verify and pin all 1262 training_code files, every model map and all 35 references. Preserve the original published dossier and this correction.",
+  "model_maps_match_export": true,
+  "model_files_present": false,
+  "model_loaded": false,
+  "absolute_host_paths": [],
+  "S1_protected_pins_unchanged": true,
+  "export_context_unchanged": true,
+  "D_frozen_controller_integrated": false,
+  "GPU_parity_measured": false,
+  "S2_image_or_tar_GO": false,
+  "B20_done": false,
+  "scope": "Independent source-only preparation attachment and four receipt copies. No final-source, controller, runtime, image or tar approval."
+}

@@ -1,0 +1,153 @@
+{
+  "id": "T006-E10-parent-schema-integration-03",
+  "at": "2026-11-02T20:51:42+07:00",
+  "status": "PASS",
+  "goal_link": "GOAL.md criterion 2",
+  "source_base_commit": "8214c9a50e27e9ff51d5e682604928af10774665",
+  "original_implementation_commit": "49a6e3885138bc41eb3670098ac1918551353467",
+  "prepared_fix_commit": "18da40cc34148617ecb9c07e5d9e54adb1e2d635",
+  "issue": "Enabling normalization deferred native numeric/bool scalar decoding even when the parent parameters schema was skipped, breaking otherwise valid calls.",
+  "change": "Share object traversal eligibility between native parsing and normalization; preserve ordinary typed decoding whenever the parent schema is skipped.",
+  "flag": "--normalize-arguments",
+  "default": false,
+  "controller": "native",
+  "behavior": "Schema-directed numeric/bool coercion and unambiguous case/whitespace-insensitive enum matching occur before runtime validation. No keys, defaults, schema branches or values are invented.",
+  "parent_schema_coverage": [
+    "allOf",
+    "anyOf",
+    "oneOf",
+    "not",
+    "if",
+    "$ref",
+    "$dynamicRef",
+    "patternProperties"
+  ],
+  "new_tests": 3,
+  "regression_scope": [
+    "typed integer/number/bool parsing",
+    "validation, execution, history and actual-call accounting",
+    "quoted invalid scalars/enums unchanged when parent schema is skipped"
+  ],
+  "before": {
+    "result": "EXPECTED_FAIL",
+    "tests": 19,
+    "failed_subtests": 32,
+    "log": ".codex-orchestrator/verification/T006-e10-parent-schema-03/regression-before.log"
+  },
+  "verification": {
+    "full_suite": {
+      "status": "PASS",
+      "tests": 228,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-03/unittest.log"
+    },
+    "normalization": {
+      "status": "PASS",
+      "tests": 19,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-03/regression-after.log"
+    },
+    "no_dev_leak": {
+      "status": "PASS",
+      "tests": 2,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-03/no-dev-leak.log"
+    },
+    "ruff_lint": "PASS",
+    "ruff_format": "PASS",
+    "formatted_files": 106,
+    "commands": ".codex-orchestrator/verification/T006-e10-parent-schema-03/commands.json",
+    "acceptance": ".codex-orchestrator/verification/T006-e10-parent-schema-03/acceptance.json"
+  },
+  "source_integrated": true,
+  "file_manifest": {
+    "src/lifemate/argument_normalization.py": {
+      "original": "8c41879351ceb39a050628f1538559b8d10eebaec794be78a59d19f36ac49059",
+      "patched": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f"
+    },
+    "src/lifemate/native_agent.py": {
+      "original": "8d791501a972e852e3985128a520848256158c51a6ca9e3cb356085968d1c17c",
+      "patched": "34b110e7e381a5ec77e211ddfb6f2ffaa0d0242123b437133e78ee9e1adbb5e3"
+    },
+    "tests/test_argument_normalization.py": {
+      "original": "dbd07d79f07c912e288b69954e5ca3d51c3d3d1a1116113e49c35a6bc3313cae",
+      "patched": "548217ae94dbd448a491d9d4d36ba9cef57afe9655a6018187b56ce65202100e"
+    }
+  },
+  "integrity_checks": {
+    "patched:src/lifemate/argument_normalization.py": true,
+    "patched:src/lifemate/native_agent.py": true,
+    "patched:tests/test_argument_normalization.py": true,
+    "unchanged:src/lifemate/__init__.py": true,
+    "unchanged:src/lifemate/telemetry.py": true,
+    "unchanged:src/lifemate/asr.py": true,
+    "unchanged:src/lifemate/backends.py": true,
+    "unchanged:src/lifemate/cli.py": true,
+    "unchanged:src/lifemate/pipeline.py": true,
+    "unchanged:src/lifemate/agent.py": true,
+    "unchanged:src/lifemate/run_io.py": true,
+    "unchanged:src/lifemate/evaluate.py": true,
+    "unchanged:src/lifemate/baseline_agent.py": true,
+    "unchanged:src/lifemate/data.py": true,
+    "splits_unchanged": true,
+    "queue_read_only": true,
+    "regression_reproduced": true,
+    "full_suite": true,
+    "normalization": true,
+    "no_dev_leak": true,
+    "ruff_lint": true,
+    "ruff_format": true,
+    "diff_check": true,
+    "preserved:dev_b_uses": true,
+    "preserved:validation_uses": true,
+    "preserved:reserved_runs": true,
+    "preserved:g1_pairs": true,
+    "preserved:iteration": true,
+    "preserved:p2_v3": true,
+    "preserved:p2_stop": true,
+    "preserved:best": true,
+    "preserved:gate_passed": true,
+    "preserved:last_job": true,
+    "no_running_jobs": true,
+    "g1_exit_zero": true
+  },
+  "model_slot": {
+    "recorded_pids_absent": [
+      29817,
+      29818,
+      44118,
+      44121,
+      52551,
+      52552
+    ],
+    "candidate_exit": {
+      "id": "G1-C1-dev-B-gold-01",
+      "returncode": 0,
+      "ended": "2026-11-02T20:44:55+07:00",
+      "elapsed_seconds": 1202.876,
+      "log": "outputs/logs/g1-c1-dev-b-gold-01-worker.log",
+      "output": "outputs/g1-c1-dev-b-gold-01.jsonl"
+    },
+    "candidate_rows": {
+      ".jsonl": 80,
+      ".traces.jsonl": 80
+    },
+    "source_snapshot_verified_before_integration": true,
+    "source_snapshot": "outputs/g1-source-01/lifemate",
+    "g1_evaluation_owner": "T008",
+    "g1_scored_here": false
+  },
+  "heldout": {
+    "dev_b_uses": 2,
+    "validation_uses": 0,
+    "uses_added": 0
+  },
+  "model_jobs_started": 0,
+  "limitations": [
+    "Synthetic CPU tests establish software contracts, not model quality, latency or CUDA evidence.",
+    "P2 remains frozen after three discards; this fix does not authorize E10 inference or change winner defaults.",
+    "T008 must verify/score existing G1 outputs against their pinned source snapshot; live source now includes this default-OFF correction."
+  ],
+  "commit_receipt": "outputs/autopilot-state.json:t006_parent_schema_fix and .codex-orchestrator/handoffs/T006.md",
+  "evidence_dir": ".codex-orchestrator/verification/T006-e10-parent-schema-03"
+}

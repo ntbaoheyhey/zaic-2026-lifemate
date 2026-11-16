@@ -1,0 +1,122 @@
+{
+  "gate": "G1",
+  "passed": false,
+  "checks": {
+    "gain_at_least_ten": true,
+    "paired_ci_lower_positive": true,
+    "has_write_improved": true,
+    "at_least_twice_noop": true,
+    "dev_a_latency": true,
+    "dev_b_confirmation": true,
+    "dev_b_latency": false
+  },
+  "delta_points": 12.871240601503759,
+  "ci95": [
+    7.192551691729324,
+    18.834743107769423
+  ],
+  "candidate_score": 29.088345864661655,
+  "note": "Numeric evidence only; no state mutation or held-out use. G1-pre is eligibility for dev-B, not a G1 pass. Absolute CUDA latency remains mandatory at G5.",
+  "rule_version": "v3",
+  "groups": {
+    "empty": {
+      "control": {
+        "samples": 11,
+        "score": 45.45454545454545,
+        "state_matches": 9,
+        "full_score_samples": 5
+      },
+      "candidate": {
+        "samples": 11,
+        "score": 63.63636363636363,
+        "state_matches": 10,
+        "full_score_samples": 7
+      }
+    },
+    "has_write": {
+      "control": {
+        "samples": 111,
+        "score": 16.65165165165165,
+        "state_matches": 29,
+        "full_score_samples": 15
+      },
+      "candidate": {
+        "samples": 111,
+        "score": 29.262119262119263,
+        "state_matches": 52,
+        "full_score_samples": 22
+      }
+    },
+    "ask_plus_action": {
+      "control": {
+        "samples": 14,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      },
+      "candidate": {
+        "samples": 14,
+        "score": 12.38095238095238,
+        "state_matches": 6,
+        "full_score_samples": 0
+      }
+    },
+    "dev-A-rare": {
+      "control": {
+        "samples": 25,
+        "score": 27.0,
+        "state_matches": 13,
+        "full_score_samples": 5
+      },
+      "candidate": {
+        "samples": 25,
+        "score": 22.8,
+        "state_matches": 14,
+        "full_score_samples": 3
+      }
+    }
+  },
+  "absolute_latency_observation": {
+    "control": false,
+    "candidate": false,
+    "cuda_g5_verified": false
+  },
+  "at": "2026-11-03T00:31:55+07:00",
+  "kind": "CPU gate recheck of existing metrics; no replay, inference, or held-out charge",
+  "decision": "FAIL_G1_RELATIVE_LATENCY",
+  "dev_b": {
+    "samples": 80,
+    "control_score": 24.51893939393939,
+    "candidate_score": 31.500000000000007,
+    "delta_points": 6.981060606060616,
+    "ci95": [
+      -1.3527462121212122,
+      15.299053030303025
+    ],
+    "control_timeouts": 2,
+    "candidate_timeouts": 4,
+    "control_p95_seconds": 27.8943,
+    "candidate_p95_seconds": 29.397,
+    "p95_limit_seconds": 28.8943,
+    "timeouts_guard_passed": false,
+    "p95_guard_passed": false
+  },
+  "interpretation": "All v3 section7.3 score checks pass; the dev-B relative latency guard fails both timeout and P95 tests. 28.8943s is the allowed control+1s limit, not the measured control P95 (27.8943s). Orchestrator task PASS only meant the decision was completed.",
+  "working_best": "C1 native, flags OFF, explicit development fallback with latency risk",
+  "cli_default": "baseline; change only after a genuine G1 pass",
+  "next": "Open only the newly authorized L3 and L4 track, each one factor on152 dev-A versus C1. Do not repeat either completed dev-B configuration.",
+  "budgets": {
+    "dev_b_uses": 2,
+    "validation_uses": 0,
+    "additional_uses": 0
+  },
+  "command": ".venv-full/bin/python scripts/check_gates.py --report outputs/e1-native-vs-control-01.json --gate G1 --noop-score 7.2368421052631575 --confirmation outputs/g1-baseline-vs-c1-dev-b-01.json --output outputs/g1-recheck-v2-gate-01.json",
+  "provenance": {
+    "outputs/e1-native-vs-control-01.json": "d93419e94966f93076c09005c5fc83dda4a60d33f6bdc851cc51bce9e0295dae",
+    "outputs/g1-baseline-vs-c1-dev-b-01.json": "6d05ff4e5c765485c654155e4045da21908ebbc81dd13ac0fac8d94306adf4c3",
+    "scripts/check_gates.py": "c0d5d5584affbdee8a3a49c7e671e63480629774ba2971c788be50091a22b826",
+    "research/lifemate/codex-mega-prompt-v3.md": "5e1bd64e4695147e48afa1bedf1f73e783531e8acddb8c299ca7dbc44fd45e3c",
+    "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+  },
+  "legacy_report_preserved": "research/lifemate/g1-legacy-gate-01.json"
+}

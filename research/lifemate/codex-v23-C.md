@@ -1,8 +1,10 @@
-# LifeMate v23-C: ASR (voice → text) error clusters and ASR fixes (lane C of 3)
+# LifeMate v23-C: ASR (voice → text) error analysis (done) → synthetic data for the 11 new apps (lane C of 3)
 
-Written by the reviewer on **Fri 13/11/2026 19:40 VN**. This file **replaces `codex-v22.6-C.md`** (C never really started under it: no `outputs/handoff/v22/C/` exists). You are a **new Codex session with no history**: §0 is your onboarding. The user re-pastes this same file (or "read research/lifemate/codex-v23-C.md and follow it") after every restart; §R tells you where to continue.
+> **Đã gộp v23.1–v23.4 (Sat 14/11/2026 00:45 VN).** This main file now contains every still-valid line of the addenda v23.1, v23.2, v23.3 and v23.4; **do not read those addenda any more**. Every future change is edited into this main file.
 
-**Lanes.** A = LLM training and public files of LLM checkpoints. B = the shipping ASR (`asr_final`), ASR training, cross-fit transcripts, Mac disk. **C (you) = only the speech-to-text step: find which ASR errors break tool arguments, propose and test general fixes.** The LLM, prompts, controller and tool calls are out of scope except as a downstream signal. Nobody touches another lane's files, jobs or accounts.
+> Rules: target 90 is the user's goal; **no packaging / no solution build** (the user tests only one solution per day, packaging only on a separate instruction); **no public/private test data in any training input, pack or synthetic row**; CPU only (GPU only via `released_to_C` or B); an account in `released_to_C` that you do not push a job on within 1 h goes back to its lane (A or B marks it `RECLAIMED`), so never hold one "just in case" (Sat 14/11: acc9 and acc18 returned this way); **no idle state**; next CPU priority (Sat 14/11): extend the c11 empty-answer analysis to the newest files (F5 + W-PM e4, C2 + W-PL all) and feed the new-app request types behind empty answers into the next SYNTH batches (still no test text in any row) (A and B are running, so C runs too); one 15-minute schedule.
+
+**Lanes.** A = LLM training and public files of LLM checkpoints. B = the shipping ASR (`asr_final`), ASR training, cross-fit transcripts, Mac disk. **C (you) = (done) ASR error clusters, audio preprocessing and fix tests; (now) synthetic training data for the 11 new apps on the Mac CPU, the input pack and the intake for a teammate's synthetic data, and analysis of empty outputs.** Nobody touches another lane's files, jobs or accounts.
 
 Work in git worktree `~/Documents/ChatGPT/zaic/.worktrees/c-asr` (branch `c-asr`, created from `codex/lifemate-autopilot`; symlink `outputs` and `.venv` to the main repo); commit only there. Your files go under `outputs/handoff/v22/C/`. Repo prose in English. **Every message to the user: Vietnamese, ≤ 8 lines, numbers first, prefix `[C]`.**
 
@@ -25,9 +27,9 @@ Work in git worktree `~/Documents/ChatGPT/zaic/.worktrees/c-asr` (branch `c-asr`
 
 ## R. Resume (every start, every restart, after every autocompact)
 
-1. First start only: create the worktree and `outputs/handoff/v22/C/`; save this file verbatim as `research/lifemate/codex-v23-C.md`; create `C/C-NOW.md`; create `C2A.json` and `C2B.json` (`{"session":"C","updated":…,"gpu_requests":[],"questions":[]}`) if missing.
+1. First start only (already done earlier; skip what exists): create the worktree and `outputs/handoff/v22/C/`; save this file verbatim as `research/lifemate/codex-v23-C.md` (overwrite any older copy); create `C/C-NOW.md`; create `C2A.json` and `C2B.json` (`{"session":"C","updated":…,"gpu_requests":[],"questions":[]}`) if missing.
 2. Every start: read this file → `C/C-NOW.md` → `B2C.json` and `A2C.json` (if they exist: `released_to_C`, answers) → `B2A.json` keys `asr_final`, `crossfit_transcripts_wpm` (read only) → your open claims (`session:"V23C"`).
-3. Continue with the **first step in §3 without `C/DONE-<step>`**. Never redo a step with its DONE file.
+3. C1–C6 are DONE (§3). Follow the **order in §7**; continue with the first step there without its marker. Never redo a step with its DONE file. Check `outputs/handoff/v22/synth/incoming/` at every 15-minute wake.
 4. Exactly **one** schedule in this chat: every 15 minutes "read outputs/handoff/v22/C/C-NOW.md and research/lifemate/codex-v23-C.md §R, then continue". **No idle state:** if you are waiting on a GPU result, work on the next CPU step; if nothing is runnable, sleep ≤ 15 min and re-check.
 
 ---
@@ -56,59 +58,8 @@ Work in git worktree `~/Documents/ChatGPT/zaic/.worktrees/c-asr` (branch `c-asr`
 
 ---
 
-## 3. Steps (markers `outputs/handoff/v22/C/DONE-C1` … `DONE-C6`)
-
-### C1. Error clusters on gold data (CPU, ≤ 2 h; extend once when W-PM cross-fit is READY) → `DONE-C1`
-1. Align hypothesis vs reference (word + char) for: W-PM e4 and e6 on ASR_DEV (534), ASR2 on ASR_DEV, and the ASR2 cross-fit on all 5,036. Classify every error span: `E1` proper/foreign name · `E2` number, time, date, money, code (incl. number words vs digits) · `E3` short keyword / domain word (mã, tuyến, OTP, app or tool words) · `E4` English word or brand · `E5` regional/dialect word · `E6` deletion of a short word (tháng, không, nữa…) · `E7` insertion/hallucination · `E8` empty or truncated · `E9` spacing/punctuation only (harmless).
-2. **Slot damage:** for each clip that is the current turn of a train sample, take the gold tool-call arguments from `train.jsonl` (names, numbers, devices, places, amounts, dates; normalized) and count values present in the reference but missing or changed in the hypothesis. Report per class the number of **broken tool arguments** and of **samples with ≥ 1 broken argument**.
-3. **Oracle-of-two** on ASR_DEV: CER and broken arguments if a perfect chooser picked the better of W-PM e4 / ASR2 per clip, and per span (ROVER ceiling). This is the ceiling of fusion.
-4. **Fit check:** W-PM e4 CER on 300 random `asr_train.jsonl` clips (trained on). If no output exists, put a request in `C2B.json` and continue. Train CER ≈ dev CER → under-fit (more epochs/data help); train ≪ dev → memorises (variety, augmentation, biasing help). One line.
-5. When `crossfit_transcripts_wpm` is READY: rerun 1–3 on all 5,036 clips with W-PM cross-fit vs ASR2 cross-fit (larger, still held-out) and update the tables.
-Deliverable `C/c1-dev-errors.md` + `c1-dev-errors.jsonl`.
-
-### C1b. Audio preprocessing before ASR (user proposal; CPU ≤ 1 h + one short GPU run ≤ 1 GPU-h) → `DONE-C1b`
-Why: the user hears some clips as hard to understand by ear. The audio is technically clean (noise floor ≈ −65 dB), so first find out **what makes those clips hard**, then test cheap, inference-time variants.
-1. **Hard-clip profile (CPU, ASR_DEV 534 clips, gold text known):** for each clip compute RMS/peak level (dBFS), leading/trailing silence, clipped-sample share, speech rate (gold characters per second of voiced audio), duration, and current vs history turn. Correlate with W-PM e4 CER and broken arguments (C1). Answer in a table: are high-error clips quiet, fast, truncated/clipped at the edges, or just dialect/names (then preprocessing will not help)? Do the same profile, without labels, for the 25 clips of `c3-nghe.md` later.
-2. **Variants, one GPU run on ASR_DEV** (W-PM e4 inference, same decode settings; request in `C2B.json` or run on a `released_to_C` account): (a) none (control); (b) loudness normalize to −20 LUFS / peak −1 dBFS; (c) trim leading/trailing silence (energy VAD, keep 150 ms padding); (d) time-stretch **0.9×** with pitch kept (inside the training speed-perturbation range ×0.9–1.1); (e) light high-pass 80 Hz; (f) b + c combined; (g) **one** denoise try (e.g. spectral gating) only, since denoise usually hurts Whisper on clean audio. Record CER, broken arguments, empty outputs and T4 seconds per clip for each.
-3. **Keep rule:** a variant is kept only if CER drops **≥ 0.3 points absolute** vs (a), broken arguments and empties do not rise, and the added latency per sample on A30 is small (estimate; (d) makes audio 11 % longer). It must be applied **identically at training and at inference**: if it is inference-only and W-PM was trained on raw audio, test that as is first; if a retrain of W-PM on preprocessed audio is needed, put it in `C2B.json → dataset_proposals` and B decides (only if it can be public-tested before Sun 18:00).
-4. A kept variant becomes a C5 candidate (flag `audio_preproc=<variant>`), through the same dev gate and public subset splice.
-5. **User priority (13/11 19:50):** fix **quiet speech, disfluent / non-linear sentences (restarts, self-corrections, filler), and regional accents** first; proper names come last (skip them if no general fix exists). Order of work, safest first:
-   - **(i) Training augmentation proposal for B** (most likely to finish in time): random gain −20…+6 dB (with very quiet copies), speed 0.85–1.15, SpecAugment (time + frequency masks), light additive noise (SNR 20–35 dB) and light room reverb, applied on train clips only. Put it in `C2B.json → dataset_proposals` with the exact recipe; B decides whether its W-PM retrain can be public-tested before the deadline. Augmentation affects only training; inference stays unchanged.
-   - **(ii) Cheap inference preprocessing** (steps 2–3 above): it must match what the shipped ASR saw in training or be shown harmless on ASR_DEV.
-   - **(iii) Regional accents and disfluency** (no new model): measure on ASR_DEV by tagging gold clips that contain regional words (nghen, hổng, dùm, mô, ni, chi, rứa…) or restarts/self-corrections ("à không", "à mà thôi", repeated words), and report W-PM CER and broken arguments on these subsets vs the rest. Fixes come from C4 families 2 (context prompt) and 5 (targeted data: upweight train clips with these traits).
-   - **(iv) Speech-enhancement model, hard time box ≤ 2 h in total, drop it if CER on ASR_DEV does not fall.** **SonicMaster** (AMAAI-Lab, arXiv 2508.03448, Aug 2025) is a text-conditioned **music** restoration and mastering model, not a speech model: try it only if the time box allows, and expect no gain. A small **speech** enhancement model is a better fit. Any model must be released before **26/10/2026** with a suitable licence, and you must record its release date, licence and **parameter count**: it counts toward the 6B limit, and LLM + W-PM leaves about 0.8B. Also measure its A30-estimated latency inside the 30 s per sample. Denoise/enhancement usually hurts Whisper on clean audio, so the keep rule in step 3 applies unchanged.
-6. **Deadline: every ASR change (preprocessing, augmentation retrain, enhancement model) must be decided by Sun 15/11 18:00 VN**, when B freezes `asr_ship`. Anything that cannot be public-tested by then is dropped. Preprocessing or enhancement runs inside the 30 s sample clock, so latency is part of the gate, not an afterthought.
-Deliverable `C/c1b-audio-preproc.md` (profile table, variant table, accent/disfluency subset table, augmentation proposal, enhancement verdict). Run it right after C1, before C2; while a GPU run waits, continue with C2.
-
-### C2. Public suspects, no labels (CPU, ≤ 1.5 h) → `DONE-C2`
-For all 1,933 public clips from the two trace sets: W-PM vs ASR2 text; disagreement overall and **restricted to slot tokens** (digits/number words, capitalized/Latin tokens, words from the installed apps' spec); suspicion signals (log-probs if logged, words outside train+spec vocabulary, Latin gibberish, characters per second too low for the clip length, empty); current vs history turn; new-app vs old-app sample; downstream signal only (sample empty in 45.98, calls changed 35.50 → 45.98). Tag suspected `E1`–`E8`. Deliverable `C/analysis-public/c2-clips.jsonl` + `c2-summary.md`.
-
-### C3. Cluster table + listening sheet (CPU, ≤ 1 h) → `DONE-C3`
-- `C/analysis-public/c3-clusters.md`: ≤ 12 rows: cluster (class × context) · broken-argument rate on gold data (C1) · suspected count on public · estimated public points at stake (samples × chance it zeroes the sample, state the assumption) · 3 example clip ids · one-line trait · fix family (C4). Mark clusters that are **bigger on public than on train** (likely new-app vocabulary, names).
-- `C/analysis-public/c3-nghe.md`: **25 public clips** where listening decides (largest slot disagreement, empty outputs, new-app words), each with `afplay "/Users/bao/Downloads/train+public_test/public_test/audio/<id>/<file>.wav"`, W-PM and ASR2 text, suspected class, and `Nghe được: ___`. Top note: analysis only, never training data or lexicon. If the user fills it, update counts and the listened precision of each class.
-→ `[C]` message: top 5 clusters (counts, points at stake), path of `c3-nghe.md`.
-
-### C4. Ranked fix list (CPU, ≤ 1 h) → `DONE-C4`
-`C/c4-fixes.md`: 3–5 fixes, ordered by the user's priority (quiet speech, disfluency, regional accents before proper names) within equal gain/cost, each with target clusters, expected public gain (C3 sizes × honest success rate), cost (CPU-h, GPU-h, A30 latency per sample, params), validation, why it is general (rule 1). Rank by gain/cost. Families (at most one of your own):
-1. **Fusion W-PM + ASR2** (fits 6B by 42M; check latency): per-clip choice by confidence (avg log-prob, no-speech prob, agreement), slot-token ROVER, or ASR2 only as fallback when W-PM is empty/very short. Ceiling = C1.3.
-2. **Contextual biasing at decode time**: Whisper `prompt_ids`/prefix built at runtime from allowed context (previous turns' transcripts and assistant replies of the same sample; names/enums from the installed apps' spec), optional hotword boosting of those tokens.
-3. **Post-ASR normalization and runtime snapping**: number words ↔ digits, times, dates, money, codes; snap a near-miss token to a value present in the sample's runtime context when edit distance is small. Rules written from train/spec only.
-4. **Decode settings**: beam size, length penalty, temperature fallback, no-repeat, compression-ratio/log-prob thresholds, silence trimming (E7/E8). Tune on ASR_DEV only.
-5. **Targeted data for B**: synthetic speech of sentences generated from train templates + spec vocabulary of all apps, weighted to the C1 classes; or upweighting train clips rich in those classes. B decides and trains; only worth it if it can be public-tested before Sun 18:00.
-→ `[C]` message: the ranked list, one line each.
-
-### C5. Implement and test the top 2 fixes (3rd if time allows) → `DONE-C5`
-For each fix, stop at the first failed gate:
-1. **CPU**: code in `.worktrees/c-asr`, feature flag off by default, leak check pass, latency estimate fits 30 s on A30 (keep the 50 s T4 watchdog).
-2. **Dev gate (ASR_DEV 534; also the 5,036 cross-fit set when the fix only needs text)**: CER not worse **and** broken arguments (E1+E2+E3) drop ≥ 10 % relative vs W-PM e4 (or vs the current `asr_final`), empty outputs not up.
-3. **Public, subset splice**: rerun ASR on public with the flag; rerun the LLM (same C2-c1178 α1, same code) **only for samples whose transcript changed**; splice those rows into the 45.98 file, every other row byte-identical. Validate with the kit, hand the file to the user (one line: path, changed-sample count, empty count vs 65).
-GPU: only accounts in `released_to_C` (`A2C.json`, `B2C.json`); otherwise exact requests in `C2B.json` (ASR runs: job, commit on `c-asr`, flag, clip list, est. GPU-h, priority) and `C2A.json` (LLM subset rerun). Keep rule: public ≥ **45.98 + 0.3** (or the current best + 0.3). You do not edit `PUBLIC.md`; put the score in `C2A.json → public_scores_to_log` and the adoption request in `C2B.json → asr_flags`.
-Deliverable per fix: `C/c5-<fix>.md` (flag, diff summary, dev numbers, changed-sample count, public file path, score when reported).
-
-### C6. Hand-off and stop → `DONE-C6`
-Stop when **any** is true: top 2–3 fixes tested on public; **Sun 15/11 18:00 VN** (B freezes the ASR then); two fixes in a row fail the dev gate and no remaining candidate has expected gain ≥ 1 point. Then `C/C-FINAL.md` (clusters, fixes tried, kept/dropped, numbers), `C2B.json → asr_flags` with kept settings, `dataset_proposals` if family 5 was built, final leak check, delete temp files, final `[C]` message.
-
----
+## 3. Steps C1–C6 (ASR error clusters, audio preprocessing, fixes): DONE — history, do not reopen
+Gold 5,036 clips: W-PM CER 6.19 %, 134/779 arguments broken; ASR2 12.87 %, 254/779. W-PM e6 on ASR_DEV: CER 6.02 %, 8/66 broken (e4 6.63 %, 10/66). Oracle-of-two ceiling 134→100 broken. All preprocessing, snap, fusion and context candidates were **dropped** at the dev gate; no C inference flag is kept. The augmentation recipe (`scripts/c_train_augmentation.py`) was handed to B and is running there. Any future ASR change is adopted only by B, only if public ≥ best + 0.3 with the same LLM. Details: `C/C-FINAL.md`.
 
 ## 4. Hand-off files (the only channel to A and B; A and B read them every 15 minutes)
 - `outputs/handoff/v22/C2B.json` (you write, B reads): `gpu_requests`, `asr_flags`, `dataset_proposals`, `questions`.
@@ -116,14 +67,93 @@ Stop when **any** is true: top 2–3 fixes tested on public; **Sun 15/11 18:00 V
 - `C2A.json` (you write, A reads): LLM subset-rerun requests, `public_scores_to_log`. `A2C.json` (A writes): `released_to_C`, results.
 - Every entry: timestamp + `leak_check`. If a request is urgent and unanswered after 30 min, ask the user in one `[C]` line to paste "đọc C2B.json" (or C2A) into that session.
 
-## 5. Calendar (VN)
+## 5. Steps C7–C12 (synthetic-data support)
+
+### C7. Build `lifemate-synth-pack-v1.zip` (TOP PRIORITY, start now, ≤ 60 min) → `C/DONE-C7`
+
+Output folder `outputs/handoff/v22/synth/pack-v1/` → zip `outputs/handoff/v22/synth/lifemate-synth-pack-v1.zip` (target < 20 MB, no audio, no weights). Contents (the teammate prompt §1.4 refers to these names; if you must rename, `PACK-README.md` says so):
+
+1. `PACK-README.md` (≤ 80 lines): what each file is, Python version, `pip install` lines, how to create an env for a sample and replay calls, how to compute the state hash, how to run the validator, the exact names of all files. Test every command in it in a **clean venv in a temp folder outside the repo** (that is what the teammate will have).
+2. `tools/all_tools.json` and `tools/new_apps_tools.json`: full specs (name, description, parameters with types/enums/required) for all apps, and separately the 11 new apps (grocery, recipes, parking, public_transit, pantry, train_bus_tickets, ecommerce, event_tickets, stocks, translator, habit_tracker). Source: the kit's tool catalogs. Print the count of new-app tools (expected 34) into the README.
+3. `kit/`: the official kit runtime (the kit has two copies, `train/zaic_tools/` and `public_test/zaic_tools/`; diff them first. If the 11 new apps' code exists only in the public_test copy, ship the train copy plus **only those app modules/registrations** from the public_test copy, and say so in the README) needed to run ToolEnv for **all** apps (`zaic_tools` package incl. the new apps' code, `validate.py`, `utils.canon`) **without any data directory**: no `public_test*`, no `*_environment/` of public, no audio, no `public_test.jsonl`. Strip test ids from docstrings only if trivial; otherwise leave the kit untouched (docstring examples are API usage, not data) and say so in the README.
+4. `fixtures/`: the program-invented fixture builders used by `scripts/v19_program_tasks.py` (U2) for the 11 apps (and the old apps they combine with), as a small importable module + `fixtures/examples/<app>.json` (one invented initial state per new app) + `fixtures/demo_<app>.py` that builds the env, runs one read and one write, prints the state hash. Input policy line in the README: "catalog/code and program-invented fixtures only; no test examples".
+5. `examples/train-30.jsonl`: 30 real **train** samples (old apps), chosen to cover: 0 calls (3), `sys.ask_missing_info` alone (3) and after reads (2), 1 call (4), 2–3 calls with read→write (6), conditions/exclusions (4), multi-item writes (3), history ≥ 3 turns with `tool_results` (5). Include their `environment` exactly as the trainer sees it. No sample from A152/H150/T100 is needed to be excluded (they are train), but prefer non-dev ids.
+6. `examples/synth-format-5.jsonl` + `FORMAT.md`: the **exact row format lane A's trainer ingests** for program-generated tasks (the format of `outputs/handoff/v20/g2-accepted-assembly-04` rows, or whatever `v22_training.py` reads for `REPLAY`), with 5 real U2 rows for new apps. `FORMAT.md` maps the teammate prompt's §4 default schema (train schema + `environment` + `audio_text_asr` + `meta`) to that format; **write a converter `tools/convert_to_trainer.py`** that you will run at intake, so the teammate can keep the §4 schema if that is simpler. State which side converts.
+7. `conventions.md` (CPU stats from train labels, ≤ 60 lines): per tool family (list/search/get/status → write), how often the reference reads before a write; when the id is already in history; how `sys.ask_missing_info` arguments look; how dates/times/currency appear in arguments; typical `installed_apps` size (min/median/max); share of samples with history and history length distribution.
+8. `validate_synth.py` (C8) and a `--selftest` that passes on `examples/`.
+9. `asr_confusions.json` + `apply_confusions.py`: B's W-PM cross-fit transcripts are **already READY** (`B2A.json → crossfit_transcripts_wpm`, 5,036 train clips, CER 6.19 %), so build C9 right after the rest of the pack. Ship pack v1 first if C9 would delay it more than 30 min; then C9 goes out as the v2 add-on.
+
+**Leak check before zipping (all must be 0, write the numbers in the README):** files whose path contains `public`/`private` (except the kit's source code names); occurrences of `public_[0-9]` or `private_[0-9]` in non-code files; 8-word n-grams shared with the W-PM/ASR2 **public transcripts** that are not also in `train.jsonl` (comparison only, nothing from public is copied). Then sha256 of the zip.
+
+Tell the user (one `[C]` message): path of the zip, size, sha256, and "gửi file zip này cùng file prompt `codex-teammate-synth-11apps.md` cho bạn; bạn giải nén vào `~/lifemate-synth/`". Also put `{pack_v1: {path, sha256, time}}` in `C2A.json`.
+
+### C8. Validator `validate_synth.py` (inside C7's 60 min if possible; else right after) → part of `DONE-C7`
+Input: a `.jsonl` in the teammate §4 schema (and the trainer format via `--format trainer`). Checks, each with a reject reason code: schema/fields; tool names exist in the spec and in `installed_apps`; argument names/types/enums/required/no extras; **ToolEnv replay** of history (stored `tool_results` must match) then label (no exception, no error result); stored `state_hash_final` equals the replay; write samples change state, ask/empty samples do not; minimality (no duplicate calls, every read result used later or condition-deciding, removing any write changes the state); leakage strings (`public_`, `private_`); exact-duplicate and near-duplicate text (normalised); sentence identical to a train sentence. Output: `PASS/FAIL`, per-reason counts, per-app/per-family table, and an `accepted.jsonl` of passing rows. Runs ≥ 50 samples/s on the Mac CPU (multiprocessing). Ship it in the pack.
+
+### C9. Real ASR confusions (B1 is READY now; ≤ 45 min, inside pack v1 or as add-on) → `C/DONE-C9`
+From B's W-PM cross-fit transcripts **on train clips** vs gold train text: aligned substitution/deletion/insertion statistics at syllable level → `asr_confusions.json` (top ~2,000 patterns with weights, split: tone/diacritic, consonant, numbers, names/English, deletions) + `apply_confusions.py` that turns a clean sentence into a realistic noisy one at a target CER (default sampled 5–12 %). Train data only. Zip as `lifemate-synth-pack-v2-addon.zip`; one `[C]` line to the user to forward it.
+
+### C10. Intake of every teammate batch (continuous until Sun 08:00) → no marker; log `C/synth-intake.md`
+The user drops batches into `outputs/handoff/v22/synth/incoming/` (or gives a private Kaggle dataset slug: download it with any team account's CLI, read-only). For each batch, within **30 minutes**:
+1. sha256 vs the teammate's message/manifest; `validate_synth.py` → accepted rows.
+2. Audit 20 random accepted rows by reading them (request ↔ calls ↔ state): ≥ 18/20 fully right. Otherwise write `synth/incoming/FEEDBACK-bNN.md` (reasons + 5 bad examples; **no test data**) and tell the user one line to forward it; deliver only the rows of passing families if a clear subset is good.
+3. Convert to the trainer format (`convert_to_trainer.py`), split the noisy view into separate rows the way A's `NOISY_*` pools are built (clean row + noisy row, same label), hold out **100 rows** (stratified by app) as `SYNTH_HOLD` for A's probe, write `outputs/handoff/v22/synth/accepted/synth-bNN-accepted.jsonl` + `synth-hold.jsonl` + receipt (counts per app/family, sha256, leak check).
+4. Write `C2A.json → synth_batches[]`: `{batch, path, rows, clean, noisy, hold_path, sha256, audit: "19/20", leak_check: "pass", time}` and one `[C]` line to the user.
+
+### C11. While waiting for batches: analysis of the 60 empties and LLM error clusters (CPU, ≤ 2.5 h, analysis only) → `C/DONE-C11`
+Input: B's public file `v23-c2-c1178-alpha1-wpm-e6-public.jsonl` (C2-c1178 α1 + **W-PM epoch 6**, 60 empty) and the 45.98 file (65 empty), with their W-PM transcripts. **Analysis only: nothing from public goes into training, the pack, the teammate, prompts, lexicons or rules; no labels are made.**
+1. The 60 empties: overlap with the 65 of the 45.98 file (both / only e4 / only e6); per installed new app vs old apps only; transcript length; history length; whether the transcript looks complete; whether the request names something no installed tool can do (then empty may be right).
+2. LLM error clusters on non-empty rows (no labels; use behaviour signals): ends with `sys.ask_missing_info` although the transcript has the slots; single read and stop (no write after a read); writes to an old app when a new app fits better; condition words in the transcript ("nếu", "trừ", "chỉ", "rẻ nhất", "còn") vs number of writes.
+3. Output `C/c11-empties-and-llm-clusters.md`: tables with counts, and a section **"Generic behaviours the synthetic data should cover"** written only at the level of **app names, tool families and behaviour types** (e.g. "lookup→act on train_bus_tickets", "ask only when the date is missing"), **never** sentences, entity values, numbers or ids from public. If a section would need a public detail to be useful, leave it out.
+4. Send A the summary through `C2A.json → notes` and the user one `[C]` message (≤ 8 lines). The user may forward the behaviour section to the teammate; that is why it must stay generic.
+
+### C12. Stop
+Stop new work **Sun 15/11 08:00** (after the last batch intake), update `C/C-FINAL.md` with a synth section (batches, accepted rows, audits, rejects), final `[C]` message. Do not start anything after that.
+
+### Calendar for C7–C12 (VN; §7 wins where they differ)
 | Time | Must be true |
 |---|---|
-| Fri 23:30 | C1 on ASR_DEV done (cross-fit extension when READY) |
-| Sat 04:00 | C2, C3 done; `[C]` cluster message sent |
-| Sat 06:00 | C4 ranked list sent; first GPU requests in C2B/C2A |
-| Sat 18:00 | Fix 1 through the dev gate; public subset file handed over or running |
-| Sun 18:00 | Stop (C6) |
+| Fri 23:40 | pack v1 zip + sha256 sent to the user |
+| Sat 00:30 | validator self-test passes in a clean venv; C11 started |
+| Sat 00:30 | ASR confusions in pack v1 or add-on sent |
+| each batch + 30 min | intake done, `C2A.json` updated |
+| Sat 06:00 | C11 report sent |
+| Sun 08:00 | C stops |
 
+---
+## 7. Order of work now (overrides the §5 order)
+
+### Order
+1. **C7 pack v1** (finish fast, ≤ 45 min; the teammate needs it). The C9 confusions may follow as the add-on.
+2. **C13 (below): your own synthetic batch `c01` ≥ 1,000 accepted rows before Sat 06:30** for A's F4syn. Top priority after the pack.
+3. **C10 intake**: check `outputs/handoff/v22/synth/incoming/` **every 15 minutes** (the one 15-minute schedule of §R); a teammate batch is validated within 30 minutes even while C13 runs.
+4. C11 (empties analysis) only when C13 batch c01 is delivered.
+
+### C13. C's own synthetic data (CPU) → markers `C/DONE-C13-c01`, `-c02`, …
+**Do not start from zero:** extend the existing program generator `scripts/v19_program_tasks.py` (U2: fixtures + exact solvers for the 11 apps, already replayed on ToolEnv). What it lacks is natural speech and behaviour variety; add exactly that.
+1. **Wording banks** (you write them, as data files in your worktree `work/c-synth/banks/<app>.yaml`): for each of the 34 new-app tools and each family, ≥ 20 natural spoken Vietnamese phrasings with slots (fillers "ờ, à, nha, nhé, giùm, dùm", regional words "hổng, nghen, mô, rứa", numbers as words and digits, relative dates). Do not copy train sentences.
+2. **Families and shares** as in the teammate prompt §5.3 (`research/lifemate/codex-teammate-synth-11apps.md`) (single 20 %, lookup→act 20 %, conditions/exclusions 15 %, multi-item 8 %, date/time 8 %, history + corrections 12 %, mixed old+new 7 %, ask 6 %, empty 4 %), with contrast pairs (slot present vs missing → act vs `sys.ask_missing_info`; id known in history vs unknown → no read vs read). The calls always come from the solver, never from wording.
+3. **ASR-noisy view** on ~40 % of rows from the real W-PM confusions (§5 C9, train clips only); label unchanged; clean and noisy as separate rows, like A's `NOISY_*` pools.
+4. **Validate** with your own `validate_synth.py` (§5 C8): ToolEnv replay, args/enums, minimality, effect check, no `public_`/`private_`, dedupe against train, REPLAY (`outputs/handoff/v20/g2-accepted-assembly-04`) and earlier batches. Read 20 random accepted rows yourself: ≥ 18/20 fully right, else fix and regenerate.
+5. **Throughput check after 10 minutes of generation:** project accepted rows/hour; if the projection does not reach 1,000 accepted by 06:30, cut the slow parts (fewer families in c01: single, lookup→act, conditions, ask/empty first) rather than miss the time.
+6. **Deliver** exactly like an intake batch (§5 C10 step 3–4): `outputs/handoff/v22/synth/accepted/synth-c01-accepted.jsonl` in the trainer format + 100-row hold-out + receipt; `C2A.json → synth_batches[]` entry with `source: "C"`; one `[C]` line to the user (rows per app, clean/noisy, audit). Then continue: **c02 ≥ 2,000 more by Sat 13:00**, c03 by Sat 21:00 (A's wave 2 takes everything delivered by Sun 06:00), stop Sun 06:00.
+
+**No overlap with the teammate:** ids `syn-c-c<NN>-<6 digits>`, random seeds from 1,000,000 up (teammate uses `syn-s1-…`, small seeds); C's banks are C's own. When a teammate batch arrives, dedupe it against all C batches (normalised text, and identical label + initial state) and keep the first delivered. Record `source` (`C` or `S1`) per row in the receipt so A can count each.
+
+**Optional small LLM paraphraser on the Mac:** only a model **already on disk** (no download), one process, `nice -n 10`, rewriting wording only with locked slot strings (keep a rewrite only if every slot survives exactly). Measure for 10 minutes: if < 1,500 accepted rewrites/hour, or it slows the machine for A/B (their Kaggle pushes and CLI must stay responsive), stop it and stay with the banks.
+
+### Limits
+CPU only, ≤ 4 worker processes, `nice`; disk for C13 ≤ 3 GB (Mac floor 60 GiB free); no public/private test data anywhere (inputs = catalog/spec, kit runtime, program-invented fixtures, train examples); no solution build or packaging; never touch A/B jobs or accounts.
+
+### Calendar (VN)
+| Time | Must be true |
+|---|---|
+| Sat 00:45 | pack v1 sent to the user |
+| Sat 01:30 | C13 pilot 300 rows validated, audit ≥ 18/20, throughput measured |
+| **Sat 06:30** | **c01 ≥ 1,000 accepted rows in `C2A.json → synth_batches`** |
+| Sat 13:00 | c02 delivered (cumulative ≥ 3,000 with any teammate rows) |
+| Sun 06:00 | last batch; C stops at Sun 08:00 after intake |
+
+---
 ## 6. Messages to the user (Vietnamese, ≤ 8 lines, prefix `[C]`)
-Only at: end of C3, end of C4, each public file ready, a blocker, the end. Then keep working in the same turn.
+Only at: pack sent, each synthetic batch delivered or intake verdict, the C11 report, a blocker, the end. Then keep working in the same turn.

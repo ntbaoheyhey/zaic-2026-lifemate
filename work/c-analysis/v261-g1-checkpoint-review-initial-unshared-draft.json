@@ -1,0 +1,723 @@
+{
+  "time": "2026-11-15T10:25:57.475240+07:00",
+  "status": "BINDING_DISCREPANCY",
+  "reviewer": "C",
+  "policy": "v26.1 R5 and R9 proactive checkpoint review",
+  "scope": "Independent local sealed training payload, collected evidence, checkpoint metadata, prepared continuation and label-free A152 counter checks. Existing data GO is preserved. No training, model inference, public score or final selection is claimed. Remote adapter/optimizer byte hashes are compared across receipts, not downloaded or independently rehashed. T4 hardware is not established by enable_gpu alone, so the independent timing field is hardware-neutral.",
+  "source_sha256": "f32b486dd9c93d69f62db759f440828cf2c219ed8261dd2b73c3a83d0839ee0e",
+  "input": "outputs/handoff/v22/A/g1/pilot-counters-v261.json",
+  "input_sha256": "9cceb28b56dc4cadc83d446dff049f21d2ba954bf3810d0358c05cd2593c38d3",
+  "counter_source_sha256": "84e0ca73b4ae23d1e9f8bfb24a97ec2b07f6129dfdefcc38e88ddf0368c20651",
+  "review_pins": {
+    "outputs/handoff/v22/C/v26-g1-arms-v1-amended-final-review.json": "bd9567205ca006a5fc52ea742b03fb7859481119a9c3fac6ef8eb58d71e46514",
+    "outputs/handoff/v22/C/v26-g1f-v1-final-review.json": "ac419ed361a4abbcce1bcd4ad97a7350d6af6262e2ed296a97b19fe6aa6dcf1e"
+  },
+  "train_input_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "catalog_sha256": "a994984bb580d7e0d60166641858901d428549682ba3614dbf9269037a33cce0",
+  "rows": [
+    {
+      "arm": "G1a",
+      "job": "v26a-g1a-pilot-03",
+      "status": "FAIL",
+      "checks": {
+        "exact_approved_training_file": true,
+        "sealed_plan_and_score": true,
+        "terminal_collection": true,
+        "collection_pin": true,
+        "all_collected_file_bytes": true,
+        "score_receipt_pin": true,
+        "training_pins": true,
+        "runtime_provenance": true,
+        "review_receipt_identity": true,
+        "uploaded_label_flags": true,
+        "sealed_training_payload": true,
+        "checkpoint_record_binding": true,
+        "checkpoint_provenance_binding": true,
+        "adapter_pin_binding": true,
+        "cursor_binding": true,
+        "matched_parent_collection": true,
+        "matched_parent_plan": true,
+        "matched_parent_stack": true,
+        "date_only_flags": true,
+        "parent_trace_bytes": true,
+        "independent_counters": true,
+        "complete_A152": true,
+        "pilot_gate_arithmetic": true,
+        "evaluation_flags_match_measured": true,
+        "available_continuation_bindings": false
+      },
+      "training_sha256": "a9bc7c5073246d0fe2553f2b3bfeafaa11df23f2e1873bdee4d913844a8a29e6",
+      "checkpoint_record_sha256": "1d68238d30ad1ee8873c5fb319ec802c9e9113d46c1abf4c5e0db9ba9b01acb2",
+      "resume_receipt_sha256": "75a707648561ff0c392945919f9e760034127636c781ce951ab1fe749a6a3ba9",
+      "sources_seen": 360,
+      "collected_file_count_rehashed": 21,
+      "counter_differences": {},
+      "counters": {
+        "samples": 152,
+        "empty_read_samples": 2,
+        "empty_read_calls": 2,
+        "empty_then_ask": 0,
+        "read_only_stops": 11,
+        "final_asks": 18,
+        "empty_predictions": 9,
+        "recovery_fired": 0,
+        "recovery_nonempty": 0,
+        "recovery_result_unknown": 0,
+        "write_calls": 180,
+        "write_app_unmentioned": 81,
+        "write_app_mention_unknown": 0,
+        "write_after_empty_read": 2,
+        "spurious_write_proxy": 81,
+        "spurious_write_proxy_samples": 62,
+        "translator_calls": 0,
+        "translator_unchanged": 0,
+        "translator_comparison_unknown": 0,
+        "samples_over_27_5s": 12,
+        "samples_without_50s_watchdog": 0,
+        "timeouts_at_50s_observed": 0,
+        "samples_missing_asr": 0,
+        "missing_asr_clips": 0,
+        "trace_event_gap_samples": 0,
+        "missing_result_events": 0,
+        "read_result_unknown": 0,
+        "write_after_empty_unknown": 0,
+        "spurious_write_proxy_unknown": 0,
+        "recovery_unobserved_samples": 0,
+        "timeouts_at_50s": 0,
+        "samples_over_27_5s_on_t4": null,
+        "identity": {
+          "overall": {
+            "samples": 152,
+            "identical": 135,
+            "pct": 88.8158
+          },
+          "new_apps": {
+            "samples": 0,
+            "identical": 0,
+            "pct": null
+          },
+          "seen_apps": {
+            "samples": 152,
+            "identical": 135,
+            "pct": 88.8158
+          }
+        }
+      },
+      "continuations": [
+        {
+          "job": "v26a-g1a-mid-01",
+          "plan_sha256": "add136f38d70f2d5df6a3553367338d5da831d203bb9ceb56576f8c77658c5cc",
+          "mode": "mid",
+          "checks": {
+            "receipt": true,
+            "next_position": true,
+            "data_pin": true,
+            "adapter_pin": false,
+            "training_record": false
+          },
+          "status": "FAIL",
+          "scope": "Prepared plan binding only; no launch or runtime success inferred."
+        }
+      ],
+      "metadata_advisories": [
+        {
+          "field": "g1-spec.skipped_steps",
+          "reported": 3,
+          "checkpoint_state_skips": 0,
+          "reason": "Metadata differs from this checkpoint state; appears inherited from the initialization spec. Use exact checkpoint training state for skip counts."
+        }
+      ],
+      "A152_score_recomputed": false,
+      "adapter_and_optimizer_weights_downloaded_or_rehashed": false
+    },
+    {
+      "arm": "G1b",
+      "job": "v26a-g1b-pilot-03",
+      "status": "FAIL",
+      "checks": {
+        "exact_approved_training_file": true,
+        "sealed_plan_and_score": true,
+        "terminal_collection": true,
+        "collection_pin": true,
+        "all_collected_file_bytes": true,
+        "score_receipt_pin": true,
+        "training_pins": true,
+        "runtime_provenance": true,
+        "review_receipt_identity": true,
+        "uploaded_label_flags": true,
+        "sealed_training_payload": true,
+        "checkpoint_record_binding": true,
+        "checkpoint_provenance_binding": true,
+        "adapter_pin_binding": true,
+        "cursor_binding": true,
+        "matched_parent_collection": true,
+        "matched_parent_plan": true,
+        "matched_parent_stack": true,
+        "date_only_flags": true,
+        "parent_trace_bytes": true,
+        "independent_counters": true,
+        "complete_A152": true,
+        "pilot_gate_arithmetic": true,
+        "evaluation_flags_match_measured": true,
+        "available_continuation_bindings": false
+      },
+      "training_sha256": "618c73e8cbc924136ef292f6fd1169b39d2112a076cb8c1a01144eb059324747",
+      "checkpoint_record_sha256": "eeab96ecaca040315d390625afbea8637c6806fc427f2aa62b2335447d6581b2",
+      "resume_receipt_sha256": "40da1b50eee39520b0477563f0247d8cea4fc502dd35ce78db6dc9eb8f792714",
+      "sources_seen": 360,
+      "collected_file_count_rehashed": 21,
+      "counter_differences": {},
+      "counters": {
+        "samples": 152,
+        "empty_read_samples": 3,
+        "empty_read_calls": 3,
+        "empty_then_ask": 0,
+        "read_only_stops": 11,
+        "final_asks": 17,
+        "empty_predictions": 10,
+        "recovery_fired": 0,
+        "recovery_nonempty": 0,
+        "recovery_result_unknown": 0,
+        "write_calls": 179,
+        "write_app_unmentioned": 82,
+        "write_app_mention_unknown": 0,
+        "write_after_empty_read": 2,
+        "spurious_write_proxy": 82,
+        "spurious_write_proxy_samples": 63,
+        "translator_calls": 0,
+        "translator_unchanged": 0,
+        "translator_comparison_unknown": 0,
+        "samples_over_27_5s": 13,
+        "samples_without_50s_watchdog": 0,
+        "timeouts_at_50s_observed": 0,
+        "samples_missing_asr": 0,
+        "missing_asr_clips": 0,
+        "trace_event_gap_samples": 0,
+        "missing_result_events": 0,
+        "read_result_unknown": 0,
+        "write_after_empty_unknown": 0,
+        "spurious_write_proxy_unknown": 0,
+        "recovery_unobserved_samples": 0,
+        "timeouts_at_50s": 0,
+        "samples_over_27_5s_on_t4": null,
+        "identity": {
+          "overall": {
+            "samples": 152,
+            "identical": 131,
+            "pct": 86.1842
+          },
+          "new_apps": {
+            "samples": 0,
+            "identical": 0,
+            "pct": null
+          },
+          "seen_apps": {
+            "samples": 152,
+            "identical": 131,
+            "pct": 86.1842
+          }
+        }
+      },
+      "continuations": [
+        {
+          "job": "v26a-g1b-final-01",
+          "plan_sha256": "22ed10e8f6a926e83999f273dee9512a4af7802ae2faf75b94ef8236640b8031",
+          "mode": "continuation",
+          "checks": {
+            "receipt": true,
+            "next_position": true,
+            "data_pin": true,
+            "adapter_pin": false,
+            "training_record": false
+          },
+          "status": "FAIL",
+          "scope": "Prepared plan binding only; no launch or runtime success inferred."
+        }
+      ],
+      "metadata_advisories": [
+        {
+          "field": "g1-spec.skipped_steps",
+          "reported": 3,
+          "checkpoint_state_skips": 0,
+          "reason": "Metadata differs from this checkpoint state; appears inherited from the initialization spec. Use exact checkpoint training state for skip counts."
+        }
+      ],
+      "A152_score_recomputed": false,
+      "adapter_and_optimizer_weights_downloaded_or_rehashed": false
+    },
+    {
+      "arm": "G1c",
+      "job": "v26a-g1c-pilot-03",
+      "status": "FAIL",
+      "checks": {
+        "exact_approved_training_file": true,
+        "sealed_plan_and_score": true,
+        "terminal_collection": true,
+        "collection_pin": true,
+        "all_collected_file_bytes": true,
+        "score_receipt_pin": true,
+        "training_pins": true,
+        "runtime_provenance": true,
+        "review_receipt_identity": true,
+        "uploaded_label_flags": true,
+        "sealed_training_payload": true,
+        "checkpoint_record_binding": true,
+        "checkpoint_provenance_binding": true,
+        "adapter_pin_binding": true,
+        "cursor_binding": true,
+        "matched_parent_collection": true,
+        "matched_parent_plan": true,
+        "matched_parent_stack": true,
+        "date_only_flags": true,
+        "parent_trace_bytes": true,
+        "independent_counters": true,
+        "complete_A152": true,
+        "pilot_gate_arithmetic": true,
+        "evaluation_flags_match_measured": true,
+        "available_continuation_bindings": false
+      },
+      "training_sha256": "a9bc7c5073246d0fe2553f2b3bfeafaa11df23f2e1873bdee4d913844a8a29e6",
+      "checkpoint_record_sha256": "e6e5e07a70ec20002549f26867ff13dcdb72555f0592d0632d9262fe1a1c0545",
+      "resume_receipt_sha256": "06fc0c35ee4056af42f0754040f91e1f6a8c3a2da6b5577c34a029ea9e398629",
+      "sources_seen": 360,
+      "collected_file_count_rehashed": 21,
+      "counter_differences": {},
+      "counters": {
+        "samples": 152,
+        "empty_read_samples": 3,
+        "empty_read_calls": 4,
+        "empty_then_ask": 0,
+        "read_only_stops": 10,
+        "final_asks": 17,
+        "empty_predictions": 11,
+        "recovery_fired": 0,
+        "recovery_nonempty": 0,
+        "recovery_result_unknown": 0,
+        "write_calls": 180,
+        "write_app_unmentioned": 81,
+        "write_app_mention_unknown": 0,
+        "write_after_empty_read": 2,
+        "spurious_write_proxy": 81,
+        "spurious_write_proxy_samples": 62,
+        "translator_calls": 0,
+        "translator_unchanged": 0,
+        "translator_comparison_unknown": 0,
+        "samples_over_27_5s": 16,
+        "samples_without_50s_watchdog": 0,
+        "timeouts_at_50s_observed": 0,
+        "samples_missing_asr": 0,
+        "missing_asr_clips": 0,
+        "trace_event_gap_samples": 0,
+        "missing_result_events": 0,
+        "read_result_unknown": 0,
+        "write_after_empty_unknown": 0,
+        "spurious_write_proxy_unknown": 0,
+        "recovery_unobserved_samples": 0,
+        "timeouts_at_50s": 0,
+        "samples_over_27_5s_on_t4": null,
+        "identity": {
+          "overall": {
+            "samples": 152,
+            "identical": 135,
+            "pct": 88.8158
+          },
+          "new_apps": {
+            "samples": 0,
+            "identical": 0,
+            "pct": null
+          },
+          "seen_apps": {
+            "samples": 152,
+            "identical": 135,
+            "pct": 88.8158
+          }
+        }
+      },
+      "continuations": [
+        {
+          "job": "v26a-g1c-final-02",
+          "plan_sha256": "7f714134517fe0da40f29a93f3d5ab089231ef5fe094283c8da7bc613f99f70b",
+          "mode": "continuation",
+          "checks": {
+            "receipt": true,
+            "next_position": true,
+            "data_pin": true,
+            "adapter_pin": false,
+            "training_record": false
+          },
+          "status": "FAIL",
+          "scope": "Prepared plan binding only; no launch or runtime success inferred."
+        },
+        {
+          "job": "v26a-g1c-final-01",
+          "plan_sha256": "f56c48bfb8cb8d4eb457d8a56b297ee80fbab22f25bca383144889dab147f31f",
+          "mode": "continuation",
+          "checks": {
+            "receipt": true,
+            "next_position": true,
+            "data_pin": true,
+            "adapter_pin": false,
+            "training_record": false
+          },
+          "status": "FAIL",
+          "scope": "Prepared plan binding only; no launch or runtime success inferred."
+        }
+      ],
+      "metadata_advisories": [
+        {
+          "field": "g1-spec.skipped_steps",
+          "reported": 3,
+          "checkpoint_state_skips": 0,
+          "reason": "Metadata differs from this checkpoint state; appears inherited from the initialization spec. Use exact checkpoint training state for skip counts."
+        }
+      ],
+      "A152_score_recomputed": false,
+      "adapter_and_optimizer_weights_downloaded_or_rehashed": false
+    },
+    {
+      "arm": "G1d",
+      "job": "v26a-g1d-pilot-03",
+      "status": "FAIL",
+      "checks": {
+        "exact_approved_training_file": true,
+        "sealed_plan_and_score": true,
+        "terminal_collection": true,
+        "collection_pin": true,
+        "all_collected_file_bytes": true,
+        "score_receipt_pin": true,
+        "training_pins": true,
+        "runtime_provenance": true,
+        "review_receipt_identity": true,
+        "uploaded_label_flags": true,
+        "sealed_training_payload": true,
+        "checkpoint_record_binding": true,
+        "checkpoint_provenance_binding": true,
+        "adapter_pin_binding": true,
+        "cursor_binding": true,
+        "matched_parent_collection": true,
+        "matched_parent_plan": true,
+        "matched_parent_stack": true,
+        "date_only_flags": true,
+        "parent_trace_bytes": true,
+        "independent_counters": true,
+        "complete_A152": true,
+        "pilot_gate_arithmetic": true,
+        "evaluation_flags_match_measured": true,
+        "available_continuation_bindings": false
+      },
+      "training_sha256": "a9bc7c5073246d0fe2553f2b3bfeafaa11df23f2e1873bdee4d913844a8a29e6",
+      "checkpoint_record_sha256": "b1c09da393c6067ee81da6be6458c399a75c7c259c55b2ae6da767230cd588e0",
+      "resume_receipt_sha256": "0a8567fa16d7b8c58f09cbd46f1992edb16755ea23dca265cdcbacb4c5edf0f9",
+      "sources_seen": 360,
+      "collected_file_count_rehashed": 21,
+      "counter_differences": {},
+      "counters": {
+        "samples": 152,
+        "empty_read_samples": 2,
+        "empty_read_calls": 2,
+        "empty_then_ask": 0,
+        "read_only_stops": 9,
+        "final_asks": 17,
+        "empty_predictions": 11,
+        "recovery_fired": 0,
+        "recovery_nonempty": 0,
+        "recovery_result_unknown": 0,
+        "write_calls": 177,
+        "write_app_unmentioned": 79,
+        "write_app_mention_unknown": 0,
+        "write_after_empty_read": 1,
+        "spurious_write_proxy": 79,
+        "spurious_write_proxy_samples": 62,
+        "translator_calls": 0,
+        "translator_unchanged": 0,
+        "translator_comparison_unknown": 0,
+        "samples_over_27_5s": 11,
+        "samples_without_50s_watchdog": 0,
+        "timeouts_at_50s_observed": 0,
+        "samples_missing_asr": 0,
+        "missing_asr_clips": 0,
+        "trace_event_gap_samples": 0,
+        "missing_result_events": 0,
+        "read_result_unknown": 0,
+        "write_after_empty_unknown": 0,
+        "spurious_write_proxy_unknown": 0,
+        "recovery_unobserved_samples": 0,
+        "timeouts_at_50s": 0,
+        "samples_over_27_5s_on_t4": null,
+        "identity": {
+          "overall": {
+            "samples": 152,
+            "identical": 132,
+            "pct": 86.8421
+          },
+          "new_apps": {
+            "samples": 0,
+            "identical": 0,
+            "pct": null
+          },
+          "seen_apps": {
+            "samples": 152,
+            "identical": 132,
+            "pct": 86.8421
+          }
+        }
+      },
+      "continuations": [
+        {
+          "job": "v26a-g1d-final-01",
+          "plan_sha256": "b644250afc81588b0da3c4fd096606c6063afbfb812b4215ffde84415647de9a",
+          "mode": "continuation",
+          "checks": {
+            "receipt": true,
+            "next_position": true,
+            "data_pin": true,
+            "adapter_pin": false,
+            "training_record": false
+          },
+          "status": "FAIL",
+          "scope": "Prepared plan binding only; no launch or runtime success inferred."
+        }
+      ],
+      "metadata_advisories": [
+        {
+          "field": "g1-spec.skipped_steps",
+          "reported": 3,
+          "checkpoint_state_skips": 0,
+          "reason": "Metadata differs from this checkpoint state; appears inherited from the initialization spec. Use exact checkpoint training state for skip counts."
+        }
+      ],
+      "A152_score_recomputed": false,
+      "adapter_and_optimizer_weights_downloaded_or_rehashed": false
+    },
+    {
+      "arm": "G1e",
+      "job": "v26a-g1e-pilot-04",
+      "status": "FAIL",
+      "checks": {
+        "exact_approved_training_file": true,
+        "sealed_plan_and_score": true,
+        "terminal_collection": true,
+        "collection_pin": true,
+        "all_collected_file_bytes": true,
+        "score_receipt_pin": true,
+        "training_pins": true,
+        "runtime_provenance": true,
+        "review_receipt_identity": true,
+        "uploaded_label_flags": true,
+        "sealed_training_payload": true,
+        "checkpoint_record_binding": true,
+        "checkpoint_provenance_binding": true,
+        "adapter_pin_binding": true,
+        "cursor_binding": true,
+        "matched_parent_collection": true,
+        "matched_parent_plan": true,
+        "matched_parent_stack": true,
+        "date_only_flags": true,
+        "parent_trace_bytes": true,
+        "independent_counters": true,
+        "complete_A152": true,
+        "pilot_gate_arithmetic": true,
+        "evaluation_flags_match_measured": true,
+        "available_continuation_bindings": false
+      },
+      "training_sha256": "6ed010594cdc82e0ca826eb36e28644d60558c909cac80eaa2a86f9c7e822673",
+      "checkpoint_record_sha256": "aa3b0001b576facf3cc08074c0f15f84333c82fed08427625e8a311a56a94d81",
+      "resume_receipt_sha256": "531bcb6e9351b8b426c8970844f2a8d35902b53d887e407e5789f1ee190a4f67",
+      "sources_seen": 360,
+      "collected_file_count_rehashed": 21,
+      "counter_differences": {},
+      "counters": {
+        "samples": 152,
+        "empty_read_samples": 1,
+        "empty_read_calls": 1,
+        "empty_then_ask": 0,
+        "read_only_stops": 10,
+        "final_asks": 15,
+        "empty_predictions": 11,
+        "recovery_fired": 0,
+        "recovery_nonempty": 0,
+        "recovery_result_unknown": 0,
+        "write_calls": 180,
+        "write_app_unmentioned": 82,
+        "write_app_mention_unknown": 0,
+        "write_after_empty_read": 1,
+        "spurious_write_proxy": 82,
+        "spurious_write_proxy_samples": 64,
+        "translator_calls": 0,
+        "translator_unchanged": 0,
+        "translator_comparison_unknown": 0,
+        "samples_over_27_5s": 14,
+        "samples_without_50s_watchdog": 0,
+        "timeouts_at_50s_observed": 0,
+        "samples_missing_asr": 0,
+        "missing_asr_clips": 0,
+        "trace_event_gap_samples": 0,
+        "missing_result_events": 0,
+        "read_result_unknown": 0,
+        "write_after_empty_unknown": 0,
+        "spurious_write_proxy_unknown": 0,
+        "recovery_unobserved_samples": 0,
+        "timeouts_at_50s": 0,
+        "samples_over_27_5s_on_t4": null,
+        "identity": {
+          "overall": {
+            "samples": 152,
+            "identical": 119,
+            "pct": 78.2895
+          },
+          "new_apps": {
+            "samples": 0,
+            "identical": 0,
+            "pct": null
+          },
+          "seen_apps": {
+            "samples": 152,
+            "identical": 119,
+            "pct": 78.2895
+          }
+        }
+      },
+      "continuations": [
+        {
+          "job": "v26a-g1e-final-01",
+          "plan_sha256": "23393c122b046478c3c09ac23f8cb9152d7994e3f14cbbac00a850fd812a1767",
+          "mode": "continuation",
+          "checks": {
+            "receipt": true,
+            "next_position": true,
+            "data_pin": true,
+            "adapter_pin": false,
+            "training_record": false
+          },
+          "status": "FAIL",
+          "scope": "Prepared plan binding only; no launch or runtime success inferred."
+        }
+      ],
+      "metadata_advisories": [
+        {
+          "field": "g1-spec.skipped_steps",
+          "reported": 3,
+          "checkpoint_state_skips": 0,
+          "reason": "Metadata differs from this checkpoint state; appears inherited from the initialization spec. Use exact checkpoint training state for skip counts."
+        }
+      ],
+      "A152_score_recomputed": false,
+      "adapter_and_optimizer_weights_downloaded_or_rehashed": false
+    },
+    {
+      "arm": "G1f",
+      "job": "v26a-g1f-pilot-05",
+      "status": "FAIL",
+      "checks": {
+        "exact_approved_training_file": true,
+        "sealed_plan_and_score": true,
+        "terminal_collection": true,
+        "collection_pin": true,
+        "all_collected_file_bytes": true,
+        "score_receipt_pin": true,
+        "training_pins": true,
+        "runtime_provenance": true,
+        "review_receipt_identity": true,
+        "uploaded_label_flags": true,
+        "sealed_training_payload": true,
+        "checkpoint_record_binding": true,
+        "checkpoint_provenance_binding": true,
+        "adapter_pin_binding": true,
+        "cursor_binding": true,
+        "matched_parent_collection": true,
+        "matched_parent_plan": true,
+        "matched_parent_stack": true,
+        "date_only_flags": true,
+        "parent_trace_bytes": true,
+        "independent_counters": true,
+        "complete_A152": true,
+        "pilot_gate_arithmetic": true,
+        "evaluation_flags_match_measured": true,
+        "available_continuation_bindings": false
+      },
+      "training_sha256": "989b3ca7c35229f7336073c7b20533b3d871b831b64d4ed9db67e8c3fea0eaea",
+      "checkpoint_record_sha256": "25918c734ec894bb6152aa0abd0728710fea14727e2bc37eba48c387d4eb2037",
+      "resume_receipt_sha256": "a189c5923649a3f637507480296776bcd61a4a466dff1d5d1983ea872e356a66",
+      "sources_seen": 352,
+      "collected_file_count_rehashed": 21,
+      "counter_differences": {},
+      "counters": {
+        "samples": 152,
+        "empty_read_samples": 2,
+        "empty_read_calls": 2,
+        "empty_then_ask": 0,
+        "read_only_stops": 10,
+        "final_asks": 15,
+        "empty_predictions": 10,
+        "recovery_fired": 0,
+        "recovery_nonempty": 0,
+        "recovery_result_unknown": 0,
+        "write_calls": 182,
+        "write_app_unmentioned": 82,
+        "write_app_mention_unknown": 0,
+        "write_after_empty_read": 2,
+        "spurious_write_proxy": 82,
+        "spurious_write_proxy_samples": 64,
+        "translator_calls": 0,
+        "translator_unchanged": 0,
+        "translator_comparison_unknown": 0,
+        "samples_over_27_5s": 15,
+        "samples_without_50s_watchdog": 0,
+        "timeouts_at_50s_observed": 0,
+        "samples_missing_asr": 0,
+        "missing_asr_clips": 0,
+        "trace_event_gap_samples": 0,
+        "missing_result_events": 0,
+        "read_result_unknown": 0,
+        "write_after_empty_unknown": 0,
+        "spurious_write_proxy_unknown": 0,
+        "recovery_unobserved_samples": 0,
+        "timeouts_at_50s": 0,
+        "samples_over_27_5s_on_t4": null,
+        "identity": {
+          "overall": {
+            "samples": 152,
+            "identical": 128,
+            "pct": 84.2105
+          },
+          "new_apps": {
+            "samples": 0,
+            "identical": 0,
+            "pct": null
+          },
+          "seen_apps": {
+            "samples": 152,
+            "identical": 128,
+            "pct": 84.2105
+          }
+        }
+      },
+      "continuations": [
+        {
+          "job": "v26a-g1f-final-01",
+          "plan_sha256": "f4ef88f5d166b1988c8657453a160b88466d49b9f33b496cbbef3cb1fcca6df9",
+          "mode": "continuation",
+          "checks": {
+            "receipt": true,
+            "next_position": true,
+            "data_pin": true,
+            "adapter_pin": false,
+            "training_record": false
+          },
+          "status": "FAIL",
+          "scope": "Prepared plan binding only; no launch or runtime success inferred."
+        }
+      ],
+      "metadata_advisories": [
+        {
+          "field": "g1-spec.skipped_steps",
+          "reported": 3,
+          "checkpoint_state_skips": 0,
+          "reason": "Metadata differs from this checkpoint state; appears inherited from the initialization spec. Use exact checkpoint training state for skip counts."
+        }
+      ],
+      "A152_score_recomputed": false,
+      "adapter_and_optimizer_weights_downloaded_or_rehashed": false
+    }
+  ]
+}

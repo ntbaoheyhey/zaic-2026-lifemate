@@ -1,0 +1,42 @@
+{
+  "at": "2026-11-02T19:36:35+07:00",
+  "task": "T008",
+  "pair_id": "G1-baseline-C1-dev-B-gold-01",
+  "status": "reserved-not-started",
+  "plan": "research/lifemate/g1-confirmation-plan-01.json",
+  "plan_sha256": "e950a0527daa2c1ce806f3bb934423c60415fecab65e7cde055dd1bc6a14a114",
+  "reservation": {
+    "members": {
+      "control": {
+        "id": "G1-control-dev-B-gold-01",
+        "partition": "dev-B",
+        "purpose": "g1-confirmation",
+        "fingerprint": "5cdb31624d95a74cfdbaae68668ba397aaec01b5b296f79b0c6c2eac84a61665"
+      },
+      "candidate": {
+        "id": "G1-C1-dev-B-gold-01",
+        "partition": "dev-B",
+        "purpose": "g1-confirmation",
+        "fingerprint": "1ad9093667a86315081d07425af2b95e771c59181b6700752704ac3f30d8293f"
+      }
+    },
+    "reserved_at": "2026-11-02T19:34:51+07:00",
+    "charged_uses": 1
+  },
+  "budget": {
+    "dev_b_uses": 2,
+    "validation_uses": 0
+  },
+  "members": {
+    "control": {
+      "id": "G1-control-dev-B-gold-01",
+      "status": "reserved-not-started"
+    },
+    "candidate": {
+      "id": "G1-C1-dev-B-gold-01",
+      "status": "reserved-not-started"
+    }
+  },
+  "g1_decision": "PENDING both completed runs; no score claim",
+  "verification": ".codex-orchestrator/verification/T008-launch-01"
+}

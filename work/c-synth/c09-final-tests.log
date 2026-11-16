@@ -1,0 +1,48 @@
+EEE
+======================================================================
+ERROR: setUpClass (tests.test_c_generate_synth.SpokenTasksTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/tests/test_c_generate_synth.py", line 16, in setUpClass
+    cls.s = importlib.import_module("c_synth_scenarios")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'c_synth_scenarios'
+
+======================================================================
+ERROR: setUpClass (tests.test_c_synth_intake.SynthIntakeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/tests/test_c_synth_intake.py", line 20, in setUpClass
+    cls.m = importlib.import_module("c_synth_intake")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'c_synth_intake'
+
+======================================================================
+ERROR: test_v19_program_tasks (unittest.loader._FailedTest.test_v19_program_tasks)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_v19_program_tasks
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/tests/test_v19_program_tasks.py", line 9, in <module>
+    from v19_synthetic import optional_clarification_reads
+ModuleNotFoundError: No module named 'v19_synthetic'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=3)

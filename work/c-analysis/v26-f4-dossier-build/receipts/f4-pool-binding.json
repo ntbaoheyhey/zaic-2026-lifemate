@@ -1,0 +1,24 @@
+{
+  "status": "PASS_ORIGINAL_F4_POOL_HASHES",
+  "source_report_sha256": "79d56dc99a08e5dc647f50eff9122e3f521b6e400ccc9b67b86ad6c9bd745a60",
+  "parent_plan_sha256": "964ddfb1e76a8837e0640e0cbe5b5052a8c59df5584df2cdd2f2a56e24e12182",
+  "pool_pins": {
+    "GOLD_ALL": "284f594cf04e347e4fb788ebc6e16b9bf16054a5f7df0cc63380e2cbc72fd5ed",
+    "NOISY_ALL": "9e10e77e37b3bc2fb1e3825370c2b47d916fcf00c54c64a4e15fc376395222fe",
+    "REPLAY_PUBLIC": "622a76b72175f6bb7aa084ec73469ab76eca6fb3b8cb2f53c0e942a16d6f5268",
+    "REPLAY_MASKED": "4d3013b9443336f7a6620a9b5a69634ea4030f4bb144dd31b36c7bd196d63e7a"
+  },
+  "nominal_epoch_counts": {
+    "NOISY_ALL": 1545,
+    "REPLAY_MASKED": 250,
+    "GOLD_ALL": 1899,
+    "REPLAY_PUBLIC": 450
+  },
+  "nominal_epoch_total": 4144,
+  "noisy_origin": "Original Zipformer train transcripts; this is not the later F5 cross-fit noisy pool.",
+  "program_replay_origin": "REPLAY_PUBLIC is the historical name for original invented program replay, not public-test examples.",
+  "replayed_prefix_scope": "The retained C replay-prefix check covers 1820 selected rows and 5036 train clips only; it does not establish new execution proof for every row in both F4 training segments.",
+  "scope": "Exact original pool and token bindings; no new synthesis, training, data transformation or claimed complete retraining.",
+  "replay_prefix_receipt": "receipts/f4-replay-prefix-proof.json",
+  "replay_prefix_receipt_sha256": "edba26668e810f23d63afb913430f766c20e08781a8b5bd09cd7a3ccb92ef11b"
+}

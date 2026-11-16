@@ -1,0 +1,25 @@
+{
+  "id": "P11-Research13",
+  "created_at": "2026-11-05T09:57:06+07:00",
+  "question": "Does fixedMMRquota add coverage over existingP2quota, and how much off-target tool-name exposure and per-sample coverage churn does it introduce?",
+  "measured_trigger": "MainGold42 wrong-tool samples; research12 coverage311/285 butASR setchanges113vs101; toolcoverage alone is not agentgain.",
+  "source": {
+    "url": "https://aclanthology.org/2022.emnlp-main.759/",
+    "authors": "Sewon Min et al.",
+    "year": 2022,
+    "quote": "(1) the label space, (2) the distribution of the input text, and (3) the overall format of the sequence",
+    "scope": "Classification/multiple-choice evidence only; does not establish tool-name contamination or causal agent errors.",
+    "local": "outputs/v11-p/research-min2022-abstract.txt"
+  },
+  "control": "FrozenBM25 and P2quota, same150train-heldout/bank530/tokenbudget2048; cachedASR149 olderplatform",
+  "candidate": "Unchanged frozenMMR0.7+max1empty; no threshold/ranking/model changes",
+  "metrics": [
+    "aggregate covered and extra demo tool names",
+    "paired coverage gained/lost/equal samples",
+    "nonempty targets with zero demo coverage",
+    "no-call gold queries exposed to call demos"
+  ],
+  "selection": "Descriptive audit only; no new gate or candidate priority change. No dev/public selection.",
+  "time_budget_minutes": 45,
+  "model_loaded": false
+}

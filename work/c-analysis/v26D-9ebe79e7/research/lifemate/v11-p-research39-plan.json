@@ -1,0 +1,20 @@
+{
+  "id": "P11-Research39",
+  "created_at": "2026-11-05T16:06:10+07:00",
+  "question": "Trong 40 lỗi wrong-tool còn lại của MMR audio, tên tool cần dùng có xuất hiện trong các demo thực tế được chọn hay không?",
+  "trigger": "P11-152: residual40wrongtool; P11-155 found no demo-only literal copying cause for argument errors.",
+  "source": {
+    "url": "https://aclanthology.org/2022.naacl-main.191/",
+    "authors": "Ohad Rubin, Jonathan Herzig, Jonathan Berant",
+    "year": 2022,
+    "quote": "performance has been shown to strongly depend on the selected training examples",
+    "scope": "Motivates comparison of recorded selection; does not establish the cause of audio regression."
+  },
+  "method": [
+    "Use complete152 Macaudio MMR/E5 score, prediction/run hashes and prior frozen taxonomy.",
+    "Count required-name support, missing required names, incorrect predicted names in actual first-turn demos; audit later selection changes separately.",
+    "Compare all152 and same40MMR residualwrongtool cases; do not infer causality from name coverage.",
+    "No model, policy change, threshold selection, partial Kaggle score or new experiment."
+  ],
+  "budget_minutes": 25
+}

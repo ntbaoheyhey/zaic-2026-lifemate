@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "request_time": "2026-11-15T02:30:41.557087+07:00",
+  "arm_report_sha256": "3c05cb98fa8cbbec773320fd2c890af16116ff10b986daf1013c4e02fed0dc6e",
+  "scope": "Full input-prefix and schema reconstruction for every selected original F4 replay row; all invented messages reconstructed from pinned task visible input and reference results.",
+  "checked": 1820,
+  "selected": 1820,
+  "by_kind": {
+    "noisy": 678,
+    "gold": 774,
+    "B6": 127,
+    "program": 198,
+    "B1": 43
+  },
+  "failures": [],
+  "original_noisy_source": {
+    "name": "Zipformer-30M-RNNT-6000h",
+    "files": {
+      "outputs/handoff/v20/asr-screen/Zipformer-30M-RNNT-6000h/segments.jsonl": "737b4d6051e008537fd13f36b028232e2e2878b494d89074cbafd6b1fcafcf19",
+      "outputs/handoff/v20/v21-zipformer-train/transcripts.jsonl": "37717a6ddafecf2089355e3469c9ed25af3a1395dad7ae0b5b43cb05d60f3802"
+    },
+    "clips": 5036,
+    "crossfit_ready": false
+  },
+  "original_noisy_train_clips_verified": 5036,
+  "replay_messages_sha256": "32763fe6522ef3de5f15a0565387a239e4740be656ec80572c47b741a4fd4be6",
+  "manifest_sha256": "3f1c9a5e4e6067fb631a5df428780f84a97388f7c646c0b8af43d9ce39db7dce",
+  "previous_auditor_expectation_failure": {
+    "path": "outputs/handoff/v22/C/v26-g1-replay-input-bindings.json",
+    "sha256": "a3ac0532e997ee6f14849180fc1e7d1b822a2de12de69eb86ffd6735c046e316",
+    "reason": "Initial auditor incorrectly assumed inherited F4 noisy replay used W-PM. Pinned original manifest and every row specify Zipformer; original Zipformer train-only transcript pins are used here. No data changed."
+  },
+  "no_model_loaded": true,
+  "no_training_rows_saved": true
+}

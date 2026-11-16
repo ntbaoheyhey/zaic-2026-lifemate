@@ -1,0 +1,90 @@
+{
+  "id": "T012-P5-trainer-CPU-01",
+  "at": "2026-11-02T18:54:48+07:00",
+  "kind": "Synthetic CPU trainer completion and regression verification",
+  "goal_link": "criterion 6",
+  "base_commit": "18da40cc34148617ecb9c07e5d9e54adb1e2d635",
+  "prior_implementation": "research/lifemate/p5-completion-trainer-01.json",
+  "changes": [
+    "Reject overlapping train/train-heldout example and source IDs before tokenization or optimizer updates",
+    "Require valid complete source metadata when supplied and pin ordered source membership in resume provenance",
+    "Add six synthetic CPU trainer tests, including installed MLX LoRALinear with frozen base and stochastic dropout"
+  ],
+  "measured": [
+    "225 full-suite tests pass with no skips; 25 completion tests pass, including 15 trainer tests",
+    "LoRA interrupted/resumed adapters, optimizer, MLX/host RNG and progress match uninterrupted CPU execution exactly; frozen base is unchanged and excluded from adapter checkpoint",
+    "Interrupted early stopping preserves patience, improvement reset, tie handling, best step and immutable best checkpoint",
+    "Existing exclusive-end loss excludes prompt and first padding targets; completion-token-weighted heldout evaluation and final short accumulation group remain covered",
+    "New guard regression tests failed on the prior trainer (3 assertions) and pass after the fix"
+  ],
+  "checks": {
+    "completion-tests": {
+      "command": ".venv-full/bin/python -m unittest discover -s tests -p 'test_completion*.py' -v",
+      "exit_code": 0,
+      "tests": 25,
+      "seconds": 0.812,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/completion-tests.log",
+      "sha256": "a58ec844b6d8bd0f72c67f0df8d56653e7748a089a4c3e8dc92241e2cf1e09bf"
+    },
+    "unittest": {
+      "command": "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests",
+      "exit_code": 0,
+      "tests": 225,
+      "seconds": 2.058,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/unittest.log",
+      "sha256": "370f9a73a5e3a3c7b7e82fd582da2adce63afdcfe47e8373e3b8207bb796489d"
+    },
+    "ruff-check": {
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/ruff-check.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "ruff-format": {
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "log": ".codex-orchestrator/verification/T012-trainer-01/ruff-format.log",
+      "sha256": "567cf9662cb4d79c3e23b3904f6b02d25d7ae3d1f3da6155dd946d1e871cad4e"
+    }
+  },
+  "provenance": {
+    "scripts/completion_trainer.py": "b6d8950908d162182631b3cbe34d87aa16443a87eb9114b325c482e08f6148c5",
+    "scripts/completion_loss.py": "aeb84f5f45088ce519940d59f434518b946187ff73dae78688fb8f7916590c8c",
+    "scripts/training_checkpoint.py": "7194fd3182a4220b83f0b706c39d7634db6508816e1078ba4d6cc3c05d96dfc0",
+    "scripts/completion_dataset.py": "41513dd2227f183b7513642f9143ee8f29c26316f8930023af24ffaaf1b0201b",
+    "tests/test_completion_trainer.py": "cd70e99ecdccad34ee22393ab624226b4b2f0b31f53531e8915fea21195e6985",
+    "tests/test_completion_loss.py": "19c7ab388045924558b1a973c7a3bc4ec8fa39f6293a91010a0af7b53a7d50fe",
+    "tests/test_training_checkpoint.py": "540671777f1840ae5821f6194d02a54e881212268d0cb145c96459c6e786b4df"
+  },
+  "runtime": {
+    "python": "3.11.17",
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2"
+  },
+  "data": "New trainer/loss/checkpoint tests use synthetic CPU fixtures only. Full regression suite uses the configured local dataset for existing audits; no new model evaluation.",
+  "regression_before": ".codex-orchestrator/verification/T012-trainer-01/regression-before.log",
+  "score": null,
+  "training_started": false,
+  "model_job_launched": false,
+  "dev_b_uses": 1,
+  "validation_uses": 0,
+  "split_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "protected_inputs_unchanged": [
+    "src/lifemate/*.py",
+    "outputs/splits.json",
+    ".codex-orchestrator/queue.json",
+    "research/lifemate/codex-cli-resume-prompt.md",
+    "held-out budgets/reservations"
+  ],
+  "decision": "T012 trainer scope complete and verified on CPU; no model-quality or G3/G4 claim",
+  "remaining_owner": "Existing T013; no duplicate follow-up",
+  "remaining": [
+    "G1/G3 and final controller selection",
+    "Real-model runner with frozen source/model/tokenizer/data/runtime provenance and original-train loader",
+    "BF16 availability, memory measurement, smoke50 and real LoRA training/evaluation"
+  ],
+  "compatibility": "Source-membership fingerprint changes checkpoint identity; older trainer checkpoints reject resume rather than bypass provenance. No real training checkpoint was created by this task.",
+  "evidence_dir": ".codex-orchestrator/verification/T012-trainer-01"
+}

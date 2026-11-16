@@ -1,0 +1,33 @@
+{
+  "args": [
+    "scripts/c_generate_synth.py",
+    "--batch",
+    "c49",
+    "--seed",
+    "5900000",
+    "--count",
+    "1200",
+    "--banks",
+    "work/c-synth/c49-banks",
+    "--output",
+    "work/c-synth/c49-r02",
+    "--jobs",
+    "2",
+    "--pantry-reserve",
+    "--coverage-first",
+    "--coverage-target",
+    "850",
+    "--clarifications",
+    "--date-corrections",
+    "--list-exclusions",
+    "--richer-context",
+    "--secondary-clarification",
+    "--total-budget",
+    "--budget-availability",
+    "--joined-booking",
+    "--resume-from",
+    "work/c-synth/c49-main/checkpoint.jsonl"
+  ],
+  "nice": 10,
+  "diagnosis": "Stock zero-holding reserve phrasings saturated near-dedupe; retain729 validated sources and use existing stock families for the remaining quota. Pantry reserve extension remains enabled."
+}

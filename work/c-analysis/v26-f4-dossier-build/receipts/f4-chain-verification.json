@@ -1,0 +1,49 @@
+{
+  "status": "PASS_RETAINED_CHAIN_BINDING",
+  "stages": [
+    {
+      "job": "v22a-f4-fri-seg01",
+      "collection_sha256": "cae5fb61b46ca7b4f65215201baf349f857eb240a58bce31155f203caf565319",
+      "remote_status": "ERROR",
+      "selected_checkpoint": "c00003216",
+      "training_sha256": "0385ee0b4182fb45d7102b0b3a3914193583b1e9e00de45749b65008a1bb1c9c",
+      "resume_sha256": "4a8f2e1d6863d2a4005c29e0d6dbc4408809a5821c5a23daff5d1e1ef80241e9",
+      "state": {
+        "fingerprint": "e88f98d3ab63e877ab401509fe23e714b7713d646757275378bb2f3813a04b92",
+        "epoch": 0,
+        "cursor": 3216,
+        "updates": 801,
+        "attempted_updates": 804,
+        "skips": 3,
+        "sources_seen": 3216,
+        "training_seconds": 38932.092742571,
+        "nonfinite_loss": false
+      },
+      "source_files": 106
+    },
+    {
+      "job": "v22a-f4-seg02-r02",
+      "collection_sha256": "f6bdf85079842aa38cdc1118c2eca2c9cdbc0bd1d4493d1382a1e8a9c8c53dac",
+      "remote_status": "COMPLETE",
+      "selected_checkpoint": "c00006188",
+      "training_sha256": "e3802522fd441856392e90767d650b452fdaa7337df7ebb3b95d50d0a561fe27",
+      "resume_sha256": "1e47d69d09a998673bf3f9f68ff8324b8c50cb547e956df2ffe1c2d51921af38",
+      "state": {
+        "fingerprint": "e88f98d3ab63e877ab401509fe23e714b7713d646757275378bb2f3813a04b92",
+        "epoch": 1,
+        "cursor": 2044,
+        "updates": 1544,
+        "attempted_updates": 1547,
+        "skips": 3,
+        "sources_seen": 6188,
+        "training_seconds": 77866.80216312999,
+        "nonfinite_loss": false
+      },
+      "source_files": 106
+    }
+  ],
+  "continuation_segment_sources": 2972,
+  "failed_retry_training_steps": 0,
+  "epoch_end": false,
+  "scope": "Original source, plan, checkpoint, optimizer-hash and resume-cursor binding only. No training or inference was executed."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "P11-Research36",
+  "created_at": "2026-11-05T15:08:22+07:00",
+  "question": "After full MMR audio completes, which part of its gold advantage survives audio, and how is the change distributed across recorded demo-selection changes?",
+  "measured_trigger": "MMR gold +9.248; prior anchor gold+5.864/audio+3.362 showed loss of advantage. MMRaudio has no partialscore.",
+  "source": {
+    "url": "https://aclanthology.org/2022.naacl-main.191/",
+    "authors": "Ohad Rubin, Jonathan Herzig, Jonathan Berant",
+    "year": 2022,
+    "quote": "performance has been shown to strongly depend on the selected training examples",
+    "scope": "Motivates comparison of recorded selection; does not establish the cause of audio regression."
+  },
+  "method": [
+    "Use terminal-only verified152gold/audio paired scores and traces.",
+    "Group by whether candidate/control first selected demo IDs change between gold/audio.",
+    "Reconcile group contributions to change in paired delta; descriptive only."
+  ],
+  "timebox_minutes": 30,
+  "decision": "No policychange, thresholds, rerun or new arm. P3 takes priority immediately if qualified; otherwise preserve Rslot and reverse queue."
+}

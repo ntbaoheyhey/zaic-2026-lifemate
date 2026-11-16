@@ -1,0 +1,102 @@
+{
+  "id": "T009-output-safety-recheck-02",
+  "task": "T009",
+  "goal_link": "criterion 4",
+  "at": "2026-11-02T21:53:26+07:00",
+  "kind": "read-only aggregate verification of the existing completed ASR run",
+  "run_id": "P4-train-ASR-01",
+  "status": "pass",
+  "source_samples": 1080,
+  "audio_files": 3516,
+  "coverage": {
+    "train": {
+      "sources": 1026,
+      "fully_covered": 1026
+    },
+    "train-heldout": {
+      "sources": 54,
+      "fully_covered": 54
+    }
+  },
+  "verification_checks_passed": 35,
+  "verification_checks": {
+    "full_expected_counts": true,
+    "unique_original_train_sources": true,
+    "no_original_dev_or_validation_sources": true,
+    "prepared_partition_counts": true,
+    "full_source_coverage": true,
+    "ordered_unique_audio": true,
+    "nonempty_texts": true,
+    "mapping_matches_checkpoint": true,
+    "finite_nonnegative_timings": true,
+    "completed_artifacts": true,
+    "report_path_matches": true,
+    "timing_sum_matches_report": true,
+    "saved_provenance_file_unchanged": true,
+    "current_provenance_matches_launch": true,
+    "checkpoint_provenance_matches_launch": true,
+    "report_provenance_matches_launch": true,
+    "complete_hash_coverage": true,
+    "splits_unchanged": true,
+    "readonly_queue_unchanged": true,
+    "user_prompt_unchanged": true,
+    "heldout_budget_unchanged": true,
+    "artifact_bytes_unchanged": true,
+    "original_processes_absent": true,
+    "supervisor_completed_successfully": true,
+    "single_model_load": true,
+    "g3_not_claimed": true,
+    "source_bytes_match_launch_commit": true,
+    "one_launch_record_one_final": true,
+    "pinned_model_budget_audit_passed": true,
+    "original_result_artifact_hashes_match": true,
+    "original_result_coverage_matches": true,
+    "original_result_commit_present": true,
+    "raw_artifacts_gitignored": true,
+    "no_raw_artifacts_tracked": true,
+    "journal_bytes_unchanged": true
+  },
+  "hash_counts": {
+    "audio": 3516,
+    "model": 10,
+    "source": 15
+  },
+  "artifact_sha256": {
+    "outputs/p4-train-asr-01/checkpoint.json": "61092660f5f270dc1a823365756cbaff30b839c1bc303669fa40badf1fb5f505",
+    "outputs/p4-train-asr-01/transcripts.json": "4d0e3d55c6b7e7d0243f340918a7f453a818e8938074896ffd6268926c90c41e",
+    "outputs/p4-train-asr-01/report.json": "7a87a3fc9a65ed9af1d77a3dfe022081bd1fd5f0be31a11673c0032d287ff912"
+  },
+  "provenance_file_sha256": "56c34dfc3528ecb66b00b446a1bfa1aa12f264f655c7832a642ed2e688ca4e12",
+  "original_completion_report": "research/lifemate/p4-train-asr-completion-01.json",
+  "original_completion_report_sha256": "a976f77808e49635dddaf5ba07009065fe538b0dc17a0699b36da98d3de0ce9d",
+  "original_completion_commit": "5b592f0ddfc8ecb179b3799d80e3a784d5c8321b",
+  "original_completion_commit_remote_verified": true,
+  "journal_final_records_for_run": 1,
+  "journal_launch_records_for_run": 1,
+  "journal_sha256_unchanged": "f1c4865df3a151413a7cec86e7a4307a9d7803a37e91fbd9587140e6e2aa900f",
+  "journal_action": "Preserved the existing launch and final entries; no duplicate run or journal event.",
+  "prior_violation": "The earlier worker printed the full training transcript mapping to tool output, contrary to AGENTS.md. This recheck does not retract that disclosure.",
+  "corrective_action": "Reverified every artifact programmatically with counts, booleans and hashes only. No raw transcript content was inspected or emitted in this attempt.",
+  "diagnostic_output_policy": "No printing of transcript/checkpoint objects or mappings. All ASR inspection is aggregate-only; worker and supervisor log inspection is restricted to the final five lines.",
+  "verification_script": ".codex-orchestrator/verification/T009-recheck-02/audit_completion.py",
+  "verification_script_sha256": "de2c15b8884f0739cdcb99128a113c3bbc349c0771e5fbb5b5c7f08bf4f6e08e",
+  "evidence_directory": ".codex-orchestrator/verification/T009-recheck-02",
+  "process_check": {
+    "original_pids_absent": true,
+    "matching_model_job_processes": 0
+  },
+  "tests": {
+    "unittest": 228,
+    "skipped": 0,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "formatted_files": 106
+  },
+  "new_model_jobs": 0,
+  "new_heldout_uses": 0,
+  "dev_b_uses": 2,
+  "validation_uses": 0,
+  "g3_passed": false,
+  "next_owner": "T010",
+  "scope": "Only T009 verification remediation; remaining G3 work stays with the existing T010 task."
+}

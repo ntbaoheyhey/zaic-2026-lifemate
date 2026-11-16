@@ -1,0 +1,79 @@
+{
+  "id": "v7-c-asr2-s20-01",
+  "platform": "kaggle",
+  "best_id": "C1+L3+E5+L5+ASR2",
+  "best_sha256": "904a1de2a5e919cf531144b4055a6a65d9916bf16e7c34a30a9ac8bed728e9bc",
+  "configuration": {
+    "controller": "native",
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384,
+    "soft_stop_seconds": 0,
+    "min_generation_seconds": 3.0,
+    "fewshot_token_budget": 2048,
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "block_repeated_calls": true,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": false
+  },
+  "cuda_runtime_overrides": {},
+  "comparison_scope": "Historical Mac comparison only; not used for new Kaggle keep/drop decisions.",
+  "package_sha256": "260c70bdeaa8a81db04c759aa3431f12357a4c949c4adcc0ccd8b66a76fa2520",
+  "gate_run_fingerprint": "b7d096f01075e5d9b532eaab9a597a6b1ab41617463a8d267e0b4192dce8e138",
+  "template_sha256": "346e247fd6b2e4e5b512b437aa7271697565cc46706865f8c15e61840bd8ed40",
+  "runtime": {
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "dtype": "float16",
+    "python_version": "3.13.16",
+    "packages": {
+      "transformers": "5.13.0",
+      "tokenizers": "0.22.2",
+      "accelerate": "1.12.0",
+      "numpy": "2.1.3"
+    },
+    "seed": 2026,
+    "attention_backend": "memory-efficient"
+  },
+  "source_commit": "78d60aba7bb5b2b3664d4983f8833a920e5c465f",
+  "results": "outputs/kaggle/v7-c-asr2-s20-01/results",
+  "gpu": "Tesla T4",
+  "dtype": "float16",
+  "samples": 20,
+  "timeouts": 3,
+  "execution_errors": 0,
+  "p50_seconds": 21.46786669000005,
+  "p95_seconds": 30.29893490900008,
+  "zero_call_samples": 0,
+  "cuda_peak_observed_gib": 10.619029998779297,
+  "conservative_tensor_total": 5442291200,
+  "observed_parameter_pairs": [
+    [
+      4539265536,
+      782426112
+    ]
+  ],
+  "watchdog_seconds": 30,
+  "cuda_score_with_recorded_timeouts": 17.5,
+  "paired_mac_zero_call_samples": 2,
+  "ordered_calls_equal": 5,
+  "state_hash_equal": 11,
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "requires-152-dev-A-audio"
+    ],
+    "cuda_proxy_score": 22.5,
+    "paired_mac_proxy_score": 20.119047619047617,
+    "delta_points": 2.380952380952383,
+    "official_score_claim": false
+  },
+  "operational_smoke_passed": false,
+  "provenance_verified": true
+}

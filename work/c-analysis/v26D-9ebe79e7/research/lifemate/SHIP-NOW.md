@@ -1,0 +1,12 @@
+# SHIP-NOW — PAUSED by user; v15 handoff saved
+- Updated: 2026-11-07T13:01:42+07:00.
+- User requested save handoff and stop; do not restart until explicitly resumed.
+- Current state: research/lifemate/V15-NOW.md; outputs/handoff/v15/STOP-HANDOFF.md.
+- Main: codex/lifemate-autopilot; pre-handoff HEAD b1418b6; train f4c2d1f merged.
+- All LifeMate schedules PAUSED, including v14 SHIP/FIX and v15 hourly.
+- A0 acc6 COMPLETE at 12:57 VN; outputs need collection and local scoring.
+- B1 acc1 and B2 acc2 last verified RUNNING at 12:57 VN; jobs and claims preserved.
+- External plannerfit acc5 and legacy T053 acc7 preserved; never use T053 result.
+- BEST unchanged: main200 + MMR + ASR2; A152 30.557644.
+- Mac model lock absent; disk about 346 GiB free; inherited dirty files preserved.
+- On explicit resume: reconcile jobs, collect A0, assess epoch1 gate, finish R-P1.

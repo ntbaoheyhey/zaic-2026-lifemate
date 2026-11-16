@@ -1,0 +1,15 @@
+{"sources": 100, "seconds": 46.26, "attempts": 132}
+{"sources": 200, "seconds": 46.65, "attempts": 247}
+{"sources": 300, "seconds": 48.9, "attempts": 647}
+{"sources": 400, "seconds": 51.1, "attempts": 1017}
+{"sources": 500, "seconds": 53.02, "attempts": 1270}
+{"sources": 600, "seconds": 55.1, "attempts": 1561}
+{"sources": 700, "seconds": 57.48, "attempts": 1925}
+Traceback (most recent call last):
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_generate_synth.py", line 1159, in <module>
+    main()
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_generate_synth.py", line 1155, in main
+    generate(p.parse_args())
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_generate_synth.py", line 931, in generate
+    raise ValueError(("Exhausted wording diversity", app, family))
+ValueError: ('Exhausted wording diversity', 'stocks', 'single')

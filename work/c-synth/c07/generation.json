@@ -1,0 +1,328 @@
+{
+  "time": "2026-11-14T00:48:48.368053+07:00",
+  "batch": "c07",
+  "source": "C",
+  "sources": 2200,
+  "noisy_sources": 880,
+  "sources_sha256": "89f78c5047f7e7b78ca060526a55015797270aac0838cf464de612de0097e6f9",
+  "elapsed_seconds": 118.58510758299963,
+  "validator": {
+    "status": "PASS",
+    "rows": 2200,
+    "accepted": 2200,
+    "reason_counts": {},
+    "per_app_family": [
+      {
+        "app": "ecommerce",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "ecommerce",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "ecommerce",
+        "family": "read",
+        "rows": 29
+      },
+      {
+        "app": "ecommerce",
+        "family": "write",
+        "rows": 135
+      },
+      {
+        "app": "event_tickets",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "event_tickets",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "event_tickets",
+        "family": "read",
+        "rows": 30
+      },
+      {
+        "app": "event_tickets",
+        "family": "write",
+        "rows": 134
+      },
+      {
+        "app": "grocery",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "grocery",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "grocery",
+        "family": "read",
+        "rows": 31
+      },
+      {
+        "app": "grocery",
+        "family": "write",
+        "rows": 177
+      },
+      {
+        "app": "habit_tracker",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "habit_tracker",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "habit_tracker",
+        "family": "read",
+        "rows": 8
+      },
+      {
+        "app": "habit_tracker",
+        "family": "write",
+        "rows": 200
+      },
+      {
+        "app": "notes",
+        "family": "write",
+        "rows": 194
+      },
+      {
+        "app": "pantry",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "pantry",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "pantry",
+        "family": "read",
+        "rows": 23
+      },
+      {
+        "app": "pantry",
+        "family": "write",
+        "rows": 141
+      },
+      {
+        "app": "parking",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "parking",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "parking",
+        "family": "read",
+        "rows": 39
+      },
+      {
+        "app": "parking",
+        "family": "write",
+        "rows": 169
+      },
+      {
+        "app": "public_transit",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "public_transit",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "public_transit",
+        "family": "read",
+        "rows": 47
+      },
+      {
+        "app": "public_transit",
+        "family": "write",
+        "rows": 117
+      },
+      {
+        "app": "recipes",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "recipes",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "recipes",
+        "family": "read",
+        "rows": 37
+      },
+      {
+        "app": "recipes",
+        "family": "write",
+        "rows": 127
+      },
+      {
+        "app": "stocks",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "stocks",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "stocks",
+        "family": "read",
+        "rows": 31
+      },
+      {
+        "app": "stocks",
+        "family": "write",
+        "rows": 133
+      },
+      {
+        "app": "train_bus_tickets",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "train_bus_tickets",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "train_bus_tickets",
+        "family": "read",
+        "rows": 34
+      },
+      {
+        "app": "train_bus_tickets",
+        "family": "write",
+        "rows": 174
+      },
+      {
+        "app": "translator",
+        "family": "ask",
+        "rows": 12
+      },
+      {
+        "app": "translator",
+        "family": "empty",
+        "rows": 8
+      },
+      {
+        "app": "translator",
+        "family": "read",
+        "rows": 110
+      },
+      {
+        "app": "translator",
+        "family": "write",
+        "rows": 54
+      }
+    ],
+    "seconds": 12.541011374996742,
+    "samples_per_second": 175.42444817378785,
+    "workers": 4,
+    "semantic_audit_required": true
+  },
+  "per_app": {
+    "recipes": 184,
+    "ecommerce": 184,
+    "pantry": 184,
+    "event_tickets": 184,
+    "public_transit": 184,
+    "parking": 228,
+    "grocery": 228,
+    "stocks": 184,
+    "habit_tracker": 228,
+    "train_bus_tickets": 228,
+    "translator": 184
+  },
+  "per_family": {
+    "ask": 132,
+    "history_correction": 264,
+    "multi_item": 176,
+    "lookup_act": 440,
+    "date_time": 176,
+    "single": 440,
+    "mixed": 154,
+    "conditions": 330,
+    "empty": 88
+  },
+  "tools": {
+    "sys.ask_missing_info": 132,
+    "translator.translate": 180,
+    "event_tickets.book": 140,
+    "stocks.place_order": 127,
+    "habit_tracker.log": 209,
+    "grocery.add_to_cart": 129,
+    "pantry.consume": 150,
+    "train_bus_tickets.book": 171,
+    "recipes.save": 132,
+    "public_transit.topup_card": 126,
+    "ecommerce.add_to_cart": 116,
+    "parking.reserve": 166,
+    "habit_tracker.list_habits": 152,
+    "recipes.search": 133,
+    "parking.find": 148,
+    "grocery.checkout": 60,
+    "ecommerce.search": 110,
+    "pantry.list_items": 109,
+    "public_transit.next_departures": 14,
+    "event_tickets.search": 130,
+    "public_transit.find_routes": 89,
+    "notes.create": 194,
+    "stocks.get_quote": 89,
+    "ecommerce.order_status": 16,
+    "ecommerce.cancel_order": 12,
+    "grocery.search": 123,
+    "train_bus_tickets.search": 145,
+    "recipes.get": 18,
+    "parking.end_session": 10,
+    "train_bus_tickets.my_bookings": 20,
+    "train_bus_tickets.cancel": 12,
+    "parking.list_sessions": 17,
+    "stocks.get_portfolio": 9,
+    "stocks.set_price_alert": 16,
+    "ecommerce.checkout": 10,
+    "ecommerce.request_return": 6
+  },
+  "generation_rejects": {
+    "NEAR": 290,
+    "EXACT": 159
+  },
+  "seed_start": 1700000,
+  "next_seed": 1702649,
+  "banks_sha256": {
+    "habit_tracker.yaml": "1dbac48bab4c74211b8e488091207e5cabecb0df6768b3f35f9272752f3e0525",
+    "recipes.yaml": "4943b14b3b46d54cc90e919481cf53b412fab64b26d720380e49d5b9d9642f5c",
+    "train_bus_tickets.yaml": "37ddcec61ffbddea74d7339dfceee13d859301c0974d24e903b02c42a930a5e9",
+    "ecommerce.yaml": "26f0750d4bbd5a848718a4adb4b5efe55e7c7aa2ebb5afb5e4c52516b4227061",
+    "translator.yaml": "2903a0682ff26659e676707d7312e9f72a7bb41d4645f7dd0480f3e4b1baf3e5",
+    "grocery.yaml": "083e9adf85d4ea5aaffe9a0f63298851b5e6debe757e8c5f18879feee7ac3adf",
+    "parking.yaml": "38d52910e0b769d3d41d544f2397e76e69cabf52f09e6c5f21c7c782fe9dd1ea",
+    "public_transit.yaml": "3e4cef5e0b3463f488eaddd7ce8891180641e645e58e6ff6cdce94ed824bb136",
+    "stocks.yaml": "f3807e784787591137a7c81e710e7f57a698134e933c3c5bd9872ea6c1e3005d",
+    "pantry.yaml": "6b489d80c515e053100f14f9c7de977644e5989ec1ff9f528c886e81a751665f",
+    "event_tickets.yaml": "114d220a4a433ca394a6c632d52d3ebf03180c6e61199a6949a4437d6216d748"
+  },
+  "status": "AWAITING_INTAKE_AND_AUDIT"
+}

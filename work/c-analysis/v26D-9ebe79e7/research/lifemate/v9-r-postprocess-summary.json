@@ -1,0 +1,273 @@
+{
+  "decision_source": "train-heldout-agent only",
+  "repair": "ready-for-live-integration",
+  "reads": "not-delivered-no-train-f1-gain",
+  "reports": {
+    "repair": {
+      "train-heldout-agent": {
+        "kind": "CPU replay of frozen Kaggle heldout calls, no model inference",
+        "partition": "train-heldout-agent",
+        "samples": 150,
+        "arm": "best-e5",
+        "flags": {
+          "repair_env_arguments": true,
+          "insert_trained_reads": false
+        },
+        "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+        "original_run_sha256": "88d1442246470d4649411f1ec40b5fe23727bdcdef412549f2b77db8adb9811d",
+        "predictions_sha256": "a7fffbbe01fe2b2639481e56d51786bc2e6151da610bbd2c4f466ffc2ef9915e",
+        "scorer_sha256": "73e1192c33093beca06271a1de6d3a533286183ea69cfe487e319f9b0c43232e",
+        "changed_call_samples": 2,
+        "cpu_replay_seconds": 0.17079762498906348,
+        "paired": {
+          "samples": 150,
+          "delta_points": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_repeats": 1000,
+          "seed": 2026,
+          "higher": 0,
+          "lower": 0,
+          "equal": 150,
+          "state_fixed": 0,
+          "state_regressed": 0
+        },
+        "arms": {
+          "control": {
+            "score_with_recorded_timeouts": 19.624338624338627,
+            "state_match_rate": 0.3333333333333333,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 46,
+            "gold_no_call": 4,
+            "correct_zero_call": 2,
+            "false_empty": 44,
+            "false_empty_without_timeout": 44,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.43834920634920593
+          },
+          "postprocessed": {
+            "score_with_recorded_timeouts": 19.624338624338627,
+            "state_match_rate": 0.3333333333333333,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 46,
+            "gold_no_call": 4,
+            "correct_zero_call": 2,
+            "false_empty": 44,
+            "false_empty_without_timeout": 44,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.4417354497354493
+          }
+        },
+        "limitations": [
+          "Downstream LLM decisions stay frozen despite changed read results",
+          "Original timeout/error penalties remain; CPU overhead is not an A30 latency measurement",
+          "Live controller validation required before deployment"
+        ]
+      },
+      "dev-A-audit-only": {
+        "id": "v9-r-repair-control-a152-01",
+        "partition": "dev-A-audio-replay-only",
+        "decision": "audit-only-not-for-rule-selection",
+        "kind": "CPU replay of frozen Kaggle control calls",
+        "factor": "repair",
+        "samples": 152,
+        "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+        "source_run_sha256": "a4b602e1322a3ff4824a53a743147e0360c0fbf0f83b3d66545ba0cdaaba5b44",
+        "source_predictions_sha256": "303c0d01e62fef523e51183975339350b115dd50ff9bfceb345b505cb841aafe",
+        "source_traces_sha256": "e62a491b6175ef4d6c4c7751bcaaf508a4ac0e605d843110a3dc95e988dcf0cf",
+        "predictions_sha256": "d8a71f52e4da87a7fd89aabb2d9ff2e9bd827c749dfa45753235388e9811981b",
+        "changed_call_samples": 4,
+        "paired": {
+          "samples": 152,
+          "delta_points": 0.2192982456140351,
+          "ci95": [
+            0.0,
+            0.6578947368421053
+          ],
+          "bootstrap_repeats": 1000,
+          "seed": 2026,
+          "higher": 1,
+          "lower": 0,
+          "equal": 151,
+          "state_fixed": 0,
+          "state_regressed": 0
+        },
+        "arms": {
+          "control": {
+            "score_with_recorded_timeouts": 22.73026315789474,
+            "state_match_rate": 0.40131578947368424,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 11,
+            "gold_no_call": 11,
+            "correct_zero_call": 3,
+            "false_empty": 8,
+            "false_empty_without_timeout": 8,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.37878028404344183
+          },
+          "postprocessed": {
+            "score_with_recorded_timeouts": 22.949561403508774,
+            "state_match_rate": 0.40131578947368424,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 11,
+            "gold_no_call": 11,
+            "correct_zero_call": 3,
+            "false_empty": 8,
+            "false_empty_without_timeout": 8,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.3831662489557225
+          }
+        },
+        "elapsed_seconds": 0.4799835419980809,
+        "limitations": [
+          "No model inference; downstream calls frozen",
+          "Original timeout/error flags preserved",
+          "Rules and candidate decision fixed on train; dev-A audit does not select rules"
+        ]
+      }
+    },
+    "reads": {
+      "train-heldout-agent": {
+        "kind": "CPU replay of frozen Kaggle heldout calls, no model inference",
+        "partition": "train-heldout-agent",
+        "samples": 150,
+        "arm": "best-e5",
+        "flags": {
+          "repair_env_arguments": false,
+          "insert_trained_reads": true
+        },
+        "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+        "original_run_sha256": "88d1442246470d4649411f1ec40b5fe23727bdcdef412549f2b77db8adb9811d",
+        "predictions_sha256": "6317d80cea5416c94cc6dcbc38b2d9870c77677c17e481eff5aa7869e4fb6e7a",
+        "scorer_sha256": "73e1192c33093beca06271a1de6d3a533286183ea69cfe487e319f9b0c43232e",
+        "changed_call_samples": 0,
+        "cpu_replay_seconds": 0.19726637500571087,
+        "paired": {
+          "samples": 150,
+          "delta_points": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_repeats": 1000,
+          "seed": 2026,
+          "higher": 0,
+          "lower": 0,
+          "equal": 150,
+          "state_fixed": 0,
+          "state_regressed": 0
+        },
+        "arms": {
+          "control": {
+            "score_with_recorded_timeouts": 19.624338624338627,
+            "state_match_rate": 0.3333333333333333,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 46,
+            "gold_no_call": 4,
+            "correct_zero_call": 2,
+            "false_empty": 44,
+            "false_empty_without_timeout": 44,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.43834920634920593
+          },
+          "postprocessed": {
+            "score_with_recorded_timeouts": 19.624338624338627,
+            "state_match_rate": 0.3333333333333333,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 46,
+            "gold_no_call": 4,
+            "correct_zero_call": 2,
+            "false_empty": 44,
+            "false_empty_without_timeout": 44,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.43834920634920593
+          }
+        },
+        "limitations": [
+          "Downstream LLM decisions stay frozen despite changed read results",
+          "Original timeout/error penalties remain; CPU overhead is not an A30 latency measurement",
+          "Live controller validation required before deployment"
+        ]
+      },
+      "dev-A-audit-only": {
+        "id": "v9-r-reads-control-a152-01",
+        "partition": "dev-A-audio-replay-only",
+        "decision": "audit-only-not-for-rule-selection",
+        "kind": "CPU replay of frozen Kaggle control calls",
+        "factor": "reads",
+        "samples": 152,
+        "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+        "source_run_sha256": "a4b602e1322a3ff4824a53a743147e0360c0fbf0f83b3d66545ba0cdaaba5b44",
+        "source_predictions_sha256": "303c0d01e62fef523e51183975339350b115dd50ff9bfceb345b505cb841aafe",
+        "source_traces_sha256": "e62a491b6175ef4d6c4c7751bcaaf508a4ac0e605d843110a3dc95e988dcf0cf",
+        "predictions_sha256": "6ef8f3e0458132f5644ecc9dc1a7ce77d41314ae41c1286c8b5802ef55e9aafe",
+        "changed_call_samples": 4,
+        "paired": {
+          "samples": 152,
+          "delta_points": -0.2192982456140351,
+          "ci95": [
+            -0.6578947368421053,
+            0.0
+          ],
+          "bootstrap_repeats": 1000,
+          "seed": 2026,
+          "higher": 0,
+          "lower": 1,
+          "equal": 151,
+          "state_fixed": 0,
+          "state_regressed": 0
+        },
+        "arms": {
+          "control": {
+            "score_with_recorded_timeouts": 22.73026315789474,
+            "state_match_rate": 0.40131578947368424,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 11,
+            "gold_no_call": 11,
+            "correct_zero_call": 3,
+            "false_empty": 8,
+            "false_empty_without_timeout": 8,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.37878028404344183
+          },
+          "postprocessed": {
+            "score_with_recorded_timeouts": 22.510964912280706,
+            "state_match_rate": 0.40131578947368424,
+            "timeouts": 10,
+            "execution_errors": 0,
+            "empty": 11,
+            "gold_no_call": 11,
+            "correct_zero_call": 3,
+            "false_empty": 8,
+            "false_empty_without_timeout": 8,
+            "empty_with_timeout": 0,
+            "empty_with_execution_error": 0,
+            "call_f1_ignoring_state": 0.3778665413533833
+          }
+        },
+        "elapsed_seconds": 0.4746409590006806,
+        "limitations": [
+          "No model inference; downstream calls frozen",
+          "Original timeout/error flags preserved",
+          "Rules and candidate decision fixed on train; dev-A audit does not select rules"
+        ]
+      }
+    }
+  }
+}

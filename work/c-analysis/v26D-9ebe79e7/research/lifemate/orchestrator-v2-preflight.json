@@ -1,0 +1,215 @@
+{
+  "at": "2026-11-03T00:31:57+07:00",
+  "scope": "orchestrator v2 preparation only",
+  "model_jobs_started": 0,
+  "git": {
+    "branch": "codex/lifemate-autopilot",
+    "base": "main",
+    "old_pr_state": "MERGED",
+    "old_pr_merged_at": "2026-11-02T16:54:07Z"
+  },
+  "g1_report": "research/lifemate/g1-recheck.json",
+  "g2": {
+    "run_id": "G2-control-dev-A-audio-01",
+    "status": "complete-unscored",
+    "predictions": 152,
+    "traces": 152,
+    "asr_audio_files": 534,
+    "actual_calls": 262,
+    "ordered_ids_and_call_counts_match": true,
+    "completed_at": "2026-11-02T16:05:46+00:00",
+    "supervisor_pid": 70042,
+    "worker_pid": 70043,
+    "started_at": "2026-11-02T22:39:21+07:00",
+    "pids_absent": true,
+    "last_job_exit": {
+      "id": "G2-control-dev-A-audio-01",
+      "returncode": 0,
+      "ended": "2026-11-02T23:05:46+07:00",
+      "elapsed_seconds": 1584.681,
+      "log": "outputs/logs/g2-control-dev-a-audio-01-worker.log",
+      "output": "outputs/g2-control-dev-a-audio-01.jsonl"
+    },
+    "hash_checks": {
+      "source_sha256": {
+        "verified_files": 13,
+        "passed": true
+      },
+      "script_sha256": {
+        "verified_files": 7,
+        "passed": true
+      },
+      "model_sha256": {
+        "verified_files": 21,
+        "passed": true
+      },
+      "data_sha256": {
+        "verified_files": 4,
+        "passed": true
+      },
+      "runtime_sha256": {
+        "verified_files": 53,
+        "passed": true
+      }
+    },
+    "snapshot_checks": {
+      "verified_files": 13,
+      "passed": true
+    },
+    "source_snapshot": "outputs/g2-source-01",
+    "next": "Score/journal existing completed control once; do not resume or rerun. E7 native candidate, E8 slot audit and G2 decision remain pending. Candidate must preserve planned snapshot/provenance.",
+    "artifact_hashes": {
+      "outputs/g2-control-dev-a-audio-01.traces.jsonl": "96618d10d14a766c4fdba98ff85dde90940755a02ac4ce5a220793dd4c6f690b",
+      "outputs/g2-control-dev-a-audio-01.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputs/g2-control-dev-a-audio-01.jsonl": "0578c16f424f13a33feb6037e76c6bceddfbf36d9148b817f91f417183efb7be",
+      "outputs/g2-control-dev-a-audio-01.asr.json": "b8384e7cae34027e77e6ceed8cbb98a6a64ff81b0305edf4324839ec4c93f18f",
+      "outputs/g2-control-dev-a-audio-01.run.json": "e48b03736be4f80378b6f799bc62fa271aa1ae788f48c136580c0f3d0206a842"
+    }
+  },
+  "g3": {
+    "status": "artifacts-present-final-gate-unfinished",
+    "g3_passed": false,
+    "train_asr": {
+      "sources": 1080,
+      "audio_files": 3516,
+      "hash_check": {
+        "verified_files": 3,
+        "passed": true
+      },
+      "accepted_by_user": true,
+      "rerun": false
+    },
+    "slot_audits": {
+      "train": {
+        "samples": 1026,
+        "eligible_samples": 129,
+        "slots": 2543,
+        "samples_without_scalar_slots": 122,
+        "gold_present_slots": 393,
+        "gold_absent_slots": 2150,
+        "asr_absent_slots": 2305,
+        "lost_by_asr_slots": 162
+      },
+      "heldout": {
+        "samples": 54,
+        "eligible_samples": 4,
+        "slots": 137,
+        "samples_without_scalar_slots": 4,
+        "gold_present_slots": 19,
+        "gold_absent_slots": 118,
+        "asr_absent_slots": 128,
+        "lost_by_asr_slots": 10
+      }
+    },
+    "asr_variants": {
+      "sources_train": 129,
+      "sources_train_heldout": 4,
+      "examples_train": 197,
+      "examples_train_heldout": 5
+    },
+    "gold_asr_causal_audits_passed": true,
+    "metadata_overlap_matches": 0,
+    "rendering": {
+      "passed": true,
+      "controller": "native",
+      "flags": [],
+      "g1_decided": true,
+      "g1_passed": false,
+      "risk": "C1 frozen downstream fallback; G1 latency failed; CLI remains baseline.",
+      "snapshot_source_files_verified": 13,
+      "gold_and_asr_message_arrays_equal_to_g1": 2160,
+      "system_sha256": "8b95626a16d7b940a272b0785b64af09a4a3b2ed10437392872d7c351e97a8ef",
+      "tokenizer": "Pinned local Qwen3.5 tokenizer; no weight loading or model generation"
+    },
+    "combined_train_total_tokens": {
+      "count": 3567,
+      "p50": 5495,
+      "p95": 8072,
+      "max": 9603,
+      "above_8192": 141
+    },
+    "max_seq_length": 8072,
+    "loader": {
+      "train": {
+        "input_examples": 3567,
+        "kept": 3389,
+        "dropped_long": 178,
+        "kept_by_mode": {
+          "gold": 3196,
+          "asr": 193
+        },
+        "dropped_by_mode": {
+          "gold": 174,
+          "asr": 4
+        },
+        "verified_completion_tokens": 94529,
+        "prefix_token_boundaries_verified": 3389,
+        "padding_target_tokens": 0,
+        "source_count_after_length_filter": 1004,
+        "ready_total_tokens": {
+          "count": 3389,
+          "p50": 5404,
+          "p95": 7535,
+          "max": 8072,
+          "above_8192": 0
+        }
+      },
+      "train-heldout": {
+        "input_examples": 187,
+        "kept": 162,
+        "dropped_long": 25,
+        "kept_by_mode": {
+          "gold": 157,
+          "asr": 5
+        },
+        "dropped_by_mode": {
+          "gold": 25
+        },
+        "verified_completion_tokens": 4665,
+        "prefix_token_boundaries_verified": 162,
+        "padding_target_tokens": 0,
+        "source_count_after_length_filter": 51,
+        "ready_total_tokens": {
+          "count": 162,
+          "p50": 5874.0,
+          "p95": 7573,
+          "max": 8031,
+          "above_8192": 0
+        }
+      }
+    },
+    "bundle_hash_checks": {
+      "files_sha256": {
+        "verified_files": 4,
+        "passed": true
+      },
+      "input_sha256": {
+        "verified_files": 10,
+        "passed": true
+      },
+      "source_sha256": {
+        "verified_files": 3,
+        "passed": true
+      }
+    },
+    "report_hashes": {
+      "outputs/p4-g3-gold-audit-01.json": "ccf8ec6da60eec3c5b05d6f1318a2be1c44c81297796ef529d78c06b0e87b04e",
+      "outputs/p4-g3-asr-audit-01.json": "c2e878bf69724cd61b9eb9d5ebf69cf6de0e5d3cd1ee4cf65f8c3d73b87c224c",
+      "outputs/p4-g3-metadata-parity-01.json": "1b917f89a8460cb560ea6e9161ba2ae6b30f45a169a144b5fd7dafc2da408fe8",
+      "outputs/p4-g3-bundle-01/report.json": "9aa37a7d24f97a584f7ff76e8f9ea9b0e307320c69a84639da7427eb28b286e6"
+    },
+    "remaining": [
+      "Reconcile stale intermediate remaining fields against final bundle and verify source provenance before training",
+      "Write final research/lifemate/p4-g3.json, completion journal, state/HANDOFF and tested commit",
+      "No new ASR/replay/export if existing exact-provenance artifacts suffice"
+    ]
+  },
+  "budgets": {
+    "dev_b_uses": 2,
+    "validation_uses": 0,
+    "p2_rounds": 3,
+    "consecutive_discards": 3,
+    "latency_runs": 1
+  },
+  "logging_note": "One preliminary schema diagnostic printed audio-path keys, not transcript content; subsequent diagnostics use aggregate fields only."
+}

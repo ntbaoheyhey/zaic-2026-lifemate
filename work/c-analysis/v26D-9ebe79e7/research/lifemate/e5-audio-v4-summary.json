@@ -1,0 +1,151 @@
+{
+  "id": "E5-v4-dev-A-audio-01",
+  "at": "2026-11-03T10:12:17+07:00",
+  "platform": "mac-mlx",
+  "decision": "G2-fail-timeout-guard",
+  "configuration": "C1+L3+E5",
+  "score": 14.442355889724311,
+  "paired_vs_baseline": {
+    "samples": 152,
+    "delta_points": 6.723057644110276,
+    "ci95": [
+      1.4243421052631582,
+      11.506500626566412
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 18,
+    "lower": 5,
+    "equal": 129,
+    "state_fixed": 20,
+    "state_regressed": 11
+  },
+  "paired_vs_L3": {
+    "samples": 152,
+    "delta_points": 0.014524948735475057,
+    "ci95": [
+      -4.152689963545226,
+      4.167029790385053
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 9,
+    "lower": 9,
+    "equal": 134,
+    "state_fixed": 9,
+    "state_regressed": 17
+  },
+  "timing": {
+    "timeouts": 8,
+    "p95_seconds": 30.0176,
+    "median_seconds": 15.678550000000001,
+    "execution_errors": 0
+  },
+  "control_timing": {
+    "timeouts": 4,
+    "p95_seconds": 24.5846
+  },
+  "audio_gold_percent": 45.399336900502256,
+  "v4_gate": {
+    "gate": "G2",
+    "rule_version": "v4",
+    "passed": false,
+    "checks": {
+      "gain": true,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": false
+    },
+    "delta_points": 6.723057644110276,
+    "ci95": [
+      1.4243421052631582,
+      11.506500626566412
+    ],
+    "candidate_score": 14.442355889724311,
+    "m3_timing_observation": {
+      "control": {
+        "timeouts": 4,
+        "p95_seconds": 24.5846
+      },
+      "candidate": {
+        "timeouts": 8,
+        "p95_seconds": 30.0176
+      }
+    },
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 36.36363636363637,
+          "state_matches": 7,
+          "full_score_samples": 4
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 45.45454545454545,
+          "state_matches": 11,
+          "full_score_samples": 5
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 6.066066066066067,
+          "state_matches": 16,
+          "full_score_samples": 5
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 13.320463320463322,
+          "state_matches": 21,
+          "full_score_samples": 13
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 4,
+          "full_score_samples": 0
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 3.571428571428571,
+          "state_matches": 3,
+          "full_score_samples": 0
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 18.933333333333334,
+          "state_matches": 10,
+          "full_score_samples": 3
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 14.000000000000002,
+          "state_matches": 8,
+          "full_score_samples": 3
+        }
+      }
+    },
+    "cuda_verified": false,
+    "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9.",
+    "audio_gold_ratio": 0.45399336900502263,
+    "asr_bottleneck_warning": true
+  },
+  "integrity": {
+    "samples": 152,
+    "identical_ordered_ids": true,
+    "actual_calls_preserved": true
+  },
+  "run_json": "outputs/e5-v4-dev-a-audio-01.run.json",
+  "metrics": "outputs/e5-v4-dev-a-audio-01.metrics.json",
+  "artifacts_sha256": {
+    "outputs/e5-v4-dev-a-audio-01.run.json": "5cf0c072859e292bfaa203d3bfac0fe8d2b4dc7aab289719ce8e1ed5c166cfbd",
+    "outputs/e5-v4-dev-a-audio-01.metrics.json": "ddba283bafbf1b130e5094b7ae668e86b2e23b91d568fdb295d30209ce8bc2ad",
+    "outputs/e5-audio-vs-baseline-v4-01.json": "f85530d501086881360e6506273997bd2a8ee160ec58011a01b2bd2877c2eda3",
+    "outputs/e5-audio-vs-l3-v4-01.json": "9787ec2fc55526baf73e009770b00e2bfb4c7bdb40bc8907e09849e639281e1c"
+  },
+  "limitations": "Positive gain versus baseline but8 timeouts exceed4+3. Versus C1+L3 audio delta+0.014525 with CI spanning0; no reliable audio quality gain. Keep gold working best, not final candidate; no dev-B/validation/CUDA use."
+}

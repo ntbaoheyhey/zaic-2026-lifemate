@@ -1,0 +1,29 @@
+{
+  "id": "v72-a-e5a-s2-01",
+  "status": "prepared-not-submitted",
+  "control": "v7-c-asr2-a152-01",
+  "best_sha256": "7cbc97fc6deaacee3d482854da6637f30a8b4cae6bf27ec157842b28472ce8da",
+  "created_at": "2026-11-04T12:38:00+07:00",
+  "notebook_sha256": "64f8edd1a0e35c4c9524c4f53a7f7df1a09307b6c2f1f13f587a49432c94717b",
+  "control_notebook_sha256": "b9242b716b8a50fcd05c2270924e469c6c1169c8b592cc0f8ea1653dcf10e566",
+  "preparer_sha256": "d03a55608a48f0bb69cfbaccf49e120301206494acc3a66e3e2c2844b99e3b2a",
+  "samples": 2,
+  "preflight_layouts": 4,
+  "private": true,
+  "model_loaded_on_mac": false,
+  "examples": 530,
+  "changed_user_turns": 895,
+  "source_pin": {
+    "manifest_sha256": "9feb54d293d5a110bcac072fa08351ddf3b9193cb0a315c1126fc6d01774e6cf",
+    "examples_sha256": "34aff0f203d56ed0d4391fe3c2d12e6a5e4890740c8d4348ebe296a7d7c98f05",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+  },
+  "quality_claim": false,
+  "conditions": [
+    "A2 terminal and scored or diagnosed; any new B model has priority",
+    "BEST hash unchanged or rebuild package against new BEST",
+    "Select highest-quota eligible acc1-acc7 under mkdir claim lock; fresh inventory and estimate+3h reserve",
+    "Bind selected owner, verify control dataset access, rerun preflight before any private push"
+  ],
+  "note": "CPU packaging only; no Kaggle push or model run, so no experiment journal row."
+}

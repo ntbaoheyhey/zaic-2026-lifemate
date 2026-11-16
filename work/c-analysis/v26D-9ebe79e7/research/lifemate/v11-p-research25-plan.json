@@ -1,0 +1,27 @@
+{
+  "id": "P11-Research25",
+  "created_at": "2026-11-05T12:26:37+07:00",
+  "question": "How much gold tool-name coverage is available within the fixed quota top32 candidate pool using at most3demos, before token constraints?",
+  "measured_trigger": "Frozen clf-demo arm rejected after goldcoverage305to304; MMR/quota still expose unrelated tools. Determine whether candidate pool itself caps coverage.",
+  "sources": [
+    {
+      "url": "https://aclanthology.org/2023.findings-emnlp.930/",
+      "authors": "Shivanshu Gupta, Matt Gardner, Sameer Singh",
+      "year": 2023,
+      "quote": "selects redundant examples while omitting important information",
+      "scope": "Motivates coverage diagnostic only, not oracle use at inference."
+    },
+    {
+      "path": "scripts/l10_dynamic_fewshot.py",
+      "sha256": "bbcb817e923d4508fe56276c4e12e657984500270d43164d5dbb5fa2dc46dc95",
+      "quote": ")[:32]"
+    }
+  ],
+  "method": [
+    "Reuse exact299 train-heldout gold/cachedASR controls from research24.",
+    "Enumerate unions of at most3 candidate tool-name masks in frozen quota pool; gold labels used only in this explicit oracle diagnostic.",
+    "Ignore2048 token cost to obtain an upper bound, not a feasible selection or model score. No threshold, ranking, queue, or gate change."
+  ],
+  "budget_minutes": 45,
+  "keep": "Descriptive ceiling only; never deploy oracle or read dev-B/validation/public."
+}

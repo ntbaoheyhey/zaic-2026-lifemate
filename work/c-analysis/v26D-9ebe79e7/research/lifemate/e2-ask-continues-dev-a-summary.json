@@ -1,0 +1,322 @@
+{
+  "kind": "Full dev-A gold proxy comparison",
+  "run_id": "E2-ask-continues-dev-A-gold-01",
+  "partition": "dev-A",
+  "samples": 152,
+  "control": {
+    "run": "p0-control-dev-a-gold-01",
+    "mode": "gold-transcript-train-diagnostic",
+    "samples": 152,
+    "score": 16.217105263157894,
+    "semantic_proxy_score": 16.217105263157894,
+    "state_match_rate": 0.34868421052631576,
+    "timeouts": 12,
+    "execution_errors": 0,
+    "groups": {
+      "has_write": {
+        "samples": 111,
+        "score": 16.65165165165165,
+        "state_matches": 29,
+        "full_score_samples": 15
+      },
+      "contains_write_including_ask": {
+        "samples": 116,
+        "score": 15.933908045977011,
+        "state_matches": 29,
+        "full_score_samples": 15
+      },
+      "dev-A-rare": {
+        "samples": 25,
+        "score": 27.0,
+        "state_matches": 13,
+        "full_score_samples": 5
+      },
+      "ask_plus_action": {
+        "samples": 14,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      },
+      "read_only": {
+        "samples": 9,
+        "score": 12.962962962962962,
+        "state_matches": 9,
+        "full_score_samples": 1
+      },
+      "empty": {
+        "samples": 11,
+        "score": 45.45454545454545,
+        "state_matches": 9,
+        "full_score_samples": 5
+      },
+      "ask_only": {
+        "samples": 7,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      }
+    },
+    "step0_empty_stop": {
+      "has_write|history=True": 2,
+      "empty|history=False": 2,
+      "empty|history=True": 2,
+      "read_only|history=True": 1,
+      "ask_only|history=True": 1
+    },
+    "call_recall": {
+      "read": {
+        "matched": 28,
+        "gold": 143,
+        "recall": 0.1958041958041958
+      },
+      "write": {
+        "matched": 40,
+        "gold": 175,
+        "recall": 0.22857142857142856
+      },
+      "meta": {
+        "matched": 0,
+        "gold": 21,
+        "recall": 0.0
+      }
+    },
+    "validation_errors": {
+      "ungrounded_reference": 18,
+      "unavailable_tool": 17,
+      "json_or_output_shape": 115,
+      "argument_schema": 11
+    },
+    "heuristic_taxonomy": {
+      "extra_or_mismatched_write": 61,
+      "missing_write": 96,
+      "possible_fuzzy_argument_mismatch": 26,
+      "extra_or_mismatched_read": 45,
+      "missing_read": 87,
+      "tool_name_not_in_gold": 56,
+      "extra_or_mismatched_meta": 24,
+      "unmatched_missing_info": 24,
+      "possible_nonfuzzy_argument_mismatch": 57,
+      "extra_optional_argument": 23,
+      "possible_premature_stop": 9,
+      "missing_meta": 21,
+      "timeout": 12,
+      "possible_history_replay": 1
+    },
+    "recorded_model_steps": 512,
+    "finish_reason_known_steps": 512,
+    "truncated_steps": 7,
+    "truncation_rate_known_steps": 0.013671875,
+    "median_seconds": 9.171800000000001,
+    "p95_seconds": 30.0255
+  },
+  "candidate": {
+    "run": "e2-ask-continues-dev-a-gold-01",
+    "mode": "gold-transcript-train-diagnostic",
+    "samples": 152,
+    "score": 16.217105263157894,
+    "semantic_proxy_score": 16.217105263157894,
+    "state_match_rate": 0.34868421052631576,
+    "timeouts": 15,
+    "execution_errors": 0,
+    "groups": {
+      "has_write": {
+        "samples": 111,
+        "score": 16.65165165165165,
+        "state_matches": 29,
+        "full_score_samples": 15
+      },
+      "contains_write_including_ask": {
+        "samples": 116,
+        "score": 15.933908045977011,
+        "state_matches": 29,
+        "full_score_samples": 15
+      },
+      "dev-A-rare": {
+        "samples": 25,
+        "score": 27.0,
+        "state_matches": 13,
+        "full_score_samples": 5
+      },
+      "ask_plus_action": {
+        "samples": 14,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      },
+      "read_only": {
+        "samples": 9,
+        "score": 12.962962962962962,
+        "state_matches": 9,
+        "full_score_samples": 1
+      },
+      "empty": {
+        "samples": 11,
+        "score": 45.45454545454545,
+        "state_matches": 9,
+        "full_score_samples": 5
+      },
+      "ask_only": {
+        "samples": 7,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      }
+    },
+    "step0_empty_stop": {
+      "has_write|history=True": 2,
+      "empty|history=False": 2,
+      "empty|history=True": 2,
+      "read_only|history=True": 1,
+      "ask_only|history=True": 1
+    },
+    "call_recall": {
+      "read": {
+        "matched": 29,
+        "gold": 143,
+        "recall": 0.20279720279720279
+      },
+      "write": {
+        "matched": 40,
+        "gold": 175,
+        "recall": 0.22857142857142856
+      },
+      "meta": {
+        "matched": 0,
+        "gold": 21,
+        "recall": 0.0
+      }
+    },
+    "validation_errors": {
+      "ungrounded_reference": 18,
+      "argument_schema": 98,
+      "unavailable_tool": 19,
+      "json_or_output_shape": 107
+    },
+    "heuristic_taxonomy": {
+      "extra_or_mismatched_write": 63,
+      "missing_write": 96,
+      "possible_fuzzy_argument_mismatch": 27,
+      "extra_or_mismatched_read": 47,
+      "missing_read": 87,
+      "tool_name_not_in_gold": 56,
+      "extra_or_mismatched_meta": 24,
+      "unmatched_missing_info": 24,
+      "possible_nonfuzzy_argument_mismatch": 57,
+      "extra_optional_argument": 24,
+      "possible_premature_stop": 9,
+      "missing_meta": 21,
+      "timeout": 15,
+      "possible_history_replay": 1
+    },
+    "recorded_model_steps": 619,
+    "finish_reason_known_steps": 619,
+    "truncated_steps": 7,
+    "truncation_rate_known_steps": 0.011308562197092083,
+    "median_seconds": 10.14195,
+    "p95_seconds": 30.0343
+  },
+  "paired": {
+    "samples": 152,
+    "delta_points": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 0,
+    "lower": 0,
+    "equal": 152,
+    "state_fixed": 0,
+    "state_regressed": 0
+  },
+  "iteration_gate": {
+    "gate": "iteration",
+    "passed": false,
+    "checks": {
+      "gain": false,
+      "empty_regression_at_most_two": true,
+      "timeouts_not_increased": false,
+      "p95_at_most_25_seconds": false
+    },
+    "delta_points": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "candidate_score": 16.217105263157894,
+    "note": "Numeric evidence only; does not mutate state or spend held-out budget. G1-pre is eligibility to request a dev-B confirmation, not a G1 pass."
+  },
+  "g1_pre": {
+    "gate": "G1-pre",
+    "passed": false,
+    "checks": {
+      "gain_at_least_ten": false,
+      "paired_ci_lower_positive": false,
+      "has_write_improved": false,
+      "at_least_twice_noop": true,
+      "dev_a_latency": false
+    },
+    "delta_points": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "candidate_score": 16.217105263157894,
+    "note": "Numeric evidence only; does not mutate state or spend held-out budget. G1-pre is eligibility to request a dev-B confirmation, not a G1 pass."
+  },
+  "decision": "discard",
+  "reason": "Zero paired score gain for all152 cases; timeouts increased12 to15 and P95 exceeds25s. Keep flag off and retained baseline.",
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/dev-ab.json",
+    "partition": "dev-A",
+    "limit": null,
+    "output": "outputs/e2-ask-continues-dev-a-gold-01.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "no_prefix_cache": false,
+    "controller": "baseline",
+    "model": "/Users/bao/Documents/ChatGPT/zaic/models/qwen3.5-4b-4bit",
+    "transcripts": null,
+    "asr_model": null,
+    "asr_language": "Vietnamese",
+    "asr_backend": "mlx",
+    "ask_continues": true,
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "source_commit": "a86791bbdd8aa4887a708d21da877ae8ce27b803",
+  "source_sha256": {
+    "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "baseline_agent.py": "ccaf4c298e9b39b286295a712f3ce1e0cf6a0948be5a9fd2931b6f2599d45c84",
+    "cli.py": "23a6b8521b3bbb85b1b5ac6d94873114be9bd445d11a5f7b931f4139ba49fc2f",
+    "data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "native_agent.py": "4022812234bfe178b8cdace221daf6bce0a2ddcb4bc8a55a270953adb0e5c5aa",
+    "pipeline.py": "59edc92a7aa9c0adf0e63ef9a29b7f9c1eab224e2b8b4aeb8979f4ef4109baca",
+    "run_io.py": "d6abe8af1a6c6478b6c4382f2e3122853cda1f6246b750af60ba70a08e513d1a",
+    "telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "models": {
+    "llm": {
+      "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "directory": "qwen3.5-4b-4bit",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_parameter_count": 4659865088,
+      "license": "Apache-2.0 (upstream Qwen model)"
+    },
+    "asr": {},
+    "declared_parameters": 4659865088,
+    "status": "declared manifest check; not an independent tensor audit"
+  },
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c"
+}

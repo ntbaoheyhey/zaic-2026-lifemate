@@ -1,0 +1,15 @@
+# Q-NOW — STOPPED_BY_USER / xuất nghiên cứu v12
+- Cập nhật 2026-11-05T23:17:53+07:00; đĩa440GiB NORMAL.
+- User: “dừng và xuất những gì bạn và W là được nhé”.
+- Đã dừng E1; không claim/push/model/train/build/dataset; không kiểm API tiếp.
+- Stop record: research/lifemate/v12-stop.json; lời duyệt trước không còn cho phép tự tiếp tục.
+- Q không có claim mở/job; W báo không chạy model, đã giao review E1.
+- Job ngoài acc5 giữ nguyên; Q không khởi tạo, can thiệp hay huỷ.
+- User định tự thêm READER acc8; Q không đổi quyền, không cần làm bước này để xuất tài liệu.
+- Ba báo cáo hoàn tất: q-internal-v12.md, w-literature-v12.md, pipeline-v12-design.md.
+- W có thêm .worktrees/train/research/lifemate/w-e1-review-v12.md.
+- E1 runner: CPU2/preflight4/774tests đã PASS; chưa gửi GPU.
+- Scorer mới là draft:2unit+Ruff PASS; full776 lỗi4 vì đặt sai data root; chưa sửa/chạy lại.
+- Lịch giữ PAUSED; không tạo lịch mới; không tự tiếp tục sau export.
+- Xuất xong: outputs/exports/lifemate-v12-q-w-20261105-231930.zip;31file,ZIP CRC/SHA256 PASS.
+- Bước kế tiếp: không có; đã dừng, chỉ tiếp tục khi người dùng yêu cầu mới.

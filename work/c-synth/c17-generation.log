@@ -1,0 +1,29 @@
+{"sources": 100, "seconds": 32.65, "attempts": 187}
+{"sources": 200, "seconds": 41.26, "attempts": 336}
+{"sources": 300, "seconds": 48.61, "attempts": 468}
+{"sources": 400, "seconds": 56.49, "attempts": 612}
+{"sources": 500, "seconds": 65.0, "attempts": 759}
+{"sources": 600, "seconds": 74.21, "attempts": 891}
+{"sources": 700, "seconds": 83.1, "attempts": 1030}
+{"sources": 800, "seconds": 91.92, "attempts": 1178}
+{"sources": 900, "seconds": 100.37, "attempts": 1313}
+{"sources": 1000, "seconds": 110.01, "attempts": 1464}
+{"sources": 1100, "seconds": 119.06, "attempts": 1606}
+{"sources": 1200, "seconds": 128.44, "attempts": 1734}
+{"sources": 1300, "seconds": 140.91, "attempts": 1989}
+{"sources": 1400, "seconds": 152.24, "attempts": 2183}
+{"sources": 1500, "seconds": 164.56, "attempts": 2411}
+{"sources": 1600, "seconds": 174.66, "attempts": 2584}
+{"sources": 1700, "seconds": 187.87, "attempts": 2848}
+{"sources": 1800, "seconds": 200.54, "attempts": 3087}
+{"sources": 1900, "seconds": 211.78, "attempts": 3302}
+{"sources": 2000, "seconds": 225.65, "attempts": 3595}
+{"sources": 2100, "seconds": 244.56, "attempts": 4072}
+Traceback (most recent call last):
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_generate_synth.py", line 606, in <module>
+    main()
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_generate_synth.py", line 602, in main
+    generate(p.parse_args())
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_generate_synth.py", line 483, in generate
+    raise ValueError(("Exhausted wording diversity", app, family))
+ValueError: ('Exhausted wording diversity', 'habit_tracker', 'conditions')

@@ -1,0 +1,28 @@
+{
+  "id": "v11-p-research43",
+  "time": "2026-11-05T16:54:07+07:00",
+  "question": "How much temporal-target supervision does the frozen32microbatch CUDA pilot actually see, versus the full5935pair recipe?",
+  "motivation": "P11-162/164 genuine temporal errors;P11-166 temporal sources present but incomplete. Exposure is not evidence of learning.",
+  "source": {
+    "url": "https://stanfordnlp.github.io/CoreNLP/sutime.html",
+    "authors": "Stanford NLP Group; Chang and Manning2012",
+    "quote": "Recognized temporal expressions can be resolved relative to the document date.",
+    "verification": "outputs/v11-p/research41-source-verification-01.json",
+    "scope": "Motivates temporal/reference-time distinction only; not proof of Vietnamese quality or sufficient training exposure."
+  },
+  "method": "Read frozen train-only mixed rows; verify source hashes and excluded source families; parse native completions. Reproduce seed2026 Python shuffle and inspect fixed16/32prefix checkpoint boundaries only. Count ISO-valued arguments, tools, independent sources and completion-token share.",
+  "control": "Full fixed recipe exposure summary; no model inference, no score control claim",
+  "constraints": [
+    "No change to R recipe,seed,budget,worker or checkpoints",
+    "No dev/public/validation or heldout labels",
+    "No model calls or new hypothesis arm before P3/Rpilot results",
+    "Read-only R inputs, outputs only P paths"
+  ],
+  "duration_limit_minutes": 45,
+  "input_sha256": {
+    "outputs/v11-r5-mixed-e5-cpu-01/train-ready.jsonl": "6bf6c2439716ed888bdb59c4b9be55f0af453b23f39b4485c328c40d052fb1cf",
+    "outputs/v11-r5-mixed-e5-cpu-01/report.json": "5a39d12a6ba72c790960d158130f7cd69762da413c5f7d8ba080261369445bff",
+    "outputs/kaggle/v11-r5-cuda-pilot-01/cuda-pilot.json": "b868174d92c0b2eabf91f201f8368de2644d2e88f8fe43707e9a17ffb5b241a4",
+    ".worktrees/train/scripts/r11_cuda_pilot_core.py": "45f4751ee111e59f3669a57fad1ce64ccf6a64666ac69b9c98a006368bcb35ac"
+  }
+}

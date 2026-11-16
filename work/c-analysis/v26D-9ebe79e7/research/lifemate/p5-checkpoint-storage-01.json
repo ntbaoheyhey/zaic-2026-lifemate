@@ -1,0 +1,29 @@
+{
+  "id": "P5-checkpoint-storage-01",
+  "at": "2026-11-02T15:00:39+07:00",
+  "kind": "CPU synthetic checkpoint implementation, not LoRA training or model quality",
+  "checks": {
+    "unittest": 186,
+    "skips": 0,
+    "ruff": "pass",
+    "format": "pass",
+    "checkpoint_tests": 5
+  },
+  "measured": [
+    "Synthetic stochastic Adam resumes bit-identically on CPU including random stream and data cursor",
+    "BF16 tensor dtype and nested optimizer trees preserved",
+    "Provenance mismatch, corrupt tensor, checkpoint overwrite and partial accumulation rejected",
+    "Simulated disk failure does not publish partial checkpoint"
+  ],
+  "remaining": [
+    "Integrate optimizer-boundary checkpointing into custom training loop",
+    "Capture global MLX and every host RNG after evaluation",
+    "Bind actual model/data/source/config/runtime provenance",
+    "G1/G3 and 50 optimizer-step real model smoke"
+  ],
+  "training_started": false,
+  "provenance": {
+    "scripts/training_checkpoint.py": "7194fd3182a4220b83f0b706c39d7634db6508816e1078ba4d6cc3c05d96dfc0",
+    "tests/test_training_checkpoint.py": "540671777f1840ae5821f6194d02a54e881212268d0cb145c96459c6e786b4df"
+  }
+}

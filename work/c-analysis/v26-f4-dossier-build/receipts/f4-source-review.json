@@ -1,0 +1,30 @@
+{
+  "time": "2026-11-15T09:26:09.458174+07:00",
+  "status": "PASS_EXACT_SOURCE_ORIGIN_REUSE",
+  "leak_check": "pass",
+  "strict_scan_verdict": "fail",
+  "strict_scan_verdict_overridden": false,
+  "strict_findings": 102,
+  "new_or_unreviewed_findings": 0,
+  "source_files_checked": 1203,
+  "source_file_map_sha256": "627a58ea27dcd59ecefd290178f4fa4be9b0070797c9cdb57c5f384a9c1f5a10",
+  "scanner_sha256": "c6347c5dc07ec1510f4b967cbcdbdd4765eafa0ee59e6bec36cf43aac6aeaa6b",
+  "scanner_changed": false,
+  "source_bytes_changed": false,
+  "public_corpus_files": 113,
+  "public_transcript_count": 88601,
+  "quarantined_scan": "outputs/handoff/v22/C/analysis-public/v26-f4-dossier-complete-scan-r1.json",
+  "quarantined_scan_sha256": "7ff7959d93f700a0cba50de99b70dbc6272b951f3f218cc2e0fcb16d42ab1ef7",
+  "inherited_source_review_sha256": "cd2caf42b4f2465c4b4bfd34aca0b2c2399d529b089d8066c9f147a34033c6aa",
+  "inherited_descriptor_sha256": "11149b1c991b76387e719427c8f1eeb71ff43ca0dda996b1f8fce95659b37e0a",
+  "S1_source_audit_sha256": "33c941182eb56dfd61f36f73a2dc85c749a15bdf6bb9c3eb720cf3ce91dddfb8",
+  "reviewed_differences": [
+    "The initial and continuation notebooks/plans bind original F4 inputs and selected checkpoint receipts by exact launch hashes.",
+    "The continuation resume helper reconstructs flattened immutable inputs, verifies every receipt hash and imports resumed_state only for changed fingerprints; the unchanged F4 fingerprint never enters that branch.",
+    "The continuation worker passes the flat destination and reserves 30 seconds for monitor receipt shutdown. These are original executed bytes, not a C training-code change.",
+    "The F4 merge release selects the exact c6188 receipt and adapter. The original merge notebook reconstructs all 474 source files using only baseline code entries and pinned overrides.",
+    "The full unchanged historical lexical findings are retained; exact previously reviewed source hashes provide source-origin clearance. No new public-derived literal or unreviewed finding was found in the new source/documents."
+  ],
+  "scope": "Source-content and retained provenance only. S1 GPU parity, image seal and tar GO are not transferred. Quarantine citations contain raw audit detail and are not shipped reproduction dependencies.",
+  "no_model_loaded": true
+}

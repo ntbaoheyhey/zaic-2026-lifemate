@@ -1,0 +1,51 @@
+{
+  "id": "v7-a-pub-asr2-trial-01",
+  "platform": "kaggle",
+  "gpu": "Tesla T4",
+  "dtype": "float16",
+  "samples": 634,
+  "timeouts": 59,
+  "zero_call_samples": 58,
+  "do_nothing_fills": 0,
+  "quality_gate_passed": false,
+  "ungated_trial": true,
+  "provenance_verified": true,
+  "make_submission": {
+    "status": "PASS",
+    "lines": 634,
+    "empty_calls": 58,
+    "do_nothing_fills": 0,
+    "sha256": "1cb6394c4c8fb2270fc3c14da921dc20734579fe81c3d04b41eb8f47c91e1fea"
+  },
+  "validate_submission": {
+    "status": "PASS",
+    "lines": 634,
+    "empty_calls": 58,
+    "timeouts": 59
+  },
+  "submission": "outputs/kaggle/v7-a-pub-asr2-trial-01/validated-submission/submission.jsonl",
+  "comparison_to_pub_l5_01": {
+    "baseline_timeouts": 5,
+    "baseline_zero_call_samples": 149,
+    "timeout_delta": 54,
+    "zero_call_delta": -91
+  },
+  "model_inference_on_mac": false,
+  "portal_submission_performed": false,
+  "recorded_at": "2026-11-04T14:06:52+07:00",
+  "gpu_hours_actual": 4.67,
+  "gpu_hours_actual_basis": "Exclusive account quota difference, before 26.86h and after 22.19h; CLI precision0.01h",
+  "decision": "validated-ungated-trial",
+  "best_changed": false,
+  "gate_status": "chưa qua cổng timeout",
+  "user_reported_public_result": {
+    "score": 22.59,
+    "previous_pub_l5_01": 18.87,
+    "delta_points": 3.72,
+    "model_category": "SLM",
+    "submitted_at": "2026-11-04T14:05:49+07:00",
+    "source": "User-provided leaderboard screenshot 2026-11-04 14.05.58; associated with the just-delivered trial by user report",
+    "recorded_at": "2026-11-04T14:07:33+07:00",
+    "used_for_tuning": false
+  }
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zaic-lifemate"
+version = "0.2.0"
+description = "Local LifeMate development baseline and train-only evaluation"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+mac = ["mlx-lm==0.32.2"]
+mac-audio = ["mlx-lm==0.32.2", "mlx-audio==0.6.3"]
+cuda = ["torch>=2.4", "transformers>=5.13,<6", "accelerate>=1", "numpy"]
+
+[project.scripts]
+lifemate = "lifemate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

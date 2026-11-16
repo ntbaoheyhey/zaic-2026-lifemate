@@ -1,0 +1,16 @@
+{"sources": 100, "seconds": 43.15, "attempts": 132}
+{"sources": 200, "seconds": 43.47, "attempts": 237}
+{"sources": 300, "seconds": 45.03, "attempts": 478}
+{"sources": 400, "seconds": 46.85, "attempts": 803}
+{"sources": 500, "seconds": 48.78, "attempts": 1158}
+{"sources": 600, "seconds": 50.52, "attempts": 1472}
+{"sources": 700, "seconds": 52.2, "attempts": 1707}
+{"sources": 800, "seconds": 54.03, "attempts": 2099}
+Traceback (most recent call last):
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_generate_synth.py", line 1159, in <module>
+    main()
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_generate_synth.py", line 1155, in main
+    generate(p.parse_args())
+  File "/Users/bao/.codex/worktrees/c-asr/zaic/scripts/c_generate_synth.py", line 931, in generate
+    raise ValueError(("Exhausted wording diversity", app, family))
+ValueError: ('Exhausted wording diversity', 'train_bus_tickets', 'conditions')

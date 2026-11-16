@@ -1,0 +1,23 @@
+{
+  "id": "P11-Research53",
+  "time": "2026-11-05T19:22:21+07:00",
+  "timebox_minutes": 45,
+  "question": "Is complete tool-and-argument masking even a valid cheap probe when the train catalog may lack parameter descriptions?",
+  "trigger": "Research45:23/51missing toolnames already exposed in demos; retrieval absence alone does not explain residualwrongtool.",
+  "source": {
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d45e0bfb5a39477d56b55c0824200008-Paper-Conference.pdf",
+    "authors": "Qiqiang Lin, Muning Wen and colleagues / OPPO, Shanghai Jiao Tong University, Iowa State University",
+    "year": 2025,
+    "title": "Robust Function-Calling for On-Device Language Model via Function Masking",
+    "quote": "where there is little description available",
+    "verified_sections": "4.1 method; AppendixD pp14 limitations, lines638-650; official ICLR proceedings opened2026-11-05",
+    "finding": "Training-time name masking encourages description use. AppendixD explicitly warns of weaker learning on the same distribution and missing descriptions. Test-time obfuscation is a diagnostic, not a promised improvement.",
+    "limits": "No Vietnamese LifeMate/Qwen3.5 gain established; paper masking ratio not transferred."
+  },
+  "control": "Unmodified train catalog with names, types, descriptions, references, enums. No model control run.",
+  "candidate": "Hypothetical full name masking only; do not transform or infer before description-coverage prerequisite.",
+  "prerequisite": "Every masked function and top-level argument needs a nonempty supplied description. Missing descriptions invalidate this unqualified masking proposal before model spending; description presence alone is not proof of semantics completeness.",
+  "registration_note": "Exploratory metadata counts147tools/246top-levelargs and167description keys were observed before this audit; this is a feasibility veto, not a blinded or tuned quality gate.",
+  "data": "Train tool catalog only; no sample labels or heldout/public input.",
+  "status": "source-feasibility-audit"
+}

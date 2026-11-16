@@ -1,0 +1,52 @@
+{
+  "id": "p2-ft-llm-efficient-s5-v5-01",
+  "kind": "QLoRA-training-smoke",
+  "decision": "smoke-pass-not-epoch-complete",
+  "source_commit": "a2273a8ca47bd3b67c1b60a66b284ba54e9b4f12",
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16",
+  "gpu_count": 2,
+  "optimizer_updates": 5,
+  "attempts": 5,
+  "cursor": 40,
+  "epoch_finished": false,
+  "training_seconds": 1229.836903501,
+  "seconds_per_update": 245.9673807002,
+  "steady_median_seconds": 238.71537773599994,
+  "losses": [
+    1.7194015950080939,
+    1.1112484422628768,
+    1.2852987120295438,
+    0.380172611130547,
+    0.08642419583702576
+  ],
+  "peak_memory_gib_per_device": [
+    6.601612567901611,
+    5.770345687866211
+  ],
+  "length_filter": {
+    "train": {
+      "kept": 1044,
+      "dropped": 1406,
+      "dropped_by_input_mode": {
+        "gold": 1347,
+        "asr": 59
+      },
+      "max_seq_length": 6144
+    },
+    "train-heldout": {
+      "kept": 48,
+      "dropped": 43,
+      "dropped_by_input_mode": {
+        "gold": 43
+      },
+      "max_seq_length": 6144
+    }
+  },
+  "base_parameters": 4539265536,
+  "adapter_parameters": 16232448,
+  "checkpoint": "outputs/kaggle/p2-ft-llm-efficient-s5-v5-01/results/lora-smoke/checkpoint-000005",
+  "run_json": "outputs/kaggle/p2-ft-llm-efficient-s5-v5-01/results/lora-smoke/run.json",
+  "quality_measured": false,
+  "summary_at": "2026-11-03T22:02:20+07:00"
+}

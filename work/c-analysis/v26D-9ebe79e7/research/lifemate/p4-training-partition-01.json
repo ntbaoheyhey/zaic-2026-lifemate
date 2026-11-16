@@ -1,0 +1,40 @@
+{
+  "kind": "Metadata-only P4 preparation; no model evaluation, not G3",
+  "read_fields": [
+    "id",
+    "audio_text"
+  ],
+  "dedup_scope": "Current user request, NFC/casefold/word tokens; exact equality or word 3-gram Jaccard strictly above threshold",
+  "threshold": 0.8,
+  "train_before": 1081,
+  "removed_samples": 1,
+  "removed_fraction": 0.0009250693802035153,
+  "matches_by_partition": {
+    "dev-A": 0,
+    "dev-B": 1,
+    "validation": 0
+  },
+  "note": "Partition match counts may overlap; texts shorter than 3 words use exact matching only",
+  "transcript_groups_after": 1079,
+  "heldout_groups": 54,
+  "requested_heldout_group_fraction": 0.05,
+  "counts": {
+    "train": 1026,
+    "train-heldout": 54
+  },
+  "heldout_inference_uses": 0,
+  "gate_g3_passed": false,
+  "remaining": [
+    "Gold tool replay and step-wise trajectories",
+    "Train ASR and slot filtering",
+    "Tokenizer length statistics",
+    "Final leakage tests"
+  ],
+  "provenance": {
+    "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "dev_ab_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+    "script_sha256": "a19a2b08d5d5487ee90493a99c2c07facb97581dc235a8aba7281202420de9f8",
+    "commit": "49f1caf3e39e76d795724c04afe865ebf106ea54"
+  }
+}

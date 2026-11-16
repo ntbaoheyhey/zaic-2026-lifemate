@@ -1,0 +1,39 @@
+{
+  "id": "v9-p-mac-controls",
+  "platform": "mac-mlx",
+  "timeout": 60,
+  "metric": "Local train proxy; diagnostic Mac controls only; no Kaggle BEST promotion or A30 latency claim",
+  "arms": {
+    "gold": {
+      "id": "v9-p-best-mac-gold152-02",
+      "score": 32.25041771094401,
+      "samples": 152,
+      "timeouts": 0,
+      "execution_errors": 0,
+      "zero_call": 21,
+      "empty_full_score": 6,
+      "p95_seconds": 28.483544999999967,
+      "run_sha256": "2cbf1249202ecc63ca12c342d927b5f7c0476491941688f0248c38a3fff7d67c",
+      "commit": "b7175ec92cebcac95017dac52732809ade6671c4",
+      "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c",
+      "manifest_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86"
+    },
+    "audio": {
+      "id": "v9-p-best-mac-audio152-01",
+      "score": 17.881161236424397,
+      "samples": 152,
+      "timeouts": 1,
+      "execution_errors": 0,
+      "zero_call": 21,
+      "empty_full_score": 4,
+      "p95_seconds": 31.039249999999996,
+      "run_sha256": "c00e1c512dd84d4ec2d507b5c02dc41ac0a91d554de3de9dfb400c2d23852e50",
+      "commit": "34b1ce721e203327bb93e41b709024ed4c34ef51",
+      "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c",
+      "manifest_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86"
+    }
+  },
+  "best_updated": false,
+  "lock_audit": "outputs/v9-p-best-mac-audio152-01.lock-audit.local.json",
+  "lock_caveat": "Audio lock was absent at completion; no replacement owner observed. Screening baseline only, not latency or BEST evidence."
+}
