@@ -1,6 +1,6 @@
 # ZAIC / LifeMate cleanup manifest — 17 November 2026
 
-Status: APPROVED; archive in progress. Staged safety omissions: 24 entries; see REPORT.md for final outcomes. No project deletion yet.
+Status: APPROVED; archive in progress. Staged safety omissions: 59 entries; see REPORT.md for final outcomes. No project deletion yet.
 A bare ĐỒNG Ý approves A/B after remote verification; ALL C items remain KEEP unless named explicitly (C1=DELETE, etc.).
 $R = ~/Documents/ChatGPT/zaic; $CL = ~/zaic-cleanup-2026-11-17. All Phase 1 writes are confined to $CL.
 Free now: **136.035 GiB**; B filesystem estimate: **+176.187 GiB**, giving **312.222 GiB**.
@@ -54,21 +54,21 @@ Allocation counted once by device/inode; no surviving outside hardlinks found. A
 ## Git archive plan
 
 PRIVATE remote verified; **712 distinct unpublished commits**, 8 original branches (7 need updates), 0 tags, 0 stashes; 7 new archive branches.
-Archive: **18,512 file writes + 30 existing tracked deletions = 18,542 entries**; 341,550,280 bytes of file content, below 500 MB including 103,765,257 bytes of audited outgoing historical blobs.
+Archive: **18,477 file writes + 30 existing tracked deletions = 18,507 entries**; 329,148,306 bytes of file content, below 500 MB including 103,765,257 bytes of audited outgoing historical blobs.
 
 | Archive branch | Entries |
 |---|---:|
-| archive/zaic-2026-final | 14,803 |
-| archive/wt-c-asr | 2,370 |
+| archive/zaic-2026-final | 14,771 |
+| archive/wt-c-asr | 2,368 |
 | archive/wt-lifemate-v25-d | 25 |
 | archive/wt-v26d | 16 |
-| archive/wt-lb | 562 |
+| archive/wt-lb | 561 |
 | archive/wt-ship | 515 |
 | archive/wt-train | 251 |
 Exact paths, sources, hashes, batch IDs and original-branch destinations are in push-list.txt / push-final.json / branch-plan.json in $CL.
 Use prepared notebook copies; 256 notebooks have stripped outputs. Preserve the 30 tracked removals with index-only actions under symlinked outputs.
 Each commit batch is at most 200,000,000 bytes. Verify clean clones of ALL seven archive branches, not only the main archive.
-Omissions: 305,233 records in exclusions-effective.jsonl; duplicate snapshots, dependencies, dataset/trace content, payload notebooks, secret matches and lower-priority generated evidence. Zero unclassified dirty paths.
+Omissions: 305,268 records in exclusions-effective.jsonl; duplicate snapshots, dependencies, dataset/trace content, payload notebooks, secret matches and lower-priority generated evidence. Zero unclassified dirty paths.
 
 ## Final artifact and recovery
 
