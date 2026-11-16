@@ -1,0 +1,36 @@
+{"file": "config.json", "bytes": 1253, "state": "streaming"}
+{"file": "config.json", "sha256": "1abcc866a26e7c8621028e2226e56ecb8ad5cfcf63fd128b399de157971fdba9", "state": "verified"}
+{"file": "generation_config.json", "bytes": 4191, "state": "streaming"}
+{"file": "generation_config.json", "sha256": "4c4938cfb1d7cab7f8c128061cee952fd87fe1198d4fa58f8429aaf886ad5d61", "state": "verified"}
+{"file": "model.safetensors", "bytes": 3086759768, "state": "streaming"}
+{"file": "model.safetensors", "sha256": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6", "state": "verified"}
+{"file": "processor_config.json", "bytes": 409, "state": "streaming"}
+{"file": "processor_config.json", "sha256": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68", "state": "verified"}
+{"file": "tokenizer.json", "bytes": 3654169, "state": "streaming"}
+{"file": "tokenizer.json", "sha256": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a", "state": "verified"}
+{"file": "tokenizer_config.json", "bytes": 2224, "state": "streaming"}
+{"file": "tokenizer_config.json", "sha256": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749", "state": "verified"}
+Traceback (most recent call last):
+  File "/Users/bao/.codex/worktrees/lifemate-v25-d/zaic/scripts/v25_dependency_copy.py", line 360, in <module>
+    main()
+  File "/Users/bao/.codex/worktrees/lifemate-v25-d/zaic/scripts/v25_dependency_copy.py", line 352, in main
+    copy_dependency(
+  File "/Users/bao/.codex/worktrees/lifemate-v25-d/zaic/scripts/v25_dependency_copy.py", line 305, in copy_dependency
+    wait_for_created_input(api, ref, load(created))
+  File "/Users/bao/.codex/worktrees/lifemate-v25-d/zaic/scripts/v25_launch.py", line 280, in wait_for_created_input
+    return datasets, kernels
+                             
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 5603, in dataset_status
+    status_response = kaggle.datasets.dataset_api_client.get_dataset_status(status_request)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/datasets/services/dataset_api_service.py", line 157, in get_dataset_status
+    return self._client.call("datasets.DatasetApiService", "GetDatasetStatus", request, ApiGetDatasetStatusResponse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 106, in call
+    response = self._prepare_response(response_type, http_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 134, in _prepare_response
+    http_response.raise_for_status()
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/GetDatasetStatus
