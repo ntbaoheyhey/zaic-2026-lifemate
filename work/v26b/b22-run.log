@@ -1,0 +1,16 @@
+{"phase": "plan.json", "time": "2026-11-15T10:27:17.426360+07:00", "status": "PREREGISTERED_TRANSPORT_REHEARSAL", "free_gib": 133.40929794311523}
+{"phase": "timer-start.json", "time": "2026-11-15T10:27:17.426854+07:00", "status": "DOWNLOADING_FRESH_WEIGHTS"}
+{"phase": "download.json", "time": "2026-11-15T10:51:21.014966+07:00", "status": "FRESH_WEIGHTS_VERIFIED", "elapsed_seconds": 1443.5940419580147, "free_gib": 123.88887023925781}
+{"phase": "source-invariance.json", "time": "2026-11-15T10:51:21.732151+07:00", "status": "PASS"}
+{"phase": "image.json", "time": "2026-11-15T10:56:15.613451+07:00", "status": "BUILT", "elapsed_seconds": 1738.193306666013, "free_gib": 90.34502792358398}
+{"phase": "duplicate-reclamation.json", "time": "2026-11-15T10:57:46.708636+07:00", "status": "PASS", "free_gib": 107.71858215332031}
+{"phase": "failure.json", "time": "2026-11-15T11:01:59.160467+07:00", "status": "DIAGNOSIS_REQUIRED", "free_gib": 94.00747299194336}
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/work/v26b/run-b22-rehearsal.py", line 258, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/work/v26b/run-b22-rehearsal.py", line 224, in main
+    space('load')
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/work/v26b/run-b22-rehearsal.py", line 35, in space
+    assert free >= needed, f'{phase}: {free:.3f}GiB below {needed}GiB'
+           ^^^^^^^^^^^^^^
+AssertionError: load: 94.007GiB below 95GiB

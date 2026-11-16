@@ -1,0 +1,16 @@
+.....................................F......................................
+======================================================================
+FAIL: test_config_controls_recovery_in_real_release_pipeline (test_v26_release_entrypoint.ConfiguredReleaseEntrypointTests.test_config_controls_recovery_in_real_release_pipeline) (enabled=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/tests/test_v26_release_entrypoint.py", line 178, in test_config_controls_recovery_in_real_release_pipeline
+    self.assertEqual(calls[1]["arguments"]["query"], "emerald violet")
+AssertionError: 'violet emerald' != 'emerald violet'
+- violet emerald
++ emerald violet
+
+
+----------------------------------------------------------------------
+Ran 76 tests in 0.927s
+
+FAILED (failures=1)

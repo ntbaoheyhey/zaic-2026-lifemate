@@ -1,0 +1,74 @@
+{
+  "time": "2026-11-15T01:00:49.133125+07:00",
+  "status": "CPU_PREPARED_NOT_LAUNCHED",
+  "policy": "v26-B",
+  "purpose": "Fixed F4-final inference weights for S2-pre; final controller comes from D freeze.",
+  "job": "v26b-f4-merge-01",
+  "checkpoint": "F4-c6188",
+  "public_score": 54.46,
+  "reference_sha256": "739e6c3e5a6429e3451946691cee584a87aa0c8857b3c406b1b45983bcf9a3fb",
+  "source_commit": "2eba07d51ea6ad5e8528e99ea52b01b37bf7e0ba",
+  "source_is_final_controller": false,
+  "source_release_sha256": "fe3fa486d3ec5ec8638df9bbd0464ff1589bcc53d98916ddfa80e7fc50b93371",
+  "spec_sha256": "3739d4590c505b68f862b4adcb18d9d452b021b9f130349af0e6db419153bdde",
+  "merge_helper_comparison": {
+    "scripts/v20_g1_evaluate.py": {
+      "packaged_sha256": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scored_sha256": "4bda9a527c1c149b6e927a1639d9a0c8db373837d547e6bebeff6f36155b5a1f",
+      "byte_identical": false,
+      "plain_adapter_AST_equal": true,
+      "soup_selected": false,
+      "difference": "Scored source adds inactive soup-only branches.",
+      "diff": "--- scored-source\n+++ packaged-source\n@@ -115,15 +115,6 @@\n     if settings.get(\"fewshot\"):\n         raise ValueError(\"G1 preserves the no-demo pilot stack\")\n     adapter, _ = verify_fit_checkpoint(settings[\"training\"], settings[\"model\"], spec)\n-    soup_adapter = None\n-    if \"soup\" in spec:\n-        from v23_soup import second_spec\n-\n-        if not settings.get(\"soup_training\"):\n-            raise ValueError(\"Soup requires its pinned second training output\")\n-        soup_adapter, _ = verify_fit_checkpoint(\n-            settings[\"soup_training\"], settings[\"model\"], second_spec(spec)\n-        )\n     model = PeftModel.from_pretrained(sample.backend.model, adapter, is_trainable=False)\n     align_adapter_inputs(model)\n     layers = [layer for layer in model.modules() if isinstance(layer, LoraLayer)]\n@@ -137,21 +128,11 @@\n         from v208_merge_probe import merge_without_embedding_drift, tensor_hash\n \n         before = tensor_hash(model.get_input_embeddings().weight)\n-        if soup_adapter is None:\n-            model = merge_without_embedding_drift(model)\n-        else:\n-            from v23_soup import merge_soup\n-\n-            model = merge_soup(model, soup_adapter)\n+        model = merge_without_embedding_drift(model)\n         after = tensor_hash(model.get_input_embeddings().weight)\n         if before != after:\n             raise ValueError(\"I08 merge changed the learned input function\")\n         sample.merge_receipt = {\"input_embedding_sha256\": after, \"unchanged\": True}\n-        if soup_adapter is not None:\n-            sample.merge_receipt[\"soup\"] = {\n-                \"method\": spec[\"soup\"][\"method\"],\n-                \"coefficients\": [0.5, 0.5],\n-            }\n     sample.backend.model = model.eval()\n     if transform == \"untied-merge-cache-i10\":\n         from lifemate.cuda_cache import CudaPrefixCache\n"
+    },
+    "scripts/v208_merge_probe.py": {
+      "packaged_sha256": "743f75189b8b7ec320ceb37b133f40eaa4f991b0f393581d9a90cf40364d3b4d",
+      "scored_sha256": "743f75189b8b7ec320ceb37b133f40eaa4f991b0f393581d9a90cf40364d3b4d",
+      "byte_identical": true
+    },
+    "scripts/v20_model_download.py": {
+      "packaged_sha256": "8a4eec0dbd2033c55393a585c2cb61216304e97524d057c76b67c7d17872bade",
+      "scored_sha256": "8a4eec0dbd2033c55393a585c2cb61216304e97524d057c76b67c7d17872bade",
+      "byte_identical": true
+    },
+    "scripts/v208_g1_eval_worker.py": {
+      "packaged_sha256": "62b0064612542b979ea5faed99eb823c777457b71968e7573e8eb7c10a2c6fe1",
+      "scored_sha256": "62b0064612542b979ea5faed99eb823c777457b71968e7573e8eb7c10a2c6fe1",
+      "byte_identical": true
+    },
+    "src/lifemate/backends.py": {
+      "packaged_sha256": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "scored_sha256": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "byte_identical": true
+    },
+    "src/lifemate/cuda_cache.py": {
+      "packaged_sha256": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "scored_sha256": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "byte_identical": true
+    }
+  },
+  "source_files_verified": 474,
+  "transport_roundtrip": "PASS",
+  "notebook_bytes": 233421,
+  "notebook_sha256": "9f0634fbffa3ace17553811a8dde4b880addd8f8d466310763085549f094cf4d",
+  "plan_sha256": "813d840c4492191d94c78e6ace78f76a2f757e7ac2dac13b2e7870438db26df0",
+  "wall_cap_hours": 1,
+  "physical_gpu_hour_cap": 2,
+  "datasets": [
+    "doanemily/v23b-f5-c1646-wpm-all-public-01-input",
+    "doanemily/zaic26-wpl-all-inference-v23b"
+  ],
+  "kernel_sources": [
+    "vientaifjs/zaic26-v22a-f4-seg02-r02"
+  ],
+  "worker_authorization_note": "Unchanged inherited v24 worker retains its schema marker; v26-B authorizes this preparation.",
+  "before_launch": [
+    "Finish S1 first",
+    "Register one V26B claim with this source evidence",
+    "Owned acc18/19/20; live inventory, dependency access, quota plus1h and claim lock",
+    "Confirm source/runtime full-suite and Ruff receipts before packaging"
+  ],
+  "new_gpu_job": false,
+  "new_data_uploaded": false,
+  "weights_downloaded": false
+}

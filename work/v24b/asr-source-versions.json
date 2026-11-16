@@ -1,0 +1,97 @@
+{
+  "time": "2026-11-14T13:39:32.064101+07:00",
+  "read_only": true,
+  "items": [
+    {
+      "kind": "datasets",
+      "ref": "khanhvyk/v22b-asr-whisper-small-01-input",
+      "metadata": {
+        "id": 13297168,
+        "ref": "khanhvyk/v22b-asr-whisper-small-01-input",
+        "lastUpdated": "2026-11-12T23:15:18.040Z",
+        "isPrivate": true,
+        "currentVersionNumber": 1,
+        "versions": [
+          {
+            "versionNumber": 1,
+            "creationDate": "2026-11-12T23:15:18.040Z",
+            "creatorName": "Khánh Vy Lê Trần",
+            "creatorRef": "v22b-asr-whisper-small-01-input",
+            "versionNotes": "Initial release",
+            "status": "Ready"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "datasets",
+      "ref": "doanemily/v23b-wpl-all-export-02-sanity",
+      "metadata": {
+        "id": 13325439,
+        "ref": "doanemily/v23b-wpl-all-export-02-sanity",
+        "lastUpdated": "2026-11-13T23:55:52.043Z",
+        "isPrivate": true,
+        "currentVersionNumber": 1,
+        "versions": [
+          {
+            "versionNumber": 1,
+            "creationDate": "2026-11-13T23:55:52.043Z",
+            "creatorName": "Doan Emily",
+            "creatorRef": "v23b-wpl-all-export-02-sanity",
+            "versionNotes": "Initial release",
+            "status": "Ready"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "kernels",
+      "ref": "doanemily/zaic26-v23b-wpl-all-pilot-01",
+      "metadata": {
+        "id": 144838080,
+        "ref": "doanemily/zaic26-v23b-wpl-all-pilot-01",
+        "lastRunTime": "2026-11-11T06:39:34.015Z",
+        "isPrivate": true,
+        "datasetDataSources": [
+          "khanhvyk/v22b-asr-whisper-small-01-input"
+        ],
+        "kernelDataSources": [],
+        "currentVersionNumber": 1
+      }
+    },
+    {
+      "kind": "kernels",
+      "ref": "doanemily/zaic26-v23b-wpl-all-continue-01",
+      "metadata": {
+        "id": 144846611,
+        "ref": "doanemily/zaic26-v23b-wpl-all-continue-01",
+        "lastRunTime": "2026-11-11T06:39:35.389Z",
+        "isPrivate": true,
+        "datasetDataSources": [
+          "khanhvyk/v22b-asr-whisper-small-01-input"
+        ],
+        "kernelDataSources": [
+          "doanemily/zaic26-v23b-wpl-all-pilot-01"
+        ],
+        "currentVersionNumber": 1
+      }
+    },
+    {
+      "kind": "kernels",
+      "ref": "doanemily/zaic26-v23b-wpl-all-export-02",
+      "metadata": {
+        "id": 144886615,
+        "ref": "doanemily/zaic26-v23b-wpl-all-export-02",
+        "lastRunTime": "2026-11-11T06:39:36.076Z",
+        "isPrivate": true,
+        "datasetDataSources": [
+          "doanemily/v23b-wpl-all-export-02-sanity"
+        ],
+        "kernelDataSources": [
+          "doanemily/zaic26-v23b-wpl-all-continue-01"
+        ],
+        "currentVersionNumber": 1
+      }
+    }
+  ]
+}

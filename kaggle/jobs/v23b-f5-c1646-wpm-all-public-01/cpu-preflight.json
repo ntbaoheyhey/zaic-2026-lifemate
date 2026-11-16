@@ -1,0 +1,39 @@
+{
+  "job": "v23b-f5-c1646-wpm-all-public-01",
+  "authorization": "USER-APPROVED v23-B09:30",
+  "same_llm": "F5-c1646 alpha1",
+  "comparison": "F5+WPLall and BEST49.68 F5+WPM e4",
+  "source_worker_sha256": "acca6d7a80cfdf09d10a1380b6ff79d7e9adebcbf114c7a3692890ddcbacb779",
+  "memory_fix_receipt": "outputs/handoff/v22/v23B-oom-repair-validation.json",
+  "memory_fix_commit": "4166941fc487532b50f068b4171f808f44b58f11",
+  "asr_candidate": "outputs/handoff/v22/v23b-asr-all-wpm-01-inference-candidate.json",
+  "asr_sha256": "8c8e36c7bd04a424bec81975d3ff958a87f57ec2a32eb155688e35b6c3652c18",
+  "asr_epoch": 6,
+  "shards": [
+    {
+      "index": 0,
+      "plan_sha256": "69b3eb23e62f66fdb1fa6dbbd1c55df7a121161933ba49af5fad228270ee8017",
+      "packed_sha256": "6c176a67240782586cde171d2c22499aee4ab6d2a8803163687c7e9446355cdc",
+      "manifest_sha256": "7653de0cb09496fc45193c58b8209a294b774c0a6ab159606510fe5d4126753a",
+      "parent_plan_sha256": "c4a074d0e18e709a25823052fb6fcc2540fe7e878264eaf230c335f0de6f2b0b",
+      "samples": 317,
+      "changed_code_files": [
+        "scripts/v22_release_asr.py"
+      ]
+    },
+    {
+      "index": 1,
+      "plan_sha256": "f56b714969f960d476a47aa23c89fe70eb72640bc5121df0867527157e8b254f",
+      "packed_sha256": "ad8faa5515ee7395e5a2d1a28ab9dc49bd5b8e70f694d48d06cc313acdc038f8",
+      "manifest_sha256": "e9db0f711bcaa422ce9663e7a6e886f996c7032eb35200cac7c656df7f1f73b3",
+      "parent_plan_sha256": "9409da3a013e8dc8f511faaf8019f42bfb6e68dc06475d2259ee0bffbfd615aa",
+      "samples": 317,
+      "changed_code_files": [
+        "scripts/v22_release_asr.py"
+      ]
+    }
+  ],
+  "notebook_sha256": "9f9efe7e5d0c789b757437b246f9e301e92479bb42d7ff4629571dc7dba8a131",
+  "passed": true,
+  "conservative_total": 5175282176
+}

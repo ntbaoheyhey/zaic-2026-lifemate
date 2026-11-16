@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/../../work/v27/prepare-proof1-pre.py", line 88, in <module>
+    receipt = {'time': now().isoformat(), 'status': 'CPU_SEALED_PENDING_SEPARATE_CHECKER', 'source_commit': current['source_commit'], 'controller_commit': '453ae9f1f3cafd4485cefbbfa2f75db458786f77', 'roundtrip_byte_identical': True, 'sources': reports, 'datasets': old_job['datasets'], 'kernels': [load('outputs/release/v24-solution1-c21-013/merge-collection.json')['kernel_slug']], 'authorization': 'codex-v27-single.md V1 Proof-1-pre', 'reference': 'S1 exact P50 public half0,317 samples; all flags off; bit-identical content required', 'not_a_delivery_candidate': True, 'max_seconds': 10800}
+                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/work/v24b/kaggle_common.py", line 13, in <lambda>
+    load=lambda p:json.loads(Path(p).read_text())
+                             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'outputs/release/v24-solution1-c21-013/merge-collection.json'

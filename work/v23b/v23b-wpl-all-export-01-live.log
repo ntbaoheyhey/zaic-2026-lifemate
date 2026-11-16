@@ -1,0 +1,67 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=1800)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+ModuleNotFoundError                       Traceback (most recent call last)
+/tmp/ipykernel_22/3168086855.py in <cell line: 0>()
+     33 inputs=[p.parent for p in Path('/kaggle/input').rglob(MANIFEST) if digest(p)==plan['public_sanity_manifest_sha256']]
+     34 assert len(inputs)==1
+---> 35 sanity=run(export_dir,inputs[0],plan['public_sanity_manifest_sha256'],work/'asr-followup/public-sanity')
+     36 atomic_json(work/'asr-followup/recipe.json',plan)
+     37 print(json.dumps({'status':'EXPORTED_PUBLIC20_REVIEW_PENDING','clips':sanity['clips'],'empty':sanity['empty']}),flush=True)
+
+/kaggle/temp/v23b-b8-export/scripts/v22_asr_sanity.py in run(model, root, expected, output)
+    134             raise ValueError("Final ASR export changed")
+    135     asr = BatchedASR(model, export["kind"])
+--> 136     transcripts, seconds = measure(root, manifest, asr)
+    137     output.mkdir(parents=True)
+    138     target = output / "transcripts.jsonl"
+
+/kaggle/temp/v23b-b8-export/scripts/v22_asr_sanity.py in measure(root, manifest, asr, clock)
+     98         asr.begin_sample(paths)
+     99         started = clock()
+--> 100         texts = [asr.transcribe(path, deadline=started + 30) for path in paths]
+    101         elapsed = clock() - started
+    102         if (
+
+/kaggle/temp/v23b-b8-export/scripts/v22_release_asr.py in transcribe(self, path, deadline, context)
+     63             raise ValueError("ASR requested audio outside this sample")
+     64         if self.transcripts is None:
+---> 65             texts = self.decode(self.paths, deadline, context)
+     66             if len(texts) != len(self.paths) or any(not t.strip() for t in texts):
+     67                 raise ValueError(
+
+/kaggle/temp/v23b-b8-export/scripts/v22_release_asr.py in decode(self, paths, deadline, context)
+     80             StoppingCriteriaList,
+     81         )
+---> 82         from v22_asr_train import read_audio
+     83 
+     84         from lifemate.numerics import FiniteLogits
+
+ModuleNotFoundError: No module named 'v22_asr_train'
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 180721 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 463462 bytes to __results__.html

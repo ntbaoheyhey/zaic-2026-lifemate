@@ -1,0 +1,35 @@
+{
+  "job": "v24b-f5-wpl-low-lr-public-01",
+  "status": "CPU_PREPARED",
+  "same_llm": "F5-c1646 alpha1",
+  "baseline_public_job": "v23b-f5-c1646-wpm-all-public-01",
+  "baseline_input_dataset": "doanemily/v23b-f5-c1646-wpm-all-public-01-input",
+  "asr_candidate": "outputs/handoff/v22/v24b-wpl-low-lr-export-01-collected.json",
+  "candidate_sha256": "4c89af59b47528e3cbe7ccb5f72eb52d3faac6166d8aa2d7a61ce0e4b516d4b3",
+  "asr_sha256": "4a5694b112b1cdc2651d676828863fd32abb7cf46493fece1523eb7f4d5ee6e8",
+  "asr_epoch": 6,
+  "conservative_total": 5954729216,
+  "source_commit": "0e642e2b378820cb087827e3eaab2f5e747ffe52",
+  "memory_fix_commit": "4166941fc487532b50f068b4171f808f44b58f11",
+  "source_worker_sha256": "acca6d7a80cfdf09d10a1380b6ff79d7e9adebcbf114c7a3692890ddcbacb779",
+  "shards": [
+    {
+      "index": 0,
+      "plan_sha256": "3d6c0311ba70695e3d7536f6a4d401fcc48d27f339c6406555453649bb85a38e",
+      "manifest_sha256": "e0ea46727829975ac4021a929a990369bf5731ea5808ca517cc32b6ea93f9514",
+      "samples": 317
+    },
+    {
+      "index": 1,
+      "plan_sha256": "5d754ff21ac557830be74b7d9908b09425c7002a9b69938ff84bafc84c09db19",
+      "manifest_sha256": "b7a3ce736d5fc120ffccce8b7c482c6d2528d6f51f027fb7da1df7ee744c4b88",
+      "samples": 317
+    }
+  ],
+  "notebook_sha256": "58260b08d3cbb369c0426207d0ff273d7a882bee94e8b14629f96ba04f5aa606",
+  "new_data_upload_required": false,
+  "physical_gpu_hour_cap": 8,
+  "watchdog": 50,
+  "public_slot_rule": "empty<=50;user uploads",
+  "adoption_rule": "same-LLM public>=current BEST+0.3"
+}

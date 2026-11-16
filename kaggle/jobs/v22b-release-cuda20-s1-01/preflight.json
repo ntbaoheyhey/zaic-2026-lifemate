@@ -1,0 +1,40 @@
+{
+  "authorization": "USER-APPROVED v22-B",
+  "mode": "release-public20",
+  "job": "v22b-release-cuda20-s1-01",
+  "training": false,
+  "samples": 20,
+  "evaluation_labels_uploaded": false,
+  "final_states_uploaded": false,
+  "ids_sha256": "d204f3ab2799b91b957cc9bc355165f22bcb824643d31496c20d25bcd70d90a0",
+  "packages": {
+    "torch": "2.11.0",
+    "transformers": "5.13.0",
+    "peft": "0.21.2",
+    "accelerate": "1.12.0",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.10.1",
+    "tokenizers": "0.22.2",
+    "numpy": "2.1.3"
+  },
+  "model": {
+    "repo_id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "directory": "qwen3-4b-instruct-2507-mlx-4bit",
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "base_parameter_count": 4022468096,
+    "license": "Apache-2.0"
+  },
+  "source_plan_sha256": "86e341f8e2c5aecd6f3204f9f7c905b9361f768a7e66a055de113bd8a346f024",
+  "reference_asr_mode": "sample-batched",
+  "reference_change": "Pinned I10 evaluation runner with generic batched ASR; historical sequential-ASR parity remains a separate failed measurement",
+  "assets_sha256": "364ac7c5b7ad061875e89f0955b15930dbf036f20ede8b652c67a043e88399de",
+  "hard_wall_seconds": 1800,
+  "physical_gpu_hour_cap": 1.0,
+  "estimate_hours": 0.5,
+  "required_quota_hours": 0.5,
+  "notebook_sha256": "904f692d705fa832f88ac8d8936d8a08b3ee87697feaba2f0d5c400df4247d13",
+  "worker_sha256": "5c46870c090bf4243c980c4cb704edab91125578bff6494e396454b1014666cd",
+  "plan_sha256": "6dc5bffe42094cfc299d44d74cc0811ba5d25cf4bfe0cfb8e66466b78a287bb0"
+}

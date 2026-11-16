@@ -1,0 +1,21 @@
+.....................................FF......................................
+======================================================================
+FAIL: test_config_controls_recovery_in_real_release_pipeline (test_v26_release_entrypoint.ConfiguredReleaseEntrypointTests.test_config_controls_recovery_in_real_release_pipeline) (enabled=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/tests/test_v26_release_entrypoint.py", line 174, in test_config_controls_recovery_in_real_release_pipeline
+    self.assertEqual(len(calls), 2 if enabled else 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_config_controls_recovery_in_real_release_pipeline (test_v26_release_entrypoint.ConfiguredReleaseEntrypointTests.test_config_controls_recovery_in_real_release_pipeline) (enabled=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/ship/tests/test_v26_release_entrypoint.py", line 174, in test_config_controls_recovery_in_real_release_pipeline
+    self.assertEqual(len(calls), 2 if enabled else 1)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 76 tests in 0.976s
+
+FAILED (failures=2)

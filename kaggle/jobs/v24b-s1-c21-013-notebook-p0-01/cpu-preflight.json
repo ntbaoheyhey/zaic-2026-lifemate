@@ -1,0 +1,36 @@
+{
+  "status": "PREPARED_CORRECTED_FROZEN_SOURCE",
+  "time": "2026-11-14T22:07:38.190763+07:00",
+  "job": "v24b-s1-c21-013-notebook-p0-01",
+  "source_commit": "2eba07d51ea6ad5e8528e99ea52b01b37bf7e0ba",
+  "plan": {
+    "authorization": "USER-APPROVED v24-B",
+    "training": false,
+    "mode": "notebook",
+    "job": "v24b-s1-c21-013-notebook-p0-01",
+    "source_commit": "2eba07d51ea6ad5e8528e99ea52b01b37bf7e0ba",
+    "hard_wall_seconds": 14400,
+    "physical_gpu_hour_cap": 8,
+    "qualified_release_sha256": "7ec468b03172d60b788f7c385cfe376d07f31c66543fbea24b52d6148cd6ba2e",
+    "seconds": 50,
+    "shard": 0,
+    "input_manifests_sha256": [
+      "24683995368c7e8acd0ccb12c99b0f7cebca45df7fb7e061449aa713021b3408",
+      "a4e3166214d96560a75ea7f4836cac9620d60ad9b0a098c8d57bd4757f2f6bcc"
+    ],
+    "reused_model_release_sha256": "d1dfbcf4246edc92b7b9f163493b5e5fbbf5901762c6e9144b15fc4657a56556"
+  },
+  "notebook_sha256": "c624de6e6be16e09576a0edf54e7ecef5363911af058df5d672a72e704d7791e",
+  "datasets": [
+    "doanemily/v23b-f5-c1646-wpm-all-public-01-input",
+    "hangnguyen12345/v23a-f5-seg1-c00001646-first-742ac441-p0-01-input",
+    "hoangnapham/v23a-f5-seg1-c00001646-first-742ac441-p1-01-input"
+  ],
+  "kernels": [
+    "hngnguynqucc/zaic26-v24b-s1-merge-01"
+  ],
+  "new_data_upload_required": false,
+  "release_root": "outputs/release/v24-solution1-c21-013",
+  "same_device_full_shard_pair": false,
+  "original_failed_evidence_retained": true
+}

@@ -1,0 +1,40 @@
+{
+  "authorization": "USER-APPROVED v22-B",
+  "candidates": [
+    "Q-X"
+  ],
+  "hard_wall_seconds": 10800,
+  "estimate_hours": 3.0,
+  "physical_gpu_hour_cap": 6.0,
+  "notebook_sha256": "884c7112cab69ff277967bc134fddedde5efad474c525be60f1010bd709aebf6",
+  "source_sha256": "ff53be131a71cf993ae2f9680953308749d608ae0a83ee468dadcbe3757689c7",
+  "data_manifest_sha256": "80d726bf7545746945d078a83711b7c359997426b8fc33bb0ee56a292622988c",
+  "train_clips": 4502,
+  "dev_clips": 534,
+  "training": true,
+  "public_or_private_test_included": false,
+  "reuse_private_input": true,
+  "source_dataset": "khanhvyk/v22b-asr-whisper-small-01-input",
+  "asr2_metadata_sha256": {
+    "tokenizer_config.json": "2446c176ba8a7563dc9091ba3f5f2a4ecb6df8576d8e5b723933e3b4b334d1bd",
+    "config.json": "f0afd11753ca1c37dc3fd80c24e580b84964d49a777b625425f597b896af8bc4",
+    "tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+    "processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+    "generation_config.json": "225a753696bd8bc89faec6e41d704fada70d2ef0315cb3e75479cb5fe7eb66d1",
+    "chat_template.jinja": "a103579066642f0e035873f12de6046a1bbc909a7a2833732fda9fd6bc7c528d"
+  },
+  "replacement_for": "v22b-asr-qx-02",
+  "diagnosis": "PEFT0.21.2 rejects Kaggle torchao0.10.0 before adapter creation; uninstall the unused optional package before pinned installs",
+  "prepared_code_sha256": {
+    "scripts/v22_asr_train.py": "4354589b0b5aa0674794b606da3fd4e24726490c2d05558f800c833f01818ba1",
+    "scripts/v22_asr_notebook.py": "50cb67516c5e54baf924b8d3d75bbd4a572d9e48c5293e90fb1c996e3fb66ace",
+    "scripts/train_asr_lora_cuda.py": "ebe33d936a6d6911c785e40d2d4c9d78f50d3a5aa8497b172c19224fb3e7ee28",
+    "scripts/export_completed_asr_lora.py": "13a5242826cfbeb1f505946e21ed8d6fed2e3196e6fb43285f183603c8b9b0f0"
+  },
+  "metadata_overlay_sha256": "2312f698031223b6d7fe5c865b95a60c771186d416bc7708becce78464546f7c",
+  "metadata_overlay_bytes": 2591862,
+  "metadata_overlay_diagnosis": "Retained local config normalizes use_cache; retained tokenizer serialization differs from old merged output. Preserve exact local metadata using tiny sealed overlay; model tensors unchanged.",
+  "attempt": 3,
+  "fix_commit": "67ee9895",
+  "metadata_dataset": "hngnguynqucc/v22b-asr-qx-02-metadata"
+}

@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/importlib/metadata/__init__.py", line 407, in from_name
+    return next(iter(cls.discover(name=name)))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,torch,importlib.metadata as m; print(json.dumps({"torch":torch.__version__,"cuda":torch.version.cuda,"cuda_arch_flags":torch._C._cuda_getArchFlags(),"transformers":m.version("transformers"),"jupyterlab":m.version("jupyterlab"),"ipykernel":m.version("ipykernel")}))
+                                                                                                                                                                                                                           ~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/importlib/metadata/__init__.py", line 987, in version
+    return distribution(distribution_name).version
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/importlib/metadata/__init__.py", line 960, in distribution
+    return Distribution.from_name(distribution_name)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/importlib/metadata/__init__.py", line 409, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for jupyterlab

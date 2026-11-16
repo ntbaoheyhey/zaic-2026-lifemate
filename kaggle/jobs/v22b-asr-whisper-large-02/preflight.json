@@ -1,0 +1,21 @@
+{
+  "authorization": "USER-APPROVED v22-B",
+  "candidates": [
+    "W-PL",
+    "W-L3"
+  ],
+  "hard_wall_seconds": 10800,
+  "estimate_hours": 3.0,
+  "physical_gpu_hour_cap": 6.0,
+  "notebook_sha256": "b961d9e4edf82e852f509eb73f18a928f470b270e7cfd1d01dda0fcaac221cbd",
+  "source_sha256": "ff53be131a71cf993ae2f9680953308749d608ae0a83ee468dadcbe3757689c7",
+  "data_manifest_sha256": "80d726bf7545746945d078a83711b7c359997426b8fc33bb0ee56a292622988c",
+  "train_clips": 4502,
+  "dev_clips": 534,
+  "training": true,
+  "public_or_private_test_included": false,
+  "attempt": 2,
+  "diagnosis": "Large full FP32 weights plus accumulated FP32 gradients and cached FP16 weights exceeded T4 memory at batch1. Disable autocast weight caching and use expandable allocator segments; all parameters remain trainable.",
+  "source_dataset": "vyonle/v22b-asr-whisper-large-01-input",
+  "parent_job": "v22b-asr-whisper-large-01"
+}

@@ -1,0 +1,34 @@
+{
+  "authorization": "USER-APPROVED v23-B",
+  "baseline_public_score": 45.98,
+  "source_worker_sha256": "70b1ae1b5bf10b606091addeb15477f80278ed27b4df458acf3c886360e63a32",
+  "same_llm": true,
+  "same_inference_source": true,
+  "only_effective_change": "ASR e4 to e6",
+  "new_asr_sha256": "e78b4b092edf7da7f1cd2d48fe12e5e9c32ea3700e2f06c5e95684fe5585423c",
+  "shards": [
+    {
+      "index": 0,
+      "plan_sha256": "ff383135370471db2dc42d39ebddb5dd2655e903c0abac22f228a783f98736d0",
+      "packed_sha256": "15473c74f292bae8353f185f6be99eecfe4a49038ec6224ca78b40a102d0bebd",
+      "parent_plan_sha256": "4f73a0fce64a1c8f39b5de55c9a5cddc70332a6d476781aa198af81935679e8b",
+      "samples": 317,
+      "code_files_unchanged": 445,
+      "manifest_sha256": "63f91663dddfe24182199571b31f961fbed5f9d6e51b601d3343f28115797cc3"
+    },
+    {
+      "index": 1,
+      "plan_sha256": "7c046728233b6245a2abb754b1fbd3be5a39ab2f82e54542a6a191fa8d85470b",
+      "packed_sha256": "345fefdb11b90946d631439335e9c309e3cf53d0947e1b7649e04f277cd7c4b3",
+      "parent_plan_sha256": "baf9e231d664834dc2f72486963b2804a2e7eacbc5fecafe2a5fb8b15800240c",
+      "samples": 317,
+      "code_files_unchanged": 445,
+      "manifest_sha256": "0c1c7ca73baf0e9bdb3854339df791bc0e99589ad97e4630234ae6ae85d3832d"
+    }
+  ],
+  "notebook_sha256": "6145e8859ae49acdc44d13af3279f27b8ecc337c4f2138d0e3e94ba8d77fd2ae",
+  "passed": true,
+  "fresh_runtime_staging_pass": true,
+  "diagnosed_replaces": "v23b-c1178-wpm-e6-public-01",
+  "diagnosis": "Create the temporary parent before staging worker; source inference stays unchanged"
+}

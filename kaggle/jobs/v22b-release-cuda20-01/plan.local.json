@@ -1,0 +1,33 @@
+{
+  "authorization": "USER-APPROVED v22-B",
+  "mode": "release-public20",
+  "job": "v22b-release-cuda20-01",
+  "training": false,
+  "samples": 20,
+  "evaluation_labels_uploaded": false,
+  "final_states_uploaded": false,
+  "ids_sha256": "d204f3ab2799b91b957cc9bc355165f22bcb824643d31496c20d25bcd70d90a0",
+  "packages": {
+    "torch": "2.11.0",
+    "transformers": "5.13.0",
+    "peft": "0.21.2",
+    "accelerate": "1.12.0",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.10.1",
+    "tokenizers": "0.22.2",
+    "numpy": "2.1.3"
+  },
+  "model": {
+    "repo_id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "directory": "qwen3-4b-instruct-2507-mlx-4bit",
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "base_parameter_count": 4022468096,
+    "license": "Apache-2.0"
+  },
+  "source_plan_sha256": "86e341f8e2c5aecd6f3204f9f7c905b9361f768a7e66a055de113bd8a346f024",
+  "assets_sha256": "a83d605a241bc5781d3773f70ba75a3ad46aabf2569175c9333d94875de95133",
+  "hard_wall_seconds": 1800,
+  "physical_gpu_hour_cap": 1.0
+}

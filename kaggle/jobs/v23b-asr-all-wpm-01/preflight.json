@@ -1,0 +1,52 @@
+{
+  "authorization": "USER-APPROVED v23-B",
+  "training": true,
+  "mode": "final",
+  "recipe": {
+    "candidate": "W-PM",
+    "epochs": 6,
+    "public_selected_epoch": 6,
+    "v23_all_train": true,
+    "promoted": true,
+    "revision": "55a7e3eb6c906de891f8f06a107754427dd3be79",
+    "screen_cer": 0.06018808777429467,
+    "batch_size": 4,
+    "world_size": 1,
+    "decision_sha256": "e38fa96695768783f4dd87f8dab2040e284ad0604abe125909044d5ebe85a325",
+    "eligibility": {
+      "repo": "vinai/PhoWhisper-medium",
+      "revision": "55a7e3eb6c906de891f8f06a107754427dd3be79",
+      "licence": "bsd-3-clause",
+      "release_date": "2024-02-18"
+    }
+  },
+  "hard_wall_seconds": 21600,
+  "estimate_hours": 6.0,
+  "physical_gpu_hour_cap": 12.0,
+  "experiment_time_cap_seconds": 21600,
+  "platform_session_limit_seconds": 21600,
+  "source_dataset": "khanhvyk/v22b-asr-whisper-small-01-input",
+  "source_sha256": "ff53be131a71cf993ae2f9680953308749d608ae0a83ee468dadcbe3757689c7",
+  "notebook_sha256": "c237a3e41648a98fa55bcb323d6852438acaf4ad5759048fb8a58c53776b3e71",
+  "public_or_private_test_included": true,
+  "public_inference_only_clips": 20,
+  "public_or_private_test_used_for_training": false,
+  "new_local_weights": false,
+  "asr2_metadata": null,
+  "source_commit": "5763d135",
+  "augmentation": false,
+  "all_train_clips": 5036,
+  "selection": {
+    "name": "W-PM",
+    "epoch": 6,
+    "public_score": 47.06,
+    "public_file": "outputs/public/v23-c2-c1178-alpha1-wpm-e6-public.jsonl",
+    "public_sha256": "2a8db44e194462f437a5fa2fb5292b1b04aa79397fb3a36b37506e8b3bb060d2",
+    "sha256": "e78b4b092edf7da7f1cd2d48fe12e5e9c32ea3700e2f06c5e95684fe5585423c",
+    "cer": 0.06018808777429467,
+    "revision": "55a7e3eb6c906de891f8f06a107754427dd3be79"
+  },
+  "public_training_audio": false,
+  "no_packaging": true,
+  "cpu_preflight_pass": true
+}

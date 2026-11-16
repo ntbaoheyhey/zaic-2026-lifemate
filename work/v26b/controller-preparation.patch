@@ -1,0 +1,1367 @@
+diff --git a/scripts/submission_entrypoint.py b/scripts/submission_entrypoint.py
+index 07b56ade..a1ebed47 100644
+--- a/scripts/submission_entrypoint.py
++++ b/scripts/submission_entrypoint.py
+@@ -44,6 +44,9 @@ BOOLEAN_FLAGS = (
+     "failed_action_recheck",
+     "price_comparison_feedback",
+     "empty_read_review",
++    "recover_empty_search",
++    "date_table",
++    "untranslated_fallback",
+     "record_grounding_prompt",
+     "calendar_reference_prompt",
+     "conditional_branch_prompt",
+@@ -119,6 +122,7 @@ def runtime_config(config, *, measurement_budget=False):
+         "min_generation_seconds",
+         "soft_deadline_seconds",
+         "fewshot_token_budget",
++        "max_recovery_calls",
+         *BOOLEAN_FLAGS,
+     }
+     if set(config) - allowed:
+@@ -135,6 +139,11 @@ def runtime_config(config, *, measurement_budget=False):
+         **dict.fromkeys(BOOLEAN_FLAGS, False),
+         **config,
+     }
++    if "max_recovery_calls" in result and (
++        type(result["max_recovery_calls"]) is not int
++        or not 1 <= result["max_recovery_calls"] <= 3
++    ):
++        raise ValueError("max_recovery_calls must be an integer from one to three")
+     allowed_timeout = (30, 50) if measurement_budget else (30,)
+     if (
+         result["controller"] not in {"native", "baseline"}
+@@ -191,6 +200,9 @@ def runtime_config(config, *, measurement_budget=False):
+             "failed_action_recheck",
+             "price_comparison_feedback",
+             "empty_read_review",
++            "recover_empty_search",
++            "date_table",
++            "untranslated_fallback",
+             "record_grounding_prompt",
+             "calendar_reference_prompt",
+             "conditional_branch_prompt",
+diff --git a/scripts/v26_controller_replay.py b/scripts/v26_controller_replay.py
+new file mode 100644
+index 00000000..cf6cdb25
+--- /dev/null
++++ b/scripts/v26_controller_replay.py
+@@ -0,0 +1,255 @@
++"""Offline qualification only: frozen controller parity and read-recovery replay."""
++
++from __future__ import annotations
++
++import argparse
++import copy
++import hashlib
++import importlib.util
++import json
++import statistics
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++from lifemate.data import load_runtime, make_input, read_jsonl, tools_from_catalog
++from lifemate.grounding_controller import (
++    empty_read_result,
++    list_lengths,
++    recovery_candidates,
++)
++from lifemate.native_agent import native_protocol, run_agent
++from lifemate.run_io import atomic_json
++
++
++def digest(value):
++    return hashlib.sha256(
++        json.dumps(
++            value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
++        ).encode()
++    ).hexdigest()
++
++
++class RecordedBackend:
++    """Replay saved generations; this does not run or qualify GPU inference."""
++
++    def __init__(self, trace, template):
++        self.tokenizer = SimpleNamespace(chat_template=template)
++        steps = {}
++        for event in trace:
++            if "model_output" in event:
++                steps.setdefault(event["step"], event)
++        self.events = iter(steps.values())
++        self.messages = []
++        self.last_finish_reason = "stop"
++
++    def complete(self, messages, tools=None, **kwargs):
++        self.messages.append(copy.deepcopy({"messages": messages, "tools": tools}))
++        event = next(self.events, {"model_output": "Finished", "finish_reason": "stop"})
++        self.last_finish_reason = event.get("finish_reason", "stop")
++        return event["model_output"]
++
++
++def parity(repo, source, root, shard, output, tokenizer):
++    template_path = tokenizer / "chat_template.jinja"
++    template = (
++        template_path.read_text()
++        if template_path.exists()
++        else json.loads((tokenizer / "tokenizer_config.json").read_text())[
++            "chat_template"
++        ]
++    )
++    if native_protocol(template) != "json":
++        raise ValueError("F4-final requires the pinned Qwen3 JSON tool-call template")
++    frozen = source / "src/lifemate/native_agent.py"
++    spec = importlib.util.spec_from_file_location("lifemate.frozen_f4_native", frozen)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    catalog = tools_from_catalog(root, "public_test")
++    runtime = load_runtime(root, "public_test")
++    traces = read_jsonl(shard / "public.traces.jsonl")
++    predictions = {r["id"]: r for r in read_jsonl(shard / "public.jsonl")}
++    rows = {r["id"]: r for r in read_jsonl(root / "public_test/public_test.jsonl")}
++    controller = json.loads((source.parent / "spec.json").read_text())["controller"]
++    options = {
++        k: v
++        for k, v in controller.items()
++        if k not in {"controller", "context_limit", "fewshot_token_budget"}
++    }
++    options["timeout"] = 50
++    pairs, failed = [], []
++    retained_matches = 0
++    for trace in traces:
++        row = rows[trace["id"]]
++        mapping = {
++            segment["audio"]: segment["text"] for segment in trace["asr_segments"]
++        }
++        item = make_input(row, "public_test", mapping)
++        results = []
++        for runner in (module.run_agent, run_agent):
++            backend = RecordedBackend(trace["trace"], template)
++            env = runtime.ToolEnv("public_test", row["id"], root=root)
++            with patch("time.monotonic", return_value=100.0):
++                prediction, details = runner(item, catalog, env, backend, **options)
++            results.append(
++                {
++                    "prediction": prediction,
++                    "conversation": backend.messages,
++                    "trace": details,
++                }
++            )
++        hashes = [digest(x) for x in results]
++        if hashes[0] != hashes[1]:
++            failed.append(row["id"])
++        retained = {k: v for k, v in predictions[row["id"]].items() if k != "id"}
++        retained_matches += results[0]["prediction"] == retained
++        pairs.append({"id": row["id"], "old": hashes[0], "new": hashes[1]})
++    report = {
++        "mode": "all-flags-off-recorded-generation-parity",
++        "samples": len(traces),
++        "byte_identical_predictions_conversations_traces": not failed,
++        "mismatches": failed,
++        "retained_prediction_matches": retained_matches,
++        "native_protocol": "json",
++        "chat_template_sha256": hashlib.sha256(template.encode()).hexdigest(),
++        "pairs_sha256": digest(pairs),
++        "baseline_native_sha256": hashlib.sha256(frozen.read_bytes()).hexdigest(),
++        "candidate_native_sha256": hashlib.sha256(
++            (repo / "src/lifemate/native_agent.py").read_bytes()
++        ).hexdigest(),
++        "scope": "Full stored shard, fixed generations and clock, real fresh ToolEnv per controller/sample. Byte comparison includes prompts, tools, real predictions/state hashes and controller traces. No GPU generation/timing parity is claimed.",
++        "no_model_loaded": True,
++        "direct_environment_reads": False,
++    }
++    atomic_json(output, report)
++    atomic_json(output.with_name(output.stem + "-pairs.json"), pairs)
++    if failed or retained_matches != len(traces):
++        raise ValueError(
++            f"All-off parity has {len(failed)} candidate mismatches and "
++            f"{len(traces) - retained_matches} retained prediction mismatches"
++        )
++    return report
++
++
++def replay(root, shards, output):
++    catalog = tools_from_catalog(root, "public_test")
++    runtime = load_runtime(root, "public_test")
++    rows = {r["id"]: r for r in read_jsonl(root / "public_test/public_test.jsonl")}
++    reports, recovered_lengths, mismatches = [], [], []
++    for shard in shards:
++        for trace in read_jsonl(shard / "public.traces.jsonl"):
++            row = rows[trace["id"]]
++            allowed = {
++                n for a in row["context"]["installed_apps"].values() for n in a["tools"]
++            }
++            prefix, attempts, count, seen = [], [], 0, set()
++            for event in trace["trace"]:
++                if "executed" not in event:
++                    continue
++                original, result = event["executed"], event["result"]
++                prefix.append(original)
++                seen.add(digest(original))
++                candidates = recovery_candidates(original, result, catalog, allowed)
++                if not candidates or count >= 3:
++                    continue
++                env = runtime.ToolEnv("public_test", row["id"], root=root)
++                # Original trace prefix is replayed only inside this disposable
++                # simulator. Every NEW controller call below is a catalog read.
++                observed = None
++                for action in prefix:
++                    observed = env.call(action["name"], action["arguments"])
++                if observed != result:
++                    mismatches.append({"id": row["id"], "prefix_calls": len(prefix)})
++                    continue
++                for candidate in candidates:
++                    if (
++                        not empty_read_result(observed)
++                        or count >= 3
++                        or len(prefix) + count >= 10
++                    ):
++                        break
++                    action = candidate["action"]
++                    assert catalog[action["name"]]["kind"] == "read"
++                    if digest(action) in seen:
++                        continue
++                    validation = env.validate(action["name"], action["arguments"])
++                    attempt = {
++                        "original": original,
++                        **candidate,
++                        "validation": validation,
++                        "executed": False,
++                    }
++                    attempts.append(attempt)
++                    if validation.get("ok") is not True:
++                        break
++                    observed = env.call(action["name"], action["arguments"])
++                    seen.add(digest(action))
++                    count += 1
++                    lengths = list_lengths(observed)
++                    attempt.update(
++                        executed=True,
++                        result=observed,
++                        nonempty=any(lengths),
++                        list_lengths=lengths,
++                    )
++                    if any(lengths):
++                        recovered_lengths.extend(n for n in lengths if n)
++            reports.append({"id": row["id"], "attempts": attempts})
++    report = {
++        "mode": "offline-read-recovery-replay",
++        "samples": len(reports),
++        "candidate_samples": sum(bool(r["attempts"]) for r in reports),
++        "fires_on_samples": sum(
++            any(a["executed"] for a in r["attempts"]) for r in reports
++        ),
++        "nonempty_recovery_samples": sum(
++            any(a.get("nonempty") for a in r["attempts"]) for r in reports
++        ),
++        "median_nonempty_list_length": statistics.median(recovered_lengths)
++        if recovered_lengths
++        else None,
++        "schema_blocked_attempts": sum(
++            not a["validation"].get("ok") for r in reports for a in r["attempts"]
++        ),
++        "prefix_result_mismatches": mismatches,
++        "details_sha256": digest(reports),
++        "no_model_loaded": True,
++        "direct_environment_reads": False,
++        "new_controller_writes": 0,
++        "scope": "Diagnostic on stored F4-final generations. Each eligible original prefix is replayed in a fresh ToolEnv; added calls are read-only. No counterfactual model response or public score is inferred.",
++    }
++    atomic_json(output, report)
++    atomic_json(output.with_name(output.stem + "-details.json"), reports)
++    if mismatches:
++        raise ValueError("Stored result differs from ToolEnv prefix replay")
++    return report
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument("mode", choices=("parity", "replay"))
++    p.add_argument("--repo", type=Path, default=Path.cwd())
++    p.add_argument("--source", type=Path)
++    p.add_argument("--tokenizer", type=Path)
++    p.add_argument("--root", type=Path, required=True)
++    p.add_argument("--shards", type=Path, nargs="+", required=True)
++    p.add_argument("--output", type=Path, required=True)
++    args = p.parse_args()
++    if args.mode == "parity":
++        if not args.source or not args.tokenizer:
++            p.error("parity requires --source and --tokenizer")
++        report = parity(
++            args.repo,
++            args.source,
++            args.root,
++            args.shards[0],
++            args.output,
++            args.tokenizer,
++        )
++    else:
++        report = replay(args.root, args.shards, args.output)
++    print(json.dumps(report, ensure_ascii=False))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/src/lifemate/cli.py b/src/lifemate/cli.py
+index 0ecef499..3ef5a845 100644
+--- a/src/lifemate/cli.py
++++ b/src/lifemate/cli.py
+@@ -173,6 +173,12 @@ def main():
+                 help="Experimental native prompt: use current read evidence when needed",
+             )
+             p.add_argument("--batch-grounded-reads", action="store_true")
++            p.add_argument("--recover-empty-search", action="store_true")
++            p.add_argument("--date-table", action="store_true")
++            p.add_argument("--untranslated-fallback", action="store_true")
++            p.add_argument(
++                "--max-recovery-calls", type=int, choices=(1, 2, 3), default=3
++            )
+         else:
+             p.add_argument("--predictions", required=True)
+             p.add_argument("--traces")
+@@ -183,6 +189,10 @@ def main():
+             or not 0 <= args.soft_deadline_seconds < args.timeout
+         ):
+             parser.error("--soft-deadline-seconds must be zero or below --timeout")
++        if (
++            args.recover_empty_search or args.date_table or args.untranslated_fallback
++        ) and args.controller != "native":
++            parser.error("Grounding controller flags support native only")
+         if args.asr_aware_prompt and args.controller != "native":
+             parser.error("--asr-aware-prompt supports --controller native only")
+         if args.current_read_prompt and args.controller != "native":
+@@ -487,6 +497,10 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
+                 controller=args.controller,
+                 ask_continues=getattr(args, "ask_continues", False),
+                 recheck_empty_done=getattr(args, "recheck_empty_done", False),
++                recover_empty_search=getattr(args, "recover_empty_search", False),
++                date_table=getattr(args, "date_table", False),
++                untranslated_fallback=getattr(args, "untranslated_fallback", False),
++                max_recovery_calls=getattr(args, "max_recovery_calls", 3),
+                 compact_tool_spec=getattr(args, "compact_tool_spec", False),
+                 normalize_arguments=getattr(args, "normalize_arguments", False),
+                 argument_repair_rules=argument_repair_rules,
+diff --git a/src/lifemate/grounding_controller.py b/src/lifemate/grounding_controller.py
+new file mode 100644
+index 00000000..f3c4d925
+--- /dev/null
++++ b/src/lifemate/grounding_controller.py
+@@ -0,0 +1,289 @@
++"""Default-off, schema-checked read recovery using only executed tool results."""
++
++from __future__ import annotations
++
++import copy
++import json
++import re
++import unicodedata
++from datetime import datetime, timedelta
++from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
++
++from .calendar_reference import _DAY_NAMES
++
++FORMAT_VERSION = "v26-grounding-1"
++UNTRANSLATED_NOTE = (
++    "Từ điển không có mục tương ứng; nếu người dùng yêu cầu lưu hoặc gửi bản dịch, "
++    "hãy tự dịch câu định nói rồi dùng bản dịch đó."
++)
++
++
++def fold(text):
++    return "".join(
++        c
++        for c in unicodedata.normalize("NFD", text.casefold().replace("đ", "d"))
++        if unicodedata.category(c) != "Mn"
++    )
++
++
++# Generic language fillers only, independent of any sample or entity inventory.
++_STOP = frozenset(
++    fold("""
++tìm kiếm công thức cách nấu làm món mua cho tôi mình em anh chị của và với loại
++cái chiếc các những một giúp xem đơn hàng sản phẩm vé chuyến sự kiện buổi đêm
++chương trình xin hãy vui lòng muốn cần đặt tìm kiếm
++""").split()
++)
++_TEXT_FIELDS = (
++    "query",
++    "name",
++    "near",
++    "destination",
++    "origin",
++    "location",
++    "room",
++    "pickup",
++    "dropoff",
++    "stop",
++    "route",
++    "channel",
++)
++_TRAVEL = frozenset({"train_bus_tickets.search", "flights.search"})
++
++
++def shorten_search_text(text):
++    """Keep the two longest non-filler tokens, stably, in their original order.
++
++    Folding determines filler membership and length; spelling is preserved for
++    tool matching. The same function is used by training and inference.
++    """
++    tokens = re.findall(r"[^\W_]+", unicodedata.normalize("NFC", text), re.UNICODE)
++    eligible = [
++        (i, token) for i, token in enumerate(tokens) if fold(token) not in _STOP
++    ]
++    selected = sorted(eligible, key=lambda pair: (-len(fold(pair[1])), pair[0]))[:2]
++    return " ".join(token for _, token in sorted(selected))
++
++
++def list_lengths(value):
++    """Lengths of returned list fields, including nested result envelopes."""
++    if not isinstance(value, dict):
++        return []
++    out = []
++    for child in value.values():
++        if isinstance(child, list):
++            out.append(len(child))
++        elif isinstance(child, dict):
++            out.extend(list_lengths(child))
++    return out
++
++
++def empty_read_result(result):
++    if not isinstance(result, dict):
++        return False
++    lengths = list_lengths(result)
++    if result.get("ok") is True and lengths and not any(lengths):
++        return True
++    message = result.get("message", "")
++    return (
++        result.get("done") is False
++        and isinstance(message, str)
++        and any(term in fold(message) for term in ("khong tim thay", "not found"))
++    )
++
++
++def recovery_candidates(action, result, catalog, allowed):
++    """Plan at most two reads; the caller validates and executes them in order.
++
++    A later candidate is admissible only if the preceding real result is still
++    empty. Required-argument restrictions are never bypassed (including date).
++    """
++    name, arguments = action.get("name"), action.get("arguments")
++    tool = catalog.get(name, {})
++    if (
++        name not in allowed
++        or tool.get("kind") != "read"
++        or not isinstance(arguments, dict)
++        or not empty_read_result(result)
++        or name in {"chat_ott.read_chat", "email.read"}
++    ):
++        return []
++    if name == "stocks.get_quote":
++        names = ["stocks.get_portfolio"] + sorted(
++            n for n in allowed if n.startswith("stocks.list")
++        )
++        for target in names:
++            spec = catalog.get(target, {})
++            if (
++                target in allowed
++                and spec.get("kind") == "read"
++                and not spec.get("parameters", {}).get("required")
++            ):
++                return [
++                    {"stage": "portfolio", "action": {"name": target, "arguments": {}}}
++                ]
++        return []
++    if name in _TRAVEL:
++        relaxed = {k: v for k, v in arguments.items() if k not in {"date", "type"}}
++        return (
++            [
++                {
++                    "stage": "drop_travel_filters",
++                    "action": {"name": name, "arguments": relaxed},
++                }
++            ]
++            if relaxed != arguments
++            else []
++        )
++    properties = tool.get("parameters", {}).get("properties", {})
++    if any(k == "id" or k.endswith("_id") for k in arguments):
++        return []
++    fields = [
++        k
++        for k in _TEXT_FIELDS
++        if k in properties
++        and properties[k].get("type") == "string"
++        and not any(
++            p in properties[k] for p in ("enum", "const", "x-ref", "format", "pattern")
++        )
++        and isinstance(arguments.get(k), str)
++        and arguments[k].strip()
++    ]
++    if not fields:
++        return []
++    # Relax every free-text filter together; retain numeric and enum constraints.
++    shortened, cleared = copy.deepcopy(arguments), copy.deepcopy(arguments)
++    for key in fields:
++        shortened[key] = shorten_search_text(arguments[key])
++        cleared[key] = ""
++    out, seen = [], [arguments]
++    for stage, args in (("shorten", shortened), ("empty_query", cleared)):
++        if args not in seen:
++            out.append({"stage": stage, "action": {"name": name, "arguments": args}})
++            seen.append(args)
++    return out
++
++
++def recovery_messages(action, result, call_id):
++    """Native chat-template input, identical to an ordinary model-emitted call."""
++    return [
++        {
++            "role": "assistant",
++            "content": "",
++            "tool_calls": [
++                {"id": call_id, "type": "function", "function": copy.deepcopy(action)}
++            ],
++        },
++        {
++            "role": "tool",
++            "name": action["name"],
++            "tool_call_id": call_id,
++            "content": json.dumps(result, ensure_ascii=False, separators=(",", ":")),
++        },
++    ]
++
++
++def render_date_table(item):
++    """Bounded dates from the visible clock; no request-dependent date guessing."""
++    context = item.get("context", {})
++    if not isinstance(context, dict):
++        return ""
++    clock, timezone = context.get("current_time"), context.get("timezone")
++    if not isinstance(clock, str) or not isinstance(timezone, str):
++        return ""
++    try:
++        current = datetime.fromisoformat(clock.replace("Z", "+00:00"))
++        if current.tzinfo is None:
++            return ""
++        today = current.astimezone(ZoneInfo(timezone)).date()
++        monday = today - timedelta(days=today.weekday())
++
++        def day(offset):
++            value = today + timedelta(days=offset)
++            return f"{_DAY_NAMES[value.weekday()]} {value.isoformat()}"
++
++        facts = {
++            "hôm nay": day(0),
++            "ngày mai": day(1),
++            "ngày kia": day(2),
++            "cuối tuần này": [(monday + timedelta(days=i)).isoformat() for i in (5, 6)],
++            "tuần này": {
++                _DAY_NAMES[i]: (monday + timedelta(days=i)).isoformat()
++                for i in range(7)
++            },
++            "tuần sau": {
++                _DAY_NAMES[i]: (monday + timedelta(days=i + 7)).isoformat()
++                for i in range(7)
++            },
++            "14 ngày tới": [day(i) for i in range(1, 15)],
++        }
++    except (ValueError, OverflowError, ZoneInfoNotFoundError):
++        return ""
++    return (
++        "\nBẢNG NGÀY từ context.current_time và timezone; tuần bắt đầu thứ hai:\n"
++        + json.dumps(facts, ensure_ascii=False, separators=(",", ":"))
++    )
++
++
++def _source_language(text, explicit):
++    if isinstance(explicit, str) and re.fullmatch(
++        r"[a-z]{2}(?:-[a-z]+)?", explicit.lower()
++    ):
++        return explicit.lower().split("-")[0]
++    if re.search(
++        r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉĩịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", text.casefold()
++    ):
++        return "vi"
++    for language, pattern in (
++        ("ja", r"[\u3040-\u30ff]"),
++        ("ko", r"[\uac00-\ud7af]"),
++        ("zh", r"[\u4e00-\u9fff]"),
++        ("ru", r"[\u0400-\u04ff]"),
++    ):
++        if re.search(pattern, text):
++            return language
++    words = set(re.findall(r"[a-z]+", fold(text)))
++    if (
++        len(
++            words
++            & {
++                "the",
++                "is",
++                "are",
++                "this",
++                "that",
++                "please",
++                "your",
++                "you",
++                "we",
++                "will",
++                "would",
++                "my",
++            }
++        )
++        >= 2
++    ):
++        return "en"
++    return None
++
++
++def untranslated_note(action, result):
++    if (
++        action.get("name") != "translator.translate"
++        or not isinstance(result, dict)
++        or result.get("ok") is not True
++    ):
++        return ""
++    args = action.get("arguments", {})
++    text, target = args.get("text"), args.get("to_lang")
++    if (
++        not isinstance(text, str)
++        or not text.strip()
++        or not isinstance(target, str)
++        or result.get("translation") != text
++    ):
++        return ""
++    source = _source_language(text, args.get("from_lang") or result.get("from_lang"))
++    return (
++        UNTRANSLATED_NOTE if source and target.lower().split("-")[0] != source else ""
++    )
+diff --git a/src/lifemate/native_agent.py b/src/lifemate/native_agent.py
+index 1f1a1d14..99bc0fac 100644
+--- a/src/lifemate/native_agent.py
++++ b/src/lifemate/native_agent.py
+@@ -20,6 +20,14 @@ from .baseline_agent import (
+ )
+ from .calendar_reference import calendar_reference
+ from .conditional_branch import conditional_branch
++from .grounding_controller import (
++    empty_read_result,
++    list_lengths,
++    recovery_candidates,
++    recovery_messages,
++    render_date_table,
++    untranslated_note,
++)
+ from .partial_capability import partial_capability
+ from .referent_grounding import referent_grounding
+ from .request_revision import request_revision
+@@ -120,6 +128,7 @@ def build_messages(
+     partial_capability_prompt=False,
+     requested_optional_prompt=False,
+     referent_grounding_prompt=False,
++    date_table=False,
+ ):
+     system = partial_capability(SYSTEM) if partial_capability_prompt else SYSTEM
+     if requested_optional_prompt:
+@@ -137,6 +146,7 @@ def build_messages(
+             + ("\n" + SYSTEM_CURRENT_READ if current_read_prompt else "")
+             + ("\n" + SYSTEM_RECORD_GROUNDING if record_grounding_prompt else "")
+             + (calendar_reference(item) if calendar_reference_prompt else "")
++            + (render_date_table(item) if date_table else "")
+             + (conditional_branch(item) if conditional_branch_prompt else "")
+             + (request_revision(item) if request_revision_prompt else "")
+             + (appliance_delay(item) if appliance_delay_prompt else "")
+@@ -427,6 +437,10 @@ def run_agent(
+     referent_grounding_prompt=False,
+     phone_digit_grounding=False,
+     payment_source_grounding=False,
++    recover_empty_search=False,
++    date_table=False,
++    untranslated_fallback=False,
++    max_recovery_calls=3,
+ ):
+     if (
+         not isinstance(soft_stop_seconds, (int, float))
+@@ -440,6 +454,8 @@ def run_agent(
+         or min_generation_seconds < 0
+     ):
+         raise ValueError("min-generation-seconds must be finite and nonnegative")
++    if type(max_recovery_calls) is not int or not 1 <= max_recovery_calls <= 3:
++        raise ValueError("max_recovery_calls must be an integer from one to three")
+     started = time.monotonic()
+     if soft_deadline is not None and (
+         not isinstance(soft_deadline, (int, float)) or not math.isfinite(soft_deadline)
+@@ -522,6 +538,7 @@ def run_agent(
+         partial_capability_prompt=partial_capability_prompt,
+         requested_optional_prompt=requested_optional_prompt,
+         referent_grounding_prompt=referent_grounding_prompt,
++        date_table=date_table,
+     )
+     evidence = set(
+         evidence_strings({k: item[k] for k in ("request", "context", "history")})
+@@ -537,6 +554,7 @@ def run_agent(
+     payment_observations = []
+     empty_read_reviewed = False
+     completion_rechecked = False
++    recovery_count = 0
+     for step in range(max_steps):
+         turn_grounding = (
+             tuple(grounding_sources) if grounding_sources is not None else ()
+@@ -750,6 +768,7 @@ def run_agent(
+             trace.append({**base_event, "final_text": True})
+             break
+         proposals, observations = [], []
++        recovery_origin = None
+         arithmetic_facts = []
+         empty_read_facts = []
+         finish = False
+@@ -976,6 +995,22 @@ def run_agent(
+                     ),
+                 }
+             )
++            if untranslated_fallback:
++                note = untranslated_note(action, result)
++                if note:
++                    observations[-1]["content"] += "\n" + note
++                    event["controller_recovery"] = {
++                        "kind": "untranslated_fallback",
++                        "fired": False,
++                        "note_appended": True,
++                        "note": note,
++                    }
++            if recover_empty_search:
++                recovery_origin = (
++                    (copy.deepcopy(action), result)
++                    if catalog[name].get("kind") == "read"
++                    else None
++                )
+             event.update(
+                 {
+                     "executed": action,
+@@ -1029,12 +1064,128 @@ def run_agent(
+                 {"role": "assistant", "content": preamble, "tool_calls": proposals}
+             )
+             messages.extend(observations)
++            if recovery_origin is not None:
++                original, recovery_result = recovery_origin
++                candidates = recovery_candidates(
++                    original, recovery_result, catalog, allowed
++                )
++                for recovery_index, candidate in enumerate(candidates):
++                    if not empty_read_result(recovery_result):
++                        break
++                    action = candidate["action"]
++                    name, args = action["name"], action["arguments"]
++                    recovery_event = {
++                        "step": step,
++                        "controller_recovery": {
++                            "kind": "recover_empty_search",
++                            "fired": False,
++                            "stage": candidate["stage"],
++                            "original_call": original,
++                            "attempt": recovery_index + 1,
++                        },
++                        "executed_call_count": len(env.get_tool_calls()),
++                    }
++                    remaining = min(deadline, completion_deadline) - time.monotonic()
++                    if recovery_count >= max_recovery_calls or len(
++                        env.get_tool_calls()
++                    ) >= min(max_calls, 10):
++                        trace.append(
++                            {
++                                **recovery_event,
++                                "not_executed": "recovery or call budget",
++                            }
++                        )
++                        break
++                    if remaining <= max(min_generation_seconds, 0.0):
++                        trace.append(
++                            {**recovery_event, "not_executed": "recovery deadline"}
++                        )
++                        break
++                    signature = (
++                        name,
++                        json.dumps(
++                            args,
++                            sort_keys=True,
++                            ensure_ascii=False,
++                            separators=(",", ":"),
++                            allow_nan=False,
++                        ),
++                    )
++                    if block_repeated_calls and signature in executed_signatures:
++                        trace.append(
++                            {**recovery_event, "not_executed": "repeated recovery call"}
++                        )
++                        continue
++                    validation = env.validate(name, args)
++                    if validation.get("ok") is not True:
++                        trace.append(
++                            {
++                                **recovery_event,
++                                "not_executed": "schema",
++                                "validation_error": validation.get("error"),
++                            }
++                        )
++                        break
++                    before = len(env.get_tool_calls())
++                    try:
++                        recovery_result = env.call(name, args)
++                    except Exception as error:  # noqa: BLE001 - preserve real call journal
++                        recovery_event["controller_recovery"]["fired"] = (
++                            len(env.get_tool_calls()) > before
++                        )
++                        trace.append(
++                            {
++                                **recovery_event,
++                                "error": f"{type(error).__name__}: {error}",
++                                "executed_call_count": len(env.get_tool_calls()),
++                            }
++                        )
++                        reason, finish = "tool_error", True
++                        break
++                    recovery_count += 1
++                    recovery_event["controller_recovery"].update(
++                        fired=True,
++                        produced_nonempty_list=any(list_lengths(recovery_result)),
++                    )
++                    if block_repeated_calls and len(env.get_tool_calls()) > before:
++                        executed_signatures.add(signature)
++                    messages.extend(
++                        recovery_messages(
++                            action, recovery_result, f"recovery_{step}_{recovery_index}"
++                        )
++                    )
++                    evidence.update(evidence_strings(recovery_result))
++                    if contact_ambiguity_guard:
++                        contact_observations.append((action, recovery_result))
++                    if appliance_ambiguity_guard:
++                        appliance_observations.append((action, recovery_result))
++                    if light_exception_guard:
++                        light_observations.append((action, recovery_result))
++                    if payment_source_grounding:
++                        payment_observations.append((action, recovery_result))
++                    if grounding_sources is not None:
++                        grounding_sources.append(
++                            (
++                                catalog[name].get("app", name.split(".")[0]),
++                                recovery_result,
++                            )
++                        )
++                    trace.append(
++                        {
++                            **recovery_event,
++                            "executed": action,
++                            "result": recovery_result,
++                            "executed_call_count": len(env.get_tool_calls()),
++                        }
++                    )
+             for fact in arithmetic_facts:
+                 messages.append({"role": "user", "content": fact})
+             for fact in empty_read_facts:
+                 messages.append({"role": "user", "content": fact})
+             if ask_sent:
+                 messages.append({"role": "user", "content": SYSTEM_ASK_CONTINUES})
++        if finish:
++            break
+     elapsed = time.monotonic() - started
+     return {"tool_calls": env.get_tool_calls(), "state_hash": env.get_state_hash()}, {
+         "elapsed_seconds": round(elapsed, 4),
+diff --git a/src/lifemate/pipeline.py b/src/lifemate/pipeline.py
+index 2497bcec..cbfdf864 100644
+--- a/src/lifemate/pipeline.py
++++ b/src/lifemate/pipeline.py
+@@ -43,6 +43,10 @@ def run_sample(
+     failed_action_recheck=False,
+     price_comparison_feedback=False,
+     empty_read_review=False,
++    recover_empty_search=False,
++    date_table=False,
++    untranslated_fallback=False,
++    max_recovery_calls=3,
+     record_grounding_prompt=False,
+     calendar_reference_prompt=False,
+     conditional_branch_prompt=False,
+@@ -87,6 +91,12 @@ def run_sample(
+         raise ValueError(
+             "Visible ASR context requires live ASR and excludes environment context"
+         )
++    if (
++        recover_empty_search or date_table or untranslated_fallback
++    ) and controller != "native":
++        raise ValueError("Grounding controller flags support native only")
++    if type(max_recovery_calls) is not int or not 1 <= max_recovery_calls <= 3:
++        raise ValueError("max_recovery_calls must be an integer from one to three")
+     if visible_grounding and controller != "native":
+         raise ValueError("Visible grounding supports native only")
+     if contact_ambiguity_guard and controller != "native":
+@@ -270,6 +280,13 @@ def run_sample(
+             options["failed_action_recheck"] = True
+         if price_comparison_feedback:
+             options["price_comparison_feedback"] = True
++        if recover_empty_search:
++            options["recover_empty_search"] = True
++            options["max_recovery_calls"] = max_recovery_calls
++        if date_table:
++            options["date_table"] = True
++        if untranslated_fallback:
++            options["untranslated_fallback"] = True
+         if empty_read_review:
+             options["empty_read_review"] = True
+         if record_grounding_prompt:
+diff --git a/tests/test_grounding_controller.py b/tests/test_grounding_controller.py
+new file mode 100644
+index 00000000..c4e3b8f0
+--- /dev/null
++++ b/tests/test_grounding_controller.py
+@@ -0,0 +1,449 @@
++"""Synthetic contracts for the default-off v26 grounding controller."""
++
++import copy
++import json
++import unittest
++from unittest.mock import patch
++
++from submission_entrypoint import runtime_config
++from test_baseline import item
++from test_native_agent import NativeBackend, xml
++from v26_controller_replay import RecordedBackend
++
++from lifemate.grounding_controller import (
++    UNTRANSLATED_NOTE,
++    empty_read_result,
++    recovery_candidates,
++    recovery_messages,
++    render_date_table,
++    shorten_search_text,
++    untranslated_note,
++)
++from lifemate.native_agent import build_messages, run_agent
++
++
++def tool(name, properties=None, required=(), kind="read"):
++    return {
++        "name": name,
++        "kind": kind,
++        "parameters": {
++            "type": "object",
++            "properties": properties or {},
++            "required": list(required),
++        },
++    }
++
++
++def call(name="fixture.search", **args):
++    return {"name": name, "arguments": args}
++
++
++class FixtureEnv:
++    def __init__(self, catalog, response):
++        self.catalog, self.response, self.calls = catalog, response, []
++
++    def validate(self, name, args):
++        if name not in self.catalog:
++            return {"ok": False, "error": "unavailable"}
++        required = self.catalog[name]["parameters"].get("required", [])
++        return {
++            "ok": all(args.get(k) not in (None, "", [], {}) for k in required),
++            "error": "missing required argument",
++        }
++
++    def call(self, name, args):
++        self.calls.append(call(name, **copy.deepcopy(args)))
++        return self.response(name, args)
++
++    def get_tool_calls(self):
++        return copy.deepcopy(self.calls)
++
++    def get_state_hash(self):
++        return "synthetic-state"
++
++    def get_state(self):
++        raise AssertionError("No hidden state access")
++
++
++class GroundingTests(unittest.TestCase):
++    def setUp(self):
++        self.catalog = {
++            "fixture.search": tool(
++                "fixture.search", {"query": {"type": "string"}}
++            )
++        }
++        self.sample = item()
++        self.sample["context"]["installed_apps"] = {
++            "fixture": {"tools": list(self.catalog)}
++        }
++        self.sample["request"] = "Yêu cầu tổng hợp giả lập."
++
++    def candidates(self, action=None, result=None):
++        return recovery_candidates(
++            action or call(query="mua violet emerald amber"),
++            result or {"ok": True, "items": []},
++            self.catalog,
++            set(self.catalog),
++        )
++
++    def run_fixture(self, replies, response=None, **kwargs):
++        env = FixtureEnv(
++            self.catalog, response or (lambda n, a: {"ok": True, "items": []})
++        )
++        backend = NativeBackend(replies)
++        with patch("lifemate.native_agent.time.monotonic", return_value=100):
++            prediction, trace = run_agent(
++                self.sample, self.catalog, env, backend, **kwargs
++            )
++        return prediction, trace, backend
++
++    def test_shortening_fold_fillers_and_stable_order(self):
++        self.assertEqual(
++            shorten_search_text("MUA vé violet emerald amber"), "violet emerald"
++        )
++        self.assertEqual(shorten_search_text("TÌM sự kiện chương trình"), "")
++        self.assertEqual(shorten_search_text("aa bbbbb cccc ddddd"), "bbbbb ddddd")
++
++    def test_two_candidates_preserve_nontext_constraints(self):
++        self.catalog["fixture.search"]["parameters"]["properties"]["limit"] = {
++            "type": "integer"
++        }
++        candidates = self.candidates(call(query="mua violet emerald amber", limit=7))
++        self.assertEqual([x["stage"] for x in candidates], ["shorten", "empty_query"])
++        self.assertEqual(
++            candidates[1]["action"]["arguments"], {"query": "", "limit": 7}
++        )
++
++    def test_no_duplicate_shortening(self):
++        self.assertEqual(
++            [x["stage"] for x in self.candidates(call(query="violet"))], ["empty_query"]
++        )
++        self.assertFalse(self.candidates(call(query="")))
++
++    def test_empty_result_definition(self):
++        for value in [
++            {"ok": True, "items": [], "other": []},
++            {"ok": True, "nested": {"items": []}},
++            {"ok": True, "done": False, "message": "không tìm thấy dữ liệu giả lập"},
++            {"done": False, "message": "not found"},
++        ]:
++            self.assertTrue(empty_read_result(value))
++        for value in [
++            {"ok": False, "items": []},
++            {"ok": True},
++            {"ok": True, "items": [], "other": [1]},
++            {"ok": True, "done": False, "message": "permission denied"},
++        ]:
++            self.assertFalse(empty_read_result(value))
++
++    def test_no_writes_ids_uninstalled_or_enums(self):
++        for name, properties, args, kind in [
++            (
++                "fixture.search",
++                {"query": {"type": "string"}},
++                {"query": "violet"},
++                "write",
++            ),
++            ("fixture.get", {"id": {"type": "string"}}, {"id": "fixture-id"}, "read"),
++            (
++                "chat_ott.read_chat",
++                {"query": {"type": "string"}},
++                {"query": "violet"},
++                "read",
++            ),
++            ("email.read", {"query": {"type": "string"}}, {"query": "violet"}, "read"),
++            (
++                "fixture.search",
++                {"query": {"type": "string", "enum": ["violet"]}},
++                {"query": "violet"},
++                "read",
++            ),
++        ]:
++            self.catalog = {name: tool(name, properties, kind=kind)}
++            self.assertFalse(self.candidates(call(name, **args)))
++        self.assertFalse(
++            recovery_candidates(
++                call(query="violet"), {"ok": True, "items": []}, self.catalog, set()
++            )
++        )
++
++    def test_travel_removes_only_date_and_type(self):
++        for name in ("flights.search", "train_bus_tickets.search"):
++            self.catalog = {name: tool(name)}
++            action = call(
++                name,
++                origin="fixture-city-a",
++                destination="fixture-city-b",
++                date="2032-03-10",
++                type="train",
++                passengers=2,
++            )
++            planned = self.candidates(action)
++            self.assertEqual(len(planned), 1)
++            self.assertEqual(
++                planned[0]["action"]["arguments"],
++                {
++                    "origin": "fixture-city-a",
++                    "destination": "fixture-city-b",
++                    "passengers": 2,
++                },
++            )
++
++    def test_stocks_only_installed_read_portfolio(self):
++        self.catalog = {
++            "stocks.get_quote": tool("stocks.get_quote"),
++            "stocks.get_portfolio": tool("stocks.get_portfolio"),
++        }
++        self.assertEqual(
++            self.candidates(call("stocks.get_quote", symbol="FIX"))[0]["action"],
++            call("stocks.get_portfolio"),
++        )
++        self.catalog["stocks.get_portfolio"]["kind"] = "write"
++        self.assertFalse(self.candidates(call("stocks.get_quote", symbol="FIX")))
++        self.catalog["stocks.list_quotes"] = tool("stocks.list_quotes")
++        self.assertEqual(
++            self.candidates(call("stocks.get_quote", symbol="FIX"))[0]["action"][
++                "name"
++            ],
++            "stocks.list_quotes",
++        )
++
++    def test_off_is_identical_to_explicit_off(self):
++        replies = [xml("fixture.search", query="mua violet emerald amber"), "Finished"]
++        a = self.run_fixture(replies)
++        b = self.run_fixture(
++            replies,
++            recover_empty_search=False,
++            date_table=False,
++            untranslated_fallback=False,
++        )
++        self.assertEqual(a[:2], b[:2])
++        self.assertEqual(a[2].messages, b[2].messages)
++        self.assertEqual(len(a[0]["tool_calls"]), 1)
++
++    def test_recovery_is_native_assistant_then_actual_tool_result(self):
++        pred, trace, backend = self.run_fixture(
++            [xml("fixture.search", query="mua violet emerald amber"), "Finished"],
++            recover_empty_search=True,
++        )
++        self.assertEqual(len(pred["tool_calls"]), 3)
++        messages = backend.messages[1]
++        self.assertEqual([m["role"] for m in messages[-6:]], ["assistant", "tool"] * 3)
++        self.assertEqual(messages[-2]["tool_calls"][0]["function"], call(query=""))
++        self.assertEqual(json.loads(messages[-1]["content"]), {"ok": True, "items": []})
++        self.assertEqual(
++            len(
++                [
++                    r
++                    for r in trace["trace"]
++                    if r.get("controller_recovery") and r.get("executed")
++                ]
++            ),
++            2,
++        )
++
++    def test_recorded_backend_uses_f4_json_tool_protocol(self):
++        action = call(query="mua violet emerald amber")
++        text = "<tool_call>" + json.dumps(action) + "</tool_call>"
++        backend = RecordedBackend(
++            [{"step": 0, "model_output": text}],
++            '<tool_call> {"name": name, "arguments": arguments} </tool_call>',
++        )
++        env = FixtureEnv(self.catalog, lambda n, a: {"ok": True, "items": []})
++        prediction, _ = run_agent(self.sample, self.catalog, env, backend)
++        self.assertEqual(prediction["tool_calls"], [action])
++
++    def test_recovery_stops_after_nonempty_result(self):
++        def response(name, args):
++            return {
++                "ok": True,
++                "items": ["synthetic-hit"] if args["query"] == "violet emerald" else [],
++            }
++
++        pred, _, _ = self.run_fixture(
++            [xml("fixture.search", query="mua violet emerald amber"), "Finished"],
++            response,
++            recover_empty_search=True,
++        )
++        self.assertEqual(len(pred["tool_calls"]), 2)
++
++    def test_sample_limit_and_call_budget(self):
++        replies = [
++            xml("fixture.search", query="mua violet emerald amber"),
++            xml("fixture.search", query="mua violet emerald amber"),
++            "Finished",
++        ]
++        pred, _, _ = self.run_fixture(replies, recover_empty_search=True)
++        self.assertEqual(len(pred["tool_calls"]), 5)
++        pred, _, _ = self.run_fixture(replies, recover_empty_search=True, max_calls=2)
++        self.assertEqual(len(pred["tool_calls"]), 2)
++        pred, _, _ = self.run_fixture(
++            replies[:1] + ["Finished"], recover_empty_search=True, max_recovery_calls=1
++        )
++        self.assertEqual(len(pred["tool_calls"]), 2)
++
++    def test_deadline_reserve_blocks_recovery(self):
++        pred, trace, _ = self.run_fixture(
++            [xml("fixture.search", query="mua violet emerald amber")],
++            recover_empty_search=True,
++            timeout=10,
++            max_steps=1,
++            min_generation_seconds=10,
++        )
++        self.assertEqual(len(pred["tool_calls"]), 1)
++        self.assertTrue(
++            any(r.get("not_executed") == "recovery deadline" for r in trace["trace"])
++        )
++
++    def test_required_travel_date_is_not_bypassed(self):
++        name = "flights.search"
++        self.catalog = {
++            name: tool(
++                name,
++                {k: {"type": "string"} for k in ("origin", "destination", "date")},
++                ["origin", "destination", "date"],
++            )
++        }
++        self.sample["context"]["installed_apps"] = {"flights": {"tools": [name]}}
++        pred, trace, _ = self.run_fixture(
++            [
++                xml(
++                    name, origin="fixture-a", destination="fixture-b", date="2032-03-10"
++                ),
++                "Finished",
++            ],
++            recover_empty_search=True,
++        )
++        self.assertEqual(len(pred["tool_calls"]), 1)
++        self.assertTrue(any(r.get("not_executed") == "schema" for r in trace["trace"]))
++
++    def test_required_empty_text_is_not_bypassed(self):
++        self.catalog["fixture.search"]["parameters"]["required"] = ["query"]
++        pred, trace, _ = self.run_fixture(
++            [xml("fixture.search", query="violet"), "Finished"],
++            recover_empty_search=True,
++        )
++        self.assertEqual(len(pred["tool_calls"]), 1)
++        self.assertTrue(any(r.get("not_executed") == "schema" for r in trace["trace"]))
++
++    def test_repeated_recovery_is_not_reexecuted(self):
++        pred, trace, _ = self.run_fixture(
++            [
++                xml("fixture.search", query="mua violet emerald amber"),
++                xml("fixture.search", query="xem violet emerald gold"),
++                "Finished",
++            ],
++            recover_empty_search=True,
++            block_repeated_calls=True,
++        )
++        self.assertEqual(len(pred["tool_calls"]), 4)
++        self.assertTrue(
++            any(r.get("not_executed") == "repeated recovery call" for r in trace["trace"])
++        )
++
++    def test_recovery_error_retains_actual_call_journal(self):
++        def response(name, args):
++            if args["query"] == "":
++                raise RuntimeError("synthetic failure")
++            return {"ok": True, "items": []}
++
++        pred, trace, _ = self.run_fixture(
++            [xml("fixture.search", query="violet")], response, recover_empty_search=True
++        )
++        self.assertEqual(len(pred["tool_calls"]), 2)
++        self.assertEqual(trace["stop_reason"], "tool_error")
++        self.assertIs(trace["trace"][-1]["controller_recovery"]["fired"], True)
++
++    def test_dates_timezone_leap_day_weekend_and_missing_clock(self):
++        sample = {
++            "context": {
++                "current_time": "2032-02-28T20:00:00Z",
++                "timezone": "Asia/Ho_Chi_Minh",
++            }
++        }
++        facts = json.loads(render_date_table(sample).split("\n")[-1])
++        self.assertIn("2032-02-29", facts["hôm nay"])
++        self.assertIn("2032-03-01", facts["ngày mai"])
++        self.assertEqual(len(facts["14 ngày tới"]), 14)
++        self.assertEqual(len(facts["tuần này"]), 7)
++        self.assertEqual(len(facts["cuối tuần này"]), 2)
++        for context in [
++            None,
++            {},
++            {"current_time": "2032-02-29", "timezone": "UTC"},
++            {"current_time": "2032-02-29T12:00:00Z", "timezone": "Invalid/Fixture"},
++        ]:
++            self.assertEqual(render_date_table({"context": context}), "")
++
++    def test_date_table_is_always_in_system_when_clock_exists(self):
++        self.sample["context"].update(
++            current_time="2032-03-01T12:00:00Z", timezone="UTC"
++        )
++        off, on = (
++            build_messages(self.sample),
++            build_messages(self.sample, date_table=True),
++        )
++        self.assertIn(render_date_table(self.sample), on[0]["content"])
++        self.assertEqual(off[1:], on[1:])
++
++    def test_translation_note_only_for_known_language_mismatch(self):
++        for text, source, target, expected in [
++            ("Tôi cần dữ liệu giả lập", None, "en", True),
++            ("this is synthetic", None, "vi", True),
++            ("fixture", "en", "vi", True),
++            ("fixture", None, "fr", False),
++            ("this is synthetic", "en", "en", False),
++        ]:
++            action = call(
++                "translator.translate", text=text, to_lang=target, from_lang=source
++            )
++            result = {"ok": True, "translation": text}
++            self.assertEqual(bool(untranslated_note(action, result)), expected)
++            self.assertFalse(
++                untranslated_note(action, {"ok": True, "translation": "different"})
++            )
++
++    def test_note_appended_to_tool_message_without_changing_result(self):
++        name = "translator.translate"
++        self.catalog = {
++            name: tool(
++                name, {k: {"type": "string"} for k in ("text", "to_lang", "from_lang")}
++            )
++        }
++        self.sample["context"]["installed_apps"] = {"translator": {"tools": [name]}}
++        response = lambda n, a: {"ok": True, "translation": a["text"]}
++        _, trace, backend = self.run_fixture(
++            [xml(name, text="synthetic", from_lang="en", to_lang="vi"), "Finished"],
++            response,
++            untranslated_fallback=True,
++        )
++        self.assertTrue(backend.messages[1][-1]["content"].endswith(UNTRANSLATED_NOTE))
++        self.assertEqual(
++            trace["trace"][0]["result"], {"ok": True, "translation": "synthetic"}
++        )
++        self.assertIs(trace["trace"][0]["controller_recovery"]["fired"], False)
++
++    def test_contract_flags_default_off_and_native_only(self):
++        config = runtime_config({})
++        for flag in ("recover_empty_search", "date_table", "untranslated_fallback"):
++            self.assertIs(config[flag], False)
++            self.assertIs(runtime_config({flag: True})[flag], True)
++            with self.assertRaises(ValueError):
++                runtime_config({"controller": "baseline", flag: True})
++        for bad in (0, 4, True, 2.5):
++            with self.assertRaises(ValueError):
++                runtime_config({"max_recovery_calls": bad})
++
++    def test_published_conversation_does_not_alias_action(self):
++        action = call(query="violet")
++        messages = recovery_messages(
++            action, {"ok": True, "items": []}, "fixture-recovery"
++        )
++        action["arguments"]["query"] = "changed"
++        self.assertEqual(
++            messages[0]["tool_calls"][0]["function"]["arguments"]["query"], "violet"
++        )
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,23 @@
+B023 Function definition does not bind loop variable `replies`
+   --> tests/test_v26_release_entrypoint.py:169:54
+    |
+167 |                     "config": selected["controller"],
+168 |                 }, asr=lambda paths: ["synthetic request" for _ in paths],
+169 |                     llm=lambda *args, **kwargs: next(replies))
+    |                                                      ^^^^^^^
+170 |                 env = FixtureEnv(catalog, lambda *_: {"ok": True, "items": []})
+171 |                 sample.sample_environment = lambda *_: env
+    |
+
+B023 Function definition does not bind loop variable `env`
+   --> tests/test_v26_release_entrypoint.py:171:56
+    |
+169 |                     llm=lambda *args, **kwargs: next(replies))
+170 |                 env = FixtureEnv(catalog, lambda *_: {"ok": True, "items": []})
+171 |                 sample.sample_environment = lambda *_: env
+    |                                                        ^^^
+172 |                 result = sample(row, lambda *_: None)
+173 |                 calls = result["prediction"]["tool_calls"]
+    |
+
+Found 2 errors.

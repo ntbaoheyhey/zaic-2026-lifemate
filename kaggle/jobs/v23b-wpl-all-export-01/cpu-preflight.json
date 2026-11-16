@@ -1,0 +1,59 @@
+{
+  "job": "v23b-wpl-all-export-01",
+  "source_job": "v23b-wpl-all-continue-01",
+  "recipe": {
+    "candidate": "W-PL",
+    "epochs": 4,
+    "promoted": true,
+    "revision": "b9136a44b5f2ca664bd0b8f74baecf1715f6eeeb",
+    "screen_cer": 0.05517241379310345,
+    "decision_sha256": "804c2732b7965a80fab23ebbf9c01c62a3541ca99118cb18239cf4f06a1a7a6d",
+    "eligibility": {
+      "repo": "vinai/PhoWhisper-large",
+      "revision": "b9136a44b5f2ca664bd0b8f74baecf1715f6eeeb",
+      "licence": "bsd-3-clause",
+      "release_date": "2023-12-19"
+    }
+  },
+  "selected": {
+    "name": "W-PL",
+    "epoch": 4,
+    "revision": "b9136a44b5f2ca664bd0b8f74baecf1715f6eeeb",
+    "repo": "vinai/PhoWhisper-large",
+    "public_score": 47.54,
+    "adoption_threshold": 46.28,
+    "public_sha256": "99a58c8a97eb46003c799354140c51a60d9a5712f7027f57825e377120e94d2c",
+    "sha256": "7c102e94c534cf6ea083337e42911097a58aa6d20e5f66a9f94a6b8901d31552",
+    "cer": 0.05517241379310345,
+    "licence": "bsd-3-clause",
+    "release_date": "2023-12-19"
+  },
+  "manifest_sha256": "a2a8a8e0bb1db0031ed1b3b9b00432c0a5f4ebc6acc41b17326f0ba026d42981",
+  "public_sanity_manifest_sha256": "9d59ec662ada6a8be0796e44755b617d68234d3e9c319b058260f87fae73c9e2",
+  "training_receipts_sha256": {
+    "identity.json": "096fe11592e09950ecbe7eb6f5f80c90c3592af15405566363b9bb0535397730",
+    "best.json": "123dd4cd2e364ef5676ed508508d17dede632a3553ef2938a3e40f56a9f2c3b6",
+    "complete.json": "38a0e82ca379ece5a2505c6ae8269e8058a6139ce1c03a6163705396bd3cd2ad",
+    "latest/resume.json": "c734edea70d9f9b1ce46bf940d787a5dc5cdfd44d52a211ea84c0a61addbe055",
+    "best/resume.json": "c734edea70d9f9b1ce46bf940d787a5dc5cdfd44d52a211ea84c0a61addbe055"
+  },
+  "source_sha256": {
+    "scripts/v22_asr_export.py": "5b148284505b0079e0dcdfc365137766989f00df6bf4ca8375a9394fc1eb4dfc",
+    "scripts/v22_asr_pair.py": "8a5eb1a93a3b68809481ef6ad319fc8c1600cd115e4a00be7ed5854d021b40ed",
+    "scripts/v22_release_qualify.py": "5c46870c090bf4243c980c4cb704edab91125578bff6494e396454b1014666cd",
+    "scripts/count_model_tensors.py": "b1cdb3082ef9fc5c1d41c5503475d8278f3a3f2a1a446cf2b961ddd3a2a0464f",
+    "scripts/v22_asr_sanity.py": "fd49601b63ab0bacfd51e39bbf1c856665ea3a10a332d4a093760e2671621041",
+    "scripts/v22_release_asr.py": "044116e9ae1d681d625652b9f75af30fe6ca915dc5e7e895c3586a7696613b62",
+    "scripts/v22_asr_resume.py": "d2e65920322765d1cdefb7410b4175a3642c4974d1bf5275ec5d71be5ae5344e",
+    "scripts/v23_asr_wpl_result.py": "56b464d542b4ce0a6e94583ae6197908db45ea66c5f1456b55063e2bee84556d",
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "src/lifemate/asr.py": "236497bcb9345def73412c5b12eb1a8153dc0b44c33b23faa5c848443356a6a1",
+    "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be"
+  },
+  "public_audio_training": false,
+  "status": "CPU_READY_REAL_TRAINING_VERIFIED",
+  "notebook_sha256": "bf06dbdac6afe89820009b9569e1b3e9c01104635f2c055f9e30f5eb83fb4a7f",
+  "training_result_sha256": "a557c62d33e8365f72f12dc08e9851b95b16c4c920c9e066a5879c665d572df4"
+}

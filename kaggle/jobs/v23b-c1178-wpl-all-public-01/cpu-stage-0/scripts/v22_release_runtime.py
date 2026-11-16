@@ -1,0 +1,327 @@
+"""Offline release execution with parent-owned ToolEnv and durable sample outcomes."""
+
+from __future__ import annotations
+
+import copy
+import fcntl
+import json
+import math
+import multiprocessing
+import signal
+import time
+from pathlib import Path
+
+from submission_runtime import HardWatchdog
+
+from lifemate.run_io import atomic_bytes, atomic_json
+
+
+class SampleDeadline(BaseException):
+    """A deadline must also interrupt a blocking, supplied Python tool."""
+
+
+class RemoteEnvironment:
+    """Expose only ToolEnv's public operations to the model process."""
+
+    def __init__(self, connection):
+        self.connection = connection
+
+    def request(self, operation, *args):
+        self.connection.send({"environment": operation, "args": args})
+        reply = self.connection.recv()
+        if "error" in reply:
+            raise RuntimeError("Environment operation failed: " + reply["error"])
+        return reply["value"]
+
+    def call(self, name, arguments=None):
+        return self.request("call", name, arguments)
+
+    def validate(self, *args):
+        return self.request("validate", *args)
+
+    def get_tool_calls(self):
+        return self.request("get_tool_calls")
+
+    def get_state_hash(self):
+        return self.request("get_state_hash")
+
+
+def model_worker(connection, factory, settings):
+    try:
+        started = time.monotonic()
+        handler = factory(settings)
+        # The official environment is constructed exactly once, in the parent.
+        # The model/controller sees only public tool responses through this proxy.
+        handler.sample_environment = lambda *_: RemoteEnvironment(connection)
+        connection.send({"ready": True, "load_seconds": time.monotonic() - started})
+        while True:
+            row = connection.recv()
+            try:
+                result = handler(row, lambda _: None)
+            except Exception as error:  # noqa: BLE001 -- isolated model boundary
+                result = {"error_type": type(error).__name__}
+            connection.send({"result": result})
+    except (EOFError, BrokenPipeError):
+        pass
+    except Exception as error:  # noqa: BLE001 -- report startup type without input data
+        try:
+            connection.send({"ready": False, "error_type": type(error).__name__})
+        except (EOFError, BrokenPipeError):
+            pass
+    finally:
+        connection.close()
+
+
+class ReleaseWatchdog(HardWatchdog):
+    """Kill model work at 30s while retaining real tool calls and the real state.
+
+    A POSIX deadline also interrupts parent-side Python ToolEnv calls. The
+    supplied runtime is local and deterministic; inference cannot call a network
+    service. A final snapshot is taken from that same environment after a kill,
+    including a partially executed call if its execution was interrupted.
+    """
+
+    def __init__(
+        self,
+        factory,
+        settings,
+        environment_factory,
+        *,
+        seconds=30,
+        startup=1200,
+        cpu_smoke=False,
+    ):
+        if not math.isfinite(seconds) or seconds <= 0:
+            raise ValueError("Require a finite positive watchdog")
+        if seconds > 30 and not cpu_smoke:
+            raise ValueError("Production watchdog cannot exceed 30 seconds")
+        super().__init__(factory, settings, seconds=min(seconds, 30), startup=startup)
+        self.seconds = seconds
+        self.environment_factory = environment_factory
+
+    def start(self):
+        if self.process is not None:
+            return
+        context = multiprocessing.get_context("spawn")
+        self.connection, child = context.Pipe()
+        self.process = context.Process(
+            target=model_worker, args=(child, self.factory, self.settings), daemon=True
+        )
+        self.process.start()
+        child.close()
+        try:
+            if not self.connection.poll(self.startup):
+                raise RuntimeError("Release model startup exceeded its budget")
+            ready = self.connection.recv()
+            if ready.get("ready") is not True:
+                raise RuntimeError(
+                    "Release model startup failed: "
+                    + ready.get("error_type", "unknown")
+                )
+            self.load_seconds.append(ready["load_seconds"])
+        except BaseException:
+            self.close()
+            raise
+
+    def run(self, row, directory):
+        directory = Path(directory)
+        if directory.exists():
+            raise FileExistsError("Never repeat a durable sample attempt")
+        self.start()
+        directory.mkdir(parents=True)
+        atomic_json(directory / "input.json", row)
+        started = time.monotonic()
+        env, result, reason = None, None, None
+
+        def expired(*_):
+            raise SampleDeadline()
+
+        def snapshot(pending=False):
+            value = {
+                "id": row["id"],
+                "tool_calls": env.get_tool_calls(),
+                "state_hash": env.get_state_hash(),
+            }
+            atomic_json(
+                directory / "environment.json",
+                {"prediction": value, "pending": pending},
+            )
+            return value
+
+        previous = signal.signal(signal.SIGALRM, expired)
+        previous_timer = signal.setitimer(signal.ITIMER_REAL, self.seconds)
+        try:
+            env = self.environment_factory(row["id"])
+            snapshot()
+            self.connection.send(row)
+            while True:
+                if not self.connection.poll(
+                    max(0, self.seconds - (time.monotonic() - started))
+                ):
+                    raise SampleDeadline()
+                message = self.connection.recv()
+                if "result" in message:
+                    result = message["result"]
+                    if "error_type" in result:
+                        reason = "worker_error"
+                    break
+                operation = message.get("environment")
+                if operation not in {
+                    "call",
+                    "validate",
+                    "get_tool_calls",
+                    "get_state_hash",
+                }:
+                    raise ValueError("Unsupported environment RPC")
+                if operation == "call":
+                    snapshot(pending=True)
+                try:
+                    value = getattr(env, operation)(*message["args"])
+                    reply = {"value": value}
+                except Exception as error:  # noqa: BLE001 -- public tool RPC boundary
+                    reply = {"error": type(error).__name__}
+                if operation == "call":
+                    snapshot()
+                self.connection.send(reply)
+        except SampleDeadline:
+            reason = "hard_timeout"
+        except (EOFError, BrokenPipeError, OSError):
+            reason = "worker_exit"
+        except BaseException:
+            self.close()
+            raise
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
+            if previous_timer[0]:
+                signal.setitimer(signal.ITIMER_REAL, *previous_timer)
+        if reason:
+            self.close()
+        if env is None:
+            raise RuntimeError(
+                "ToolEnv did not initialize; no state hash can be invented"
+            )
+        prediction = snapshot()
+        if not prediction["state_hash"]:
+            raise ValueError("Official ToolEnv returned an empty state hash")
+        trace = copy.deepcopy((result or {}).get("trace", {}))
+        trace.update(
+            id=row["id"],
+            elapsed_seconds=time.monotonic() - started,
+            watchdog_seconds=self.seconds,
+            watchdog_kind="spawn-process-sigkill",
+            watchdog_fired=reason == "hard_timeout",
+            state_hash_known=True,
+            actual_calls_complete=True,
+            pending_tool_call=None,
+            tool_completion_known=True,
+            environment_owner="parent",
+        )
+        if reason:
+            trace.update(
+                stop_reason=reason,
+                timed_out=reason == "hard_timeout",
+                execution_error=reason != "hard_timeout",
+            )
+        outcome = {"prediction": prediction, "trace": trace}
+        atomic_json(directory / "outcome.json", outcome)
+        return outcome
+
+
+class ReleaseStore:
+    """Atomic completed lines; durable outcomes are the recovery authority.
+
+    Reconstruct an output after an interrupted write without executing any
+    completed sample again. An unfinished sample is preserved for diagnosis and
+    is never silently replayed against a fresh environment.
+    """
+
+    def __init__(self, output, metadata, rows, *, include_time=False):
+        self.output = Path(output)
+        self.meta_path = self.output.with_suffix(".run.json")
+        self.attempts = self.output.with_suffix(".watchdog")
+        self.metadata = dict(metadata)
+        self.include_time = include_time
+        if include_time:
+            self.metadata["output_time_unit"] = "milliseconds"
+        self.rows = rows
+        self.completed = []
+        self.outcomes = []
+
+    def __enter__(self):
+        self.output.parent.mkdir(parents=True, exist_ok=True)
+        self.lock = self.output.with_suffix(".lock").open("a")
+        try:
+            fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if self.meta_path.exists():
+                if json.loads(self.meta_path.read_text()) != self.metadata:
+                    raise ValueError("Resume input, selection or release changed")
+            else:
+                if self.output.exists() or self.attempts.exists():
+                    raise ValueError("Orphan release output lacks provenance")
+                atomic_json(self.meta_path, self.metadata)
+            self.attempts.mkdir(exist_ok=True)
+            for index, row in enumerate(self.rows):
+                directory = self.attempts / f"{index:06d}"
+                if not directory.exists():
+                    break
+                if json.loads((directory / "input.json").read_text()) != row:
+                    raise ValueError("Durable attempt input changed")
+                outcome = directory / "outcome.json"
+                if not outcome.exists():
+                    # Preserve all completed rows even when the current attempt
+                    # cannot be recovered without guessing its tool effects.
+                    self.flush()
+                    raise ValueError("Unfinished sample preserved; never replay tools")
+                self.accept(json.loads(outcome.read_text()))
+            self.flush()
+            return self
+        except BaseException:
+            self.lock.close()
+            raise
+
+    def accept(self, outcome):
+        expected = self.rows[len(self.completed)]["id"]
+        pred, trace = outcome["prediction"], outcome["trace"]
+        if pred.get("id") != expected or trace.get("id") != expected:
+            raise ValueError("Completed results must be an ordered input prefix")
+        if set(pred) != {"id", "tool_calls", "state_hash"} or not pred["state_hash"]:
+            raise ValueError("Completed output lacks official state or fields")
+        if self.include_time:
+            seconds = trace.get("elapsed_seconds")
+            if (
+                not isinstance(seconds, (int, float))
+                or isinstance(seconds, bool)
+                or not math.isfinite(seconds)
+                or seconds < 0
+            ):
+                raise ValueError("Notebook output requires observed sample time")
+        self.completed.append(expected)
+        self.outcomes.append(outcome)
+
+    def flush(self):
+        for key, path in (
+            ("prediction", self.output),
+            ("trace", self.output.with_suffix(".traces.jsonl")),
+        ):
+            records = [r[key] for r in self.outcomes]
+            if key == "prediction" and self.include_time:
+                records = [
+                    {
+                        **r["prediction"],
+                        "time": int(r["trace"]["elapsed_seconds"] * 1000),
+                    }
+                    for r in self.outcomes
+                ]
+            payload = "".join(
+                json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n"
+                for row in records
+            ).encode()
+            atomic_bytes(path, payload)
+
+    def append(self, outcome):
+        self.accept(outcome)
+        self.flush()
+
+    def __exit__(self, *_):
+        self.lock.close()

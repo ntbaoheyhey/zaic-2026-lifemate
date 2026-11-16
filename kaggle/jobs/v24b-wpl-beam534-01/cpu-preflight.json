@@ -1,0 +1,2713 @@
+{
+  "job": "v24b-wpl-beam534-01",
+  "heldout": true,
+  "training_clips": 4502,
+  "beams": [
+    1,
+    5
+  ],
+  "wall_seconds": 1800,
+  "physical_gpu_hour_cap": 1,
+  "allocation_basis": "one process/one visible GPU;30-minute wall cap also bounds two allocated T4s to1GPUh",
+  "model_sha256": "7c102e94c534cf6ea083337e42911097a58aa6d20e5f66a9f94a6b8901d31552",
+  "model_files_sha256": {
+    "config.json": "1abcc866a26e7c8621028e2226e56ecb8ad5cfcf63fd128b399de157971fdba9",
+    "generation_config.json": "4c4938cfb1d7cab7f8c128061cee952fd87fe1198d4fa58f8429aaf886ad5d61",
+    "model.safetensors": "7c102e94c534cf6ea083337e42911097a58aa6d20e5f66a9f94a6b8901d31552",
+    "processor_config.json": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68",
+    "tokenizer.json": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a",
+    "tokenizer_config.json": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749"
+  },
+  "model_kernel": "vyonle/zaic26-v23b-wpl-export-01",
+  "selection": [
+    {
+      "clip": "audio/train_0005/train_0005.wav",
+      "source_id": "train_0005",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0011/train_0011.wav",
+      "source_id": "train_0011",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0034/train_0034.wav",
+      "source_id": "train_0034",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0055/train_0055.wav",
+      "source_id": "train_0055",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0069/train_0069_u1.wav",
+      "source_id": "train_0069",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0069/train_0069_u2.wav",
+      "source_id": "train_0069",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0069/train_0069_u3.wav",
+      "source_id": "train_0069",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0069/train_0069_u4.wav",
+      "source_id": "train_0069",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0069/train_0069_u5.wav",
+      "source_id": "train_0069",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_0069/train_0069.wav",
+      "source_id": "train_0069",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0083/train_0083.wav",
+      "source_id": "train_0083",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0087/train_0087_u1.wav",
+      "source_id": "train_0087",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0087/train_0087_u2.wav",
+      "source_id": "train_0087",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0087/train_0087_u3.wav",
+      "source_id": "train_0087",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0087/train_0087_u4.wav",
+      "source_id": "train_0087",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0087/train_0087_u5.wav",
+      "source_id": "train_0087",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_0087/train_0087.wav",
+      "source_id": "train_0087",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0091/train_0091_u1.wav",
+      "source_id": "train_0091",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0091/train_0091_u2.wav",
+      "source_id": "train_0091",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0091/train_0091_u3.wav",
+      "source_id": "train_0091",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0091/train_0091.wav",
+      "source_id": "train_0091",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0108/train_0108_u1.wav",
+      "source_id": "train_0108",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0108/train_0108_u2.wav",
+      "source_id": "train_0108",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0108/train_0108_u3.wav",
+      "source_id": "train_0108",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0108/train_0108_u4.wav",
+      "source_id": "train_0108",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0108/train_0108.wav",
+      "source_id": "train_0108",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0109/train_0109_u1.wav",
+      "source_id": "train_0109",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0109/train_0109_u2.wav",
+      "source_id": "train_0109",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0109/train_0109.wav",
+      "source_id": "train_0109",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0117/train_0117_u1.wav",
+      "source_id": "train_0117",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0117/train_0117_u2.wav",
+      "source_id": "train_0117",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0117/train_0117_u3.wav",
+      "source_id": "train_0117",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0117/train_0117.wav",
+      "source_id": "train_0117",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0126/train_0126_u1.wav",
+      "source_id": "train_0126",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0126/train_0126_u2.wav",
+      "source_id": "train_0126",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0126/train_0126.wav",
+      "source_id": "train_0126",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0129/train_0129.wav",
+      "source_id": "train_0129",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0156/train_0156_u1.wav",
+      "source_id": "train_0156",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0156/train_0156_u2.wav",
+      "source_id": "train_0156",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0156/train_0156_u3.wav",
+      "source_id": "train_0156",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0156/train_0156_u4.wav",
+      "source_id": "train_0156",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0156/train_0156_u5.wav",
+      "source_id": "train_0156",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_0156/train_0156.wav",
+      "source_id": "train_0156",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0184/train_0184_u1.wav",
+      "source_id": "train_0184",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0184/train_0184_u2.wav",
+      "source_id": "train_0184",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0184/train_0184_u3.wav",
+      "source_id": "train_0184",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0184/train_0184_u4.wav",
+      "source_id": "train_0184",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0184/train_0184_u5.wav",
+      "source_id": "train_0184",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_0184/train_0184.wav",
+      "source_id": "train_0184",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0187/train_0187_u1.wav",
+      "source_id": "train_0187",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0187/train_0187_u2.wav",
+      "source_id": "train_0187",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0187/train_0187.wav",
+      "source_id": "train_0187",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0201/train_0201_u1.wav",
+      "source_id": "train_0201",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0201/train_0201_u2.wav",
+      "source_id": "train_0201",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0201/train_0201_u3.wav",
+      "source_id": "train_0201",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0201/train_0201.wav",
+      "source_id": "train_0201",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0229/train_0229.wav",
+      "source_id": "train_0229",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0235/train_0235_u1.wav",
+      "source_id": "train_0235",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0235/train_0235_u2.wav",
+      "source_id": "train_0235",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0235/train_0235_u3.wav",
+      "source_id": "train_0235",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0235/train_0235.wav",
+      "source_id": "train_0235",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0237/train_0237_u1.wav",
+      "source_id": "train_0237",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0237/train_0237_u2.wav",
+      "source_id": "train_0237",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0237/train_0237_u3.wav",
+      "source_id": "train_0237",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0237/train_0237_u4.wav",
+      "source_id": "train_0237",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0237/train_0237_u5.wav",
+      "source_id": "train_0237",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_0237/train_0237.wav",
+      "source_id": "train_0237",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0242/train_0242.wav",
+      "source_id": "train_0242",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0250/train_0250.wav",
+      "source_id": "train_0250",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0254/train_0254_u1.wav",
+      "source_id": "train_0254",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0254/train_0254_u2.wav",
+      "source_id": "train_0254",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0254/train_0254_u3.wav",
+      "source_id": "train_0254",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0254/train_0254_u4.wav",
+      "source_id": "train_0254",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0254/train_0254_u5.wav",
+      "source_id": "train_0254",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_0254/train_0254_u6.wav",
+      "source_id": "train_0254",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_0254/train_0254.wav",
+      "source_id": "train_0254",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0259/train_0259_u1.wav",
+      "source_id": "train_0259",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0259/train_0259_u2.wav",
+      "source_id": "train_0259",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0259/train_0259_u3.wav",
+      "source_id": "train_0259",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0259/train_0259_u4.wav",
+      "source_id": "train_0259",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0259/train_0259_u5.wav",
+      "source_id": "train_0259",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_0259/train_0259.wav",
+      "source_id": "train_0259",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0260/train_0260_u1.wav",
+      "source_id": "train_0260",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0260/train_0260_u2.wav",
+      "source_id": "train_0260",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0260/train_0260_u3.wav",
+      "source_id": "train_0260",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0260/train_0260_u4.wav",
+      "source_id": "train_0260",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0260/train_0260_u5.wav",
+      "source_id": "train_0260",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_0260/train_0260.wav",
+      "source_id": "train_0260",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0273/train_0273_u1.wav",
+      "source_id": "train_0273",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0273/train_0273_u2.wav",
+      "source_id": "train_0273",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0273/train_0273_u3.wav",
+      "source_id": "train_0273",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0273/train_0273_u4.wav",
+      "source_id": "train_0273",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0273/train_0273.wav",
+      "source_id": "train_0273",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0274/train_0274_u1.wav",
+      "source_id": "train_0274",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0274/train_0274_u2.wav",
+      "source_id": "train_0274",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0274/train_0274_u3.wav",
+      "source_id": "train_0274",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0274/train_0274_u4.wav",
+      "source_id": "train_0274",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0274/train_0274.wav",
+      "source_id": "train_0274",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0283/train_0283.wav",
+      "source_id": "train_0283",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0294/train_0294_u1.wav",
+      "source_id": "train_0294",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0294/train_0294_u2.wav",
+      "source_id": "train_0294",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0294/train_0294.wav",
+      "source_id": "train_0294",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0311/train_0311_u1.wav",
+      "source_id": "train_0311",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0311/train_0311_u2.wav",
+      "source_id": "train_0311",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0311/train_0311_u3.wav",
+      "source_id": "train_0311",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0311/train_0311.wav",
+      "source_id": "train_0311",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0316/train_0316_u1.wav",
+      "source_id": "train_0316",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0316/train_0316_u2.wav",
+      "source_id": "train_0316",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0316/train_0316_u3.wav",
+      "source_id": "train_0316",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0316/train_0316_u4.wav",
+      "source_id": "train_0316",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0316/train_0316_u5.wav",
+      "source_id": "train_0316",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_0316/train_0316.wav",
+      "source_id": "train_0316",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0332/train_0332_u1.wav",
+      "source_id": "train_0332",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0332/train_0332_u2.wav",
+      "source_id": "train_0332",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0332/train_0332.wav",
+      "source_id": "train_0332",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0334/train_0334_u1.wav",
+      "source_id": "train_0334",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0334/train_0334_u2.wav",
+      "source_id": "train_0334",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0334/train_0334_u3.wav",
+      "source_id": "train_0334",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0334/train_0334.wav",
+      "source_id": "train_0334",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0372/train_0372.wav",
+      "source_id": "train_0372",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0394/train_0394_u1.wav",
+      "source_id": "train_0394",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0394/train_0394_u2.wav",
+      "source_id": "train_0394",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0394/train_0394_u3.wav",
+      "source_id": "train_0394",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0394/train_0394_u4.wav",
+      "source_id": "train_0394",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_0394/train_0394.wav",
+      "source_id": "train_0394",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0403/train_0403_u1.wav",
+      "source_id": "train_0403",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0403/train_0403_u2.wav",
+      "source_id": "train_0403",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0403/train_0403_u3.wav",
+      "source_id": "train_0403",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0403/train_0403.wav",
+      "source_id": "train_0403",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0404/train_0404.wav",
+      "source_id": "train_0404",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0415/train_0415.wav",
+      "source_id": "train_0415",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0447/train_0447.wav",
+      "source_id": "train_0447",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0461/train_0461.wav",
+      "source_id": "train_0461",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0479/train_0479_u1.wav",
+      "source_id": "train_0479",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0479/train_0479_u2.wav",
+      "source_id": "train_0479",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0479/train_0479.wav",
+      "source_id": "train_0479",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0481/train_0481_u1.wav",
+      "source_id": "train_0481",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0481/train_0481_u2.wav",
+      "source_id": "train_0481",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0481/train_0481.wav",
+      "source_id": "train_0481",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0482/train_0482_u1.wav",
+      "source_id": "train_0482",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0482/train_0482_u2.wav",
+      "source_id": "train_0482",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0482/train_0482.wav",
+      "source_id": "train_0482",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0496/train_0496.wav",
+      "source_id": "train_0496",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0572/train_0572.wav",
+      "source_id": "train_0572",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0573/train_0573.wav",
+      "source_id": "train_0573",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0589/train_0589_u1.wav",
+      "source_id": "train_0589",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0589/train_0589.wav",
+      "source_id": "train_0589",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0599/train_0599_u1.wav",
+      "source_id": "train_0599",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0599/train_0599.wav",
+      "source_id": "train_0599",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0609/train_0609.wav",
+      "source_id": "train_0609",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0628/train_0628_u1.wav",
+      "source_id": "train_0628",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0628/train_0628_u2.wav",
+      "source_id": "train_0628",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0628/train_0628.wav",
+      "source_id": "train_0628",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0635/train_0635_u1.wav",
+      "source_id": "train_0635",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0635/train_0635.wav",
+      "source_id": "train_0635",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0636/train_0636_u1.wav",
+      "source_id": "train_0636",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0636/train_0636.wav",
+      "source_id": "train_0636",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0664/train_0664.wav",
+      "source_id": "train_0664",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0666/train_0666_u1.wav",
+      "source_id": "train_0666",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0666/train_0666_u2.wav",
+      "source_id": "train_0666",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0666/train_0666.wav",
+      "source_id": "train_0666",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0677/train_0677_u1.wav",
+      "source_id": "train_0677",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0677/train_0677.wav",
+      "source_id": "train_0677",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0725/train_0725_u1.wav",
+      "source_id": "train_0725",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0725/train_0725.wav",
+      "source_id": "train_0725",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0728/train_0728_u1.wav",
+      "source_id": "train_0728",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0728/train_0728.wav",
+      "source_id": "train_0728",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0730/train_0730_u1.wav",
+      "source_id": "train_0730",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0730/train_0730.wav",
+      "source_id": "train_0730",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0753/train_0753_u1.wav",
+      "source_id": "train_0753",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0753/train_0753_u2.wav",
+      "source_id": "train_0753",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0753/train_0753.wav",
+      "source_id": "train_0753",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0793/train_0793_u1.wav",
+      "source_id": "train_0793",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0793/train_0793_u2.wav",
+      "source_id": "train_0793",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0793/train_0793.wav",
+      "source_id": "train_0793",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0796/train_0796_u1.wav",
+      "source_id": "train_0796",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0796/train_0796.wav",
+      "source_id": "train_0796",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0805/train_0805.wav",
+      "source_id": "train_0805",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0815/train_0815_u1.wav",
+      "source_id": "train_0815",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0815/train_0815_u2.wav",
+      "source_id": "train_0815",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0815/train_0815.wav",
+      "source_id": "train_0815",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0816/train_0816_u1.wav",
+      "source_id": "train_0816",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0816/train_0816.wav",
+      "source_id": "train_0816",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0843/train_0843_u1.wav",
+      "source_id": "train_0843",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0843/train_0843.wav",
+      "source_id": "train_0843",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0855/train_0855_u1.wav",
+      "source_id": "train_0855",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0855/train_0855_u2.wav",
+      "source_id": "train_0855",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0855/train_0855_u3.wav",
+      "source_id": "train_0855",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_0855/train_0855.wav",
+      "source_id": "train_0855",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0897/train_0897_u1.wav",
+      "source_id": "train_0897",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0897/train_0897.wav",
+      "source_id": "train_0897",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0926/train_0926.wav",
+      "source_id": "train_0926",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0940/train_0940.wav",
+      "source_id": "train_0940",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0945/train_0945.wav",
+      "source_id": "train_0945",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0948/train_0948_u1.wav",
+      "source_id": "train_0948",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0948/train_0948_u2.wav",
+      "source_id": "train_0948",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0948/train_0948.wav",
+      "source_id": "train_0948",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0966/train_0966_u1.wav",
+      "source_id": "train_0966",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0966/train_0966.wav",
+      "source_id": "train_0966",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0973/train_0973_u1.wav",
+      "source_id": "train_0973",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0973/train_0973_u2.wav",
+      "source_id": "train_0973",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0973/train_0973.wav",
+      "source_id": "train_0973",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0979/train_0979_u1.wav",
+      "source_id": "train_0979",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0979/train_0979_u2.wav",
+      "source_id": "train_0979",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0979/train_0979.wav",
+      "source_id": "train_0979",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_0986/train_0986_u1.wav",
+      "source_id": "train_0986",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_0986/train_0986_u2.wav",
+      "source_id": "train_0986",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_0986/train_0986.wav",
+      "source_id": "train_0986",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1017/train_1017_u1.wav",
+      "source_id": "train_1017",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1017/train_1017.wav",
+      "source_id": "train_1017",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1024/train_1024_u1.wav",
+      "source_id": "train_1024",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1024/train_1024_u2.wav",
+      "source_id": "train_1024",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1024/train_1024.wav",
+      "source_id": "train_1024",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1030/train_1030.wav",
+      "source_id": "train_1030",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1040/train_1040_u1.wav",
+      "source_id": "train_1040",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1040/train_1040.wav",
+      "source_id": "train_1040",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1054/train_1054.wav",
+      "source_id": "train_1054",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1055/train_1055_u1.wav",
+      "source_id": "train_1055",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1055/train_1055.wav",
+      "source_id": "train_1055",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1066/train_1066_u1.wav",
+      "source_id": "train_1066",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1066/train_1066_u2.wav",
+      "source_id": "train_1066",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1066/train_1066.wav",
+      "source_id": "train_1066",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1071/train_1071.wav",
+      "source_id": "train_1071",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1083/train_1083.wav",
+      "source_id": "train_1083",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1084/train_1084_u1.wav",
+      "source_id": "train_1084",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1084/train_1084_u2.wav",
+      "source_id": "train_1084",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1084/train_1084.wav",
+      "source_id": "train_1084",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1085/train_1085.wav",
+      "source_id": "train_1085",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1093/train_1093_u1.wav",
+      "source_id": "train_1093",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1093/train_1093.wav",
+      "source_id": "train_1093",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1104/train_1104_u1.wav",
+      "source_id": "train_1104",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1104/train_1104_u2.wav",
+      "source_id": "train_1104",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1104/train_1104_u3.wav",
+      "source_id": "train_1104",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1104/train_1104.wav",
+      "source_id": "train_1104",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1106/train_1106.wav",
+      "source_id": "train_1106",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1114/train_1114.wav",
+      "source_id": "train_1114",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1119/train_1119_u1.wav",
+      "source_id": "train_1119",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1119/train_1119_u2.wav",
+      "source_id": "train_1119",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1119/train_1119_u3.wav",
+      "source_id": "train_1119",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1119/train_1119.wav",
+      "source_id": "train_1119",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1125/train_1125.wav",
+      "source_id": "train_1125",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1128/train_1128_u1.wav",
+      "source_id": "train_1128",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1128/train_1128_u2.wav",
+      "source_id": "train_1128",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1128/train_1128_u3.wav",
+      "source_id": "train_1128",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1128/train_1128.wav",
+      "source_id": "train_1128",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1131/train_1131_u1.wav",
+      "source_id": "train_1131",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1131/train_1131_u2.wav",
+      "source_id": "train_1131",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1131/train_1131_u3.wav",
+      "source_id": "train_1131",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1131/train_1131_u4.wav",
+      "source_id": "train_1131",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1131/train_1131.wav",
+      "source_id": "train_1131",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1143/train_1143.wav",
+      "source_id": "train_1143",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1153/train_1153_u1.wav",
+      "source_id": "train_1153",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1153/train_1153_u2.wav",
+      "source_id": "train_1153",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1153/train_1153_u3.wav",
+      "source_id": "train_1153",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1153/train_1153_u4.wav",
+      "source_id": "train_1153",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1153/train_1153.wav",
+      "source_id": "train_1153",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1158/train_1158_u1.wav",
+      "source_id": "train_1158",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1158/train_1158_u2.wav",
+      "source_id": "train_1158",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1158/train_1158.wav",
+      "source_id": "train_1158",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1168/train_1168.wav",
+      "source_id": "train_1168",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1172/train_1172.wav",
+      "source_id": "train_1172",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1183/train_1183.wav",
+      "source_id": "train_1183",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1212/train_1212_u1.wav",
+      "source_id": "train_1212",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1212/train_1212_u2.wav",
+      "source_id": "train_1212",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1212/train_1212_u3.wav",
+      "source_id": "train_1212",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1212/train_1212_u4.wav",
+      "source_id": "train_1212",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1212/train_1212.wav",
+      "source_id": "train_1212",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1227/train_1227.wav",
+      "source_id": "train_1227",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1237/train_1237_u1.wav",
+      "source_id": "train_1237",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1237/train_1237.wav",
+      "source_id": "train_1237",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1270/train_1270_u1.wav",
+      "source_id": "train_1270",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1270/train_1270_u2.wav",
+      "source_id": "train_1270",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1270/train_1270.wav",
+      "source_id": "train_1270",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1275/train_1275_u1.wav",
+      "source_id": "train_1275",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1275/train_1275_u2.wav",
+      "source_id": "train_1275",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1275/train_1275_u3.wav",
+      "source_id": "train_1275",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1275/train_1275.wav",
+      "source_id": "train_1275",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1291/train_1291_u1.wav",
+      "source_id": "train_1291",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1291/train_1291_u2.wav",
+      "source_id": "train_1291",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1291/train_1291.wav",
+      "source_id": "train_1291",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1296/train_1296_u1.wav",
+      "source_id": "train_1296",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1296/train_1296_u2.wav",
+      "source_id": "train_1296",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1296/train_1296.wav",
+      "source_id": "train_1296",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1311/train_1311_u1.wav",
+      "source_id": "train_1311",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1311/train_1311_u2.wav",
+      "source_id": "train_1311",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1311/train_1311.wav",
+      "source_id": "train_1311",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1315/train_1315_u1.wav",
+      "source_id": "train_1315",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1315/train_1315.wav",
+      "source_id": "train_1315",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1330/train_1330_u1.wav",
+      "source_id": "train_1330",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1330/train_1330_u2.wav",
+      "source_id": "train_1330",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1330/train_1330_u3.wav",
+      "source_id": "train_1330",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1330/train_1330.wav",
+      "source_id": "train_1330",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1338/train_1338_u1.wav",
+      "source_id": "train_1338",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1338/train_1338_u2.wav",
+      "source_id": "train_1338",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1338/train_1338_u3.wav",
+      "source_id": "train_1338",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1338/train_1338.wav",
+      "source_id": "train_1338",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1339/train_1339.wav",
+      "source_id": "train_1339",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1346/train_1346_u1.wav",
+      "source_id": "train_1346",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1346/train_1346_u2.wav",
+      "source_id": "train_1346",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1346/train_1346.wav",
+      "source_id": "train_1346",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1358/train_1358_u1.wav",
+      "source_id": "train_1358",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1358/train_1358_u2.wav",
+      "source_id": "train_1358",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1358/train_1358_u3.wav",
+      "source_id": "train_1358",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1358/train_1358_u4.wav",
+      "source_id": "train_1358",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1358/train_1358.wav",
+      "source_id": "train_1358",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1365/train_1365.wav",
+      "source_id": "train_1365",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1368/train_1368_u1.wav",
+      "source_id": "train_1368",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1368/train_1368_u2.wav",
+      "source_id": "train_1368",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1368/train_1368.wav",
+      "source_id": "train_1368",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1374/train_1374_u1.wav",
+      "source_id": "train_1374",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1374/train_1374_u2.wav",
+      "source_id": "train_1374",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1374/train_1374.wav",
+      "source_id": "train_1374",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1387/train_1387_u1.wav",
+      "source_id": "train_1387",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1387/train_1387_u2.wav",
+      "source_id": "train_1387",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1387/train_1387.wav",
+      "source_id": "train_1387",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1392/train_1392_u1.wav",
+      "source_id": "train_1392",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1392/train_1392_u2.wav",
+      "source_id": "train_1392",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1392/train_1392_u3.wav",
+      "source_id": "train_1392",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1392/train_1392.wav",
+      "source_id": "train_1392",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1436/train_1436.wav",
+      "source_id": "train_1436",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1440/train_1440_u1.wav",
+      "source_id": "train_1440",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1440/train_1440.wav",
+      "source_id": "train_1440",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1442/train_1442_u1.wav",
+      "source_id": "train_1442",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1442/train_1442_u2.wav",
+      "source_id": "train_1442",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1442/train_1442.wav",
+      "source_id": "train_1442",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1449/train_1449_u1.wav",
+      "source_id": "train_1449",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1449/train_1449_u2.wav",
+      "source_id": "train_1449",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1449/train_1449.wav",
+      "source_id": "train_1449",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1478/train_1478.wav",
+      "source_id": "train_1478",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1479/train_1479_u1.wav",
+      "source_id": "train_1479",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1479/train_1479_u2.wav",
+      "source_id": "train_1479",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1479/train_1479.wav",
+      "source_id": "train_1479",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1487/train_1487_u1.wav",
+      "source_id": "train_1487",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1487/train_1487_u2.wav",
+      "source_id": "train_1487",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1487/train_1487_u3.wav",
+      "source_id": "train_1487",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1487/train_1487.wav",
+      "source_id": "train_1487",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1504/train_1504_u1.wav",
+      "source_id": "train_1504",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1504/train_1504_u2.wav",
+      "source_id": "train_1504",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1504/train_1504.wav",
+      "source_id": "train_1504",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1520/train_1520_u1.wav",
+      "source_id": "train_1520",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1520/train_1520_u2.wav",
+      "source_id": "train_1520",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1520/train_1520.wav",
+      "source_id": "train_1520",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1521/train_1521_u1.wav",
+      "source_id": "train_1521",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1521/train_1521.wav",
+      "source_id": "train_1521",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1523/train_1523_u1.wav",
+      "source_id": "train_1523",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1523/train_1523_u2.wav",
+      "source_id": "train_1523",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1523/train_1523_u3.wav",
+      "source_id": "train_1523",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1523/train_1523_u4.wav",
+      "source_id": "train_1523",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1523/train_1523.wav",
+      "source_id": "train_1523",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1527/train_1527_u1.wav",
+      "source_id": "train_1527",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1527/train_1527_u2.wav",
+      "source_id": "train_1527",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1527/train_1527_u3.wav",
+      "source_id": "train_1527",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1527/train_1527.wav",
+      "source_id": "train_1527",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1547/train_1547.wav",
+      "source_id": "train_1547",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1551/train_1551_u1.wav",
+      "source_id": "train_1551",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1551/train_1551_u2.wav",
+      "source_id": "train_1551",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1551/train_1551_u3.wav",
+      "source_id": "train_1551",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1551/train_1551_u4.wav",
+      "source_id": "train_1551",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1551/train_1551_u5.wav",
+      "source_id": "train_1551",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1551/train_1551.wav",
+      "source_id": "train_1551",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1575/train_1575_u1.wav",
+      "source_id": "train_1575",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1575/train_1575_u2.wav",
+      "source_id": "train_1575",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1575/train_1575_u3.wav",
+      "source_id": "train_1575",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1575/train_1575.wav",
+      "source_id": "train_1575",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1582/train_1582_u1.wav",
+      "source_id": "train_1582",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1582/train_1582.wav",
+      "source_id": "train_1582",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1584/train_1584_u1.wav",
+      "source_id": "train_1584",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1584/train_1584_u2.wav",
+      "source_id": "train_1584",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1584/train_1584.wav",
+      "source_id": "train_1584",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1588/train_1588_u1.wav",
+      "source_id": "train_1588",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1588/train_1588_u2.wav",
+      "source_id": "train_1588",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1588/train_1588_u3.wav",
+      "source_id": "train_1588",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1588/train_1588_u4.wav",
+      "source_id": "train_1588",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1588/train_1588.wav",
+      "source_id": "train_1588",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1590/train_1590_u1.wav",
+      "source_id": "train_1590",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1590/train_1590_u2.wav",
+      "source_id": "train_1590",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1590/train_1590.wav",
+      "source_id": "train_1590",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1605/train_1605_u1.wav",
+      "source_id": "train_1605",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1605/train_1605_u2.wav",
+      "source_id": "train_1605",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1605/train_1605_u3.wav",
+      "source_id": "train_1605",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1605/train_1605_u4.wav",
+      "source_id": "train_1605",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1605/train_1605_u5.wav",
+      "source_id": "train_1605",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1605/train_1605_u6.wav",
+      "source_id": "train_1605",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1605/train_1605_u7.wav",
+      "source_id": "train_1605",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1605/train_1605_u8.wav",
+      "source_id": "train_1605",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1605/train_1605_u9.wav",
+      "source_id": "train_1605",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1605/train_1605_u10.wav",
+      "source_id": "train_1605",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1605/train_1605.wav",
+      "source_id": "train_1605",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1610/train_1610_u1.wav",
+      "source_id": "train_1610",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1610/train_1610_u2.wav",
+      "source_id": "train_1610",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1610/train_1610_u3.wav",
+      "source_id": "train_1610",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1610/train_1610_u4.wav",
+      "source_id": "train_1610",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1610/train_1610_u5.wav",
+      "source_id": "train_1610",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1610/train_1610_u6.wav",
+      "source_id": "train_1610",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1610/train_1610_u7.wav",
+      "source_id": "train_1610",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1610/train_1610_u8.wav",
+      "source_id": "train_1610",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1610/train_1610_u9.wav",
+      "source_id": "train_1610",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1610/train_1610.wav",
+      "source_id": "train_1610",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1612/train_1612_u1.wav",
+      "source_id": "train_1612",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1612/train_1612_u2.wav",
+      "source_id": "train_1612",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1612/train_1612_u3.wav",
+      "source_id": "train_1612",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1612/train_1612_u4.wav",
+      "source_id": "train_1612",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1612/train_1612_u5.wav",
+      "source_id": "train_1612",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1612/train_1612_u6.wav",
+      "source_id": "train_1612",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1612/train_1612_u7.wav",
+      "source_id": "train_1612",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1612/train_1612_u8.wav",
+      "source_id": "train_1612",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1612/train_1612_u9.wav",
+      "source_id": "train_1612",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1612/train_1612.wav",
+      "source_id": "train_1612",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1638/train_1638_u1.wav",
+      "source_id": "train_1638",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1638/train_1638_u2.wav",
+      "source_id": "train_1638",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1638/train_1638_u3.wav",
+      "source_id": "train_1638",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1638/train_1638_u4.wav",
+      "source_id": "train_1638",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1638/train_1638_u5.wav",
+      "source_id": "train_1638",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1638/train_1638_u6.wav",
+      "source_id": "train_1638",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1638/train_1638_u7.wav",
+      "source_id": "train_1638",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1638/train_1638_u8.wav",
+      "source_id": "train_1638",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1638/train_1638_u9.wav",
+      "source_id": "train_1638",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1638/train_1638_u10.wav",
+      "source_id": "train_1638",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1638/train_1638.wav",
+      "source_id": "train_1638",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u1.wav",
+      "source_id": "train_1645",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u2.wav",
+      "source_id": "train_1645",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u3.wav",
+      "source_id": "train_1645",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u4.wav",
+      "source_id": "train_1645",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u5.wav",
+      "source_id": "train_1645",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u6.wav",
+      "source_id": "train_1645",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u7.wav",
+      "source_id": "train_1645",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u8.wav",
+      "source_id": "train_1645",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u9.wav",
+      "source_id": "train_1645",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u10.wav",
+      "source_id": "train_1645",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1645/train_1645_u11.wav",
+      "source_id": "train_1645",
+      "turn": 20
+    },
+    {
+      "clip": "audio/train_1645/train_1645.wav",
+      "source_id": "train_1645",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u1.wav",
+      "source_id": "train_1664",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u2.wav",
+      "source_id": "train_1664",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u3.wav",
+      "source_id": "train_1664",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u4.wav",
+      "source_id": "train_1664",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u5.wav",
+      "source_id": "train_1664",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u6.wav",
+      "source_id": "train_1664",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u7.wav",
+      "source_id": "train_1664",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u8.wav",
+      "source_id": "train_1664",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u9.wav",
+      "source_id": "train_1664",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u10.wav",
+      "source_id": "train_1664",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1664/train_1664_u11.wav",
+      "source_id": "train_1664",
+      "turn": 20
+    },
+    {
+      "clip": "audio/train_1664/train_1664.wav",
+      "source_id": "train_1664",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1675/train_1675_u1.wav",
+      "source_id": "train_1675",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1675/train_1675_u2.wav",
+      "source_id": "train_1675",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1675/train_1675_u3.wav",
+      "source_id": "train_1675",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1675/train_1675_u4.wav",
+      "source_id": "train_1675",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1675/train_1675_u5.wav",
+      "source_id": "train_1675",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1675/train_1675_u6.wav",
+      "source_id": "train_1675",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1675/train_1675_u7.wav",
+      "source_id": "train_1675",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1675/train_1675_u8.wav",
+      "source_id": "train_1675",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1675/train_1675_u9.wav",
+      "source_id": "train_1675",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1675/train_1675_u10.wav",
+      "source_id": "train_1675",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1675/train_1675.wav",
+      "source_id": "train_1675",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u1.wav",
+      "source_id": "train_1687",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u2.wav",
+      "source_id": "train_1687",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u3.wav",
+      "source_id": "train_1687",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u4.wav",
+      "source_id": "train_1687",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u5.wav",
+      "source_id": "train_1687",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u6.wav",
+      "source_id": "train_1687",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u7.wav",
+      "source_id": "train_1687",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u8.wav",
+      "source_id": "train_1687",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u9.wav",
+      "source_id": "train_1687",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u10.wav",
+      "source_id": "train_1687",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u11.wav",
+      "source_id": "train_1687",
+      "turn": 20
+    },
+    {
+      "clip": "audio/train_1687/train_1687_u12.wav",
+      "source_id": "train_1687",
+      "turn": 22
+    },
+    {
+      "clip": "audio/train_1687/train_1687.wav",
+      "source_id": "train_1687",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1692/train_1692_u1.wav",
+      "source_id": "train_1692",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1692/train_1692_u2.wav",
+      "source_id": "train_1692",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1692/train_1692_u3.wav",
+      "source_id": "train_1692",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1692/train_1692_u4.wav",
+      "source_id": "train_1692",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1692/train_1692_u5.wav",
+      "source_id": "train_1692",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1692/train_1692_u6.wav",
+      "source_id": "train_1692",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1692/train_1692_u7.wav",
+      "source_id": "train_1692",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1692/train_1692_u8.wav",
+      "source_id": "train_1692",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1692/train_1692_u9.wav",
+      "source_id": "train_1692",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1692/train_1692_u10.wav",
+      "source_id": "train_1692",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1692/train_1692.wav",
+      "source_id": "train_1692",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1697/train_1697_u1.wav",
+      "source_id": "train_1697",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1697/train_1697_u2.wav",
+      "source_id": "train_1697",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1697/train_1697_u3.wav",
+      "source_id": "train_1697",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1697/train_1697_u4.wav",
+      "source_id": "train_1697",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1697/train_1697_u5.wav",
+      "source_id": "train_1697",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1697/train_1697_u6.wav",
+      "source_id": "train_1697",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1697/train_1697_u7.wav",
+      "source_id": "train_1697",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1697/train_1697_u8.wav",
+      "source_id": "train_1697",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1697/train_1697_u9.wav",
+      "source_id": "train_1697",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1697/train_1697_u10.wav",
+      "source_id": "train_1697",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1697/train_1697.wav",
+      "source_id": "train_1697",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1698/train_1698_u1.wav",
+      "source_id": "train_1698",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1698/train_1698_u2.wav",
+      "source_id": "train_1698",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1698/train_1698_u3.wav",
+      "source_id": "train_1698",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1698/train_1698_u4.wav",
+      "source_id": "train_1698",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1698/train_1698_u5.wav",
+      "source_id": "train_1698",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1698/train_1698_u6.wav",
+      "source_id": "train_1698",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1698/train_1698_u7.wav",
+      "source_id": "train_1698",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1698/train_1698_u8.wav",
+      "source_id": "train_1698",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1698/train_1698_u9.wav",
+      "source_id": "train_1698",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1698/train_1698_u10.wav",
+      "source_id": "train_1698",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1698/train_1698.wav",
+      "source_id": "train_1698",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u1.wav",
+      "source_id": "train_1700",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u2.wav",
+      "source_id": "train_1700",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u3.wav",
+      "source_id": "train_1700",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u4.wav",
+      "source_id": "train_1700",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u5.wav",
+      "source_id": "train_1700",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u6.wav",
+      "source_id": "train_1700",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u7.wav",
+      "source_id": "train_1700",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u8.wav",
+      "source_id": "train_1700",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u9.wav",
+      "source_id": "train_1700",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u10.wav",
+      "source_id": "train_1700",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1700/train_1700_u11.wav",
+      "source_id": "train_1700",
+      "turn": 20
+    },
+    {
+      "clip": "audio/train_1700/train_1700.wav",
+      "source_id": "train_1700",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1730/train_1730_u1.wav",
+      "source_id": "train_1730",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1730/train_1730_u2.wav",
+      "source_id": "train_1730",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1730/train_1730_u3.wav",
+      "source_id": "train_1730",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1730/train_1730_u4.wav",
+      "source_id": "train_1730",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1730/train_1730_u5.wav",
+      "source_id": "train_1730",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1730/train_1730_u6.wav",
+      "source_id": "train_1730",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1730/train_1730_u7.wav",
+      "source_id": "train_1730",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1730/train_1730_u8.wav",
+      "source_id": "train_1730",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1730/train_1730_u9.wav",
+      "source_id": "train_1730",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1730/train_1730_u10.wav",
+      "source_id": "train_1730",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1730/train_1730.wav",
+      "source_id": "train_1730",
+      "turn": "current"
+    },
+    {
+      "clip": "audio/train_1751/train_1751_u1.wav",
+      "source_id": "train_1751",
+      "turn": 0
+    },
+    {
+      "clip": "audio/train_1751/train_1751_u2.wav",
+      "source_id": "train_1751",
+      "turn": 2
+    },
+    {
+      "clip": "audio/train_1751/train_1751_u3.wav",
+      "source_id": "train_1751",
+      "turn": 4
+    },
+    {
+      "clip": "audio/train_1751/train_1751_u4.wav",
+      "source_id": "train_1751",
+      "turn": 6
+    },
+    {
+      "clip": "audio/train_1751/train_1751_u5.wav",
+      "source_id": "train_1751",
+      "turn": 8
+    },
+    {
+      "clip": "audio/train_1751/train_1751_u6.wav",
+      "source_id": "train_1751",
+      "turn": 10
+    },
+    {
+      "clip": "audio/train_1751/train_1751_u7.wav",
+      "source_id": "train_1751",
+      "turn": 12
+    },
+    {
+      "clip": "audio/train_1751/train_1751_u8.wav",
+      "source_id": "train_1751",
+      "turn": 14
+    },
+    {
+      "clip": "audio/train_1751/train_1751_u9.wav",
+      "source_id": "train_1751",
+      "turn": 16
+    },
+    {
+      "clip": "audio/train_1751/train_1751_u10.wav",
+      "source_id": "train_1751",
+      "turn": 18
+    },
+    {
+      "clip": "audio/train_1751/train_1751.wav",
+      "source_id": "train_1751",
+      "turn": "current"
+    }
+  ],
+  "manifest_sha256": "a2a8a8e0bb1db0031ed1b3b9b00432c0a5f4ebc6acc41b17326f0ba026d42981",
+  "dev_sha256": "912cf49da8ca3a86b9f18b4d2a77ccca704b4cffea87755873b9cc29540f7111",
+  "source_sha256": {
+    "scripts/v24_asr_beam.py": "a142b28323127b1048d4efd2c4d6d43581156456c720ecea4d786e1dc2dc81f7",
+    "scripts/v23_asr_inputs.py": "f5bfd37db500a0183282cb6812cfd59e79d1c08d4c76c6664c1bef69b6ff8b3a",
+    "scripts/v22_release_asr.py": "686c53804952432edce43541849fc700927eaf59b033a1faa2a930877bb7db11",
+    "scripts/v22_asr_train.py": "73eadde2e735e62a868d27e538a3c44c6f0e2ca2c44b1455ecb288b309a5a4fb",
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/asr.py": "236497bcb9345def73412c5b12eb1a8153dc0b44c33b23faa5c848443356a6a1",
+    "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be"
+  },
+  "source_commit": "76f9c8e1c5c5913335781c5a616fdd0569d2b9e1",
+  "criterion": "Complete paired534: CER lower>=0.3percentagepoints OR fewer literal broken arguments; no more empties; and measured T4 full-sample count>30s<=14. Quality alone is not a latency pass. Public file only after both gates.",
+  "scoring": "C c_analyze_gold.analyze, unchanged, local original-train labels; no public transcripts/labels",
+  "targeted_tests": 3,
+  "ruff": "PASS",
+  "notebook_sha256": "30e075ec3289da1d8c93adf807b3a8fefd0f4914302bb9b5ab1fc70dc08e28f6",
+  "status": "CPU_PREPARED"
+}

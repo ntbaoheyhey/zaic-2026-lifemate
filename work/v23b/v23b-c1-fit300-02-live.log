@@ -1,0 +1,40 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+{"input_mount": {"manifest_sha256": "a2a8a8e0bb1db0031ed1b3b9b00432c0a5f4ebc6acc41b17326f0ba026d42981", "matching_manifests": 2, "rejected_audio_roots": 0, "verified_audio_clips": 300, "split": "ASR_TRAIN"}}
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=1800)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+TypeError                                 Traceback (most recent call last)
+/tmp/ipykernel_24/1143365027.py in <cell line: 0>()
+     29 processor=WhisperProcessor.from_pretrained(checkpoint,local_files_only=True,language='vi',task='transcribe')
+     30 from v22_asr_train import Collator,evaluate
+---> 31 collator=Collator(processor,data,False,model.config.decoder_start_token_id,augmentation=False)
+     32 metric=evaluate(model,processor,collator,rows,work/'transcripts.jsonl',False,beams=1)
+     33 receipt={'status':'COMPLETE','request':'C1-fit300','leak_check':'pass','train_only':True,'optimization_steps':0,'model':'W-PM','epoch':4,'checkpoint_sha256':payload['checkpoint_sha256']['model.safetensors'],'best_sha256':payload['best_sha256'],'selection_sha256':payload['selection_sha256'],'transcripts_sha256':sha(work/'transcripts.jsonl'),'script_sha256':sha(stage/'scripts/v22_asr_train.py'),'dtype':'FP32 parameters;FP16 autocast, identical to ASR_DEV','decode_settings':{'language':'vi','task':'transcribe','num_beams':1,'do_sample':False,'max_new_tokens':256,'return_timestamps':False},'elapsed_seconds':time.monotonic()-started,'input_mount':mount_receipt,**metric}
+
+TypeError: Collator.__init__() got an unexpected keyword argument 'augmentation'
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 106483 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 485309 bytes to __results__.html

@@ -1,0 +1,53 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=3600)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+FileNotFoundError                         Traceback (most recent call last)
+/tmp/ipykernel_22/2497149624.py in <cell line: 0>()
+     11 original=json.loads(zlib.decompress(sources[0].read_bytes()))
+     12 raw=(source/'public-worker.py').read_bytes();assert hashlib.sha256(raw).hexdigest()==pre['source_worker_sha256']
+---> 13 worker_path=Path('/kaggle/temp/original-public-worker.py');worker_path.write_bytes(raw)
+     14 s=importlib.util.spec_from_file_location('original_worker',worker_path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.validate_plan(original)
+     15 work=Path('/kaggle/working');panel=work/'panel.json';panel.write_text(json.dumps(pre['panel']))
+
+/usr/lib/python3.13/pathlib/_abc.py in write_bytes(self, data)
+    639         # type-check for the buffer interface before truncating the file
+    640         view = memoryview(data)
+--> 641         with self.open(mode='wb') as f:
+    642             return f.write(view)
+    643 
+
+/usr/lib/python3.13/pathlib/_local.py in open(self, mode, buffering, encoding, errors, newline)
+    535         if "b" not in mode:
+    536             encoding = io.text_encoding(encoding)
+--> 537         return io.open(self, mode, buffering, encoding, errors, newline)
+    538 
+    539     def read_text(self, encoding=None, errors=None, newline=None):
+
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/temp/original-public-worker.py'
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 29066 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 326558 bytes to __results__.html

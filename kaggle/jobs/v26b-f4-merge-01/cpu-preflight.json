@@ -1,0 +1,171 @@
+{
+  "time": "2026-11-15T01:00:49.133125+07:00",
+  "status": "CPU_PREPARED_NOT_LAUNCHED",
+  "policy": "v26-B",
+  "purpose": "Fixed F4-final inference weights for S2-pre; final controller comes from D freeze.",
+  "job": "v26b-f4-merge-01",
+  "checkpoint": "F4-c6188",
+  "public_score": 54.46,
+  "reference_sha256": "739e6c3e5a6429e3451946691cee584a87aa0c8857b3c406b1b45983bcf9a3fb",
+  "source_commit": "2eba07d51ea6ad5e8528e99ea52b01b37bf7e0ba",
+  "source_is_final_controller": false,
+  "source_release_sha256": "fe3fa486d3ec5ec8638df9bbd0464ff1589bcc53d98916ddfa80e7fc50b93371",
+  "spec_sha256": "3739d4590c505b68f862b4adcb18d9d452b021b9f130349af0e6db419153bdde",
+  "merge_helper_comparison": {
+    "scripts/v20_g1_evaluate.py": {
+      "packaged_sha256": "95f9f04a48c50519a3ae850fd2a0fde9118377131fcfbaaffbb0d3fc9a2a8f11",
+      "scored_sha256": "4bda9a527c1c149b6e927a1639d9a0c8db373837d547e6bebeff6f36155b5a1f",
+      "byte_identical": false,
+      "plain_adapter_AST_equal": true,
+      "soup_selected": false,
+      "difference": "Scored source adds inactive soup-only branches.",
+      "diff": "--- scored-source\n+++ packaged-source\n@@ -115,15 +115,6 @@\n     if settings.get(\"fewshot\"):\n         raise ValueError(\"G1 preserves the no-demo pilot stack\")\n     adapter, _ = verify_fit_checkpoint(settings[\"training\"], settings[\"model\"], spec)\n-    soup_adapter = None\n-    if \"soup\" in spec:\n-        from v23_soup import second_spec\n-\n-        if not settings.get(\"soup_training\"):\n-            raise ValueError(\"Soup requires its pinned second training output\")\n-        soup_adapter, _ = verify_fit_checkpoint(\n-            settings[\"soup_training\"], settings[\"model\"], second_spec(spec)\n-        )\n     model = PeftModel.from_pretrained(sample.backend.model, adapter, is_trainable=False)\n     align_adapter_inputs(model)\n     layers = [layer for layer in model.modules() if isinstance(layer, LoraLayer)]\n@@ -137,21 +128,11 @@\n         from v208_merge_probe import merge_without_embedding_drift, tensor_hash\n \n         before = tensor_hash(model.get_input_embeddings().weight)\n-        if soup_adapter is None:\n-            model = merge_without_embedding_drift(model)\n-        else:\n-            from v23_soup import merge_soup\n-\n-            model = merge_soup(model, soup_adapter)\n+        model = merge_without_embedding_drift(model)\n         after = tensor_hash(model.get_input_embeddings().weight)\n         if before != after:\n             raise ValueError(\"I08 merge changed the learned input function\")\n         sample.merge_receipt = {\"input_embedding_sha256\": after, \"unchanged\": True}\n-        if soup_adapter is not None:\n-            sample.merge_receipt[\"soup\"] = {\n-                \"method\": spec[\"soup\"][\"method\"],\n-                \"coefficients\": [0.5, 0.5],\n-            }\n     sample.backend.model = model.eval()\n     if transform == \"untied-merge-cache-i10\":\n         from lifemate.cuda_cache import CudaPrefixCache\n"
+    },
+    "scripts/v208_merge_probe.py": {
+      "packaged_sha256": "743f75189b8b7ec320ceb37b133f40eaa4f991b0f393581d9a90cf40364d3b4d",
+      "scored_sha256": "743f75189b8b7ec320ceb37b133f40eaa4f991b0f393581d9a90cf40364d3b4d",
+      "byte_identical": true
+    },
+    "scripts/v20_model_download.py": {
+      "packaged_sha256": "8a4eec0dbd2033c55393a585c2cb61216304e97524d057c76b67c7d17872bade",
+      "scored_sha256": "8a4eec0dbd2033c55393a585c2cb61216304e97524d057c76b67c7d17872bade",
+      "byte_identical": true
+    },
+    "scripts/v208_g1_eval_worker.py": {
+      "packaged_sha256": "62b0064612542b979ea5faed99eb823c777457b71968e7573e8eb7c10a2c6fe1",
+      "scored_sha256": "62b0064612542b979ea5faed99eb823c777457b71968e7573e8eb7c10a2c6fe1",
+      "byte_identical": true
+    },
+    "src/lifemate/backends.py": {
+      "packaged_sha256": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "scored_sha256": "42231bd08950b57f50c80ebd8062d3afba9ce01f134f0f6ed9a043bbb0250ca9",
+      "byte_identical": true
+    },
+    "src/lifemate/cuda_cache.py": {
+      "packaged_sha256": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "scored_sha256": "8ed6fa7c9b12e89e57a9b7daf8343607a0534b21a38102ec7848ae4d10497f39",
+      "byte_identical": true
+    }
+  },
+  "source_files_verified": 474,
+  "transport_roundtrip": "PASS",
+  "notebook_bytes": 233421,
+  "notebook_sha256": "9f0634fbffa3ace17553811a8dde4b880addd8f8d466310763085549f094cf4d",
+  "plan_sha256": "813d840c4492191d94c78e6ace78f76a2f757e7ac2dac13b2e7870438db26df0",
+  "wall_cap_hours": 1,
+  "physical_gpu_hour_cap": 2,
+  "datasets": [
+    "doanemily/v23b-f5-c1646-wpm-all-public-01-input",
+    "doanemily/zaic26-wpl-all-inference-v23b"
+  ],
+  "kernel_sources": [
+    "vientaifjs/zaic26-v22a-f4-seg02-r02"
+  ],
+  "worker_authorization_note": "Unchanged inherited v24 worker retains its schema marker; v26-B authorizes this preparation.",
+  "before_launch": [
+    "Finish S1 first",
+    "Register one V26B claim with this source evidence",
+    "Owned acc18/19/20; live inventory, dependency access, quota plus1h and claim lock",
+    "Confirm source/runtime full-suite and Ruff receipts before packaging"
+  ],
+  "new_gpu_job": false,
+  "new_data_uploaded": false,
+  "weights_downloaded": false,
+  "plan": {
+    "authorization": "USER-APPROVED v24-B",
+    "training": false,
+    "mode": "merge",
+    "job": "v26b-f4-merge-01",
+    "source_commit": "2eba07d51ea6ad5e8528e99ea52b01b37bf7e0ba",
+    "hard_wall_seconds": 3600,
+    "physical_gpu_hour_cap": 2.0,
+    "spec": {
+      "job": "v22a-f4-seg02-r02",
+      "adapter_directory": "checkpoints/c00006188/adapter",
+      "checkpoint_record": "checkpoints/c00006188/training.json",
+      "checkpoint_record_sha256": "e3802522fd441856392e90767d650b452fdaa7337df7ebb3b95d50d0a561fe27",
+      "adapter_sha256": {
+        "README.md": "b4c13e13a75ff6e3cca00bc2b286d3058ab8496af5fc71aa613bdff93f8ce50d",
+        "adapter_config.json": "7ab35b492d27769b1e884f9d01437c4e0348d371d15db1dd9dd09658de603b45",
+        "adapter_model.safetensors": "ac5154b1dd4355e95606e4525019235a06af068519a2fe1a949c0553e70c3296"
+      },
+      "training_provenance_sha256": "20fda1e898372d91ebd1deb0ad2051c14d2129cc686fa80bcd5797c48630c364",
+      "base_sha256": {
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+        "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+        "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+        "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+        "model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c"
+      },
+      "asr_sha256": {
+        "config.json": "1abcc866a26e7c8621028e2226e56ecb8ad5cfcf63fd128b399de157971fdba9",
+        "generation_config.json": "4c4938cfb1d7cab7f8c128061cee952fd87fe1198d4fa58f8429aaf886ad5d61",
+        "model.safetensors": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+        "processor_config.json": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68",
+        "tokenizer.json": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a",
+        "tokenizer_config.json": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749"
+      },
+      "asr_manifest_sha256": "654e2de79ab0b7827c82f03a0da123d5b9be9a57e0c0c62eb231fc419843588a",
+      "evaluation_manifest_sha256": "67a124023962e0181b9f9e3aa32be9ed5d6700028215ff460b313853223e3a44",
+      "controller": {
+        "controller": "native",
+        "timeout": 30,
+        "max_steps": 10,
+        "max_tokens": 256,
+        "context_limit": 16384,
+        "soft_stop_seconds": 0,
+        "min_generation_seconds": 3.0,
+        "fewshot_token_budget": 0,
+        "ask_continues": false,
+        "recheck_empty_done": false,
+        "compact_tool_spec": false,
+        "normalize_arguments": false,
+        "ask_policy_fix": false,
+        "block_repeated_calls": true,
+        "asr_aware_prompt": false,
+        "batch_grounded_reads": false,
+        "contact_ambiguity_guard": true,
+        "partial_capability_prompt": true
+      },
+      "alpha": 1.0,
+      "checkpoint_complete": true,
+      "skipped_steps": 3,
+      "inference_transform": "untied-merge-cache-i10"
+    },
+    "model": {
+      "repo_id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "directory": "qwen3-4b-instruct-2507-mlx-4bit",
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "base_parameter_count": 4022468096,
+      "license": "Apache-2.0"
+    },
+    "asr": {
+      "name": "W-PL",
+      "kind": "whisper",
+      "repo": "vinai/PhoWhisper-large",
+      "revision": "b9136a44b5f2ca664bd0b8f74baecf1715f6eeeb",
+      "licence": "bsd-3-clause",
+      "release_date": "2023-12-19",
+      "parameters_conservative": 1543304960,
+      "files_sha256": {
+        "config.json": "1abcc866a26e7c8621028e2226e56ecb8ad5cfcf63fd128b399de157971fdba9",
+        "generation_config.json": "4c4938cfb1d7cab7f8c128061cee952fd87fe1198d4fa58f8429aaf886ad5d61",
+        "model.safetensors": "742ac441db0460e21715b5590a45bfc03087c6587fed1a8012373d49f8532db6",
+        "processor_config.json": "8c648fa85aafc59a07435ed751322499bd4238b819ca9200ddd2b5ba4df50e68",
+        "tokenizer.json": "10d35cea932d760d3cfc502af1c9c904ec3b3c6c2f26a5f8be509ac1ff20e41a",
+        "tokenizer_config.json": "777f7ee768f274d72073edf6ed283169d27f0a7e942ddac1aadeca4b5a926749"
+      }
+    },
+    "policy": "v26-B"
+  },
+  "kernels": [
+    "vientaifjs/zaic26-v22a-f4-seg02-r02"
+  ]
+}

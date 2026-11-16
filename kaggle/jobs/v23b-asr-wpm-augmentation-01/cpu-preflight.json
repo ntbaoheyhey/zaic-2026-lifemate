@@ -1,0 +1,52 @@
+{
+  "request": "C1b-train-augmentation-v1",
+  "leak_check": "pass",
+  "C_commit": "8b7b582da9b5f6520a98ce374be9c48fcecbdd61",
+  "B_commit": "b9485ba513c7676e16c14123b354e094062fe399",
+  "profile": {
+    "id": "C1b-train-augmentation-v1",
+    "leak_check": "pass",
+    "seed": 231113,
+    "training_scope": "ASR_TRAIN4502",
+    "specaugment": {
+      "apply_spec_augment": true,
+      "mask_time_prob": 0.05,
+      "mask_time_length": 10,
+      "mask_feature_prob": 0.025,
+      "mask_feature_length": 8
+    },
+    "files_sha256": {
+      "c_train_augmentation.py": "a8631cc327445a4eef15fbd27b20fb101ff5289522481c938788f2da7f01e320",
+      "c_audio_preproc.py": "6c3279b19585dde74fa79b35ab47fae5d63f295af499ac741a18b4e3b16a1f04"
+    }
+  },
+  "source_sha256": {
+    "scripts/v22_asr_train.py": "45df9265732c1ae7e8ee298791d4b6b130c2fd668efc27abf32e1e69b2ae027e",
+    "scripts/v22_asr_parallel.py": "d6d0443460b6f2e5f36f622a64be04ab545909761e42cfd694231ff5bba27fef",
+    "scripts/v22_asr_resume.py": "9e324ff50f1f3867f59055bde44df223be574ee8ee713b3a279bb7245fe054dc",
+    "scripts/v23_asr_augmentation.py": "924587e17bd55809024e916c2b05bbdb43d6b81c989188dc10461094ebd1aed3",
+    "scripts/v23_asr_inputs.py": "f5bfd37db500a0183282cb6812cfd59e79d1c08d4c76c6664c1bef69b6ff8b3a",
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/asr.py": "236497bcb9345def73412c5b12eb1a8153dc0b44c33b23faa5c848443356a6a1",
+    "src/lifemate/numerics.py": "a92ff1eaf68382834c555c7239ab57a50bc4d8338145e820d03f6dc686bcc164",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "scripts/c_train_augmentation.py": "a8631cc327445a4eef15fbd27b20fb101ff5289522481c938788f2da7f01e320",
+    "scripts/c_audio_preproc.py": "6c3279b19585dde74fa79b35ab47fae5d63f295af499ac741a18b4e3b16a1f04"
+  },
+  "clips_sha256": "a2a8a8e0bb1db0031ed1b3b9b00432c0a5f4ebc6acc41b17326f0ba026d42981",
+  "manifest_sha256": "80d726bf7545746945d078a83711b7c359997426b8fc33bb0ee56a292622988c",
+  "revision": "55a7e3eb6c906de891f8f06a107754427dd3be79",
+  "passed": true,
+  "notebook_sha256": "21e96410062842f8f0bc157368dfc38205d6e8dca4b7fea1aefbc5d4916a1d48",
+  "train_clips": 4502,
+  "dev_clips": 534,
+  "epochs": 4,
+  "learning_rate": 2e-05,
+  "effective_batch": 16,
+  "single_gpu": true,
+  "hard_wall_seconds": 21600,
+  "original_pretrained_initialization": true,
+  "public_training_audio": false,
+  "dev_training_audio": false,
+  "validation": "Full2030/48skip,Ruff836;mount3,Ruff2;pinned C integration CPU smoke PASS"
+}
