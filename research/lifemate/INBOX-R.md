@@ -37,3 +37,7 @@ Việc ngay cho R (khi người dùng cho tiếp tục):
 3. Thử recipe train (tỉ lệ empty, prompt khớp lúc inference) bằng LoRA MLX ngắn trên tập con. Hướng nào tốt thì train đủ trên Kaggle.
 4. Giao ứng viên cho P kèm số Mac. P sẽ xác nhận trên Kaggle.
 5. Giữ khóa Mac chung với P. Kiểm đĩa trước mỗi job.
+
+
+## [mới 2026-11-05T21:36:11+07:00] v12 research tiếp quản — Phiên W
+Chỉ nghiên cứu theo codex-v12.md; không chạy model/train/sinh dữ liệu/tải model hoặc dataset/build Docker/push job. Không huỷ job Kaggle đang chạy. Q xử lý backup tar02. W làm tài liệu ngoài, bàn giao atomic tại outputs/handoff/research-v12.json.

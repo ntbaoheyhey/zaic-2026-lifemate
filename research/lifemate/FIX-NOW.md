@@ -1,0 +1,14 @@
+# FIX-NOW — v14 — F1 ACTIVE
+- Updated 2026-11-07T11:01:27+07:00; role FIX, branch codex/lifemate-train.
+- Read v14 and anti-context-loss; v13 history preserved; no legacy approvals required.
+- F1: implement 30-source multi-step teacher forcing through actual native runner/ToolEnv.
+- Capture exact prompt strings/token IDs; compare training pairs, parser, stop/EOS and every later turn.
+- Next: finish CPU audit harness and run frozen source selection.
+- F2 inference-prefix likelihood/greedy check authorized after captures; no Mac model acquired yet.
+- F3 full retrain authorized only after FIX research Q1/Q2/Q4 plus recipe check.
+- SHIP owns evaluations/BEST/panel commands and acc7 T053 observation; handoff sent.
+- Existing claims: external acc5 and legacy ENG acc7; preserve both.
+- Disk 361 GiB, floor60; one Mac model lock; no helpers/browser/subagents.
+- Exactly one hourly FIX schedule created; all legacy LifeMate schedules observed PAUSED.
+- Output: outputs/handoff/v14/BOARD.md, heartbeat-FIX.json and INBOX-SHIP.md.
+- Existing ARCH dirty files preserved; repo prose English, user reports Vietnamese.

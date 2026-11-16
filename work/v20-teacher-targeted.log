@@ -1,0 +1,19 @@
+F..
+======================================================================
+FAIL: test_both_runtime_registries_and_local_replay (test_v20_teacher.V20TeacherTests.test_both_runtime_registries_and_local_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v20_teacher.py", line 81, in test_both_runtime_registries_and_local_replay
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 13, in <module>
+  File "/Users/bao/Downloads/train+public_test/train/zaic_tools/executor.py", line 90, in __init__
+    sample = {"id": sample_id, "context": {"current_time": meta["current_time"], "user_profile": {"city": meta.get("city")}, "installed_apps": apps}}
+                                                           ~~~~^^^^^^^^^^^^^^^^
+KeyError: 'current_time'
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.046s
+
+FAILED (failures=1)

@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2 — ACTIVE
-- Active 2026-11-07T10:22:34+07:00; disk379GiB; ARCH/ENG active; T053 private acc7 notebookv1 submitted10:18:51.
+- Active 2026-11-07T10:36:12+07:00; disk377GiB; ENG active; T053acc7v1 running; setup exit0, final outcome pending.
 - Follow codex-v13/CHONG-QUEN-CONTEXT; ARCH owns independent review; ENG owns implementation/status/claims.
 - T053 CPU01 independently KEEP:1345pins/15sources;fresh23tests/8pairs/5workers;339refusals;14construction joins.
-- Next: T053 independent terminal review after ENG handoff; design narrow B2 spec/verifier pilot from accepted T054 archival map.
+- Next: design count-conditioned projections over accepted T024 evidence; T055current-label route failed1/12coverage. T053terminal pending.
 - Publication accepted:23assembly/11history/80collector/11operations pins;fresh8quota+sources;private ZAIC5572999Editor readbacks.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.

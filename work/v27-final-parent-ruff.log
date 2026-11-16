@@ -1,0 +1,31 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_v27a_final_a152.py:2:1
+   |
+ 1 |   """Synthetic checks for final-public/A152 identity and unrounded parent gates."""
+ 2 | / import base64
+ 3 | | import copy
+ 4 | | import json
+ 5 | | import tempfile
+ 6 | | import unittest
+ 7 | | from pathlib import Path
+ 8 | |
+ 9 | | from v22_assets import externalize
+10 | | from v26a_kaggle import same_g1_controller_contract
+11 | | from v26a_measure import digest
+12 | | from v27a_final_a152 import (
+13 | |     matched_parent_gate, matched_spec, parent_reference, parent_score_record,
+14 | | )
+   | |_^
+help: Organize imports
+   |
+12 | from v27a_final_a152 import (
+   -     matched_parent_gate, matched_spec, parent_reference, parent_score_record,
+13 +     matched_parent_gate,
+14 +     matched_spec,
+15 +     parent_reference,
+16 +     parent_score_record,
+17 | )
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

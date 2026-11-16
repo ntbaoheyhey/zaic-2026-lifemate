@@ -1,0 +1,15 @@
+.....W1111 01:15:57.675000 44901 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+E..
+======================================================================
+ERROR: test_lora_shard_boundary_alignment_preserves_outputs_and_gradients (test_v20_train_core.V20Tests.test_lora_shard_boundary_alignment_preserves_outputs_and_gradients)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v20_train_core.py", line 57, in test_lora_shard_boundary_alignment_preserves_outputs_and_gradients
+    layer = Linear(base, "default", r=3, lora_alpha=3, init_lora_weights=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Linear.__init__() missing 1 required positional argument: 'config'
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.985s
+
+FAILED (errors=1)

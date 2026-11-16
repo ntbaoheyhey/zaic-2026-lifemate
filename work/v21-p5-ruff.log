@@ -1,0 +1,872 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> output/v193_b1_replay.py:1:1
+  |
+1 | / import copy,datetime,hashlib,json,re,tempfile
+2 | | from pathlib import Path
+3 | | from build_trajectories import replay
+4 | | from lifemate.data import load_runtime,read_jsonl,tools_from_catalog
+5 | | from v15_coverage import eligible_ids
+  | |_____________________________________^
+6 |   repo=Path.cwd();root=Path('/Users/bao/Downloads/train+public_test');out=repo/'outputs/handoff/v19/b1-value20-v193-01';out.mkdir(exist…
+7 |   sel=json.loads((repo/'outputs/handoff/v19/b1-augmentation-selection-v192b.json').read_text())['sources']
+  |
+help: Organize imports
+   |
+   - import copy,datetime,hashlib,json,re,tempfile
+1  + import copy
+2  + import datetime
+3  + import hashlib
+4  + import json
+5  + import re
+6  + import tempfile
+7  | from pathlib import Path
+8  +
+9  | from build_trajectories import replay
+   - from lifemate.data import load_runtime,read_jsonl,tools_from_catalog
+10 | from v15_coverage import eligible_ids
+11 +
+12 + from lifemate.data import load_runtime, read_jsonl, tools_from_catalog
+13 +
+14 | repo=Path.cwd();root=Path('/Users/bao/Downloads/train+public_test');out=repo/'outputs/handoff/v19/b1-value20-v193-01';out.mkdir(exist_ok=False)
+   |
+
+F401 [*] `tempfile` imported but unused
+ --> output/v193_b1_replay.py:1:38
+  |
+1 | import copy,datetime,hashlib,json,re,tempfile
+  |                                      ^^^^^^^^
+2 | from pathlib import Path
+3 | from build_trajectories import replay
+  |
+help: Remove unused import: `tempfile`
+  |
+  - import copy,datetime,hashlib,json,re,tempfile
+1 + import copy,datetime,hashlib,json,re
+2 | from pathlib import Path
+  |
+
+B023 Function definition does not bind loop variable `pattern`
+  --> output/v193_b1_replay.py:18:31
+   |
+16 |  pattern=re.compile(r'(?<!\w)'+re.escape(old)+r'(?!\w)')
+17 |  def replace(v):
+18 |   if isinstance(v,str):return pattern.sub(new,v)
+   |                               ^^^^^^^
+19 |   if isinstance(v,list):return [replace(x) for x in v]
+20 |   if isinstance(v,dict):return {k:replace(x) for k,x in v.items()}
+   |
+
+B023 Function definition does not bind loop variable `new`
+  --> output/v193_b1_replay.py:18:43
+   |
+16 |  pattern=re.compile(r'(?<!\w)'+re.escape(old)+r'(?!\w)')
+17 |  def replace(v):
+18 |   if isinstance(v,str):return pattern.sub(new,v)
+   |                                           ^^^
+19 |   if isinstance(v,list):return [replace(x) for x in v]
+20 |   if isinstance(v,dict):return {k:replace(x) for k,x in v.items()}
+   |
+
+B023 Function definition does not bind loop variable `env`
+  --> output/v193_b1_replay.py:29:47
+   |
+27 |  save(out/'data/train/train_tools_catalog.json',json.loads((root/'train/train_tools_catalog.json').read_text()))
+28 |  env=rt.ToolEnv('train',aid,root=out/'data')
+29 |  trajectory=replay(augmented,catalog,lambda _:env)
+   |                                               ^^^
+30 |  errors=[i for i,s in enumerate(trajectory['steps']) if not s['result'].get('ok') or s['result'].get('done') is False]
+31 |  passed=not errors and env.get_state_hash()==rt.state_hash(expected)
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> output/v193_build_original_r2_job.py:2:1
+  |
+1 |   """Build a bounded private R2 training notebook only after the data audit passes."""
+2 | / import ast,base64,gzip,hashlib,json,math
+3 | | from pathlib import Path
+4 | | from v19_train_core import source_weights,validate_rows
+  | |_______________________________________________________^
+5 |
+6 |   repo=Path.cwd();b=repo/'outputs/handoff/v19';corpus=b/'r2-original-proposal-v193-01'
+  |
+help: Organize imports
+   |
+1  | """Build a bounded private R2 training notebook only after the data audit passes."""
+   - import ast,base64,gzip,hashlib,json,math
+2  + import ast
+3  + import base64
+4  + import gzip
+5  + import hashlib
+6  + import json
+7  + import math
+8  | from pathlib import Path
+   - from v19_train_core import source_weights,validate_rows
+9  |
+10 + from v19_train_core import source_weights, validate_rows
+11 +
+12 | repo=Path.cwd();b=repo/'outputs/handoff/v19';corpus=b/'r2-original-proposal-v193-01'
+   |
+
+F821 Undefined name `pins`
+  --> output/v193_build_original_r2_job.py:87:450
+   |
+85 | …
+86 | …
+87 | …:sha((job/'kernel/notebook.ipynb').read_bytes()),'files_sha256':pins if 'pins' in globals() else {n:sha(v) for n,v in files.items()},…
+   |                                                                  ^^^^
+88 | …
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> output/v193_build_r2_job.py:2:1
+  |
+1 |   """Build a bounded private R2 training notebook only after the data audit passes."""
+2 | / import ast,base64,gzip,hashlib,json,math
+3 | | from pathlib import Path
+4 | | from v19_train_core import source_weights,validate_rows
+  | |_______________________________________________________^
+5 |
+6 |   repo=Path.cwd();b=repo/'outputs/handoff/v19';corpus=b/'r2-mix-v193-01'
+  |
+help: Organize imports
+   |
+1  | """Build a bounded private R2 training notebook only after the data audit passes."""
+   - import ast,base64,gzip,hashlib,json,math
+2  + import ast
+3  + import base64
+4  + import gzip
+5  + import hashlib
+6  + import json
+7  + import math
+8  | from pathlib import Path
+   - from v19_train_core import source_weights,validate_rows
+9  |
+10 + from v19_train_core import source_weights, validate_rows
+11 +
+12 | repo=Path.cwd();b=repo/'outputs/handoff/v19';corpus=b/'r2-mix-v193-01'
+   |
+
+F821 Undefined name `pins`
+  --> output/v193_build_r2_job.py:87:450
+   |
+85 | …
+86 | …
+87 | …:sha((job/'kernel/notebook.ipynb').read_bytes()),'files_sha256':pins if 'pins' in globals() else {n:sha(v) for n,v in files.items()},…
+   |                                                                  ^^^^
+88 | …
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> output/v193_history_id_replay.py:1:1
+  |
+1 | / import copy,hashlib,json
+2 | | from pathlib import Path
+3 | | from build_trajectories import replay
+4 | | from lifemate.data import read_jsonl,load_runtime,tools_from_catalog
+  | |____________________________________________________________________^
+5 |   root=Path('/Users/bao/Downloads/train+public_test');out=Path('outputs/handoff/v19/b6-history20-v193-01');selected=json.loads((out/'se…
+6 |   assert 'B6-history-ID20' in Path('outputs/handoff/v19/BOARD.md').read_text()
+  |
+help: Organize imports
+   |
+   - import copy,hashlib,json
+1  + import copy
+2  + import hashlib
+3  + import json
+4  | from pathlib import Path
+5  +
+6  | from build_trajectories import replay
+   - from lifemate.data import read_jsonl,load_runtime,tools_from_catalog
+7  +
+8  + from lifemate.data import load_runtime, read_jsonl, tools_from_catalog
+9  +
+10 | root=Path('/Users/bao/Downloads/train+public_test');out=Path('outputs/handoff/v19/b6-history20-v193-01');selected=json.loads((out/'selection.json').read_text())['sources'];allowed=set(json.loads(Path('outputs/handoff/v15/b-training-data-02/none/config.json').read_text())['allowed_sources']);raw={r['id']:r for r in read_jsonl(root/'train/train.jsonl')};rt=load_runtime(root,'train');catalog=tools_from_catalog(root,'train');summary=[];trajectories=[]
+   |
+
+B023 Function definition does not bind loop variable `original_env`
+  --> output/v193_history_id_replay.py:19:86
+   |
+17 |  inverse={v:k for k,v in mapping.items()};augmented=transform(row,mapping);newstate=transform(state,mapping);newexpected=transform(exp…
+18 |  save(out/f'augmented-data/train/train_environment/{aid}/state.json',newstate)
+19 |  original_env=rt.ToolEnv('train',sid,root=root);original=replay(row,catalog,lambda _:original_env)
+   |                                                                                      ^^^^^^^^^^^^
+20 |  env=rt.ToolEnv('train',aid,root=out/'augmented-data');trajectory=replay(augmented,catalog,lambda _:env)
+21 |  errors=sum(not s['result'].get('ok') or s['result'].get('done') is False for s in trajectory['steps']);calls_equal=transform(env.get_…
+   |
+
+B023 Function definition does not bind loop variable `env`
+  --> output/v193_history_id_replay.py:20:101
+   |
+18 |  save(out/f'augmented-data/train/train_environment/{aid}/state.json',newstate)
+19 |  original_env=rt.ToolEnv('train',sid,root=root);original=replay(row,catalog,lambda _:original_env)
+20 |  env=rt.ToolEnv('train',aid,root=out/'augmented-data');trajectory=replay(augmented,catalog,lambda _:env)
+   |                                                                                                     ^^^
+21 |  errors=sum(not s['result'].get('ok') or s['result'].get('done') is False for s in trajectory['steps']);calls_equal=transform(env.get_…
+22 |  # Text and conversational intent are untouched. Only machine identifiers change.
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> output/v193_prepare_original_r2.py:2:1
+  |
+1 |   """Prepare a reviewable original-only proposal; never authorize or launch it."""
+2 | / import copy,hashlib,json,math
+3 | | from collections import Counter
+4 | | from pathlib import Path
+5 | | from transformers import AutoTokenizer
+6 | | from v19_train_core import source_weights,validate_rows
+  | |_______________________________________________________^
+7 |   b=Path('outputs/handoff/v19');old=b/'r2-mix-v193-01';out=b/'r2-original-proposal-v193-01';out.mkdir(exist_ok=False)
+8 |   load=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+  |
+help: Organize imports
+   |
+1  | """Prepare a reviewable original-only proposal; never authorize or launch it."""
+   - import copy,hashlib,json,math
+2  + import copy
+3  + import hashlib
+4  + import json
+5  + import math
+6  | from collections import Counter
+7  | from pathlib import Path
+8  +
+9  | from transformers import AutoTokenizer
+   - from v19_train_core import source_weights,validate_rows
+10 + from v19_train_core import source_weights, validate_rows
+11 +
+12 | b=Path('outputs/handoff/v19');old=b/'r2-mix-v193-01';out=b/'r2-original-proposal-v193-01';out.mkdir(exist_ok=False)
+   |
+
+F401 [*] `copy` imported but unused
+ --> output/v193_prepare_original_r2.py:2:8
+  |
+1 | """Prepare a reviewable original-only proposal; never authorize or launch it."""
+2 | import copy,hashlib,json,math
+  |        ^^^^
+3 | from collections import Counter
+4 | from pathlib import Path
+  |
+help: Remove unused import: `copy`
+  |
+1 | """Prepare a reviewable original-only proposal; never authorize or launch it."""
+  - import copy,hashlib,json,math
+2 + import hashlib,json,math
+3 | from collections import Counter
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> output/v193_r2_subset.py:1:1
+   |
+ 1 | / import copy,hashlib,json,math
+ 2 | | from collections import defaultdict,Counter
+ 3 | | from pathlib import Path
+ 4 | | from transformers import AutoTokenizer
+ 5 | | from v19_family_holdout import families,partition_tasks
+ 6 | | from v19_synthetic import load_runtime
+ 7 | | from v19_synthetic_training import verified_trajectory,render_complete
+ 8 | | from lifemate.data import tools_from_catalog
+   | |____________________________________________^
+ 9 |   repo=Path.cwd();b=repo/'outputs/handoff/v19';out=b/'r2-mix-v193-01';out.mkdir(exist_ok=True);assert not list(out.iterdir())
+10 |   rank=lambda sid:hashlib.sha256(('v193-R2-subset:'+sid).encode()).hexdigest()
+   |
+help: Organize imports
+   |
+   - import copy,hashlib,json,math
+   - from collections import defaultdict,Counter
+1  + import copy
+2  + import hashlib
+3  + import json
+4  + import math
+5  + from collections import Counter, defaultdict
+6  | from pathlib import Path
+7  +
+8  | from transformers import AutoTokenizer
+   - from v19_family_holdout import families,partition_tasks
+9  + from v19_family_holdout import families, partition_tasks
+10 | from v19_synthetic import load_runtime
+   - from v19_synthetic_training import verified_trajectory,render_complete
+11 + from v19_synthetic_training import render_complete, verified_trajectory
+12 +
+13 | from lifemate.data import tools_from_catalog
+14 +
+15 | repo=Path.cwd();b=repo/'outputs/handoff/v19';out=b/'r2-mix-v193-01';out.mkdir(exist_ok=True);assert not list(out.iterdir())
+   |
+
+F401 [*] `collections.Counter` imported but unused
+ --> output/v193_r2_subset.py:2:37
+  |
+1 | import copy,hashlib,json,math
+2 | from collections import defaultdict,Counter
+  |                                     ^^^^^^^
+3 | from pathlib import Path
+4 | from transformers import AutoTokenizer
+  |
+help: Remove unused import: `collections.Counter`
+  |
+1 | import copy,hashlib,json,math
+  - from collections import defaultdict,Counter
+2 + from collections import defaultdict
+3 | from pathlib import Path
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> output/v193_withdrawal20.py:2:1
+   |
+ 1 |   """CPU-only paired withdrawal augmentation; never changes the frozen R2 corpus."""
+ 2 | / import copy
+ 3 | | import datetime
+ 4 | | import hashlib
+ 5 | | import json
+ 6 | | from pathlib import Path
+ 7 | |
+ 8 | | from build_trajectories import replay
+ 9 | | from lifemate.data import load_runtime, read_jsonl, tools_from_catalog
+   | |______________________________________________________________________^
+10 |
+11 |   repo = Path.cwd()
+   |
+help: Organize imports
+   |
+8  | from build_trajectories import replay
+9  +
+10 | from lifemate.data import load_runtime, read_jsonl, tools_from_catalog
+   |
+
+B023 Function definition does not bind loop variable `original_env`
+  --> output/v193_withdrawal20.py:39:45
+   |
+37 |     expected.update(copy.deepcopy(source['label']['final_state']))
+38 |     original_env=runtime.ToolEnv('train',sid,root=root)
+39 |     original=replay(source,catalog,lambda _:original_env)
+   |                                             ^^^^^^^^^^^^
+40 |     variant=copy.deepcopy(source)
+41 |     # Reference supervision is local-only; no state enters trajectory.item.
+   |
+
+B023 Function definition does not bind loop variable `withdrawn_env`
+  --> output/v193_withdrawal20.py:45:47
+   |
+43 |     variant['label']={'tool_calls': [], 'final_state': {}}
+44 |     withdrawn_env=runtime.ToolEnv('train',sid,root=root)
+45 |     withdrawn=replay(variant,catalog,lambda _:withdrawn_env)
+   |                                               ^^^^^^^^^^^^^
+46 |     withdrawn['id']=sid+'-withdrawn'
+47 |     withdrawn['item']['id']=withdrawn['id']
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts/bake_wiseft.py:58:5
+   |
+56 |       minimum_free_gib=60,
+57 |   ):
+58 | /     import torch
+59 | |     from safetensors import safe_open
+60 | |
+61 | |     from wiseft_audio import interpolate
+   | |________________________________________^
+62 |
+63 |       output = Path(output)
+   |
+help: Organize imports
+   |
+59 |     from safetensors import safe_open
+   -
+60 |     from wiseft_audio import interpolate
+   |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> scripts/v14_step_audit.py:49:19
+   |
+48 |     def complete(self, messages, *, tools, max_tokens, deadline):
+49 |         options = dict(tools=tools, add_generation_prompt=True, enable_thinking=False)
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+50 |         prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, **options)
+51 |         ids = self.tokenizer.apply_chat_template(
+   |
+help: Rewrite as a literal
+   |
+48 |     def complete(self, messages, *, tools, max_tokens, deadline):
+   -         options = dict(tools=tools, add_generation_prompt=True, enable_thinking=False)
+49 +         options = {"tools": tools, "add_generation_prompt": True, "enable_thinking": False}
+50 |         prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, **options)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> scripts/v14_step_audit.py:59:13
+   |
+57 |             raise ValueError("Real inference context limit exceeded")
+58 |         self.turns.append(
+59 |             dict(prompt=prompt, token_ids=ids, messages=copy.deepcopy(messages))
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+60 |         )
+61 |         return ""
+   |
+help: Rewrite as a literal
+   |
+58 |         self.turns.append(
+   -             dict(prompt=prompt, token_ids=ids, messages=copy.deepcopy(messages))
+59 +             {"prompt": prompt, "token_ids": ids, "messages": copy.deepcopy(messages)}
+60 |         )
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> scripts/v14_step_audit.py:183:9
+    |
+181 |       atomic_json(
+182 |           args.output / "plan.json",
+183 | /         dict(
+184 | |             id="F1",
+185 | |             time=timestamp(),
+186 | |             source_ids=selected,
+187 | |             seed=1401,
+188 | |             selection="5 ask, 5 longest, 20 seeded multi-step own-train; no outcomes used",
+189 | |             code_hashes=pins,
+190 | |             historical_sha256=sha(historical_path.read_bytes()),
+191 | |             eos_ids=sorted(eos_ids),
+192 | |             bank_pins={k: v.pin for k, v in banks.items()},
+193 | |             max_steps=10,
+194 | |             max_calls=10,
+195 | |             max_tokens=256,
+196 | |             timeout=30,
+197 | |         ),
+    | |_________^
+198 |       )
+199 |       summaries = []
+    |
+help: Rewrite as a literal
+    |
+182 |         args.output / "plan.json",
+    -         dict(
+    -             id="F1",
+    -             time=timestamp(),
+    -             source_ids=selected,
+    -             seed=1401,
+    -             selection="5 ask, 5 longest, 20 seeded multi-step own-train; no outcomes used",
+    -             code_hashes=pins,
+    -             historical_sha256=sha(historical_path.read_bytes()),
+    -             eos_ids=sorted(eos_ids),
+    -             bank_pins={k: v.pin for k, v in banks.items()},
+    -             max_steps=10,
+    -             max_calls=10,
+    -             max_tokens=256,
+    -             timeout=30,
+    -         ),
+183 +         {
+184 +             "id": "F1",
+185 +             "time": timestamp(),
+186 +             "source_ids": selected,
+187 +             "seed": 1401,
+188 +             "selection": "5 ask, 5 longest, 20 seeded multi-step own-train; no outcomes used",
+189 +             "code_hashes": pins,
+190 +             "historical_sha256": sha(historical_path.read_bytes()),
+191 +             "eos_ids": sorted(eos_ids),
+192 +             "bank_pins": {k: v.pin for k, v in banks.items()},
+193 +             "max_steps": 10,
+194 +             "max_calls": 10,
+195 +             "max_tokens": 256,
+196 +             "timeout": 30,
+197 +         },
+198 |     )
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> scripts/v14_step_audit.py:239:23
+    |
+237 |               )
+238 |               observed = [event for event in trace["trace"] if "executed" in event]
+239 |               summary = dict(
+    |  _______________________^
+240 | |                 source_id=sid,
+241 | |                 expected_steps=len(base),
+242 | |                 captured_steps=backend.turn,
+243 | |                 gold_calls=len(trajectory["steps"]),
+244 | |                 actual_calls=len(prediction["tool_calls"]),
+245 | |                 stop_reason=trace["stop_reason"],
+246 | |                 calls_match=prediction["tool_calls"] == raw[sid]["label"]["tool_calls"],
+247 | |                 observations_match=[e["result"] for e in observed]
+248 | |                 == [e["result"] for e in trajectory["steps"]],
+249 | |                 mismatches=[],
+250 | |                 parser_failures=[],
+251 | |                 unreachable=[],
+252 | |                 trace=trace,
+253 | |             )
+    | |_____________^
+254 |               for name, pairs in train.items():
+255 |                   captures = backend.sinks[name].turns
+    |
+help: Rewrite as a literal
+    |
+238 |             observed = [event for event in trace["trace"] if "executed" in event]
+    -             summary = dict(
+    -                 source_id=sid,
+    -                 expected_steps=len(base),
+    -                 captured_steps=backend.turn,
+    -                 gold_calls=len(trajectory["steps"]),
+    -                 actual_calls=len(prediction["tool_calls"]),
+    -                 stop_reason=trace["stop_reason"],
+    -                 calls_match=prediction["tool_calls"] == raw[sid]["label"]["tool_calls"],
+    -                 observations_match=[e["result"] for e in observed]
+239 +             summary = {
+240 +                 "source_id": sid,
+241 +                 "expected_steps": len(base),
+242 +                 "captured_steps": backend.turn,
+243 +                 "gold_calls": len(trajectory["steps"]),
+244 +                 "actual_calls": len(prediction["tool_calls"]),
+245 +                 "stop_reason": trace["stop_reason"],
+246 +                 "calls_match": prediction["tool_calls"] == raw[sid]["label"]["tool_calls"],
+247 +                 "observations_match": [e["result"] for e in observed]
+248 |                 == [e["result"] for e in trajectory["steps"]],
+    -                 mismatches=[],
+    -                 parser_failures=[],
+    -                 unreachable=[],
+    -                 trace=trace,
+    -             )
+249 +                 "mismatches": [],
+250 +                 "parser_failures": [],
+251 +                 "unreachable": [],
+252 +                 "trace": trace,
+253 +             }
+254 |             for name, pairs in train.items():
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> scripts/v14_step_audit.py:292:30
+    |
+290 |                       token_diff = first_difference(train_ids, captured["token_ids"])
+291 |                       old = historical.get((sid, step)) if name == "e5" else None
+292 |                       record = dict(
+    |  ______________________________^
+293 | |                         source_id=sid,
+294 | |                         arm=name,
+295 | |                         step=step,
+296 | |                         terminal=pair["terminal"],
+297 | |                         inference_prompt=captured["prompt"],
+298 | |                         inference_token_ids=captured["token_ids"],
+299 | |                         training_prompt=pair["prompt"],
+300 | |                         training_token_ids=train_ids,
+301 | |                         target=pair["completion"],
+302 | |                         target_ids=target_ids,
+303 | |                         target_eos_index=stop,
+304 | |                         tokens_after_eos=target_ids[stop + 1 :],
+305 | |                         parser_accepts_target=parser_ok,
+306 | |                         byte_first_difference=byte_diff,
+307 | |                         token_first_difference=token_diff,
+308 | |                         historical_pair_matches=None
+309 | |                         if old is None
+310 | |                         else all(old[k] == pair[k] for k in ["prompt", "completion"]),
+311 | |                         demo_source_ids=[]
+312 | |                         if name == "none"
+313 | |                         else backend.wrappers[name].turns[step]["source_ids"],
+314 | |                     )
+    | |_____________________^
+315 |                       if byte_diff is not None or token_diff is not None:
+316 |                           summary["mismatches"].append(
+    |
+help: Rewrite as a literal
+    |
+291 |                     old = historical.get((sid, step)) if name == "e5" else None
+    -                     record = dict(
+    -                         source_id=sid,
+    -                         arm=name,
+    -                         step=step,
+    -                         terminal=pair["terminal"],
+    -                         inference_prompt=captured["prompt"],
+    -                         inference_token_ids=captured["token_ids"],
+    -                         training_prompt=pair["prompt"],
+    -                         training_token_ids=train_ids,
+    -                         target=pair["completion"],
+    -                         target_ids=target_ids,
+    -                         target_eos_index=stop,
+    -                         tokens_after_eos=target_ids[stop + 1 :],
+    -                         parser_accepts_target=parser_ok,
+    -                         byte_first_difference=byte_diff,
+    -                         token_first_difference=token_diff,
+    -                         historical_pair_matches=None
+292 +                     record = {
+293 +                         "source_id": sid,
+294 +                         "arm": name,
+295 +                         "step": step,
+296 +                         "terminal": pair["terminal"],
+297 +                         "inference_prompt": captured["prompt"],
+298 +                         "inference_token_ids": captured["token_ids"],
+299 +                         "training_prompt": pair["prompt"],
+300 +                         "training_token_ids": train_ids,
+301 +                         "target": pair["completion"],
+302 +                         "target_ids": target_ids,
+303 +                         "target_eos_index": stop,
+304 +                         "tokens_after_eos": target_ids[stop + 1 :],
+305 +                         "parser_accepts_target": parser_ok,
+306 +                         "byte_first_difference": byte_diff,
+307 +                         "token_first_difference": token_diff,
+308 +                         "historical_pair_matches": None
+309 |                         if old is None
+310 |                         else all(old[k] == pair[k] for k in ["prompt", "completion"]),
+    -                         demo_source_ids=[]
+311 +                         "demo_source_ids": []
+312 |                         if name == "none"
+313 |                         else backend.wrappers[name].turns[step]["source_ids"],
+    -                     )
+314 +                     }
+315 |                     if byte_diff is not None or token_diff is not None:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> scripts/v14_step_audit.py:339:14
+    |
+337 |                   flush=True,
+338 |               )
+339 |       report = dict(
+    |  ______________^
+340 | |         id="F1",
+341 | |         time=timestamp(),
+342 | |         sources=len(summaries),
+343 | |         captured_steps=sum(r["captured_steps"] for r in summaries),
+344 | |         expected_steps=sum(r["expected_steps"] for r in summaries),
+345 | |         mismatches=[
+346 | |             {"source_id": r["source_id"], "differences": r["mismatches"]}
+347 | |             for r in summaries
+348 | |             if r["mismatches"]
+349 | |         ],
+350 | |         parser_failures=sum(len(r["parser_failures"]) for r in summaries),
+351 | |         actual_calls_match_sources=sum(r["calls_match"] for r in summaries),
+352 | |         observations_match_sources=sum(r["observations_match"] for r in summaries),
+353 | |         stops=dict(Counter(r["stop_reason"] for r in summaries)),
+354 | |         unreachable=[
+355 | |             {"source_id": r["source_id"], "steps": r["unreachable"]}
+356 | |             for r in summaries
+357 | |             if r["unreachable"]
+358 | |         ],
+359 | |         journal_sha256=sha((args.output / "journal.jsonl").read_bytes()),
+360 | |         steps_sha256=sha((args.output / "steps.jsonl").read_bytes()),
+361 | |     )
+    | |_____^
+362 |       atomic_json(args.output / "report.json", report)
+363 |       print(json.dumps(report), flush=True)
+    |
+help: Rewrite as a literal
+    |
+338 |             )
+    -     report = dict(
+    -         id="F1",
+    -         time=timestamp(),
+    -         sources=len(summaries),
+    -         captured_steps=sum(r["captured_steps"] for r in summaries),
+    -         expected_steps=sum(r["expected_steps"] for r in summaries),
+    -         mismatches=[
+339 +     report = {
+340 +         "id": "F1",
+341 +         "time": timestamp(),
+342 +         "sources": len(summaries),
+343 +         "captured_steps": sum(r["captured_steps"] for r in summaries),
+344 +         "expected_steps": sum(r["expected_steps"] for r in summaries),
+345 +         "mismatches": [
+346 |             {"source_id": r["source_id"], "differences": r["mismatches"]}
+347 |             for r in summaries
+348 |             if r["mismatches"]
+349 |         ],
+    -         parser_failures=sum(len(r["parser_failures"]) for r in summaries),
+    -         actual_calls_match_sources=sum(r["calls_match"] for r in summaries),
+    -         observations_match_sources=sum(r["observations_match"] for r in summaries),
+    -         stops=dict(Counter(r["stop_reason"] for r in summaries)),
+    -         unreachable=[
+350 +         "parser_failures": sum(len(r["parser_failures"]) for r in summaries),
+351 +         "actual_calls_match_sources": sum(r["calls_match"] for r in summaries),
+352 +         "observations_match_sources": sum(r["observations_match"] for r in summaries),
+353 +         "stops": dict(Counter(r["stop_reason"] for r in summaries)),
+354 +         "unreachable": [
+355 |             {"source_id": r["source_id"], "steps": r["unreachable"]}
+356 |             for r in summaries
+357 |             if r["unreachable"]
+358 |         ],
+    -         journal_sha256=sha((args.output / "journal.jsonl").read_bytes()),
+    -         steps_sha256=sha((args.output / "steps.jsonl").read_bytes()),
+    -     )
+359 +         "journal_sha256": sha((args.output / "journal.jsonl").read_bytes()),
+360 +         "steps_sha256": sha((args.output / "steps.jsonl").read_bytes()),
+361 +     }
+362 |     atomic_json(args.output / "report.json", report)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_bake_wiseft.py:51:9
+   |
+50 |       def test_every_output_bit_matches_measured_arithmetic_and_chunks_are_bounded(self):
+51 | /         import torch
+52 | |         from safetensors.torch import load_file
+53 | |
+54 | |         from wiseft_audio import interpolate
+   | |____________________________________________^
+55 |
+56 |           with tempfile.TemporaryDirectory() as d:
+   |
+help: Organize imports
+   |
+52 |         from safetensors.torch import load_file
+   -
+53 |         from wiseft_audio import interpolate
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> work/check_v21_g3_lite.py:2:1
+  |
+1 |   """Exercise conditional preparation with synthetic public evidence; never launch."""
+2 | / import base64,json,subprocess,sys,tempfile
+3 | | from datetime import datetime
+4 | | from pathlib import Path
+5 | | from unittest.mock import patch
+  | |_______________________________^
+6 |
+7 |   code=Path.cwd();repo=code.parents[1];sys.path[:0]=[str(code/'scripts'),str(code/'src')]
+  |
+help: Organize imports
+  |
+1 | """Exercise conditional preparation with synthetic public evidence; never launch."""
+  - import base64,json,subprocess,sys,tempfile
+2 + import base64
+3 + import json
+4 + import subprocess
+5 + import sys
+6 + import tempfile
+7 | from datetime import datetime
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> work/check_v21_g3_lite.py:8:1
+   |
+ 7 |   code=Path.cwd();repo=code.parents[1];sys.path[:0]=[str(code/'scripts'),str(code/'src')]
+ 8 | / import v21_g3_lite as g3
+ 9 | | from v20_g0_worker import validate_budget
+10 | | from v21_training import fingerprint
+   | |____________________________________^
+11 |   load=lambda p:json.loads(p.read_text())
+12 |   parent=repo/'kaggle/jobs/v21-c2-seg01-r02/plan.local.json'
+   |
+help: Organize imports
+   |
+10 | from v21_training import fingerprint
+11 +
+12 | load=lambda p:json.loads(p.read_text())
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> work/v2010-audio/cuda-startup.py:52:5
+   |
+50 |       download_model(plan['model'], base, deadline - 250)
+51 |       os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', TOKENIZERS_PARALLELISM='false')
+52 | /     from v20_g1_evaluate import G1AudioSample, runtime_config, verify_fit_checkpoint, verify_files
+53 | |     import torch
+   | |________________^
+54 |
+55 |       verify_fit_checkpoint(training,base,spec)
+   |
+help: Organize imports
+   |
+51 |     os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', TOKENIZERS_PARALLELISM='false')
+   -     from v20_g1_evaluate import G1AudioSample, runtime_config, verify_fit_checkpoint, verify_files
+52 |     import torch
+53 +     from v20_g1_evaluate import (
+54 +         G1AudioSample,
+55 +         runtime_config,
+56 +         verify_files,
+57 +         verify_fit_checkpoint,
+58 +     )
+59 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> work/v2010-i16/feasibility.py:2:1
+  |
+1 |   """Use prior exact replay receipts; build new canonical preference pairs only."""
+2 | / import base64,collections,copy,datetime,hashlib,json,sys
+3 | | from pathlib import Path
+  | |________________________^
+4 |   repo=Path.cwd();code=repo/'.worktrees/train';sys.path[:0]=[str(code/'scripts'),str(code/'src')]
+5 |   from v2010_prepare import unmask
+  |
+help: Organize imports
+   |
+1  | """Use prior exact replay receipts; build new canonical preference pairs only."""
+   - import base64,collections,copy,datetime,hashlib,json,sys
+2  + import base64
+3  + import collections
+4  + import copy
+5  + import datetime
+6  + import hashlib
+7  + import json
+8  + import sys
+9  | from pathlib import Path
+10 +
+11 | repo=Path.cwd();code=repo/'.worktrees/train';sys.path[:0]=[str(code/'scripts'),str(code/'src')]
+   |
+
+F401 [*] `copy` imported but unused
+ --> work/v2010-i16/feasibility.py:2:27
+  |
+1 | """Use prior exact replay receipts; build new canonical preference pairs only."""
+2 | import base64,collections,copy,datetime,hashlib,json,sys
+  |                           ^^^^
+3 | from pathlib import Path
+4 | repo=Path.cwd();code=repo/'.worktrees/train';sys.path[:0]=[str(code/'scripts'),str(code/'src')]
+  |
+help: Remove unused import: `copy`
+  |
+1 | """Use prior exact replay receipts; build new canonical preference pairs only."""
+  - import base64,collections,copy,datetime,hashlib,json,sys
+2 + import base64,collections,datetime,hashlib,json,sys
+3 | from pathlib import Path
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> work/v2010-i16/feasibility.py:5:1
+   |
+ 3 |   from pathlib import Path
+ 4 |   repo=Path.cwd();code=repo/'.worktrees/train';sys.path[:0]=[str(code/'scripts'),str(code/'src')]
+ 5 | / from v2010_prepare import unmask
+ 6 | | from v20_train_core import render_trajectory
+ 7 | | from transformers import AutoTokenizer
+ 8 | | from lifemate.data import make_input,read_jsonl,tools_from_catalog
+ 9 | | from v20_prepare_g0 import whole_messages
+   | |_________________________________________^
+10 |   root=Path('/Users/bao/Downloads/train+public_test')
+11 |   out=repo/'work/v2010-i16';assert not (out/'report.json').exists()
+   |
+help: Organize imports
+   |
+4  | repo=Path.cwd();code=repo/'.worktrees/train';sys.path[:0]=[str(code/'scripts'),str(code/'src')]
+   - from v2010_prepare import unmask
+   - from v20_train_core import render_trajectory
+5  | from transformers import AutoTokenizer
+   - from lifemate.data import make_input,read_jsonl,tools_from_catalog
+6  | from v20_prepare_g0 import whole_messages
+7  + from v20_train_core import render_trajectory
+8  + from v2010_prepare import unmask
+9  +
+10 + from lifemate.data import make_input, read_jsonl, tools_from_catalog
+11 +
+12 | root=Path('/Users/bao/Downloads/train+public_test')
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> work/v2010-i17/filter.py:12:1
+   |
+10 | repo = Path.cwd()
+11 | sys.path[:0] = [str(repo / '.worktrees/train/src')]
+12 | from lifemate.data import tools_from_catalog
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 |
+14 | def sha(path):
+   |
+help: Organize imports
+   |
+13 |
+14 +
+15 | def sha(path):
+   |
+
+Found 34 errors.
+[*] 19 fixable with `--fix` (6 unsafe fixes available with `--fix --unsafe-fixes`).

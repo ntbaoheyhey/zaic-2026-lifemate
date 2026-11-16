@@ -1,0 +1,337 @@
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> scripts/v14_step_audit.py:49:19
+   |
+48 |     def complete(self, messages, *, tools, max_tokens, deadline):
+49 |         options = dict(tools=tools, add_generation_prompt=True, enable_thinking=False)
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+50 |         prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, **options)
+51 |         ids = self.tokenizer.apply_chat_template(
+   |
+help: Rewrite as a literal
+   |
+48 |     def complete(self, messages, *, tools, max_tokens, deadline):
+   -         options = dict(tools=tools, add_generation_prompt=True, enable_thinking=False)
+49 +         options = {"tools": tools, "add_generation_prompt": True, "enable_thinking": False}
+50 |         prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, **options)
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> scripts/v14_step_audit.py:59:13
+   |
+57 |             raise ValueError("Real inference context limit exceeded")
+58 |         self.turns.append(
+59 |             dict(prompt=prompt, token_ids=ids, messages=copy.deepcopy(messages))
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+60 |         )
+61 |         return ""
+   |
+help: Rewrite as a literal
+   |
+58 |         self.turns.append(
+   -             dict(prompt=prompt, token_ids=ids, messages=copy.deepcopy(messages))
+59 +             {"prompt": prompt, "token_ids": ids, "messages": copy.deepcopy(messages)}
+60 |         )
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> scripts/v14_step_audit.py:183:9
+    |
+181 |       atomic_json(
+182 |           args.output / "plan.json",
+183 | /         dict(
+184 | |             id="F1",
+185 | |             time=timestamp(),
+186 | |             source_ids=selected,
+187 | |             seed=1401,
+188 | |             selection="5 ask, 5 longest, 20 seeded multi-step own-train; no outcomes used",
+189 | |             code_hashes=pins,
+190 | |             historical_sha256=sha(historical_path.read_bytes()),
+191 | |             eos_ids=sorted(eos_ids),
+192 | |             bank_pins={k: v.pin for k, v in banks.items()},
+193 | |             max_steps=10,
+194 | |             max_calls=10,
+195 | |             max_tokens=256,
+196 | |             timeout=30,
+197 | |         ),
+    | |_________^
+198 |       )
+199 |       summaries = []
+    |
+help: Rewrite as a literal
+    |
+182 |         args.output / "plan.json",
+    -         dict(
+    -             id="F1",
+    -             time=timestamp(),
+    -             source_ids=selected,
+    -             seed=1401,
+    -             selection="5 ask, 5 longest, 20 seeded multi-step own-train; no outcomes used",
+    -             code_hashes=pins,
+    -             historical_sha256=sha(historical_path.read_bytes()),
+    -             eos_ids=sorted(eos_ids),
+    -             bank_pins={k: v.pin for k, v in banks.items()},
+    -             max_steps=10,
+    -             max_calls=10,
+    -             max_tokens=256,
+    -             timeout=30,
+    -         ),
+183 +         {
+184 +             "id": "F1",
+185 +             "time": timestamp(),
+186 +             "source_ids": selected,
+187 +             "seed": 1401,
+188 +             "selection": "5 ask, 5 longest, 20 seeded multi-step own-train; no outcomes used",
+189 +             "code_hashes": pins,
+190 +             "historical_sha256": sha(historical_path.read_bytes()),
+191 +             "eos_ids": sorted(eos_ids),
+192 +             "bank_pins": {k: v.pin for k, v in banks.items()},
+193 +             "max_steps": 10,
+194 +             "max_calls": 10,
+195 +             "max_tokens": 256,
+196 +             "timeout": 30,
+197 +         },
+198 |     )
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> scripts/v14_step_audit.py:239:23
+    |
+237 |               )
+238 |               observed = [event for event in trace["trace"] if "executed" in event]
+239 |               summary = dict(
+    |  _______________________^
+240 | |                 source_id=sid,
+241 | |                 expected_steps=len(base),
+242 | |                 captured_steps=backend.turn,
+243 | |                 gold_calls=len(trajectory["steps"]),
+244 | |                 actual_calls=len(prediction["tool_calls"]),
+245 | |                 stop_reason=trace["stop_reason"],
+246 | |                 calls_match=prediction["tool_calls"] == raw[sid]["label"]["tool_calls"],
+247 | |                 observations_match=[e["result"] for e in observed]
+248 | |                 == [e["result"] for e in trajectory["steps"]],
+249 | |                 mismatches=[],
+250 | |                 parser_failures=[],
+251 | |                 unreachable=[],
+252 | |                 trace=trace,
+253 | |             )
+    | |_____________^
+254 |               for name, pairs in train.items():
+255 |                   captures = backend.sinks[name].turns
+    |
+help: Rewrite as a literal
+    |
+238 |             observed = [event for event in trace["trace"] if "executed" in event]
+    -             summary = dict(
+    -                 source_id=sid,
+    -                 expected_steps=len(base),
+    -                 captured_steps=backend.turn,
+    -                 gold_calls=len(trajectory["steps"]),
+    -                 actual_calls=len(prediction["tool_calls"]),
+    -                 stop_reason=trace["stop_reason"],
+    -                 calls_match=prediction["tool_calls"] == raw[sid]["label"]["tool_calls"],
+    -                 observations_match=[e["result"] for e in observed]
+239 +             summary = {
+240 +                 "source_id": sid,
+241 +                 "expected_steps": len(base),
+242 +                 "captured_steps": backend.turn,
+243 +                 "gold_calls": len(trajectory["steps"]),
+244 +                 "actual_calls": len(prediction["tool_calls"]),
+245 +                 "stop_reason": trace["stop_reason"],
+246 +                 "calls_match": prediction["tool_calls"] == raw[sid]["label"]["tool_calls"],
+247 +                 "observations_match": [e["result"] for e in observed]
+248 |                 == [e["result"] for e in trajectory["steps"]],
+    -                 mismatches=[],
+    -                 parser_failures=[],
+    -                 unreachable=[],
+    -                 trace=trace,
+    -             )
+249 +                 "mismatches": [],
+250 +                 "parser_failures": [],
+251 +                 "unreachable": [],
+252 +                 "trace": trace,
+253 +             }
+254 |             for name, pairs in train.items():
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> scripts/v14_step_audit.py:292:30
+    |
+290 |                       token_diff = first_difference(train_ids, captured["token_ids"])
+291 |                       old = historical.get((sid, step)) if name == "e5" else None
+292 |                       record = dict(
+    |  ______________________________^
+293 | |                         source_id=sid,
+294 | |                         arm=name,
+295 | |                         step=step,
+296 | |                         terminal=pair["terminal"],
+297 | |                         inference_prompt=captured["prompt"],
+298 | |                         inference_token_ids=captured["token_ids"],
+299 | |                         training_prompt=pair["prompt"],
+300 | |                         training_token_ids=train_ids,
+301 | |                         target=pair["completion"],
+302 | |                         target_ids=target_ids,
+303 | |                         target_eos_index=stop,
+304 | |                         tokens_after_eos=target_ids[stop + 1 :],
+305 | |                         parser_accepts_target=parser_ok,
+306 | |                         byte_first_difference=byte_diff,
+307 | |                         token_first_difference=token_diff,
+308 | |                         historical_pair_matches=None
+309 | |                         if old is None
+310 | |                         else all(old[k] == pair[k] for k in ["prompt", "completion"]),
+311 | |                         demo_source_ids=[]
+312 | |                         if name == "none"
+313 | |                         else backend.wrappers[name].turns[step]["source_ids"],
+314 | |                     )
+    | |_____________________^
+315 |                       if byte_diff is not None or token_diff is not None:
+316 |                           summary["mismatches"].append(
+    |
+help: Rewrite as a literal
+    |
+291 |                     old = historical.get((sid, step)) if name == "e5" else None
+    -                     record = dict(
+    -                         source_id=sid,
+    -                         arm=name,
+    -                         step=step,
+    -                         terminal=pair["terminal"],
+    -                         inference_prompt=captured["prompt"],
+    -                         inference_token_ids=captured["token_ids"],
+    -                         training_prompt=pair["prompt"],
+    -                         training_token_ids=train_ids,
+    -                         target=pair["completion"],
+    -                         target_ids=target_ids,
+    -                         target_eos_index=stop,
+    -                         tokens_after_eos=target_ids[stop + 1 :],
+    -                         parser_accepts_target=parser_ok,
+    -                         byte_first_difference=byte_diff,
+    -                         token_first_difference=token_diff,
+    -                         historical_pair_matches=None
+292 +                     record = {
+293 +                         "source_id": sid,
+294 +                         "arm": name,
+295 +                         "step": step,
+296 +                         "terminal": pair["terminal"],
+297 +                         "inference_prompt": captured["prompt"],
+298 +                         "inference_token_ids": captured["token_ids"],
+299 +                         "training_prompt": pair["prompt"],
+300 +                         "training_token_ids": train_ids,
+301 +                         "target": pair["completion"],
+302 +                         "target_ids": target_ids,
+303 +                         "target_eos_index": stop,
+304 +                         "tokens_after_eos": target_ids[stop + 1 :],
+305 +                         "parser_accepts_target": parser_ok,
+306 +                         "byte_first_difference": byte_diff,
+307 +                         "token_first_difference": token_diff,
+308 +                         "historical_pair_matches": None
+309 |                         if old is None
+310 |                         else all(old[k] == pair[k] for k in ["prompt", "completion"]),
+    -                         demo_source_ids=[]
+311 +                         "demo_source_ids": []
+312 |                         if name == "none"
+313 |                         else backend.wrappers[name].turns[step]["source_ids"],
+    -                     )
+314 +                     }
+315 |                     if byte_diff is not None or token_diff is not None:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> scripts/v14_step_audit.py:339:14
+    |
+337 |                   flush=True,
+338 |               )
+339 |       report = dict(
+    |  ______________^
+340 | |         id="F1",
+341 | |         time=timestamp(),
+342 | |         sources=len(summaries),
+343 | |         captured_steps=sum(r["captured_steps"] for r in summaries),
+344 | |         expected_steps=sum(r["expected_steps"] for r in summaries),
+345 | |         mismatches=[
+346 | |             {"source_id": r["source_id"], "differences": r["mismatches"]}
+347 | |             for r in summaries
+348 | |             if r["mismatches"]
+349 | |         ],
+350 | |         parser_failures=sum(len(r["parser_failures"]) for r in summaries),
+351 | |         actual_calls_match_sources=sum(r["calls_match"] for r in summaries),
+352 | |         observations_match_sources=sum(r["observations_match"] for r in summaries),
+353 | |         stops=dict(Counter(r["stop_reason"] for r in summaries)),
+354 | |         unreachable=[
+355 | |             {"source_id": r["source_id"], "steps": r["unreachable"]}
+356 | |             for r in summaries
+357 | |             if r["unreachable"]
+358 | |         ],
+359 | |         journal_sha256=sha((args.output / "journal.jsonl").read_bytes()),
+360 | |         steps_sha256=sha((args.output / "steps.jsonl").read_bytes()),
+361 | |     )
+    | |_____^
+362 |       atomic_json(args.output / "report.json", report)
+363 |       print(json.dumps(report), flush=True)
+    |
+help: Rewrite as a literal
+    |
+338 |             )
+    -     report = dict(
+    -         id="F1",
+    -         time=timestamp(),
+    -         sources=len(summaries),
+    -         captured_steps=sum(r["captured_steps"] for r in summaries),
+    -         expected_steps=sum(r["expected_steps"] for r in summaries),
+    -         mismatches=[
+339 +     report = {
+340 +         "id": "F1",
+341 +         "time": timestamp(),
+342 +         "sources": len(summaries),
+343 +         "captured_steps": sum(r["captured_steps"] for r in summaries),
+344 +         "expected_steps": sum(r["expected_steps"] for r in summaries),
+345 +         "mismatches": [
+346 |             {"source_id": r["source_id"], "differences": r["mismatches"]}
+347 |             for r in summaries
+348 |             if r["mismatches"]
+349 |         ],
+    -         parser_failures=sum(len(r["parser_failures"]) for r in summaries),
+    -         actual_calls_match_sources=sum(r["calls_match"] for r in summaries),
+    -         observations_match_sources=sum(r["observations_match"] for r in summaries),
+    -         stops=dict(Counter(r["stop_reason"] for r in summaries)),
+    -         unreachable=[
+350 +         "parser_failures": sum(len(r["parser_failures"]) for r in summaries),
+351 +         "actual_calls_match_sources": sum(r["calls_match"] for r in summaries),
+352 +         "observations_match_sources": sum(r["observations_match"] for r in summaries),
+353 +         "stops": dict(Counter(r["stop_reason"] for r in summaries)),
+354 +         "unreachable": [
+355 |             {"source_id": r["source_id"], "steps": r["unreachable"]}
+356 |             for r in summaries
+357 |             if r["unreachable"]
+358 |         ],
+    -         journal_sha256=sha((args.output / "journal.jsonl").read_bytes()),
+    -         steps_sha256=sha((args.output / "steps.jsonl").read_bytes()),
+    -     )
+359 +         "journal_sha256": sha((args.output / "journal.jsonl").read_bytes()),
+360 +         "steps_sha256": sha((args.output / "steps.jsonl").read_bytes()),
+361 +     }
+362 |     atomic_json(args.output / "report.json", report)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_v208_fit.py:9:1
+   |
+ 8 |   sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+ 9 | / from v208_fit import approved_recipe, epoch_one_gate, summarize_teacher
+10 | | from v20_train_core import fit_recipe
+   | |_____________________________________^
+help: Organize imports
+   |
+8  | sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+9  + from v20_train_core import fit_recipe
+10 | from v208_fit import approved_recipe, epoch_one_gate, summarize_teacher
+   - from v20_train_core import fit_recipe
+11 |
+   |
+
+Found 7 errors.
+[*] 1 fixable with `--fix` (6 unsafe fixes available with `--fix --unsafe-fixes`).

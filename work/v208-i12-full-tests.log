@@ -1,0 +1,187 @@
+..........E...................E.................E...E................................................................................................................................................................................................{"role": "model", "verified_files": 0}
+{"package_sealed": true, "template_sha256": "c4d2935400c5c3d77f17af96207009bafff887d7511a12dfa2d3f3a51474a2f6"}
+.......................................................{"package_sealed": true, "template_sha256": "3f684c0a0771fd6ad0d69e07d8a3a278c1a865c293a89bc4d091169316c2a1dc"}
+..........................................usage: python -m unittest [-h]
+                          {split,infer,evaluate,transcribe,asr-evaluate} ...
+python -m unittest: error: --current-read-prompt supports --controller native only
+......./opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 50980 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....................{"id": "one", "calls": 1, "reason": "final_text"}
+.{"index": 1, "id": "one", "seconds": 0.0}
+.........................................................................................................................................................................................................................................................................................................{"phase": "smoke20", "arm": "main-e5", "fewshot_token_budget": 2048, "samples": 20, "timeouts": 0, "execution_errors": 0}
+{"phase": "smoke20", "arm": "main-fs0", "fewshot_token_budget": 0, "samples": 20, "timeouts": 0, "execution_errors": 0}
+{"phase": "audio152", "arm": "main-e5", "fewshot_token_budget": 2048, "samples": 152, "timeouts": 0, "execution_errors": 0}
+{"phase": "audio152", "arm": "main-fs0", "fewshot_token_budget": 0, "samples": 152, "timeouts": 0, "execution_errors": 0}
+........................................................................................../Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/bao/Downloads/train+public_test/train/train_tools_catalog.json' mode='r' encoding='utf-8'>
+  catalog = json.load(open(cp, encoding="utf-8")) if cp.is_file() else None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/bao/Downloads/train+public_test/train/train_environment/train_1050/state.json' mode='r' encoding='utf-8'>
+  return Session(question_id, json.load(open(state_path, encoding="utf-8")), catalog)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............sssss.ss.............................................................{"step": 1, "loss": 1.4053832292556763, "tokens": 2, "lr": 0.0001}
+{"step": 2, "loss": 1.4050543308258057, "tokens": 2, "lr": 0.0001}
+.....................ss................................................................................................................................................................................ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+.ASR 2/2 audio files
+............................................................................................................................................................................................................................................sss......................................................................................................................................................sssssssssssss..............................................s....................F......../Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py:41: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmpgliopeoz/train/train_environment/source/state.json' mode='r' encoding='utf-8'>
+  return Session(question_id, json.load(open(state_path, encoding="utf-8")), catalog)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....s...ss...F......F...................................s.............F.....Fs..F........s.............F..........F..{"complete":true,"id":"example"}
+........s.s.{"batch_seconds":0.00010399999155197293,"completed_sources":1}
+.{"batch_seconds":0.00011325000377837569,"completed_sources":2}
+............................................s
+======================================================================
+ERROR: test_appliance_delay (unittest.loader._FailedTest.test_appliance_delay)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_appliance_delay
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_appliance_delay.py", line 4, in <module>
+    from submission_entrypoint import runtime_config
+ModuleNotFoundError: No module named 'submission_entrypoint'
+
+
+======================================================================
+ERROR: test_artifact_copy (unittest.loader._FailedTest.test_artifact_copy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_artifact_copy
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_artifact_copy.py", line 8, in <module>
+    import artifact_copy
+ModuleNotFoundError: No module named 'artifact_copy'
+
+
+======================================================================
+ERROR: test_asr_adapter_targets (unittest.loader._FailedTest.test_asr_adapter_targets)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_asr_adapter_targets
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_asr_adapter_targets.py", line 3, in <module>
+    from asr_cuda_eval import adapter_targets_match
+ModuleNotFoundError: No module named 'asr_cuda_eval'
+
+
+======================================================================
+ERROR: test_asr_continuation (unittest.loader._FailedTest.test_asr_continuation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_asr_continuation
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_asr_continuation.py", line 6, in <module>
+    from kaggle_inputs import verify_files
+ModuleNotFoundError: No module named 'kaggle_inputs'
+
+
+======================================================================
+FAIL: test_program_pilot_and_clarification_guards (test_v19_program_tasks.ClarificationContractTests.test_program_pilot_and_clarification_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v19_program_tasks.py", line 128, in test_program_pilot_and_clarification_guards
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ModuleNotFoundError: No module named 'v19_program_tasks'
+
+
+======================================================================
+FAIL: test_all_slots_replay_and_semantic_guards_with_official_runtime (test_v19_synthetic.SyntheticPilotTests.test_all_slots_replay_and_semantic_guards_with_official_runtime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v19_synthetic.py", line 155, in test_all_slots_replay_and_semantic_guards_with_official_runtime
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ModuleNotFoundError: No module named 'v19_synthetic'
+
+
+======================================================================
+FAIL: test_reference_conversion_and_corrupt_observation_refusal (test_v19_synthetic_training.SyntheticTrainingTests.test_reference_conversion_and_corrupt_observation_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v19_synthetic_training.py", line 168, in test_reference_conversion_and_corrupt_observation_refusal
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ModuleNotFoundError: No module named 'v19_synthetic'
+
+
+======================================================================
+FAIL: test_real_kit_pairs_require_lookup_and_reject_wrong_followup (test_v20_ambiguity_tasks.AmbiguityTasksTests.test_real_kit_pairs_require_lookup_and_reject_wrong_followup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v20_ambiguity_tasks.py", line 70, in test_real_kit_pairs_require_lookup_and_reject_wrong_followup
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ModuleNotFoundError: No module named 'v19_synthetic'
+
+
+======================================================================
+FAIL: test_real_kit_pairs_replay_reject_swapped_actions_and_family_collision (test_v20_counterfactual_tasks.CounterfactualTasksTests.test_real_kit_pairs_replay_reject_swapped_actions_and_family_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v20_counterfactual_tasks.py", line 61, in test_real_kit_pairs_replay_reject_swapped_actions_and_family_collision
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ModuleNotFoundError: No module named 'v19_synthetic'
+
+
+======================================================================
+FAIL: test_real_kit_replay_and_frozen_family_exclusion (test_v20_dependency_tasks.DependencyTasksTests.test_real_kit_replay_and_frozen_family_exclusion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v20_dependency_tasks.py", line 79, in test_real_kit_replay_and_frozen_family_exclusion
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ModuleNotFoundError: No module named 'v19_synthetic'
+
+
+======================================================================
+FAIL: test_train_apps_replay_history_and_frozen_input (test_v20_program_tasks.V20ProgramTests.test_train_apps_replay_history_and_frozen_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v20_program_tasks.py", line 77, in test_train_apps_replay_history_and_frozen_input
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ModuleNotFoundError: No module named 'v20_program_tasks'
+
+
+======================================================================
+FAIL: test_both_runtime_registries_and_local_replay (test_v20_teacher.V20TeacherTests.test_both_runtime_registries_and_local_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/train/tests/test_v20_teacher.py", line 135, in test_both_runtime_registries_and_local_replay
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ModuleNotFoundError: No module named 'v20_teacher'
+
+
+----------------------------------------------------------------------
+Ran 1692 tests in 106.723s
+
+FAILED (failures=8, errors=4, skipped=35)
