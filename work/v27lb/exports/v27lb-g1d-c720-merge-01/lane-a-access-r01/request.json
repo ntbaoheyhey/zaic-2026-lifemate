@@ -1,0 +1,40 @@
+{
+  "time": "2026-11-16T08:27:26.057031+07:00",
+  "export_job": "v27lb-g1d-c720-merge-01",
+  "kernel": "tietietie/zaic26-v27lb-g1d-c720-merge-01",
+  "A_accounts": [
+    "acc4",
+    "acc12",
+    "acc6",
+    "acc19",
+    "acc14"
+  ],
+  "request": "At export terminal, collect/check B metadata and publish export GO. Verify or grant these A accounts private read access to the exact version1 export for c720 qualification; preserve group sharing. A will independently check mounted input access before launch.",
+  "A_observation": "outputs/release/v27-g1d-c720/export-access-observation-v279.json",
+  "A_observation_sha256": "aa52a966d0d1a9c72d8ee9f8eefa0f4e7e869ff0a0ba43f4814e94f91cc3eef5",
+  "planned_jobs": [
+    {
+      "job": "v27b-c720-p50-p0-01",
+      "account": "acc4"
+    },
+    {
+      "job": "v27b-c720-p50-p1-01",
+      "account": "acc12"
+    },
+    {
+      "job": "v27b-c720-p30-p0-01",
+      "account": "acc6"
+    },
+    {
+      "job": "v27b-c720-p30-p1-01",
+      "account": "acc19"
+    },
+    {
+      "job": "v27b-c720-notebook-p0-01",
+      "account": "acc14"
+    }
+  ],
+  "wall_cap_seconds_per_job": 10800,
+  "physical_gpu_hours_per_job": 6,
+  "scope": "Access request and prospective assignment only; no launch admission or final selection."
+}

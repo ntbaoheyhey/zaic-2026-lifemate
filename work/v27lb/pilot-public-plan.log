@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/launch_pilot_pair.py", line 249, in <module>
+    main(args.panel, args.mode)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/launch_pilot_pair.py", line 140, in main
+    plan, pre, files, original, local = local_contract(panel)
+                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/launch_pilot_pair.py", line 51, in local_contract
+    review = load(review_path)
+             ^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/launch_export.py", line 28, in <lambda>
+    load = lambda p: json.loads(Path(p).read_text())
+                                ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/C/v27C-v27lb-pilot-pair-plans-r02.json'

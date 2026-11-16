@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/prepare_pilot_pair.py", line 170, in <module>
+    {'prepare': prepare, 'check': check, 'resume-a152': resume_a152}[args.mode]()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/prepare_pilot_pair.py", line 122, in check
+    current_review(view, plan)
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v26a_kaggle.py", line 177, in current_review
+    checked_soup(repo, plan)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/pilot_pair_contract.py", line 131, in soup
+    return checked_soup(repo, plan) if plan['job'].startswith(PREFIX) else original_soup(repo, plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/pilot_pair_contract.py", line 104, in checked_soup
+    expanded = expand_assets(plan, repo / 'outputs/kaggle' / plan['job'] / 'shared-assets')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v22_assets.py", line 71, in expand_assets
+    raise ValueError("Shared assets contain duplicate file names")
+ValueError: Shared assets contain duplicate file names

@@ -1,0 +1,353 @@
+{
+  "time": "2026-11-16T03:21:04.829923+07:00",
+  "rows": [
+    {
+      "job": "v27lb-g1d-c720-public-01",
+      "file": "outputs/public/v27.9-mon/15-g1d-c720.jsonl",
+      "filename": "15-g1d-c720.jsonl",
+      "source": ".worktrees/lb/work/v27lb/results/v27lb-g1d-c720-public-01/r01/producer/public.jsonl",
+      "sha256": "599446b34353a7a5a9941e9ddd232b9e497baad6d548b01a33637f4c50c6718a",
+      "checker": "outputs/handoff/v22/C/v27C-v27lb-g1d-c720-public-01-delivery-v279-r01.json",
+      "checker_sha256": "cf3814ad5b32e5d5daaaf0130157a5386071a734bccf28aff9bda65b7c70a7f7",
+      "A152": {
+        "status": "MEASURED",
+        "job": "v27lb-g1d-c720-a152-01",
+        "parent_job": "v26d-f5-a152-recovery-date-v27-01",
+        "value": 92.5219298245614,
+        "parent_value": 89.25509797220326,
+        "delta": 3.2668318523581377,
+        "raw_child_and_parent_reexecuted": true,
+        "child_report_sha256": "35a6d86f9b0e7acbae4fef18d640eb663266f7f2b74ffee9f64994c1b57a398a",
+        "parent_report_sha256": "42a7c65c362efedb826f1f80d4e98cb8eebb606ae9873d85a54b1741c924d2b2",
+        "collection_sha256": "e0cb07fb62fbfc465ef5ef3fe6bc6a5e47b5467c6b969d012bc36fa2d2af8edd",
+        "plan_sha256": "d82352e089468449e77b0cc56a0e59e2eb252c2dd5c25a1587d0626ddde7ddab"
+      },
+      "timeouts50": 0,
+      "t4_slow": 62,
+      "counters": {
+        "samples": 634,
+        "empty_read_samples": 46,
+        "empty_read_calls": 110,
+        "empty_then_ask": 3,
+        "read_only_stops": 61,
+        "final_asks": 59,
+        "empty_predictions": 42,
+        "recovery_fired": 36,
+        "recovery_nonempty": 20,
+        "recovery_result_unknown": 0,
+        "write_calls": 735,
+        "write_app_unmentioned": 347,
+        "write_app_mention_unknown": 0,
+        "write_after_empty_read": 40,
+        "spurious_write_proxy": 364,
+        "spurious_write_proxy_samples": 280,
+        "translator_calls": 16,
+        "translator_unchanged": 11,
+        "translator_comparison_unknown": 0,
+        "samples_over_27_5s": 62,
+        "samples_without_50s_watchdog": 0,
+        "timeouts_at_50s_observed": 0,
+        "samples_missing_asr": 0,
+        "missing_asr_clips": 0,
+        "trace_event_gap_samples": 0,
+        "missing_result_events": 0,
+        "read_result_unknown": 0,
+        "write_after_empty_unknown": 0,
+        "spurious_write_proxy_unknown": 0,
+        "recovery_unobserved_samples": 0,
+        "timeouts_at_50s": 0,
+        "samples_over_27_5s_on_t4": 62,
+        "identity": {
+          "overall": {
+            "samples": 634,
+            "identical": 634,
+            "pct": 100.0
+          },
+          "new_apps": {
+            "samples": 410,
+            "identical": 410,
+            "pct": 100.0
+          },
+          "seen_apps": {
+            "samples": 224,
+            "identical": 224,
+            "pct": 100.0
+          }
+        }
+      },
+      "reason": "Retained G1d c720 from the complete finite training trajectory.",
+      "scored_identity_comparisons_at_handoff": [
+        {
+          "file": "outputs/public/v24-f4syn-c00006308-final-alpha1-wpl-e4-742ac441-public.jsonl",
+          "sha256": "01d9e81337ddf028f6473d177678c4a26db9ff97dca35e02fcd0aa1bbd274d7a",
+          "score_evidence": "outputs/public/v24-f4syn-c00006308-final-alpha1-wpl-e4-742ac441-public.score.json",
+          "samples": 634,
+          "identical_final_states": 467,
+          "identity_pct": 73.65930599369085
+        },
+        {
+          "file": "outputs/public/v22-c2-c720-alpha0.7-public.jsonl",
+          "sha256": "0aacf8186940a15ebc59513e93df87df0e1007e336a77be03e6331252319e4b7",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 295,
+          "identity_pct": 46.52996845425867
+        },
+        {
+          "file": "outputs/public/v27.9-nop-tiep/12-g1c-first.jsonl",
+          "sha256": "1b98ec55c6979a4a941bd026b1b4c0af3c4e3d2114ac79b86f188dd40be4f688",
+          "score_evidence": "outputs/public/v26a-g1c-first-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 472,
+          "identity_pct": 74.44794952681389
+        },
+        {
+          "file": "outputs/public/v23-c2-c1178-alpha1-wpm-e6-public.jsonl",
+          "sha256": "2a8db44e194462f437a5fa2fb5292b1b04aa79397fb3a36b37506e8b3bb060d2",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 382,
+          "identity_pct": 60.25236593059937
+        },
+        {
+          "file": "outputs/public/v22-c2-c1178-alpha1-public.jsonl",
+          "sha256": "47dcbdf31ebacdba3bf2463f4080afe3322d327687fcd1b97271f50d3a42e6aa",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 315,
+          "identity_pct": 49.68454258675079
+        },
+        {
+          "file": "outputs/public/v27.9-nop-ngay/05-g1c-final.jsonl",
+          "sha256": "5003db4d8905b6cfce026291c73df3040c193c19638f1a40858b7fce0c382b02",
+          "score_evidence": "outputs/public/v26a-g1c-final-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 483,
+          "identity_pct": 76.18296529968454
+        },
+        {
+          "file": "outputs/public/v27.9-nop-ngay/06-g1a-final.jsonl",
+          "sha256": "50d0874c8ed6bd10b5c21dd43cff18ebaff0cba987444b87224ca0dceff7728a",
+          "score_evidence": "outputs/public/v26a-g1a-final-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 481,
+          "identity_pct": 75.86750788643533
+        },
+        {
+          "file": "outputs/public/v27.9-nop-tiep/10-soup-g1d-first-final.jsonl",
+          "sha256": "5aa6e97321ca926d29181b4a0c7e15612c095cfb3a846b905ca05684793e1689",
+          "score_evidence": "outputs/public/v26a-soup-g1d-first-final-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 593,
+          "identity_pct": 93.53312302839117
+        },
+        {
+          "file": "outputs/public/v22-review/v22-i22-alpha1-public.jsonl",
+          "sha256": "5efd271e9da6c7f6c700e28e5af129d818fa67a7bf121514f90065d0234c0d31",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 286,
+          "identity_pct": 45.110410094637224
+        },
+        {
+          "file": "outputs/public/v22-c2-c720-alpha1-public.jsonl",
+          "sha256": "6578b93ec6a089e4971c778a766d8ce75be6e9804e0b1227b0c181bf8778bc8a",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 310,
+          "identity_pct": 48.89589905362776
+        },
+        {
+          "file": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.jsonl",
+          "sha256": "739e6c3e5a6429e3451946691cee584a87aa0c8857b3c406b1b45983bcf9a3fb",
+          "score_evidence": "outputs/public/v24-f4-c00006188-final-alpha1-wpl-e4-742ac441-public.score.json",
+          "samples": 634,
+          "identical_final_states": 466,
+          "identity_pct": 73.50157728706624
+        },
+        {
+          "file": "outputs/public/v22-review/v22-r1-alpha1-public.jsonl",
+          "sha256": "76b968c593fe481db932fc945635dc4a3c28bb51105b56bce5930e8297c44c93",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 287,
+          "identity_pct": 45.26813880126183
+        },
+        {
+          "file": "outputs/public/v27.9-nop-ngay/04-soup-g1a-g1c.jsonl",
+          "sha256": "786d71965bd0a4e61381ec3e64604cbdc74bc801aafb78058524207d5f156422",
+          "score_evidence": "outputs/public/v26a-soup-g1a-g1c-public-02.score.json",
+          "samples": 634,
+          "identical_final_states": 486,
+          "identity_pct": 76.65615141955836
+        },
+        {
+          "file": "outputs/public/v27.9-nop-tiep/11-f5-recovery-date.jsonl",
+          "sha256": "7abf64b0b067625cff05eec4e6eb6e51e0fee0d25ad8fe0cf436afbbe3253ed8",
+          "score_evidence": "outputs/public/v26d-f5-public-recovery-date-v27-01.score.json",
+          "samples": 634,
+          "identical_final_states": 529,
+          "identity_pct": 83.4384858044164
+        },
+        {
+          "file": "outputs/public/v27.9-nop-ngay/01-g1d-final.jsonl",
+          "sha256": "904a3506471bd490169584c6bed48fae6506fa5f0f51818eab6860a1add664bf",
+          "score_evidence": "outputs/public/v26a-g1d-final-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 584,
+          "identity_pct": 92.11356466876971
+        },
+        {
+          "file": "outputs/public/v27.9-nop-ngay/03-soup-g1a-g1b.jsonl",
+          "sha256": "916b19f386d7082a4ee6f47a12e0456a509e10488697c0120a2f0a5741cfba2a",
+          "score_evidence": "outputs/public/v26a-soup-g1a-g1b-public-02.score.json",
+          "samples": 634,
+          "identical_final_states": 482,
+          "identity_pct": 76.02523659305994
+        },
+        {
+          "file": "outputs/public/v23-c2-c1178-alpha1-wpl-public.jsonl",
+          "sha256": "99a58c8a97eb46003c799354140c51a60d9a5712f7027f57825e377120e94d2c",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 386,
+          "identity_pct": 60.88328075709779
+        },
+        {
+          "file": "outputs/public/v22-c2-c1178-alpha1-wpm-public.jsonl",
+          "sha256": "a1c785a97242908c2711133d7eae4e506f5c2c6994cb2ce85a13fc1987514ba0",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 361,
+          "identity_pct": 56.94006309148265
+        },
+        {
+          "file": "outputs/public/v27.9-nop-ngay/07-g1b-final.jsonl",
+          "sha256": "a4caa566939ede63b54abb554ee08f44a0bb35e542b26f88732bcdb6036dfba1",
+          "score_evidence": "outputs/public/v26a-g1b-final-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 485,
+          "identity_pct": 76.49842271293376
+        },
+        {
+          "file": "outputs/public/v27.9-nop-ngay/02-g1d-c1440.jsonl",
+          "sha256": "b046c68f9a8a97a7b8792bc2471ff24b44b6c39fa2a08a69aa42d984e0473db8",
+          "score_evidence": "outputs/public/v26a-g1d-c1440-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 584,
+          "identity_pct": 92.11356466876971
+        },
+        {
+          "file": "outputs/public/v27.9-nop-tiep/09-g1g-first.jsonl",
+          "sha256": "b05ff93c1133edf47b795999753f61a1ab9f94d54f4e7c7e7cedde1017d2dc81",
+          "score_evidence": "outputs/public/v26a-g1g-first-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 557,
+          "identity_pct": 87.85488958990537
+        },
+        {
+          "file": "outputs/public/v27.3-nop-ngay/01-g1a-mid.jsonl",
+          "sha256": "b70e7b263538585b3d9c3c587ecdd9319e987cb89e90f848f1cfdd837162ffbb",
+          "score_evidence": "outputs/public/v26a-g1a-mid-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 480,
+          "identity_pct": 75.70977917981072
+        },
+        {
+          "file": "outputs/public/v23-f5-seg1-alpha1-wpm-e4-public.jsonl",
+          "sha256": "ce67bc8230ce0edfe7e8fd816d29fa5f57acdb4e70cafbede6b6a8dfce6ac4a1",
+          "score_evidence": "outputs/public/v23-f5-seg1-alpha1-wpm-e4-public.score.json",
+          "samples": 634,
+          "identical_final_states": 376,
+          "identity_pct": 59.305993690851736
+        },
+        {
+          "file": "outputs/public/v21-r1-a070-public-01.jsonl",
+          "sha256": "cf5bcb370e17eb1f20162c324f5dbfce453e5486273357e829461c634c41724f",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v20/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 288,
+          "identity_pct": 45.42586750788644
+        },
+        {
+          "file": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.jsonl",
+          "sha256": "d0ea865071547f5da3501e29685c621901bc7247038d451107d3004a8ebcd2cc",
+          "score_evidence": "outputs/public/v23-f5-seg1-c00001646-first-alpha1-wpl-e4-742ac441-public.score.json",
+          "samples": 634,
+          "identical_final_states": 427,
+          "identity_pct": 67.35015772870662
+        },
+        {
+          "file": "outputs/public/v26d-f4-public-recovery-03-public.jsonl",
+          "sha256": "d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd",
+          "score_evidence": "outputs/public/v26d-f4-public-recovery-03-public.score.json",
+          "samples": 634,
+          "identical_final_states": 477,
+          "identity_pct": 75.23659305993691
+        },
+        {
+          "file": "outputs/public/v23-c2-c1178-alpha1-wpl-all-public.jsonl",
+          "sha256": "d7f31e2273ff3ad14ee9510e56470850f3bfa69642f3419bf8847f0c7f7ea679",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 429,
+          "identity_pct": 67.66561514195584
+        },
+        {
+          "file": "outputs/public/v27.3-nop-ngay/02-g1d-first.jsonl",
+          "sha256": "daef9c3fddc2e085b37c000dc8613ac548b63dd4008f23f28fde99da9be1a5e0",
+          "score_evidence": "outputs/public/v26a-g1d-first-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 575,
+          "identity_pct": 90.69400630914826
+        },
+        {
+          "file": "outputs/public/v24-f5-c00004554-final-alpha1-wpl-e4-742ac441-public.jsonl",
+          "sha256": "dbbfbd0cc7dccad53d77493bcfa7e6a3617cf05a7f34cdbfe03955bea4d38e15",
+          "score_evidence": "outputs/public/v24-f5-c00004554-final-alpha1-wpl-e4-742ac441-public.score.json",
+          "samples": 634,
+          "identical_final_states": 508,
+          "identity_pct": 80.12618296529969
+        },
+        {
+          "file": "outputs/public/v22-c2-c960-alpha1-public.jsonl",
+          "sha256": "dbd61e37e9229f67a885f29d6983dbdcb14a9678ae974c1ac610d699fd5d8d56",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 311,
+          "identity_pct": 49.05362776025237
+        },
+        {
+          "file": "outputs/public/v27.9-nop-ngay/08-g1f-final.jsonl",
+          "sha256": "ebbc9a650eda77a2534980e9b197f3010d329ad5214cc8b3b67d31c6b96fef9f",
+          "score_evidence": "outputs/public/v26a-g1f-final-public-01.score.json",
+          "samples": 634,
+          "identical_final_states": 485,
+          "identity_pct": 76.49842271293376
+        },
+        {
+          "file": "outputs/public/v22-review/v22-c2-c480-alpha1-public.jsonl",
+          "sha256": "ecf991375442de14c8f87351fcaa008bcc50275e8944f9e41851131453775cb4",
+          "score_evidence": "/Users/bao/Documents/ChatGPT/zaic/outputs/handoff/v22/RESULTS.jsonl: user-confirmed public score with file hash",
+          "samples": 634,
+          "identical_final_states": 315,
+          "identity_pct": 49.68454258675079
+        },
+        {
+          "file": "outputs/public/v27.3-nop-ngay/03-f4-token-recovery.jsonl",
+          "sha256": "f3102900535a7c256c1c41dd77b085b0f4a1e922f7996036baa029e431b4e834",
+          "score_evidence": "outputs/public/v26d-f4-public-token-recovery-01-public.score.json",
+          "samples": 634,
+          "identical_final_states": 476,
+          "identity_pct": 75.0788643533123
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    "v27lb-g1d-c720-public-01"
+  ],
+  "attempt": 1,
+  "source_sha256": "0d87a42a2bce0ebf239ad8af9666354c8c77ad85a9cb69e3a7d49ad70ada8b4a",
+  "budget_before_sha256": "45414bf89cd1de3277cd14cebf33f317f4938b6a224a73d13e49b5f6427d6f80"
+}

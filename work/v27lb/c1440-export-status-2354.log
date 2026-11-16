@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/collect_export.py", line 191, in <module>
+    main()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/collect_export.py", line 176, in main
+    metadata(args.job)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/collect_export.py", line 81, in metadata
+    files = list_files(api, item['kernel_slug'] + '/1')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/collect_export.py", line 56, in list_files
+    assert item.name not in records
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/prepare_pilot_pair.py", line 148, in <module>
+    (prepare if args.mode == 'prepare' else check)()
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/prepare_pilot_pair.py", line 75, in prepare
+    prepare_a152(view, output['public'], ROOT / blueprint['evaluation_plan'],
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v27a_final_a152.py", line 201, in prepare
+    spec = matched_spec(plan, public, public_pre["plan_sha256"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v27a_final_a152.py", line 48, in matched_spec
+    raise ValueError("Matched A152 differs from its completed final-public stack")
+ValueError: Matched A152 differs from its completed final-public stack

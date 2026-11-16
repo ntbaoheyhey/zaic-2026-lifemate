@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/checker/final-checkpoint.py", line 90, in <module>
+    review(parser.parse_args().arm)
+  File "/Users/bao/Documents/ChatGPT/zaic/work/v27/checker/final-checkpoint.py", line 43, in review
+    receipt = checked_collection(collected, plan['job'])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/v26a_score.py", line 22, in checked_collection
+    raise ValueError("Require a complete collection from this exact job")
+ValueError: Require a complete collection from this exact job

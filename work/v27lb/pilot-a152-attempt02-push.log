@@ -1,0 +1,12 @@
+Dataset URL: https://www.kaggle.com/datasets/doanemily/zaic26-wpl-all-inference-v23b
+Dataset URL: https://www.kaggle.com/datasets/tietietie/zaic26-v27lb-pilot-pair-a152-01-input
+Dataset URL: https://www.kaggle.com/datasets/tietietie/zaic26-v27lb-pilot-pair-a152-01-input
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/launch_pilot_pair_r02.py", line 256, in <module>
+    main(args.panel, args.mode)
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/launch_pilot_pair_r02.py", line 213, in main
+    observed = live_admission(api, metadata, admission_doc, 'V27LB', account, local['physical_gpu_hour_cap'],
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/scripts/kaggle_claims.py", line 349, in live_admission
+    raise ValueError(
+ValueError: Account fails live capacity, ownership, quota or deadline admission

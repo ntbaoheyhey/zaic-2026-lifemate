@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/diagnose_session_output.py", line 14, in <module>
+    lengths = {name: content_length(files[name]) for name in selected}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/diagnose_session_output.py", line 14, in <dictcomp>
+    lengths = {name: content_length(files[name]) for name in selected}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bao/Documents/ChatGPT/zaic/.worktrees/lb/work/v27lb/output_metadata.py", line 45, in content_length
+    response.raise_for_status()
+  File "/Users/bao/Documents/ChatGPT/zaic/.venv/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://www.kaggleusercontent.com/kf/369962421/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..9bEdn7NH06IX0DmM6ZZ-hQ.vc6T6kHdLhAos7fU4BeNvyKUFI1CYVxh4HXa1BIIYbN2wK894szCMSjLga39wT8iopABh06DBOzCJ3IziUJWwGeAEP2frpjavERnJIkKUFEwEqKZVXOKfW_I8T77aj41F444JrYQUXOju77d2xT42dYoI0Cve7PyCp_KOWLFojhtzxIZfjgh0o2Y4Tp1-2Pbkk5Kpn2EHoZRZnYkZHGQhbEULYopKd40tbVH9D59PxmjwnVNyyjgYQN3jeXHGVYBrUwxx5rwdYHBSqRPUMYuw_IryNVw1yXm-8E6XUdAZlBhDc6COVU56OpnGMlCry7RGkw_rgaB-7hLpFewi6j83a0nJajVaGvQPixVT9cbnfL8Vg8m6_jXAoPjgnQ51XPeUNJ3ItGF4OFIs6441jEFcp4GhUH5Y2Wl8JHkaSJc9C1nOuL6ZDhleaHcGVc_tvM_pM48uVRhG8iLoev32eQFy5LlqT2KP0IKNQ2lW_q770jKRopoaxLzRVu4-lrDoH63i2-JZDB8jM9CbfSoBCV8Ffin-7RSNzGRBTg3Ly0EwHl5vRtrc22m_13YsRYDPQh7quUCumdcBivIk80aPZpZs2yeMvTe7pfQ9uh-Oq2PL9cP35jXfYnnBBk8W9fbed31.hWiCq_PrUC-qc76m9h58KA/merge-result.json

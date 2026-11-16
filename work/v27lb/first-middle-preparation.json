@@ -1,0 +1,33 @@
+{
+  "time": "2026-11-15T22:35:03.257306+07:00",
+  "status": "SEALED_AWAIT_SEPARATE_CHECKER",
+  "public_job": "v27lb-soup-g1d-first-c1440-public-01",
+  "a152_job": "v27lb-soup-g1d-first-c1440-a152-01",
+  "parents": [
+    {
+      "job": "v26a-g1d-c1440-public-01",
+      "plan_sha256": "5951f9da50a476478125ea69b793d2cbac76d87d2712b18034440570ffa00750",
+      "checker": "outputs/handoff/v22/C/v27C-g1d-c1440-checkpoint.json",
+      "checker_sha256": "a4b9aaa703b3da7cc21fc8de0cf21e19cd8918bfecc9643d2035698db81ae023"
+    },
+    {
+      "job": "v26a-g1d-first-public-01",
+      "plan_sha256": "b3b1401b2fc013ed35f4b11ac3889558cabe5278f777f04f41b21f5179f462ce",
+      "checker": "outputs/handoff/v22/C/v27C-g1d-first-checkpoint.json",
+      "checker_sha256": "34d13576f3a7137f431bbe646a791e6b289a348cdfca72bbd0bd5320ea3baa10"
+    }
+  ],
+  "public_plan_sha256": "820dbd1f0eb8ed7bc9dc2556a181f2e2a74d01f7c88d2bf044629adda197377c",
+  "a152_plan_sha256": "c99949b8d474c22e89f64da306d51dea9624f8a859e3622584b243b84fee697b",
+  "method": "uniform-merged-weights",
+  "coefficients": [
+    0.5,
+    0.5
+  ],
+  "training": false,
+  "GPU_jobs_started": false,
+  "script_sha256": "ce674430e91346067dba39018283b68b2671a0edb7363d45f8e9faf927f26410",
+  "host_contract_sha256": "59ae7cbe2ee475bd2b572a5edc3be3b94ebe7ce84f478272a90783a3d672b917",
+  "learn": "research/lifemate/v27-LEARN-B.md",
+  "scoring_deadline": "2026-11-16T17:30:00+07:00"
+}
