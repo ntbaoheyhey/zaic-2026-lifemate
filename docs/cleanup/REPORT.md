@@ -1,9 +1,9 @@
 # ZAIC / LifeMate cleanup report — 17 November 2026
 
 Completed the approved A/B cleanup; all C resources were retained. No unresolved removal failure or remaining approved deletion root.
-Observed at 2026-11-17T01:22:53.576762+07:00. Logs and retained files: `~/zaic-cleanup-2026-11-17/`.
-Phase 0 free: **137.399 GiB → 298.354 GiB**; observed net increase **160.955 GiB**.
-Approved-manifest free: 136.035 GiB. Immediately before removal: 132.646 GiB; removal-period net increase: 165.708 GiB.
+Observed at 2026-11-17T01:25:31.549389+07:00. Logs and retained files: `~/zaic-cleanup-2026-11-17/`.
+Phase 0 free: **137.399 GiB → 319.586 GiB**; observed net increase **182.188 GiB**.
+Approved-manifest free: 136.035 GiB. Immediately before removal: 132.646 GiB; removal-period net increase: 186.941 GiB.
 These are df observations, affected by concurrent disk activity, APFS sharing/snapshots and open handles. Group figures below are audited allocations, not independently measured physical gains.
 
 | Removed group | Audited allocation / result |
@@ -21,7 +21,7 @@ Phase 3: all 15 local branches matched remote SHA, zero unpublished commits; 7 c
 [Main archive](https://github.com/ntbaoheyhey/zaic-2026-lifemate/tree/archive/zaic-2026-final); worktree archives: `archive/wt-{c-asr,lifemate-v25-d,v26d,lb,ship,train}`.
 Final fetch/reachability check passed again immediately before deleting the main repo last. Visibility stayed PRIVATE; no force push, PR, merge, remote deletion or tag change.
 Mandatory staged safety checks omitted 59 selected entries; verified SHA256-only false positives were narrowly excluded from Gitleaks. Current exact choices: `push-list.txt`, `manifest.tsv`, `archive-safety-adjustments.json`.
-One read-only test-fixture directory blocked the first repo-removal pass; owner-directory permission repair completed the removal without sudo.
+Read-only test fixtures blocked the first repo-removal pass; restoring owner write access on 45 owned directories completed removal without sudo.
 Verification receipts: `push-verify.txt`, `phase3-verification.json`, `phase4-final-refs.json`; every action is recorded in `actions.tsv`.
 
 Final local tar retained at `~/zaic-cleanup-2026-11-17/retained-artifacts/zac2026_lifemate_v27_c720.tar.gz`; 15,758,030,348 bytes.
@@ -29,9 +29,9 @@ MD5: `0e4c5ece0a4a1bda6d18b906c4d00ebb`; SHA256: `9b343b8ed9535d9c2958a4c63c0d27
 [Unchanged Drive tar](https://drive.google.com/file/d/1ySJCFoeZLi_i6mdCg5JTjQ472-KOsTdl/view?usp=drivesdk): filename/size verified previously; remote checksum unavailable. Portal submission/test success remains unconfirmed.
 Retained 22 private paths outside deletion roots (0600 files/0700 directories and one reconstructed pointer), including credentials, opaque API responses and two flagged source/evidence files; hashes verified.
 Kept all 22 home Kaggle credential directories, pip/uv caches, shared Docker build cache and Python base, 16.573 GiB observed HF cache, other projects, app/system data, Codex history/config/auth, and cloud files.
-Docker retained 7 other/C image IDs; no container, volume or build-cache prune was performed. Docker.raw was not deleted or compacted; allocated size now 43.529 GiB.
+Docker retained 7 other/C image IDs; no container, volume or build-cache prune was performed. Docker.raw was never edited directly; initial allocated size was 83.833 GiB; allocated size now 22.259 GiB.
 3 local macOS update snapshots remain. No snapshots or processes were killed/removed. Apple virtualization read-only descriptors can delay some physical reclamation.
-Do not discard the cleanup directory as a whole: it contains the retained final tar and private files. Verification/report clones are temporary and are removed after their checks.
+Do not discard the cleanup directory as a whole: it contains the retained final tar and private files. Earlier verification/report clones were removed after their checks; the final report publication and independent verification clones are retained under the user's no-further-deletion instruction.
 
 | Top 10 removed files (unique audited inodes, relative to the former repo) | GiB |
 |---|---:|
@@ -46,7 +46,7 @@ Do not discard the cleanup directory as a whole: it contains the retained final 
 | `outputs/release/v28-s82/local-export-v279/release/package/models/llm/model-00001-of-00003.safetensors` | 3.705 |
 | `outputs/release/v26-s2-pre/rehearsal/b22-real-code-s1-to-f4/context/package/models/llm/model-00001-of-00003.safetensors` | 3.705 |
 
-| Outside project — measured in Phase 1, left untouched (overlapping parents; do not sum) | GiB |
+| Outside project — Phase 1 measurements; protected contents retained (overlap; do not sum) | GiB |
 |---|---:|
 | `~/Documents/ChatGPT/sc203` | 97.004 |
 | `~/taskbar-hero` | 49.408 |
@@ -64,4 +64,5 @@ Do not discard the cleanup directory as a whole: it contains the retained final 
 | `~/.codex/sessions` | 9.902 |
 | `~/Documents/Codex` | 9.841 |
 
+Only six explicitly approved ZAIC child directories were removed from `~/Documents/Codex`; unrelated contents were retained.
 No follow-up is needed for the approved targets. If disk space remains held, review Docker Desktop or close the relevant app when convenient; preserve other Docker images/shared C cache and let macOS manage snapshots.
